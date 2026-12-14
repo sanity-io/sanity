@@ -1,8 +1,11 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {DownloadIcon} from '@sanity/icons/Download'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {type Asset, type AssetFromSource, type AssetSourceComponentProps} from '@sanity/types'
-import {Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import uniqueId from 'lodash-es/uniqueId.js'
 import {
   type KeyboardEvent,
@@ -15,18 +18,32 @@ import {
   type RefAttributes,
 } from 'react'
 import {type Subscription} from 'rxjs'
-import {Text, Flex, VStack, Icon} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
+import {StudioCard, useStudioToast} from '../../../../astryx'
 import {useClient} from '../../../../hooks/useClient'
 import {useListFormat} from '../../../../hooks/useListFormat'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../../i18n/Translate'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../../studioClient'
+import {iconSizeStyles} from '../../../inputs/arrays/common/typography'
 import {FileListView} from '../file/FileListView'
 import {ImageListView} from '../image/ImageListView'
-import {cardLoadMore} from './SelectAssetsDialog.css'
+
+const styles = stylex.create({
+  infoIcon: {
+    color: 'var(--card-icon-color)',
+    flexShrink: 0,
+    margin: '-0.375rem',
+  },
+  loadMore: {
+    borderTop: '1px solid var(--card-border-color)',
+    bottom: 0,
+    position: 'sticky',
+    zIndex: 200,
+  },
+})
 
 const PER_PAGE = 200
 const ASSET_TYPE_IMAGE = 'sanity.imageAsset'
@@ -110,7 +127,7 @@ function SelectAssetsComponent(props: AssetSourceComponentProps & RefAttributes<
   const [_elementId] = useState(() => `default-asset-source-${uniqueId()}`)
   const currentPageNumber = useRef(0)
   const {t} = useTranslation()
-  const toast = useToast()
+  const toast = useStudioToast()
   const fetch$ = useRef<Subscription>(undefined)
   const [assets, setAssets] = useState<Asset[]>([])
   const [isLastPage, setIsLastPage] = useState(false)
@@ -251,16 +268,17 @@ function SelectAssetsComponent(props: AssetSourceComponentProps & RefAttributes<
       ref={ref}
       width={2}
     >
-      <VStack gap={5}>
+      <VStack gap={8}>
         {!isImageOnlyWildCard && !isLoading && accept?.length > 0 && (
-          <Card tone="primary" padding={3} border radius={2}>
-            <Flex gap={3} alignItems="center">
+          <StudioCard tone="primary" padding={3} border radius={2}>
+            <HStack align="center" gap={3}>
               <Icon
-                size={1}
+                color="inherit"
                 icon={InfoOutlineIcon}
-                style={{color: 'var(--card-icon-color)', margin: '-0.375rem', flexShrink: 0}}
+                size="md"
+                xstyle={[iconSizeStyles.size1, styles.infoIcon]}
               />
-              <Text size={1} as="div" trim={true} style={{color: 'var(--card-fg-color)'}}>
+              <Text as="div" color="inherit" hasCapsize type="supporting">
                 <Translate
                   t={t}
                   i18nKey="asset-source.dialog.accept-message"
@@ -269,8 +287,8 @@ function SelectAssetsComponent(props: AssetSourceComponentProps & RefAttributes<
                   }}
                 />
               </Text>
-            </Flex>
-          </Card>
+            </HStack>
+          </StudioCard>
         )}
         {assetType === 'file' && (
           <FileListView
@@ -293,8 +311,8 @@ function SelectAssetsComponent(props: AssetSourceComponentProps & RefAttributes<
           />
         )}
         {assets.length > 0 && !isLastPage && (
-          <Card className={cardLoadMore} tone="default" padding={4}>
-            <Flex flexDirection="column">
+          <StudioCard tone="default" padding={4} xstyle={styles.loadMore}>
+            <VStack>
               <Button
                 type="button"
                 icon={DownloadIcon}
@@ -304,8 +322,8 @@ function SelectAssetsComponent(props: AssetSourceComponentProps & RefAttributes<
                 text={t('asset-source.dialog.load-more')}
                 tone="primary"
               />
-            </Flex>
-          </Card>
+            </VStack>
+          </StudioCard>
         )}
       </VStack>
     </Dialog>

@@ -1,11 +1,13 @@
+import {HStack} from '@astryxdesign/core/HStack'
 import {type PluginPayload} from '@sanity/media-library-types/plugin'
 import {type Asset} from '@sanity/types'
-import {Card, useTheme} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, useCallback, useMemo} from 'react'
-import {Flex, Box} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {StudioCard} from '../../../../astryx'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
+import {useColorSchemeValue} from '../../../../studio/colorScheme'
 import {useAuthType} from '../hooks/useAuthType'
 import {usePluginFrameUrl} from '../hooks/usePluginFrameUrl'
 import {usePluginPostMessage} from '../hooks/usePluginPostMessage'
@@ -13,6 +15,20 @@ import {useSanityMediaLibraryConfig} from '../hooks/useSanityMediaLibraryConfig'
 import {type PluginPostMessage} from '../types'
 import {AppDialog} from './Dialog'
 import {Iframe} from './Iframe'
+
+const styles = stylex.create({
+  footer: {
+    minHeight: '2dvh',
+    position: 'relative',
+  },
+  frame: {
+    borderTop: '1px solid var(--card-border-color)',
+    display: 'flex',
+    inset: 0,
+    overflow: 'hidden',
+    position: 'absolute',
+  },
+})
 
 export interface OpenInSourceDialogProps {
   /** Opaque key for Media Library iframe picker state partitioning; usually precomputed in the asset source. */
@@ -36,10 +52,8 @@ export function OpenInSourceDialog(props: OpenInSourceDialogProps): ReactNode {
     selectNewAssetButtonLabel,
     pickerPersistenceKey,
   } = props
-  const theme = useTheme()
   const {t} = useTranslation()
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {dark} = theme.sanity.color
+  const dark = useColorSchemeValue() === 'dark'
   const mediaLibraryConfig = useSanityMediaLibraryConfig()
   const appHost = mediaLibraryConfig.__internal.hosts.app
   const authType = useAuthType()
@@ -91,23 +105,15 @@ export function OpenInSourceDialog(props: OpenInSourceDialogProps): ReactNode {
       data-testid="media-library-plugin-dialog-open-in-source"
       width={3}
       footer={
-        <Card
-          height="fill"
-          padding={3}
-          shadow={1}
-          style={{
-            position: 'relative',
-            minHeight: '2dvh',
-          }}
-        >
-          <Flex gap={3} alignItems="center" justifyContent="space-between">
+        <StudioCard padding={3} shadow={1} xstyle={styles.footer}>
+          <HStack align="center" gap={3} justify="between">
             <Button
               onClick={onSelectNewAsset}
               text={selectNewAssetButtonLabel}
               size="large"
               tone="neutral"
             />
-            <Flex gap={2} alignItems="center">
+            <HStack align="center" gap={2}>
               <Button
                 mode="bleed"
                 onClick={onClose}
@@ -120,23 +126,14 @@ export function OpenInSourceDialog(props: OpenInSourceDialogProps): ReactNode {
                 size="large"
                 tone="primary"
               />
-            </Flex>
-          </Flex>
-        </Card>
+            </HStack>
+          </HStack>
+        </StudioCard>
       }
     >
-      <Box
-        style={{
-          position: 'absolute',
-          inset: 0,
-          borderTop: '1px solid',
-          borderColor: 'var(--card-border-color)',
-          overflow: 'hidden',
-          display: 'flex',
-        }}
-      >
+      <div {...stylex.props(styles.frame)}>
         <Iframe ref={setIframe} src={iframeUrl} />
-      </Box>
+      </div>
     </AppDialog>
   )
 }

@@ -1,13 +1,24 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type Asset as AssetType, type SanityDocument} from '@sanity/types'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
 import {IntentLink} from 'sanity/router'
-import {Text, Flex} from 'ui5'
 
+import {StudioCard} from '../../../../astryx'
 import {useSchema} from '../../../../hooks/useSchema'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../../i18n/Translate'
 import {Preview} from '../../../../preview/components/Preview'
+
+const styles = stylex.create({
+  heading: {
+    marginBottom: primitives['--sanity-space-1'],
+    marginTop: primitives['--sanity-space-2'],
+    paddingBottom: primitives['--sanity-space-2'],
+  },
+})
 
 export const AssetUsageList = ({
   asset,
@@ -22,8 +33,8 @@ export const AssetUsageList = ({
   const count = referringDocuments.length
   return (
     <>
-      <Card borderBottom={count > 0} marginTop={2} paddingBottom={2} marginBottom={1}>
-        <Text size={1} as="h2" weight="medium" trim={true}>
+      <StudioCard borderBottom={count > 0} xstyle={styles.heading}>
+        <Text as="h2" color="inherit" hasCapsize type="label">
           <Translate
             t={t}
             i18nKey={`asset-source.usage-list.documents-using-${assetType}`}
@@ -31,7 +42,7 @@ export const AssetUsageList = ({
             values={{filename: asset.originalFilename, count}}
           />
         </Text>
-      </Card>
+      </StudioCard>
       {referringDocuments.map((document: SanityDocument) => (
         <DocumentLink key={document._id} document={document} />
       ))}
@@ -44,14 +55,14 @@ const DocumentLink = ({document}: {document: SanityDocument}) => {
   const params = useMemo(() => ({id: document._id, type: document._type}), [document])
 
   return (
-    <Card as={IntentLink} intent="edit" params={params} radius={2} data-as="a" tabIndex={0}>
-      <Flex alignItems="center" gap={2}>
+    <StudioCard as={IntentLink} intent="edit" params={params} radius={2} data-as="a" tabIndex={0}>
+      <HStack align="center" gap={2}>
         <Preview
           layout="default"
           value={{_type: 'reference', _ref: document._id}}
           schemaType={schema.get(document._type)!}
         />
-      </Flex>
-    </Card>
+      </HStack>
+    </StudioCard>
   )
 }

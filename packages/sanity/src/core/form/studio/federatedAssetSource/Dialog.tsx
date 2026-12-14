@@ -1,26 +1,73 @@
-// oxlint-disable-next-line no-restricted-imports -- This has some special implementation needed from @sanity/ui
-import {Dialog} from '@sanity/ui'
-import {styled} from 'styled-components'
+import * as stylex from '@stylexjs/stylex'
+import {type ComponentProps, type ReactNode} from 'react'
 
-export const AppDialog = styled(Dialog)`
-  padding: 1.5rem;
-  [data-ui='Card']:first-child {
-    flex: 1;
-  }
-`
+import {Dialog} from '../../../../ui-components/dialog/Dialog'
+
+const styles = stylex.create({
+  // The dialog keeps 1.5rem from the edges of the viewport and takes the height that leaves
+  appHeight: {
+    height: 'calc(100dvh - 3rem)',
+  },
+  // Fills the studio surface: the view mounts the whole Media Library app (folder nav, grid,
+  // detail sidebar), so the dialog is as wide as the viewport allows, up to a sane maximum on
+  // ultrawide monitors, instead of stopping at the `width` prop's container scale.
+  fullSurface: {
+    maxWidth: 'min(2560px, calc(100vw - 3rem))',
+    width: '100%',
+  },
+  content: {
+    display: 'flex',
+    flexDirection: 'column',
+    height: '100%',
+    minHeight: 0,
+  },
+  main: {
+    flex: 1,
+    minHeight: 0,
+    position: 'relative',
+  },
+})
+
+type AppDialogProps = Omit<ComponentProps<typeof Dialog>, 'footer' | 'padding' | 'bodyHeight'> & {
+  /** Rendered below the body, outside its scroll. */
+  'footer'?: ReactNode
+  /** The dialog is only rendered while it is open. */
+  'open'?: boolean
+  'data-testid'?: string
+}
 
 /**
- * Full-surface variant for the federated view dialogs: the view mounts the
- * whole Media Library app (folder nav, grid, detail sidebar), so the dialog
- * fills the studio surface — the 1.5rem padding above is the only margin —
- * instead of stopping at the `width` prop's container scale (which caps at
- * 1920px and reads as a centered box on wider displays). The explicit
- * max-width keeps it sane on ultrawide monitors.
+ * A dialog that is as tall as the viewport, for an app in an iframe or a mounted view. The body
+ * is a positioned area for the app to fill, with the footer under it.
  */
-export const FullSurfaceAppDialog = styled(AppDialog)`
-  [data-ui='DialogCard'] {
-    width: 100%;
-    height: 100%;
-    max-width: 2560px;
+export function AppDialog(props: AppDialogProps & {fullSurface?: boolean}) {
+  const {children, className, footer, fullSurface, open = true, ...rest} = props
+  const sx = stylex.props(styles.appHeight, fullSurface && styles.fullSurface)
+
+  if (!open) {
+    return null
   }
-`
+
+  return (
+    <Dialog
+      {...rest}
+      bodyHeight="100dvh"
+      className={[className, sx.className].filter(Boolean).join(' ')}
+      padding={false}
+    >
+      <div {...stylex.props(styles.content)}>
+        <div {...stylex.props(styles.main)}>{children}</div>
+        {footer}
+      </div>
+    </Dialog>
+  )
+}
+
+/**
+ * Full-surface variant for the federated view dialogs: the view mounts the whole Media Library app
+ * (folder nav, grid, detail sidebar), so the dialog fills the studio surface instead of stopping at
+ * the `width` prop's container scale.
+ */
+export function FullSurfaceAppDialog(props: AppDialogProps) {
+  return <AppDialog {...props} fullSurface />
+}

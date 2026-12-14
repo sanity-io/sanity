@@ -1,12 +1,23 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useState} from 'react'
 import {MediaLibraryIdsContext} from 'sanity/_singletons'
-import {Text, VStack, Flex, Icon} from 'ui5'
 
 import {ErrorBoundary} from '../../../../../ui-components/errorBoundary/ErrorBoundary'
+import {StudioCard} from '../../../../astryx'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
+import {iconSizeStyles, mutedStyles} from '../../../inputs/arrays/common/typography'
 import {EnsureMediaLibrary} from './EnsureMediaLibrary'
+
+const styles = stylex.create({
+  icon: {
+    margin: '-0.375rem',
+  },
+})
 
 /** @internal */
 export type MediaLibraryIds = {
@@ -59,23 +70,27 @@ export function MediaLibraryProvider({
 
   if (unexpectedError) {
     return (
-      <Card padding={4} radius={4} tone="critical" data-testid="media-library-provision-error">
-        <Flex gap={3}>
+      <StudioCard
+        padding={4}
+        radius={4}
+        tone="critical"
+        data-testid="media-library-provision-error"
+      >
+        <HStack gap={3}>
           <Icon
-            size={1}
-            muted
+            color="inherit"
             icon={ErrorOutlineIcon}
-            tone="critical"
-            style={{margin: '-0.375rem'}}
+            size="md"
+            xstyle={[iconSizeStyles.size1, mutedStyles.text, styles.icon]}
           />
-          <VStack gap={4} data-testid="MEDIA_LIBRARY_ERROR_UNEXPECTED">
-            <Text size={1} weight="semibold" as="div" trim={true} tone="critical">
+          <VStack gap={5} data-testid="MEDIA_LIBRARY_ERROR_UNEXPECTED">
+            <Text as="div" color="inherit" hasCapsize type="label" weight="semibold">
               {unexpectedError.message ||
                 t('asset-sources.media-library.error.library-could-not-be-resolved')}
             </Text>
           </VStack>
-        </Flex>
-      </Card>
+        </HStack>
+      </StudioCard>
     )
   }
 

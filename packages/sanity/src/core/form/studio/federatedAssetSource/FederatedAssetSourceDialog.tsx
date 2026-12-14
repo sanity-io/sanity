@@ -1,22 +1,59 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {CloseIcon} from '@sanity/icons/Close'
 import {
   type AssetFromSource,
   type AssetSourceComponentProps,
   type ValidationMarker,
 } from '@sanity/types'
-import {PortalProvider} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, type Ref, useCallback, useMemo, useState} from 'react'
-import {Box, Flex, Text} from 'ui5'
 
 import {encodeJsonParams} from '../../../../router/utils/jsonParamsEncoding'
 import {Button} from '../../../../ui-components/button/Button'
+import {PortalProvider} from '../../../astryx'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useColorSchemeValue} from '../../../studio/colorScheme'
 import {useWorkspace} from '../../../studio/workspace'
+import {mutedStyles} from '../../inputs/arrays/common/typography'
 import {useRootPortalElement} from '../assetSourceMediaLibrary/shared/MediaLibraryAssetSource'
 import {FullSurfaceAppDialog} from './Dialog'
 import {FederatedViewMount} from './FederatedViewMount'
 import {type FederatedAssetSourceView, type FederatedAssetSourceViewProps} from './types'
+
+const styles = stylex.create({
+  surface: {
+    bottom: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    left: 0,
+    position: 'absolute',
+    right: 0,
+    top: 0,
+  },
+  header: {
+    padding: primitives['--sanity-space-3'],
+  },
+  title: {
+    flexGrow: 1,
+    padding: primitives['--sanity-space-2'],
+  },
+  close: {
+    flexShrink: 0,
+  },
+  body: {
+    borderTop: '1px solid var(--card-border-color)',
+    display: 'flex',
+    flex: 1,
+    minHeight: 0,
+    overflow: 'hidden',
+    position: 'relative',
+  },
+  unavailable: {
+    padding: primitives['--sanity-space-4'],
+  },
+})
 
 /**
  * Hosts a brokered federated `asset_source` view for every asset-source
@@ -148,27 +185,26 @@ export function FederatedAssetSourceDialog(props: {
   return (
     <PortalProvider element={portalElement}>
       <FullSurfaceAppDialog
-        // Escape is the view's (see FederatedAssetSourceViewProps). Given
-        // `onClose`, the Sanity UI dialog would close on every Escape inside it,
-        // so the dialog renders its own header and close button instead.
+        // Escape is the view's (see FederatedAssetSourceViewProps). The dialog gets no `onClose`,
+        // as it would close on every Escape inside it, so it renders its own header and close
+        // button instead.
         id={DIALOG_ID}
         onClickOutside={sourceProps.onClose}
         open
         ref={ref ?? null}
         data-testid="federated-asset-source-dialog"
-        // Fills the studio surface (see FullSurfaceAppDialog); the width prop
-        // only serves as a fallback cap should the styled override ever stop
-        // matching the Dialog's DOM.
+        // Fills the studio surface (see FullSurfaceAppDialog); the width prop only serves as a
+        // fallback cap.
         width={5}
       >
-        <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column'}}>
-          <Flex alignItems="flex-start" padding={3}>
-            <Box flexGrow={1} padding={2}>
-              <Text id={`${DIALOG_ID}_label`} size={1} weight="semibold">
+        <div {...stylex.props(styles.surface)}>
+          <HStack align="start" xstyle={styles.header}>
+            <div {...stylex.props(styles.title)}>
+              <Text as="div" id={`${DIALOG_ID}_label`} type="label" weight="semibold">
                 {dialogHeaderTitle ?? view.title}
               </Text>
-            </Box>
-            <Box flexShrink={0}>
+            </div>
+            <div {...stylex.props(styles.close)}>
               <Button
                 aria-label={t('asset-sources.federated.dialog.close-label')}
                 icon={CloseIcon}
@@ -176,25 +212,21 @@ export function FederatedAssetSourceDialog(props: {
                 onClick={sourceProps.onClose}
                 tooltipProps={null}
               />
-            </Box>
-          </Flex>
-          <Box
-            style={{
-              position: 'relative',
-              flex: 1,
-              minHeight: 0,
-              borderTop: '1px solid',
-              borderColor: 'var(--card-border-color)',
-              overflow: 'hidden',
-              display: 'flex',
-            }}
-          >
+            </div>
+          </HStack>
+          <div {...stylex.props(styles.body)}>
             {failed ? (
-              <Box padding={4}>
-                <Text muted size={1} as="div" trim={true}>
+              <div {...stylex.props(styles.unavailable)}>
+                <Text
+                  as="div"
+                  color="inherit"
+                  hasCapsize
+                  type="supporting"
+                  xstyle={mutedStyles.text}
+                >
                   {t('asset-sources.federated.error.unavailable')}
                 </Text>
-              </Box>
+              </div>
             ) : (
               <FederatedViewMount
                 onMounted={onMounted}
@@ -203,7 +235,7 @@ export function FederatedAssetSourceDialog(props: {
                 viewProps={viewProps}
               />
             )}
-          </Box>
+          </div>
         </div>
       </FullSurfaceAppDialog>
     </PortalProvider>

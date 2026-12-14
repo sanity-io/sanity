@@ -1,14 +1,10 @@
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type Asset} from '@sanity/types'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button,
-  Card,
-} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {memo, useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {type Subscription} from 'rxjs'
-import {styled} from 'styled-components'
 
+import {useStudioToast} from '../../../../astryx'
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
 import {useClient} from '../../../../hooks/useClient'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -32,62 +28,80 @@ const DPI =
     ? 1
     : Math.round(window.devicePixelRatio)
 
-const Image = styled.img`
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: contain;
-`
-
-const Container = styled(Card)`
-  position: relative;
-  z-index: 1;
-  padding-bottom: 100%;
-`
-
-const Root = styled.div`
-  position: relative;
-  display: inherit;
-`
-const MenuContainer = styled.div`
-  box-sizing: border-box;
-  position: absolute;
-  z-index: 2;
-  top: 3px;
-  right: 3px;
-
-  & button[data-selected] {
-    display: block;
-  }
-
-  @media (hover: hover) {
-    // If hover is supported, hide the buttons until the user hovers or focuses the asset
-    // Use opacity to enable the buttons to still be focusable
-    & button {
-      opacity: 0;
-    }
-
-    ${Root}:hover & {
-      button {
-        opacity: 1;
-      }
-    }
-
-    ${Root}:focus-within & {
-      button {
-        opacity: 1;
-      }
-    }
-  }
-`
+const styles = stylex.create({
+  root: {
+    display: 'grid',
+    position: 'relative',
+  },
+  button: {
+    appearance: 'none',
+    backgroundColor: {
+      'default': semantic['--sanity-color-ghost-default-enabled-bg'],
+      ':hover': semantic['--sanity-color-ghost-default-hovered-bg'],
+    },
+    borderColor: semantic['--sanity-color-ghost-default-enabled-border'],
+    borderRadius: primitives['--sanity-radius-2'],
+    borderStyle: 'solid',
+    borderWidth: 1,
+    boxSizing: 'border-box',
+    color: semantic['--sanity-color-ghost-default-enabled-fg'],
+    cursor: 'default',
+    display: 'block',
+    font: 'inherit',
+    margin: 0,
+    outline: {
+      'default': 'none',
+      ':focus-visible': `${semantic['--sanity-focus-ring-width']} solid ${semantic['--sanity-color-focus-ring']}`,
+    },
+    padding: 2,
+    width: '100%',
+  },
+  selected: {
+    backgroundColor: semantic['--sanity-color-ghost-default-selected-bg'],
+    borderColor: semantic['--sanity-color-ghost-default-selected-border'],
+    color: semantic['--sanity-color-ghost-default-selected-fg'],
+  },
+  container: {
+    // The checkered backdrop of a transparent image
+    backgroundImage:
+      'repeating-conic-gradient(var(--card-bg-color) 0% 25%, var(--card-muted-bg-color) 0% 50%)',
+    backgroundSize: '16px 16px',
+    paddingBottom: '100%',
+    position: 'relative',
+    zIndex: 1,
+  },
+  image: {
+    display: 'block',
+    height: '100%',
+    left: 0,
+    objectFit: 'contain',
+    position: 'absolute',
+    top: 0,
+    width: '100%',
+    zIndex: 1,
+  },
+  menu: {
+    boxSizing: 'border-box',
+    position: 'absolute',
+    right: 3,
+    top: 3,
+    zIndex: 2,
+    // If hover is supported, hide the menu until the user hovers or focuses the asset. Opacity keeps
+    // the buttons focusable.
+    opacity: {
+      '@media (hover: hover)': {
+        'default': 0,
+        ':focus-within': 1,
+        [stylex.when.ancestor(':hover')]: 1,
+        [stylex.when.ancestor(':focus-within')]: 1,
+      },
+    },
+  },
+})
 
 export const AssetThumb = memo(function AssetThumb(props: AssetProps) {
   const versionedClient = useClient(DEFAULT_STUDIO_CLIENT_OPTIONS)
-  const toast = useToast()
+  const toast = useStudioToast()
   const deleteRef$ = useRef<Subscription>(undefined)
   const {asset, onClick, onKeyPress, onDeleteFinished, isSelected} = props
   const [showUsageDialog, setShowUsageDialog] = useState(false)
@@ -206,32 +220,31 @@ export const AssetThumb = memo(function AssetThumb(props: AssetProps) {
     : `${url}?h=${imgH}&fit=max`
 
   return (
-    <Root>
-      <Button
-        selected={isSelected}
-        tabIndex={0}
+    <div {...stylex.props(styles.root, stylex.defaultMarker())}>
+      <button
+        {...stylex.props(styles.button, isSelected && styles.selected)}
         data-id={_id}
-        mode="ghost"
+        data-selected={isSelected ? '' : undefined}
+        onClick={onClick}
         // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
         onKeyPress={onKeyPress}
-        padding={0}
-        style={{padding: 2}}
+        tabIndex={0}
+        type="button"
       >
-        <Container __unstable_checkered>
-          <Image
+        <div {...stylex.props(styles.container)}>
+          <img
+            {...stylex.props(styles.image)}
             alt={originalFilename}
             src={imageUrl}
-            onClick={onClick}
-            data-id={_id}
             referrerPolicy="strict-origin-when-cross-origin"
           />
           {isDeleting && <LoadingBlock />}
-        </Container>
-      </Button>
-      <MenuContainer>
+        </div>
+      </button>
+      <div {...stylex.props(styles.menu)}>
         <AssetMenu isSelected={isSelected} onAction={handleMenuAction} />
-      </MenuContainer>
+      </div>
       {usageDialog || deleteDialog}
-    </Root>
+    </div>
   )
 })
