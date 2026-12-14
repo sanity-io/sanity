@@ -8,12 +8,12 @@
  * #14661 / #14726 happened, so these tests mount the real wrappers under a pane-shaped surface
  * and let them portal for real.
  */
-import {BoundaryElementProvider, PortalProvider} from '@sanity/ui'
 import {render, waitFor} from '@testing-library/react'
 import {type ReactNode, useLayoutEffect, useMemo, useState} from 'react'
 import {beforeEach, describe, expect, test, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../test/testUtils/TestProvider'
+import {BoundaryElementProvider, PortalProvider} from '../../../kit'
 import {PortalBoundaryProvider} from '../../components/portalBoundary/PortalBoundaryProvider'
 import {usePortalBoundary} from '../../components/portalBoundary/usePortalBoundary'
 import {useReferenceAutocompletePopoverBoundary} from '../hooks/useReferenceAutocompletePopoverBoundary'

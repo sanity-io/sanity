@@ -1,5 +1,6 @@
+import {primitives, semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {CloseIcon} from '@sanity/icons/Close'
-import {Card, isHTMLElement, rem, type Theme} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {
   type ChangeEvent,
   type FocusEvent,
@@ -13,146 +14,79 @@ import {
   useState,
   type RefAttributes,
 } from 'react'
-import {css, type CSSObject, styled} from 'styled-components'
-import {Text, Flex, Box} from 'ui5'
 
+import {Box, Card, Flex, isHTMLElement, Text} from '../../../../kit'
+import {sx} from '../../../../kit/sx'
 import {Button} from '../../../../ui-components/button/Button'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../../i18n/localeNamespaces'
-import {focusRingBorderStyle, focusRingStyle} from './styles'
 
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const Root = styled(Card)((props: {theme: Theme}): CSSObject => {
-  const {theme} = props
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {focusRing, input, radius} = theme.sanity
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const color = theme.sanity.color.input
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const space = rem(theme.sanity.space[1])
-
-  return {
-    'position': 'relative',
-    'borderRadius': `${radius[1]}px`,
-    'color': color.default.enabled.fg,
-    'boxShadow': focusRingBorderStyle({
-      color: color.default.enabled.border,
-      width: input.border.width,
-    }),
-
-    '& > .content': {
-      position: 'relative',
-      lineHeight: '0',
-      margin: `-${space} 0 0 -${space}`,
+const styles = stylex.create({
+  root: {
+    position: 'relative',
+    borderRadius: primitives['--sanity-radius-1'],
+    color: semantic['--sanity-color-input-default-enabled-fg'],
+    boxShadow: `inset 0 0 0 ${primitives['--sanity-size-border-width']} ${semantic['--sanity-color-input-default-enabled-border']}`,
+  },
+  rootFocused: {
+    boxShadow: `inset 0 0 0 ${semantic['--sanity-focus-ring-width']} var(--card-focus-ring-color), inset 0 0 0 ${primitives['--sanity-size-border-width']} ${semantic['--sanity-color-input-default-enabled-border']}`,
+  },
+  rootEnabled: {
+    cursor: 'text',
+  },
+  content: {
+    position: 'relative',
+    lineHeight: 0,
+    marginTop: `calc(${primitives['--sanity-space-1']} * -1)`,
+    marginRight: 0,
+    marginBottom: 0,
+    marginLeft: `calc(${primitives['--sanity-space-1']} * -1)`,
+  },
+  contentItem: {
+    display: 'inline-block',
+    verticalAlign: 'top',
+    paddingTop: primitives['--sanity-space-1'],
+    paddingRight: 0,
+    paddingBottom: 0,
+    paddingLeft: primitives['--sanity-space-1'],
+  },
+  input: {
+    appearance: 'none',
+    backgroundColor: 'transparent',
+    borderWidth: 0,
+    borderRadius: 0,
+    outline: 'none',
+    fontSize: primitives['--sanity-font-text-2-font-size'],
+    lineHeight: primitives['--sanity-font-text-2-line-height'],
+    fontFamily: primitives['--sanity-font-family-sans'],
+    fontWeight: primitives['--sanity-font-text-weight-regular'],
+    margin: 0,
+    display: 'block',
+    minWidth: 1,
+    maxWidth: '100%',
+    boxSizing: 'border-box',
+    paddingTop: `calc(${primitives['--sanity-space-2']} - ${primitives['--sanity-font-text-2-ascender']})`,
+    paddingRight: primitives['--sanity-space-2'],
+    paddingBottom: `calc(${primitives['--sanity-space-2']} - ${primitives['--sanity-font-text-2-descender']})`,
+    paddingLeft: primitives['--sanity-space-2'],
+    color: {
+      'default': semantic['--sanity-color-input-default-enabled-fg'],
+      ':disabled': semantic['--sanity-color-input-default-disabled-fg'],
     },
-
-    '& > .content > div': {
-      display: 'inline-block',
-      verticalAlign: 'top',
-      padding: `${space} 0 0 ${space}`,
-    },
-
-    // enabled
-    '&:not([data-read-only])': {
-      cursor: 'text',
-    },
-
-    // hovered
-    '@media(hover:hover):not([data-disabled]):not([data-read-only]):hover': {
-      borderColor: color.default.hovered.border,
-    },
-
-    // focused
-    '&:not([data-disabled]):not([data-read-only])[data-focused]': {
-      boxShadow: focusRingStyle({
-        border: {
-          color: color.default.enabled.border,
-          width: input.border.width,
-        },
-        focusRing,
-      }),
-    },
-
-    // disabled
-    '*:disabled + &': {
-      color: color.default.disabled.fg,
-      backgroundColor: color.default.disabled.bg,
-      boxShadow: focusRingBorderStyle({
-        color: color.default.disabled.border,
-        width: input.border.width,
-      }),
-    },
-  }
-})
-
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const Input = styled.input((props: {theme: Theme}): CSSObject => {
-  const {theme} = props
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const font = theme.sanity.fonts.text
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const color = theme.sanity.color.input
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const p = theme.sanity.space[2]
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const size = theme.sanity.fonts.text.sizes[2]
-
-  return {
-    'appearance': 'none',
-    'background': 'none',
-    'border': 0,
-    'borderRadius': 0,
-    'outline': 'none',
-    'fontSize': rem(size.fontSize),
-    'lineHeight': `${size.lineHeight / size.fontSize}`,
-    'fontFamily': font.family,
-    'fontWeight': `${font.weights.regular}`,
-    'margin': 0,
-    'display': 'block',
-    'minWidth': '1px',
-    'maxWidth': '100%',
-    'boxSizing': 'border-box',
-    'paddingTop': rem(p - size.ascenderHeight),
-    'paddingRight': rem(p),
-    'paddingBottom': rem(p - size.descenderHeight),
-    'paddingLeft': rem(p),
-
-    // enabled
-    '&:not(:invalid):not(:disabled)': {
-      color: color.default.enabled.fg,
-    },
-
-    // disabled
-    '&:not(:invalid):disabled': {
-      color: color.default.disabled.fg,
-    },
-  }
-})
-
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const Placeholder = styled(Box)((props: {theme: Theme}) => {
-  const {theme} = props
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const color = theme.sanity.color.input
-
-  return css`
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    pointer-events: none;
-
-    [data-ui='Text'] {
-      --card-fg-color: ${color.default.enabled.placeholder};
-      --sui-text-color: ${color.default.enabled.placeholder};
-    }
-  `
-})
-
-const TagBox = styled(Box)`
+  },
+  placeholder: {
+    'position': 'absolute',
+    'top': 0,
+    'left': 0,
+    'right': 0,
+    'pointerEvents': 'none',
+    '--card-fg-color': semantic['--sanity-color-input-default-enabled-placeholder'],
+  },
   // This is needed to make textOverflow="ellipsis" work properly for the Text primitive
-  max-width: 100%;
-`
+  tagBox: {
+    maxWidth: '100%',
+  },
+})
 
 export function TagInput(
   props: {
@@ -166,11 +100,13 @@ export function TagInput(
 ) {
   const {
     ref: forwardedRef,
+    className,
     disabled,
     onChange,
     onFocus,
     placeholder: placeholderProp,
     readOnly,
+    style,
     value = [],
     ...restProps
   } = props
@@ -257,7 +193,7 @@ export function TagInput(
   }, [inputValue])
 
   return (
-    <Root
+    <Card
       data-disabled={disabled ? '' : undefined}
       data-focused={focused ? '' : undefined}
       data-read-only={readOnly ? '' : undefined}
@@ -266,9 +202,14 @@ export function TagInput(
       overflow="auto"
       padding={1}
       ref={rootRef}
+      xstyle={[
+        styles.root,
+        enabled && focused && styles.rootFocused,
+        !readOnly && styles.rootEnabled,
+      ]}
     >
       {enabled && (
-        <Placeholder hidden={Boolean(inputValue || value.length)} padding={3}>
+        <Box hidden={Boolean(inputValue || value.length)} padding={3} xstyle={styles.placeholder}>
           <Text truncate={1} as="div" trim={true}>
             {placeholderProp
               ? placeholderProp
@@ -277,12 +218,12 @@ export function TagInput(
                     typeof window !== 'undefined' && 'ontouchstart' in window ? 'touch' : undefined,
                 })}
           </Text>
-        </Placeholder>
+        </Box>
       )}
 
-      <div className="content">
+      <div {...stylex.props(styles.content)}>
         {value.map((tag, tagIndex) => (
-          <TagBox key={`tag-${tagIndex}`}>
+          <Box key={`tag-${tagIndex}`} xstyle={[styles.contentItem, styles.tagBox]}>
             <Tag
               enabled={enabled}
               index={tagIndex}
@@ -290,12 +231,13 @@ export function TagInput(
               onRemove={handleTagRemove}
               tag={tag}
             />
-          </TagBox>
+          </Box>
         ))}
 
-        <div key="tag-input">
-          <Input
+        <div key="tag-input" {...stylex.props(styles.contentItem)}>
+          <input
             {...restProps}
+            {...sx(styles.input, className, style)}
             disabled={!enabled}
             onBlur={handleInputBlur}
             onChange={handleInputChange}
@@ -307,7 +249,7 @@ export function TagInput(
           />
         </div>
       </div>
-    </Root>
+    </Card>
   )
 }
 

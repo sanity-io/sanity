@@ -5,6 +5,7 @@ import {FormBuilderContext} from 'sanity/_singletons'
 import {describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
+import {KitRoot, ToastProvider} from '../../../../../kit'
 import {createSchema} from '../../../../schema/createSchema'
 import {DocumentIdProvider} from '../../../contexts/DocumentIdProvider'
 import {GetFormValueProvider} from '../../../contexts/GetFormValue'
@@ -114,19 +115,23 @@ async function renderEmptyItem({formReadOnly}: {formReadOnly: boolean}) {
   const BaseTestWrapper = await createTestProvider()
 
   const TestWrapper: ComponentType<PropsWithChildren> = ({children}) => (
-    <BaseTestWrapper>
-      <FormBuilderContext.Provider value={formBuilder}>
-        <FormCallbacksProvider {...formCallbacks}>
-          <DocumentIdProvider id="test">
-            <GetFormValueProvider value={{_id: 'test', _type: 'doc', items: [item.value]}}>
-              <DocumentFieldActionsProvider actions={EMPTY_ARRAY}>
-                {children}
-              </DocumentFieldActionsProvider>
-            </GetFormValueProvider>
-          </DocumentIdProvider>
-        </FormCallbacksProvider>
-      </FormBuilderContext.Provider>
-    </BaseTestWrapper>
+    <KitRoot>
+      <ToastProvider>
+        <BaseTestWrapper>
+          <FormBuilderContext.Provider value={formBuilder}>
+            <FormCallbacksProvider {...formCallbacks}>
+              <DocumentIdProvider id="test">
+                <GetFormValueProvider value={{_id: 'test', _type: 'doc', items: [item.value]}}>
+                  <DocumentFieldActionsProvider actions={EMPTY_ARRAY}>
+                    {children}
+                  </DocumentFieldActionsProvider>
+                </GetFormValueProvider>
+              </DocumentIdProvider>
+            </FormCallbacksProvider>
+          </FormBuilderContext.Provider>
+        </BaseTestWrapper>
+      </ToastProvider>
+    </KitRoot>
   )
 
   let capturedOnClose: ObjectItemProps['onClose'] | undefined

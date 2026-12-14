@@ -1,9 +1,19 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
-import {Children, type ComponentProps, type ReactNode} from 'react'
-import {Text, Flex, Box, VStack, type TextProps, Icon, type IconProps} from 'ui5'
+import {type ReactNode} from 'react'
+
+import {
+  Box,
+  Card,
+  type CardProps,
+  Flex,
+  Icon,
+  type IconProps,
+  Text,
+  type TextProps,
+  VStack,
+} from '../../../kit'
 
 const styles = stylex.create({
   suffixBox: {
@@ -13,7 +23,7 @@ const styles = stylex.create({
   },
 })
 
-interface AlertProps extends Omit<ComponentProps<typeof Card>, 'title'> {
+interface AlertProps extends Omit<CardProps, 'title'> {
   title: ReactNode
   status?: 'warning' | 'error'
   suffix?: ReactNode
@@ -63,7 +73,7 @@ export function Alert(props: AlertProps) {
         </Box>
       </Flex>
 
-      {suffix && <Box className={stylex.props(styles.suffixBox).className}>{suffix}</Box>}
+      {suffix && <Box xstyle={styles.suffixBox}>{suffix}</Box>}
     </Card>
   )
 }

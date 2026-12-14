@@ -1,10 +1,9 @@
+import {primitives, semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {ToggleArrowRightIcon} from '@sanity/icons/ToggleArrowRight'
-import {rem, type Theme} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {memo, type ReactNode} from 'react'
-import {css, styled} from 'styled-components'
-import {Text, Flex, Box, Icon} from 'ui5'
 
-import {focusRingStyle} from './styles'
+import {Box, Icon, Text} from '../../../../kit'
 
 export interface FormFieldSetLegendProps {
   collapsed: boolean
@@ -13,67 +12,48 @@ export interface FormFieldSetLegendProps {
   title: ReactNode
 }
 
-const Root = styled.legend`
-  /* See: https://thatemil.com/blog/2015/01/03/reset-your-fieldset/ */
-  padding: 0;
-  display: table;
-`
-
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const ToggleButton = styled(Flex).attrs({forwardedAs: 'button'})((props: {theme: Theme}) => {
-  const {theme} = props
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {focusRing, radius} = theme.sanity
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {base} = theme.sanity.color
-
-  return css`
-    appearance: none;
-    border: 0;
-    background: none;
-    color: inherit;
-    -webkit-font-smoothing: inherit;
-    font: inherit;
-    outline: none;
-    border-radius: ${rem(radius[2])};
-
-    &:not([hidden]) {
-      display: flex;
-    }
-
-    &:focus {
-      box-shadow: ${focusRingStyle({base, focusRing})};
-    }
-
-    &:focus:not(:focus-visible) {
-      box-shadow: none;
-    }
-
-    /*
-     * Stretches the hit area over the closest positioned ancestor (the fieldset header row), so
-     * the whole row toggles. Interactive siblings in that row need "position: relative" to stay
-     * above it.
-     */
-    &::after {
-      content: '';
-      position: absolute;
-      top: -10px;
-      right: 0;
-      bottom: -10px;
-      left: -10px;
-    }
-  `
+const styles = stylex.create({
+  // See: https://thatemil.com/blog/2015/01/03/reset-your-fieldset/
+  legend: {
+    padding: 0,
+    display: 'table',
+  },
+  toggleButton: {
+    'display': 'flex',
+    'boxSizing': 'border-box',
+    'appearance': 'none',
+    'borderWidth': 0,
+    'backgroundColor': 'transparent',
+    'color': 'inherit',
+    'WebkitFontSmoothing': 'inherit',
+    'font': 'inherit',
+    'outline': 'none',
+    'borderRadius': primitives['--sanity-radius-2'],
+    'boxShadow': {
+      'default': null,
+      ':focus-visible': `inset 0 0 0 ${semantic['--sanity-focus-ring-width']} var(--card-focus-ring-color)`,
+    },
+    // Stretches the hit area over the closest positioned ancestor (the fieldset header row), so
+    // the whole row toggles. Interactive siblings in that row need "position: relative" to stay
+    // above it.
+    '::after': {
+      content: '""',
+      position: 'absolute',
+      top: -10,
+      right: 0,
+      bottom: -10,
+      left: -10,
+    },
+  },
+  toggleIconBox: {
+    width: 9,
+    height: 9,
+    marginRight: 3,
+  },
+  toggleIcon: {
+    transition: 'transform 100ms',
+  },
 })
-
-const ToggleIconBox = styled(Box)`
-  width: 9px;
-  height: 9px;
-  margin-right: 3px;
-
-  & svg {
-    transition: transform 100ms;
-  }
-`
 
 export const FormFieldSetLegend = memo(function FormFieldSetLegend(props: FormFieldSetLegendProps) {
   const {collapsed, collapsible, onClick, title} = props
@@ -85,13 +65,13 @@ export const FormFieldSetLegend = memo(function FormFieldSetLegend(props: FormFi
   )
 
   if (!collapsible) {
-    return <Root>{text}</Root>
+    return <legend {...stylex.props(styles.legend)}>{text}</legend>
   }
 
   return (
-    <Root>
-      <ToggleButton type="button" onClick={onClick}>
-        <ToggleIconBox>
+    <legend {...stylex.props(styles.legend)}>
+      <button type="button" onClick={onClick} {...stylex.props(styles.toggleButton)}>
+        <Box xstyle={styles.toggleIconBox}>
           {/*
            * The icon's viewBox is padded, so at the label's 1em its triangle shrinks to a speck.
            * Draw it at the 21px icon size and use trim to pull the padding back into the 9px slot.
@@ -101,12 +81,13 @@ export const FormFieldSetLegend = memo(function FormFieldSetLegend(props: FormFi
             size={1}
             trim
             icon={ToggleArrowRightIcon}
+            xstyle={styles.toggleIcon}
             style={{transform: `rotate(${collapsed ? '0' : '90deg'}) translate3d(0, 0, 0)`}}
           />
-        </ToggleIconBox>
+        </Box>
 
         {text}
-      </ToggleButton>
-    </Root>
+      </button>
+    </legend>
   )
 })

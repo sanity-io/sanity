@@ -1,7 +1,5 @@
-import {Card} from '@sanity/ui'
-import {Flex, Text, VStack} from 'ui5'
-
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Card, Flex, Text, VStack} from '../../../../../kit'
 import {StatusIcon} from '../ValidationStatusIcon'
 
 const STATUSES = ['error', 'warning', 'info'] as const
@@ -14,7 +12,7 @@ const STATUSES = ['error', 'warning', 'info'] as const
 export function ValidationStatusIconStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 280}}>
+      <Card padding={4} maxWidth="280px">
         <VStack gap={4}>
           {STATUSES.map((status) => (
             <Flex alignItems="center" gap={3} key={status}>

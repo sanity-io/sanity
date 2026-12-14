@@ -36,7 +36,11 @@ import {PortalProvider, usePortal} from './Portal'
 
 const styles = stylex.create({
   backdrop: {
-    backgroundColor: semantic['--sanity-color-surface-default-backdrop'],
+    // A dialog that carries `data-dialog-hidden` is kept mounted behind another one: no backdrop.
+    backgroundColor: {
+      'default': semantic['--sanity-color-surface-default-backdrop'],
+      ':has(+ [data-dialog-hidden])': 'transparent',
+    },
     inset: 0,
     position: 'fixed',
   },

@@ -1,3 +1,4 @@
+import {components, semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {
   type Path,
   type SchemaType,
@@ -5,8 +6,9 @@ import {
   type DeprecatedProperty,
   type FormNodeValidation,
 } from '@sanity/types'
-import {Badge, type Theme} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {
+  type ComponentProps,
   type FocusEvent,
   type HTMLProps,
   type ReactNode,
@@ -18,9 +20,8 @@ import {
   type RefAttributes,
 } from 'react'
 import {BaseVariantComparisonContext} from 'sanity/_singletons'
-import {css, styled} from 'styled-components'
-import {Text, VStack, Flex, Box} from 'ui5'
 
+import {Badge, Box, Flex, Grid, Text, VStack} from '../../../../kit'
 import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {type DocumentFieldActionNode} from '../../../config/document/fieldActions/types'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -37,7 +38,6 @@ import {getGridTemplateColumns} from '../layout/getGridTemplateColumns'
 import {FormFieldBaseHeader} from './FormFieldBaseHeader'
 import {FormFieldSetLegend} from './FormFieldSetLegend'
 import {FormFieldValidationStatus} from './FormFieldValidationStatus'
-import {ColumnarGrid, focusRingStyle} from './styles'
 
 /** @internal */
 export interface FormFieldSetProps {
@@ -90,73 +90,52 @@ function getChildren(children: ReactNode | (() => ReactNode)): ReactNode {
   return typeof children === 'function' ? children() : children
 }
 
-const Root = styled(VStack).attrs({forwardedAs: 'fieldset'})`
-  border: none;
-
-  /* See: https://thatemil.com/blog/2015/01/03/reset-your-fieldset/ */
-  body:not(:-moz-handler-blocked) & {
-    display: table-cell;
-  }
-`
-
-const Content = styled(Box)<{
-  /*
-   * @note: The dollar sign ($) prefix is a `styled-components` convention for
-   * denoting transient props. See:
-   * https://styled-components.com/docs/api#transient-props
-   */
-  $borderLeft: boolean
-  $focused?: boolean
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  theme: Theme
-}>((props) => {
-  const {$borderLeft, $focused, theme} = props
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {focusRing} = theme.sanity
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {base} = theme.sanity.color
-
-  return css`
-    outline: none;
-    border-left: ${$borderLeft ? '1px solid var(--card-border-color)' : undefined};
-    transition:
-      border-color 0.2s ease-in-out,
-      box-shadow 0.2s ease-in-out;
-
-    ${
-      $borderLeft &&
-      $focused &&
-      `border-left: 1px solid var(--card-focus-ring-color);
-    box-shadow: inset 1px 0 0 var(--card-focus-ring-color);`
-    }
-
-    ${
-      $borderLeft &&
-      !$focused &&
-      `
-      box-shadow: inset 0 0 0 transparent;
-    `
-    }
-
-    &:focus {
-      box-shadow: ${focusRingStyle({base, focusRing: {...focusRing, offset: 2}})};
-    }
-
-    &:focus:not(:focus-visible) {
-      box-shadow: none;
-    }
-  `
+const styles = stylex.create({
+  root: {
+    display: 'flex',
+    flexDirection: 'column',
+    boxSizing: 'border-box',
+    borderStyle: 'none',
+    gap: components['--sanity-field-header-gap'],
+  },
+  columns: {
+    columnGap: components['--sanity-field-columns-gap'],
+  },
+  content: {
+    outline: 'none',
+    transitionProperty: 'border-color, box-shadow',
+    transitionDuration: '0.2s',
+    transitionTimingFunction: 'ease-in-out',
+    boxShadow: {
+      'default': null,
+      ':focus-visible': `0 0 0 2px ${semantic['--sanity-color-surface-default-bg']}, 0 0 0 3px var(--card-focus-ring-color)`,
+    },
+  },
+  borderLeft: {
+    borderLeftWidth: 1,
+    borderLeftStyle: 'solid',
+    borderLeftColor: 'var(--card-border-color)',
+    boxShadow: {
+      'default': 'inset 0 0 0 transparent',
+      ':focus-visible': `0 0 0 2px ${semantic['--sanity-color-surface-default-bg']}, 0 0 0 3px var(--card-focus-ring-color)`,
+    },
+  },
+  borderLeftFocused: {
+    borderLeftColor: 'var(--card-focus-ring-color)',
+    boxShadow: {
+      'default': 'inset 1px 0 0 var(--card-focus-ring-color)',
+      ':focus-visible': `0 0 0 2px ${semantic['--sanity-color-surface-default-bg']}, 0 0 0 3px var(--card-focus-ring-color)`,
+    },
+  },
+  // Anchors the collapsible legend's hit area (see FormFieldSetLegend) to the whole row
+  headerRow: {
+    position: 'relative',
+  },
+  // Keeps interactive header items above the legend's hit area
+  headerRowItem: {
+    position: 'relative',
+  },
 })
-
-/* Anchors the collapsible legend's hit area (see FormFieldSetLegend) to the whole row */
-const HeaderRow = styled(Flex)`
-  position: relative;
-`
-
-/* Keeps interactive header items above the legend's hit area */
-const HeaderRowItem = styled(Box)`
-  position: relative;
-`
 
 const EMPTY_ARRAY: never[] = []
 
@@ -176,6 +155,7 @@ export function FormFieldSet(
     __unstable_presence: presence = EMPTY_ARRAY,
     changedFromBaseVariant = false,
     children,
+    className,
     collapsed,
     collapsible,
     columns,
@@ -185,6 +165,7 @@ export function FormFieldSet(
     onExpand,
     onFocus,
     schemaType,
+    style,
     tabIndex,
     title,
     validation = EMPTY_ARRAY,
@@ -227,13 +208,14 @@ export function FormFieldSet(
       return null
     }
     return (
-      <ColumnarGrid
+      <Grid
+        alignItems="flex-start"
         gridTemplateColumns={columns ? getGridTemplateColumns(columns) : undefined}
-        columnGap={4}
         rowGap={5}
+        xstyle={styles.columns}
       >
         {getChildren(children)}
-      </ColumnarGrid>
+      </Grid>
     )
   }, [children, collapsed, columns])
 
@@ -248,12 +230,15 @@ export function FormFieldSet(
       }
     >
       <FormNodeDivergenceDetail path={path} readOnly={readOnly}>
-        <Root
+        <VStack
+          as="fieldset"
           data-level={level}
-          {...restProps}
+          {...(restProps as ComponentProps<'fieldset'>)}
+          className={className}
+          style={style}
           onMouseEnter={onMouseEnter}
           onMouseLeave={onMouseLeave}
-          gap={2}
+          xstyle={styles.root}
         >
           <FormFieldBaseHeader
             __internal_comments={comments}
@@ -265,8 +250,9 @@ export function FormFieldSet(
             inputId={inputId}
             content={
               <VStack gap={3}>
-                <HeaderRow
+                <Flex
                   alignItems="center"
+                  xstyle={styles.headerRow}
                   style={
                     comparesWithBaseVariant && Array.isArray(path)
                       ? {anchorName: pathToAnchorIdent('label', path)}
@@ -289,20 +275,20 @@ export function FormFieldSet(
                     </Box>
                   )}
                   {isArraySchemaType(schemaType) && Array.isArray(path) && (
-                    <HeaderRowItem marginLeft={2}>
+                    <Box marginLeft={2} xstyle={styles.headerRowItem}>
                       <FormNodeDivergenceCollectionIndicator path={path} />
-                    </HeaderRowItem>
+                    </Box>
                   )}
                   {hasValidationMarkers && (
-                    <HeaderRowItem marginLeft={2}>
+                    <Box marginLeft={2} xstyle={styles.headerRowItem}>
                       <FormFieldValidationStatus
                         fontSize={1}
                         placement="top"
                         validation={validation}
                       />
-                    </HeaderRowItem>
+                    </Box>
                   )}
-                </HeaderRow>
+                </Flex>
 
                 {deprecated && (
                   <TextWithTone data-testid={`deprecated-message-${title}`} tone="caution" size={1}>
@@ -324,9 +310,12 @@ export function FormFieldSet(
               </VStack>
             }
           />
-          <Content
-            $borderLeft={level > 0}
-            $focused={Boolean(focused)}
+          <Box
+            xstyle={[
+              styles.content,
+              level > 0 && styles.borderLeft,
+              level > 0 && focused && styles.borderLeftFocused,
+            ]}
             hidden={collapsed}
             paddingLeft={level === 0 ? 0 : 3}
             onFocus={typeof tabIndex === 'number' && tabIndex > -1 ? handleFocus : undefined}
@@ -334,8 +323,8 @@ export function FormFieldSet(
             tabIndex={tabIndex}
           >
             {!collapsed && content}
-          </Content>
-        </Root>
+          </Box>
+        </VStack>
       </FormNodeDivergenceDetail>
     </FormRow>
   )

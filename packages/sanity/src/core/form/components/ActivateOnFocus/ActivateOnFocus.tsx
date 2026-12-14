@@ -1,14 +1,10 @@
+import * as stylex from '@stylexjs/stylex'
 import {type KeyboardEvent, type ReactNode, useCallback, useMemo, useState} from 'react'
-// This is transitional in order to track usage of the ActivateOnFocusPart part from within the form-builder package
-import {Text} from 'ui5'
 
+import {Card, Flex, Text} from '../../../../kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
-import {
-  CardContainer,
-  ContentContainer,
-  FlexContainer,
-  OverlayContainer,
-} from './ActivateOnFocus.styles'
+import {activateOnFocusStyles as styles} from './ActivateOnFocus.styles'
+import {overlayMarker} from './ActivateOnFocus.stylex'
 
 const isTouchDevice = () =>
   (typeof window !== 'undefined' && 'ontouchstart' in window) ||
@@ -94,7 +90,8 @@ export function ActivateOnFocus(props: ActivateOnFocusProps) {
   }, [focused, message, t])
 
   return (
-    <OverlayContainer
+    <div
+      {...stylex.props(styles.overlayContainer)}
       onBlur={handleBlur}
       onClick={handleClick}
       onFocus={handleOnFocus}
@@ -102,22 +99,25 @@ export function ActivateOnFocus(props: ActivateOnFocusProps) {
       onDragEnter={handleDragEnter}
     >
       {isOverlayActive && (
-        <FlexContainer
+        <Flex
+          className={stylex.props(overlayMarker).className}
           data-testid="activate-overlay"
           tabIndex={0}
           alignItems="center"
           justifyContent="center"
+          xstyle={styles.flexContainer}
         >
-          <CardContainer
+          <Card
             // Almost all input elements have radius=1, and this component is
             // typically used for overlaying input elements.
             // @todo Consider making `radius` a component property of `ActivateOnFocus`.
             radius={2}
+            xstyle={styles.cardContainer}
           />
-          <ContentContainer>{msg}</ContentContainer>
-        </FlexContainer>
+          <div {...stylex.props(styles.contentContainer)}>{msg}</div>
+        </Flex>
       )}
       {children}
-    </OverlayContainer>
+    </div>
   )
 }
