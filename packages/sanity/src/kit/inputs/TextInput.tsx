@@ -183,11 +183,18 @@ export function TextInput(props: TextInputProps) {
     radiusStyles(radius),
     fontSizeStyles(fontSize),
     gapStyles(gap),
+    prefix ? styles.fieldAfterPrefix : null,
+    suffix ? styles.fieldBeforeSuffix : null,
   ])
+  const affixRadius = radiusStyles(radius)
 
   return (
     <div {...sx([styles.root, xstyle])} data-ui="TextInput">
-      {prefix ? <span {...sx(styles.affix)}>{prefix}</span> : null}
+      {prefix ? (
+        <span {...sx([styles.affix, affixRadius, styles.prefix])}>
+          <span {...sx(styles.affixContent)}>{prefix}</span>
+        </span>
+      ) : null}
       <InputGroup {...fieldProps}>
         {icon ? <span {...sx(slotStyles)}>{renderIcon(icon)}</span> : null}
         <Input
@@ -209,7 +216,11 @@ export function TextInput(props: TextInputProps) {
           <span {...sx(slotStyles)}>{renderIcon(iconRight)}</span>
         ) : null}
       </InputGroup>
-      {suffix ? <span {...sx(styles.affix)}>{suffix}</span> : null}
+      {suffix ? (
+        <span {...sx([styles.affix, affixRadius, styles.suffix])}>
+          <span {...sx(styles.affixContent)}>{suffix}</span>
+        </span>
+      ) : null}
     </div>
   )
 }

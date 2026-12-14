@@ -3,13 +3,13 @@ import {MobileDeviceIcon} from '@sanity/icons/MobileDevice'
 import {PanelLeftIcon} from '@sanity/icons/PanelLeft'
 import {PanelRightIcon} from '@sanity/icons/PanelRight'
 import {RefreshIcon} from '@sanity/icons/Refresh'
-import {Card, Hotkeys, Switch} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useSelector} from '@xstate/react'
 import {type RefObject, useCallback, useMemo, ViewTransition} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box} from 'ui5'
 
 import {studioViewTransitionClass} from '../../core/viewTransitions/transitionTypes'
+import {Box, Card, Flex, Hotkeys, Switch, Text} from '../../kit'
 import {Button} from '../../ui-components/button/Button'
 import {Tooltip} from '../../ui-components/tooltip/Tooltip'
 import {presentationLocaleNamespace} from '../i18n'
@@ -20,6 +20,21 @@ import {type PreviewProps} from './Preview'
 import {PreviewLocationInput} from './PreviewLocationInput'
 import {resolvePreviewLocationRoute} from './resolvePreviewLocationRoute'
 import {SharePreviewMenu} from './SharePreviewMenu'
+
+const styles = stylex.create({
+  header: {width: '100%'},
+  headerRow: {minHeight: 0},
+  headerCard: {position: 'relative'},
+  overlayToggleAnchor: {flexShrink: 0},
+  overlayToggle: {
+    lineHeight: 0,
+    borderRadius: 999,
+    userSelect: 'none',
+  },
+  switchOffset: {margin: -4},
+  nowrap: {whiteSpace: 'nowrap'},
+  hotkeys: {marginTop: -4, marginBottom: -4},
+})
 
 /*
  * The toggle's tooltip is open while the iframe resizes, and has to be part of the transition to
@@ -109,7 +124,7 @@ const PreviewHeaderDefault = (props: Omit<PreviewHeaderProps, 'renderDefault'>) 
   const previewUrlBusy = useSelector(previewUrlRef, (state) => state.hasTag('busy'))
 
   return (
-    <Flex alignItems="center" gap={1} paddingX={1} style={{width: '100%'}}>
+    <Flex alignItems="center" gap={1} paddingX={1} xstyle={styles.header}>
       {toggleNavigator && (
         <Button
           aria-label={t('preview-frame.navigator.toggle-button.aria-label')}
@@ -132,7 +147,7 @@ const PreviewHeaderDefault = (props: Omit<PreviewHeaderProps, 'renderDefault'>) 
       <Tooltip
         animate
         content={
-          <Flex alignItems="center" style={{whiteSpace: 'nowrap'}}>
+          <Flex alignItems="center" xstyle={styles.nowrap}>
             <Box padding={1}>
               <Text size={1} as="div" trim={true}>
                 {t('preview-frame.overlay.toggle-button.tooltip', {
@@ -141,7 +156,7 @@ const PreviewHeaderDefault = (props: Omit<PreviewHeaderProps, 'renderDefault'>) 
               </Text>
             </Box>
             <Box paddingY={1}>
-              <Hotkeys keys={['Alt']} style={{marginTop: -4, marginBottom: -4}} />
+              <Hotkeys fontSize={0} keys={['Alt']} xstyle={styles.hotkeys} />
             </Box>
           </Flex>
         }
@@ -149,34 +164,32 @@ const PreviewHeaderDefault = (props: Omit<PreviewHeaderProps, 'renderDefault'>) 
         placement="bottom"
         portal
       >
-        <Card
-          as="label"
-          flex="none"
-          padding={3}
-          marginX={1}
-          style={{
-            lineHeight: 0,
-            borderRadius: 999,
-            userSelect: 'none',
-          }}
-          tone={overlaysEnabled ? 'transparent' : undefined}
-        >
-          <Flex alignItems="center" gap={3}>
-            <div style={{margin: -4}}>
-              <Switch
-                indeterminate={!isLoaded}
-                checked={overlaysEnabled}
-                onChange={toggleOverlay}
-                disabled={isLoading || overlaysConnection !== 'connected'}
-              />
-            </div>
-            <Box>
-              <Text muted={!overlaysEnabled} size={1} weight="medium" as="div" trim={true}>
-                {t('preview-frame.overlay.toggle-button.text')}
-              </Text>
-            </Box>
-          </Flex>
-        </Card>
+        <div {...stylex.props(styles.overlayToggleAnchor)}>
+          <Card
+            as="label"
+            flex="none"
+            padding={3}
+            marginX={1}
+            xstyle={styles.overlayToggle}
+            tone={overlaysEnabled ? 'transparent' : undefined}
+          >
+            <Flex alignItems="center" gap={3}>
+              <div {...stylex.props(styles.switchOffset)}>
+                <Switch
+                  indeterminate={!isLoaded}
+                  checked={overlaysEnabled}
+                  onChange={toggleOverlay}
+                  disabled={isLoading || overlaysConnection !== 'connected'}
+                />
+              </div>
+              <Box>
+                <Text muted={!overlaysEnabled} size={1} weight="medium" as="div" trim={true}>
+                  {t('preview-frame.overlay.toggle-button.text')}
+                </Text>
+              </Box>
+            </Flex>
+          </Card>
+        </div>
       </Tooltip>
 
       <Box flexBasis="0%" flexGrow={1}>
@@ -311,8 +324,8 @@ export function PreviewHeader(
   )
 
   return (
-    <Card flex="none" padding={2} borderBottom style={{position: 'relative'}}>
-      <Flex alignItems="center" style={{minHeight: 0}}>
+    <Card flex="none" padding={2} borderBottom xstyle={styles.headerCard}>
+      <Flex alignItems="center" xstyle={styles.headerRow}>
         {header}
       </Flex>
     </Card>

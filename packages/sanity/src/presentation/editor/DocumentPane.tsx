@@ -1,12 +1,11 @@
 import {studioPath} from '@sanity/client/csm'
-import {Card} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {type ErrorInfo, Suspense, useCallback, useEffect, useMemo, useState} from 'react'
 import {type Path} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Code, VStack, Eyebrow} from 'ui5'
 
 import {LoadingBlock} from '../../core/components/loadingBlock/LoadingBlock'
+import {Card, Code, Eyebrow, VStack} from '../../kit'
 import {decodeJsonParams} from '../../router/utils/jsonParamsEncoding'
 import {PaneLayout} from '../../structure/components/pane/PaneLayout'
 import {DocumentPane as StructureDocumentPane} from '../../structure/panes/document/DocumentPane'
@@ -102,7 +101,7 @@ export function DocumentPane(props: {
               <Eyebrow muted size={0} tone="critical" as="div" trim>
                 {t('presentation-error.label')}
               </Eyebrow>
-              <Code className={stylex.props(styles.wrappedCode).className} size={1} trim>
+              <Code xstyle={styles.wrappedCode} size={1} trim>
                 {errorParams.error.message}
               </Code>
             </VStack>
