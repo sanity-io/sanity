@@ -3,6 +3,8 @@ import userEvent from '@testing-library/user-event'
 import {describe, expect, test, vi} from 'vitest'
 
 import {Tooltip, TooltipDelayGroupProvider, TooltipGroup} from '..'
+import {installFakeMatchMedia} from '../../hooks/__tests__/fakeMatchMedia'
+import {_resetMediaIndexStore} from '../../hooks/useMediaIndex'
 import {LayerProvider, useLayer} from '../../layer'
 import {findOpen, isHidden, queryOpen} from './hiddenContent'
 
@@ -226,5 +228,22 @@ describe('TooltipGroup', () => {
     await user.hover(screen.getByRole('button', {name: 'reference'}))
     const tip = await findOpen('tip')
     expect(screen.getByTestId('host').contains(tip)).toBe(true)
+  })
+
+  test('holds no media query listener per closed tooltip', () => {
+    _resetMediaIndexStore()
+    const media = installFakeMatchMedia({width: 1024})
+    render(
+      <LayerProvider zOffset={1}>
+        {Array.from({length: 10}, (_, index) => (
+          <Tooltip content="Tip" key={index}>
+            <button type="button">reference {index}</button>
+          </Tooltip>
+        ))}
+      </LayerProvider>,
+    )
+
+    expect(screen.getAllByRole('button')).toHaveLength(10)
+    expect(media.listenerCount()).toBe(0)
   })
 })

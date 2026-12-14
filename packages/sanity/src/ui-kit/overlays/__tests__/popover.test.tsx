@@ -20,7 +20,7 @@ const open = queryOpen
 describe('Popover', () => {
   test('renders its content in a portal while open, and hidden once it has been open', async () => {
     const {rerender} = render(
-      <Popover content={<span data-testid="content" />} open={false}>
+      <Popover content={<span data-testid="content" />} open={false} portal>
         <button type="button">reference</button>
       </Popover>,
     )
@@ -29,7 +29,7 @@ describe('Popover', () => {
     expect(screen.getByRole('button', {name: 'reference'})).toBeTruthy()
 
     rerender(
-      <Popover content={<span data-testid="content" />} open>
+      <Popover content={<span data-testid="content" />} open portal>
         <button type="button">reference</button>
       </Popover>,
     )
@@ -41,7 +41,7 @@ describe('Popover', () => {
     )
 
     rerender(
-      <Popover content={<span data-testid="content" />} open={false}>
+      <Popover content={<span data-testid="content" />} open={false} portal>
         <button type="button">reference</button>
       </Popover>,
     )
@@ -361,18 +361,22 @@ describe('Popover', () => {
     await waitFor(() => expect(isHidden(screen.getByTestId('content'))).toBe(true))
   })
 
-  test('renders in place for `portal={false}`, and in a portal otherwise', () => {
+  test('renders in place unless `portal` is set, as `@sanity/ui` does', () => {
     render(
       <div data-testid="host">
+        <Popover content={<span data-testid="default" />} open>
+          <button type="button">in place by default</button>
+        </Popover>
         <Popover content={<span data-testid="inline" />} open portal={false}>
           <button type="button">in place</button>
         </Popover>
-        <Popover content={<span data-testid="portalled" />} open>
+        <Popover content={<span data-testid="portalled" />} open portal>
           <button type="button">portalled</button>
         </Popover>
       </div>,
     )
 
+    expect(screen.getByTestId('host').contains(screen.getByTestId('default'))).toBe(true)
     expect(screen.getByTestId('host').contains(screen.getByTestId('inline'))).toBe(true)
     expect(screen.getByTestId('host').contains(screen.getByTestId('portalled'))).toBe(false)
   })

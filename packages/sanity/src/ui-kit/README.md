@@ -114,7 +114,8 @@ carries a theme boundary of its own, `usePortalTheme()` in `theme/portalTheme.ts
 `data-tone` and the whole contract above (the tone's variables, the scheme's focus ring, shadows,
 badges and avatars, `color-scheme`), resolved from the `scheme` and `tone` props or from the
 `Card` or `KitProvider` the popup is declared in. `portal={false}` renders a popup in place instead
-of in a portal.
+of in a portal. A `Popover` renders in place unless `portal` is set, as in `@sanity/ui`: `portal`
+(or a name) portals it. `Tooltip`, `Dialog`, `Menu` and `Autocomplete` portal by default.
 
 `--sui-*` variables (from `ui5/styles.css`) are not provided: port them to tokens.
 
