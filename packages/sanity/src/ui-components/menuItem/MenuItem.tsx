@@ -48,7 +48,6 @@ const styles = stylex.create({
   },
   disabled: {
     cursor: 'default',
-    pointerEvents: 'none',
   },
   content: {
     alignItems: 'center',
@@ -117,6 +116,10 @@ const styles = stylex.create({
     marginBlock: '-4px',
   },
 })
+
+function preventDefault(event: {preventDefault: () => void}) {
+  event.preventDefault()
+}
 
 /** @internal */
 export type MenuItemOwnProps = {
@@ -304,6 +307,7 @@ export function MenuItem<E extends ElementType = 'button'>({
       tabIndex={-1}
       type={Element === 'button' ? 'button' : undefined}
       {...rest}
+      onClick={disabled ? preventDefault : (rest as {onClick?: () => void}).onClick}
       className={[rowClassName, className].filter(Boolean).join(' ')}
       ref={ref}
       style={{

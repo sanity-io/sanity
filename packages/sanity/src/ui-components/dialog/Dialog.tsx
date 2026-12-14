@@ -123,7 +123,7 @@ export function Dialog({
   const isTopLayer = useIsTopLayer()
 
   useGlobalKeyDown((event) => {
-    if (event.key === 'Escape' && isTopLayer && !event.defaultPrevented) onClose?.()
+    if (event.key === 'Escape' && isTopLayer) onClose?.()
   })
 
   const activate = useEffectEvent(() => onActivate?.())
