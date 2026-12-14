@@ -17,7 +17,9 @@ const styles = stylex.create({
     justifyContent: 'center',
     gap: '0.75rem',
     padding: '2rem',
-    borderLeft: '1px solid var(--card-border-color)',
+    borderLeftWidth: 1,
+    borderLeftStyle: 'solid',
+    borderLeftColor: 'var(--card-border-color)',
     textAlign: 'center',
   },
   icon: {

@@ -70,7 +70,7 @@ const styles = stylex.create({
   },
   scrollerGradient: {
     '::after': {
-      background: 'linear-gradient(to right, transparent, var(--card-bg-color))',
+      backgroundImage: 'linear-gradient(to right, transparent, var(--card-bg-color))',
       bottom: 0,
       content: '""',
       display: 'block',

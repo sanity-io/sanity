@@ -58,7 +58,7 @@ const styles = stylex.create({
   },
   button: {
     'appearance': 'none',
-    'border': 0,
+    'borderWidth': 0,
     'outline': 0,
     'display': 'block',
     'padding': 0,
@@ -70,7 +70,7 @@ const styles = stylex.create({
     'width': 'calc(1rem - 1px)',
     'transition': 'opacity 250ms',
     ':focus': {
-      border: 0,
+      borderWidth: 0,
       outline: 0,
     },
   },

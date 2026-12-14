@@ -62,7 +62,7 @@ const styles = stylex.create({
       position: 'absolute',
     },
     'alignItems': 'center',
-    'background': 'transparent',
+    'backgroundColor': 'transparent',
     'borderRadius': '50%',
     'borderWidth': 0,
     'color': 'inherit',

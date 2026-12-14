@@ -35,7 +35,7 @@ const styles = stylex.create({
       position: 'sticky',
       top: 0,
       zIndex: 1,
-      background: `linear-gradient(to top, transparent, var(--menu-fade-color, var(--sanity-color-surface-default-bg)))`,
+      backgroundImage: `linear-gradient(to top, transparent, var(--menu-fade-color, var(--sanity-color-surface-default-bg)))`,
     },
     '::after': {
       content: '""',
@@ -48,7 +48,7 @@ const styles = stylex.create({
       position: 'sticky',
       bottom: 0,
       zIndex: 1,
-      background: `linear-gradient(to bottom, transparent, var(--menu-fade-color, var(--sanity-color-surface-default-bg)))`,
+      backgroundImage: `linear-gradient(to bottom, transparent, var(--menu-fade-color, var(--sanity-color-surface-default-bg)))`,
     },
   },
 })

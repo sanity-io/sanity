@@ -2,7 +2,9 @@ import * as stylex from '@stylexjs/stylex'
 
 const styles = stylex.create({
   divider: {
-    borderRight: '1px solid var(--card-border-color)',
+    borderRightWidth: 1,
+    borderRightStyle: 'solid',
+    borderRightColor: 'var(--card-border-color)',
     height: 'auto',
   },
   hidden: {

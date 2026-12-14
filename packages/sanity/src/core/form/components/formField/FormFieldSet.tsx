@@ -113,7 +113,9 @@ const styles = stylex.create({
     },
   },
   contentNested: {
-    borderLeft: '1px solid var(--card-border-color)',
+    borderLeftWidth: 1,
+    borderLeftStyle: 'solid',
+    borderLeftColor: 'var(--card-border-color)',
     paddingLeft: primitives['--sanity-space-3'],
     boxShadow: {
       'default': 'inset 0 0 0 transparent',

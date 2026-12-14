@@ -57,7 +57,8 @@ const styles = stylex.create({
   },
   input: {
     appearance: 'none',
-    background: 'none',
+    backgroundColor: 'transparent',
+    backgroundImage: 'none',
     borderRadius: 0,
     borderWidth: 0,
     boxSizing: 'border-box',

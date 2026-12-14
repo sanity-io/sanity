@@ -29,7 +29,8 @@ interface DetailsProps extends DetailsMarginProps {
 const styles = stylex.create({
   headerButton: {
     appearance: 'none',
-    background: 'none',
+    backgroundColor: 'transparent',
+    backgroundImage: 'none',
     borderWidth: 0,
     cursor: 'default',
     display: 'block',

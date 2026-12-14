@@ -94,7 +94,8 @@ const styles = stylex.create({
   },
   seriesButton: {
     alignItems: 'center',
-    background: 'none',
+    backgroundColor: 'transparent',
+    backgroundImage: 'none',
     borderWidth: 0,
     color: 'inherit',
     cursor: 'pointer',
