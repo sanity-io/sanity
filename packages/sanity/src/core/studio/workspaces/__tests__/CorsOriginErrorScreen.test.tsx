@@ -1,31 +1,32 @@
 import {render, screen, within} from '@testing-library/react'
 import {describe, expect, it} from 'vitest'
 
-import {KitRoot} from '../../../../kit'
+import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {CorsOriginErrorScreen} from '../CorsOriginErrorScreen'
 
 const CORS_DOCS_URL = 'https://www.sanity.io/docs/cors'
 const STUDIO_REGISTRATION_DOCS_URL = 'https://www.sanity.io/docs/dashboard/dashboard-configure'
 
-function renderScreen(
+async function renderScreen(
   props: Partial<Parameters<typeof CorsOriginErrorScreen>[0]> &
     Pick<Parameters<typeof CorsOriginErrorScreen>[0], 'origin'>,
 ) {
+  const TestProvider = await createTestProvider()
   return render(
-    <KitRoot scheme="light">
+    <TestProvider>
       <CorsOriginErrorScreen
         isStaging={false}
         primaryProjectId="abc123"
         projectId="abc123"
         {...props}
       />
-    </KitRoot>,
+    </TestProvider>,
   )
 }
 
 describe('CorsOriginErrorScreen', () => {
-  it('links Studio registration docs next to CORS docs on the connect screen', () => {
-    renderScreen({origin: 'https://studio.example.com'})
+  it('links Studio registration docs next to CORS docs on the connect screen', async () => {
+    await renderScreen({origin: 'https://studio.example.com'})
 
     const screenRoot = screen.getByTestId('studio-error-screen')
     expect(screenRoot).toHaveAttribute('data-error', 'CORS origin error')
@@ -45,8 +46,8 @@ describe('CorsOriginErrorScreen', () => {
     expect(screen.queryByText('Need help with CORS?')).not.toBeInTheDocument()
   })
 
-  it('still offers both docs links when the origin cannot be registered', () => {
-    renderScreen({origin: 'http://localhost:3333'})
+  it('still offers both docs links when the origin cannot be registered', async () => {
+    await renderScreen({origin: 'http://localhost:3333'})
 
     expect(screen.queryByRole('link', {name: 'Register Studio'})).not.toBeInTheDocument()
     expect(screen.getByRole('link', {name: 'Add CORS origin'})).toBeInTheDocument()
@@ -57,8 +58,8 @@ describe('CorsOriginErrorScreen', () => {
     expect(screen.getByTestId('cors-docs-link')).toHaveAttribute('href', CORS_DOCS_URL)
   })
 
-  it('keeps CORS-only help on the credentials-disabled screen', () => {
-    renderScreen({
+  it('keeps CORS-only help on the credentials-disabled screen', async () => {
+    await renderScreen({
       allowed: true,
       origin: 'https://studio.example.com',
       withCredentials: false,
