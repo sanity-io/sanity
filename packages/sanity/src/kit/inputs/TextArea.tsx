@@ -6,7 +6,7 @@ import {type ComponentPropsWithRef, useMemo, useRef} from 'react'
 import {mergeRefs, useCustomValidity} from '../interactive/helpers'
 import {
   fontSizeStyles,
-  paddingStyles,
+  fieldPaddingStyles,
   type Radius,
   radiusStyles,
   type Responsive,
@@ -131,7 +131,7 @@ export function TextArea(props: TextAreaProps) {
           disabled && styles.disabled,
           invalid && styles.invalid,
           WEIGHT_STYLES[weight],
-          paddingStyles(padding),
+          fieldPaddingStyles(padding, fontSize),
           radiusStyles(radius),
           fontSizeStyles(fontSize),
           xstyle,

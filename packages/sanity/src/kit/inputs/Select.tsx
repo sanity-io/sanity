@@ -30,7 +30,7 @@ import {emitChange, mergeRefs, stateStyles, useCustomValidity} from '../interact
 import {
   fontSizeStyles,
   gapStyles,
-  paddingStyles,
+  fieldPaddingStyles,
   type Radius,
   radiusStyles,
   type Responsive,
@@ -342,7 +342,7 @@ export function Select(props: SelectProps) {
       state.disabled && styles.triggerDisabled,
       state.readOnly && styles.triggerReadOnly,
       invalid && styles.triggerInvalid,
-      paddingStyles(padding),
+      fieldPaddingStyles(padding, fontSize),
       radiusStyles(radius),
       fontSizeStyles(fontSize),
       gapStyles(gap),

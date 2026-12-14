@@ -1,6 +1,13 @@
+import * as stylex from '@stylexjs/stylex'
+
 import {layoutStyles, type Radius} from '../primitives/layout'
 import {channels} from '../primitives/layout.styles'
-import {addChannel, type Responsive, type StyleXArg} from '../primitives/responsive'
+import {
+  addChannel,
+  isResponsiveArray,
+  type Responsive,
+  type StyleXArg,
+} from '../primitives/responsive'
 import {primitiveTokens} from '../primitives/tokens'
 import {sizeStyles} from '../primitives/typography'
 
@@ -12,6 +19,44 @@ export type {Radius, Responsive}
  */
 export function paddingStyles(value: Responsive<number> | undefined): StyleXArg[] {
   return layoutStyles({padding: value})
+}
+
+const fieldPadding = stylex.create({
+  trimmed: (top: string, right: string, bottom: string, left: string) => ({
+    paddingBottom: bottom,
+    paddingLeft: left,
+    paddingRight: right,
+    paddingTop: top,
+  }),
+})
+
+/**
+ * The padding of a text field, as v4 has it: the text's ascender and descender come off the top
+ * and bottom padding, and the field's own border comes off all four, because v4 draws its border
+ * inset, so a field is as high as v4's (`padding={3}` and `fontSize={2}` make 35px, not 49px). A
+ * responsive `padding` or `fontSize`, and a step the theme has no tokens for, take the plain
+ * `padding`.
+ */
+export function fieldPaddingStyles(
+  padding: Responsive<number> | undefined,
+  fontSize: Responsive<number> | undefined,
+): StyleXArg[] {
+  if (padding === undefined || isResponsiveArray(padding)) return paddingStyles(padding)
+  const size = fontSize === undefined || isResponsiveArray(fontSize) ? undefined : fontSize
+  const space = primitiveTokens[`--sanity-space-${padding}`]
+  const ascender = primitiveTokens[`--sanity-font-text-${size}-ascender`]
+  const descender = primitiveTokens[`--sanity-font-text-${size}-descender`]
+  const border = primitiveTokens['--sanity-size-border-width']
+  if (!space || !ascender || !descender || !border) return paddingStyles(padding)
+  const inline = `calc(${space} - ${border})`
+  return [
+    fieldPadding.trimmed(
+      `calc(${space} - ${ascender} - ${border})`,
+      inline,
+      `calc(${space} - ${descender} - ${border})`,
+      inline,
+    ),
+  ]
 }
 
 /** The `gap` style(s) of a v4 `gap` prop. */
