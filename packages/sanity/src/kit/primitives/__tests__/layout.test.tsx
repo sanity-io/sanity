@@ -133,9 +133,11 @@ describe('Flex, Stack, Grid, Inline, VStack, HStack and Container', () => {
   test('Box, Flex, Grid, VStack and HStack may shrink below their content, as in ui5', () => {
     const minSize = classesOf(baseStyles.minSize)
     expect(minSize).toHaveLength(2)
-    for (const element of [<Box />, <Flex />, <Grid />, <VStack />, <HStack />]) {
-      expect(Array.from(firstElement(element).classList)).toEqual(expect.arrayContaining(minSize))
-    }
+    expect(Array.from(firstElement(<Box />).classList)).toEqual(expect.arrayContaining(minSize))
+    expect(Array.from(firstElement(<Flex />).classList)).toEqual(expect.arrayContaining(minSize))
+    expect(Array.from(firstElement(<Grid />).classList)).toEqual(expect.arrayContaining(minSize))
+    expect(Array.from(firstElement(<VStack />).classList)).toEqual(expect.arrayContaining(minSize))
+    expect(Array.from(firstElement(<HStack />).classList)).toEqual(expect.arrayContaining(minSize))
     expect(Array.from(firstElement(<Stack />).classList)).not.toContain(minSize[0])
   })
 

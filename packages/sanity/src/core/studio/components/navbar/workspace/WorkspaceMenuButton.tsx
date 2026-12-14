@@ -3,7 +3,6 @@ import {useCallback, useMemo, useState} from 'react'
 import {useObservablePromise} from 'react-rx'
 import {take} from 'rxjs/operators'
 
-// oxlint-disable-next-line no-restricted-imports
 import {Box, Button as UIButton, Flex, MenuDivider, Text, VStack} from '../../../../../kit'
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuButton, type MenuButtonProps} from '../../../../../ui-components/menuButton/MenuButton'
