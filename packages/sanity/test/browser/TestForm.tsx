@@ -31,7 +31,7 @@ import {useGlobalCopyPasteElementHandler} from '../../src/core/hooks/useGlobalCo
 import {useCopyPaste} from '../../src/core/studio/copyPaste/CopyPasteProvider'
 import {EMPTY_ARRAY} from '../../src/core/util/empty'
 import {validateDocument} from '../../src/core/validation'
-import {Box, BoundaryElementProvider, PortalProvider} from '../../src/kit'
+import {Box, BoundaryElementProvider, PortalProvider, usePortal} from '../../src/kit'
 import {sx} from '../../src/kit/sx'
 import {createMockSanityClient} from './createMockSanityClient'
 import {setValidationPending} from './validationPending'
@@ -89,8 +89,10 @@ export function TestForm(props: TestFormProps) {
   const [collapsedPaths, onSetCollapsedPath] = useState<StateTree<boolean>>()
   const [collapsedFieldSets, onSetCollapsedFieldSets] = useState<StateTree<boolean>>()
   const [documentScrollElement, setDocumentScrollElement] = useState<HTMLDivElement | null>(null)
-  // Where popovers and dialogs portal to, like the document pane's portal. It sits in the body
-  // so a fullscreen editor (an absolutely positioned layer in it) fills the page.
+  // Where popovers and dialogs portal to, like the document pane's portal, unless a surrounding
+  // harness provides one. It sits in the body so a fullscreen editor (an absolutely positioned
+  // layer in it) fills the page.
+  const parentPortal = usePortal()
   const [portalElement] = useState(() => {
     const element = window.document.createElement('div')
     element.dataset.testid = 'document-panel-portal'
@@ -369,7 +371,10 @@ export function TestForm(props: TestFormProps) {
   )
   return (
     <div ref={setWrapperElement}>
-      <PortalProvider element={portalElement}>
+      <PortalProvider
+        element={parentPortal.element ?? portalElement}
+        __unstable_elements={parentPortal.elements}
+      >
         <BoundaryElementProvider element={documentScrollElement}>
           <VirtualizerScrollInstanceProvider
             scrollElement={documentScrollElement}

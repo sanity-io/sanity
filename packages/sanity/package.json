@@ -41,6 +41,7 @@
     "./lib/bundle.css",
     "./lib/cli.js",
     "./lib/index.js",
+    "./lib/media-library-island-runtime.js",
     "./lib/media-library.js",
     "./lib/presentation.js",
     "./lib/structure.js"
