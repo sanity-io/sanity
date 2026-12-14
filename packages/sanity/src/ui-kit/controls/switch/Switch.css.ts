@@ -49,7 +49,7 @@ export const switchRepresentation = css({
       '0 0 0 1px var(--card-bg-color), 0 0 0 calc(1px + {sizes.focus-ring.width}) {colors.focus-ring}',
   },
   'input:checked + &': {
-    '--switch-bg-color': '{colors.solid.primary.enabled.bg}',
+    '--switch-bg-color': '{colors.input.default.enabled.fg}',
     '--switch-fg-color': '{colors.input.default.enabled.bg}',
   },
   '@media (hover: hover)': {
@@ -58,12 +58,16 @@ export const switchRepresentation = css({
       '--switch-fg-color': '{colors.input.default.hovered.bg}',
     },
     'input:not(:disabled):checked:hover + &': {
-      '--switch-bg-color': '{colors.solid.primary.hovered.bg}',
+      '--switch-bg-color': '{colors.input.default.enabled.fg}',
       '--switch-fg-color': '{colors.input.default.enabled.bg}',
     },
   },
   'input[data-read-only]:disabled + &': {
     '--switch-bg-color': '{colors.input.default.read-only.border}',
+    '--switch-fg-color': '{colors.input.default.read-only.bg}',
+  },
+  'input[data-read-only]:disabled:checked + &': {
+    '--switch-bg-color': '{colors.input.default.read-only.fg}',
     '--switch-fg-color': '{colors.input.default.read-only.bg}',
   },
   'input:not([data-read-only]):disabled + &&': {

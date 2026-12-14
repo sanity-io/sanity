@@ -4,7 +4,8 @@ export const radioRoot = css({display: 'inline-block', position: 'relative'})
 
 /**
  * The invisible native input, laid over the circle. The circle is the `span` after it and its
- * `::after` is the mark, colored from the input's state. The state rules exclude each other
+ * `::after` is the mark, colored from the input's state: the input's text color, as in v4, and
+ * checking does not fill the circle. The state rules exclude each other
  * (`:not([data-read-only]):not(:disabled)` on the enabled ones), so no rule has to outweigh another
  * by specificity.
  */
@@ -33,7 +34,7 @@ export const radioInput = css({
     width: '{sizes.size.radio}',
   },
   '& + span::after': {
-    backgroundColor: '{colors.solid.primary.enabled.fg}',
+    backgroundColor: '{colors.input.default.enabled.fg}',
     borderRadius: '9999px',
     content: '""',
     height: '{sizes.size.radio-mark}',
@@ -42,10 +43,6 @@ export const radioInput = css({
     position: 'absolute',
     top: 'calc(({sizes.size.radio} - {sizes.size.radio-mark}) / 2)',
     width: '{sizes.size.radio-mark}',
-  },
-  '&:checked:not([data-read-only]):not(:disabled) + span': {
-    backgroundColor: '{colors.solid.primary.enabled.bg}',
-    boxShadow: 'inset 0 0 0 {sizes.size.border-width} {colors.solid.primary.enabled.border}',
   },
   '&:checked + span::after': {opacity: 1},
 
@@ -65,21 +62,21 @@ export const radioInput = css({
     boxShadow:
       'inset 0 0 0 {sizes.focus-ring.width} {colors.focus-ring}, inset 0 0 0 {sizes.size.border-width} {colors.input.default.enabled.border}',
   },
-  '&:not(:disabled):not([data-read-only]):focus-visible:checked + span': {
+  '&[data-error]:not(:disabled):not([data-read-only]):focus-visible:checked + span': {
     boxShadow:
       '0 0 0 1px var(--card-bg-color), 0 0 0 calc(1px + {sizes.focus-ring.width}) {colors.focus-ring}',
   },
 
   '&[data-read-only] + span': {
     backgroundColor: '{colors.input.default.read-only.bg}',
-    boxShadow: 'inset 0 0 0 {sizes.size.border-width} {colors.input.default.read-only.border}',
+    boxShadow: '0 0 0 {sizes.size.border-width} {colors.input.default.read-only.border}',
   },
-  '&[data-read-only] + span::after': {backgroundColor: '{colors.input.default.read-only.fg}'},
+  '&[data-read-only] + span::after': {backgroundColor: '{colors.input.default.read-only.border}'},
   '&:disabled:not([data-read-only]) + span': {
     backgroundColor: '{colors.input.default.disabled.bg}',
-    boxShadow: 'inset 0 0 0 {sizes.size.border-width} {colors.input.default.disabled.border}',
+    boxShadow: '0 0 0 {sizes.size.border-width} {colors.input.default.disabled.border}',
   },
   '&:disabled:not([data-read-only]) + span::after': {
-    backgroundColor: '{colors.input.default.disabled.fg}',
+    backgroundColor: '{colors.input.default.disabled.border}',
   },
 })

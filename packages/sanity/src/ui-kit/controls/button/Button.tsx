@@ -51,7 +51,11 @@ export interface ButtonOwnProps {
   /** Shows a spinner over the button and disables it */
   loading?: boolean
   selected?: boolean
-  /** The `ui5` spelling of `selected`; also sets `aria-pressed` */
+  /**
+   * The `ui5` prop: sets `aria-pressed` and nothing else. `@sanity/ui` v4's `Button` has no pressed
+   * look, it styles `selected` only, so a pressed button is drawn like any other until it is
+   * `selected`.
+   */
   pressed?: boolean
   gap?: ControlScale
   muted?: boolean
@@ -156,7 +160,6 @@ export function Button<E extends ElementType = 'button'>(props: ButtonProps<E>) 
   // Only a `button` is disabled by the attribute: any other element keeps its click handler and
   // its default action (an anchor navigates, on click and on Enter) unless they are blocked here
   const isBlocked = isDisabled && Component !== 'button'
-  const isSelected = selected ?? pressed
   const startIcon = icon ?? iconStart
   const endIcon = iconRight ?? iconEnd
 
@@ -205,7 +208,7 @@ export function Button<E extends ElementType = 'button'>(props: ButtonProps<E>) 
       )}
       style={rootProps.style}
       data-disabled={isDisabled}
-      data-selected={isSelected ? '' : undefined}
+      data-selected={selected ? '' : undefined}
       disabled={typeof Component === 'string' && Component !== 'button' ? undefined : isDisabled}
       type={Component === 'button' ? (type ?? 'button') : type}
     >

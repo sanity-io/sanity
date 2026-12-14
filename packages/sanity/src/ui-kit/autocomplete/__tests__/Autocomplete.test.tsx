@@ -198,6 +198,49 @@ describe('Autocomplete', () => {
     expect(screen.getByRole('combobox')).toHaveValue('CHERRY')
   })
 
+  it('lets the user clear and retype the text of a controlled value, as v4 does', async () => {
+    const user = userEvent.setup()
+    const onChange = vi.fn()
+    const onQueryChange = vi.fn()
+    render(
+      <>
+        <Autocomplete
+          id="fruit"
+          onChange={onChange}
+          onQueryChange={onQueryChange}
+          options={OPTIONS}
+          value="apple"
+        />
+        <button type="button">Elsewhere</button>
+      </>,
+    )
+    const input = screen.getByRole('combobox')
+    expect(input).toHaveValue('apple')
+
+    await user.clear(input)
+    expect(input).toHaveValue('')
+    expect(onQueryChange).toHaveBeenLastCalledWith('')
+    expect(onChange).not.toHaveBeenCalled()
+
+    await user.type(input, 'ban')
+    expect(input).toHaveValue('ban')
+    expect(onQueryChange).toHaveBeenLastCalledWith('ban')
+
+    await user.click(screen.getByText('Elsewhere'))
+    expect(input).toHaveValue('apple')
+    expect(onQueryChange).toHaveBeenLastCalledWith(null)
+    expect(onChange).not.toHaveBeenCalled()
+  })
+
+  it('types over a selected text of a controlled value', async () => {
+    const user = userEvent.setup()
+    render(<Autocomplete id="fruit" onChange={() => {}} options={OPTIONS} value="apple" />)
+    const input = screen.getByRole('combobox')
+    await user.click(input)
+    await user.keyboard('{Control>}a{/Control}ban')
+    expect(input).toHaveValue('ban')
+  })
+
   it('opens on focus with `openOnFocus`, and with the open button', async () => {
     const user = userEvent.setup()
     const onOpenClick = vi.fn()

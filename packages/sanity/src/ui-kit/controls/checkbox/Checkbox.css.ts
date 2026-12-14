@@ -4,7 +4,8 @@ export const checkboxRoot = css({display: 'inline-block', position: 'relative'})
 
 /**
  * The invisible native input, laid over the box. The box is the `span` after it, colored from the
- * input's state: unchecked, checked (the solid primary colors), invalid, read-only and disabled.
+ * input's state: unchecked, checked (the input's text color as the fill, as v4's), invalid,
+ * read-only and disabled. The mark of an unchecked box takes the color of the text around it.
  * The state rules exclude each other (`:not([data-read-only]):not(:disabled)` on the enabled ones),
  * so no rule has to outweigh another by specificity.
  */
@@ -25,7 +26,6 @@ export const checkboxInput = css({
     borderRadius: '{radii.2}',
     boxShadow: 'inset 0 0 0 {sizes.size.border-width} {colors.input.default.enabled.border}',
     boxSizing: 'border-box',
-    color: '{colors.input.default.enabled.fg}',
     display: 'block',
     height: '{sizes.size.checkbox}',
     lineHeight: 1,
@@ -47,9 +47,9 @@ export const checkboxInput = css({
   '&:indeterminate + span > svg:last-child': {opacity: 1},
 
   '&:checked:not([data-read-only]):not(:disabled) + span': {
-    backgroundColor: '{colors.solid.primary.enabled.bg}',
-    boxShadow: 'inset 0 0 0 {sizes.size.border-width} {colors.solid.primary.enabled.border}',
-    color: '{colors.solid.primary.enabled.fg}',
+    backgroundColor: '{colors.input.default.enabled.fg}',
+    boxShadow: 'inset 0 0 0 {sizes.size.border-width} {colors.input.default.enabled.fg}',
+    color: '{colors.input.default.enabled.bg}',
   },
   '&[data-error]:not([data-read-only]):not(:disabled) + span': {
     backgroundColor: '{colors.input.invalid.enabled.bg}',

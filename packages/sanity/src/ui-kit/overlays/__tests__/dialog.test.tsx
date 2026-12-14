@@ -233,4 +233,26 @@ describe('Dialog', () => {
     expect(screen.getByTestId('host').contains(dialog)).toBe(true)
     expect(dialog.dataset.scheme).toBe('dark')
   })
+
+  test('focuses its first control when it mounts, and does not take the focus from a field focused after', async () => {
+    const user = userEvent.setup()
+    render(
+      <Dialog header="Title" id="dialog" onClose={() => {}}>
+        <input aria-label="Field" />
+      </Dialog>,
+    )
+
+    expect(screen.getByRole('button', {name: 'Close dialog'})).toHaveFocus()
+
+    const field = screen.getByRole('textbox', {name: 'Field'})
+    await user.click(field)
+    await user.type(field, 'abc')
+    // Base UI moves the focus into a dialog on a later frame: it must find the field focused
+    await act(async () => {
+      await new Promise((resolve) => requestAnimationFrame(resolve))
+      await new Promise((resolve) => requestAnimationFrame(resolve))
+    })
+    expect(field).toHaveFocus()
+    expect(field).toHaveValue('abc')
+  })
 })

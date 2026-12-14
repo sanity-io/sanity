@@ -123,7 +123,7 @@ export const ButtonVariants: Story = {
             ))}
             <Button level="secondary" tone={tone} density="loose" text="loose" />
             <Button level="tertiary" tone={tone} text="Disabled" disabled />
-            <Button level="primary" tone={tone} text="Pressed" pressed />
+            <Button level="primary" tone={tone} text="Selected" selected />
             <Button level="secondary" tone={tone} text="Loading" loading />
           </Row>
         ))}
