@@ -19,6 +19,10 @@ const styles = stylex.create({
   tooltipWrapper: {
     display: 'inline-flex',
   },
+  // A button never shrinks below its label in a flex row, as the `@sanity/ui` button did
+  root: {
+    flexShrink: 0,
+  },
   fill: {
     width: '100%',
   },
@@ -151,6 +155,7 @@ export function Button({
     ''
 
   const xstyle = [
+    styles.root,
     themed && selectableStyle,
     themed && styles.themed,
     width === 'fill' && styles.fill,

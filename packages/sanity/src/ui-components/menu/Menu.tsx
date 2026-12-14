@@ -8,6 +8,7 @@ import {
   type PointerEvent,
   type RefAttributes,
   useEffect,
+  useEffectEvent,
   useRef,
 } from 'react'
 
@@ -20,6 +21,12 @@ import {
 } from '../_shared/menuDom'
 import {useClickOutsideEvent} from '../_shared/overlayEvents'
 import {spacePx} from '../_shared/space'
+
+/** Dispatched by a menu on itself when one of its rows is clicked, so the menus it sits in hear of it. */
+const ITEM_CLICK_EVENT = 'sanity-menu-item-click'
+
+/** How many frames a menu waits for its popover to show before it gives up taking the focus. */
+const MAX_FOCUS_FRAMES = 30
 
 const styles = stylex.create({
   root: {
@@ -85,11 +92,46 @@ export function Menu(props: MenuProps) {
 
   useEffect(() => {
     const menu = menuRef.current
-    if (!menu) return
+    if (!menu) return undefined
     const rows = menuRows(menu)
-    const row = shouldFocus === 'last' ? rows.at(-1) : shouldFocus === 'first' ? rows[0] : undefined
-    ;(row ?? menu).focus({preventScroll: true})
+    const target =
+      (shouldFocus === 'last' ? rows.at(-1) : shouldFocus === 'first' ? rows[0] : undefined) ?? menu
+
+    // The popover the menu sits in shows after the menu mounts, and its focus handling can pull the
+    // focus back to the element that opened it: keep taking the focus for a few frames, until it has
+    // stayed in the menu for one
+    let frame: number | undefined
+    let attempts = 0
+    let held = false
+    const focusTarget = () => {
+      if (menu.contains(document.activeElement)) {
+        if (held) return
+        held = true
+      } else {
+        held = false
+        target.focus({preventScroll: true})
+      }
+      if (attempts >= MAX_FOCUS_FRAMES) return
+      attempts += 1
+      frame = requestAnimationFrame(focusTarget)
+    }
+    focusTarget()
+
+    return () => {
+      if (frame !== undefined) cancelAnimationFrame(frame)
+    }
   }, [shouldFocus])
+
+  const handleSubmenuItemClick = useEffectEvent((event: Event) => {
+    if (event.target !== menuRef.current) onItemClick?.()
+  })
+  useEffect(() => {
+    const menu = menuRef.current
+    if (!menu) return undefined
+    const listener = (event: Event) => handleSubmenuItemClick(event)
+    menu.addEventListener(ITEM_CLICK_EVENT, listener)
+    return () => menu.removeEventListener(ITEM_CLICK_EVENT, listener)
+  }, [])
 
   useClickOutsideEvent(onClickOutside ?? false, () => [menuRef.current, originElement])
 
@@ -145,6 +187,9 @@ export function Menu(props: MenuProps) {
     const row = (event.target as Element).closest<HTMLElement>('[data-ui="MenuItem"]')
     if (!menu || !row || row.closest(MENU_SELECTOR) !== menu || isDisabledRow(row)) return
     onItemClick?.()
+    // Astryx layers stop a click from bubbling through React to what opened them, so the menus a
+    // submenu sits in hear of it through the DOM
+    menu.dispatchEvent(new CustomEvent(ITEM_CLICK_EVENT, {bubbles: true}))
   }
 
   return (
