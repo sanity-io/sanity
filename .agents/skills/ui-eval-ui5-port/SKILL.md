@@ -133,6 +133,8 @@ that package; never import `sanity` source paths from another package.
 - v5 `Box tone` paints ui5's surface; where the studio's own CSS relies on v4's painted surface (`--card-bg-color` on the element itself, muted surfaces), use `className={toneClassName(tone)}` instead.
 - `Layer` sets `position: relative` inline; a sticky layer needs `Box position="sticky"` with the layer's z-index (see `StickyLayer` in `structure/components/pane`).
 - `PressArea` can't render a `div`: non-interactive surfaces stay `Box`.
+- ui5's `Toaster` renders visible toasts in `section[aria-label="Notifications"]` and copies each title and description into a visually hidden announcer (`role="status"` / `role="alert"`). Page-wide toast text queries therefore find two elements. Scope them: `within(screen.getByRole('region', {name: 'Notifications'}))`. Never take `findAllBy…()[0]`, because the first match may be the announcer copy.
+- Link-like rows built on v4 `Card as={IntentLink}` move to `PreviewCard`, which takes link-component props; `SelectableCard` can't type the router props.
 
 ## Colours, spacing and type in `.css.ts`
 
