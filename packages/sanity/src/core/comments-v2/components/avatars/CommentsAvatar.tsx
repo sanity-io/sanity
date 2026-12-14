@@ -1,13 +1,9 @@
 import {type User} from '@sanity/types'
-import {Avatar, type AvatarProps} from '@sanity/ui'
+import {clsx} from 'clsx'
 import {useMemo} from 'react'
-import {styled} from 'styled-components'
 
-const StyledAvatar = styled(Avatar)`
-  svg > ellipse {
-    stroke: transparent;
-  }
-`
+import {StudioAvatar, type StudioAvatarProps} from '../../../components/userAvatar/StudioAvatar'
+import {commentsAvatar} from './CommentsAvatar.css'
 
 const SYMBOLS = /[^\p{Alpha}\p{White_Space}]/gu
 const WHITESPACE = /\p{White_Space}+/u
@@ -22,23 +18,24 @@ function nameToInitials(fullName: string) {
   return `${namesArray[0].charAt(0)}${namesArray[namesArray.length - 1].charAt(0)}`
 }
 
-interface CommentsAvatarProps extends AvatarProps {
+interface CommentsAvatarProps extends StudioAvatarProps {
   user: User | undefined | null
 }
 
 export function CommentsAvatar(props: CommentsAvatarProps) {
-  const {user: userProp, ...restProps} = props
+  const {user: userProp, className, ...restProps} = props
   const user = userProp as User
   const initials = useMemo(() => nameToInitials(user?.displayName || ''), [user?.displayName])
 
-  if (!user) return <StyledAvatar {...restProps} />
+  if (!user) return <StudioAvatar {...restProps} className={clsx(commentsAvatar, className)} />
 
   return (
-    <StyledAvatar
+    <StudioAvatar
       initials={initials}
       src={user?.imageUrl}
       title={user?.displayName}
       {...restProps}
+      className={clsx(commentsAvatar, className)}
     />
   )
 }

@@ -1,13 +1,12 @@
-// oxlint-disable-next-line no-restricted-imports
-import {Button as UIButton} from '@sanity/ui'
 import {useCallback, useEffect, useState} from 'react'
-import {Grid} from 'ui5'
+import {Grid, Text} from 'ui5'
 
+import {Button} from '../../../../ui-components/button/Button'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {COMMENT_REACTION_EMOJIS} from '../../constants'
 import {commentsLocaleNamespace} from '../../i18n'
 import {type CommentReactionOption} from '../../types'
-import {EmojiText} from './EmojiText.styled'
+import {emojiText, reactionButton} from './Reactions.css'
 
 interface CommentReactionsMenuProps {
   options: CommentReactionOption[]
@@ -72,21 +71,22 @@ export function CommentReactionsMenu(props: CommentReactionsMenuProps) {
         const emoji = COMMENT_REACTION_EMOJIS[o.shortName]
 
         return (
-          <UIButton
+          <Button
             key={o.shortName}
             aria-label={t('reactions.react-with-aria-label', {
               reactionName: o.title || o.shortName,
             })}
+            className={reactionButton}
             mode="bleed"
             onClick={handleOptionClick}
-            padding={2}
             role="menuitem"
             tabIndex={-1}
+            tooltipProps={null}
           >
-            <EmojiText align="center" size={2}>
+            <Text align="center" className={emojiText} size={2} as="div" trim={true}>
               {emoji}
-            </EmojiText>
-          </UIButton>
+            </Text>
+          </Button>
         )
       })}
     </Grid>

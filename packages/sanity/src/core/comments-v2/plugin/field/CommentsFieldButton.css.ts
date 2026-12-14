@@ -1,5 +1,7 @@
 import {css} from '#styled-system/css'
 
 export const contentStack = css({
-  width: '320px',
+  '&&': {
+    width: '320px',
+  },
 })

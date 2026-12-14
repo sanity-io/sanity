@@ -1,14 +1,14 @@
 import {AddCommentIcon} from '@sanity/icons/AddComment'
-import {useClickOutsideEvent} from '@sanity/ui'
 import {motion, type Variants} from 'motion/react'
 import {useRef} from 'react'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {useClickOutsideEvent} from '../../../../../ui-components/hooks/useClickOutsideEvent'
 import {Popover, type PopoverProps} from '../../../../../ui-components/popover/Popover'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {CommentDisabledIcon} from '../../../components/icons/CommentDisabledIcon'
 import {commentsLocaleNamespace} from '../../../i18n'
-import {motionPopover} from './FloatingButtonPopover.css'
+import {floatingButtonPopover} from './FloatingButtonPopover.css'
 
 const MotionPopover = motion.create(Popover)
 
@@ -52,7 +52,7 @@ export function FloatingButtonPopover(props: FloatingButtonPopoverProps) {
   return (
     <MotionPopover
       animate="visible"
-      className={motionPopover}
+      className={floatingButtonPopover}
       content={content}
       contentEditable={false}
       fallbackPlacements={POPOVER_FALLBACK_PLACEMENTS}
