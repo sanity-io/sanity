@@ -2,9 +2,10 @@ import {Dialog, DialogHeader} from '@astryxdesign/core/Dialog'
 import {Layout, LayoutContent, LayoutFooter} from '@astryxdesign/core/Layout'
 import {VStack} from '@astryxdesign/core/VStack'
 import {useEffect, useRef, useState} from 'react'
+import {createPortal} from 'react-dom'
 import {type DocumentActionModalDialogProps} from 'sanity'
 
-import {focusFirstDescendant, PortalProvider} from '../../../../../core/astryx'
+import {focusFirstDescendant, PortalProvider, usePortal} from '../../../../../core/astryx'
 import {LegacyLayerProvider} from '../../../../../core/components/transitional/LegacyLayerProvider'
 import {DEFAULT_DIALOG_WIDTH, DIALOG_WIDTH_TO_UI_WIDTH} from './constants'
 
@@ -14,6 +15,7 @@ import {DEFAULT_DIALOG_WIDTH, DIALOG_WIDTH_TO_UI_WIDTH} from './constants'
  */
 export function ModalDialog(props: {dialog: DocumentActionModalDialogProps}) {
   const {dialog} = props
+  const {element: portalElement} = usePortal()
 
   // A native modal dialog opens on top of the ones shown before it, and a child's effects run before
   // its parent's. Content that is a dialog itself (a confirm dialog) would open under this one, so
@@ -41,7 +43,7 @@ export function ModalDialog(props: {dialog: DocumentActionModalDialogProps}) {
   const showCloseButton = dialog.showCloseButton !== false
   const hasHeader = Boolean(dialog.header) || showCloseButton
 
-  return (
+  const modal = (
     <LegacyLayerProvider zOffset="fullscreen">
       <Dialog
         isOpen
@@ -89,4 +91,8 @@ export function ModalDialog(props: {dialog: DocumentActionModalDialogProps}) {
       </Dialog>
     </LegacyLayerProvider>
   )
+
+  // The dialog sits in the top layer wherever it is in the document: it goes to the portal element
+  // (the document panel's) as the `@sanity/ui` 4 dialog did, so the panel contains it
+  return portalElement ? createPortal(modal, portalElement) : modal
 }
