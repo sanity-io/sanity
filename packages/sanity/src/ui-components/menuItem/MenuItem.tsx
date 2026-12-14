@@ -1,6 +1,7 @@
 import {
   type ComponentPropsWithoutRef,
   type ElementType,
+  type MouseEvent,
   type ReactNode,
   type Ref,
   useMemo,
@@ -10,7 +11,7 @@ import {Badge, Box, Flex, Icon, type IconProps, Menu as UIMenu} from 'ui5'
 import {Hotkeys} from '../../core/components/Hotkeys'
 import {type CardTone} from '../tones/tones'
 import {Tooltip, type TooltipProps} from '../tooltip/Tooltip'
-import {previewWrapper} from './MenuItem.css'
+import {disabledItem, previewWrapper} from './MenuItem.css'
 
 const FONT_SIZE = 1
 
@@ -143,15 +144,28 @@ export function MenuItem<E extends ElementType = 'button'>({
         )
       : undefined
 
+  // A disabled row stays focusable, as the menu pattern wants, so that the arrow keys move past it
+  // instead of stopping at it. `onClick` is not called for it.
+  const {onClick} = rest as {onClick?: (event: MouseEvent<HTMLElement>) => void}
+
   const children = (
     <UIMenu.Button
       {...(rest as object)}
       aria-disabled={disabled || undefined}
-      className={[toneClassName(tone), className].filter(Boolean).join(' ') || undefined}
+      className={
+        [toneClassName(tone), disabled && disabledItem, className].filter(Boolean).join(' ') ||
+        undefined
+      }
       current={selected || pressed}
       data-disabled={disabled || undefined}
       data-selected={selected || undefined}
-      disabled={disabled}
+      onClick={
+        disabled
+          ? (event: MouseEvent<HTMLElement>) => {
+              event.preventDefault()
+            }
+          : onClick
+      }
       end={customContent === undefined ? end : undefined}
       ref={ref as Ref<HTMLButtonElement>}
       start={customContent === undefined ? start : undefined}
