@@ -1,8 +1,9 @@
-/*
+/**
  * The class names of `@rexxars/react-json-inspector`, which StyleX can't reach: it only styles the
  * elements that apply its classes. Every value comes from the custom properties that
  * `JSONInspectorWrapper` sets from the theme.
  */
+export const JSON_INSPECTOR_CSS = `
 [data-ui='JSONInspectorWrapper'] .json-inspector,
 [data-ui='JSONInspectorWrapper'] .json-inspector .json-inspector__selection {
   font-family: var(--json-inspector-font-family);
@@ -134,3 +135,4 @@
 [data-ui='JSONInspectorWrapper'] .json-inspector .json-inspector__show-original:hover::after {
   content: ' expand';
 }
+`
