@@ -1,15 +1,13 @@
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {CopyIcon} from '@sanity/icons/Copy'
 import {LinkIcon} from '@sanity/icons/Link'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {type PortableTextBlock} from '@sanity/types'
-import {Card} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
-import {getTheme_v2} from '@sanity/ui/theme'
+import * as stylex from '@stylexjs/stylex'
 import {use, useCallback, useMemo} from 'react'
-import {css, styled} from 'styled-components'
-import {Flex, Box} from 'ui5'
 
+import {Box, Card, Flex, MenuDivider} from '../../../../../kit'
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
@@ -39,12 +37,11 @@ import {RemoveTaskDialog} from '../RemoveTaskDialog'
 import {getMentionedUsers} from '../utils'
 import {TasksCommentsActivity} from './TasksCommentsActivity'
 
-const FirstRow = styled(Flex)((props) => {
-  const theme = getTheme_v2(props.theme)
-  return css`
-    column-gap: ${theme.space[2]}px;
-    row-gap: ${theme.space[3]}px;
-  `
+const styles = stylex.create({
+  firstRow: {
+    columnGap: primitives['--sanity-space-2'],
+    rowGap: primitives['--sanity-space-3'],
+  },
 })
 
 function FormActionsMenu({id, value}: {id: string; value: TaskDocument}) {
@@ -146,7 +143,8 @@ function FormEditInner(props: ObjectInputProps) {
       </Flex>
 
       <Card borderTop marginTop={3}>
-        <FirstRow
+        <Flex
+          xstyle={styles.firstRow}
           paddingBottom={3}
           paddingTop={4}
           alignItems="flex-start"
@@ -171,7 +169,7 @@ function FormEditInner(props: ObjectInputProps) {
               path={['dueBy']}
             />
           </TooltipDelayGroupProvider>
-        </FirstRow>
+        </Flex>
       </Card>
 
       {props.renderDefault(props)}

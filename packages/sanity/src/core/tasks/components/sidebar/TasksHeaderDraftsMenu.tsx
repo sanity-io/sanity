@@ -1,10 +1,9 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {MenuDivider} from '@sanity/ui/menu'
 import * as stylex from '@stylexjs/stylex'
 import {useCallback} from 'react'
-import {Text, Box} from 'ui5'
 
+import {Box, MenuDivider, Text} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton, type MenuButtonProps} from '../../../../ui-components/menuButton/MenuButton'
@@ -18,7 +17,6 @@ import {tasksLocaleNamespace} from '../../i18n'
 import {type TaskDocument} from '../../types'
 
 const styles = stylex.create({
-  // Menu's root is `styled(Box)` with only `outline`/`overflow`, so a plain class carries `width`.
   styledMenu: {
     width: 220,
   },
@@ -92,7 +90,7 @@ export function TasksHeaderDraftsMenu() {
       button={<Button text={t('buttons.draft.text')} mode="ghost" iconRight={ChevronDownIcon} />}
       id="edit-task-menu"
       menu={
-        <Menu className={stylex.props(styles.styledMenu).className}>
+        <Menu xstyle={styles.styledMenu}>
           <Box padding={3}>
             <Text size={1} weight="semibold" as="div" trim={true}>
               {t('panel.drafts.title')}

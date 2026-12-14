@@ -1,13 +1,9 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {CloseIcon} from '@sanity/icons/Close'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button as UIButton,
-} from '@sanity/ui'
 import {use, useCallback} from 'react'
-import {Text, Flex, Box} from 'ui5'
 
+import {Box, Button as KitButton, Flex, Text} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useTasksMode} from '../../context/enabled/useTasksMode'
@@ -51,11 +47,11 @@ export function TasksSidebarHeader(props: TasksSidebarHeaderProps) {
           </Box>
         ) : (
           <>
-            <UIButton mode="bleed" gap={2} padding={2} onClick={handleGoBack}>
+            <KitButton mode="bleed" gap={2} padding={2} onClick={handleGoBack}>
               <Text size={1} as="div" trim={true}>
                 {t('panel.title')}
               </Text>
-            </UIButton>
+            </KitButton>
             <ChevronRightIcon />
             <Box paddingX={2}>
               <Text

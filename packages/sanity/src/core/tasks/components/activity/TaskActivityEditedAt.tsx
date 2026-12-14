@@ -1,6 +1,6 @@
 import {memo} from 'react'
-import {Text, Flex, Box, Icon} from 'ui5'
 
+import {Box, Flex, Icon, Text} from '../../../../kit'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {getChangeDetails, NoWrap, UserName, useUpdatedTimeAgo} from './helpers'
 import {type FieldChange} from './helpers/parseTransactions'
@@ -19,7 +19,7 @@ export const EditedAt = memo(
       <Flex gap={1}>
         <Box marginTop={1} marginLeft={1} marginRight={3}>
           <Box marginRight={1}>
-            <Icon icon={icon} style={{margin: '-0.4375rem'}} muted />
+            <Icon icon={icon} muted trim />
           </Box>
         </Box>
         <Text muted size={1} as="div" trim={true}>

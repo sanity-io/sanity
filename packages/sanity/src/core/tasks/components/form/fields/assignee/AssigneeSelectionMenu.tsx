@@ -1,12 +1,18 @@
-import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {UserIcon} from '@sanity/icons/User'
-import {Badge, TextInput, VirtualList} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import deburr from 'lodash-es/deburr.js'
 import {type ChangeEvent, type KeyboardEvent, useCallback, useMemo, useRef, useState} from 'react'
-import {Text, Container, Flex, Box} from 'ui5'
 
-import {MenuItem} from '../../../../../../kit'
+import {
+  Badge,
+  Box,
+  Container,
+  Flex,
+  MenuItem,
+  Text,
+  TextInput,
+  VirtualList,
+} from '../../../../../../kit'
 import {Menu} from '../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../ui-components/menuButton/MenuButton'
 import {LoadingBlock} from '../../../../../components/loadingBlock/LoadingBlock'
@@ -21,11 +27,10 @@ const styles = stylex.create({
     width: 308,
     borderRadius: 3,
   },
-  mentionUserMenuItemText: {
-    '--sui-text-color': {
-      'default': null,
-      ':is([data-ui="MenuItem"]:not([data-disabled])[data-selected] *)': `light-dark(${primitives['--sanity-palette-white']}, ${primitives['--sanity-palette-black']})`,
-    },
+  list: {
+    maxHeight: 320,
+    overflowY: 'scroll',
+    paddingTop: 8,
   },
 })
 
@@ -44,14 +49,7 @@ function MentionUserMenuItem(props: {
       <Flex alignItems="center" gap={3}>
         <Flex alignItems="center" gap={2} flexBasis="0%" flexGrow={1}>
           <TasksUserAvatar user={user.id ? user : undefined} size={1} />
-          <Text
-            className={stylex.props(styles.mentionUserMenuItemText).className}
-            size={1}
-            truncate={1}
-            title={user.displayName}
-            as="div"
-            trim={true}
-          >
+          <Text size={1} truncate={1} title={user.displayName} as="div" trim={true}>
             {user.displayName}
           </Text>
         </Flex>
@@ -168,7 +166,7 @@ function MentionsMenu({onSelect, value = ''}: {onSelect: SelectItemHandler; valu
         autoComplete="off"
       />
 
-      <div style={{maxHeight: '320px', overflowY: 'scroll', paddingTop: '8px'}}>
+      <div {...stylex.props(styles.list)}>
         {filteredOptions.length === 0 ? (
           <Box padding={3}>
             <Text align="center" size={1} muted as="div" trim={true}>
@@ -195,7 +193,7 @@ export function AssigneeSelectionMenu(props: {
       button={menuButton}
       id="assign-user-menu"
       menu={
-        <Menu className={stylex.props(styles.styledMenu).className}>
+        <Menu xstyle={styles.styledMenu}>
           <MentionsMenu onSelect={onSelect} value={value} />
         </Menu>
       }

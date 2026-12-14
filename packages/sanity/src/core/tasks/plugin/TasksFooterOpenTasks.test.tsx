@@ -1,10 +1,10 @@
-import {LayerProvider, studioTheme, ThemeProvider, useMediaIndex} from '@sanity/ui'
 import {uuid} from '@sanity/uuid'
 import {render, screen} from '@testing-library/react'
 import {act, Suspense} from 'react'
 import {TasksModePromiseContext} from 'sanity/_singletons'
 import {beforeAll, beforeEach, describe, expect, it, vi} from 'vitest'
 
+import {KitRoot, LayerProvider, useMediaIndex} from '../../../kit'
 import {type TasksMode} from '../context/enabled/types'
 import {TasksNavigationProvider} from '../context/navigation/TasksNavigationProvider'
 import {TasksProvider} from '../context/tasks/TasksProvider'
@@ -25,26 +25,14 @@ vi.mock('../store/useTasksStore', () => ({useTasksStore: vi.fn()}))
 vi.mock('../context/isLastPane/useIsLastPane', () => ({
   useIsLastPane: vi.fn().mockReturnValue(true),
 }))
-vi.mock('@sanity/ui', async () => {
-  const actual = await vi.importActual('@sanity/ui')
-  const useMediaIndexMock = vi.fn()
-  return new Proxy(actual, {
-    get: (target, property: keyof typeof actual) => {
-      if (property === 'useMediaIndex') return useMediaIndexMock
-      return target[property]
-    },
-  })
-})
-vi.mock('@sanity/ui/toast', async () => {
-  const actual = await vi.importActual('@sanity/ui/toast')
-  const useToastMock = vi.fn()
-  return new Proxy(actual, {
-    get: (target, property: keyof typeof actual) => {
-      if (property === 'useToast') return useToastMock
-      return target[property]
-    },
-  })
-})
+vi.mock('../../../kit/hooks/useMedia', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useMediaIndex: vi.fn(),
+}))
+vi.mock('../../../kit/overlays/Toast', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useToast: vi.fn(),
+}))
 vi.mock('sanity/router', async () => {
   const actual = await vi.importActual('sanity/router')
   const mock = vi.fn().mockReturnValue({asPath: '/', state: {}, stickyParams: {}})
@@ -100,8 +88,7 @@ const wrapperFor = (mode: TasksMode) => {
   const modePromise = Promise.resolve<TasksMode>(mode)
   return function Wrapper({children}: {children?: React.ReactNode}) {
     return (
-      // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-      <ThemeProvider theme={studioTheme}>
+      <KitRoot>
         <LayerProvider>
           <TasksModePromiseContext value={modePromise}>
             <TasksProvider>
@@ -111,7 +98,7 @@ const wrapperFor = (mode: TasksMode) => {
             </TasksProvider>
           </TasksModePromiseContext>
         </LayerProvider>
-      </ThemeProvider>
+      </KitRoot>
     )
   }
 }
@@ -151,8 +138,8 @@ describe('TasksFooterOpenTasks', () => {
 
   it('renders null if there are no pending tasks', async () => {
     setUpMocks({tasks: []})
-    const {container} = await renderFooter(<TasksFooterOpenTasks />)
-    expect(container).toBeEmptyDOMElement()
+    await renderFooter(<TasksFooterOpenTasks />)
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
   })
   it('renders the button if it has tasks and an active document', async () => {
     setUpMocks({tasks: [createTaskMock({targetDocumentId: 'doc1'})]})
@@ -173,7 +160,7 @@ describe('TasksFooterOpenTasks', () => {
     // The providers are mounted in every mode, so the store can still answer; a `null` mode fails
     // closed here like the sidebar this button would open
     setUpMocks({tasks: [createTaskMock({targetDocumentId: 'doc1'})]})
-    const {container} = await renderFooter(
+    await renderFooter(
       <>
         <TasksFooterOpenTasks />
         <SetActiveDocument documentId="doc1" documentType="author" />
@@ -185,17 +172,17 @@ describe('TasksFooterOpenTasks', () => {
     await act(async () => {
       vi.advanceTimersByTime(1000)
     })
-    expect(container).toBeEmptyDOMElement()
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
   })
   it('should not render the button if it has tasks and no active document', async () => {
     setUpMocks({tasks: [createTaskMock({targetDocumentId: 'doc1'})]})
-    const {container} = await renderFooter(<TasksFooterOpenTasks />)
+    await renderFooter(<TasksFooterOpenTasks />)
 
     // Awaited: the footer calls `use()` while re-rendering, which a sync act would stop flushing on
     await act(async () => {
       vi.advanceTimersByTime(1000)
     })
-    expect(container).toBeEmptyDOMElement()
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
   })
 
   it('renders button with badge when mediaIndex is less than 3', async () => {
@@ -238,7 +225,7 @@ describe('TasksFooterOpenTasks', () => {
     setUpMocks({
       tasks: [createTaskMock({targetDocumentId: 'doc1', targetDocumentVersionId: 'rRelease1'})],
     })
-    const {container} = await renderFooter(
+    await renderFooter(
       <>
         <TasksFooterOpenTasks />
         <SetActiveDocument documentId="doc1" documentType="author" />
@@ -249,12 +236,12 @@ describe('TasksFooterOpenTasks', () => {
     await act(async () => {
       vi.advanceTimersByTime(1000)
     })
-    expect(container).toBeEmptyDOMElement()
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
   })
 
   it('does not render the button when a version document is active but the task targets the base document', async () => {
     setUpMocks({tasks: [createTaskMock({targetDocumentId: 'doc1'})]})
-    const {container} = await renderFooter(
+    await renderFooter(
       <>
         <TasksFooterOpenTasks />
         <SetActiveDocument documentId="versions.rRelease1.doc1" documentType="author" />
@@ -265,14 +252,14 @@ describe('TasksFooterOpenTasks', () => {
     await act(async () => {
       vi.advanceTimersByTime(1000)
     })
-    expect(container).toBeEmptyDOMElement()
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
   })
 
   it('does not render the button when the task targets a different version of the active document', async () => {
     setUpMocks({
       tasks: [createTaskMock({targetDocumentId: 'doc1', targetDocumentVersionId: 'rRelease1'})],
     })
-    const {container} = await renderFooter(
+    await renderFooter(
       <>
         <TasksFooterOpenTasks />
         <SetActiveDocument documentId="versions.rRelease2.doc1" documentType="author" />
@@ -283,6 +270,6 @@ describe('TasksFooterOpenTasks', () => {
     await act(async () => {
       vi.advanceTimersByTime(1000)
     })
-    expect(container).toBeEmptyDOMElement()
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
   })
 })

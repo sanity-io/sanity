@@ -166,6 +166,8 @@ export {
 export type {SkeletonOwnProps, SkeletonProps, TextSkeletonProps} from './primitives/Skeleton'
 export {Spinner} from './primitives/Spinner'
 export type {SpinnerProps} from './primitives/Spinner'
+export {VirtualList} from './primitives/VirtualList'
+export type {VirtualListChangeOpts, VirtualListProps} from './primitives/VirtualList'
 export {HStack, Inline, Stack, VStack} from './primitives/Stack'
 export type {
   HStackProps,

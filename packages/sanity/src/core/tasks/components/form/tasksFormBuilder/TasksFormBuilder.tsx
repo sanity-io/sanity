@@ -1,11 +1,10 @@
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {type SanityDocument, type SanityDocumentLike} from '@sanity/types'
-import {rem} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
+import * as stylex from '@stylexjs/stylex'
 import {motion, type Variants} from 'motion/react'
 import {useEffect, useMemo, useState} from 'react'
-import {styled} from 'styled-components'
-import {Box} from 'ui5'
 
+import {Box} from '../../../../../kit'
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
 import {createPatchChannel} from '../../../../form/patch/PatchChannel'
 import {FormBuilder} from '../../../../form/studio/FormBuilder'
@@ -29,15 +28,11 @@ const VARIANTS: Variants = {
   },
 }
 
-const FormBuilderRoot = styled(motion.div)((props) => {
-  const theme = getTheme_v2(props.theme)
-
-  return `
+const styles = stylex.create({
+  formBuilderRoot: {
     // Update spacing for the form builder
-    & > [data-ui='VStack'] {
-      grid-gap: ${rem(theme.space[4])};
-    }
-`
+    gap: {'default': null, ":is(*) > [data-ui='VStack']": primitives['--sanity-space-4']},
+  },
 })
 
 /**
@@ -102,7 +97,13 @@ const TasksFormBuilderInner = ({
       {isLoading ? (
         <LoadingBlock showText />
       ) : (
-        <FormBuilderRoot id="wrapper" initial="hidden" animate="visible" variants={VARIANTS}>
+        <motion.div
+          id="wrapper"
+          initial="hidden"
+          animate="visible"
+          variants={VARIANTS}
+          {...stylex.props(styles.formBuilderRoot)}
+        >
           <FormBuilder
             __internal_patchChannel={patchChannel}
             id="root"
@@ -127,7 +128,7 @@ const TasksFormBuilderInner = ({
             hasUpstreamVersion={false}
             hasBaseVariant={false}
           />
-        </FormBuilderRoot>
+        </motion.div>
       )}
     </Box>
   )

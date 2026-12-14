@@ -1,5 +1,4 @@
-import {Card} from '@sanity/ui'
-
+import {Card} from '../../../../../kit'
 import {CommentsProvider} from '../../../../comments-v2/context/comments/CommentsProvider'
 import {CommentsProvider as CommentsProviderLegacy} from '../../../../comments/context/comments/CommentsProvider'
 import {type ObjectInputProps} from '../../../../form/types/inputProps'

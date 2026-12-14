@@ -1,5 +1,4 @@
 import {type ObjectSchemaType, type StringSchemaType} from '@sanity/types'
-import {Text} from '@sanity/ui'
 import {createMemoryHistory} from 'history'
 import noop from 'lodash-es/noop.js'
 import {type ReactNode, useMemo} from 'react'
@@ -9,6 +8,7 @@ import {render} from 'vitest-browser-react'
 import {page, server} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../test/browser/testHelpers'
+import {Text} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {type WorkspaceSummary} from '../../../config/types'
 import {FormValueProvider} from '../../../form/contexts/FormValue'

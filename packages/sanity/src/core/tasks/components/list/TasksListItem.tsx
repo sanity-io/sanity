@@ -1,14 +1,9 @@
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button as UIButton,
-  Card,
-} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {isThisISOWeek} from 'date-fns/isThisISOWeek'
 import {isToday} from 'date-fns/isToday'
 import {useMemo} from 'react'
-import {Text, Box, Flex, VStack} from 'ui5'
 
+import {Box, Button, Card, Flex, Text, VStack} from '../../../../kit'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useDateTimeFormat, type UseDateTimeFormatOptions} from '../../../hooks/useDateTimeFormat'
 import {type TaskDocument} from '../../types'
@@ -17,7 +12,6 @@ import {DocumentPreview} from './DocumentPreview'
 import {TasksStatus} from './TasksStatus'
 
 const styles = stylex.create({
-  // Button only sets `width` when `width="fill"` is passed, which TitleButton does not.
   titleButton: {
     width: '100%',
     maxWidth: '100%',
@@ -108,28 +102,18 @@ export function TasksListItem(props: TasksListItemProps) {
         </Box>
 
         <Flex flexBasis="0%" flexGrow={1}>
-          <UIButton
-            className={stylex.props(styles.titleButton).className}
-            onClick={onSelect}
-            mode="bleed"
-            padding={2}
-          >
+          <Button xstyle={styles.titleButton} onClick={onSelect} mode="bleed" padding={2}>
             <Text size={1} truncate={1} weight="semibold" as="div" trim={true}>
               {title || 'Untitled'}
             </Text>
-          </UIButton>
+          </Button>
         </Flex>
 
         <TasksUserAvatar user={assignedTo ? {id: assignedTo} : undefined} withTooltip />
       </Flex>
 
       {(dueBy || targetDocument) && (
-        <Flex
-          className={stylex.props(styles.taskDetailsRoot).className}
-          alignItems="center"
-          gap={2}
-          paddingX={0}
-        >
+        <Flex xstyle={styles.taskDetailsRoot} alignItems="center" gap={2} paddingX={0}>
           {dueBy && <TaskDueDate dueBy={dueBy} />}
 
           {targetDocument && (

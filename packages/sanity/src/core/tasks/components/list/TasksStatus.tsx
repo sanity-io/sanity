@@ -1,7 +1,6 @@
-import {Checkbox} from '@sanity/ui'
 import {useCallback, useState} from 'react'
-import {Spinner, Flex} from 'ui5'
 
+import {Checkbox, Flex, Spinner} from '../../../../kit'
 import {useTaskOperations} from '../../hooks/useTaskOperations'
 
 interface TasksStatusProps {
