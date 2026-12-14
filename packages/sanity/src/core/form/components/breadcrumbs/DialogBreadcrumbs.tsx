@@ -18,13 +18,13 @@ import {
   Button,
   Flex,
   Inline,
+  Menu,
+  MenuButton,
   MenuItem,
   PressArea,
   Text,
   useElementSize,
 } from '../../../../kit'
-import {Menu} from '../../../../ui-components/menu/Menu'
-import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {useFormValue} from '../../contexts/FormValue'
 import {useBreadcrumbPreview} from '../../hooks/useBreadcrumbPreview'
 import {useBreadcrumbSiblingInfo} from '../../hooks/useBreadcrumbSiblingInfo'
