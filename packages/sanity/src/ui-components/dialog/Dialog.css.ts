@@ -40,11 +40,14 @@ export const dialogFooter = css({
  * The dialog's own close button, in the corner of the header row. `@sanity/ui` 5's close button
  * closes the native dialog before the owner has a say, so it is hidden.
  */
+/** Doubled to win over the `sui-position-relative` utility class ui5's `IconButton` carries */
 export const closeButton = css({
-  position: 'absolute',
-  insetBlockStart: 'var(--sui-space-2)',
-  insetInlineEnd: 'var(--sui-space-2)',
-  zIndex: 1,
+  '&&': {
+    position: 'absolute',
+    insetBlockStart: 'var(--sui-space-2)',
+    insetInlineEnd: 'var(--sui-space-2)',
+    zIndex: 1,
+  },
 })
 
 /** Where the popovers, menus and pickers below the dialog render, inside the modal dialog. */

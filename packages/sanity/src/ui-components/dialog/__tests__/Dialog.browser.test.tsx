@@ -86,6 +86,24 @@ describe('Dialog', () => {
     expect(inner.contains(hit)).toBe(true)
   })
 
+  it('draws the close button in the top-right corner, beside the header', async () => {
+    await renderDialog(
+      <Dialog header="Corner" id="corner" onClose={() => undefined} width={1}>
+        <input aria-label="Field" />
+      </Dialog>,
+    )
+    const dialog = document.querySelector<HTMLDialogElement>('dialog')!
+    await expect.element(page.getByRole('button', {name: 'Close'})).toBeVisible()
+    const button = page.getByRole('button', {name: 'Close'}).element().getBoundingClientRect()
+    const heading = page.getByRole('heading', {name: 'Corner'}).element().getBoundingClientRect()
+    const box = dialog.getBoundingClientRect()
+    expect(getComputedStyle(page.getByRole('button', {name: 'Close'}).element()).position).toBe(
+      'absolute',
+    )
+    expect(box.right - button.right).toBeLessThan(16)
+    expect(button.top).toBeLessThan(heading.bottom)
+  })
+
   it('has no close button without onClose, and none with __unstable_hideCloseButton', async () => {
     await renderDialog(
       <Dialog header="No close" id="no-close">
