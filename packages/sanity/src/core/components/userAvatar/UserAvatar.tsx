@@ -45,7 +45,28 @@ const styles = stylex.create({
   inactive: {
     opacity: 0.5,
   },
+  withArrow: {
+    display: 'inline-flex',
+    position: 'relative',
+  },
+  // The arrow v4 drew beside an avatar whose user is above or below the visible area
+  arrow: {
+    left: '50%',
+    pointerEvents: 'none',
+    position: 'absolute',
+  },
+  arrowTop: {
+    bottom: '100%',
+    transform: 'translateX(-50%)',
+  },
+  arrowBottom: {
+    top: '100%',
+    transform: 'translateX(-50%) rotate(180deg)',
+  },
 })
+
+const ARROW_PATH =
+  'M6.67948 1.50115L11 7L0 7L4.32052 1.50115C4.92109 0.736796 6.07891 0.736795 6.67948 1.50115Z'
 
 const AVATAR_PX = {0: 19, 1: 25, 2: 33, 3: 49} as const
 
@@ -140,7 +161,19 @@ function StaticUserAvatar(
     user: User
   } & RefAttributes<HTMLDivElement>,
 ) {
-  const {ref, user, hideTitle, position, size = 1, status, tone} = props
+  const {
+    ref,
+    user,
+    __unstable_hideInnerStroke: _hideInnerStroke,
+    animateArrowFrom: _animateArrowFrom,
+    hideTitle,
+    position,
+    size = 1,
+    status,
+    tone,
+    withTooltip: _withTooltip,
+    ...restProps
+  } = props
   const userColor = useUserColor(user.id)
   // The colours of the user reach Astryx's avatar as the theme colours its fallback paints with
   const colorStyle = {
@@ -148,10 +181,11 @@ function StaticUserAvatar(
     '--color-text-primary': userColor.text,
   } as CSSProperties
 
-  return (
+  const avatar = (
     // React can suspend on the `<img>` that `Avatar` renders until the image has loaded
     <Suspense fallback={<AvatarSkeleton $size={size} animated />}>
       <Avatar
+        {...restProps}
         // Astryx's avatar has no `title` prop, but passes it on to its element
         {...{title: hideTitle ? undefined : user.displayName}}
         data-arrow-position={position}
@@ -168,6 +202,24 @@ function StaticUserAvatar(
         xstyle={status === 'inactive' ? styles.inactive : undefined}
       />
     </Suspense>
+  )
+
+  if (position !== 'top' && position !== 'bottom') return avatar
+
+  return (
+    <span {...stylex.props(styles.withArrow)}>
+      {avatar}
+      <svg
+        aria-hidden
+        fill="none"
+        height="7"
+        viewBox="0 0 11 7"
+        width="11"
+        {...stylex.props(styles.arrow, position === 'top' ? styles.arrowTop : styles.arrowBottom)}
+      >
+        <path d={ARROW_PATH} fill={userColor.background} />
+      </svg>
+    </span>
   )
 }
 

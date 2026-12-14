@@ -117,6 +117,7 @@ export function SearchResultItem({
         radius={2}
         tabIndex={-1}
         style={{
+          flex: 1,
           pointerEvents: disabledAction ? 'none' : undefined,
           opacity: disabledAction ? 0.5 : 1,
         }}

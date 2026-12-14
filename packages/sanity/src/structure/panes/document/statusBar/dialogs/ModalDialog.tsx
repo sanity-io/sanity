@@ -1,9 +1,10 @@
 import {Dialog, DialogHeader} from '@astryxdesign/core/Dialog'
 import {Layout, LayoutContent, LayoutFooter} from '@astryxdesign/core/Layout'
 import {VStack} from '@astryxdesign/core/VStack'
-import {useEffect, useState} from 'react'
+import {useEffect, useRef, useState} from 'react'
 import {type DocumentActionModalDialogProps} from 'sanity'
 
+import {focusFirstDescendant} from '../../../../../core/astryx'
 import {LegacyLayerProvider} from '../../../../../core/components/transitional/LegacyLayerProvider'
 import {DEFAULT_DIALOG_WIDTH, DIALOG_WIDTH_TO_UI_WIDTH} from './constants'
 
@@ -22,6 +23,16 @@ export function ModalDialog(props: {dialog: DocumentActionModalDialogProps}) {
     const frame = requestAnimationFrame(() => setIsShown(true))
     return () => cancelAnimationFrame(frame)
   }, [])
+
+  // The dialog focused its header before the content mounted: hand the focus to the content's first
+  // control, as the dialog would have done had the content been there
+  const contentRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const content = contentRef.current
+    if (isShown && content && !content.contains(document.activeElement)) {
+      focusFirstDescendant(content)
+    }
+  }, [isShown])
 
   const showCloseButton = dialog.showCloseButton !== false
   const hasHeader = Boolean(dialog.header) || showCloseButton
@@ -43,11 +54,21 @@ export function ModalDialog(props: {dialog: DocumentActionModalDialogProps}) {
             hasHeader ? (
               <DialogHeader
                 title={dialog.header}
-                onOpenChange={showCloseButton ? () => dialog.onClose() : undefined}
+                onOpenChange={
+                  showCloseButton
+                    ? (isOpen: boolean) => {
+                        if (!isOpen) dialog.onClose()
+                      }
+                    : undefined
+                }
               />
             ) : undefined
           }
-          content={<LayoutContent padding={5}>{isShown ? dialog.content : null}</LayoutContent>}
+          content={
+            <LayoutContent padding={5}>
+              <div ref={contentRef}>{isShown ? dialog.content : null}</div>
+            </LayoutContent>
+          }
           footer={
             dialog.footer ? (
               <LayoutFooter hasDivider padding={0}>

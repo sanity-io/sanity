@@ -37,20 +37,22 @@ function isVirtualElement(reference: HTMLElement): boolean {
   return !('nodeType' in reference)
 }
 
-function createStandIn(reference: HTMLElement): HTMLElement {
-  const element = document.createElement('div')
+function placeStandIn(element: HTMLElement, reference: HTMLElement): void {
   const rect = reference.getBoundingClientRect()
-  element.setAttribute('aria-hidden', 'true')
-  // Not `visibility: hidden`: the popover is hidden along with an anchor that is
   Object.assign(element.style, {
     height: `${rect.height}px`,
     left: `${rect.left}px`,
-    opacity: '0',
-    pointerEvents: 'none',
-    position: 'fixed',
     top: `${rect.top}px`,
     width: `${rect.width}px`,
   })
+}
+
+function createStandIn(reference: HTMLElement): HTMLElement {
+  const element = document.createElement('div')
+  element.setAttribute('aria-hidden', 'true')
+  // Not `visibility: hidden`: the popover is hidden along with an anchor that is
+  Object.assign(element.style, {opacity: '0', pointerEvents: 'none', position: 'fixed'})
+  placeStandIn(element, reference)
   document.body.append(element)
   return element
 }
@@ -173,9 +175,24 @@ export function Popover(
         ? createStandIn(referenceElement)
         : null
     anchorRef.current = standIn ?? referenceElement ?? childElement
-    if (open && !disabled) show()
+    const isShown = open && !disabled
+    if (isShown) show()
     else hide()
-    return () => standIn?.remove()
+
+    // A virtual element's rectangle moves with scrolling and editing, and nothing tells the
+    // stand-in: it follows the rectangle every frame while the popover is open
+    let frame = 0
+    if (standIn && referenceElement && isShown) {
+      const follow = () => {
+        placeStandIn(standIn, referenceElement)
+        frame = requestAnimationFrame(follow)
+      }
+      frame = requestAnimationFrame(follow)
+    }
+    return () => {
+      cancelAnimationFrame(frame)
+      standIn?.remove()
+    }
   }, [childElement, disabled, open, referenceElement])
 
   const surfaceTone = tone && tone !== 'default' ? themeTone(tone as StateTone) : undefined
