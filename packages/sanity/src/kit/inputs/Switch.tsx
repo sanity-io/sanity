@@ -1,11 +1,7 @@
 import {primitives, semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
-import {
-  Switch as UiSwitch,
-  type SwitchProps as UiSwitchProps,
-  SwitchThumb,
-} from '@ui-sdk/react/switch'
-import {type ChangeEvent, type ComponentPropsWithRef} from 'react'
+import {Switch as UiSwitch, SwitchThumb} from '@ui-sdk/react/switch'
+import {type ChangeEvent, type ComponentProps, type ComponentPropsWithRef} from 'react'
 
 import {createChangeEvent, stateStyles} from '../interactive/helpers'
 import {shared} from '../interactive/styles'
@@ -87,7 +83,10 @@ export function Switch(props: SwitchProps) {
   const {checked, className, defaultChecked, indeterminate: _indeterminate, onChange, style, ...rest} =
     props
 
-  const handleCheckedChange: UiSwitchProps['onCheckedChange'] = (nextChecked, details) => {
+  const handleCheckedChange: NonNullable<ComponentProps<typeof UiSwitch>['onCheckedChange']> = (
+    nextChecked,
+    details,
+  ) => {
     onChange?.(
       createChangeEvent(
         {checked: nextChecked, name: props.name, type: 'checkbox', value: props.value ?? 'on'},

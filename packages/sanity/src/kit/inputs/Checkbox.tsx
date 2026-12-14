@@ -1,14 +1,12 @@
 import {primitives, semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
-import {
-  Checkbox as UiCheckbox,
-  CheckboxIndicator,
-  type CheckboxProps as UiCheckboxProps,
-} from '@ui-sdk/react/checkbox'
-import {type ChangeEvent, type ComponentPropsWithRef} from 'react'
+import {Checkbox as UiCheckbox, CheckboxIndicator} from '@ui-sdk/react/checkbox'
+import {type ChangeEvent, type ComponentProps, type ComponentPropsWithRef} from 'react'
 
 import {createChangeEvent, stateStyles} from '../interactive/helpers'
 import {shared} from '../interactive/styles'
+
+const INDETERMINATE = 'indeterminate'
 
 const styles = stylex.create({
   root: {
@@ -115,7 +113,10 @@ export function Checkbox(props: CheckboxProps) {
   } = props
   const invalid = Boolean(customValidity)
 
-  const handleCheckedChange: UiCheckboxProps['onCheckedChange'] = (nextChecked, details) => {
+  const handleCheckedChange: NonNullable<ComponentProps<typeof UiCheckbox>['onCheckedChange']> = (
+    nextChecked,
+    details,
+  ) => {
     onChange?.(
       createChangeEvent(
         {
@@ -148,7 +149,7 @@ export function Checkbox(props: CheckboxProps) {
       {...rest}
       {...stateful}
       aria-invalid={invalid || undefined}
-      checked={indeterminate ? 'indeterminate' : checked}
+      checked={indeterminate ? INDETERMINATE : checked}
       data-ui="Checkbox"
       defaultChecked={defaultChecked}
       onCheckedChange={handleCheckedChange}

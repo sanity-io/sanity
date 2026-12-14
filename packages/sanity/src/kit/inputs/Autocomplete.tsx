@@ -118,6 +118,10 @@ type AutocompleteInputProps = Omit<
   | 'width'
 >
 
+function identity(value: string) {
+  return value
+}
+
 function defaultFilter<Option extends BaseAutocompleteOption>(query: string, option: Option) {
   return option.value.toLowerCase().includes(query.toLowerCase())
 }
@@ -153,7 +157,7 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
     radius = 2,
     readOnly,
     renderOption,
-    renderValue = (value) => value,
+    renderValue = identity,
     style,
     suffix,
     value = '',
@@ -235,7 +239,7 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
           {openButton ? (
             <AutocompleteTrigger
               {...sx(styles.trigger)}
-              aria-label={openButtonProps?.['aria-label'] ?? 'Open'}
+              aria-label={openButtonProps?.['aria-label']}
             >
               <ChevronDownIcon />
             </AutocompleteTrigger>

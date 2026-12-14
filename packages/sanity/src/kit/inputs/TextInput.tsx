@@ -42,13 +42,17 @@ export type TextInputType =
 
 /** @public */
 export interface TextInputProps
-  extends Omit<HTMLProps<HTMLInputElement>, 'as' | 'prefix' | 'type' | 'ref' | 'size' | 'width'> {
+  extends Omit<
+    HTMLProps<HTMLInputElement>,
+    'as' | 'prefix' | 'type' | 'ref' | 'size' | 'width' | 'value' | 'defaultValue'
+  > {
   /** @beta */
   __unstable_disableFocusRing?: boolean
   border?: boolean
   /** @beta */
   clearButton?: boolean | TextInputClearButtonProps
   customValidity?: string
+  defaultValue?: string | number
   fontSize?: Responsive<number>
   gap?: Responsive<number>
   icon?: ElementType | ReactNode
@@ -60,6 +64,7 @@ export interface TextInputProps
   radius?: Responsive<Radius>
   suffix?: ReactNode
   type?: TextInputType
+  value?: string | number
   weight?: 'regular' | 'medium' | 'semibold' | 'bold'
   ref?: ComponentPropsWithRef<'input'>['ref']
 }
@@ -81,6 +86,7 @@ export function TextInput(props: TextInputProps) {
     className,
     clearButton,
     customValidity,
+    defaultValue,
     disabled,
     fontSize = 2,
     gap = 3,
@@ -95,6 +101,7 @@ export function TextInput(props: TextInputProps) {
     style,
     suffix,
     type,
+    value,
     weight = 'regular',
     ...inputProps
   } = props
@@ -127,15 +134,17 @@ export function TextInput(props: TextInputProps) {
           {...inputProps}
           {...sx([styles.input, WEIGHT_STYLES[weight]])}
           aria-invalid={invalid || undefined}
+          defaultValue={defaultValue === undefined ? undefined : String(defaultValue)}
           disabled={disabled}
           readOnly={readOnly}
           ref={ref}
           type={type}
+          value={value === undefined ? undefined : String(value)}
         />
         {hasClear ? (
           <InputClear
             {...sx(styles.clear)}
-            aria-label={clearProps?.['aria-label'] ?? 'Clear'}
+            aria-label={clearProps?.['aria-label']}
             onClick={onClear}
           >
             <CloseIcon />

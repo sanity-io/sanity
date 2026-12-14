@@ -76,14 +76,16 @@ const WEIGHT_STYLES = {
 
 /** @public */
 export interface TextAreaProps
-  extends Omit<ComponentPropsWithRef<'textarea'>, 'as' | 'children'> {
+  extends Omit<ComponentPropsWithRef<'textarea'>, 'as' | 'children' | 'value' | 'defaultValue' | 'onSubmit'> {
   /** @beta */
   __unstable_disableFocusRing?: boolean
   border?: boolean
   customValidity?: string
+  defaultValue?: string | number
   fontSize?: Responsive<number>
   padding?: Responsive<number>
   radius?: Responsive<Radius>
+  value?: string | number
   weight?: 'regular' | 'medium' | 'semibold' | 'bold'
 }
 
@@ -94,12 +96,14 @@ export function TextArea(props: TextAreaProps) {
     border = true,
     className,
     customValidity,
+    defaultValue,
     disabled,
     fontSize = 2,
     padding = 3,
     radius = 2,
     readOnly,
     style,
+    value,
     weight = 'regular',
     ...textareaProps
   } = props
@@ -126,8 +130,10 @@ export function TextArea(props: TextAreaProps) {
       )}
       aria-invalid={invalid || undefined}
       data-ui="TextArea"
+      defaultValue={defaultValue === undefined ? undefined : String(defaultValue)}
       disabled={disabled}
       readOnly={readOnly}
+      value={value === undefined ? undefined : String(value)}
     />
   )
 }
