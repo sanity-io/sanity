@@ -33,7 +33,16 @@ export function MenuMarkSlot(props: {children: ReactNode}): JSX.Element {
  * @internal
  */
 export function BlankMenuIcon(): JSX.Element {
-  return <svg aria-hidden height="1em" viewBox="0 0 25 25" width="1em" />
+  return (
+    <svg
+      aria-hidden
+      data-sanity-icon="blank"
+      fill="none"
+      height="1em"
+      viewBox="0 0 25 25"
+      width="1em"
+    />
+  )
 }
 
 export const MENU_ICON_STYLE = {
