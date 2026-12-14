@@ -31,7 +31,7 @@ import {TooltipDelayGroupProvider} from '../../../../../ui-components/tooltipDel
 import useDialogTimeZone from '../../../../hooks/useDialogTimeZone'
 import {type TimeZoneScope, useTimeZone} from '../../../../hooks/useTimeZone'
 import {TimeInput} from '../TimeInput'
-import {carouselHeader, footer, preserveFocus, timePresets} from './Calendar.css'
+import {carouselHeader, footer, preserveFocus, timeInputBox, timePresets} from './Calendar.css'
 import {CalendarMonth} from './CalendarMonth'
 import {ARROW_KEYS, DEFAULT_TIME_PRESETS} from './constants'
 import {features} from './features'
@@ -380,19 +380,21 @@ export function Calendar(props: CalendarProps & RefAttributes<HTMLDivElement>) {
           {selectTime && (
             <>
               <Flex alignItems="center">
-                <TimeInput
-                  aria-label={labels.selectTime}
-                  value={timeValue}
-                  onChange={handleTimeChangeInputChange}
-                  /**
-                   * Values received in timeStep are defined in minutes as shown in the docs https://www.sanity.io/docs/studio/datetime-type#timestep-47de7f21-25bc-468d-b925-cd30e2690a7b
-                   * the input type="time" step is in seconds, so we need to multiply by 60.
-                   *
-                   * The UI will show all the minutes anyways, from 0 to 59, but it rounds the value to the nearest step once blurred.
-                   */
-                  step={timeStep * 60}
-                />
-                <Box marginLeft={2}>
+                <Box className={timeInputBox}>
+                  <TimeInput
+                    aria-label={labels.selectTime}
+                    value={timeValue}
+                    onChange={handleTimeChangeInputChange}
+                    /**
+                     * Values received in timeStep are defined in minutes as shown in the docs https://www.sanity.io/docs/studio/datetime-type#timestep-47de7f21-25bc-468d-b925-cd30e2690a7b
+                     * the input type="time" step is in seconds, so we need to multiply by 60.
+                     *
+                     * The UI will show all the minutes anyways, from 0 to 59, but it rounds the value to the nearest step once blurred.
+                     */
+                    step={timeStep * 60}
+                  />
+                </Box>
+                <Box flexShrink={0} marginLeft={2}>
                   <Button text={labels.setToCurrentTime} mode="bleed" onClick={handleNowClick} />
                 </Box>
               </Flex>

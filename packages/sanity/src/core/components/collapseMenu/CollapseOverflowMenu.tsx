@@ -1,4 +1,4 @@
-import {Fragment, type RefAttributes} from 'react'
+import {Fragment, type RefAttributes, useId} from 'react'
 
 import {Menu} from '../../../ui-components/menu/Menu'
 import {MenuDivider} from '../../../ui-components/menu/MenuDivider'
@@ -28,11 +28,13 @@ export function CollapseOverflowMenu(
     menuOptions,
     onMenuClose,
   } = props
+  // The id names the anchor of the menu, so every overflow menu on a page needs its own
+  const id = useId()
 
   return (
     <MenuButton
       __unstable_disableRestoreFocusOnClose={disableRestoreFocusOnClose}
-      id="menu-button"
+      id={`menu-button-${id}`}
       ref={forwardedRef}
       onClose={onMenuClose}
       popover={MENU_BUTTON_POPOVER_PROPS}

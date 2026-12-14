@@ -25,3 +25,9 @@ export const footer = css({
 export const timePresets = css({
   marginTop: '5px',
 })
+
+/** The time input keeps the width of its own content, so that the button beside it does not wrap. */
+export const timeInputBox = css({
+  flexShrink: 0,
+  width: 'max-content',
+})

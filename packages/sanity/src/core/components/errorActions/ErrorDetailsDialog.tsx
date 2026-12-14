@@ -1,6 +1,6 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CopyIcon} from '@sanity/icons/Copy'
-import {useCallback, useId, useMemo, useState} from 'react'
+import {type SyntheticEvent, useCallback, useId, useMemo, useState} from 'react'
 import {Box, Code, Dialog, Flex, Text, VStack} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
@@ -36,6 +36,15 @@ export function ErrorDetailsDialog({error, eventId, onClose}: ErrorDetailsDialog
   const [copied, setCopied] = useState(false)
   const handleCopied = useCallback(() => setCopied(true), [])
   const copyErrorDetails = useCopyErrorDetails(error, eventId, handleCopied)
+  // React can unmount and mount the dialog again (StrictMode in development): its cleanup closes
+  // the dialog, and the `close` event arrives after the dialog opened again. A dialog that closes
+  // for real is not open anymore.
+  const handleClose = useCallback(
+    (event: SyntheticEvent<HTMLDialogElement>) => {
+      if (!event.currentTarget.open) onClose()
+    },
+    [onClose],
+  )
 
   return (
     // This is not the ui-components Dialog: that one calls `useTranslation`, and on the root crash
@@ -47,7 +56,7 @@ export function ErrorDetailsDialog({error, eventId, onClose}: ErrorDetailsDialog
       id={`error-details-dialog-${id}`}
       data-testid="error-details-dialog"
       header={strings['error-details-dialog.header']}
-      onClose={onClose}
+      onClose={handleClose}
       open
       size={2}
     >
