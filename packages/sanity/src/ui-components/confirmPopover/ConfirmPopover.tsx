@@ -1,23 +1,53 @@
-/* oxlint-disable no-restricted-imports, @sanity/i18n/no-i18next-import */
-import {Button as UIButton, useClickOutsideEvent, useGlobalKeyDown, useLayer} from '@sanity/ui'
-import {Popover as UIPopover, type PopoverProps as UIPopoverProps} from '@sanity/ui/popover'
-import {type ComponentType, type ReactNode, useCallback, useRef} from 'react'
+/* oxlint-disable @sanity/i18n/no-i18next-import */
+import {Text} from '@astryxdesign/core/Text'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
+import {type ReactNode, useRef} from 'react'
 import {useTranslation} from 'react-i18next'
-import {Text, Flex, Grid, Box} from 'ui5'
+
+import {type IconLike} from '../_shared/icon'
+import {useClickOutsideEvent, useGlobalKeyDown, useIsTopLayer} from '../_shared/overlayEvents'
+import {type Placement} from '../_shared/placement'
+import {type StateTone} from '../_shared/tones'
+import {Button} from '../button/Button'
+import {Popover} from '../popover/Popover'
+
+const styles = stylex.create({
+  content: {
+    display: 'flex',
+    flexDirection: 'column',
+    minWidth: '280px',
+    maxWidth: '350px',
+  },
+  message: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    overflow: 'auto',
+    padding: primitives['--sanity-space-4'],
+  },
+  footer: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+    gap: primitives['--sanity-space-2'],
+    paddingInline: primitives['--sanity-space-4'],
+    paddingBlock: primitives['--sanity-space-3'],
+    borderTop: `1px solid ${semantic['--sanity-color-surface-default-border']}`,
+  },
+})
 
 export interface ConfirmPopoverProps {
-  cancelButtonIcon?: ReactNode | ComponentType
+  cancelButtonIcon?: IconLike
   cancelButtonText?: string
-  confirmButtonIcon?: ReactNode | ComponentType
+  confirmButtonIcon?: IconLike
   confirmButtonText?: string
   message: ReactNode
   onCancel: () => void
   onConfirm: () => void
   open: boolean
   referenceElement: HTMLElement | null
-  tone?: 'default' | 'primary' | 'positive' | 'caution' | 'critical' | 'neutral' | 'suggest'
-  placement?: UIPopoverProps['placement']
-  fallbackPlacements?: UIPopoverProps['fallbackPlacements']
+  tone?: StateTone
+  placement?: Placement
+  fallbackPlacements?: Placement[]
 }
 
 /**
@@ -43,7 +73,7 @@ export function ConfirmPopover({
   if (!open) return null
 
   return (
-    <UIPopover
+    <Popover
       content={
         <ConfirmPopoverContent
           cancelButtonIcon={cancelButtonIcon}
@@ -78,46 +108,37 @@ function ConfirmPopoverContent({
   tone,
 }: Omit<ConfirmPopoverProps, 'open' | 'referenceElement' | 'placement' | 'fallbackPlacements'>) {
   const {t} = useTranslation()
-  const {isTopLayer} = useLayer()
+  const isTopLayer = useIsTopLayer()
   const ref = useRef<HTMLDivElement | null>(null)
 
-  const handleGlobalKeyDown = useCallback(
-    (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && isTopLayer) onCancel()
-    },
-    [isTopLayer, onCancel],
-  )
-
-  useGlobalKeyDown(handleGlobalKeyDown)
+  useGlobalKeyDown((event) => {
+    if (event.key === 'Escape' && isTopLayer) onCancel()
+  })
   useClickOutsideEvent(isTopLayer && onCancel, () => [ref.current])
 
   return (
-    <Flex flexDirection="column" ref={ref} style={{minWidth: 280, maxWidth: 350}}>
-      <Box flexBasis="0%" flexGrow={1} overflow="auto" padding={4}>
-        <Text size={1} as="div" trim={true}>
+    <div {...stylex.props(styles.content)} ref={ref}>
+      <div {...stylex.props(styles.message)}>
+        <Text type="supporting" display="block">
           {message}
         </Text>
-      </Box>
-      <Box paddingX={4} paddingY={3} style={{borderTop: '1px solid var(--card-border-color)'}}>
-        <Grid gridTemplateColumns="repeat(2, minmax(0, 1fr))" gap={2}>
-          <UIButton
-            data-testid="confirm-popover-cancel-button"
-            icon={cancelButtonIcon}
-            onClick={onCancel}
-            mode="ghost"
-            padding={2}
-            text={cancelButtonText || t('common.dialog.cancel-button.text')}
-          />
-          <UIButton
-            data-testid="confirm-popover-confirm-button"
-            icon={confirmButtonIcon}
-            onClick={onConfirm}
-            padding={2}
-            text={confirmButtonText || t('common.dialog.confirm-button.text')}
-            tone={tone}
-          />
-        </Grid>
-      </Box>
-    </Flex>
+      </div>
+      <div {...stylex.props(styles.footer)}>
+        <Button
+          data-testid="confirm-popover-cancel-button"
+          icon={cancelButtonIcon}
+          mode="ghost"
+          onClick={onCancel}
+          text={cancelButtonText || t('common.dialog.cancel-button.text')}
+        />
+        <Button
+          data-testid="confirm-popover-confirm-button"
+          icon={confirmButtonIcon}
+          onClick={onConfirm}
+          text={confirmButtonText || t('common.dialog.confirm-button.text')}
+          tone={tone}
+        />
+      </div>
+    </div>
   )
 }

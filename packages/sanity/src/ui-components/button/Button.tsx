@@ -11,6 +11,7 @@ import {
 
 import {type IconLike, renderIcon} from '../_shared/icon'
 import {selectableStyle, selectableVars} from '../_shared/selectable'
+import {spacePx} from '../_shared/space'
 import {type StateTone} from '../_shared/tones'
 import {Tooltip, type TooltipProps} from '../tooltip/Tooltip'
 
@@ -83,12 +84,16 @@ type IconButton = {
 /** @internal */
 export type ButtonProps = BaseButtonProps & (ButtonWithText | IconButton)
 
-/** The `@sanity/ui` 4 spacing scale, in px, that `paddingY` and `paddingLeft` index. */
-const SPACE_PX = [0, 4, 8, 12, 20, 32, 52, 84, 136, 220]
-
-function spacePx(index: number): string {
-  return `${SPACE_PX[index] ?? 0}px`
-}
+/**
+ * The props of a button whose text, icon and tooltip are all optional, for a caller that fills
+ * them in itself, such as the buttons of a dialog footer.
+ *
+ * @internal
+ */
+export type LooseButtonProps = BaseButtonProps & {
+  text?: string
+  tooltipProps?: TooltipProps | null
+} & Omit<HTMLProps<HTMLButtonElement>, 'as' | 'size' | 'title' | 'width' | 'ref'>
 
 /**
  * Astryx has a variant for the neutral, primary and critical solid button. The other tones, and
