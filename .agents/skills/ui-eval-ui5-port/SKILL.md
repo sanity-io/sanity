@@ -89,6 +89,15 @@ that package; never import `sanity` source paths from another package.
 | `BoundaryElementProvider`, `useBoundaryElement`                                  | `ui-components/boundaryElement/…`                                     | Done.                                                                                                                                                                                                                                    |
 | `useToast`, `ToastProvider` (`@sanity/ui/toast`)                                 | `ui-components/toast/useToast` (phase A)                              | v4-shaped `push({status, title, description, closable, duration, id})` on v5's Toaster.                                                                                                                                                  |
 
+**Overlay rules (from the phase A review):**
+
+- Port a menu family atomically: trigger, `Menu`, groups and every row in the same change. A v4
+  `MenuItem` inside the studio `Menu` wrapper crashes (`useMenu(): missing context value`).
+- Inside a modal `Dialog`, everything outside the `<dialog>` element is inert: nested popovers,
+  menus and pickers must render inside it (the dialog wrapper provides the portal target).
+- For every overlay you touch, check: one Escape closes only the top overlay, focus returns to the
+  trigger, ARIA (`aria-expanded`, `aria-controls`) sits on the actual focusable control.
+
 ### Hooks, utilities, theme
 
 | v4                                                                                                                                   | Port to                                                                                                                                                                          |
