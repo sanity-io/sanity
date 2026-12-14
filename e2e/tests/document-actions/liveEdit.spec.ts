@@ -1,5 +1,6 @@
 import {expect} from '@playwright/test'
 
+import {expectToastText} from '../../helpers/toast'
 import {test} from '../../studio-test'
 
 test(`liveEdited document can be created, edited, and deleted`, async ({
@@ -34,7 +35,5 @@ test(`liveEdited document can be created, edited, and deleted`, async ({
   await expect(confirmDeleteButton).toBeVisible()
   await confirmDeleteButton.click()
 
-  await expect(
-    page.getByText('The document was successfully deleted').filter({visible: true}),
-  ).toBeVisible()
+  await expectToastText(page, 'The document was successfully deleted')
 })

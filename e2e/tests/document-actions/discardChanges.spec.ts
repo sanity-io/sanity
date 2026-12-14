@@ -1,6 +1,7 @@
 import {expect} from '@playwright/test'
 
 import {expectPublishedStatus} from '../../helpers/documentStatusAssertions'
+import {expectToastText} from '../../helpers/toast'
 import {test} from '../../studio-test'
 
 test(`it is possible to discard changes if a changed document has no published version`, async ({
@@ -22,13 +23,10 @@ test(`it is possible to discard changes if a changed document has no published v
   await expect(discardChangesButton).toBeEnabled()
   await discardChangesButton.click()
   await confirmButton.click()
-  await expect(
-    page
-      .getByText(
-        'All changes has now been discarded. The discarded draft can still be recovered from history',
-      )
-      .filter({visible: true}),
-  ).toBeVisible()
+  await expectToastText(
+    page,
+    'All changes has now been discarded. The discarded draft can still be recovered from history',
+  )
 })
 
 test(`is possible to discard changes if a changed document has a published version`, async ({
