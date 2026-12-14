@@ -14,6 +14,11 @@ export const closeButton = css({
     '--card-fg-color': '{colors.palette.white}',
     '--card-icon-color': '{colors.palette.white}',
   },
+  // The kit Button re-sets its colours on hover at (0,3,0) specificity; stay white over the image
+  "&&:not([data-disabled='true']):hover, &&:not([data-disabled='true'])[data-hovered]": {
+    '--card-fg-color': '{colors.palette.white}',
+    '--card-icon-color': '{colors.palette.white}',
+  },
 })
 
 export const image = css({
