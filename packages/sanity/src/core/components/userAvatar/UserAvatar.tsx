@@ -2,7 +2,17 @@ import {Avatar, AvatarStatusDot} from '@astryxdesign/core/Avatar'
 import {Skeleton} from '@astryxdesign/core/Skeleton'
 import {type User} from '@sanity/types'
 import * as stylex from '@stylexjs/stylex'
-import {type CSSProperties, type RefAttributes, Suspense, use, useMemo} from 'react'
+import {
+  type ComponentProps,
+  type CSSProperties,
+  type HTMLProps,
+  type RefAttributes,
+  Suspense,
+  use,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react'
 import {type ObservablePromise, useObservablePromise} from 'react-rx'
 import {catchError, type Observable, of} from 'rxjs'
 
@@ -70,27 +80,51 @@ const ARROW_PATH =
 
 const AVATAR_PX = {0: 19, 1: 25, 2: 33, 3: 49} as const
 
-interface AvatarSkeletonProps {
+/** The skeleton holds still: Astryx's own pulse has no off switch, and `animated` is v4's. */
+const skeletonStyles = stylex.create({
+  still: {animationName: 'none', opacity: 0.25},
+})
+
+/**
+ * @beta
+ */
+type AvatarSkeletonProps = {
   $size?: AvatarSize
-  /** Kept for compatibility: the Astryx skeleton always pulses. */
+  /** Whether the skeleton pulses (default `false`, as in `@sanity/ui` 4). */
   animated?: boolean
-}
+  /** Milliseconds to wait before the skeleton shows. */
+  delay?: number
+} & Omit<HTMLProps<HTMLDivElement>, 'height' | 'ref' | 'width' | 'size' | 'as' | 'children'> &
+  RefAttributes<HTMLDivElement> &
+  Record<`data-${string}`, string | number | boolean | undefined>
 
 /**
  * A loading skeleton element representing a user avatar
  * @beta
  */
 export function AvatarSkeleton(props: AvatarSkeletonProps) {
-  const index = props.$size ?? 1
+  const {$size, animated = false, delay, className, ref, style, ...rest} = props
+  const index = $size ?? 1
   const size = AVATAR_PX[index] ?? AVATAR_PX[1]
+  const [isDelayed, setIsDelayed] = useState(Boolean(delay))
+  useEffect(() => {
+    if (!delay) return undefined
+    const timer = setTimeout(() => setIsDelayed(false), delay)
+    return () => clearTimeout(timer)
+  }, [delay])
 
   return (
     <Skeleton
       data-size={index}
       data-testid="avatar-skeleton"
+      {...(rest as Omit<ComponentProps<typeof Skeleton>, 'ref'>)}
+      className={className}
       height={size}
       radius="rounded"
+      ref={ref}
+      style={isDelayed ? {...style, visibility: 'hidden'} : style}
       width={size}
+      xstyle={animated ? undefined : skeletonStyles.still}
     />
   )
 }
