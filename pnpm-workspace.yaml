@@ -75,6 +75,10 @@ catalog:
   vitest: ^5.1.2
   vitest-browser-react: ^2.3.0
   zod: ^4.6.7
+  '@stylexjs/stylex': 0.19.2
+  '@stylexjs/unplugin': 0.19.2
+  '@ui-sdk/core': 0.1.0-beta.25
+  '@ui-sdk/react': 0.1.0-beta.25
 
 autoDedupe: true
 catalogMode: prefer
@@ -145,7 +149,6 @@ minimumReleaseAgeExclude:
   - 'oxlint-tsgolint'
   - 'react'
   - 'react-dom'
-  - 'react-hook-form'
   # Fresh major; exclude so 8.0.0 can install before the age gate
   - 'react-devtools-core@8.0.0'
   - 'react-is'

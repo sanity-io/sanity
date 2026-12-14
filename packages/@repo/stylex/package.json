@@ -1,0 +1,21 @@
+{
+  "name": "@repo/stylex",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Studio UI stack eval: the StyleX compiler wiring for the builds and apps that compile the sanity package",
+  "type": "module",
+  "exports": {
+    ".": "./src/options.ts",
+    "./vite": "./src/vite.ts"
+  },
+  "dependencies": {
+    "@stylexjs/unplugin": "catalog:",
+    "browserslist": "^4.29.6",
+    "lightningcss": "^1.33.0",
+    "vite": "catalog:"
+  },
+  "devDependencies": {
+    "@repo/tsconfig": "workspace:*",
+    "@types/node": "catalog:"
+  }
+}
