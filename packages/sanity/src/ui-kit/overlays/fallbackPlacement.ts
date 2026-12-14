@@ -163,7 +163,9 @@ function getPopupSize(popup: HTMLElement): Size {
   // Layout sizes: an enter transition scales the popup, which `getBoundingClientRect()` reports
   const wrapper = popup.querySelector<HTMLElement>('[data-ui="Popover__wrapper"]')
   const {offsetWidth: width, offsetHeight: height} = popup
-  if (!wrapper) return {width, height}
+  // A tooltip has no wrapper: what does not fit its `max-width` overflows the popup itself
+  if (!wrapper)
+    return {width: Math.max(width, popup.scrollWidth), height: Math.max(height, popup.scrollHeight)}
   return {
     width: Math.max(width, width - wrapper.clientWidth + wrapper.scrollWidth),
     height: Math.max(height, height - wrapper.clientHeight + wrapper.scrollHeight),
@@ -182,10 +184,19 @@ export function useFallbackPlacement(options: {
   boundary: Element | null
   fallbackPlacements: Placement[] | undefined
   placement: Placement
+  /** The popup inside the positioner, a popover's by default */
+  popupSelector?: string
   positioner: RefObject<HTMLElement | null>
   reference: Pick<Element, 'getBoundingClientRect'> | null
 }): Placement {
-  const {boundary, fallbackPlacements, placement, positioner, reference} = options
+  const {
+    boundary,
+    fallbackPlacements,
+    placement,
+    popupSelector = '[data-ui="Popover"]',
+    positioner,
+    reference,
+  } = options
   const [resolved, setResolved] = useState<{key: string; placement: Placement} | null>(null)
   // Call sites pass a new array on every render
   const fallbackKey = fallbackPlacements?.join(',')
@@ -193,7 +204,7 @@ export function useFallbackPlacement(options: {
 
   useLayoutEffect(() => {
     const element = positioner.current
-    const popup = element?.querySelector('[data-ui="Popover"]')
+    const popup = element?.querySelector(popupSelector)
     if (fallbackKey === undefined || !element || !(popup instanceof HTMLElement) || !reference) {
       return undefined
     }
@@ -232,7 +243,7 @@ export function useFallbackPlacement(options: {
       window.removeEventListener('resize', schedule)
       document.removeEventListener('scroll', schedule, {capture: true})
     }
-  }, [boundary, fallbackKey, key, placement, positioner, reference])
+  }, [boundary, fallbackKey, key, placement, popupSelector, positioner, reference])
 
   return resolved?.key === key ? resolved.placement : placement
 }

@@ -1,0 +1,93 @@
+import {describe, expect, it} from 'vitest'
+import {render} from 'vitest-browser-react'
+import {page, userEvent} from 'vitest/browser'
+
+import {Tooltip} from '..'
+import {LayerProvider} from '../../layer'
+import {KitProvider} from '../../theme'
+import {type Placement} from '../placement'
+
+function Harness(props: {
+  fallback?: Placement[]
+  left: number
+  placement?: Placement
+  top?: number
+}) {
+  return (
+    <KitProvider scheme="light">
+      <LayerProvider>
+        <Tooltip
+          content={<div style={{width: 200, height: 40}}>Tip</div>}
+          data-testid="tooltip"
+          fallbackPlacements={props.fallback}
+          placement={props.placement ?? 'right-start'}
+          portal
+        >
+          <button
+            data-testid="reference"
+            style={{
+              position: 'absolute',
+              left: props.left,
+              top: props.top ?? 200,
+              width: 80,
+              height: 30,
+            }}
+            type="button"
+          >
+            Reference
+          </button>
+        </Tooltip>
+      </LayerProvider>
+    </KitProvider>
+  )
+}
+
+async function open() {
+  await userEvent.tab()
+  expect(document.activeElement).toBe(page.getByTestId('reference').element())
+  await expect.element(page.getByTestId('tooltip')).toBeVisible()
+}
+
+const placementOf = () => page.getByTestId('tooltip').element().getAttribute('data-placement')
+
+describe('Tooltip fallbackPlacements', () => {
+  it('opens where it asks to when there is room', async () => {
+    await render(<Harness fallback={['bottom-end']} left={100} />)
+    await open()
+
+    await expect.poll(placementOf).toBe('right-start')
+  })
+
+  it('takes the fallback placement it was given, and not the opposite side, when there is none', async () => {
+    await render(<Harness fallback={['bottom-end']} left={1160} />)
+    await open()
+
+    await expect.poll(placementOf).toBe('bottom-end')
+    const reference = page.getByTestId('reference').element().getBoundingClientRect()
+    await expect
+      .poll(() => {
+        const tooltip = page.getByTestId('tooltip').element().getBoundingClientRect()
+        return {
+          below: Math.round(tooltip.top - reference.bottom),
+          endAligned: Math.round(tooltip.right - reference.right),
+        }
+      })
+      .toEqual({below: 4, endAligned: 0})
+  })
+
+  it('tries the other ends of its side before the opposite side by default, as @sanity/ui does', async () => {
+    // Centred below a reference at the edge it does not fit: `bottom-end` is the first of the
+    // default fallbacks of `bottom` that does
+    await render(<Harness left={1150} placement="bottom" />)
+    await open()
+
+    await expect.poll(placementOf).toBe('bottom-end')
+  })
+
+  it('falls back to the opposite side when no end of its side fits', async () => {
+    await render(<Harness left={100} placement="bottom" top={1000} />)
+    await open()
+
+    await expect.poll(placementOf).toBe('top')
+  })
+})

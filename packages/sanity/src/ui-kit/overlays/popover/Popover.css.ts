@@ -12,6 +12,11 @@ export const positioner = css({
 export const popup = css({
   display: 'flex',
   flexDirection: 'column',
+})
+
+// A popover is not narrower than the narrowest its content can be, unless it is as wide as its
+// reference (`popupMatchWidth`)
+export const popupMinContent = css({
   minWidth: 'min-content',
 })
 
@@ -28,7 +33,8 @@ export const popupConstrained = css({
   maxHeight: 'calc(var(--available-height) - var(--kit-popover-margin-y, 0px))',
 })
 
-// `matchReferenceWidth`: the popover is as wide as its reference, and no wider than the room
+// `matchReferenceWidth`: the popover is as wide as its reference, and no wider than the room, however
+// wide its content is: the content that does not fit is cut, or truncates, as in `@sanity/ui`
 export const popupMatchWidth = css({
   width: 'var(--anchor-width)',
 })

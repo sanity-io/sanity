@@ -142,7 +142,11 @@ export function ConditionMenuButton(props: ConditionMenuButtonProps): React.JSX.
           >
             <Flex alignItems="center" gap={3}>
               {SelectedIcon ? (
-                <Icon icon={SelectedIcon} size={1} style={{margin: '-0.375rem'}} />
+                <Icon
+                  icon={SelectedIcon}
+                  size={1}
+                  style={{margin: '-0.375rem', color: 'var(--card-icon-color)'}}
+                />
               ) : null}
               <Box flexGrow={1}>
                 <Text
@@ -160,7 +164,11 @@ export function ConditionMenuButton(props: ConditionMenuButtonProps): React.JSX.
               {loading ? (
                 <Spinner size={1} />
               ) : (
-                <Icon icon={ChevronDownIcon} size={1} style={{margin: '-0.375rem'}} />
+                <Icon
+                  icon={ChevronDownIcon}
+                  size={1}
+                  style={{margin: '-0.375rem', color: 'var(--card-icon-color)'}}
+                />
               )}
             </Flex>
           </UIButton>

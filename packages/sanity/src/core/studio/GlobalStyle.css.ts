@@ -1,8 +1,11 @@
 import {css} from '#styled-system/css'
 
-// A resize handle icon, for browsers that support `::-webkit-resizer`. A data URI cannot read a
-// custom property, so the icon is a mask and the colour a background.
-const resizeHandle = `url("data:image/svg+xml,%3Csvg width='9' height='9' viewBox='0 0 9 9' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 8L8 1' stroke='black' stroke-linecap='round'/%3E%3Cpath d='M5 8L8 5' stroke='black' stroke-linecap='round'/%3E%3C/svg%3E%0A")`
+// The two diagonal strokes of the resize handle, for browsers that support `::-webkit-resizer`. A
+// data URI cannot read a custom property and `::-webkit-resizer` does not take a mask, so the
+// strokes are gradients that read the icon colour. The long one runs corner to corner of a 9px box,
+// the short one is a 3px box 1px in from the corner: the 9px icon of the handle in v4.
+const resizeColor = 'var(--card-icon-color, {colors.surface.default.icon})'
+const resizeStroke = `linear-gradient(to bottom right, transparent calc(50% - 0.5px), ${resizeColor} calc(50% - 0.5px), ${resizeColor} calc(50% + 0.5px), transparent calc(50% + 0.5px))`
 
 const scrollbarThumb = 'var(--card-border-color, {colors.surface.default.border})'
 const scrollbarThumbHover = 'var(--card-muted-fg-color, {colors.surface.default.muted-fg})'
@@ -21,10 +24,10 @@ export const globalStyle = css({
   'backgroundColor': '{colors.surface.default.bg}',
 
   '& ::-webkit-resizer': {
-    backgroundColor: 'var(--card-icon-color, {colors.surface.default.icon})',
-    maskImage: resizeHandle,
-    maskRepeat: 'no-repeat',
-    maskPosition: 'bottom right',
+    backgroundImage: `${resizeStroke}, ${resizeStroke}`,
+    backgroundSize: '3px 3px, 9px 9px',
+    backgroundPosition: 'right 1px bottom 1px, right bottom',
+    backgroundRepeat: 'no-repeat',
   },
 
   '&::-webkit-scrollbar, & ::-webkit-scrollbar': {

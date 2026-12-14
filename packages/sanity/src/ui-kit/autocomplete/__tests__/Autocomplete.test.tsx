@@ -1,6 +1,6 @@
 import {act, render, screen, waitFor} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import {useState} from 'react'
+import {type Ref, useEffect, useRef, useState} from 'react'
 import {describe, expect, it, vi} from 'vitest'
 
 import {Autocomplete} from '../Autocomplete'
@@ -434,5 +434,53 @@ describe('Autocomplete', () => {
     expect(customProperties.getPropertyValue('--kit-padding-bp1')).not.toBe('')
     expect(customProperties.getPropertyValue('--kit-padding-bp2')).not.toBe('')
     expect(customProperties.getPropertyValue('--kit-gap-bp2')).not.toBe('')
+  })
+})
+
+describe('Autocomplete ref', () => {
+  function MountFocus(props: {
+    onFocus: () => void
+    seen: (element: HTMLInputElement | null) => void
+  }) {
+    const ref = useRef<HTMLInputElement>(null)
+    const mounted = useRef(false)
+    useEffect(() => {
+      if (mounted.current) return
+      mounted.current = true
+      props.seen(ref.current)
+      ref.current?.focus()
+    })
+    return <Autocomplete id="fruit" onFocus={props.onFocus} options={OPTIONS} ref={ref} />
+  }
+
+  it('hands the input to the ref after the mount commit, as @sanity/ui does', async () => {
+    const onFocus = vi.fn()
+    const seen = vi.fn()
+    render(<MountFocus onFocus={onFocus} seen={seen} />)
+
+    // A mount effect finds no input, so it does not focus the field
+    expect(seen).toHaveBeenCalledWith(null)
+    expect(onFocus).not.toHaveBeenCalled()
+    expect(document.body).toHaveFocus()
+  })
+
+  it('keeps the ref on the input for the rest of its life and clears it on unmount', async () => {
+    let current: HTMLInputElement | null | undefined
+    function Probe(props: {ref: Ref<HTMLInputElement>}) {
+      return <Autocomplete id="fruit" options={OPTIONS} ref={props.ref} />
+    }
+    const ref = {
+      get current() {
+        return current ?? null
+      },
+      set current(value: HTMLInputElement | null) {
+        current = value
+      },
+    }
+    const {unmount} = render(<Probe ref={ref} />)
+
+    await waitFor(() => expect(current).toBe(screen.getByRole('combobox')))
+    unmount()
+    expect(current).toBeNull()
   })
 })

@@ -14,6 +14,7 @@ import {
   useCallback,
   useDeferredValue,
   useEffect,
+  useImperativeHandle,
   useReducer,
   useRef,
   useState,
@@ -28,7 +29,7 @@ import {popupPortal} from '../layer/Portal.css'
 import {menuItem, menuItemText} from '../menu/MenuItem.css'
 import {PopupLayer, usePopoverParts} from '../menu/MenuPopover'
 import {selectableTone} from '../menu/selectableTone.css'
-import {baseValue, propsOf, setRef} from '../menu/utils'
+import {baseValue, propsOf} from '../menu/utils'
 import {useKeepOutsideVisible} from '../overlays/useKeepOutsideVisible'
 import {
   flexChildDefs,
@@ -253,14 +254,15 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
     disabledRef.current = disabled
   })
 
-  const handleInputRef = useCallback(
-    (element: HTMLInputElement | null) => {
-      inputElementRef.current = element
-      setInputElement(element)
-      setRef(forwardedRef, element)
-    },
-    [forwardedRef],
-  )
+  const handleInputRef = useCallback((element: HTMLInputElement | null) => {
+    inputElementRef.current = element
+    setInputElement(element)
+  }, [])
+
+  // As in v4, the caller's ref gets the input once the input has been committed and rendered with,
+  // not during the commit that mounts it: a mount effect of the caller that focuses the input finds
+  // none, and the field's own `autoFocus` is what focuses it on mount
+  useImperativeHandle(forwardedRef, () => inputElement as HTMLInputElement, [inputElement])
 
   const listBoxId = `${id}-listbox`
   const options: Option[] = Array.isArray(optionsProp) ? optionsProp : EMPTY_ARRAY

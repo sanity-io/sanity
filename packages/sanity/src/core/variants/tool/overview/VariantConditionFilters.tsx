@@ -254,7 +254,11 @@ function FilterChip({
     <Card border padding={1} radius={2} style={{flex: 'none'}} tone="primary">
       <Flex alignItems="center" gap={2}>
         <Box paddingLeft={1}>
-          <Icon icon={ChipIcon} size={1} style={{margin: '-0.375rem', display: 'block'}} />
+          <Icon
+            icon={ChipIcon}
+            size={1}
+            style={{margin: '-0.375rem', display: 'block', color: 'var(--card-icon-color)'}}
+          />
         </Box>
         {!iconOnly && (
           <Text
