@@ -182,6 +182,8 @@ function DialogFrame({
   const bodyRef = useRef<HTMLDivElement | null>(null)
   const mounted = useRef(true)
   const pressedBackdrop = useRef(false)
+  const pressedDialog = useRef(false)
+  const releasedUnpressed = useRef(false)
   const handledEscape = useRef(false)
   /** The element the popovers, menus and pickers below the dialog render into. */
   const [dialogPortalElement, setDialogPortalElement] = useState<HTMLDivElement | null>(null)
@@ -243,6 +245,12 @@ function DialogFrame({
   // before the owner has decided.
   const handleCancel: ReactEventHandler<HTMLDialogElement> = (event) => {
     event.preventDefault()
+    // The press that opened the dialog ends on its backdrop, which the browser takes for a click
+    // outside. The press started before the dialog existed, so it is not one.
+    if (releasedUnpressed.current) {
+      releasedUnpressed.current = false
+      return
+    }
     if (pressedBackdrop.current) {
       pressedBackdrop.current = false
       onClickOutside?.()
@@ -277,7 +285,18 @@ function DialogFrame({
   }
 
   const handlePointerDown = (event: PointerEvent<HTMLDialogElement>) => {
+    pressedDialog.current = true
     pressedBackdrop.current = isOutsideDialog(event)
+  }
+
+  const handlePointerUp = () => {
+    if (!pressedDialog.current) {
+      releasedUnpressed.current = true
+      setTimeout(() => {
+        releasedUnpressed.current = false
+      }, 0)
+    }
+    pressedDialog.current = false
   }
 
   // A backdrop press that didn't end in a light-dismiss `cancel` must not turn the next Escape into
@@ -320,6 +339,7 @@ function DialogFrame({
         onKeyDown={handleKeyDown}
         onClick={handleClick}
         onPointerDown={handlePointerDown}
+        onPointerUp={handlePointerUp}
         open
         ref={dialogRefs}
         size={toDialogSize(width) as ComponentProps<typeof UIDialog>['size']}
