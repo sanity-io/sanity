@@ -110,13 +110,6 @@ vi.mock('../../../astryx/layer/useBoundaryElement', () => ({
   useBoundaryElement: () => ({element: mockBoundaryElement}),
 }))
 
-// `useReferenceAutocompletePopoverBoundary` reads the boundary from `@sanity/ui` until the hooks
-// of the form move to the gap kit, so the same element is served through both.
-vi.mock('@sanity/ui', async (importOriginal) => ({
-  ...((await importOriginal()) as Record<string, unknown>),
-  useBoundaryElement: () => ({version: 0.0, element: mockBoundaryElement}),
-}))
-
 vi.mock('../../../i18n/hooks/useTranslation', () => ({
   useTranslation: () => ({t: (key: string) => key}),
 }))
