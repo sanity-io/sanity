@@ -1,12 +1,12 @@
+import {Text} from '@astryxdesign/core/Text'
 import {configure, takeSnapshot} from '@chromatic-com/vitest'
-import {Card} from '@sanity/ui'
-import {Text} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {expectStable, testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../../astryx'
 import {type FormNodePresence} from '../../../../../presence/types'
 import {UserPresenceCursor} from '../UserPresenceCursor'
 
@@ -37,13 +37,13 @@ const USER_B = presenceFor('user-B', 'User B', 15)
 function UserPresenceCursorHarness() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={5} style={{maxWidth: 480}}>
-        <Text as="div" trim={true}>
+      <StudioCard padding={5} style={{maxWidth: 480}}>
+        <Text as="div" color="inherit" hasCapsize type="body">
           Hello, <UserPresenceCursor presence={USER_A} />
           this is <UserPresenceCursor presence={USER_B} />
           some text in the editor.
         </Text>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

@@ -9,7 +9,6 @@ import {
   type ObjectSchemaType,
   type PortableTextBlock,
 } from '@sanity/types'
-import {Card, PortalProvider, usePortal} from '@sanity/ui'
 import {useMemo, useState} from 'react'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -17,12 +16,13 @@ import {page, userEvent} from 'vitest/browser'
 
 import {isShown, testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {PortalProvider, StudioCard, usePortal} from '../../../../../astryx'
 import {useSchema} from '../../../../../hooks/useSchema'
 import {
   PortableTextMemberSchemaTypesProvider,
   usePortableTextMemberSchemaTypes,
 } from '../../contexts/PortableTextMemberSchemaTypes'
-import {ToolbarCard} from '../../Editor.styles'
+import {styles as editorStyles} from '../../Editor.styles'
 import {BlockStyleSelect} from '../BlockStyleSelect'
 import {getBlockStyles} from '../helpers'
 
@@ -101,16 +101,16 @@ function BlockStyleSelectHarness() {
       <PortableTextMemberSchemaTypesProvider schemaType={schemaType}>
         <EditorProvider initialConfig={initialConfig}>
           <div ref={setBoundaryElement} style={{minHeight: 480}}>
-            <Card border radius={1} style={{maxWidth: 480}}>
-              <ToolbarCard shadow={1}>
+            <StudioCard border radius={1} style={{maxWidth: 480}}>
+              <StudioCard shadow={1} xstyle={editorStyles.toolbarCard}>
                 <div data-testid="block-style-select" style={{maxWidth: 200}}>
                   <StyleSelect boundaryElement={boundaryElement} />
                 </div>
-              </ToolbarCard>
-              <Card padding={3}>
+              </StudioCard>
+              <StudioCard padding={3}>
                 <PortableTextEditable data-testid="editable" style={{outline: 'none'}} />
-              </Card>
-            </Card>
+              </StudioCard>
+            </StudioCard>
           </div>
         </EditorProvider>
       </PortableTextMemberSchemaTypesProvider>
