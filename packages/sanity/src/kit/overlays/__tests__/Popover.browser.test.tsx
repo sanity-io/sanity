@@ -114,6 +114,26 @@ describe('Popover content wrapper', () => {
   })
 })
 
+describe('Popover overflow', () => {
+  test('moves to the wrapper, so the popup itself never scrolls', async () => {
+    await render(
+      <KitRoot>
+        <Popover
+          content={<p>Content</p>}
+          data-testid="popup"
+          open
+          overflow="hidden"
+          referenceElement={document.body}
+        />
+      </KitRoot>,
+    )
+    await expect.element(page.getByText('Content')).toBeVisible()
+    const popup = popupOf('popup')
+    expect(getComputedStyle(wrapperOf(popup)).overflowY).toBe('hidden')
+    expect(getComputedStyle(popup).overflowY).not.toBe('auto')
+  })
+})
+
 describe('Popover placement constraints', () => {
   test('a lateral-only fallback list keeps a flyout beside its row near the bottom edge', async () => {
     await render(

@@ -53,6 +53,11 @@ const styles = stylex.create({
   matchWidth: {
     width: 'var(--anchor-width)',
   },
+  overflowAuto: {overflow: 'auto'},
+  overflowHidden: {overflow: 'hidden'},
+  overflowVisible: {overflow: 'visible'},
+  overflowClip: {overflow: 'clip'},
+  overflowScroll: {overflow: 'scroll'},
   overflow: (overflow: string) => ({overflow}),
   dark: {colorScheme: 'dark'},
   light: {colorScheme: 'light'},
@@ -65,6 +70,24 @@ const styles = stylex.create({
 })
 
 const DEFAULT_COLLISION_PADDING = 8
+
+/** The `overflow` of the wrapper: a static style for the usual values, so no inline variable. */
+function overflowStyle(overflow: string = 'auto'): StyleXArg {
+  switch (overflow) {
+    case 'auto':
+      return styles.overflowAuto
+    case 'hidden':
+      return styles.overflowHidden
+    case 'visible':
+      return styles.overflowVisible
+    case 'clip':
+      return styles.overflowClip
+    case 'scroll':
+      return styles.overflowScroll
+    default:
+      return styles.overflow(overflow)
+  }
+}
 
 /**
  * The room to keep from the top and bottom of the window so the popup stays inside `boundary`
@@ -213,7 +236,7 @@ export function Popover(props: PopoverProps) {
   ]
   const wrapper: StyleXArg[] = [
     styles.wrapper,
-    styles.overflow(overflow ?? 'auto'),
+    overflowStyle(overflow),
     paddingStyles(padding),
     wrapperXstyle,
   ]
