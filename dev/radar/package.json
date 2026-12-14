@@ -19,7 +19,6 @@
     "@repo/utils": "workspace:*",
     "@sanity/client": "catalog:",
     "@sanity/icons": "^5.4.1",
-    "@sanity/ui": "catalog:",
     "@visx/axis": "^4.0.0",
     "@visx/group": "^4.0.0",
     "@visx/responsive": "^4.0.0",

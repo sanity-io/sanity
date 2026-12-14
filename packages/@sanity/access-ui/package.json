@@ -48,7 +48,6 @@
   "dependencies": {
     "@sanity/client": "catalog:",
     "@sanity/icons": "^5.4.1",
-    "@sanity/ui": "catalog:",
     "react-rx": "catalog:",
     "rxjs": "^7.8.2",
     "ui5": "catalog:"
@@ -68,7 +67,6 @@
     "oxc-transform-react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "styled-components": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",

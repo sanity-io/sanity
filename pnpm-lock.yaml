@@ -480,9 +480,6 @@ importers:
       '@sanity/icons':
         specifier: ^5.4.1
         version: 5.4.1(react@19.3.1)
-      '@sanity/ui':
-        specifier: 'catalog:'
-        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -548,9 +545,6 @@ importers:
 
   dev/embedded-studio:
     dependencies:
-      '@sanity/ui':
-        specifier: 'catalog:'
-        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -631,9 +625,6 @@ importers:
       '@sanity/types':
         specifier: workspace:*
         version: link:../../packages/@sanity/types
-      '@sanity/ui':
-        specifier: 'catalog:'
-        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@sanity/visual-editing-csm':
         specifier: ^3.0.19
         version: 3.0.19(@sanity/client@8.18.0)(@sanity/types@packages+@sanity+types)(typescript@7.0.2)
@@ -649,9 +640,6 @@ importers:
       refractor:
         specifier: ^5.0.0
         version: 5.0.0
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
       ui5:
         specifier: 'catalog:'
         version: '@sanity/ui@5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)'
@@ -686,9 +674,6 @@ importers:
       '@sanity/icons':
         specifier: ^5.4.1
         version: 5.4.1(react@19.3.1)
-      '@sanity/ui':
-        specifier: 'catalog:'
-        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@visx/axis':
         specifier: ^4.0.0
         version: 4.0.0(@types/react@19.3.3)(react@19.3.1)
@@ -863,9 +848,6 @@ importers:
 
   dev/studio-diagnostics-viewer:
     dependencies:
-      '@sanity/ui':
-        specifier: 'catalog:'
-        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -1228,9 +1210,6 @@ importers:
 
   examples/studios/ecommerce-studio:
     dependencies:
-      '@sanity/ui':
-        specifier: 'catalog:'
-        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -1870,9 +1849,6 @@ importers:
       '@sanity/icons':
         specifier: ^5.4.1
         version: 5.4.1(react@19.3.1)
-      '@sanity/ui':
-        specifier: 'catalog:'
-        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       react-rx:
         specifier: 'catalog:'
         version: 7.1.0(react@19.3.1)(rxjs@7.8.2)
@@ -1925,9 +1901,6 @@ importers:
       react-dom:
         specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
       tsdown:
         specifier: 'catalog:'
         version: 0.23.8(@tsdown/css@0.23.8)(@vitejs/devtools@0.9.1)(oxc-resolver@11.24.2)(publint@0.3.25)(tsx@4.23.15)(typescript@7.0.2)

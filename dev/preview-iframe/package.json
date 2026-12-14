@@ -18,13 +18,11 @@
     "@sanity/image-url": "^2.2.0",
     "@sanity/react-loader": "^2.3.0",
     "@sanity/types": "workspace:*",
-    "@sanity/ui": "catalog:",
     "@sanity/visual-editing-csm": "^3.0.19",
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-refractor": "^4.0.0",
     "refractor": "^5.0.0",
-    "styled-components": "catalog:",
     "ui5": "catalog:"
   },
   "devDependencies": {

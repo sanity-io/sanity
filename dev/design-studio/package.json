@@ -31,7 +31,6 @@
   },
   "dependencies": {
     "@sanity/icons": "^5.4.1",
-    "@sanity/ui": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "sanity": "workspace:*",
