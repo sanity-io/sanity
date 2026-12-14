@@ -15,11 +15,11 @@ import {
 } from 'react'
 import {createPortal} from 'react-dom'
 
-import {type Placement, toAstryxPlacement} from '../_shared/placement'
+import {type Placement} from '../_shared/placement'
 import {spacePx} from '../_shared/space'
 import {type StateTone, themeTone} from '../_shared/tones'
 import {withElementRef} from '../_shared/withElementRef'
-import {useBoundaryFit} from './useBoundaryFit'
+import {useAnchoredLayout} from './useAnchoredLayout'
 
 const styles = stylex.create({
   content: {
@@ -33,9 +33,10 @@ const styles = stylex.create({
 })
 
 /**
- * Astryx anchors a popover to an element with CSS anchor positioning, so a `referenceElement` that
- * is only an object with a `getBoundingClientRect` (the `@sanity/ui` 4 "virtual element": a text
- * selection, a range) gets a stand-in element placed at its rectangle.
+ * Astryx wants an element to anchor a popover to, so a `referenceElement` that is only an object
+ * with a `getBoundingClientRect` (the `@sanity/ui` 4 "virtual element": a text selection, a range)
+ * gets a stand-in element placed at its rectangle. The popover itself is placed against the
+ * rectangle.
  */
 function isVirtualElement(reference: HTMLElement): boolean {
   return !('nodeType' in reference)
@@ -61,6 +62,8 @@ function createStandIn(reference: HTMLElement): HTMLElement {
   return element
 }
 
+const CUSTOM_POSITIONING = {positioning: 'custom'} as const
+
 /** @internal */
 export type PopoverProps = {
   /** The element the popover is anchored to. Use `referenceElement` for one you do not render. */
@@ -69,20 +72,19 @@ export type PopoverProps = {
   disabled?: boolean
   /**
    * Placements to try, in order, when the content does not fit beside the anchor inside
-   * `floatingBoundary`. Without a boundary Astryx flips a popover that does not fit the viewport by
-   * itself.
+   * `floatingBoundary` (the viewport without one). Defaults to the opposite side.
    */
   fallbackPlacements?: Placement[]
   /**
-   * The popover stays inside this element: it takes the first placement with room for its content
-   * and its height is capped to that room. Astryx alone only keeps a popover inside the viewport.
+   * The popover stays inside this element instead of the viewport: it takes the first placement
+   * with room for its content and its height is capped to that room.
    */
   floatingBoundary?: HTMLElement | null
   /** The popover hides while its anchor is scrolled out of this element. */
   referenceBoundary?: HTMLElement | null
   /** The popover grows no wider than its reference element. */
   matchReferenceWidth?: boolean
-  /** Astryx constrains the size of a popover to the viewport by itself. */
+  /** A popover is always constrained to the room beside its anchor. */
   constrainSize?: boolean
   preventOverflow?: boolean
   modal?: boolean
@@ -198,7 +200,9 @@ export function Popover(
   const show = useEffectEvent(() => showPopover({skipAutoFocus: true}))
   const hide = useEffectEvent(() => hidePopover())
 
-  const fit = useBoundaryFit({
+  // Astryx places a layer with CSS anchor positioning, which older engines lack and Firefox gets
+  // wrong for an anchor in a scrolled container: the popover is placed with measured coordinates
+  const layout = useAnchoredLayout({
     anchor: referenceElement ?? childElement,
     body: bodyElement,
     fallbackPlacements,
@@ -207,8 +211,7 @@ export function Popover(
     placement: placementProp,
     referenceBoundary,
   })
-  const {placement, alignment} = toAstryxPlacement(fit.placement)
-  const isVisible = isShown && !fit.hidden
+  const isVisible = isShown && !layout.hidden
   // Closed content goes hidden only after `hidePopover()` ran: hiding it first would move the focus
   // out of the popover before the popover could hand it back to the element it came from
   const [isContentActive, setIsContentActive] = useState(isVisible)
@@ -273,10 +276,10 @@ export function Popover(
         ...styleProps,
         ...surface,
         padding: padding ? spacePx(padding) : undefined,
-        maxHeight: fit.maxHeight,
-        overflow: overflow ?? (fit.maxHeight === undefined ? undefined : 'auto'),
+        maxHeight: layout.maxHeight,
+        overflow: overflow ?? (layout.maxHeight === undefined ? undefined : 'auto'),
         width: width === 'auto' ? undefined : `var(--sanity-container-${width})`,
-        maxWidth: matchReferenceWidth ? 'anchor-size(width)' : undefined,
+        maxWidth: matchReferenceWidth ? layout.anchorWidth : undefined,
         ...style,
       }}
     >
@@ -290,8 +293,8 @@ export function Popover(
     <>
       {children ? withElementRef(children, {}, setChildElement) : null}
       {portal
-        ? portalElement && createPortal(renderPopover(body, {placement, alignment}), portalElement)
-        : renderPopover(body, {placement, alignment})}
+        ? portalElement && createPortal(renderPopover(body, CUSTOM_POSITIONING), portalElement)
+        : renderPopover(body, CUSTOM_POSITIONING)}
     </>
   )
 }
