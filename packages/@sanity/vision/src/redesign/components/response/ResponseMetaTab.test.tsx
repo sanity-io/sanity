@@ -110,9 +110,15 @@ function holdFrames() {
     queue.push(callback)
     return queue.length
   })
-  onTestFinished(() => frame.mockRestore())
+  // The globe measures its animation from the clock when it starts, so the clock stands still: a
+  // slow render would otherwise count as time the animation has already run
+  const started = performance.now()
+  const clock = vi.spyOn(performance, 'now').mockReturnValue(started)
+  onTestFinished(() => {
+    frame.mockRestore()
+    clock.mockRestore()
+  })
   return async (elapsed: number) => {
-    const started = performance.now()
     await act(async () => {
       for (const callback of queue.splice(0)) callback(started + elapsed)
     })
