@@ -58,19 +58,24 @@ export interface RadioProps extends Omit<HTMLProps<HTMLInputElement>, 'as' | 'ty
 }
 
 /**
- * Same props as v4's `Radio`. The UI SDK `Radio` only exists inside a `RadioGroup`, and v4's call
+ * Same props as v4's `Radio`, which renders a read-only radio disabled (and marks it with
+ * `data-read-only`), because a native radio ignores `readOnly` and would still change on a click or
+ * an arrow key. The UI SDK `Radio` only exists inside a `RadioGroup`, and v4's call
  * sites group radios by `name` across the page, so this stays a native radio input with kit styles.
  */
 export function Radio(props: RadioProps) {
-  const {className, customValidity, ref, style, xstyle, ...rest} = props
+  const {className, customValidity, disabled, readOnly, ref, style, xstyle, ...rest} = props
   const invalid = Boolean(customValidity)
 
   return (
     <input
+      data-read-only={!disabled && readOnly ? '' : undefined}
+      data-ui="Radio"
       {...rest}
       {...sx([styles.root, invalid && styles.invalid, xstyle], className, style)}
       aria-invalid={invalid || undefined}
-      data-ui="Radio"
+      disabled={disabled || readOnly}
+      readOnly={readOnly}
       ref={(node) => {
         node?.setCustomValidity(customValidity ?? '')
         if (typeof ref === 'function') return ref(node)
