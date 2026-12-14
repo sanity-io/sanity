@@ -262,14 +262,35 @@ describe('DocumentVariantsMenu', () => {
     const menu = await openMenu()
 
     const selectedItem = within(menu).getByTestId(`document-variant-${firstTime._id}`)
-    expect(selectedItem).toHaveAttribute('role', 'menuitem')
+    expect(selectedItem).toHaveAttribute('role', 'menuitemradio')
     expect(selectedItem).toHaveAttribute('aria-checked', 'true')
     const defaultItem = within(menu).getByTestId('document-variant-default')
-    expect(defaultItem).toHaveAttribute('role', 'menuitem')
+    expect(defaultItem).toHaveAttribute('role', 'menuitemradio')
     expect(defaultItem).toHaveAttribute('aria-checked', 'false')
     expect(within(menu).getByLabelText('Search variant definitions…')).toBe(
       within(menu).getByPlaceholderText('Search variant definitions…'),
     )
+  })
+
+  it('moves the focus across the radio rows with the arrow keys', async () => {
+    render(<DocumentVariantsMenu />, {wrapper})
+
+    const menu = await openMenu()
+    const rows = within(menu).getAllByRole('menuitemradio')
+    expect(rows.length).toBeGreaterThanOrEqual(3)
+    expect(rows[0]).toBe(within(menu).getByTestId('document-variant-default'))
+
+    rows[0].focus()
+    await userEvent.keyboard('{ArrowDown}')
+    expect(rows[1]).toHaveFocus()
+    await userEvent.keyboard('{ArrowDown}')
+    expect(rows[2]).toHaveFocus()
+    await userEvent.keyboard('{ArrowUp}')
+    expect(rows[1]).toHaveFocus()
+    await userEvent.keyboard('{End}')
+    expect(rows.at(-1)).toHaveFocus()
+    await userEvent.keyboard('{ArrowDown}')
+    expect(rows[0]).toHaveFocus()
   })
 
   it('selects a variant of the default type', async () => {

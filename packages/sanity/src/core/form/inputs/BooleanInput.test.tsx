@@ -1,9 +1,11 @@
 import {defineField, type FormNodeValidation} from '@sanity/types'
 import {screen, waitFor} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
+import {useState} from 'react'
 import {describe, expect, it} from 'vitest'
 
 import {renderBooleanInput} from '../../../../test/form/renderBooleanInput'
+import {type BooleanInputProps} from '../types/inputProps'
 import {BooleanInput} from './BooleanInput'
 
 const defs = {
@@ -11,6 +13,13 @@ const defs = {
     name: 'booleanTest',
     title: 'Switch',
     type: 'boolean',
+  }),
+
+  booleanCheckbox: defineField({
+    name: 'booleanCheckbox',
+    title: 'Checkbox',
+    type: 'boolean',
+    options: {layout: 'checkbox'},
   }),
 
   booleanReadOnly: defineField({
@@ -65,8 +74,108 @@ it('renders the boolean input field', async () => {
   const input = result.container.querySelector('input[id="booleanTest"]')
   expect(input).toBeDefined()
   expect(input).toHaveAttribute('type', 'checkbox')
-  // `@sanity/ui` 5's switch has no mixed state: an unset value reads as off
-  expect(input).not.toBeChecked()
+})
+
+describe('Unset, false and true', () => {
+  it('draws a switch with no value as mixed, and not as off', async () => {
+    const {result} = await renderBooleanInput({
+      fieldDefinition: defs.booleanTest,
+      render: (inputProps) => <BooleanInput {...inputProps} value={undefined} />,
+    })
+
+    const input = result.container.querySelector<HTMLInputElement>('input[id="booleanTest"]')!
+    expect(input).toBePartiallyChecked()
+    expect(input.indeterminate).toBe(true)
+  })
+
+  it('draws a switch that is false as off', async () => {
+    const {result} = await renderBooleanInput({
+      fieldDefinition: defs.booleanTest,
+      render: (inputProps) => <BooleanInput {...inputProps} value={false} />,
+    })
+
+    const input = result.container.querySelector<HTMLInputElement>('input[id="booleanTest"]')!
+    expect(input).not.toBeChecked()
+    expect(input).not.toBePartiallyChecked()
+    expect(input.indeterminate).toBe(false)
+  })
+
+  it('draws a switch that is true as on', async () => {
+    const {result} = await renderBooleanInput({
+      fieldDefinition: defs.booleanTest,
+      render: (inputProps) => <BooleanInput {...inputProps} value />,
+    })
+
+    const input = result.container.querySelector<HTMLInputElement>('input[id="booleanTest"]')!
+    expect(input).toBeChecked()
+    expect(input).not.toBePartiallyChecked()
+    expect(input.indeterminate).toBe(false)
+  })
+
+  it('draws a checkbox with no value as mixed, false as off and true as on', async () => {
+    const unset = await renderBooleanInput({
+      fieldDefinition: defs.booleanCheckbox,
+      render: (inputProps) => <BooleanInput {...inputProps} value={undefined} />,
+    })
+    expect(
+      unset.result.container.querySelector('input[id="booleanCheckbox"]'),
+    ).toBePartiallyChecked()
+    unset.result.unmount()
+
+    const off = await renderBooleanInput({
+      fieldDefinition: defs.booleanCheckbox,
+      render: (inputProps) => <BooleanInput {...inputProps} value={false} />,
+    })
+    const offInput = off.result.container.querySelector('input[id="booleanCheckbox"]')
+    expect(offInput).not.toBeChecked()
+    expect(offInput).not.toBePartiallyChecked()
+    off.result.unmount()
+
+    const on = await renderBooleanInput({
+      fieldDefinition: defs.booleanCheckbox,
+      render: (inputProps) => <BooleanInput {...inputProps} value />,
+    })
+    const onInput = on.result.container.querySelector('input[id="booleanCheckbox"]')
+    expect(onInput).toBeChecked()
+    expect(onInput).not.toBePartiallyChecked()
+  })
+
+  it('leaves the mixed state once the switch is turned on, and returns to it when unset', async () => {
+    function Controlled(props: {inputProps: BooleanInputProps}) {
+      const [value, setValue] = useState<boolean | undefined>(undefined)
+      return (
+        <>
+          <button onClick={() => setValue(undefined)} type="button">
+            Unset
+          </button>
+          <BooleanInput
+            {...props.inputProps}
+            elementProps={{
+              ...props.inputProps.elementProps,
+              onChange: (event) => {
+                if (event.currentTarget instanceof HTMLInputElement) {
+                  setValue(event.currentTarget.checked)
+                }
+              },
+            }}
+            value={value}
+          />
+        </>
+      )
+    }
+    const {result} = await renderBooleanInput({
+      fieldDefinition: defs.booleanTest,
+      render: (inputProps) => <Controlled inputProps={inputProps} />,
+    })
+
+    const input = result.container.querySelector<HTMLInputElement>('input[id="booleanTest"]')!
+    expect(input).toBePartiallyChecked()
+    await userEvent.click(input)
+    expect(input).toBeChecked()
+    expect(input).not.toBePartiallyChecked()
+    await userEvent.click(screen.getByRole('button', {name: 'Unset'}))
+    expect(input).toBePartiallyChecked()
+  })
 })
 
 describe('Mouse accessibility', () => {

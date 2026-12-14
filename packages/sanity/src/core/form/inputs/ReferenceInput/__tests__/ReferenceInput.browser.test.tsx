@@ -10,7 +10,7 @@ import {type ComponentProps, useCallback, useState} from 'react'
 import {of} from 'rxjs'
 import {FormBuilderContext} from 'sanity/_singletons'
 import {Box, TextInput, VStack} from 'ui5'
-import {describe, expect, test} from 'vitest'
+import {describe, expect, test, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
@@ -20,6 +20,7 @@ import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {toneProps} from '../../../../../ui-components/tones/tones'
 import {DefaultPreview} from '../../../../components/previews/general/DefaultPreview'
 import {useSchema} from '../../../../hooks/useSchema'
+import {EditPortal} from '../../../components/EditPortal'
 import {type FormBuilderContextValue} from '../../../FormBuilderContext'
 import {type StudioReferenceInputProps} from '../../../studio/inputs/reference/StudioReferenceInput'
 import {type RenderPreviewCallback} from '../../../types/renderCallback'
@@ -177,6 +178,32 @@ function ReferenceAutocompleteNoResults() {
   )
 }
 
+function ReferenceAutocompleteInEditDialog(props: {onClose: () => void}) {
+  const [referenceElement, setReferenceElement] = useState<HTMLDivElement | null>(null)
+  const [searchString, setSearchString] = useState('')
+  const handleQueryChange = useCallback((query: string | null) => setSearchString(query ?? ''), [])
+
+  return (
+    <FormBuilderContext.Provider value={FORM_BUILDER}>
+      <EditPortal type="dialog" header="Edit author" onClose={props.onClose} width={1}>
+        <div ref={setReferenceElement}>
+          <ReferenceAutocomplete
+            data-testid="autocomplete"
+            id="reference-autocomplete-in-dialog"
+            onQueryChange={handleQueryChange}
+            options={NO_OPTIONS}
+            path={AUTHOR_PATH}
+            placeholder="Type to search"
+            radius={2}
+            referenceElement={referenceElement}
+            searchString={searchString}
+          />
+        </div>
+      </EditPortal>
+    </FormBuilderContext.Provider>
+  )
+}
+
 function ReferenceAutocompleteHarness() {
   return (
     <TestWrapper schemaTypes={SCHEMA}>
@@ -225,5 +252,32 @@ describe('reference input', () => {
     // Parking the pointer leaves the input focused, so the popover stays open.
     await settleChromaticEndState()
     await expect.element($popover).toBeVisible()
+  })
+
+  test('closes the results first on Escape in an edit dialog, then the dialog', async () => {
+    const onClose = vi.fn()
+    void render(
+      <TestWrapper schemaTypes={SCHEMA}>
+        <ReferenceAutocompleteInEditDialog onClose={onClose} />
+      </TestWrapper>,
+    )
+
+    const $input = page.getByTestId('autocomplete')
+    await userEvent.click($input)
+    await userEvent.keyboard('Ursula')
+    const $popover = page.getByTestId('autocomplete-popover')
+    await expect.element($popover).toBeVisible()
+    expect($popover.element().matches(':popover-open')).toBe(true)
+    await expect.element($input).toHaveFocus()
+
+    await userEvent.keyboard('{Escape}')
+    await expect.element($popover).not.toBeInTheDocument()
+    await expect.element($input).toHaveFocus()
+    await new Promise((resolve) => setTimeout(resolve, 200))
+    expect(onClose).not.toHaveBeenCalled()
+    expect(document.querySelector('dialog')?.open).toBe(true)
+
+    await userEvent.keyboard('{Escape}')
+    await expect.poll(() => onClose.mock.calls.length).toBe(1)
   })
 })

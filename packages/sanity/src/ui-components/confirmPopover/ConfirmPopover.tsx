@@ -86,7 +86,10 @@ function ConfirmPopoverContent({
 
   const handleGlobalKeyDown = useCallback(
     (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && isTopLayer) onCancel()
+      if (event.key !== 'Escape' || !isTopLayer) return
+      event.preventDefault()
+      event.stopPropagation()
+      onCancel()
     },
     [isTopLayer, onCancel],
   )

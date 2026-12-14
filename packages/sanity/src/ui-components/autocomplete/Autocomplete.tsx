@@ -429,6 +429,11 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
       return
     }
     if (event.key === 'Escape') {
+      // An open list takes the key, so that the dialog or popover the input sits in stays open
+      if (popupShown) {
+        event.preventDefault()
+        event.stopPropagation()
+      }
       dispatch({type: 'root/escape'})
       popoverMouseWithinRef.current = false
       onQueryChange?.(null)
