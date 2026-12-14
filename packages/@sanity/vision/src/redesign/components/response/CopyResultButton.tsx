@@ -52,7 +52,6 @@ export function CopyResultButton({
       data-testid={testId}
       disabled={disabled}
       icon={icon}
-      // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
       level="tertiary"
       onClick={() => void handleClick()}
       tabIndex={tabIndex}
@@ -63,7 +62,6 @@ export function CopyResultButton({
       data-testid={testId}
       disabled={disabled}
       iconStart={icon}
-      // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
       level="secondary"
       onClick={() => void handleClick()}
       tabIndex={tabIndex}

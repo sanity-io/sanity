@@ -30,6 +30,7 @@ import {
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {afterEach, beforeEach, describe, expect, it, onTestFinished, vi} from 'vitest'
 
+import {TestToastProvider} from '../../../test/toast'
 import {tooltipOf} from '../../../test/tooltip'
 import {
   VisionAgentActionInvoked,
@@ -631,6 +632,12 @@ function showResponseTab() {
   fireEvent.click(document.getElementById('vision-response-response-tab') as HTMLElement)
 }
 
+/** A toast's text in the visible toast region; the live region that announces it repeats the text */
+async function findToast(text: string) {
+  const region = await screen.findByRole('region', {name: 'Notifications'})
+  return within(region).findByText(text)
+}
+
 function renderRedesign(
   perspective: PerspectiveContextValue = BASE_PERSPECTIVE,
   {ai}: {ai?: VisionAiConfig} = {},
@@ -644,14 +651,16 @@ function renderRedesign(
     <ThemeProvider theme={theme}>
       <ToastProvider>
         <LayerProvider>
-          <Activity mode={mode}>
-            <VisionRedesign
-              config={{defaultApiVersion: '2025-02-19', ai}}
-              datasets={DEFAULTS.datasets}
-              projectId={PROJECT_ID}
-              defaultDataset="test"
-            />
-          </Activity>
+          <TestToastProvider>
+            <Activity mode={mode}>
+              <VisionRedesign
+                config={{defaultApiVersion: '2025-02-19', ai}}
+                datasets={DEFAULTS.datasets}
+                projectId={PROJECT_ID}
+                defaultDataset="test"
+              />
+            </Activity>
+          </TestToastProvider>
         </LayerProvider>
       </ToastProvider>
     </ThemeProvider>
@@ -1011,7 +1020,7 @@ describe('VisionRedesign', () => {
   it('sets the empty result in the box of the query editor first line', () => {
     renderRedesign()
     const empty = within(screen.getByTestId('vision-result')).getByTestId('vision-result-empty')
-    expect(empty.style.paddingTop).toBe(editorContentPaddingTop([], true))
+    expect(empty.style.paddingTop).toBe(editorContentPaddingTop(true))
     expect(empty.style.lineHeight).toBe(editorLineHeight)
   })
 
@@ -1673,7 +1682,7 @@ describe('VisionRedesign', () => {
       })
       const card = screen.getByTestId('vision-explain-verdict')
       expect(card.getAttribute('data-verdict')).toBe(verdict)
-      expect(card.getAttribute('data-tone')).toBe(tone)
+      expect(card.classList.contains(`sui-tone-${tone}`)).toBe(true)
       expect(text(card)).toBe(`vision.explain.verdict.${verdict}Because.`)
       // Nothing to show for the plan's detail without a walkthrough
       expect(screen.queryByTestId('vision-explanation-details-toggle')).toBeNull()
@@ -1722,7 +1731,7 @@ describe('VisionRedesign', () => {
         fireEvent.click(screen.getByTestId('vision-explain-plan-button'))
         await waitFor(() => expect(screen.getByTestId('vision-query-plan')).toBeTruthy())
         const before = screen.getAllByTestId('vision-plan-insight')[0]
-        expect(before.getAttribute('data-tone')).toBe('caution')
+        expect(before.classList.contains('sui-tone-caution')).toBe(true)
         expect(before.querySelector('[data-ui="Text"]')?.textContent).toBe(
           'vision.explain.insight.filter-in-memory',
         )
@@ -1731,7 +1740,7 @@ describe('VisionRedesign', () => {
         fireEvent.click(screen.getByTestId('vision-explain-button'))
         await screen.findByTestId('vision-explain-verdict')
         const [card] = screen.getAllByTestId('vision-plan-insight')
-        expect(card.getAttribute('data-tone')).toBe(tone)
+        expect(card.classList.contains(`sui-tone-${tone}`)).toBe(true)
         expect(card.querySelector('[data-ui="Text"]')?.textContent).toBe(message)
         expect(card.textContent).not.toContain('gets slow')
         if (guide) {
@@ -5536,7 +5545,7 @@ describe('VisionRedesign', () => {
     fireEvent.paste(document.body, {clipboardData: {getData: () => url}})
     await waitFor(() => expect(getQueryEditor().value).toBe('*'))
     // There is no navbar selector to select the variant with, so the toast does not point to it
-    await screen.findByText('vision.paste.variants-disabled')
+    await findToast('vision.paste.variants-disabled')
     expect(screen.queryByText('vision.paste.unavailable-variant')).toBeNull()
 
     fireEvent.click(screen.getByTestId('vision-sidebar-shared'))
@@ -5544,7 +5553,7 @@ describe('VisionRedesign', () => {
     // The pasted tab sends no variant, so it does not show this shared tab
     expect(open.hasAttribute('data-selected')).toBe(false)
     fireEvent.click(open)
-    await screen.findByText('vision.saved.variants-disabled')
+    await findToast('vision.saved.variants-disabled')
     expect(screen.queryByText('vision.saved.unavailable-variant')).toBeNull()
   })
 
@@ -5782,7 +5791,7 @@ describe('VisionRedesign', () => {
     fireEvent.paste(document.body, {clipboardData: {getData: () => curl}})
 
     await waitFor(() => expect(getQueryEditor().value).toBe(query))
-    await screen.findByText('vision.paste.parsed-curl')
+    await findToast('vision.paste.parsed-curl')
     openRequestTab('options')
     expect(selectValue('vision-option-dataset-select')).toBe('staging')
     expect(selectValue('vision-option-api-version-select')).toBe('v2021-10-21')
@@ -5865,14 +5874,14 @@ describe('VisionRedesign', () => {
     fireEvent.paste(document.body, {clipboardData: {getData: () => url}})
     await waitFor(() => expect(getQueryEditor().value).toBe('*'))
     // A tab cannot pin a variant, so the request runs without the saved one
-    await screen.findByText('vision.paste.unavailable-variant')
+    await findToast('vision.paste.unavailable-variant')
     cleanup()
 
     // With that variant selected in the navbar the tab sends it, and there is nothing to say
     renderRedesign({...BASE_PERSPECTIVE, selectedVariantNames: ['french']})
     fireEvent.paste(document.body, {clipboardData: {getData: () => url}})
     await waitFor(() => expect(getQueryEditor().value).toBe('*'))
-    await screen.findByText('vision.paste.parsed')
+    await findToast('vision.paste.parsed')
     expect(screen.queryByText('vision.paste.unavailable-variant')).toBeNull()
   })
 
@@ -5898,7 +5907,7 @@ describe('VisionRedesign', () => {
       expect(open.hasAttribute('data-selected')).toBe(false)
       fireEvent.click(open)
       await waitFor(() => expect(getQueryEditor().value).toBe('*'))
-      await screen.findByText('vision.saved.unavailable-variant')
+      await findToast('vision.saved.unavailable-variant')
     },
   )
 
@@ -5913,7 +5922,7 @@ describe('VisionRedesign', () => {
     })
 
     await waitFor(() => expect(getQueryEditor().value).toBe('*'))
-    await screen.findByText('vision.paste.unknown-dataset')
+    await findToast('vision.paste.unknown-dataset')
     openRequestTab('options')
     expect(selectValue('vision-option-dataset-select')).toBe('test')
     await waitFor(() =>
@@ -6346,7 +6355,7 @@ describe('VisionRedesign', () => {
     await waitFor(() => expect(getQueryEditor().value).toBe('*[_type == "page" && defined(title)]'))
     expect(screen.getAllByTestId('vision-tab')).toHaveLength(3)
 
-    fireEvent.change(within(screen.getByTestId('vision-drawer-shared')).getByRole('textbox'), {
+    fireEvent.change(within(screen.getByTestId('vision-drawer-shared')).getByRole('searchbox'), {
       target: {value: 'pa'},
     })
     expect(telemetry.log).toHaveBeenCalledWith(VisionSharedTabsSearched, withVisionVersion({}))
@@ -6575,7 +6584,7 @@ describe('VisionRedesign', () => {
     renderRedesign()
     fireEvent.click(screen.getByTestId('vision-sidebar-closed-tabs'))
     const drawer = await screen.findByTestId('vision-drawer-closed-tabs')
-    const search = within(drawer).getByRole('textbox')
+    const search = within(drawer).getByRole('searchbox')
     const rows = () => within(drawer).queryAllByTestId('vision-closed-tab').map(text)
 
     fireEvent.change(search, {target: {value: 'p'}})
@@ -6850,8 +6859,9 @@ describe('VisionRedesign', () => {
   it('lays out the result card as a flex column through its own display rule', async () => {
     renderRedesign()
     const result = await screen.findByTestId('vision-result')
-    const style = getComputedStyle(result)
-    expect(style.display).toBe('flex')
+    expect(result.dataset.ui).toBe('Flex')
+    expect(result.classList.contains('sui-display-flex')).toBe(true)
+    expect(result.classList.contains('sui-flex-direction-column')).toBe(true)
     expect(result.querySelector('[data-testid="vision-result-toolbar"]')).not.toBeNull()
   })
 
@@ -6860,8 +6870,10 @@ describe('VisionRedesign', () => {
     const root = await screen.findByTestId('vision-root')
     resizeElement(root, {width: 560, height: 800})
     expect(root.dataset.visionLayout).toBe('mobile')
-    const requestPane = root.querySelector<HTMLElement>('[id$="vision-mobile-request-pane"]')!
-    const responsePane = root.querySelector<HTMLElement>('[id$="vision-mobile-response-pane"]')!
+    const requestPane = root.querySelector<HTMLElement>('[role="tabpanel"][id$="-request-panel"]')!
+    const responsePane = root.querySelector<HTMLElement>(
+      '[role="tabpanel"][id$="-response-panel"]',
+    )!
     expect(requestPane.hidden).toBe(false)
     expect(responsePane.hidden).toBe(true)
     expect(getComputedStyle(responsePane).display).toBe('none')

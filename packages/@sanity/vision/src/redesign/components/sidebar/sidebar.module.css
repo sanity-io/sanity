@@ -98,3 +98,17 @@
   margin: 0;
   padding: 0;
 }
+
+/* A list row's button holds a title, a preview and a date: they start at its left and may wrap */
+.rowButton[data-ui='Button'] {
+  justify-content: flex-start;
+  height: auto;
+  text-align: start;
+  white-space: normal;
+  transition: background-color 100ms ease;
+}
+
+/* The expanded rail's buttons put their icon and label at the start, as the rail's rows do */
+.railItemExpanded [data-ui='Button'] {
+  justify-content: flex-start;
+}

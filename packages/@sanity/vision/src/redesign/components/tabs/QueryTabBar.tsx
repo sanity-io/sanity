@@ -1,7 +1,6 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {CloseIcon} from '@sanity/icons/Close'
 import {UsersIcon} from '@sanity/icons/Users'
-import {Text, TextInput} from '@sanity/ui'
 import {type Transition, Reorder, useDragControls, useReducedMotion} from 'motion/react'
 import {
   type KeyboardEvent,
@@ -15,7 +14,7 @@ import {
   useState,
 } from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, IconButton} from 'ui5'
+import {Box, Flex, IconButton, Text, TextInput} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -92,7 +91,6 @@ function TabTitleInput({title, onCommit, onCancel}: TabTitleInputProps) {
       <TextInput
         autoFocus
         data-testid="vision-tab-title-input"
-        fontSize={1}
         onBlur={commit}
         onChange={(event) => setDraft(event.currentTarget.value)}
         onFocus={(event) => event.currentTarget.select()}
@@ -100,7 +98,6 @@ function TabTitleInput({title, onCommit, onCancel}: TabTitleInputProps) {
           if (event.key === 'Enter') commit()
           if (event.key === 'Escape') cancel()
         }}
-        padding={2}
         placeholder={t('vision.tabs.title-placeholder')}
         value={draft}
       />
@@ -154,7 +151,7 @@ function TabHandle(props: TabHandleProps) {
   const title = getTabTitle(tab, t('vision.tabs.untitled'))
   const dragControls = useDragControls()
   const [dragging, setDragging] = useState(false)
-  const [titleElement, setTitleElement] = useState<HTMLDivElement | null>(null)
+  const [titleElement, setTitleElement] = useState<HTMLSpanElement | null>(null)
   const truncated = useIsTextTruncated(titleElement)
 
   const handleAuxClick = useCallback(
@@ -249,7 +246,7 @@ function TabHandle(props: TabHandleProps) {
                 muted={!selected}
                 ref={setTitleElement}
                 size={1}
-                textOverflow="ellipsis"
+                truncate={1}
               >
                 {title}
               </Text>
@@ -264,7 +261,6 @@ function TabHandle(props: TabHandleProps) {
           className={styles.tabCloseButton}
           data-testid="vision-tab-close"
           icon={CloseIcon}
-          // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
           level="tertiary"
           onClick={onClose}
           tabIndex={-1}
@@ -635,7 +631,6 @@ export function QueryTabBar({rootElement}: QueryTabBarProps) {
               className={styles.newTabButton}
               data-testid="vision-new-tab"
               icon={AddIcon}
-              // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
               level="tertiary"
               onClick={addTabByClick}
             />

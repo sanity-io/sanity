@@ -1,0 +1,7 @@
+/* The phone layout's request and response panes: the tab strip above, the shown pane filling the rest */
+.mobileTabs {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  min-height: 0;
+}

@@ -1,5 +1,3 @@
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {cleanup, fireEvent, render, screen, within} from '@testing-library/react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
@@ -39,22 +37,6 @@ vi.mock('sanity/i18n', () => ({
   }),
 }))
 
-// @sanity/ui's ThemeProvider reads the color scheme preference
-vi.stubGlobal(
-  'matchMedia',
-  vi.fn((query: string) => ({
-    matches: false,
-    media: query,
-    onchange: null,
-    addListener: vi.fn(),
-    removeListener: vi.fn(),
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
-    dispatchEvent: vi.fn(),
-  })),
-)
-
-const theme = buildTheme()
 const URL = 'https://example.api.sanity.io/v2025-02-19/data/query/test?query=*'
 
 function entry(id: string, second: number, overrides: Partial<FetchHistoryEntry> = {}) {
@@ -98,13 +80,7 @@ function createHistory(latest: Partial<FetchHistoryEntry> = {}): FetchHistoryEnt
 }
 
 function renderTab(history = createHistory(), hiddenFields: string[] = []) {
-  render(
-    <ThemeProvider theme={theme}>
-      <LayerProvider>
-        <HistoryTab hiddenFields={hiddenFields} history={history} />
-      </LayerProvider>
-    </ThemeProvider>,
-  )
+  render(<HistoryTab hiddenFields={hiddenFields} history={history} />)
   return screen.getAllByTestId('vision-history-entry')
 }
 

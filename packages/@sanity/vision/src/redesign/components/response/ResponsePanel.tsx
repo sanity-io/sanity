@@ -1,19 +1,18 @@
 import {DocumentsIcon} from '@sanity/icons/Documents'
 import {JsonIcon} from '@sanity/icons/Json'
 import {SchemaIcon} from '@sanity/icons/Schema'
-import {Badge, Card, Label} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {useSelector} from '@xstate/react'
 import {type ReactNode, useCallback, useMemo, useState} from 'react'
 import {type Schema, useSchema} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex} from 'ui5'
+import {Text, Box, Flex, Badge, Eyebrow} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {firstEditorLineStyle} from '../../../codemirror/editorMetrics'
 import {DelayedSpinner} from '../../../components/DelayedSpinner'
 import {QueryErrorDialog} from '../../../components/QueryErrorDialog'
 import {ResultView, type ResultViewCopy} from '../../../components/ResultView'
+import {useToast} from '../../../components/useToast'
 import {visionLocaleNamespace} from '../../../i18n'
 import {describeKeypath} from '../../../util/getAtKeypath'
 import {canEncodeCsv, getCsvBlobUrl, getJsonBlobUrl} from '../../../util/getBlobUrl'
@@ -286,7 +285,7 @@ export function ResponsePanel(props: ResponsePanelProps) {
           history.length > 0 ? (
             <Flex alignItems="center" as="span" gap={2}>
               {t('vision.panel.history')}
-              <Badge fontSize={0}>{history.length}</Badge>
+              <Badge density="compact" text={String(history.length)} />
             </Flex>
           ) : (
             t('vision.panel.history')
@@ -420,12 +419,12 @@ export function ResponsePanel(props: ResponsePanelProps) {
         tabs={shownPanelTabs}
         testId="vision-response-panel"
       >
-        <Card
+        <Flex
           className={styles.resultContainer}
           // The shown result stays while a newer fetch is in flight, and dims if that takes long
           data-refreshing={hasResult && status === 'fetching'}
           data-testid="vision-result"
-          display="flex"
+          flexDirection="column"
           tone={status === 'failed' ? 'critical' : 'default'}
         >
           <div
@@ -433,9 +432,9 @@ export function ResponsePanel(props: ResponsePanelProps) {
             data-scrolled={resultScrolled}
             data-testid="vision-result-toolbar"
           >
-            <Label className={styles.paneToolbarLabel} muted size={1}>
+            <Eyebrow as="div" className={styles.paneToolbarLabel} muted size={1}>
               {t('result.label')}
-            </Label>
+            </Eyebrow>
             <Flex alignItems="center" data-testid="vision-result-actions" gap={1}>
               <ResultViewMenu onChange={setResultView} value={resultView} views={resultViews} />
               <CopyButton
@@ -552,7 +551,7 @@ export function ResponsePanel(props: ResponsePanelProps) {
               </Box>
             )}
           </div>
-        </Card>
+        </Flex>
       </SplitWithBottomPanel>
     </>
   )

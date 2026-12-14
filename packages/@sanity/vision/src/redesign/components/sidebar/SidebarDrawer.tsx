@@ -151,7 +151,6 @@ export function SidebarDrawer({drawer, overlay}: SidebarDrawerProps) {
             aria-label={t('vision.drawer.close')}
             className={sidebarStyles.pressable}
             icon={CloseIcon}
-            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
             level="tertiary"
             onClick={close}
           />

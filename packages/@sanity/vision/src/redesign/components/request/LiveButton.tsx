@@ -50,7 +50,6 @@ export function LiveButton({active, supported, canFetch, connected, onToggle}: L
         disabled={!unavailable && !live && !canFetch}
         iconStart={live ? StopIcon : SyncIcon}
         // Idle matches the copy buttons. Stop stays a solid critical button.
-        // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
         level={live ? 'primary' : 'tertiary'}
         onClick={unavailable ? undefined : onToggle}
         tone={live ? 'critical' : 'neutral'}

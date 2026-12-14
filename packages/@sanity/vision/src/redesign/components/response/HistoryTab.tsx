@@ -1,14 +1,14 @@
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {SparklesIcon} from '@sanity/icons/Sparkles'
-import {Badge, Card, Stack} from '@sanity/ui'
 import {dequal} from 'dequal/lite'
 import {type ReactNode, Suspense, use, useId, useMemo, useState} from 'react'
 import {useDateTimeFormat} from 'sanity'
 import {useTranslation, type TFunction} from 'sanity/i18n'
-import {Text, Box, Flex, Button} from 'ui5'
+import {Text, Box, Flex, Button, Badge, VStack} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {DelayedSpinner} from '../../../components/DelayedSpinner'
+import {badgeToneProps} from '../../../components/tones'
 import {visionLocaleNamespace} from '../../../i18n'
 import {formatMeasuredDuration} from '../../../util/formatDuration'
 import {
@@ -88,12 +88,12 @@ const SEVERITY_TONE = {
 
 function AiSection(props: {label: string; children: ReactNode}) {
   return (
-    <Stack gap={2}>
+    <VStack gap={2}>
       <Text muted size={0} weight="medium" as="div" trim={true}>
         {props.label}
       </Text>
       {props.children}
-    </Stack>
+    </VStack>
   )
 }
 
@@ -120,13 +120,15 @@ function AiTrigger(props: {change: AiQueryChange}) {
     case 'fix-lint':
       content = (
         <AiSection label={t('vision.history.ai.lint-findings')}>
-          <Stack as="ul" className={styles.list} data-testid="vision-history-ai-findings" gap={2}>
+          <VStack as="ul" className={styles.list} data-testid="vision-history-ai-findings" gap={2}>
             {change.findings.map((finding, index) => (
               <Flex alignItems="flex-start" as="li" gap={2} key={index}>
-                <Badge fontSize={0} tone={SEVERITY_TONE[finding.severity]}>
-                  {finding.severity}
-                </Badge>
-                <Stack flex={1} gap={2}>
+                <Badge
+                  {...badgeToneProps(SEVERITY_TONE[finding.severity])}
+                  density="compact"
+                  text={finding.severity}
+                />
+                <Flex flexDirection="column" flexBasis="0%" flexGrow={1} gap={2}>
                   <Text size={1} as="div">
                     <RichText text={finding.message} />
                   </Text>
@@ -136,10 +138,10 @@ function AiTrigger(props: {change: AiQueryChange}) {
                       column: finding.column,
                     })}
                   </Text>
-                </Stack>
+                </Flex>
               </Flex>
             ))}
-          </Stack>
+          </VStack>
         </AiSection>
       )
       break
@@ -155,7 +157,7 @@ function AiTrigger(props: {change: AiQueryChange}) {
           )}
           {change.suggestions.length > 0 && (
             <AiSection label={t('vision.history.ai.suggestions')}>
-              <Stack
+              <VStack
                 as="ol"
                 className={styles.list}
                 data-testid="vision-history-ai-suggestions"
@@ -171,7 +173,7 @@ function AiTrigger(props: {change: AiQueryChange}) {
                     </Text>
                   </Flex>
                 ))}
-              </Stack>
+              </VStack>
             </AiSection>
           )}
         </>
@@ -190,7 +192,7 @@ function AiTrigger(props: {change: AiQueryChange}) {
     }
   }
   return (
-    <Card
+    <Box
       className={styles.trigger}
       data-action={change.action}
       data-testid="vision-history-ai"
@@ -202,11 +204,11 @@ function AiTrigger(props: {change: AiQueryChange}) {
         <Text className={styles.icon} size={1} as="div">
           <SparklesIcon />
         </Text>
-        <Stack flex={1} gap={3}>
+        <Flex flexDirection="column" flexBasis="0%" flexGrow={1} gap={3}>
           {content}
-        </Stack>
+        </Flex>
       </Flex>
-    </Card>
+    </Box>
   )
 }
 
@@ -238,7 +240,7 @@ function DiffSection(props: {
 }) {
   const {label, testId, actions, children} = props
   return (
-    <Stack data-testid={testId} gap={2}>
+    <VStack data-testid={testId} gap={2}>
       <Flex alignItems="center" flexWrap="wrap" gap={2}>
         <Text size={1} weight="medium" as="div" trim={true}>
           {label}
@@ -246,7 +248,7 @@ function DiffSection(props: {
         {actions}
       </Flex>
       {children}
-    </Stack>
+    </VStack>
   )
 }
 
@@ -348,7 +350,7 @@ function HistoryEntry(props: {
   }
 
   return (
-    <Card
+    <Box
       borderBottom
       data-testid="vision-history-entry"
       paddingX={3}
@@ -383,9 +385,7 @@ function HistoryEntry(props: {
         </Text>
         {entry.reason.type === 'live' &&
           sortSyncTags(entry.reason.matchedTags).map((tag) => (
-            <Badge fontSize={0} key={tag}>
-              {tag}
-            </Badge>
+            <Badge key={tag} density="compact" text={tag} />
           ))}
         {status && (
           <Text
@@ -408,7 +408,6 @@ function HistoryEntry(props: {
                 <ChevronRightIcon />
               </span>
             }
-            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
             level="tertiary"
             onClick={() => {
               if (!expanded) telemetry.historyUsed('view-changes')
@@ -422,16 +421,15 @@ function HistoryEntry(props: {
         {entry.network?.viaCdn && !entry.network.local && (
           <Badge
             data-testid="vision-history-cdn"
-            fontSize={0}
-            tone={entry.network.cacheHit ? 'positive' : 'default'}
-          >
-            {entry.network.cacheHit ? t('vision.history.cdn-cache-hit') : t('vision.history.cdn')}
-          </Badge>
+            {...badgeToneProps(entry.network.cacheHit ? 'positive' : 'default')}
+            density="compact"
+            text={
+              entry.network.cacheHit ? t('vision.history.cdn-cache-hit') : t('vision.history.cdn')
+            }
+          />
         )}
         {entry.status === 'error' ? (
-          <Badge fontSize={0} tone="critical">
-            {t('vision.history.failed')}
-          </Badge>
+          <Badge tone="critical" density="compact" text={t('vision.history.failed')} />
         ) : (
           <Text muted size={1} as="div" trim={true}>
             {`${t('result.execution-time-label')} ${formatExecutionTime(entry.ms, entry.network) ?? notApplicable} · ${t('result.end-to-end-time-label')} ${entry.e2eMs === undefined ? notApplicable : formatMeasuredDuration(entry.e2eMs)}`}
@@ -458,7 +456,8 @@ function HistoryEntry(props: {
         </Box>
       )}
       {comparable && expanded && (
-        <Stack
+        <Flex
+          flexDirection="column"
           className={motion.reveal}
           data-testid="vision-history-changes"
           gap={3}
@@ -491,7 +490,6 @@ function HistoryEntry(props: {
                   {t('vision.history.changes-failed')}
                 </Text>
                 <Button
-                  // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                   level="secondary"
                   onClick={() => {
                     telemetry.historyUsed('retry')
@@ -503,7 +501,7 @@ function HistoryEntry(props: {
             )}
           >
             <Suspense fallback={<DelayedSpinner />}>
-              <Stack gap={3}>
+              <VStack gap={3}>
                 {requestChanges.map((change) => (
                   <DiffSection
                     key={change.id}
@@ -550,7 +548,6 @@ function HistoryEntry(props: {
                           </Text>
                           <Button
                             data-testid="vision-history-hidden-toggle"
-                            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                             level="tertiary"
                             onClick={() => {
                               if (!showHidden) telemetry.historyUsed('show-hidden')
@@ -575,12 +572,12 @@ function HistoryEntry(props: {
                     />
                   </DiffSection>
                 )}
-              </Stack>
+              </VStack>
             </Suspense>
           </DiffBoundary>
-        </Stack>
+        </Flex>
       )}
-    </Card>
+    </Box>
   )
 }
 
@@ -615,7 +612,7 @@ export function HistoryTab(props: {
   }
 
   return (
-    <Stack data-testid="vision-history">
+    <VStack data-testid="vision-history">
       {history.map((entry) => (
         <HistoryEntry
           entry={entry}
@@ -625,6 +622,6 @@ export function HistoryTab(props: {
           previous={previousSuccess.get(entry.id)}
         />
       ))}
-    </Stack>
+    </VStack>
   )
 }

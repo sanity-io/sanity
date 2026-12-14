@@ -85,7 +85,6 @@ export function ExportCodeDialog({
               <Flex justifyContent="flex-end">
                 <Button
                   iconStart={CopyIcon}
-                  // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                   level="secondary"
                   onClick={() => void copyToClipboard(code, t('vision.export-types.copied'))}
                   text={t('vision.export-types.copy')}

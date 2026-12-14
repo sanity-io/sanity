@@ -1,6 +1,4 @@
 import {ClientError, type PromptRequest} from '@sanity/client'
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {cleanup, fireEvent, render, screen, waitFor, within} from '@testing-library/react'
 import {type RefAttributes, useImperativeHandle, useRef} from 'react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
@@ -57,23 +55,6 @@ vi.mock('../../../codemirror/VisionCodeMirror', () => ({
   },
 }))
 
-// @sanity/ui's ThemeProvider reads the color scheme preference
-vi.stubGlobal(
-  'matchMedia',
-  vi.fn((query: string) => ({
-    matches: false,
-    media: query,
-    onchange: null,
-    addListener: vi.fn(),
-    removeListener: vi.fn(),
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
-    dispatchEvent: vi.fn(),
-  })),
-)
-
-const theme = buildTheme()
-
 const CURRENT = [
   {_id: 'a', _rev: 'r1', _type: 'post', _updatedAt: '2026-10-14T10:00:00Z', title: 'Old'},
   {_id: 'b', _rev: 'r1', _type: 'post', _updatedAt: '2026-10-14T10:00:00Z', title: 'Same'},
@@ -126,13 +107,7 @@ function Harness(props: {client: MutateTabClient; dataset?: string; result?: unk
 }
 
 function renderTab(props: Parameters<typeof Harness>[0]) {
-  const ui = (next: Parameters<typeof Harness>[0]) => (
-    <ThemeProvider theme={theme}>
-      <LayerProvider>
-        <Harness {...next} />
-      </LayerProvider>
-    </ThemeProvider>
-  )
+  const ui = (next: Parameters<typeof Harness>[0]) => <Harness {...next} />
   const view = render(ui(props))
   return {...view, rerenderWith: (next: Parameters<typeof Harness>[0]) => view.rerender(ui(next))}
 }

@@ -49,7 +49,6 @@ export function CopyButton({label, onCopy, disabled, testId = 'vision-copy'}: Co
           data-testid={testId}
           disabled={disabled}
           icon={copied ? CheckmarkIcon : CopyIcon}
-          // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
           level="tertiary"
           onClick={() => void handleClick()}
         />

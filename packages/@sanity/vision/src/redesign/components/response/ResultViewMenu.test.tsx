@@ -1,7 +1,5 @@
 import {DocumentsIcon} from '@sanity/icons/Documents'
 import {JsonIcon} from '@sanity/icons/Json'
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {cleanup, fireEvent, render, screen, waitFor, within} from '@testing-library/react'
 import {useState} from 'react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
@@ -22,8 +20,6 @@ vi.stubGlobal(
     dispatchEvent: vi.fn(),
   })),
 )
-
-const theme = buildTheme()
 
 function shownText(element: HTMLElement): string {
   return element.textContent || ''
@@ -53,19 +49,15 @@ interface HarnessProps {
 function Harness({onChange, testId, views = VIEWS}: HarnessProps) {
   const [view, setView] = useState<View>('json')
   return (
-    <ThemeProvider theme={theme}>
-      <LayerProvider>
-        <ResultViewMenu
-          onChange={(next) => {
-            onChange(next)
-            setView(next)
-          }}
-          testId={testId}
-          value={view}
-          views={views}
-        />
-      </LayerProvider>
-    </ThemeProvider>
+    <ResultViewMenu
+      onChange={(next) => {
+        onChange(next)
+        setView(next)
+      }}
+      testId={testId}
+      value={view}
+      views={views}
+    />
   )
 }
 

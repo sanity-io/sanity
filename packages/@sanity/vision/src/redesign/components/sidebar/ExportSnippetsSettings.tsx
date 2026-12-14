@@ -1,10 +1,9 @@
 import {ArrowDownIcon} from '@sanity/icons/ArrowDown'
 import {ArrowUpIcon} from '@sanity/icons/ArrowUp'
 import {RestoreIcon} from '@sanity/icons/Restore'
-import {Card, Stack} from '@sanity/ui'
 import {dequal} from 'dequal/lite'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, IconButton, Button} from 'ui5'
+import {Text, Box, Flex, IconButton, Button, VStack} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {type VisionExportSnippetId} from '../../store/types'
@@ -31,17 +30,17 @@ export function ExportSnippetsSettings() {
   const isDefault = dequal(order, EXPORT_SNIPPET_IDS) && hidden.length === 0
 
   return (
-    <Card border data-testid="vision-settings-export-snippets" padding={3} radius={2}>
-      <Stack gap={4}>
-        <Stack gap={2}>
+    <Box border data-testid="vision-settings-export-snippets" padding={3} radius={2} tone="default">
+      <VStack gap={4}>
+        <VStack gap={2}>
           <Text size={1} weight="medium" as="div" trim={true}>
             {t('vision.settings.export-snippets.title')}
           </Text>
           <Text muted size={1} as="div" trim={true}>
             {t('vision.settings.export-snippets.description')}
           </Text>
-        </Stack>
-        <Stack as="ol" gap={3} className={sidebarStyles.plainList}>
+        </VStack>
+        <VStack as="ol" gap={3} className={sidebarStyles.plainList}>
           {order.map((id, index) => {
             const visible = !hidden.includes(id)
             const title = EXPORT_SNIPPET_TITLES[id]
@@ -73,7 +72,6 @@ export function ExportSnippetsSettings() {
                     data-testid={`vision-settings-export-snippet-${id}-up`}
                     disabled={index === 0}
                     icon={ArrowUpIcon}
-                    // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                     level="tertiary"
                     onClick={() =>
                       updateSetting({
@@ -88,7 +86,6 @@ export function ExportSnippetsSettings() {
                     data-testid={`vision-settings-export-snippet-${id}-down`}
                     disabled={index === order.length - 1}
                     icon={ArrowDownIcon}
-                    // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                     level="tertiary"
                     onClick={() =>
                       updateSetting({
@@ -101,13 +98,12 @@ export function ExportSnippetsSettings() {
               </Flex>
             )
           })}
-        </Stack>
+        </VStack>
         <Flex>
           <Button
             data-testid="vision-settings-export-snippets-reset"
             disabled={isDefault}
             iconStart={RestoreIcon}
-            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
             level="secondary"
             onClick={() =>
               updateSetting({
@@ -118,7 +114,7 @@ export function ExportSnippetsSettings() {
             text={t('vision.settings.export-snippets.reset')}
           />
         </Flex>
-      </Stack>
-    </Card>
+      </VStack>
+    </Box>
   )
 }

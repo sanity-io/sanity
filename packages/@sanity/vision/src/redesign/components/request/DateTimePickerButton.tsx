@@ -67,7 +67,6 @@ export function DateTimePickerButton(props: DateTimePickerButtonProps) {
         data-testid="vision-params-form-datetime-picker-button"
         disabled={disabled}
         icon={CalendarIcon}
-        // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
         level="tertiary"
         onClick={() => setOpen(true)}
       />

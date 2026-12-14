@@ -221,7 +221,6 @@ function PanelToggle(props: PanelToggleProps) {
       className={motion.toggle}
       data-testid={testId}
       icon={ToggleChevron}
-      // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
       level="tertiary"
       onClick={onToggle}
     />

@@ -41,7 +41,6 @@ export function EditorCornerActions(props: EditorCornerActionsProps) {
             aria-label={formatLabel}
             data-testid={`${testIdPrefix}-format`}
             iconStart={PrettifyIcon}
-            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
             level="tertiary"
             onClick={onFormat}
             text={t('vision.editor.format')}
@@ -58,7 +57,6 @@ export function EditorCornerActions(props: EditorCornerActionsProps) {
           data-copied={copied}
           data-testid={`${testIdPrefix}-copy`}
           icon={copied ? CheckmarkIcon : CopyIcon}
-          // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
           level="tertiary"
           onClick={onCopy}
         />

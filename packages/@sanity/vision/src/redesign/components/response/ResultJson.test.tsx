@@ -1,17 +1,14 @@
-import {Card, studioTheme, ThemeProvider} from '@sanity/ui'
 import {render} from '@testing-library/react'
+import {type CSSProperties} from 'react'
 import {afterAll, beforeAll, describe, expect, it} from 'vitest'
 
 import {ResultJson} from './ResultJson'
 
 function renderResult() {
   return render(
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    <ThemeProvider theme={studioTheme}>
-      <Card>
-        <ResultJson id="result" label="Result" value={1} />
-      </Card>
-    </ThemeProvider>,
+    <div style={{'--card-bg-color': 'rgb(1, 2, 3)'} as CSSProperties}>
+      <ResultJson id="result" label="Result" value={1} />
+    </div>,
   )
 }
 
@@ -36,9 +33,7 @@ describe('ResultJson', () => {
     expect(gutters).not.toBeNull()
     const style = getComputedStyle(gutters!)
     expect(style.position).toBe('sticky')
-    expect(style.backgroundColor).not.toBe('transparent')
-    expect(style.backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
-    expect(style.backgroundColor).not.toBe('')
+    expect(style.backgroundColor).toBe('rgb(1, 2, 3)')
     unmount()
   })
 })

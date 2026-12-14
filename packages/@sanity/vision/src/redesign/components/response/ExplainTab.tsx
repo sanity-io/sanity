@@ -3,11 +3,11 @@ import {BoltIcon} from '@sanity/icons/Bolt'
 import {CheckmarkCircleIcon} from '@sanity/icons/CheckmarkCircle'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {Button, Card, type CardTone, Label, Stack} from '@sanity/ui'
 import {type ComponentType, useId, useMemo, useState} from 'react'
 import {useTranslation, type TFunction} from 'sanity/i18n'
-import {Code, Text, Box, Flex, Button as Ui5Button} from 'ui5'
+import {Code, Text, Box, Flex, Button, Eyebrow, VStack} from 'ui5'
 
+import {type CardTone, toneProps} from '../../../components/tones'
 import {visionLocaleNamespace} from '../../../i18n'
 import {useAiFeatures} from '../../aiFeatures'
 import {useAiCredits} from '../../hooks/useAiCredits'
@@ -88,30 +88,29 @@ function Explanation({explanation, improve}: ExplanationProps) {
   const VerdictIcon = verdictCopy.icon
 
   return (
-    <Card
+    <Box
       border
-      className={motion.reveal}
+      className={cx(motion.reveal, toneProps('transparent').className)}
       data-testid="vision-explanation"
       padding={3}
       radius={2}
-      tone="transparent"
     >
-      <Stack gap={4}>
-        <Stack data-testid="vision-explanation-summary" gap={3}>
+      <VStack gap={4}>
+        <VStack data-testid="vision-explanation-summary" gap={3}>
           <Paragraphs text={summary} />
-        </Stack>
-        <Card
+        </VStack>
+        <Box
           data-testid="vision-explain-verdict"
           data-verdict={verdict}
           padding={3}
           radius={2}
-          tone={verdictCopy.tone}
+          {...toneProps(verdictCopy.tone)}
         >
           <Flex gap={3}>
             <Text size={1} as="div">
               <VerdictIcon />
             </Text>
-            <Stack gap={2} flex={1}>
+            <Flex flexBasis="0%" flexDirection="column" flexGrow={1} gap={2}>
               <Text size={1} weight="semibold" as="div" trim={true}>
                 {t(verdictCopy.title)}
               </Text>
@@ -120,15 +119,15 @@ function Explanation({explanation, improve}: ExplanationProps) {
                   <RichText text={verdictReason} />
                 </Text>
               )}
-            </Stack>
+            </Flex>
           </Flex>
-        </Card>
+        </Box>
         {suggestions.length > 0 && (
-          <Stack data-testid="vision-explain-suggestions" gap={3}>
+          <VStack data-testid="vision-explain-suggestions" gap={3}>
             <Text size={1} weight="semibold" as="div" trim={true}>
               {t('vision.explain.suggestions.title')}
             </Text>
-            <Stack as="ol" gap={3} style={{margin: 0, padding: 0, listStyle: 'none'}}>
+            <VStack as="ol" gap={3} style={{margin: 0, padding: 0, listStyle: 'none'}}>
               {suggestions.map((suggestion, index) => (
                 <Flex as="li" data-testid="vision-explain-suggestion" gap={2} key={index}>
                   <Text muted size={1} as="span" trim={true}>
@@ -139,14 +138,14 @@ function Explanation({explanation, improve}: ExplanationProps) {
                   </Text>
                 </Flex>
               ))}
-            </Stack>
+            </VStack>
             {improve && <ImproveQuery {...improve} summary={summary} suggestions={suggestions} />}
-          </Stack>
+          </VStack>
         )}
         {details && (
-          <Stack gap={3}>
+          <VStack gap={3}>
             <Flex>
-              <Ui5Button
+              <Button
                 aria-controls={detailsId}
                 aria-expanded={detailsOpen}
                 data-testid="vision-explanation-details-toggle"
@@ -155,26 +154,25 @@ function Explanation({explanation, improve}: ExplanationProps) {
                     <ChevronRightIcon />
                   </span>
                 }
-                // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                 level="tertiary"
                 onClick={() => setDetailsOpen((open) => !open)}
                 text={t('vision.explain.details')}
               />
             </Flex>
             {detailsOpen && (
-              <Stack
+              <VStack
                 className={motion.reveal}
                 data-testid="vision-explanation-details"
                 gap={3}
                 id={detailsId}
               >
                 <Paragraphs muted text={details} />
-              </Stack>
+              </VStack>
             )}
-          </Stack>
+          </VStack>
         )}
-      </Stack>
-    </Card>
+      </VStack>
+    </Box>
   )
 }
 
@@ -252,7 +250,7 @@ export function ExplainTab(props: ExplainTabProps) {
 
   return (
     <Box data-testid="vision-explain" padding={3}>
-      <Stack gap={4}>
+      <VStack gap={4}>
         <Text muted size={1} as="div" trim={true}>
           {aiExplain ? t('vision.explain.description') : t('vision.explain.description-plan')}
         </Text>
@@ -262,20 +260,16 @@ export function ExplainTab(props: ExplainTabProps) {
               <Button
                 data-testid="vision-explain-button"
                 disabled={!canExplain || explaining}
-                fontSize={1}
-                icon={AnimatedSparklesIcon}
+                iconStart={AnimatedSparklesIcon}
                 loading={explaining}
                 onClick={onExplain}
-                padding={2}
                 text={t('vision.explain.explain')}
-                tone="primary"
               />
             </AgentActionsTooltip>
           )}
-          <Ui5Button
+          <Button
             data-testid="vision-explain-plan-button"
             disabled={!canExplain || plan.status === 'loading'}
-            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
             level="secondary"
             loading={plan.status === 'loading' && !explaining}
             onClick={onShowPlan}
@@ -306,12 +300,12 @@ export function ExplainTab(props: ExplainTabProps) {
           </Text>
         )}
         {plan.status === 'done' && presented.insights.length > 0 && (
-          <Stack className={motion.reveal} data-testid="vision-plan-insights" gap={2}>
-            <Label muted size={0}>
+          <VStack className={motion.reveal} data-testid="vision-plan-insights" gap={2}>
+            <Eyebrow as="div" muted size={0}>
               {t('vision.explain.insights.title')}
-            </Label>
+            </Eyebrow>
             {presented.insights.map((insight, index) => (
-              <Card
+              <Box
                 border
                 data-testid="vision-plan-insight"
                 key={`${insight.kind}:${index}`}
@@ -319,7 +313,7 @@ export function ExplainTab(props: ExplainTabProps) {
                 radius={2}
                 tone={insight.tone}
               >
-                <Stack gap={3}>
+                <VStack gap={3}>
                   <Text size={1} as="div" trim={true} tone={insight.tone}>
                     {t(insight.message)}
                   </Text>
@@ -328,8 +322,8 @@ export function ExplainTab(props: ExplainTabProps) {
                       {insight.expression}
                     </Code>
                   )}
-                </Stack>
-              </Card>
+                </VStack>
+              </Box>
             ))}
             {presented.showGuide && (
               <Text muted size={1} as="div" trim={true}>
@@ -338,23 +332,23 @@ export function ExplainTab(props: ExplainTabProps) {
                 </a>
               </Text>
             )}
-          </Stack>
+          </VStack>
         )}
         {plan.status === 'done' && (
-          <Stack
+          <VStack
             className={cx(motion.reveal, presented.insights.length > 0 && motion.revealSecond)}
             data-testid="vision-query-plan"
             gap={2}
           >
-            <Label muted size={0}>
+            <Eyebrow as="div" muted size={0}>
               {t('vision.explain.plan-title')}
-            </Label>
+            </Eyebrow>
             <Code size={1} trim>
               {plan.result}
             </Code>
-          </Stack>
+          </VStack>
         )}
-      </Stack>
+      </VStack>
     </Box>
   )
 }

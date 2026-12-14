@@ -37,7 +37,6 @@ export function CdnBlockedNotice({testId, perspectiveName, onUsePublished}: CdnB
             <Flex>
               <Button
                 data-testid={`${testId}-use-published`}
-                // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                 level="secondary"
                 onClick={onUsePublished}
                 text={t('vision.options.use-cdn.use-published')}

@@ -207,7 +207,6 @@ function OpenInNewTabButton({id, type, tabIndex}: {id: string; type: string; tab
         data-testid="vision-document-list-open"
         href={href}
         icon={LaunchIcon}
-        // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
         level="tertiary"
         onClick={() => telemetry.documentOpened('document-list')}
         rel="noopener noreferrer"

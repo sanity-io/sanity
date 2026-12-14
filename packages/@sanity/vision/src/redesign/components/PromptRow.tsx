@@ -82,7 +82,6 @@ export function PromptRow(props: PromptRowProps) {
       <IconButton
         aria-label={t('vision.generate.close')}
         icon={CloseIcon}
-        // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
         level="tertiary"
         onClick={onClose}
       />

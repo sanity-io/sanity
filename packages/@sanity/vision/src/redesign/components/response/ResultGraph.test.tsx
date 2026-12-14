@@ -1,5 +1,3 @@
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, cleanup, fireEvent, render, screen, within} from '@testing-library/react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
@@ -34,8 +32,6 @@ vi.stubGlobal(
   })),
 )
 
-const theme = buildTheme()
-
 const result = [
   {_id: 'a', name: 'Ada', author: {name: 'Bea', tags: ['x', 'y']}},
   {_id: 'b', name: 'Cy'},
@@ -43,13 +39,7 @@ const result = [
 
 function renderGraph(value: unknown = result) {
   const copy: ResultViewCopy = {label: 'Copy value', onCopy: vi.fn()}
-  render(
-    <ThemeProvider theme={theme}>
-      <LayerProvider>
-        <ResultGraph copy={copy} id="vision-result-content" value={value} />
-      </LayerProvider>
-    </ThemeProvider>,
-  )
+  render(<ResultGraph copy={copy} id="vision-result-content" value={value} />)
   return {copy}
 }
 
