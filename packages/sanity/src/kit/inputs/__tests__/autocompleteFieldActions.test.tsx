@@ -14,6 +14,41 @@ beforeAll(async () => {
   wrapper = await createI18nWrapper()
 })
 
+describe('Autocomplete options', () => {
+  it('have the ids v4 gave them and the input points at the highlighted one', async () => {
+    render(<Autocomplete aria-label="Search" id="search" options={options} />, {wrapper})
+    const input = screen.getByRole('combobox', {name: 'Search'})
+
+    await userEvent.type(input, 'be')
+
+    const option = screen.getByRole('option', {hidden: true, name: 'beta'})
+    expect(option).toHaveAttribute('id', 'search-option-beta')
+    await userEvent.keyboard('{ArrowDown}')
+    expect(input).toHaveAttribute('aria-activedescendant', 'search-option-beta')
+  })
+})
+
+describe('Autocomplete option labels', () => {
+  it('keeps an option selectable when renderValue has no text for it', async () => {
+    const onChange = vi.fn()
+    render(
+      <Autocomplete
+        aria-label="Search"
+        id="search"
+        onChange={onChange}
+        options={options}
+        renderValue={() => ''}
+      />,
+      {wrapper},
+    )
+
+    await userEvent.type(screen.getByRole('combobox', {name: 'Search'}), 'a')
+    await userEvent.keyboard('{ArrowDown}{Enter}')
+
+    expect(onChange).toHaveBeenCalledWith('alpha')
+  })
+})
+
 describe('Autocomplete open button', () => {
   it('is named "Open" unless the caller names it', () => {
     render(<Autocomplete aria-label="Search" id="search" openButton options={options} />, {wrapper})

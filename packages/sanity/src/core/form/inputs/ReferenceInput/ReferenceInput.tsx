@@ -249,14 +249,16 @@ export function ReferenceInput(props: ReferenceInputProps) {
     [schemaType, renderPreview],
   )
 
-  const renderValue = useCallback(() => {
-    return (loadableReferenceInfo.result?.preview?.snapshot?.title ||
-      loadableReferenceInfo.result?.preview?.original?.title ||
-      '') as string
-  }, [
-    loadableReferenceInfo.result?.preview?.original?.title,
-    loadableReferenceInfo.result?.preview?.snapshot?.title,
-  ])
+  // The autocomplete labels every option with this too, and an option without a label can't be
+  // chosen, so only the current reference shows its title and the others show their id
+  const currentRefTitle = (loadableReferenceInfo.result?.preview?.snapshot?.title ||
+    loadableReferenceInfo.result?.preview?.original?.title ||
+    '') as string
+  const currentRef = value?._ref
+  const renderValue = useCallback(
+    (optionValue: string) => (optionValue === currentRef ? currentRefTitle : optionValue),
+    [currentRef, currentRefTitle],
+  )
 
   // --- click outside / blur handling
   const {menuRef, menuButtonRef, containerRef} = useReferenceItemRef()

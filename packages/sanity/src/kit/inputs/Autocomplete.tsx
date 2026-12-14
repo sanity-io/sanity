@@ -345,7 +345,8 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
       {filtered.map((option) => (
         <AutocompleteItem
           key={option.value}
-          label={renderValue(option.value, option)}
+          id={`${id}-option-${option.value}`}
+          label={renderValue(option.value, option) || option.value}
           value={option.value}
           {...stateStyles<{highlighted: boolean; disabled: boolean}>((state) => [
             styles.option,

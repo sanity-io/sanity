@@ -419,3 +419,17 @@ describe('ReferenceInput autocomplete clear', () => {
     expect(onPathFocus).toHaveBeenCalledWith([])
   })
 })
+
+describe('ReferenceInput selection', () => {
+  it('leaves the editing focus on the item after a keyboard selection', async () => {
+    const {onChange, onPathFocus} = await renderReferenceInput({onSearch: SEARCH_WITH_HITS})
+    const input = await getEditableCombobox()
+    await openAutocompletePopover()
+    input.focus()
+
+    await userEvent.keyboard('{ArrowDown}{ArrowDown}{Enter}')
+
+    expect(onChange).toHaveBeenCalledTimes(1)
+    expect(onPathFocus).toHaveBeenLastCalledWith(['sections', {_key: 'item-0'}])
+  })
+})
