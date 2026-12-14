@@ -56,19 +56,27 @@ async function walk(count: number): Promise<string[]> {
   return visited
 }
 
+/** The guards a Tab can stop on: not hidden with the popup they belong to, or by the portal */
+function visibleGuards(): Element[] {
+  return Array.from(document.querySelectorAll('[data-base-ui-focus-guard][tabindex="0"]')).filter(
+    (guard) => guard.checkVisibility() && getComputedStyle(guard).display !== 'none',
+  )
+}
+
 describe('focus guards', () => {
   it('leave no dead Tab stops after a popover was opened and closed', async () => {
     await render(<TabStops />)
     await userEvent.click(page.getByTestId('trigger'))
     await expect.element(page.getByText('Popover content')).toBeVisible()
     await userEvent.click(page.getByTestId('trigger'))
-    await expect.poll(() => document.body.textContent?.includes('Popover content')).toBe(false)
+    // The closed popover keeps its content, hidden, and so its guards
+    await expect.element(page.getByText('Popover content')).not.toBeVisible()
 
     page.getByTestId('before').element().focus()
     const visited = await walk(3)
     expect(visited.slice(0, 2)).toEqual(['trigger', 'after'])
     expect(visited).not.toContain('focus-guard')
-    expect(document.querySelectorAll('[data-base-ui-focus-guard][tabindex="0"]')).toHaveLength(0)
+    expect(visibleGuards()).toHaveLength(0)
   })
 
   it('keep no focusable guard while a popover is open', async () => {
@@ -93,6 +101,6 @@ describe('focus guards', () => {
     const visited = await walk(4)
     expect(visited.slice(0, 3)).toEqual(['trigger', 'menu-button', 'after'])
     expect(visited).not.toContain('focus-guard')
-    expect(document.querySelectorAll('[data-base-ui-focus-guard][tabindex="0"]')).toHaveLength(0)
+    expect(visibleGuards()).toHaveLength(0)
   })
 })
