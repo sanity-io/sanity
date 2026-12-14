@@ -1,12 +1,12 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {CopyIcon} from '@sanity/icons/Copy'
-import {MenuDivider} from '@sanity/ui/menu'
 import {memo} from 'react'
 import {styled} from 'styled-components'
 import {VStack} from 'ui5'
 
 import {MenuGroup} from '../../../../../ui-components/menuGroup/MenuGroup'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
+import {MenuDivider} from '../../../../../ui-kit'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {type CopyToDraftsOptions} from '../../../hooks/useCopyToDrafts'
 import {CreateReleaseMenuItem} from '../../CreateReleaseMenuItem'

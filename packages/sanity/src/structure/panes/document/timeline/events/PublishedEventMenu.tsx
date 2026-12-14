@@ -1,9 +1,5 @@
 import {useTelemetry} from '@sanity/telemetry/react'
 import {type BadgeTone, usePortal} from '@sanity/ui'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  MenuItem,
-} from '@sanity/ui/menu'
 import {useCallback} from 'react'
 import {type PublishDocumentVersionEvent, useWorkspace} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
@@ -24,6 +20,7 @@ import {getReleaseTone} from '../../../../../core/releases/util/getReleaseTone'
 import {getVersionFromId} from '../../../../../core/util/draftUtils'
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../ui-components/menuButton/MenuButton'
+import {MenuItem} from '../../../../../ui-kit'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {TIMELINE_MENU_PORTAL} from '../../constants'

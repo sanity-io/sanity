@@ -1,7 +1,7 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
-import {MenuDivider} from '@sanity/ui/menu'
 
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
+import {MenuDivider} from '../../../../../ui-kit'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {type StudioThemeColorSchemeKey} from '../../../../theme'
 import {useColorSchemeOptions} from '../../../colorScheme'

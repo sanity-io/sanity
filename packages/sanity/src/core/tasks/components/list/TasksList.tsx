@@ -1,9 +1,9 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {MenuDivider} from '@sanity/ui/menu'
 import {Fragment, useMemo} from 'react'
 import {styled} from 'styled-components'
 import {Text, Flex, Box, Icon} from 'ui5'
 
+import {MenuDivider} from '../../../../ui-kit'
 import {TASK_STATUS} from '../../constants/TaskStatus'
 import {type TaskDocument, type TaskStatus} from '../../types'
 import {EmptyStatusListState, EmptyTasksListState} from './EmptyStates'

@@ -1,5 +1,4 @@
 import {Card} from '@sanity/ui'
-import {Menu} from '@sanity/ui/menu'
 import noop from 'lodash-es/noop.js'
 import {type ObservablePromise} from 'react-rx'
 import {WorkspacesContext} from 'sanity/_singletons'
@@ -10,6 +9,7 @@ import {page, userEvent} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {Menu} from '../../../../../../ui-kit'
 import {createWorkspaceSummaries} from '../../__tests__/workspaceSummaryFixtures'
 import {type ResourcesResponse} from '../helper-functions/types'
 import {ResourcesMenuItems} from '../ResourcesMenuItems'

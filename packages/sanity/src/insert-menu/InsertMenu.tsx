@@ -4,13 +4,13 @@ import {ThLargeIcon} from '@sanity/icons/ThLarge'
 import {UlistIcon} from '@sanity/icons/Ulist'
 import {type InsertMenuOptions, type SchemaType} from '@sanity/types'
 import {Button, Tab, TabList, TextInput} from '@sanity/ui'
-import {Menu, MenuItem, type MenuItemProps} from '@sanity/ui/menu'
 import {Tooltip} from '@sanity/ui/tooltip'
 import startCase from 'lodash-es/startCase.js'
 import {useReducer, useState, type ChangeEvent, type CSSProperties} from 'react'
 import {isValidElementType} from 'react-is'
 import {Text, Flex, Grid, Box, Icon, type IconProps} from 'ui5'
 
+import {Menu, MenuItem, type MenuItemProps} from '../ui-kit'
 import {getSchemaTypeIcon} from './getSchemaTypeIcon'
 
 type InsertMenuGroup = NonNullable<InsertMenuOptions['groups']>[number] & {selected: boolean}

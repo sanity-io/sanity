@@ -1,12 +1,12 @@
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {LeaveIcon} from '@sanity/icons/Leave'
 import {Card} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
 import {useCallback, useMemo} from 'react'
 import {VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
+import {MenuDivider} from '../../../../../ui-kit'
 import {isDev} from '../../../../environment'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {isDashboardAuthStore} from '../../../../store/auth/legacy/createLegacyAuthStore'
