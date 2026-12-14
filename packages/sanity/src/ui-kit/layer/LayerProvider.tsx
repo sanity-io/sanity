@@ -43,6 +43,15 @@ function layerReducer(state: LayerState, action: LayerAction): LayerState {
 /** @internal */
 export interface LayerProviderProps {
   /**
+   * Whether the layer is stacked on its parent. An inactive layer has a z-index and gives its
+   * children `useLayer()`, but is not registered with the layers above it: it does not stop them
+   * from being the top layer, which is what Escape and outside press handling key on. For content
+   * that stays mounted while it is closed.
+   *
+   * @defaultValue true
+   */
+  active?: boolean
+  /**
    * The z-index this layer adds to its parent's. One value per media breakpoint: the entry for the
    * breakpoint the viewport has reached applies, and the last entry covers the larger ones.
    */
@@ -65,7 +74,7 @@ function toArray(value: number | number[] | undefined): number[] {
  * @internal
  */
 export function LayerProvider(props: LayerProviderProps): React.JSX.Element {
-  const {children, zOffset: zOffsetProp = 0} = props
+  const {active = true, children, zOffset: zOffsetProp = 0} = props
   const parent = use(KitLayerContext)
   const parentRegisterChild = parent?.registerChild
   const level = (parent?.level ?? 0) + 1
@@ -94,7 +103,10 @@ export function LayerProvider(props: LayerProviderProps): React.JSX.Element {
     [parentRegisterChild],
   )
 
-  useEffect(() => parentRegisterChild?.(level), [level, parentRegisterChild])
+  useEffect(
+    () => (active ? parentRegisterChild?.(level) : undefined),
+    [active, level, parentRegisterChild],
+  )
 
   const value = useMemo<LayerContextValue>(
     () => ({version: 0, isTopLayer, level, registerChild, size, zIndex}),

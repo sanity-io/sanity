@@ -7,7 +7,7 @@ export const menuPositioner = css({
 
 /**
  * The surface of a menu popup: a card on the theme's popover elevation. The `--card-*` variables
- * of its tone come from `surfaceTone.css.ts`.
+ * of its tone and scheme come from `theme/portalTheme.tsx`.
  */
 export const menuPopup = css({
   'boxSizing': 'border-box',

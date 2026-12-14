@@ -7,27 +7,31 @@ import {
   type ReactNode,
   type Ref,
   useImperativeHandle,
+  useState,
 } from 'react'
 
 import {useBoundaryElement} from '../../layer/BoundaryElementProvider'
 import {LAYER_Z_OFFSET} from '../../layer/constants'
 import {type LayerProps} from '../../layer/Layer'
 import {LayerProvider} from '../../layer/LayerProvider'
-import {usePortalContainer} from '../../layer/Portal'
+import {usePopupContainer} from '../../layer/Portal'
 import {popupPortal} from '../../layer/Portal.css'
 import {useLayer} from '../../layer/useLayer'
 import {overflowDefs, paddingDefs, shapeDefs, sizeDefs, resolveProps} from '../../props'
+import {type PopupTone, PortalThemeProvider, usePortalTheme} from '../../theme/portalTheme'
+import {type KitScheme} from '../../theme/types'
 import {containerWidthToPx} from '../containerSizes'
 import {
   CLIPPING_ANCESTORS,
   getCollisionAvoidance,
   type Placement,
+  joinPlacement,
   splitPlacement,
 } from '../placement'
 import {arrow as arrowClass, animated, column, surface} from '../popup.css'
 import {arrowStyle, PopupArrowGraphic} from '../PopupArrow'
-import {type PopupTone, usePopupToneClass} from '../usePopupTone'
 import {useReferenceChild} from '../useReference'
+import {useReferenceHidden} from '../useReferenceHidden'
 import {
   modalOverlay,
   popup as popupClass,
@@ -102,21 +106,26 @@ export interface PopoverProps extends Omit<LayerProps, 'as'> {
    */
   placementStrategy?: 'flip' | 'autoPlacement'
   /**
-   * The name of the portal element to render in. A popover is always rendered in a portal, in the
-   * default portal element unless a name is given.
+   * Where the popover renders: the default portal element, the portal element of that name, or,
+   * for `false`, in place, next to the reference.
    */
   portal?: boolean | string
   preventOverflow?: boolean
   radius?: Radius | Radius[]
-  /** Accepted for `@sanity/ui` compatibility and ignored: Base UI hides a popup whose reference is clipped by any of its clipping ancestors. */
+  /**
+   * The element the reference has to stay visible in: the popover hides while the reference is
+   * scrolled out of it. Defaults to the element of the closest `BoundaryElementProvider`.
+   */
   referenceBoundary?: HTMLElement | null
   /**
    * When defined, the popover will be positioned relative to this element.
    * The children of the popover won't be rendered.
    */
   referenceElement?: HTMLElement | null
-  scheme?: 'light' | 'dark'
+  /** Defaults to the scheme of the `Card` or `KitProvider` the popover is declared in */
+  scheme?: KitScheme
   shadow?: number | number[]
+  /** Defaults to the tone of the `Card` or `KitProvider` the popover is declared in */
   tone?: PopupTone
   /** @beta */
   updateRef?: Ref<PopoverUpdateCallback | undefined>
@@ -131,7 +140,8 @@ function toArray<T>(value: T | T[] | undefined): T[] {
 /**
  * Displays content on top of, and positioned against, another element: the single `children`
  * element, or `referenceElement`. It is controlled through `open` only and never closes itself:
- * Escape and outside presses reach the caller's own handlers untouched.
+ * Escape and outside presses reach the caller's own handlers untouched. Once opened, its content
+ * stays mounted while the popover is closed, as in `@sanity/ui`, but outside the layer stack.
  *
  * @public
  */
@@ -161,7 +171,7 @@ export function Popover(
     preventOverflow = true,
     radius = 3,
     ref,
-    referenceBoundary: _referenceBoundary,
+    referenceBoundary: referenceBoundaryProp,
     referenceElement,
     scheme,
     shadow = 3,
@@ -175,10 +185,18 @@ export function Popover(
 
   const boundaryElement = useBoundaryElement().element
   const floatingBoundary = floatingBoundaryProp ?? boundaryElement
-  const container = usePortalContainer(portal)
+  const {container, inline} = usePopupContainer(portal)
   const {element: childElement, child} = useReferenceChild(referenceElement ? undefined : children)
   const anchor = referenceElement ?? childElement
   const isOpen = !!open && !disabled
+  const portalTheme = usePortalTheme(tone, scheme)
+  const [hasOpened, setHasOpened] = useState(false)
+  if (isOpen && !hasOpened) setHasOpened(true)
+  const referenceHidden = useReferenceHidden(
+    anchor,
+    referenceBoundaryProp ?? boundaryElement,
+    isOpen,
+  )
 
   useImperativeHandle(
     updateRef,
@@ -191,7 +209,6 @@ export function Popover(
 
   const {side, align} = splitPlacement(placement)
   const avoidCollisions = constrainSize || preventOverflow
-  const toneClass = usePopupToneClass(tone, anchor)
 
   const {className: popupSizeClass, style: popupSizeStyle} = resolveProps(
     {width: matchReferenceWidth ? undefined : containerWidthToPx(toArray(width), null)},
@@ -224,56 +241,65 @@ export function Popover(
         details.allowPropagation()
       }}
     >
-      <PopoverPrimitive.Portal className={popupPortal} container={container ?? undefined}>
-        <LayerProvider zOffset={zOffset}>
-          {modal ? <ModalOverlay /> : null}
-          <PopoverLayer
-            align={align}
-            anchor={anchor}
-            avoidCollisions={avoidCollisions}
-            fallbackPlacements={fallbackPlacements}
-            floatingBoundary={floatingBoundary}
-            positionerStyle={positionerStyle}
-            side={side}
-            placement={placement}
-          >
-            <PopoverPrimitive.Popup
-              data-ui="Popover"
-              data-placement={placement}
-              data-scheme={scheme}
-              {...rest}
-              className={clsx(
-                surface,
-                popupClass,
-                avoidCollisions ? popupConstrained : popupUnconstrained,
-                matchReferenceWidth ? popupMatchWidth : undefined,
-                animate ? animated : undefined,
-                toneClass,
-                shape.className,
-                popupSizeClass,
-                className,
-              )}
-              finalFocus={false}
-              initialFocus={false}
-              ref={ref}
-              style={popupStyle}
+      <PopoverPrimitive.Portal
+        className={popupPortal}
+        container={container ?? undefined}
+        keepMounted={hasOpened}
+      >
+        <PortalThemeProvider theme={portalTheme.theme}>
+          <LayerProvider active={isOpen} zOffset={zOffset}>
+            {modal && isOpen ? <ModalOverlay /> : null}
+            <PopoverLayer
+              align={align}
+              anchor={anchor}
+              avoidCollisions={avoidCollisions}
+              fallbackPlacements={fallbackPlacements}
+              floatingBoundary={floatingBoundary}
+              positionerStyle={positionerStyle}
+              referenceHidden={referenceHidden}
+              side={side}
+              placement={placement}
             >
-              <div className={clsx(column, overflowProps.className)} data-ui="Popover__wrapper">
-                <div className={clsx(column, paddingProps.className)} style={paddingProps.style}>
-                  {content}
+              <PopoverPrimitive.Popup
+                data-ui="Popover"
+                render={(popupProps, state) => (
+                  <div {...popupProps} data-placement={joinPlacement(state.side, state.align)} />
+                )}
+                {...portalTheme.attributes}
+                {...rest}
+                className={clsx(
+                  surface,
+                  popupClass,
+                  avoidCollisions ? popupConstrained : popupUnconstrained,
+                  matchReferenceWidth ? popupMatchWidth : undefined,
+                  animate ? animated : undefined,
+                  portalTheme.className,
+                  shape.className,
+                  popupSizeClass,
+                  className,
+                )}
+                finalFocus={false}
+                initialFocus={false}
+                ref={ref}
+                style={popupStyle}
+              >
+                <div className={clsx(column, overflowProps.className)} data-ui="Popover__wrapper">
+                  <div className={clsx(column, paddingProps.className)} style={paddingProps.style}>
+                    {content}
+                  </div>
                 </div>
-              </div>
-              {arrow ? (
-                <PopoverPrimitive.Arrow
-                  className={arrowClass}
-                  style={arrowStyle(ARROW_WIDTH, ARROW_HEIGHT)}
-                >
-                  <PopupArrowGraphic width={ARROW_WIDTH} height={ARROW_HEIGHT} />
-                </PopoverPrimitive.Arrow>
-              ) : null}
-            </PopoverPrimitive.Popup>
-          </PopoverLayer>
-        </LayerProvider>
+                {arrow ? (
+                  <PopoverPrimitive.Arrow
+                    className={arrowClass}
+                    style={arrowStyle(ARROW_WIDTH, ARROW_HEIGHT)}
+                  >
+                    <PopupArrowGraphic width={ARROW_WIDTH} height={ARROW_HEIGHT} />
+                  </PopoverPrimitive.Arrow>
+                ) : null}
+              </PopoverPrimitive.Popup>
+            </PopoverLayer>
+          </LayerProvider>
+        </PortalThemeProvider>
       </PopoverPrimitive.Portal>
     </PopoverPrimitive.Root>
   )
@@ -281,7 +307,8 @@ export function Popover(
   return (
     <>
       {referenceElement ? children : child}
-      {popover}
+      {inline}
+      {portal === false && !container ? null : popover}
     </>
   )
 }
@@ -300,6 +327,7 @@ function PopoverLayer(props: {
   floatingBoundary: HTMLElement | null
   placement: Placement
   positionerStyle: CSSProperties
+  referenceHidden: boolean
   side: 'top' | 'right' | 'bottom' | 'left'
 }) {
   const {zIndex} = useLayer()
@@ -312,6 +340,7 @@ function PopoverLayer(props: {
     floatingBoundary,
     placement,
     positionerStyle,
+    referenceHidden,
     side,
   } = props
 
@@ -327,6 +356,7 @@ function PopoverLayer(props: {
       })}
       collisionBoundary={floatingBoundary ?? CLIPPING_ANCESTORS}
       collisionPadding={4}
+      data-reference-hidden={referenceHidden ? '' : undefined}
       data-ui="PopoverPositioner"
       side={side}
       sideOffset={4}

@@ -29,6 +29,16 @@ export function splitPlacement(placement: Placement): {side: Side; align: Align}
   return {side, align: align ?? 'center'}
 }
 
+/**
+ * The placement a positioned popup ended up in, from the `data-side` and `data-align` Base UI
+ * reports: the one that was asked for, or the one it flipped to.
+ *
+ * @internal
+ */
+export function joinPlacement(side: string, align: string): string {
+  return align === 'center' ? side : `${side}-${align}`
+}
+
 function isVertical(side: Side): boolean {
   return side === 'top' || side === 'bottom'
 }

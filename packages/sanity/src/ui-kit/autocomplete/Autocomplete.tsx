@@ -443,10 +443,10 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
         resultsPopoverElementRef={resultsPopoverElementRef}
       />
     )
-  } else if (content && !popoverParts.disabled) {
+  } else if (content && !popoverParts.disabled && !popoverParts.isWaitingForContainer) {
     results = (
       <Combobox.Portal className={popupPortal} container={popoverParts.portalContainer}>
-        <PopupLayer zOffset={popoverParts.zOffset}>
+        <PopupLayer theme={popoverParts.theme} zOffset={popoverParts.zOffset}>
           {(zIndex) => (
             <Combobox.Positioner
               anchor={popoverParts.anchorElement ?? fieldElement}
@@ -589,6 +589,7 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
             </span>
           )}
         </div>
+        {popoverParts.inline}
         {results}
       </Combobox.Root>
     </div>

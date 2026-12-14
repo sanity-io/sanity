@@ -7,18 +7,20 @@ import {useBoundaryElement} from '../../layer/BoundaryElementProvider'
 import {LAYER_Z_OFFSET} from '../../layer/constants'
 import {type LayerProps} from '../../layer/Layer'
 import {LayerProvider} from '../../layer/LayerProvider'
-import {usePortalContainer} from '../../layer/Portal'
+import {usePopupContainer} from '../../layer/Portal'
 import {useLayer} from '../../layer/useLayer'
 import {paddingDefs, shapeDefs, resolveProps} from '../../props'
+import {PortalThemeProvider, usePortalTheme} from '../../theme/portalTheme'
+import {type KitScheme} from '../../theme/types'
 import {
   CLIPPING_ANCESTORS,
   getCollisionAvoidance,
+  joinPlacement,
   type Placement,
   splitPlacement,
 } from '../placement'
 import {animated, arrow as arrowClass, surface} from '../popup.css'
 import {arrowStyle, PopupArrowGraphic} from '../PopupArrow'
-import {usePopupToneClass} from '../usePopupTone'
 import {useReferenceChild} from '../useReference'
 import {positioner as positionerClass, popup as popupClass} from './Tooltip.css'
 
@@ -41,12 +43,13 @@ export interface TooltipProps extends Omit<LayerProps, 'as'> {
   padding?: number | number[]
   placement?: Placement
   /**
-   * The name of the portal element to render in. A tooltip is always rendered in a portal, in the
-   * default portal element unless a name is given.
+   * Where the tooltip renders: the default portal element, the portal element of that name, or,
+   * for `false`, in place, next to the reference.
    */
   portal?: boolean | string
   radius?: number | number[]
-  scheme?: 'light' | 'dark'
+  /** Defaults to the scheme of the `Card` or `KitProvider` the tooltip is declared in */
+  scheme?: KitScheme
   shadow?: number | number[]
   /**
    * Adds a delay to open or close the tooltip.
@@ -101,9 +104,9 @@ export function Tooltip(
   const inGroup = use(KitTooltipDelayGroupContext)
   const boundaryElementFromContext = useBoundaryElement().element
   const boundaryElement = boundaryElementProp ?? boundaryElementFromContext
-  const container = usePortalContainer(portal)
-  const {element: reference, child} = useReferenceChild(children)
-  const toneClass = usePopupToneClass('inherit', reference)
+  const {container, inline} = usePopupContainer(portal)
+  const {child} = useReferenceChild(children)
+  const portalTheme = usePortalTheme('inherit', scheme)
 
   if (!child) return <></>
 
@@ -114,7 +117,7 @@ export function Tooltip(
   const shape = resolveProps({radius: toArray(radius), shadow: toArray(shadow)}, shapeDefs)
   const paddingProps = resolveProps({padding: toArray(padding)}, paddingDefs)
 
-  return (
+  const tooltip = (
     <TooltipPrimitive.Root
       disableHoverablePopup
       disabled={disabled || !content}
@@ -128,49 +131,62 @@ export function Tooltip(
         delay={inGroup ? undefined : openDelay}
         render={child}
       />
-      <TooltipPrimitive.Portal container={container ?? undefined}>
-        <LayerProvider zOffset={zOffset}>
-          <TooltipLayer
-            align={align}
-            boundaryElement={boundaryElement}
-            collisionAvoidance={getCollisionAvoidance({
-              avoidCollisions: true,
-              fallbackPlacements,
-              placement,
-            })}
-            side={side}
-          >
-            <TooltipPrimitive.Popup
-              data-ui="Tooltip__card"
-              data-placement={placement}
-              data-scheme={scheme}
-              {...rest}
-              className={clsx(
-                surface,
-                popupClass,
-                animate ? animated : undefined,
-                toneClass,
-                shape.className,
-                paddingProps.className,
-                className,
-              )}
-              ref={ref}
-              style={{...paddingProps.style, ...style}}
-            >
-              {content}
-              {arrow ? (
-                <TooltipPrimitive.Arrow
-                  className={arrowClass}
-                  style={arrowStyle(15, 6) as CSSProperties}
+      {portal === false && !container ? null : (
+        <TooltipPrimitive.Portal container={container ?? undefined}>
+          <PortalThemeProvider theme={portalTheme.theme}>
+            <LayerProvider zOffset={zOffset}>
+              <TooltipLayer
+                align={align}
+                boundaryElement={boundaryElement}
+                collisionAvoidance={getCollisionAvoidance({
+                  avoidCollisions: true,
+                  fallbackPlacements,
+                  placement,
+                })}
+                side={side}
+              >
+                <TooltipPrimitive.Popup
+                  data-ui="Tooltip__card"
+                  render={(popupProps, state) => (
+                    <div {...popupProps} data-placement={joinPlacement(state.side, state.align)} />
+                  )}
+                  {...portalTheme.attributes}
+                  {...rest}
+                  className={clsx(
+                    surface,
+                    popupClass,
+                    animate ? animated : undefined,
+                    portalTheme.className,
+                    shape.className,
+                    paddingProps.className,
+                    className,
+                  )}
+                  ref={ref}
+                  style={{...paddingProps.style, ...style}}
                 >
-                  <PopupArrowGraphic width={15} height={6} />
-                </TooltipPrimitive.Arrow>
-              ) : null}
-            </TooltipPrimitive.Popup>
-          </TooltipLayer>
-        </LayerProvider>
-      </TooltipPrimitive.Portal>
+                  {content}
+                  {arrow ? (
+                    <TooltipPrimitive.Arrow
+                      className={arrowClass}
+                      style={arrowStyle(15, 6) as CSSProperties}
+                    >
+                      <PopupArrowGraphic width={15} height={6} />
+                    </TooltipPrimitive.Arrow>
+                  ) : null}
+                </TooltipPrimitive.Popup>
+              </TooltipLayer>
+            </LayerProvider>
+          </PortalThemeProvider>
+        </TooltipPrimitive.Portal>
+      )}
     </TooltipPrimitive.Root>
+  )
+
+  return (
+    <>
+      {tooltip}
+      {inline}
+    </>
   )
 }
 
