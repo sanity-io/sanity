@@ -121,6 +121,7 @@ export function TextArea(props: TextAreaProps) {
 
   return (
     <Textarea
+      data-ui="TextArea"
       {...textareaProps}
       {...sx(
         [
@@ -140,7 +141,6 @@ export function TextArea(props: TextAreaProps) {
         style,
       )}
       aria-invalid={invalid || undefined}
-      data-ui="TextArea"
       defaultValue={defaultValue === undefined ? undefined : String(defaultValue)}
       disabled={disabled}
       readOnly={readOnly}

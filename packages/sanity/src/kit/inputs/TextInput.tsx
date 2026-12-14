@@ -6,6 +6,8 @@ import {
   type ElementType,
   type HTMLProps,
   type ReactNode,
+  type RefObject,
+  type SyntheticEvent,
   useMemo,
   useRef,
 } from 'react'
@@ -23,9 +25,16 @@ import {
 } from '../interactive/responsive'
 import {sx} from '../sx'
 
-/** @public */
-export interface TextInputClearButtonProps {
-  'aria-label'?: string
+/**
+ * The props of the clear button, as v4 takes them: native button props (`aria-label`, `className`,
+ * `data-*`, ...) go onto the button, and `icon` replaces the cross.
+ * @public
+ */
+export interface TextInputClearButtonProps extends Omit<
+  HTMLProps<HTMLButtonElement>,
+  'as' | 'children' | 'onClick' | 'onMouseDown' | 'ref' | 'size' | 'type'
+> {
+  icon?: ElementType | ReactNode
 }
 
 /** @public */
@@ -83,21 +92,49 @@ const WEIGHT_STYLES = {
   bold: styles.inputBold,
 } as const
 
-/** The clear button, named by the caller's label or else the studio's translation of v4's "Clear". */
-function ClearButton(props: {label?: string; onClick?: () => void}) {
+function containPress(event: SyntheticEvent) {
+  event.preventDefault()
+  event.stopPropagation()
+}
+
+/**
+ * The clear button, as v4 has it: the press is contained (it never blurs the input or reaches a
+ * parent), `onClear` runs, and focus stays in the native input. The caller's button props go onto
+ * the button, and its label defaults to the studio's translation of v4's "Clear".
+ */
+function ClearButton(props: {
+  buttonProps?: TextInputClearButtonProps
+  input: RefObject<HTMLInputElement | null>
+  onClear?: () => void
+}) {
+  const {buttonProps, input, onClear} = props
   const {t} = useTranslation()
+  const {className, icon, style, ...rest} = buttonProps ?? {}
   return (
     <InputClear
-      {...sx(styles.clear)}
-      aria-label={props.label ?? t('common.clear-button.aria-label')}
-      onClick={props.onClick}
+      aria-label={t('common.clear-button.aria-label')}
+      data-qa="clear-button"
+      {...(rest as object)}
+      {...sx(styles.clear, className, style)}
+      onClick={(event) => {
+        // Not `preventDefault()`: the UI SDK clears the input unless the click was prevented
+        event.stopPropagation()
+        onClear?.()
+        input.current?.focus()
+      }}
+      onMouseDown={containPress}
     >
-      <CloseIcon />
+      {icon ? renderIcon(icon) : <CloseIcon />}
     </InputClear>
   )
 }
 
-/** Single line text input. Same props as v4's `TextInput`, on the UI SDK `Input`. */
+/**
+ * Single line text input. Same props as v4's `TextInput`, on the UI SDK `Input`. As in v4,
+ * `className` and `style` go to the native input and `xstyle` to the kit surface around it, a
+ * `clearButton` replaces `iconRight`, and its button (shown while there is text and the input is
+ * editable) calls `onClear` and keeps focus in the input.
+ */
 export function TextInput(props: TextInputProps) {
   const {
     __unstable_disableFocusRing,
@@ -130,7 +167,7 @@ export function TextInput(props: TextInputProps) {
   const inputRef = useRef<HTMLInputElement | null>(null)
   const mergedRef = useMemo(() => mergeRefs(ref, inputRef), [ref])
   useCustomValidity(() => inputRef.current, customValidity)
-  const hasClear = Boolean(clearButton) && !disabled && !readOnly
+  const showClear = Boolean(clearButton) && !disabled && !readOnly
   const clearProps = typeof clearButton === 'object' ? clearButton : undefined
 
   const fieldProps = sx([
@@ -147,13 +184,14 @@ export function TextInput(props: TextInputProps) {
   ])
 
   return (
-    <div {...sx([styles.root, xstyle], className, style)} data-ui="TextInput">
+    <div {...sx([styles.root, xstyle])} data-ui="TextInput">
       {prefix ? <span {...sx(styles.affix)}>{prefix}</span> : null}
       <InputGroup {...fieldProps}>
         {icon ? <span {...sx(styles.slot)}>{renderIcon(icon)}</span> : null}
         <Input
+          data-ui="TextInput__input"
           {...inputProps}
-          {...sx([styles.input, WEIGHT_STYLES[weight]])}
+          {...sx([styles.input, WEIGHT_STYLES[weight]], className, style)}
           aria-invalid={invalid || undefined}
           defaultValue={defaultValue === undefined ? undefined : String(defaultValue)}
           disabled={disabled}
@@ -162,8 +200,12 @@ export function TextInput(props: TextInputProps) {
           type={type}
           value={value === undefined ? undefined : String(value)}
         />
-        {hasClear ? <ClearButton label={clearProps?.['aria-label']} onClick={onClear} /> : null}
-        {iconRight ? <span {...sx(styles.slot)}>{renderIcon(iconRight)}</span> : null}
+        {showClear ? (
+          <ClearButton buttonProps={clearProps} input={inputRef} onClear={onClear} />
+        ) : null}
+        {iconRight && !clearButton ? (
+          <span {...sx(styles.slot)}>{renderIcon(iconRight)}</span>
+        ) : null}
       </InputGroup>
       {suffix ? <span {...sx(styles.affix)}>{suffix}</span> : null}
     </div>

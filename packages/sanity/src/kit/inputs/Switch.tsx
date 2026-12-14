@@ -35,8 +35,11 @@ const styles = stylex.create({
   },
   hover: {
     borderColor: {
-      'default': null,
-      ':hover': semantic['--sanity-color-selectable-default-hovered-border'],
+      'default': semantic['--sanity-color-selectable-default-enabled-border'],
+      ':hover': {
+        'default': null,
+        '@media (hover: hover)': semantic['--sanity-color-selectable-default-hovered-border'],
+      },
     },
   },
   checked: {
@@ -163,13 +166,13 @@ export function Switch(props: SwitchProps) {
 
   return (
     <UiSwitch
+      data-ui="Switch"
       {...rest}
       data-read-only={readOnly ? '' : undefined}
       disabled={disabled || readOnly}
       {...rootStyles}
       checked={checked}
       data-indeterminate={indeterminate ? '' : undefined}
-      data-ui="Switch"
       onCheckedChange={handleCheckedChange}
       ref={mergedRef}
     >

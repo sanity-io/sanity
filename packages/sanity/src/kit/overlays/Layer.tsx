@@ -12,6 +12,7 @@ import {
 } from 'react'
 import {KitLayerContext} from 'sanity/_singletons'
 
+import {atMedia, useMediaIndex} from '../hooks/useMedia'
 import {sx} from '../sx'
 
 /** @public */
@@ -26,9 +27,10 @@ export interface LayerContextValue {
 
 const NOOP_UNREGISTER = () => {}
 
-function firstOffset(zOffset: number | readonly number[] | undefined): number {
+/** The offset at the current breakpoint: v4 picks the entry of a responsive `zOffset` by media index. */
+function offsetAt(zOffset: number | readonly number[] | undefined, mediaIndex: number): number {
   if (zOffset === undefined) return 0
-  return typeof zOffset === 'number' ? zOffset : (zOffset[0] ?? 0)
+  return atMedia(zOffset, mediaIndex) ?? 0
 }
 
 /** @public */
@@ -47,7 +49,8 @@ export function LayerProvider(props: LayerProviderProps) {
   const parent = use(KitLayerContext)
   const [size, setSize] = useState(0)
   const level = parent ? (parent.level ?? 0) + 1 : 0
-  const zIndex = (parent?.zIndex ?? 0) + (parent ? 1 : 0) + firstOffset(zOffset)
+  const mediaIndex = useMediaIndex()
+  const zIndex = (parent?.zIndex ?? 0) + (parent ? 1 : 0) + offsetAt(zOffset, mediaIndex)
   const parentRegister = parent?.registerChild
 
   const registerChild = useCallback(
@@ -126,12 +129,13 @@ export function Layer(props: LayerProps) {
   } = props
   const parent = use(KitLayerContext)
   const registerWithParent = parent?.registerChild
-  const zIndex = (parent?.zIndex ?? 0) + 1 + firstOffset(zOffset)
+  const mediaIndex = useMediaIndex()
+  const zIndex = (parent?.zIndex ?? 0) + 1 + offsetAt(zOffset, mediaIndex)
 
   useEffect(() => (open ? registerWithParent?.() : undefined), [open, registerWithParent])
 
   return (
-    <Element {...rest} {...sx([xstyle], className, {...style, zIndex})} data-ui="Layer">
+    <Element data-ui="Layer" {...rest} {...sx([xstyle], className, {...style, zIndex})}>
       <LayerProvider zOffset={zOffset}>
         <ActivationWatcher onActivate={onActivate} />
         {children}

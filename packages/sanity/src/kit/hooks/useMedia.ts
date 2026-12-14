@@ -52,6 +52,12 @@ function getMediaIndex(): number {
   return index
 }
 
+/** The entry of a responsive value for a media index, as v4 resolved it: the last entry holds from there up. */
+export function atMedia<T>(value: T | readonly T[], mediaIndex: number): T {
+  if (!Array.isArray(value)) return value as T
+  return value[Math.min(mediaIndex, value.length - 1)] as T
+}
+
 /**
  * The number of theme breakpoints the viewport is at least as wide as (the theme's `media`:
  * 360, 600, 900, 1200, 1800 and 2400px), which is the index of the value a responsive array prop

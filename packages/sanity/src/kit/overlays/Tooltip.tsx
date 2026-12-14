@@ -14,6 +14,10 @@ import {
   type ReactNode,
   type Ref,
   use,
+  useCallback,
+  useId,
+  useMemo,
+  useRef,
   useState,
 } from 'react'
 import {KitTooltipDelayGroupContext} from 'sanity/_singletons'
@@ -98,7 +102,9 @@ function isWrapperElement(element: React.JSX.Element): boolean {
 
 /**
  * Same props as v4's `Tooltip`: `content` shows on hover and focus of `children`. The UI SDK opens
- * the next tooltip at once while another is open, so the delay group needs no provider.
+ * the next tooltip at once while another is open, for every tooltip. Inside a
+ * `TooltipDelayGroupProvider`, as in v4, the group's delay replaces the tooltip's own `delay`, and
+ * the tooltip reports its open state to the group.
  */
 export function Tooltip(props: TooltipProps) {
   const {
@@ -129,8 +135,10 @@ export function Tooltip(props: TooltipProps) {
   // control inside it, not on the element the UI SDK listens on: it opens for the keyboard focus
   // of anything the trigger holds.
   const [controller] = useState(() => createTooltipController())
-  const openDelay = typeof delay === 'number' ? delay : delay?.open
-  const closeDelay = typeof delay === 'number' ? delay : delay?.close
+  const group = use(KitTooltipDelayGroupContext)
+  const tooltipId = useId()
+  const openDelay = group ? group.openDelay : typeof delay === 'number' ? delay : delay?.open
+  const closeDelay = group ? group.closeDelay : typeof delay === 'number' ? delay : delay?.close
 
   if (!children) return null
 
@@ -143,6 +151,10 @@ export function Tooltip(props: TooltipProps) {
       controller={controller}
       delay={openDelay}
       disabled={isDisabled}
+      onOpenChange={(open) => {
+        if (open) group?.setOpenTooltipId(tooltipId)
+        else group?.releaseTooltipId?.(tooltipId)
+      }}
       type={isWrapperElement(children) ? 'description' : undefined}
     >
       <TooltipTrigger
@@ -200,8 +212,15 @@ export function Tooltip(props: TooltipProps) {
 
 /** @public */
 export interface TooltipDelayGroupContextValue {
+  /**
+   * Kept for v4's call sites and a no-op: the UI SDK opens the tooltip after another one at once,
+   * for every tooltip, so no group state has to be switched on.
+   */
   setIsGroupActive: (nextState: boolean | ((current: boolean) => boolean), delay?: number) => void
+  /** Sets the open tooltip at once; the delay argument of v4's `setOpenTooltipId` is ignored. */
   setOpenTooltipId: (nextId: string | null, delay?: number) => void
+  /** Clears the open tooltip, unless another one has taken over from the tooltip with this id. */
+  releaseTooltipId?: (id: string) => void
   openDelay: number
   closeDelay: number
   openTooltipId: string | null
@@ -213,12 +232,44 @@ export interface TooltipDelayGroupProviderProps {
   delay: Delay
 }
 
+const NO_GROUP_ACTIVITY = () => {}
+
 /**
- * v4 groups tooltips so the next opens at once after the first. The UI SDK does that on its own
- * for every tooltip, so the provider only renders its children.
+ * Gives the tooltips inside it one delay, as v4 does: it replaces the `delay` of each of them, and
+ * `useTooltipDelayGroup()` tells which one is open. The UI SDK opens the next tooltip at once after
+ * another one for every tooltip, with or without a provider, so unlike v4's it has no timers.
  */
 export function TooltipDelayGroupProvider(props: TooltipDelayGroupProviderProps) {
-  return props.children
+  const {children, delay} = props
+  const [openTooltipId, setOpenTooltipId] = useState<string | null>(null)
+  const openIdRef = useRef<string | null>(null)
+  const openDelay = typeof delay === 'number' ? delay : (delay?.open ?? 0)
+  const closeDelay = typeof delay === 'number' ? delay : (delay?.close ?? 0)
+
+  const open = useCallback((nextId: string | null) => {
+    openIdRef.current = nextId
+    setOpenTooltipId(nextId)
+  }, [])
+  const release = useCallback(
+    (id: string) => {
+      if (openIdRef.current === id) open(null)
+    },
+    [open],
+  )
+
+  const value = useMemo<TooltipDelayGroupContextValue>(
+    () => ({
+      closeDelay,
+      openDelay,
+      openTooltipId,
+      releaseTooltipId: release,
+      setIsGroupActive: NO_GROUP_ACTIVITY,
+      setOpenTooltipId: open,
+    }),
+    [closeDelay, open, openDelay, openTooltipId, release],
+  )
+
+  return <KitTooltipDelayGroupContext value={value}>{children}</KitTooltipDelayGroupContext>
 }
 
 /** @public */

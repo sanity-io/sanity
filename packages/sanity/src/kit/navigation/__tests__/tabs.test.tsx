@@ -47,6 +47,25 @@ function Example(props: {onSelect?: (id: string) => void}) {
   )
 }
 
+describe('data-ui', () => {
+  it('is the kit default, and a caller replaces it on the list and the tab', () => {
+    render(
+      <>
+        <TabList aria-label="Default">
+          <Tab aria-controls="panel-a" id="a" label="A" selected />
+        </TabList>
+        <TabList aria-label="Custom" data-ui="MyList">
+          <Tab aria-controls="panel-b" data-ui="MyTab" id="b" label="B" selected />
+        </TabList>
+      </>,
+    )
+    expect(screen.getByRole('tablist', {name: 'Default'})).toHaveAttribute('data-ui', 'TabList')
+    expect(screen.getByRole('tab', {name: 'A'})).toHaveAttribute('data-ui', 'Tab')
+    expect(screen.getByRole('tablist', {name: 'Custom'})).toHaveAttribute('data-ui', 'MyList')
+    expect(screen.getByRole('tab', {name: 'B'})).toHaveAttribute('data-ui', 'MyTab')
+  })
+})
+
 describe('TabList and Tab', () => {
   it('marks the tab whose selected prop is true', () => {
     render(<Example />)

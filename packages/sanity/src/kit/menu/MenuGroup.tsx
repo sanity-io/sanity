@@ -9,6 +9,7 @@ import {
   fontSizeStyles,
   gapStyles,
   paddingStyles,
+  popupWidthStyles,
   type Radius,
   radiusStyles,
   type Responsive,
@@ -20,6 +21,7 @@ import {
   bleedItemStyle,
   type SelectableTone,
 } from '../interactive/tone'
+import {Layer} from '../overlays/Layer'
 import {sx} from '../sx'
 import {type MenuPopoverOptions} from './context'
 import {type MenuProps} from './Menu'
@@ -44,7 +46,13 @@ export interface MenuGroupProps extends Omit<
   tone?: SelectableTone | 'neutral'
 }
 
-/** An item that opens a submenu of its children. */
+/**
+ * An item that opens a submenu of its children. The submenu takes the popup options of a
+ * `MenuButton` (`popover`: placement, width, radius and scheme) and, like a `Menu`, counts as an
+ * open layer while it is showing, so an Escape or an outside press in a dialog dismisses the
+ * submenu before the dialog. `popover.portal` has no effect here: the UI SDK keeps a submenu inside
+ * its parent popup, which follows the `portal` of its `MenuButton`.
+ */
 export function MenuGroup(props: MenuGroupProps) {
   const {
     children,
@@ -86,9 +94,9 @@ export function MenuGroup(props: MenuGroupProps) {
   return (
     <MenuSub>
       <MenuSubTrigger
+        data-ui="MenuGroup"
         {...(rest as object)}
         {...triggerStyles}
-        data-ui="MenuGroup"
         disabled={disabled}
       >
         {icon ? <span {...sx(menuStyles.icon)}>{renderIcon(icon)}</span> : null}
@@ -103,13 +111,22 @@ export function MenuGroup(props: MenuGroupProps) {
           shared.surfaceVars,
           shared.popupMotion,
           menuStyles.content,
+          popover?.scheme === 'dark' && menuStyles.dark,
+          popover?.scheme === 'light' && menuStyles.light,
+          popover?.matchReferenceWidth && menuStyles.matchWidth,
+          popupWidthStyles(popover?.width ?? 'auto'),
+          popover?.radius !== undefined && radiusStyles(popover.radius),
           paddingStyles(menu?.padding ?? 1),
           gapStyles(menu?.gap ?? 1),
         ])}
         align={align}
         side={side}
       >
-        {children}
+        {(state) => (
+          <Layer open={state.open} xstyle={menuStyles.contents}>
+            {children}
+          </Layer>
+        )}
       </MenuSubContent>
     </MenuSub>
   )
