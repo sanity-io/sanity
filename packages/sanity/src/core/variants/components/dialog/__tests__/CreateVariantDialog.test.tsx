@@ -50,6 +50,8 @@ vi.mock('../../../store/useAllVariants', () => ({
   useAllVariants: vi.fn(() => variantsMock),
 }))
 
+// While a condition's autocomplete popup is open, Base UI hides the rest of the page from the accessibility
+// tree, so the form's other controls are queried with `hidden: true`.
 describe('CreateVariantDialog', () => {
   const onCancel = vi.fn()
   const onSubmit = vi.fn()
@@ -88,22 +90,24 @@ describe('CreateVariantDialog', () => {
 
     await renderDialog()
 
-    expect(screen.getByRole('button', {name: 'Add condition'})).toBeDisabled()
+    expect(screen.getByRole('button', {name: 'Add condition', hidden: true})).toBeDisabled()
 
-    await user.type(await screen.findByRole('combobox', {name: 'Key'}), 'audience')
-    expect(screen.getByRole('button', {name: 'Add condition'})).toBeDisabled()
+    await user.type(await screen.findByRole('combobox', {name: 'Key', hidden: true}), 'audience')
+    expect(screen.getByRole('button', {name: 'Add condition', hidden: true})).toBeDisabled()
 
-    await user.type(screen.getByRole('combobox', {name: 'Value'}), 'loyal-customers')
+    await user.type(screen.getByRole('combobox', {name: 'Value', hidden: true}), 'loyal-customers')
 
     await waitFor(() => {
-      expect(screen.getByRole('combobox', {name: 'Value'})).toHaveValue('loyal-customers')
-      expect(screen.getByRole('button', {name: 'Add condition'})).toBeEnabled()
+      expect(screen.getByRole('combobox', {name: 'Value', hidden: true})).toHaveValue(
+        'loyal-customers',
+      )
+      expect(screen.getByRole('button', {name: 'Add condition', hidden: true})).toBeEnabled()
     })
 
-    await user.click(screen.getByRole('button', {name: 'Add condition'}))
+    await user.click(screen.getByRole('button', {name: 'Add condition', hidden: true}))
 
     expect(screen.getAllByTestId('variant-form-condition-key')).toHaveLength(2)
-    expect(screen.getByRole('button', {name: 'Add condition'})).toBeDisabled()
+    expect(screen.getByRole('button', {name: 'Add condition', hidden: true})).toBeDisabled()
   })
 
   it('replaces the last condition with a blank editable row when it is removed', async () => {
@@ -111,26 +115,26 @@ describe('CreateVariantDialog', () => {
 
     await renderDialog()
 
-    await user.type(screen.getByRole('combobox', {name: 'Key'}), 'audience')
-    await user.type(screen.getByRole('combobox', {name: 'Value'}), 'loyal-customers')
+    await user.type(screen.getByRole('combobox', {name: 'Key', hidden: true}), 'audience')
+    await user.type(screen.getByRole('combobox', {name: 'Value', hidden: true}), 'loyal-customers')
 
     await waitFor(() => {
-      expect(screen.getByRole('button', {name: 'Add condition'})).toBeEnabled()
+      expect(screen.getByRole('button', {name: 'Add condition', hidden: true})).toBeEnabled()
     })
 
     await user.click(screen.getByTestId('variant-form-remove-condition'))
 
-    expect(screen.getAllByRole('combobox', {name: 'Key'})).toHaveLength(1)
-    expect(screen.getByRole('combobox', {name: 'Key'})).toHaveValue('')
-    expect(screen.getByRole('combobox', {name: 'Value'})).toHaveValue('')
-    expect(screen.getByRole('combobox', {name: 'Key'})).toBeEnabled()
-    expect(screen.getByRole('button', {name: 'Add condition'})).toBeDisabled()
+    expect(screen.getAllByRole('combobox', {name: 'Key', hidden: true})).toHaveLength(1)
+    expect(screen.getByRole('combobox', {name: 'Key', hidden: true})).toHaveValue('')
+    expect(screen.getByRole('combobox', {name: 'Value', hidden: true})).toHaveValue('')
+    expect(screen.getByRole('combobox', {name: 'Key', hidden: true})).toBeEnabled()
+    expect(screen.getByRole('button', {name: 'Add condition', hidden: true})).toBeDisabled()
 
-    await user.type(screen.getByRole('combobox', {name: 'Key'}), 'locale')
-    await user.type(screen.getByRole('combobox', {name: 'Value'}), 'en-US')
+    await user.type(screen.getByRole('combobox', {name: 'Key', hidden: true}), 'locale')
+    await user.type(screen.getByRole('combobox', {name: 'Value', hidden: true}), 'en-US')
 
     await waitFor(() => {
-      expect(screen.getByRole('button', {name: 'Add condition'})).toBeEnabled()
+      expect(screen.getByRole('button', {name: 'Add condition', hidden: true})).toBeEnabled()
     })
   })
 
@@ -167,14 +171,14 @@ describe('CreateVariantDialog', () => {
     await renderDialog()
 
     await user.type(screen.getByTestId('variant-form-title'), 'Loyal customers')
-    await user.type(screen.getByRole('combobox', {name: 'Key'}), 'audience')
-    await user.type(screen.getByRole('combobox', {name: 'Value'}), 'us')
+    await user.type(screen.getByRole('combobox', {name: 'Key', hidden: true}), 'audience')
+    await user.type(screen.getByRole('combobox', {name: 'Value', hidden: true}), 'us')
 
     await waitFor(() => {
-      expect(screen.getByRole('button', {name: 'Add condition'})).toBeEnabled()
+      expect(screen.getByRole('button', {name: 'Add condition', hidden: true})).toBeEnabled()
     })
 
-    await user.click(screen.getByRole('button', {name: 'Add condition'}))
+    await user.click(screen.getByRole('button', {name: 'Add condition', hidden: true}))
 
     const conditionKeys = screen.getAllByTestId('variant-form-condition-key')
     const conditionValues = screen.getAllByTestId('variant-form-condition-value')
@@ -439,12 +443,15 @@ describe('CreateVariantDialog', () => {
       await renderDialog(undefined, location)
 
       await user.type(screen.getByTestId('variant-form-title'), 'Loyal customers')
-      await user.type(screen.getByRole('combobox', {name: 'Key'}), 'audience')
-      await user.type(screen.getByRole('combobox', {name: 'Value'}), 'loyal-customers')
+      await user.type(screen.getByRole('combobox', {name: 'Key', hidden: true}), 'audience')
+      await user.type(
+        screen.getByRole('combobox', {name: 'Value', hidden: true}),
+        'loyal-customers',
+      )
       await waitFor(() => {
-        expect(screen.getByRole('button', {name: 'Add condition'})).toBeEnabled()
+        expect(screen.getByRole('button', {name: 'Add condition', hidden: true})).toBeEnabled()
       })
-      await user.click(screen.getByRole('button', {name: 'Add condition'}))
+      await user.click(screen.getByRole('button', {name: 'Add condition', hidden: true}))
       await user.type(screen.getAllByTestId('variant-form-condition-key')[1]!, 'locale')
       await user.type(screen.getAllByTestId('variant-form-condition-value')[1]!, 'en-US')
       await user.click(screen.getByTestId('submit-variant-button'))
@@ -509,14 +516,14 @@ describe('CreateVariantDialog', () => {
     await renderDialog()
 
     await user.type(screen.getByTestId('variant-form-title'), 'Copy of alpha')
-    await user.type(screen.getByRole('combobox', {name: 'Key'}), 'audience')
-    await user.type(screen.getByRole('combobox', {name: 'Value'}), 'alpha')
+    await user.type(screen.getByRole('combobox', {name: 'Key', hidden: true}), 'audience')
+    await user.type(screen.getByRole('combobox', {name: 'Value', hidden: true}), 'alpha')
 
     await waitFor(() => {
-      expect(screen.getByRole('button', {name: 'Add condition'})).toBeEnabled()
+      expect(screen.getByRole('button', {name: 'Add condition', hidden: true})).toBeEnabled()
     })
 
-    await user.click(screen.getByRole('button', {name: 'Add condition'}))
+    await user.click(screen.getByRole('button', {name: 'Add condition', hidden: true}))
 
     const conditionKeys = screen.getAllByTestId('variant-form-condition-key')
     const conditionValues = screen.getAllByTestId('variant-form-condition-value')
@@ -689,7 +696,7 @@ describe('CreateVariantDialog mapped conditions', () => {
     expect(valueMenuButton).toHaveTextContent('Choose a value')
     expect(valueMenuButton).toHaveAccessibleName('Value, Choose a value')
     expect(valueMenuButton).toBeDisabled()
-    expect(screen.getByRole('button', {name: 'Add condition'})).toBeDisabled()
+    expect(screen.getByRole('button', {name: 'Add condition', hidden: true})).toBeDisabled()
 
     await user.click(keyMenuButton)
 
@@ -708,7 +715,7 @@ describe('CreateVariantDialog mapped conditions', () => {
     expect(keyMenuButton).toHaveTextContent('Audience')
     expect(keyMenuButton).toHaveAccessibleName('Key, Audience')
     expect(valueMenuButton).toBeEnabled()
-    expect(screen.getByRole('button', {name: 'Add condition'})).toBeDisabled()
+    expect(screen.getByRole('button', {name: 'Add condition', hidden: true})).toBeDisabled()
 
     await user.click(valueMenuButton)
 
@@ -724,7 +731,7 @@ describe('CreateVariantDialog mapped conditions', () => {
 
     expect(valueMenuButton).toHaveTextContent('Loyal customers')
     expect(valueMenuButton).toHaveAccessibleName('Value, Loyal customers')
-    expect(screen.getByRole('button', {name: 'Add condition'})).toBeEnabled()
+    expect(screen.getByRole('button', {name: 'Add condition', hidden: true})).toBeEnabled()
 
     await user.type(screen.getByTestId('variant-form-title'), 'Loyal customers')
     await user.click(screen.getByTestId('submit-variant-button'))
@@ -777,7 +784,7 @@ describe('CreateVariantDialog mapped conditions', () => {
     await pickCondition(user, 'audience', 'loyal')
 
     await waitFor(() => {
-      expect(screen.getByRole('button', {name: 'Add condition'})).toBeEnabled()
+      expect(screen.getByRole('button', {name: 'Add condition', hidden: true})).toBeEnabled()
     })
 
     await user.click(screen.getByTestId('variant-form-condition-key-menu-button'))
@@ -787,7 +794,7 @@ describe('CreateVariantDialog mapped conditions', () => {
     expect(screen.getByTestId('variant-form-condition-value-menu-button')).toHaveTextContent(
       'Choose a value',
     )
-    expect(screen.getByRole('button', {name: 'Add condition'})).toBeDisabled()
+    expect(screen.getByRole('button', {name: 'Add condition', hidden: true})).toBeDisabled()
 
     await user.click(screen.getByTestId('variant-form-condition-value-menu-button'))
 
@@ -804,10 +811,10 @@ describe('CreateVariantDialog mapped conditions', () => {
     await pickCondition(user, 'audience', 'loyal')
 
     await waitFor(() => {
-      expect(screen.getByRole('button', {name: 'Add condition'})).toBeEnabled()
+      expect(screen.getByRole('button', {name: 'Add condition', hidden: true})).toBeEnabled()
     })
 
-    await user.click(screen.getByRole('button', {name: 'Add condition'}))
+    await user.click(screen.getByRole('button', {name: 'Add condition', hidden: true}))
 
     const keyMenuButtons = screen.getAllByTestId('variant-form-condition-key-menu-button')
     expect(keyMenuButtons).toHaveLength(2)
