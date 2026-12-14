@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import {type ReactNode, StrictMode} from 'react'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
+import {V4ThemeBridge} from '../../../transitional/V4ThemeBridge'
 import {DiagnosticsDialog} from './DiagnosticsDialog'
 
 const mocks = vi.hoisted(() => ({
@@ -90,7 +91,11 @@ describe('DiagnosticsDialog', () => {
     mocks.gatherStudioDiagnostics.mockResolvedValue({})
     const userInteraction = userEvent.setup()
 
-    render(<DiagnosticsDialog onClose={vi.fn()} />)
+    render(
+      <V4ThemeBridge scheme="light">
+        <DiagnosticsDialog onClose={vi.fn()} />
+      </V4ThemeBridge>,
+    )
 
     await userInteraction.click(await screen.findByRole('button', {name: 'Download schema'}))
     expect(screen.getByText(/Only share it with Sanity support/)).toBeInTheDocument()
@@ -110,7 +115,11 @@ describe('DiagnosticsDialog', () => {
     })
     const userInteraction = userEvent.setup()
 
-    render(<DiagnosticsDialog onClose={vi.fn()} />)
+    render(
+      <V4ThemeBridge scheme="light">
+        <DiagnosticsDialog onClose={vi.fn()} />
+      </V4ThemeBridge>,
+    )
 
     await userInteraction.click(await screen.findByRole('button', {name: 'Download schema'}))
     await userInteraction.click(screen.getByRole('button', {name: 'Download'}))
@@ -126,7 +135,9 @@ describe('DiagnosticsDialog', () => {
   it('starts one diagnostics pass when mounted in Strict Mode', async () => {
     render(
       <StrictMode>
-        <DiagnosticsDialog onClose={vi.fn()} />
+        <V4ThemeBridge scheme="light">
+          <DiagnosticsDialog onClose={vi.fn()} />
+        </V4ThemeBridge>
       </StrictMode>,
     )
 

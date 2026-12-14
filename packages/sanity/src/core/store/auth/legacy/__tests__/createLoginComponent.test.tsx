@@ -4,6 +4,7 @@ import {of} from 'rxjs'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
+import {V4ThemeBridge} from '../../../../studio/transitional/V4ThemeBridge'
 import {createLoginComponent, getProviders} from '../createLoginComponent'
 
 interface MockClient {
@@ -121,7 +122,9 @@ describe('LoginComponent redirectOnSingle', () => {
 
     render(
       // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-      <LoginComponent projectId="p" basePath="/" />,
+      <V4ThemeBridge scheme="light">
+        <LoginComponent projectId="p" basePath="/" />
+      </V4ThemeBridge>,
     )
     return {setHref}
   }
@@ -176,7 +179,9 @@ describe('LoginComponent with no providers', () => {
 
     render(
       // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-      <LoginComponent projectId="p" basePath="/" />,
+      <V4ThemeBridge scheme="light">
+        <LoginComponent projectId="p" basePath="/" />
+      </V4ThemeBridge>,
     )
 
     await screen.findByText('No login providers available')
@@ -192,12 +197,14 @@ describe('LoginComponent with no providers', () => {
 
     render(
       <TestProvider>
-        <LoginComponent
-          projectId="p"
-          // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-          basePath="/"
-          onChooseAnotherWorkspace={onChooseAnotherWorkspace}
-        />
+        <V4ThemeBridge scheme="light">
+          <LoginComponent
+            projectId="p"
+            // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
+            basePath="/"
+            onChooseAnotherWorkspace={onChooseAnotherWorkspace}
+          />
+        </V4ThemeBridge>
       </TestProvider>,
     )
 
@@ -212,7 +219,9 @@ describe('LoginComponent with no providers', () => {
 
     render(
       // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-      <LoginComponent projectId="p" basePath="/" />,
+      <V4ThemeBridge scheme="light">
+        <LoginComponent projectId="p" basePath="/" />
+      </V4ThemeBridge>,
     )
 
     await screen.findByText('No login providers available')

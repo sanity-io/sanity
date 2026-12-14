@@ -23,11 +23,16 @@ const TONES = {
  * stringify them, so a node there reads as `[object Object]` until the Toast takes nodes.
  */
 function toToasterParams(
-  {description, status, title, ...rest}: ToastParams,
+  {closable, description, duration, id, onClose, status, title}: ToastParams,
   scheme: 'light' | 'dark',
 ): ToasterParams & {title: string} {
+  // Only the known params go on: `@sanity/ui` 5 spreads any other onto the toast's DOM element,
+  // and callers pass extras (`useConditionalToast` passes `enabled` and `delay`)
   return {
-    ...rest,
+    ...(closable !== undefined && {closable}),
+    ...(duration !== undefined && {duration}),
+    ...(id !== undefined && {id}),
+    ...(onClose !== undefined && {onClose}),
     title: inV4Theme(title, scheme) as string,
     description: inV4Theme(description, scheme) as string | undefined,
     tone: status ? TONES[status] : undefined,
