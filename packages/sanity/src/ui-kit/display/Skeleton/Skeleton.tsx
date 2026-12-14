@@ -12,10 +12,10 @@ import {
   type Responsive,
   shapeDefs,
   type SizeProps,
+  resolveProps,
 } from '../../props'
 import {type CodeSize, type HeadingSize, type LabelSize, type TextSize} from '../../typography'
 import {codeSize, headingSize, labelSize, textSize} from '../../typography/fontSize.css'
-import {resolveKitProps} from '../../typography/resolveKitProps'
 import {animated, hidden, skeleton, textHeight, visible} from './Skeleton.css'
 
 const defs = {...boxDefs, radius: shapeDefs.radius}
@@ -55,7 +55,7 @@ export function Skeleton({
     return () => clearTimeout(timeout)
   }, [delay])
 
-  const {className, rest, style} = resolveKitProps({...props, className: classNameProp}, defs)
+  const {className, rest, style} = resolveProps({...props, className: classNameProp}, defs)
 
   return (
     <div
@@ -84,7 +84,7 @@ export interface TextSkeletonProps extends SkeletonProps {
  * @beta
  */
 export function TextSkeleton({className, size = 2, ...props}: TextSkeletonProps) {
-  const {className: sizeClassName} = resolveKitProps({size}, {size: textSize})
+  const {className: sizeClassName} = resolveProps({size}, {size: textSize})
   return (
     <Skeleton
       data-ui="TextSkeleton"
@@ -102,7 +102,7 @@ export interface LabelSkeletonProps extends SkeletonProps {
 
 /** @beta */
 export function LabelSkeleton({className, size = 2, ...props}: LabelSkeletonProps) {
-  const {className: sizeClassName} = resolveKitProps({size}, {size: labelSize})
+  const {className: sizeClassName} = resolveProps({size}, {size: labelSize})
   return (
     <Skeleton
       data-ui="LabelSkeleton"
@@ -120,7 +120,7 @@ export interface HeadingSkeletonProps extends SkeletonProps {
 
 /** @beta */
 export function HeadingSkeleton({className, size = 2, ...props}: HeadingSkeletonProps) {
-  const {className: sizeClassName} = resolveKitProps({size}, {size: headingSize})
+  const {className: sizeClassName} = resolveProps({size}, {size: headingSize})
   return (
     <Skeleton
       data-ui="HeadingSkeleton"
@@ -138,7 +138,7 @@ export interface CodeSkeletonProps extends SkeletonProps {
 
 /** @beta */
 export function CodeSkeleton({className, size = 2, ...props}: CodeSkeletonProps) {
-  const {className: sizeClassName} = resolveKitProps({size}, {size: codeSize})
+  const {className: sizeClassName} = resolveProps({size}, {size: codeSize})
   return (
     <Skeleton
       data-ui="CodeSkeleton"

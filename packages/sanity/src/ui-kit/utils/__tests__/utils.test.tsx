@@ -11,17 +11,19 @@ import {
   _raf2,
   VirtualList,
 } from '..'
-import {MEDIA, SPACE} from '../scales'
+import {kitScales} from '../../theme/tokens'
 
 describe('scales', () => {
   test('mirror the media and space scales of the theme', () => {
     const light = resolved.light as Record<string, string>
 
-    expect(MEDIA.map((value) => `${value}px`)).toEqual(
-      MEDIA.map((_, index) => light[`media.${index}`]),
+    const {media, space} = kitScales
+
+    expect(media.map((value) => `${value}px`)).toEqual(
+      media.map((_, index) => light[`media.${index}`]),
     )
-    expect(SPACE.map((value) => `${value}px`)).toEqual(
-      SPACE.map((_, index) => light[`space.${index}`]),
+    expect(space.map((value) => `${value}px`)).toEqual(
+      space.map((_, index) => light[`space.${index}`]),
     )
   })
 })

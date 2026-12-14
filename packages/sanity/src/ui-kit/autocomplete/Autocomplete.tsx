@@ -19,11 +19,15 @@ import {
   useState,
 } from 'react'
 
+import {useTranslation} from '../../core/i18n/hooks/useTranslation'
+import {studioLocaleNamespace} from '../../core/i18n/localeNamespaces'
+import {Button} from '../controls/button/Button'
+import {renderIcon} from '../controls/internal/renderIcon'
 import {menuItem, menuItemEllipsis, menuItemText} from '../menu/MenuItem.css'
-import {usePopoverParts} from '../menu/MenuPopover'
+import {PopupLayer, usePopoverParts} from '../menu/MenuPopover'
 import {selectableTone} from '../menu/selectableTone.css'
 import {text as textStyle} from '../menu/text.css'
-import {baseValue, propsClassName, renderIcon, setRef} from '../menu/utils'
+import {baseValue, propsClassName, setRef} from '../menu/utils'
 import {
   flexChildDefs,
   gapDefs,
@@ -34,10 +38,8 @@ import {
   shapeDefs,
   sizeDefs,
 } from '../props'
-import {tabTone} from '../tabs/tabTone.css'
 import {
   autocompleteAffix,
-  autocompleteButton,
   autocompleteDefaultOption,
   autocompleteField,
   autocompleteIcon,
@@ -190,6 +192,7 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
     ...restProps
   } = props
 
+  const {t} = useTranslation(studioLocaleNamespace)
   const [state, dispatch] = useReducer(autocompleteReducer, undefined, (): AutocompleteState => ({
     activeValue: valueProp || null,
     focused: false,
@@ -426,20 +429,25 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
   } else if (content && !popoverParts.disabled) {
     results = (
       <Combobox.Portal container={popoverParts.portalContainer}>
-        <Combobox.Positioner
-          anchor={popoverParts.anchorElement ?? fieldElement}
-          {...popoverParts.positioner}
-        >
-          <Combobox.Popup
-            {...popoverParts.popup}
-            data-ui={popoverParts.popup['data-ui'] ?? 'AutoComplete__popover'}
-            onMouseEnter={handlePopoverMouseEnter}
-            onMouseLeave={handlePopoverMouseLeave}
-            ref={resultsPopoverElementRef}
-          >
-            {content}
-          </Combobox.Popup>
-        </Combobox.Positioner>
+        <PopupLayer zOffset={popoverParts.zOffset}>
+          {(zIndex) => (
+            <Combobox.Positioner
+              anchor={popoverParts.anchorElement ?? fieldElement}
+              {...popoverParts.positioner}
+              style={{zIndex}}
+            >
+              <Combobox.Popup
+                {...popoverParts.popup}
+                data-ui={popoverParts.popup['data-ui'] ?? 'AutoComplete__popover'}
+                onMouseEnter={handlePopoverMouseEnter}
+                onMouseLeave={handlePopoverMouseLeave}
+                ref={resultsPopoverElementRef}
+              >
+                {content}
+              </Combobox.Popup>
+            </Combobox.Positioner>
+          )}
+        </PopupLayer>
       </Combobox.Portal>
     )
   }
@@ -447,7 +455,7 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
   const paddingClassName = propsClassName({padding}, paddingDefs)
   const gapClassName = propsClassName({gap: padding}, gapDefs)
   const boxPaddingClassName = propsClassName({padding: boxPaddingOf(padding)}, paddingDefs)
-  const buttonPaddingClassName = propsClassName({padding: buttonPaddingOf(padding)}, paddingDefs)
+  const buttonPadding = buttonPaddingOf(padding)
   const field = resolveProps({radius, className, style}, shapeDefs)
 
   return (
@@ -517,24 +525,18 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
           )}
           {showClearButton && (
             <span className={clsx(autocompleteAffix, boxPaddingClassName)}>
-              <button
-                // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- the label `@sanity/ui` v4 gave the button, kept as it was
-                aria-label="Clear"
-                className={clsx(
-                  autocompleteButton,
-                  tabTone.default,
-                  buttonPaddingClassName,
-                  propsClassName({radius: 2}, shapeDefs),
-                )}
-                data-ui="Button"
+              <Button
+                aria-label={t('ui-kit.autocomplete.clear-button.aria-label', {
+                  defaultValue: 'Clear',
+                })}
+                fontSize={fontSize}
+                icon={CloseIcon}
+                mode="bleed"
                 onClick={handleClearButtonClick}
                 onFocus={() => dispatch({type: 'input/focus'})}
-                type="button"
-              >
-                <span className={clsx(textStyle, autocompleteIcon)} data-size={fontSize}>
-                  <CloseIcon />
-                </span>
-              </button>
+                padding={buttonPadding}
+                radius={2}
+              />
             </span>
           )}
           {(suffix || showOpenButton) && (
@@ -542,27 +544,19 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
               {suffix}
               {!suffix && showOpenButton && (
                 <span aria-hidden={querying} className={boxPaddingClassName}>
-                  <button
-                    // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- the label `@sanity/ui` v4 gave the button, kept as it was
-                    aria-label="Open"
+                  <Button
+                    aria-label={t('ui-kit.autocomplete.open-button.aria-label', {
+                      defaultValue: 'Open',
+                    })}
+                    fontSize={fontSize}
+                    icon={ChevronDownIcon}
+                    mode="bleed"
+                    padding={buttonPadding}
+                    radius={2}
                     {...openButtonProps}
-                    className={clsx(
-                      autocompleteButton,
-                      tabTone.default,
-                      buttonPaddingClassName,
-                      propsClassName({radius: 2}, shapeDefs),
-                      openButtonProps?.className,
-                    )}
-                    data-disabled={querying ? '' : undefined}
-                    data-ui="Button"
                     disabled={querying}
                     onClick={handleOpenClick}
-                    type="button"
-                  >
-                    <span className={clsx(textStyle, autocompleteIcon)} data-size={fontSize}>
-                      <ChevronDownIcon />
-                    </span>
-                  </button>
+                  />
                 </span>
               )}
             </span>

@@ -10,7 +10,7 @@ import {
   useState,
 } from 'react'
 
-import {SPACE} from '../scales'
+import {kitScales} from '../../theme/tokens'
 import {isScrollable} from '../scrollable'
 import {virtualList, virtualListItem} from './VirtualList.css'
 
@@ -72,7 +72,7 @@ export function VirtualList<Item = any>(props: VirtualListProps<Item>) {
   const [scrollTop, setScrollTop] = useState(0)
   const [scrollHeight, setScrollHeight] = useState(0)
   const [itemHeight, setItemHeight] = useState(-1)
-  const space = SPACE[gap]
+  const space = kitScales.space[gap]
 
   useImperativeHandle(forwardedRef, () => ref.current!, [])
 

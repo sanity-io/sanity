@@ -12,9 +12,9 @@ import {
   shapeDefs,
   boxDefs,
   type SizeProps,
+  resolveProps,
 } from '../../props'
 import {type TextSize} from '../../typography'
-import {resolveKitProps} from '../../typography/resolveKitProps'
 import {Text} from '../../typography/Text/Text'
 import {type Polymorphic} from '../types'
 import {badge, tone as toneClasses} from './Badge.css'
@@ -58,7 +58,7 @@ export function Badge<E extends ElementType = 'div'>({
   tone = 'default',
   ...props
 }: BadgeProps<E>) {
-  const {className, rest, style} = resolveKitProps({...props, padding, radius}, defs)
+  const {className, rest, style} = resolveProps({...props, padding, radius}, defs)
   const Component: ElementType = as || 'div'
 
   return (

@@ -7,8 +7,7 @@ import {
   type ReactNode,
 } from 'react'
 
-import {type Responsive} from '../../props'
-import {resolveKitProps} from '../../typography/resolveKitProps'
+import {type Responsive, resolveProps} from '../../props'
 import {type AvatarSize} from '../Avatar/Avatar'
 import {AvatarCounter} from '../AvatarCounter/AvatarCounter'
 import {avatarDistance} from '../avatarSize.css'
@@ -37,7 +36,7 @@ export function AvatarStack({
   size = 1,
   ...props
 }: AvatarStackProps) {
-  const {className, rest, style} = resolveKitProps({...props, size}, defs)
+  const {className, rest, style} = resolveProps({...props, size}, defs)
   const sizes = Array.isArray(size) ? size : [size]
   const children = Children.toArray(childrenProp).filter(isValidElement)
   const maxLength = Math.max(maxLengthProp, 0)

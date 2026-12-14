@@ -5,4 +5,4 @@ import {createContext} from 'react'
  *
  * @internal
  */
-export const TabListContext = createContext<boolean>(false)
+export const KitTabListContext = createContext<boolean>(false)

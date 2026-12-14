@@ -2,7 +2,11 @@ import {Popover as BasePopover} from '@base-ui/react/popover'
 import {clsx} from 'clsx'
 import {type CSSProperties, type ReactNode} from 'react'
 
-import {useBoundaryElement, useLayer, usePortal} from './layerContract'
+import {useBoundaryElement} from '../layer/BoundaryElementProvider'
+import {LAYER_Z_OFFSET} from '../layer/constants'
+import {LayerProvider} from '../layer/LayerProvider'
+import {usePortal} from '../layer/Portal'
+import {useLayer} from '../layer/useLayer'
 import {menuPopup, menuPositioner} from './MenuPopover.css'
 import {surfaceTone} from './surfaceTone.css'
 import {baseValue} from './utils'
@@ -25,8 +29,8 @@ export type MenuPopoverPlacement =
 /**
  * The popover props a `MenuButton` and a `MenuGroup` take, the ones the studio passes. They are
  * the `Popover` props of `@sanity/ui` v4 that matter to a menu, so a popover options object keeps
- * working. `animate`, `arrow`, `modal`, `scheme`'s inheritance and `zOffset` have no effect here:
- * the layer decides the stacking, and a menu popup has no arrow.
+ * working. `animate`, `arrow`, `modal` and `scheme`'s inheritance have no effect here: a menu popup
+ * has no arrow and stacks by `zOffset` alone.
  *
  * @public
  */
@@ -102,10 +106,10 @@ export function usePopoverParts(popover: MenuPopoverProps, defaultPlacement: Men
     style,
     tone = 'default',
     width,
+    zOffset = LAYER_Z_OFFSET.popover,
     'data-testid': dataTestId,
     'data-ui': dataUi,
   } = popover
-  const layer = useLayer()
   const portal = usePortal()
   const boundary = useBoundaryElement()
   const {side, align} = parsePlacement(placement)
@@ -114,6 +118,7 @@ export function usePopoverParts(popover: MenuPopoverProps, defaultPlacement: Men
     disabled,
     anchorElement: referenceElement,
     portalContainer: portal.element ?? undefined,
+    zOffset,
     positioner: {
       side,
       align,
@@ -128,7 +133,6 @@ export function usePopoverParts(popover: MenuPopoverProps, defaultPlacement: Men
       },
       collisionBoundary: floatingBoundary ?? boundary.element ?? undefined,
       className: menuPositioner,
-      style: {zIndex: layer.zIndex},
     },
     popup: {
       'data-ui': dataUi,
@@ -144,6 +148,28 @@ export function usePopoverParts(popover: MenuPopoverProps, defaultPlacement: Men
       'style': typeof width === 'number' ? {...style, width} : style,
     },
   }
+}
+
+/**
+ * A layer of its own, above the layer the popup renders in, so that a popup stacks above its
+ * parent (a dialog, a menu) and only the topmost one answers Escape. Render it inside the Base UI
+ * portal: `children` receives the z-index for the positioner.
+ *
+ * @internal
+ */
+export function PopupLayer(props: {
+  children: (zIndex: number) => ReactNode
+  zOffset: number | number[]
+}) {
+  return (
+    <LayerProvider zOffset={props.zOffset}>
+      <PopupLayerChildren>{props.children}</PopupLayerChildren>
+    </LayerProvider>
+  )
+}
+
+function PopupLayerChildren(props: {children: (zIndex: number) => ReactNode}) {
+  return props.children(useLayer().zIndex)
 }
 
 /**
@@ -168,16 +194,24 @@ export function MenuPopover(props: {
   return (
     <BasePopover.Root open={open} modal={false} onOpenChange={keepOpenState}>
       <BasePopover.Portal container={parts.portalContainer}>
-        <BasePopover.Positioner anchor={parts.anchorElement ?? anchorElement} {...parts.positioner}>
-          <BasePopover.Popup
-            initialFocus={false}
-            finalFocus={false}
-            role="presentation"
-            {...parts.popup}
-          >
-            {children}
-          </BasePopover.Popup>
-        </BasePopover.Positioner>
+        <PopupLayer zOffset={parts.zOffset}>
+          {(zIndex) => (
+            <BasePopover.Positioner
+              anchor={parts.anchorElement ?? anchorElement}
+              {...parts.positioner}
+              style={{zIndex}}
+            >
+              <BasePopover.Popup
+                initialFocus={false}
+                finalFocus={false}
+                role="presentation"
+                {...parts.popup}
+              >
+                {children}
+              </BasePopover.Popup>
+            </BasePopover.Positioner>
+          )}
+        </PopupLayer>
       </BasePopover.Portal>
     </BasePopover.Root>
   )

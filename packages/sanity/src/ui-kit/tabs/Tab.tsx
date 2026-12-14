@@ -10,11 +10,12 @@ import {
   useId,
   useRef,
 } from 'react'
-import {TabListContext} from 'sanity/_singletons'
+import {KitTabListContext} from 'sanity/_singletons'
 
+import {renderIcon} from '../controls/internal/renderIcon'
 import {text as textStyle} from '../menu/text.css'
 import {type MenuTone} from '../menu/types'
-import {baseValue, propsClassName, renderIcon, setRef} from '../menu/utils'
+import {baseValue, propsClassName, setRef} from '../menu/utils'
 import {
   gapDefs,
   paddingDefs,
@@ -88,7 +89,7 @@ export function Tab(props: TabProps) {
     ...rest
   } = props
 
-  const inList = use(TabListContext)
+  const inList = use(KitTabListContext)
   const value = useId()
   const elementRef = useRef<HTMLButtonElement | null>(null)
   const focusedRef = useRef(false)

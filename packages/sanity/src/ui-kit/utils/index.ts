@@ -12,3 +12,4 @@ export {
   type VirtualListChangeOpts,
   type VirtualListProps,
 } from './VirtualList/VirtualList'
+export {mergeRefs} from './mergeRefs'

@@ -11,8 +11,8 @@ import {
   useState,
 } from 'react'
 
-import {gapDefs, paddingDefs, type Responsive, type Space} from '../../props'
-import {resolveKitProps} from '../../typography/resolveKitProps'
+import {Button} from '../../controls/button/Button'
+import {gapDefs, paddingDefs, type Responsive, type Space, resolveProps} from '../../props'
 import {Text} from '../../typography/Text/Text'
 import {breadcrumbs, expand, item} from './Breadcrumbs.css'
 
@@ -48,8 +48,8 @@ export function Breadcrumbs({
   const [open, setOpen] = useState(false)
   const rawItems = Children.toArray(children).filter(isValidElement)
   const len = rawItems.length
-  const separatorClassName = resolveKitProps({paddingX: gap}, separatorDefs).className
-  const hidden = resolveKitProps({padding: gap, gap}, hiddenDefs)
+  const separatorClassName = resolveProps({paddingX: gap}, separatorDefs).className
+  const hidden = resolveProps({padding: gap, gap}, hiddenDefs)
 
   let items: ReactElement[] = rawItems
   if (maxLength && len > maxLength) {
@@ -60,13 +60,7 @@ export function Breadcrumbs({
       ...rawItems.slice(0, beforeLength - 1),
       <Suspense
         key="button"
-        fallback={
-          <button className={expand} type="button">
-            <Text as="span" size={1} trim>
-              …
-            </Text>
-          </button>
-        }
+        fallback={<Button className={expand} fontSize={1} mode="bleed" padding={1} text="…" />}
       >
         <CollapsedItems
           className={hidden.className}

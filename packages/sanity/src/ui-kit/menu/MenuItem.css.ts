@@ -60,27 +60,9 @@ export const menuItemIcon = css({
 })
 
 export const hotkeys = css({
-  display: 'inline-flex',
-  alignItems: 'center',
   flexShrink: '0',
-  gap: '2px',
   // The keys are taller than the line of text; the row keeps its height
   marginBlock: '-4px',
-})
-
-export const hotkey = css({
-  display: 'inline-block',
-  boxSizing: 'border-box',
-  margin: '0',
-  padding: '{spacing.1}',
-  fontFamily: '{fonts.mono}',
-  fontSize: '{fontSizes.code.0}',
-  lineHeight: '{lineHeights.code.0}',
-  fontWeight: '{fontWeights.code.regular}',
-  color: 'var(--card-kbd-fg-color)',
-  backgroundColor: 'var(--card-kbd-bg-color)',
-  border: '1px solid var(--card-kbd-border-color)',
-  borderRadius: '{radii.2}',
 })
 
 /** The subtitle sits closer to the title than a line gap */

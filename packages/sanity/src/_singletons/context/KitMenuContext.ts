@@ -23,4 +23,4 @@ export interface MenuContextValue {
 /**
  * @internal
  */
-export const MenuContext = createContext<MenuContextValue | null>(null)
+export const KitMenuContext = createContext<MenuContextValue | null>(null)

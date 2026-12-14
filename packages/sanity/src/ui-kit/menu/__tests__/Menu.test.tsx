@@ -1,12 +1,18 @@
 import {act, render, screen, waitFor, within} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import {type ReactElement} from 'react'
 import {describe, expect, it, vi} from 'vitest'
 
+import {LayerProvider} from '../../layer'
 import {Menu} from '../Menu'
 import {MenuButton} from '../MenuButton'
 import {MenuDivider} from '../MenuDivider'
 import {MenuGroup} from '../MenuGroup'
 import {MenuItem} from '../MenuItem'
+
+function renderInLayer(ui: ReactElement) {
+  return render(ui, {wrapper: LayerProvider})
+}
 
 function rowNames() {
   return screen.getAllByRole('menuitem').map((row) => row.textContent)
@@ -15,7 +21,7 @@ function rowNames() {
 describe('Menu', () => {
   it('moves the active item with the arrow keys, Home and End, and skips disabled items', async () => {
     const user = userEvent.setup()
-    render(
+    renderInLayer(
       <Menu shouldFocus="first" aria-label="Actions">
         <MenuItem text="First" />
         <MenuItem disabled text="Second" />
@@ -47,7 +53,7 @@ describe('Menu', () => {
   })
 
   it('focuses the last item for shouldFocus="last"', async () => {
-    render(
+    renderInLayer(
       <Menu shouldFocus="last">
         <MenuItem text="One" />
         <MenuItem text="Two" />
@@ -57,7 +63,7 @@ describe('Menu', () => {
   })
 
   it('starts on the selected item', async () => {
-    render(
+    renderInLayer(
       <Menu>
         <MenuItem text="One" />
         <MenuItem selected text="Two" />
@@ -68,7 +74,7 @@ describe('Menu', () => {
 
   it('makes the item under the pointer the active one', async () => {
     const user = userEvent.setup()
-    render(
+    renderInLayer(
       <Menu>
         <MenuItem text="One" />
         <MenuItem text="Two" />
@@ -84,7 +90,7 @@ describe('Menu', () => {
     const onClick = vi.fn()
     const onDisabledClick = vi.fn()
     const onItemClick = vi.fn()
-    render(
+    renderInLayer(
       <Menu onItemClick={onItemClick}>
         <MenuItem text="Enabled" onClick={onClick} />
         <MenuItem disabled text="Disabled" onClick={onDisabledClick} />
@@ -98,7 +104,7 @@ describe('Menu', () => {
   })
 
   it('reports pressed items and the tone of an item', () => {
-    render(
+    renderInLayer(
       <Menu>
         <MenuItem pressed text="Pressed" />
         <MenuItem tone="critical" text="Delete" />
@@ -114,7 +120,7 @@ describe('Menu', () => {
   })
 
   it('renders icons, hotkeys and children of an item', () => {
-    render(
+    renderInLayer(
       <Menu>
         <MenuItem
           hotkeys={['Ctrl', 'K']}
@@ -137,7 +143,7 @@ describe('Menu', () => {
     const user = userEvent.setup()
     const origin = document.createElement('button')
     document.body.append(origin)
-    render(
+    renderInLayer(
       <Menu originElement={origin} shouldFocus="first">
         <MenuItem text="One" />
       </Menu>,
@@ -153,7 +159,7 @@ describe('Menu', () => {
     const onEscape = vi.fn()
     const onClickOutside = vi.fn()
     const onInnerEscape = vi.fn()
-    const outer = render(
+    const outer = renderInLayer(
       <>
         <Menu aria-label="outer" onEscape={onEscape} onClickOutside={onClickOutside}>
           <MenuItem text="Outer" />
@@ -176,9 +182,11 @@ describe('Menu', () => {
         <Menu aria-label="outer" onEscape={onEscape} onClickOutside={onClickOutside}>
           <MenuItem text="Outer" />
         </Menu>
-        <Menu aria-label="inner" onEscape={onInnerEscape}>
-          <MenuItem text="Inner" />
-        </Menu>
+        <LayerProvider>
+          <Menu aria-label="inner" onEscape={onInnerEscape}>
+            <MenuItem text="Inner" />
+          </Menu>
+        </LayerProvider>
       </>,
     )
     await user.keyboard('{Escape}')

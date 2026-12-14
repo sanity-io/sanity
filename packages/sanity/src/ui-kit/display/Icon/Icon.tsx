@@ -8,10 +8,9 @@ import {
   type SVGProps,
 } from 'react'
 
-import {marginDefs, type MarginProps, type Responsive} from '../../props'
+import {marginDefs, type MarginProps, type Responsive, resolveProps} from '../../props'
 import {type IconSize, type Tone} from '../../typography'
 import {iconSize} from '../../typography/iconSize.css'
-import {resolveKitProps} from '../../typography/resolveKitProps'
 import {color, tone as toneClasses} from '../../typography/typography.css'
 import {container, icon as iconClass, trim as trimClass} from './Icon.css'
 
@@ -55,8 +54,8 @@ export function Icon({
   const wrapped = Boolean(trim) && hasMargin
 
   // The margins go on the element that is not trimmed: the svg, or the span around it
-  const margins = resolveKitProps(wrapped ? marginsOf(props) : {}, marginDefs)
-  const svg = resolveKitProps(
+  const margins = resolveProps(wrapped ? marginsOf(props) : {}, marginDefs)
+  const svg = resolveProps(
     {
       ...(wrapped ? withoutMargins(props) : props),
       className: classNameProp,

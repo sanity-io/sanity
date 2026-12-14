@@ -11,8 +11,9 @@ import {
   useEffect,
   useState,
 } from 'react'
-import {MenuContext} from 'sanity/_singletons'
+import {KitMenuContext} from 'sanity/_singletons'
 
+import {renderIcon} from '../controls/internal/renderIcon'
 import {
   gapDefs,
   paddingDefs,
@@ -34,7 +35,7 @@ import {MenuPopover, type MenuPopoverProps} from './MenuPopover'
 import {selectableTone} from './selectableTone.css'
 import {text as textStyle} from './text.css'
 import {type MenuTone, type PolymorphicProps} from './types'
-import {baseValue, propsClassName, renderIcon, setRef} from './utils'
+import {baseValue, propsClassName, setRef} from './utils'
 
 /** @public */
 export interface MenuGroupOwnProps {
@@ -93,7 +94,7 @@ export function MenuGroup<E extends ElementType = 'button'>(props: MenuGroupProp
     ...rest
   } = props as MenuGroupProps<ElementType>
 
-  const menu = use(MenuContext)
+  const menu = use(KitMenuContext)
   if (!menu) throw new Error('MenuGroup: it must be rendered in a Menu')
   const {
     activeElement,

@@ -11,11 +11,3 @@ export const LAYER_Z_OFFSET = {
   popover: 400,
   tooltip: 200,
 } as const
-
-/**
- * The theme's `media` breakpoints (`sizes.media.*`), in pixels. A layer's responsive `zOffset`
- * picks the entry for the number of breakpoints the viewport has reached.
- *
- * @internal
- */
-export const LAYER_MEDIA = [360, 600, 900, 1200, 1800, 2400] as const

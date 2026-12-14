@@ -8,8 +8,9 @@ import {
   useEffect,
   useState,
 } from 'react'
-import {MenuContext} from 'sanity/_singletons'
+import {KitMenuContext} from 'sanity/_singletons'
 
+import {renderIcon} from '../controls/internal/renderIcon'
 import {
   gapDefs,
   paddingDefs,
@@ -20,8 +21,8 @@ import {
   type Space,
   type Radius,
 } from '../props'
+import {Hotkeys} from '../typography/Hotkeys/Hotkeys'
 import {
-  hotkey,
   hotkeys as hotkeysStyle,
   menuItem,
   menuItemChildren,
@@ -33,7 +34,7 @@ import {
 import {selectableTone} from './selectableTone.css'
 import {text as textStyle} from './text.css'
 import {type MenuTone, type PolymorphicProps} from './types'
-import {baseValue, propsClassName, renderIcon, setRef} from './utils'
+import {baseValue, propsClassName, setRef} from './utils'
 
 /** @public */
 export interface MenuItemOwnProps extends PaddingProps {
@@ -90,7 +91,7 @@ export function MenuItem<E extends ElementType = 'button'>(props: MenuItemProps<
     ...rest
   } = props as MenuItemProps<ElementType>
 
-  const menu = use(MenuContext)
+  const menu = use(KitMenuContext)
   if (!menu) throw new Error('MenuItem: it must be rendered in a Menu')
   const {activeElement, mount, onItemClick, onItemMouseEnter, onItemMouseLeave} = menu
 
@@ -186,16 +187,7 @@ export function MenuItem<E extends ElementType = 'button'>(props: MenuItemProps<
               <span className={menuItemEllipsis}>{text}</span>
             </span>
           )}
-          {hotkeys && (
-            <span className={hotkeysStyle} data-ui="Hotkeys">
-              {hotkeys.map((key, index) => (
-                // oxlint-disable-next-line no-array-index-key -- a key can repeat in a chord
-                <kbd className={hotkey} data-ui="KBD" key={index}>
-                  {key}
-                </kbd>
-              ))}
-            </span>
-          )}
+          {hotkeys && <Hotkeys className={hotkeysStyle} keys={hotkeys} />}
           {iconRight && (
             <span className={clsx(textStyle, menuItemIcon)} data-size={fontSize}>
               {renderIcon(iconRight)}

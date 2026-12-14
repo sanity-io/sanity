@@ -433,7 +433,8 @@ describe('Card', () => {
     )
 
     expect(screen.getByTestId('inherit').getAttribute('data-tone')).toBe('caution')
-    expect(screen.getByTestId('inherit').getAttribute('data-scheme')).toBe('dark')
+    // The scheme is the one of the Card above, so the inner Card does not flip it
+    expect(screen.getByTestId('inherit').hasAttribute('data-scheme')).toBe(false)
     expect(screen.getByTestId('probe').textContent).toBe('dark:caution')
   })
 

@@ -1,9 +1,8 @@
 import {clsx} from 'clsx'
 import {type ElementType, useEffect, useState} from 'react'
 
-import {type Responsive} from '../../props'
+import {type Responsive, resolveProps} from '../../props'
 import {Label} from '../../typography/Label/Label'
-import {resolveKitProps} from '../../typography/resolveKitProps'
 import {avatarSize} from '../avatarSize.css'
 import {type Polymorphic} from '../types'
 import {
@@ -98,7 +97,7 @@ export function Avatar<E extends ElementType = 'div'>({
     return () => cancelAnimationFrame(raf)
   }, [arrowPosition, arrowPositionProp])
 
-  const {className, rest, style} = resolveKitProps({...props, className: classNameProp, size}, defs)
+  const {className, rest, style} = resolveProps({...props, className: classNameProp, size}, defs)
 
   return (
     <Component

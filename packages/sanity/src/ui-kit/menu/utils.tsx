@@ -1,13 +1,4 @@
-import {
-  isValidElement,
-  type ElementType,
-  type ReactNode,
-  type CSSProperties,
-  type Ref,
-  useEffect,
-  useRef,
-} from 'react'
-import {isValidElementType} from 'react-is'
+import {type Ref} from 'react'
 
 import {resolveProps} from '../props'
 import {type PropDefs} from '../props/resolve'
@@ -31,16 +22,6 @@ export function baseValue<T>(
     (value as readonly (T | null | undefined)[]).find((v) => v !== null && v !== undefined) ??
     undefined
   )
-}
-
-/** An icon given as an element, or as a component to render without props */
-export function renderIcon(icon: ElementType | ReactNode): ReactNode {
-  if (isValidElement(icon)) return icon
-  if (isValidElementType(icon)) {
-    const Icon = icon as ElementType
-    return <Icon />
-  }
-  return null
 }
 
 /** @internal */
@@ -79,53 +60,7 @@ export function sortElements(rootElement: HTMLElement | null, elements: HTMLElem
   })
 }
 
-/** Calls `listener` when a key goes down anywhere in the window, with the latest `listener` */
-export function useGlobalKeyDown(listener: ((event: KeyboardEvent) => void) | false | undefined) {
-  const listenerRef = useRef(listener)
-  useEffect(() => {
-    listenerRef.current = listener
-  })
-  const active = Boolean(listener)
-  useEffect(() => {
-    if (!active) return undefined
-    const handler = (event: KeyboardEvent) => {
-      const current = listenerRef.current
-      if (current) current(event)
-    }
-    window.addEventListener('keydown', handler)
-    return () => window.removeEventListener('keydown', handler)
-  }, [active])
-}
-
-/** Calls `listener` when the pointer goes down outside every element `getElements` returns */
-export function useClickOutside(
-  listener: ((event: MouseEvent) => void) | false | undefined,
-  getElements: () => (HTMLElement | null | undefined)[],
-) {
-  const listenerRef = useRef(listener)
-  const getElementsRef = useRef(getElements)
-  useEffect(() => {
-    listenerRef.current = listener
-    getElementsRef.current = getElements
-  })
-  const active = Boolean(listener)
-  useEffect(() => {
-    if (!active) return undefined
-    const handler = (event: MouseEvent) => {
-      const target = event.target
-      if (!(target instanceof Node)) return
-      for (const element of getElementsRef.current()) {
-        if (element && (element === target || element.contains(target))) return
-      }
-      const current = listenerRef.current
-      if (current) current(event)
-    }
-    window.addEventListener('mousedown', handler)
-    return () => window.removeEventListener('mousedown', handler)
-  }, [active])
-}
-
 /** The class names the props engine makes of the props in `defs`, for an element of its own */
 export function propsClassName(props: object, defs: PropDefs): string {
-  return resolveProps(props as {className?: string; style?: CSSProperties}, defs).className
+  return resolveProps(props, defs).className
 }

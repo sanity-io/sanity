@@ -1,9 +1,8 @@
 import {clsx} from 'clsx'
 import {type CSSProperties} from 'react'
 
-import {marginDefs, textAlignDefs} from '../props'
+import {marginDefs, textAlignDefs, resolveProps} from '../props'
 import {type PropDefs, type UnionClassMap} from '../props/resolve'
-import {resolveKitProps} from './resolveKitProps'
 import {type FontWeight, type TypographyProps} from './types'
 import {
   color as colorClasses,
@@ -70,7 +69,7 @@ export function resolveTypography<P extends Input>(
   rest: Record<string, unknown>
   style: CSSProperties | undefined
 } {
-  const resolved = resolveKitProps({...props, size, textAlign: align}, defs)
+  const resolved = resolveProps({...props, size, textAlign: align}, defs)
 
   const truncate = truncateProp || (textOverflow === 'ellipsis' ? 1 : undefined)
   const truncateClass =

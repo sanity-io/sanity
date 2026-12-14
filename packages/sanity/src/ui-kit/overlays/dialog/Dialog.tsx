@@ -13,6 +13,8 @@ import {
 } from 'react'
 import {KitDialogContext} from 'sanity/_singletons'
 
+import {useTranslation} from '../../../core/i18n/hooks/useTranslation'
+import {studioLocaleNamespace} from '../../../core/i18n/localeNamespaces'
 import {useBoundaryElement} from '../../layer/BoundaryElementProvider'
 import {LAYER_Z_OFFSET} from '../../layer/constants'
 import {type LayerProps} from '../../layer/Layer'
@@ -20,11 +22,10 @@ import {LayerProvider} from '../../layer/LayerProvider'
 import {resolvePortalElement, usePortal} from '../../layer/Portal'
 import {useLayer} from '../../layer/useLayer'
 import {useLayerActivation} from '../../layer/useLayerActivation'
-import {paddingDefs, positionDefs, shapeDefs, sizeDefs} from '../../props'
+import {paddingDefs, positionDefs, shapeDefs, sizeDefs, resolveProps} from '../../props'
+import {mergeRefs} from '../../utils/mergeRefs'
 import {containerWidthToPx} from '../containerSizes'
-import {mergeRefs} from '../mergeRefs'
 import {surface} from '../popup.css'
-import {resolvePropClasses} from '../resolvePropClasses'
 import {tone} from '../tone.css'
 import {
   card as cardClass,
@@ -156,6 +157,7 @@ function DialogLayer(props: DialogProps & Omit<HTMLProps<HTMLDivElement>, 'as' |
     ...rest
   } = props
 
+  const {t} = useTranslation(studioLocaleNamespace)
   const dialog = use(KitDialogContext)
   const portal = usePortal()
   const portalElement = resolvePortalElement(portal, portalName)
@@ -193,21 +195,18 @@ function DialogLayer(props: DialogProps & Omit<HTMLProps<HTMLDivElement>, 'as' |
     return () => document.removeEventListener('mousedown', handler)
   }, [])
 
-  const rootProps = resolvePropClasses(
+  const rootProps = resolveProps(
     {
       position: toArray(positionProp ?? (dialog.position || 'fixed')),
       padding: toArray(padding),
     },
     {...positionDefs, ...paddingDefs},
   )
-  const containerProps = resolvePropClasses(
+  const containerProps = resolveProps(
     {maxWidth: containerWidthToPx(toArray(width), 'none')},
     sizeDefs,
   )
-  const shape = resolvePropClasses(
-    {radius: toArray(cardRadius), shadow: toArray(cardShadow)},
-    shapeDefs,
-  )
+  const shape = resolveProps({radius: toArray(cardRadius), shadow: toArray(cardShadow)}, shapeDefs)
 
   return (
     <DialogPrimitive.Root
@@ -281,9 +280,9 @@ function DialogLayer(props: DialogProps & Omit<HTMLProps<HTMLDivElement>, 'as' |
                       {showCloseButton ? (
                         <div className={closeSlot}>
                           <button
-                            // The label of `@sanity/ui`'s dialog, which the studio's tests and screen reader users know it by
-                            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals
-                            aria-label="Close dialog"
+                            aria-label={t('ui-kit.dialog.close-button.aria-label', {
+                              defaultValue: 'Close dialog',
+                            })}
                             className={closeButton}
                             onClick={onClose}
                             type="button"

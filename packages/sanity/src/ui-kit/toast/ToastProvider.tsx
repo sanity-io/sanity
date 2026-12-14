@@ -11,7 +11,7 @@ import {
   useState,
   useSyncExternalStore,
 } from 'react'
-import {ToastContext} from 'sanity/_singletons'
+import {KitToastContext} from 'sanity/_singletons'
 
 import {usePrefersReducedMotion} from '../hooks/usePrefersReducedMotion'
 import {LayerProvider, useLayer} from '../layer'
@@ -269,7 +269,7 @@ export function ToastProvider(props: ToastProviderProps) {
   )
 
   return (
-    <ToastContext value={value}>
+    <KitToastContext value={value}>
       {/* No auto-dismiss (`timeout`) and no cap on the stack (`limit`) in Base UI: each toast runs its own countdown */}
       <Toast.Provider limit={Number.POSITIVE_INFINITY} timeout={0}>
         <ToastBridge controller={controller} />
@@ -280,6 +280,6 @@ export function ToastProvider(props: ToastProviderProps) {
           </LayerProvider>
         ) : null}
       </Toast.Provider>
-    </ToastContext>
+    </KitToastContext>
   )
 }

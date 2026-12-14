@@ -9,7 +9,7 @@ import {type LayerProps} from '../../layer/Layer'
 import {LayerProvider} from '../../layer/LayerProvider'
 import {usePortalContainer} from '../../layer/Portal'
 import {useLayer} from '../../layer/useLayer'
-import {paddingDefs, shapeDefs} from '../../props'
+import {paddingDefs, shapeDefs, resolveProps} from '../../props'
 import {
   CLIPPING_ANCESTORS,
   getCollisionAvoidance,
@@ -18,7 +18,6 @@ import {
 } from '../placement'
 import {animated, arrow as arrowClass, surface} from '../popup.css'
 import {arrowStyle, PopupArrowGraphic} from '../PopupArrow'
-import {resolvePropClasses} from '../resolvePropClasses'
 import {usePopupToneClass} from '../usePopupTone'
 import {useReferenceChild} from '../useReference'
 import {positioner as positionerClass, popup as popupClass} from './Tooltip.css'
@@ -112,8 +111,8 @@ export function Tooltip(
   const closeDelay = typeof delay === 'number' ? delay : (delay?.close ?? 0)
   const {side, align} = splitPlacement(placement)
 
-  const shape = resolvePropClasses({radius: toArray(radius), shadow: toArray(shadow)}, shapeDefs)
-  const paddingProps = resolvePropClasses({padding: toArray(padding)}, paddingDefs)
+  const shape = resolveProps({radius: toArray(radius), shadow: toArray(shadow)}, shapeDefs)
+  const paddingProps = resolveProps({padding: toArray(padding)}, paddingDefs)
 
   return (
     <TooltipPrimitive.Root

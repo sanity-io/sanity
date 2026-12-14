@@ -1,7 +1,7 @@
 import {Tabs as BaseTabs} from '@base-ui/react/tabs'
 import {clsx} from 'clsx'
 import {type HTMLProps} from 'react'
-import {TabListContext} from 'sanity/_singletons'
+import {KitTabListContext} from 'sanity/_singletons'
 
 import {baseValue} from '../menu/utils'
 import {
@@ -49,7 +49,7 @@ export function TabList(props: TabListProps) {
   } = resolveProps({...rest, gap: half ? undefined : gap, className, style}, listDefs)
 
   return (
-    <TabListContext value>
+    <KitTabListContext value>
       <BaseTabs.Root className={tabListRoot} onValueChange={noop} value={null}>
         <BaseTabs.List
           data-half-gap={half ? '' : undefined}
@@ -61,6 +61,6 @@ export function TabList(props: TabListProps) {
           {children}
         </BaseTabs.List>
       </BaseTabs.Root>
-    </TabListContext>
+    </KitTabListContext>
   )
 }

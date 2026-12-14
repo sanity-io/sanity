@@ -1,6 +1,8 @@
 import {useSyncExternalStore} from 'react'
 
-import {MEDIA} from '../utils/scales'
+import {kitScales} from '../theme/tokens'
+
+const MEDIA = kitScales.media
 
 interface MediaSize {
   index: number
