@@ -42,6 +42,10 @@ export type AvatarStatus = 'online' | 'editing' | 'inactive'
 const ASTRYX_SIZES = {0: 20, 1: 24, 2: 32, 3: 48} as const
 
 const styles = stylex.create({
+  // An avatar in a line of text sits on the baseline, which leaves the descender's height under it
+  avatar: {
+    verticalAlign: 'top',
+  },
   inactive: {
     opacity: 0.5,
   },
@@ -156,6 +160,7 @@ function StaticUserAvatar(
         {...{title: hideTitle ? undefined : user.displayName}}
         data-arrow-position={position}
         data-legacy-tone={tone}
+        data-ui="Avatar"
         name={user?.displayName}
         ref={ref}
         size={ASTRYX_SIZES[size] ?? ASTRYX_SIZES[1]}
@@ -163,7 +168,7 @@ function StaticUserAvatar(
         status={status === 'editing' ? <AvatarStatusDot variant="success" /> : undefined}
         style={colorStyle}
         tooltip={false}
-        xstyle={status === 'inactive' ? styles.inactive : undefined}
+        xstyle={[styles.avatar, status === 'inactive' && styles.inactive]}
       />
     </Suspense>
   )

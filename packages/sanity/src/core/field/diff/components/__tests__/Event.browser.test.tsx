@@ -4,7 +4,11 @@ import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
-import {isShown, settleOpenTooltip} from '../../../../../../test/browser/testHelpers'
+import {
+  isShown,
+  settleOpenTooltip,
+  visibleTooltips,
+} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {LocaleProvider} from '../../../../i18n/components/LocaleProvider'
 import {
@@ -68,10 +72,7 @@ const DISCARD_EVENT: DeleteDocumentVersionEvent = {
   versionRevisionId: 'rev-4',
 }
 
-const openTooltipText = () =>
-  Array.from(document.querySelectorAll('[data-ui="Tooltip"]'))
-    .filter(isShown)
-    .map((tooltip) => tooltip.textContent)
+const openTooltipText = () => visibleTooltips().map((tooltip) => tooltip.textContent)
 
 function EventRow({
   label,
@@ -141,16 +142,19 @@ describe('Event', () => {
     // The inline variant lists the contributors below the event.
     const inline = page.getByTestId('event-edit-inline')
     await expect.element(inline.getByText('Changes by', {exact: true})).toBeVisible()
-    await expect.element(inline.getByText('Doug', {exact: true})).toBeVisible()
+    // A tooltip keeps a hidden copy of its text for its trigger's description, so count the shown ones
+    await expect
+      .poll(() => inline.getByText('Doug', {exact: true}).elements().filter(isShown))
+      .toHaveLength(1)
 
     // The tooltip variant lists them on hover of the trailing avatar stack
     // (the leading stack is the event author).
-    expect(edit.getByText('Changes by', {exact: true}).elements()).toHaveLength(0)
+    expect(edit.getByText('Changes by', {exact: true}).elements().filter(isShown)).toHaveLength(0)
     const stacks = edit.element().querySelectorAll('[data-ui="AvatarStack"]')
     expect(stacks).toHaveLength(2)
     await userEvent.hover(stacks[1])
-    // Heading, avatar initial, display name.
-    await expect.poll(openTooltipText).toEqual(['Changes byDDoug'])
+    // Heading, display name. The avatar paints its initial without text.
+    await expect.poll(openTooltipText).toEqual(['Changes byDoug'])
 
     await settleOpenTooltip()
   })

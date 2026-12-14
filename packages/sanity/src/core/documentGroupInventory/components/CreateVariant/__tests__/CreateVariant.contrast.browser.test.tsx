@@ -322,13 +322,17 @@ function measure(scheme: string, state: string, scope: Element = form()) {
 }
 
 /**
- * The focus ring of the focused element against the card: the first (topmost) box-shadow colour.
- * `@sanity/ui` draws it as a 1px inset ring over a 2px inset gap in the card's own colour.
+ * The focus ring of the focused element against the card: its outline when it has one (Astryx),
+ * else the first (topmost) box-shadow colour (`@sanity/ui` drew a 1px inset ring over a 2px inset
+ * gap in the card's own colour).
  */
 function measureFocusRing(scheme: string, state: string) {
   const focused = document.activeElement!
-  const shadow = getComputedStyle(focused).boxShadow
-  const colors = shadow.match(/(?:rgba?|color|oklch|oklab)\([^)]*\)/g) ?? []
+  const style = getComputedStyle(focused)
+  const hasOutline = style.outlineStyle !== 'none' && Number.parseFloat(style.outlineWidth) > 0
+  const colors = hasOutline
+    ? [style.outlineColor]
+    : (style.boxShadow.match(/(?:rgba?|color|oklch|oklab)\([^)]*\)/g) ?? [])
   const card = composite(form(), 'transparent').bg
   const ring = colors[0] ? over(parseColor(colors[0]), card) : card
   const row: Row = {

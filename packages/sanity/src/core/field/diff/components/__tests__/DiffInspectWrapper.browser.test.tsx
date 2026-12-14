@@ -9,6 +9,7 @@ import {page, userEvent} from 'vitest/browser'
 import {testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {useSchema} from '../../../../hooks/useSchema'
+import {LocaleProvider} from '../../../../i18n/components/LocaleProvider'
 import {type AnnotationDetails, type ObjectDiff} from '../../../types'
 import {buildObjectChangeList} from '../../changes/buildChangeList'
 import {isFieldChange} from '../../helpers'
@@ -57,12 +58,18 @@ describe('DiffInspectWrapper', () => {
   it('swaps the diff for the raw inspector on Meta+I while hovered', async () => {
     void render(
       <TestWrapper schemaTypes={SCHEMA_TYPES}>
-        <DiffInspectWrapperHarness />
+        {/* The annotation tooltip's text renders while it is closed, and reads the locale */}
+        <LocaleProvider>
+          <DiffInspectWrapperHarness />
+        </LocaleProvider>
       </TestWrapper>,
     )
 
     const wrapper = page.getByTestId('diff-inspect-wrapper')
-    await expect.element(wrapper.getByText('New title')).toBeVisible()
+    // A tooltip keeps a hidden copy of its text in the middle of the sentence, so the changed
+    // words are found by role rather than as one line of text
+    await expect.element(wrapper.getByRole('deletion')).toHaveTextContent('Old')
+    await expect.element(wrapper.getByRole('insertion')).toHaveTextContent('New')
     expect(wrapper.getByText('Meta', {exact: true}).elements()).toHaveLength(0)
 
     // The shortcut only applies to the change under the pointer.

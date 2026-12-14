@@ -1,8 +1,6 @@
 import {type ClientPerspective, type ReleaseDocument} from '@sanity/client'
-// oxlint-disable-next-line no-restricted-imports -- fine-grained control needed
-import {type MenuItem} from '@sanity/ui/menu'
-import {type ComponentProps} from 'react'
 
+import {type MenuItemProps} from '../../ui-components/menuItem/MenuItem'
 import {type SystemBundle} from '../util/draftUtils'
 import {type SystemVariant} from '../variants/types'
 
@@ -102,4 +100,4 @@ type ExtractArray<Union> = Union extends unknown[] ? Union : never
  */
 export type ReleasesNavMenuItemPropsGetter = (content: {
   perspective: TargetPerspective
-}) => Partial<ComponentProps<typeof MenuItem>>
+}) => Partial<MenuItemProps>

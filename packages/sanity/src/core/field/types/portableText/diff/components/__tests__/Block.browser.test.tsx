@@ -11,6 +11,7 @@ import {page, userEvent} from 'vitest/browser'
 import {testHelpers} from '../../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../../test/browser/TestWrapper'
 import {type ConnectorContextValue} from '../../../../../../changeIndicators/ConnectorContext'
+import {LocaleProvider} from '../../../../../../i18n/components/LocaleProvider'
 import {type AnnotationDetails, type ObjectDiff} from '../../../../../types'
 import {type PortableTextDiff} from '../../types'
 import {Block} from '../Block'
@@ -106,7 +107,10 @@ describe('Block', () => {
   it('wraps a block per style and reports focus for everything but removed blocks', async () => {
     void render(
       <TestWrapper schemaTypes={[]}>
-        <BlockHarness />
+        {/* The annotation tooltips' text renders while they are closed, and reads the locale */}
+        <LocaleProvider>
+          <BlockHarness />
+        </LocaleProvider>
       </TestWrapper>,
     )
 
