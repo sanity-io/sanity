@@ -1,8 +1,9 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {isKeySegment, type ObjectSchemaType, type Path, type PortableTextChild} from '@sanity/types'
-import {useClickOutsideEvent} from '@sanity/ui'
 import {toString} from '@sanity/util/paths'
+import * as stylex from '@stylexjs/stylex'
 import {
+  type ComponentProps,
   type MouseEvent,
   type ReactNode,
   useCallback,
@@ -13,9 +14,9 @@ import {
   useState,
 } from 'react'
 import {DiffContext, ReviewChangesContext} from 'sanity/_singletons'
-import {styled} from 'styled-components'
-import {Text, Flex, Icon} from 'ui5'
 
+import {Flex, Icon, Text, useClickOutsideEvent} from '../../../../../../kit'
+import {sx} from '../../../../../../kit/sx'
 import {Popover} from '../../../../../../ui-components/popover/Popover'
 import {useChangeIndicatorsReportedValues} from '../../../../../changeIndicators/tracker'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
@@ -34,30 +35,38 @@ interface AnnotationProps {
   children: ReactNode
 }
 
-const AnnotationWrapper = styled.div`
-  text-decoration: none;
-  display: inline;
-  position: relative;
-  border: 0;
-  padding: 0;
-  border-bottom: 2px dotted currentColor;
-  box-shadow: inset 0 0 0 1px var(--card-border-color);
-  white-space: nowrap;
-  align-items: center;
-  background-color: color(var(--card-fg-color) a(10%));
+const styles = stylex.create({
+  annotationWrapper: {
+    textDecorationLine: {
+      'default': 'none',
+      ':is([data-removed])': 'line-through',
+    },
+    display: 'inline',
+    position: 'relative',
+    borderWidth: 0,
+    paddingBlock: 0,
+    paddingInline: 0,
+    borderBottomWidth: 2,
+    borderBottomStyle: 'dotted',
+    borderBottomColor: 'currentColor',
+    boxShadow: 'inset 0 0 0 1px var(--card-border-color)',
+    whiteSpace: 'nowrap',
+    alignItems: 'center',
+    cursor: {
+      'default': null,
+      ':is([data-changed])': 'pointer',
+    },
+  },
+  inlineBox: {
+    display: 'inline-flex',
+  },
+})
 
-  &[data-changed] {
-    cursor: pointer;
-  }
+function AnnotationWrapper(props: ComponentProps<'div'>) {
+  const {className, style, ...rest} = props
 
-  &[data-removed] {
-    text-decoration: line-through;
-  }
-
-  &:hover ${PreviewContainer} {
-    opacity: 1;
-  }
-`
+  return <div {...rest} {...sx(styles.annotationWrapper, className, style)} />
+}
 
 export function Annotation({
   children,
@@ -199,7 +208,7 @@ function AnnnotationWithDiff({
             annotations={annotations}
             description={t('changes.portable-text.annotation', {context: diff.action})}
           >
-            <InlineBox style={{display: 'inline-flex'}}>
+            <InlineBox xstyle={styles.inlineBox}>
               <span>{children}</span>
               <Flex alignItems="center" paddingX={1}>
                 <Icon icon={ChevronDownIcon} size={0} style={{color: 'inherit'}} />

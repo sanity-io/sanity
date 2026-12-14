@@ -1,12 +1,11 @@
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {getImageDimensions, isDefaultCrop, isDefaultHotspot} from '@sanity/asset-utils'
-import {hues} from '@sanity/color'
 import {ImageIcon} from '@sanity/icons/Image'
 import {createImageUrlBuilder} from '@sanity/image-url'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type SyntheticEvent, useMemo, useState} from 'react'
-import {styled} from 'styled-components'
-import {Text, Box, Flex} from 'ui5'
 
+import {Box, Card, Flex, Text} from '../../../../../kit'
 import {useClient} from '../../../../hooks/useClient'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useDocumentValues} from '../../../../store/document/hooks/useDocumentValues'
@@ -37,65 +36,51 @@ export const NoImagePreview = () => {
   )
 }
 
-const ImageWrapper = styled.div`
-  height: 100%;
-  max-height: 190px;
-  position: relative;
-
-  /* Ideally the checkerboard component currently in the form builder should be made available and used here */
-  background-color: ${hues.gray[100].hex};
-  background-image:
-    linear-gradient(45deg, ${hues.gray[50].hex} 25%, transparent 25%),
-    linear-gradient(-45deg, ${hues.gray[50].hex} 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, ${hues.gray[50].hex} 75%),
-    linear-gradient(-45deg, transparent 75%, ${hues.gray[50].hex} 75%);
-  background-size: 16px 16px;
-  background-position:
-    0 0,
-    0 8px,
-    8px -8px,
-    -8px 0;
-
-  &::after {
-    content: '';
-    display: block;
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    box-shadow: inset 0 0 0 1px var(--card-border-color);
-    pointer-events: none;
-  }
-
-  &[data-changed] {
-    opacity: 0.45;
-  }
-`
-
-const Image = styled.img`
-  display: block;
-  flex: 1;
-  min-height: 0;
-  object-fit: contain;
-  width: 100%;
-  height: 100%;
-
-  &[data-action='removed'] {
-    opacity: 0.45;
-  }
-`
-
-const HotspotDiff = styled.div`
-  svg {
-    display: block;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-  }
-`
+const styles = stylex.create({
+  imageWrapper: {
+    'height': '100%',
+    'maxHeight': 190,
+    'position': 'relative',
+    // Ideally the checkerboard component currently in the form builder should be made available and used here
+    'backgroundColor': primitives['--sanity-palette-gray-100'],
+    'backgroundImage': `linear-gradient(45deg, ${primitives['--sanity-palette-gray-50']} 25%, transparent 25%), linear-gradient(-45deg, ${primitives['--sanity-palette-gray-50']} 25%, transparent 25%), linear-gradient(45deg, transparent 75%, ${primitives['--sanity-palette-gray-50']} 75%), linear-gradient(-45deg, transparent 75%, ${primitives['--sanity-palette-gray-50']} 75%)`,
+    'backgroundSize': '16px 16px',
+    'backgroundPosition': '0 0, 0 8px, 8px -8px, -8px 0',
+    '::after': {
+      content: '""',
+      display: 'block',
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      right: 0,
+      bottom: 0,
+      boxShadow: 'inset 0 0 0 1px var(--card-border-color)',
+      pointerEvents: 'none',
+    },
+  },
+  imageWrapperChanged: {
+    opacity: 0.45,
+  },
+  image: {
+    display: 'block',
+    flex: 1,
+    minHeight: 0,
+    objectFit: 'contain',
+    width: '100%',
+    height: '100%',
+  },
+  imageRemoved: {
+    opacity: 0.45,
+  },
+  hotspotSvg: {
+    display: 'block',
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: '100%',
+    height: '100%',
+  },
+})
 
 export function ImagePreview(props: ImagePreviewProps): React.JSX.Element {
   const {id, action, diff, hotspot, crop, is} = props
@@ -129,13 +114,17 @@ export function ImagePreview(props: ImagePreviewProps): React.JSX.Element {
     <Flex flexDirection="column" height="100%" flexBasis="0%" flexGrow={1}>
       <Box flexBasis="0%" flexGrow={1} padding={2} paddingBottom={0}>
         <Flex
-          as={ImageWrapper}
+          xstyle={[
+            styles.imageWrapper,
+            is === 'from' && assetChanged && styles.imageWrapperChanged,
+          ]}
           flexDirection="column"
           data-changed={is === 'from' && assetChanged ? '' : undefined}
           data-error={imageError ? '' : undefined}
         >
           {!assetIsDeleted && !imageError && (
-            <Image
+            <img
+              {...stylex.props(styles.image, metaAction === 'removed' && styles.imageRemoved)}
               src={imageSource.toString() || ''}
               alt={title}
               data-action={metaAction}
@@ -153,8 +142,9 @@ export function ImagePreview(props: ImagePreviewProps): React.JSX.Element {
             </Box>
           )}
 
-          <HotspotDiff>
+          <div>
             <HotspotCropSVG
+              {...stylex.props(styles.hotspotSvg)}
               crop={crop && !isDefaultCrop(crop) ? crop : undefined}
               diff={diff}
               hash={simpleHash(`${imageSource.toString() || ''}-${is}`)}
@@ -162,7 +152,7 @@ export function ImagePreview(props: ImagePreviewProps): React.JSX.Element {
               width={dimensions.width}
               height={dimensions.height}
             />
-          </HotspotDiff>
+          </div>
         </Flex>
       </Box>
 

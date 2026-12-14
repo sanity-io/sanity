@@ -1,17 +1,9 @@
 import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {LockIcon} from '@sanity/icons/Lock'
-import {
-  Badge,
-  // oxlint-disable-next-line no-restricted-imports -- we need more control over how the `Button` component is rendered
-  Button,
-  LayerProvider,
-  useClickOutsideEvent,
-} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {type ComponentType, type RefAttributes, useMemo, useRef, useState} from 'react'
 import {type ReleaseDocument, useWorkspace} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Flex} from 'ui5'
 
 import {DocumentVersionIcons} from '../../../../core/components/documentStatus/DocumentVersionIcons'
 import {DocumentGroupInventory} from '../../../../core/documentGroupInventory/components/DocumentGroupInventory'
@@ -24,6 +16,7 @@ import {isReleaseScheduledOrScheduling} from '../../../../core/releases/util/uti
 import {isAgentBundleName} from '../../../../core/store/agent/createAgentBundlesStore'
 import {getPublishedId, getVersionFromId} from '../../../../core/util/draftUtils'
 import {useAllVariants} from '../../../../core/variants/store/useAllVariants'
+import {Badge, Button, Flex, LayerProvider, useClickOutsideEvent} from '../../../../kit'
 import {Popover} from '../../../../ui-components/popover/Popover'
 import {structureLocaleNamespace} from '../../../i18n'
 

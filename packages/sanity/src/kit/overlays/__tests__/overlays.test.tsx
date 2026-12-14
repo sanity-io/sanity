@@ -155,6 +155,26 @@ describe('Tooltip', () => {
     await waitFor(() => expect(tooltip).toHaveAttribute('hidden'))
   })
 
+  it('names its content Tooltip with data-ui, as v4 does, and lets a caller replace it', () => {
+    render(
+      <>
+        <Tooltip content="Default name" delay={0}>
+          <button type="button">One</button>
+        </Tooltip>
+        <Tooltip content="Custom name" data-ui="MyTooltip" delay={0}>
+          <button type="button">Two</button>
+        </Tooltip>
+      </>,
+    )
+
+    expect(
+      screen.getByText('Default name').closest('[data-slot="tooltip-content"]'),
+    ).toHaveAttribute('data-ui', 'Tooltip')
+    expect(
+      screen.getByText('Custom name').closest('[data-slot="tooltip-content"]'),
+    ).toHaveAttribute('data-ui', 'MyTooltip')
+  })
+
   it('takes an open delay without a close delay', async () => {
     render(
       <Tooltip content="Delayed" delay={{open: 0}}>

@@ -1,32 +1,50 @@
-import {rem} from '@sanity/ui'
-import {styled} from 'styled-components'
+import {primitives, semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
+import {type ComponentProps} from 'react'
 
-export const ChangeListWrapper = styled.div`
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-`
+import {sx} from '../../../../kit/sx'
 
-export const GroupChangeContainer = styled.div`
-  --field-change-error: ${({theme}) => theme.sanity.color.solid.critical.enabled.bg /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-  --diff-inspect-padding-xsmall: ${({theme}) => rem(theme.sanity.space[1]) /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-  --diff-inspect-padding-small: ${({theme}) => rem(theme.sanity.space[2]) /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
+const CRITICAL = semantic['--sanity-color-solid-critical-enabled-bg']
 
-  position: relative;
-  padding: var(--diff-inspect-padding-xsmall) var(--diff-inspect-padding-small);
+const styles = stylex.create({
+  changeListWrapper: {
+    display: 'grid',
+    gridTemplateColumns: 'minmax(0, 1fr)',
+  },
+  groupChangeContainer: {
+    'position': 'relative',
+    'paddingBlock': primitives['--sanity-space-1'],
+    'paddingInline': primitives['--sanity-space-2'],
+    '::before': {
+      content: '""',
+      display: 'block',
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      bottom: 0,
+      borderLeftStyle: 'solid',
+      borderLeftWidth: {
+        'default': 1,
+        ':is([data-error], [data-revert-group-hover]):hover': 2,
+        ':is([data-revert-all-groups-hover])': 2,
+      },
+      borderLeftColor: {
+        'default': 'var(--card-border-color)',
+        ':is([data-error], [data-revert-group-hover]):hover': CRITICAL,
+        ':is([data-revert-all-groups-hover])': CRITICAL,
+      },
+    },
+  },
+})
 
-  &::before {
-    content: '';
-    display: block;
-    position: absolute;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    border-left: 1px solid var(--card-border-color);
-  }
+export function ChangeListWrapper(props: ComponentProps<'div'>) {
+  const {className, style, ...rest} = props
 
-  &[data-error]:hover::before,
-  &[data-revert-group-hover]:hover::before,
-  &[data-revert-all-groups-hover]::before {
-    border-left: 2px solid var(--field-change-error);
-  }
-`
+  return <div {...rest} {...sx(styles.changeListWrapper, className, style)} />
+}
+
+export function GroupChangeContainer(props: ComponentProps<'div'>) {
+  const {className, style, ...rest} = props
+
+  return <div {...rest} {...sx(styles.groupChangeContainer, className, style)} />
+}

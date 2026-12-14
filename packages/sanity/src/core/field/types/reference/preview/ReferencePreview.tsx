@@ -1,7 +1,7 @@
 import {type Reference} from '@sanity/types'
 import * as stylex from '@stylexjs/stylex'
-import {Box} from 'ui5'
 
+import {Box} from '../../../../../kit'
 import {Preview} from '../../../../preview/components/Preview'
 import {type FieldPreviewComponent} from '../../../preview/types'
 

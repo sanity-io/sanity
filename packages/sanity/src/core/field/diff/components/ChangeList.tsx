@@ -2,11 +2,10 @@ import {type SanityDocument} from '@sanity/client'
 import {RevertIcon} from '@sanity/icons/Revert'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {type ObjectSchemaType} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {startTransition, useCallback, use, useMemo, useState} from 'react'
 import {DiffContext} from 'sanity/_singletons'
-import {VStack} from 'ui5'
 
+import {Card, VStack} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {useDocumentOperation} from '../../../hooks/useDocumentOperation'
 import {

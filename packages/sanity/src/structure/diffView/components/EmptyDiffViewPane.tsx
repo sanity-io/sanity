@@ -1,8 +1,8 @@
 import {TransferIcon} from '@sanity/icons/Transfer'
 import * as stylex from '@stylexjs/stylex'
 import {useTranslation} from 'sanity/i18n'
-import {Icon, Text} from 'ui5'
 
+import {Icon, Text} from '../../../kit'
 import {structureLocaleNamespace} from '../../i18n'
 import {emptyDiffViewPaneStyles} from './EmptyDiffViewPane.styles'
 
