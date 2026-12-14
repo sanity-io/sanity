@@ -53,3 +53,16 @@ export const navTools = css({
   minWidth: 0,
   overflow: 'hidden',
 })
+
+export const rootLayer = css({
+  '&&': {
+    minHeight: 'auto',
+  },
+  '&[data-search-open="true"]': {
+    top: 0,
+  },
+})
+
+export const rootCard = css({
+  lineHeight: 0,
+})
