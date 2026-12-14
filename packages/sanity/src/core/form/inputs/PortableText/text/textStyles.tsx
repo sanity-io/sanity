@@ -36,7 +36,7 @@ const styles = stylex.create({
       top: -4,
       bottom: -4,
       width: 3,
-      background: 'var(--card-border-color)',
+      backgroundColor: 'var(--card-border-color)',
     },
   },
 })

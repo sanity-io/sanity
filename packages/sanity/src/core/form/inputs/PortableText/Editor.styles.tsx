@@ -10,12 +10,14 @@ import {ScrollContainer} from '../../../components/scroll/scrollContainer'
 // for it are conditions on the wrapper's own properties: `:is(*)` is the wrapper, the rest of the
 // key is the descendant.
 const EDITOR = ':is(*) [data-pt-editor]'
-const BLOCK = `${EDITOR} > [data-pt-block]:not([data-pt-block='container'])`
+// `:where()` keeps the exclusion from adding specificity, so the list rhythm below still wins
+const BLOCK = `${EDITOR} > [data-pt-block]:where(:not([data-pt-block='container']))`
 const CONTAINER = `${EDITOR} > [data-pt-block='container']`
 const NESTED_BLOCK = `${EDITOR} [data-pt-block] [data-pt-block]`
 const DROP_INDICATOR = `${EDITOR} .pt-drop-indicator`
 const NESTED_DROP_INDICATOR = `${NESTED_BLOCK} .pt-drop-indicator`
-const BULLET_NEXT_TO_NUMBER = `${EDITOR} > .pt-list-item-bullet + .pt-list-item-number, ${EDITOR} > .pt-list-item-number + .pt-list-item-bullet`
+const BULLET_BEFORE_NUMBER = `${EDITOR} > .pt-list-item-bullet + .pt-list-item-number`
+const NUMBER_BEFORE_BULLET = `${EDITOR} > .pt-list-item-number + .pt-list-item-bullet`
 const LIST_AFTER_TEXT = `${EDITOR} > :not(.pt-list-item) + .pt-list-item`
 const TEXT_AFTER_LIST = `${EDITOR} > .pt-list-item + :not(.pt-list-item)`
 const FIRST_CHILD = `${EDITOR} > :first-child`
@@ -138,7 +140,8 @@ const wrapperStyles = stylex.create({
     marginTop: {
       default: null,
       [BLOCK]: 0,
-      [BULLET_NEXT_TO_NUMBER]: space3,
+      [BULLET_BEFORE_NUMBER]: space3,
+      [NUMBER_BEFORE_BULLET]: space3,
       [LIST_AFTER_TEXT]: space2,
       [TEXT_AFTER_LIST]: space3,
       [DROP_INDICATOR]: -3,
