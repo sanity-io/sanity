@@ -38,6 +38,8 @@ describe('DragHandle', () => {
   test('renders with touch-action: none so PointerSensor can receive touch input', async () => {
     await render(<DragHandleHarness />)
 
+    // The handle's label loads with the studio's i18n, so it can mount after the render settles
+    await expect.element(page.getByRole('button')).toBeVisible()
     const handle = page.getByRole('button').element()
     expect(getComputedStyle(handle).touchAction).toBe('none')
     expect(getComputedStyle(handle).cursor).toBe('ns-resize')
@@ -46,6 +48,7 @@ describe('DragHandle', () => {
   test('uses a move cursor in a grid', async () => {
     await render(<DragHandleHarness $grid />)
 
+    await expect.element(page.getByRole('button')).toBeVisible()
     expect(getComputedStyle(page.getByRole('button').element()).cursor).toBe('move')
   })
 
@@ -54,6 +57,7 @@ describe('DragHandle', () => {
     // remain enabled when a touch gesture starts on the handle area.
     await render(<DragHandleHarness readOnly />)
 
+    await expect.element(page.getByRole('button')).toBeVisible()
     expect(getComputedStyle(page.getByRole('button').element()).touchAction).toBe('auto')
   })
 })

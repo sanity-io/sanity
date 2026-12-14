@@ -213,9 +213,19 @@ function getSet(): HTMLElement {
   return set
 }
 
+/** Whether a checkbox is checked. */
+function isChecked(checkbox: HTMLElement | null | undefined): boolean {
+  return checkbox?.getAttribute('aria-checked') === 'true'
+}
+
+/** Whether a checkbox is partly checked. */
+function isIndeterminate(checkbox: HTMLElement): boolean {
+  return checkbox.getAttribute('aria-checked') === 'mixed'
+}
+
 /** The set's own checkbox, or `null` when the set renders none. */
-function getSetCheckbox(): HTMLInputElement | null {
-  return getSet().querySelector<HTMLInputElement>('header input[type="checkbox"]')
+function getSetCheckbox(): HTMLElement | null {
+  return getSet().querySelector<HTMLElement>('header [role="checkbox"]')
 }
 
 function getSetIcon(): HTMLElement {
@@ -241,8 +251,8 @@ function getRow(entry: Variant, setName?: string): HTMLElement {
   return row
 }
 
-function getRowCheckbox(entry: Variant): HTMLInputElement {
-  const checkbox = getRow(entry).querySelector<HTMLInputElement>('input[type="checkbox"]')
+function getRowCheckbox(entry: Variant): HTMLElement {
+  const checkbox = getRow(entry).querySelector<HTMLElement>('[role="checkbox"]')
 
   if (!checkbox) {
     throw new Error(`Expected the "${entry.name}" row to render a checkbox`)
@@ -371,7 +381,7 @@ describe('DocumentGroupSet', () => {
     await settleChromaticEndState()
 
     expect(getSetCheckbox()).not.toBeChecked()
-    expect(getSetCheckbox()!.indeterminate).toBe(true)
+    expect(isIndeterminate(getSetCheckbox()!)).toBe(true)
     expect(getRowCheckbox(SUMMER_SALE)).toBeChecked()
     expect(getRowCheckbox(WINTER_SALE)).not.toBeChecked()
   })
@@ -399,7 +409,7 @@ describe('DocumentGroupSet', () => {
       />,
     )
 
-    await expect.poll(() => getSetCheckbox()?.checked).toBe(true)
+    await expect.poll(() => isChecked(getSetCheckbox())).toBe(true)
     await userEvent.hover(page.elementLocator(getSet().querySelector('header')!))
     await userEvent.click(page.elementLocator(getSetCheckbox()!))
     expect(onCheckedChange).toHaveBeenLastCalledWith(false)

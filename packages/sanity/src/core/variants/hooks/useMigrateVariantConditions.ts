@@ -1,8 +1,8 @@
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useMemo, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {defer, of} from 'rxjs'
 
+import {useToast} from '../../../kit'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {variantsLocaleNamespace} from '../i18n'
 import {useVariantOperations} from '../store/useVariantOperations'

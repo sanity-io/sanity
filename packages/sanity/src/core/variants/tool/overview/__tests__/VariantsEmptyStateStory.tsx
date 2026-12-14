@@ -1,7 +1,5 @@
-import {Card} from '@sanity/ui'
-import {Text, Flex, VStack} from 'ui5'
-
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Card, Flex, Text, VStack} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {variantsUsEnglishLocaleBundle} from '../../../i18n'
 import {VariantsEmptyState} from '../VariantsEmptyState'

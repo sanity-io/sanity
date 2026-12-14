@@ -1,14 +1,18 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {
-  BoundaryElementProvider,
-  // oxlint-disable-next-line no-restricted-imports -- the trigger lays out icon + title + chevron as custom children, which the studio Button wrapper does not support (same as WorkspaceMenuButton)
-  Button as UIButton,
-} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {type ComponentProps, type ComponentType, useId} from 'react'
-import {Spinner, Text, Box, Flex, Icon} from 'ui5'
 
+import {
+  BoundaryElementProvider,
+  Box,
+  // The trigger lays out icon + title + chevron as custom children, which the studio Button wrapper does not support (same as WorkspaceMenuButton)
+  Button as UIButton,
+  Flex,
+  Icon,
+  Spinner,
+  Text,
+} from '../../../../kit'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton, type MenuButtonProps} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
@@ -17,7 +21,12 @@ const styles = stylex.create({
   menuButton: {
     backgroundColor: 'transparent',
   },
+  // The glyphs take the button's icon colour, not its text colour
+  icon: {
+    color: 'var(--card-icon-color)',
+  },
 })
+
 /**
  * One entry in a condition dropdown: a configured condition key, or one of its values.
  *
@@ -58,6 +67,9 @@ interface ConditionMenuButtonProps extends ConditionMenuOwnProps {
   /** Id of the error text for this trigger. Set while `invalid` is true. */
   describedBy?: string
 }
+
+/** Trimmed like an icon beside text, so the trigger keeps one line's height. */
+const ICON_STYLE = {margin: '-0.375rem'} as const
 
 const POPOVER_PROPS: MenuButtonProps['popover'] = {
   constrainSize: true,
@@ -141,18 +153,11 @@ export function ConditionMenuButton(props: ConditionMenuButtonProps): React.JSX.
             padding={3}
             tone={invalid ? 'critical' : 'default'}
             width="fill"
-            className={stylex.props(styles.menuButton).className}
+            xstyle={styles.menuButton}
           >
             <Flex alignItems="center" gap={3}>
               {SelectedIcon ? (
-                <Icon
-                  icon={SelectedIcon}
-                  size={1}
-                  style={{
-                    'margin': '-0.375rem',
-                    '--sui-icon-color': 'var(--card-icon-color)',
-                  }}
-                />
+                <Icon icon={SelectedIcon} size={1} style={ICON_STYLE} xstyle={styles.icon} />
               ) : null}
               <Box flexGrow={1}>
                 <Text
@@ -163,7 +168,6 @@ export function ConditionMenuButton(props: ConditionMenuButtonProps): React.JSX.
                   as="div"
                   trim={true}
                   tone={invalid ? 'critical' : undefined}
-                  style={disabled || loading ? {color: 'var(--sui-inert-foreground)'} : {}}
                 >
                   {selected ? selected.title : placeholder}
                 </Text>
@@ -171,14 +175,7 @@ export function ConditionMenuButton(props: ConditionMenuButtonProps): React.JSX.
               {loading ? (
                 <Spinner size={1} />
               ) : (
-                <Icon
-                  icon={ChevronDownIcon}
-                  size={1}
-                  style={{
-                    'margin': '-0.375rem',
-                    '--sui-icon-color': 'var(--card-icon-color)',
-                  }}
-                />
+                <Icon icon={ChevronDownIcon} size={1} style={ICON_STYLE} xstyle={styles.icon} />
               )}
             </Flex>
           </UIButton>

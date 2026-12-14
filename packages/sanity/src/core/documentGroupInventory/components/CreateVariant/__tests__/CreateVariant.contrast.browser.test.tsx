@@ -1,5 +1,4 @@
 import {configure} from '@chromatic-com/vitest'
-import {Card} from '@sanity/ui'
 import {of} from 'rxjs'
 import {afterAll, describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -8,6 +7,7 @@ import {type ActorRefFromLogic, createActor, fromObservable, setup} from 'xstate
 
 import {expectStable} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Card} from '../../../../../kit'
 import {type ReleasesReducerState} from '../../../../releases/store/reducer'
 import {type VersionInfoDocumentStub} from '../../../../releases/store/types'
 import {ColorSchemeProvider} from '../../../../studio/colorScheme'
@@ -321,14 +321,41 @@ function measure(scheme: string, state: string, scope: Element = form()) {
   return measured
 }
 
+/** The box shadow's layers, split at the commas outside a colour's parentheses. */
+function shadowLayers(shadow: string): string[] {
+  const layers: string[] = []
+  let depth = 0
+  let start = 0
+  for (let index = 0; index < shadow.length; index++) {
+    const char = shadow[index]
+    if (char === '(') depth++
+    else if (char === ')') depth--
+    else if (char === ',' && depth === 0) {
+      layers.push(shadow.slice(start, index).trim())
+      start = index + 1
+    }
+  }
+  layers.push(shadow.slice(start).trim())
+  return layers.filter(Boolean)
+}
+
 /**
- * The focus ring of the focused element against the card: the first (topmost) box-shadow colour.
- * `@sanity/ui` draws it as a 1px inset ring over a 2px inset gap in the card's own colour.
+ * The focus ring of the focused element against the card. The kit draws it as the widest outer
+ * layer of the box shadow, outside a 1px gap in the card's own colour; without an outer layer the
+ * first (topmost) layer is the ring.
  */
 function measureFocusRing(scheme: string, state: string) {
   const focused = document.activeElement!
-  const shadow = getComputedStyle(focused).boxShadow
-  const colors = shadow.match(/(?:rgba?|color|oklch|oklab)\([^)]*\)/g) ?? []
+  const layers = shadowLayers(getComputedStyle(focused).boxShadow)
+  const colorOf = (layer: string) => layer.match(/(?:rgba?|color|oklch|oklab)\([^)]*\)/)?.[0]
+  const spreadOf = (layer: string) => {
+    const lengths = layer.replace(/(?:rgba?|color|oklch|oklab)\([^)]*\)/, '').match(/-?[\d.]+px/g)
+    return lengths && lengths[3] ? Number.parseFloat(lengths[3]) : 0
+  }
+  const outer = layers
+    .filter((layer) => !layer.includes('inset'))
+    .toSorted((a, b) => spreadOf(b) - spreadOf(a))[0]
+  const colors = [colorOf(outer ?? layers[0] ?? '')].filter((color) => color !== undefined)
   const card = composite(form(), 'transparent').bg
   const ring = colors[0] ? over(parseColor(colors[0]), card) : card
   const row: Row = {

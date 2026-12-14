@@ -1,8 +1,7 @@
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Stack} from '@sanity/ui'
 import {useId} from 'react'
-import {Flex, Box, Text} from 'ui5'
 
+import {Box, Flex, Stack, Text} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'

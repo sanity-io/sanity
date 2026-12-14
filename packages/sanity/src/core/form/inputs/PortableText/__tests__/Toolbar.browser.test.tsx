@@ -377,8 +377,13 @@ describe('Portable Text Input', () => {
         await page.getByTestId('add-single-object-button').click()
 
         // nested PTE object item
-        const untitledButtons = page.getByRole('button', {name: 'Untitled'}).elements()
-        expect(untitledButtons.length).toBeGreaterThanOrEqual(2)
+        // (the dialog behind the open one is hidden from the accessibility tree, but still holds it)
+        await expect
+          .poll(
+            () =>
+              page.getByRole('button', {name: 'Untitled', includeHidden: true}).elements().length,
+          )
+          .toBeGreaterThanOrEqual(2)
 
         // get the nested PTE
         const $overlay = page.getByTestId('activate-overlay')

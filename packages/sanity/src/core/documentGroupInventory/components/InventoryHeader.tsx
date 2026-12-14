@@ -1,7 +1,7 @@
 import {useSelector} from '@xstate/react'
-import {Text, Button as Ui5Button} from 'ui5'
 import {type ActorRefFromLogic} from 'xstate'
 
+import {Button as KitButton, sx, Text} from '../../../kit'
 import {Button} from '../../../ui-components/button/Button'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../i18n/localeNamespaces'
@@ -9,7 +9,7 @@ import {type deletionMachine} from '../machines/deletionMachine'
 import {type selectionMachine} from '../machines/selectionMachine'
 import {type variantCreationMachine} from '../machines/variantCreationMachine'
 import {type DocumentGroupInventoryComponents} from '../types'
-import {Header} from './Header'
+import {Header, headerStyles} from './Header'
 
 /**
  * The inventory's header, holding the actions that apply to the document group
@@ -52,7 +52,7 @@ export function InventoryHeader({
 
   return (
     <Header>
-      <div className="atom">
+      <div {...sx(headerStyles.atom, 'atom')}>
         {/* Always mounted, so the count is announced as it changes */}
         <div role="status" aria-live="polite" data-testid="selected-count-status">
           {selectedCount !== 0 && (
@@ -62,23 +62,27 @@ export function InventoryHeader({
           )}
         </div>
       </div>
-      <div className="toolbar-end">
+      <div {...sx(headerStyles.toolbarEnd, 'toolbar-end')}>
         {/* Sizes the row: one of each kind of button below, never seen or reached */}
-        <div className="toolbar-sizer" aria-hidden="true" inert>
+        <div
+          aria-hidden="true"
+          inert
+          {...sx([headerStyles.stacked, headerStyles.toolbarSizer], 'toolbar-sizer')}
+        >
           <Button text={SIZER_TEXT} />
-          <Ui5Button
+          <KitButton
             // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
             level="tertiary"
             text={SIZER_TEXT}
           />
-          <Ui5Button
+          <KitButton
             // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
             level="secondary"
             text={SIZER_TEXT}
           />
         </div>
         {selectedCount === 0 ? (
-          <div className="atom">
+          <div {...sx([headerStyles.stacked, headerStyles.atom], 'atom')}>
             {components && <components.CompareVersionsAction />}
             {canCreateVariant && (
               <Button
@@ -93,15 +97,15 @@ export function InventoryHeader({
         ) : (
           // Clear, then Delete at the far right, in visual and keyboard order. Delete is outlined: the
           // filled critical button belongs to the confirmation dialog, the step that deletes.
-          <div className="atom">
-            <Ui5Button
+          <div {...sx([headerStyles.stacked, headerStyles.atom], 'atom')}>
+            <KitButton
               // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
               level="tertiary"
               text={t('document-group.clear-selection')}
               onClick={() => selectionRef.send({type: 'selection.clear'})}
             />
             {canRequestDeletion && (
-              <Ui5Button
+              <KitButton
                 // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                 level="secondary"
                 tone="critical"

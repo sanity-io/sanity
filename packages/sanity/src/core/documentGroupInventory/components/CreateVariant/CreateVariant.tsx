@@ -1,13 +1,12 @@
 import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {type ReleaseDocument} from '@sanity/client'
-import {Card} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {useSelector} from '@xstate/react'
 import {type ComponentType, type ReactNode, useCallback, useEffect, useId, useRef} from 'react'
 import {CreateVariantInfoTooltipContext} from 'sanity/_singletons'
-import {Box, Text} from 'ui5'
 import {type ActorRefFromLogic} from 'xstate'
 
+import {Box, Card, Text} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../../i18n/localeNamespaces'
@@ -283,7 +282,7 @@ export const CreateVariant: ComponentType<Props> = ({
     <Box flexShrink={0} padding={2}>
       <Card
         border
-        className={stylex.props(styles.createVariantCard).className}
+        xstyle={styles.createVariantCard}
         data-testid="create-variant-form"
         padding={4}
         radius={3}

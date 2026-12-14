@@ -1,8 +1,6 @@
-import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
+import {primitives, semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-// oxlint-disable-next-line no-restricted-imports -- the select is a ghost Button holding its own layout (glyph, value, chevron); Studio's Button only takes text and icons
-import {Button as UIButton, Label, TextInput} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {
   type ComponentProps,
@@ -18,9 +16,9 @@ import {
   useState,
 } from 'react'
 import {CreateVariantInfoTooltipContext} from 'sanity/_singletons'
-import {Box, Flex, Text} from 'ui5'
 
-import {MenuDivider} from '../../../../kit'
+// The select is a ghost kit Button holding its own layout (glyph, value, chevron); Studio's Button only takes text and icons
+import {Box, Button as KitButton, Flex, Label, MenuDivider, Text, TextInput} from '../../../../kit'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowStyles} from '../../../../ui-components/menuButton/menuOverflow.styles'
@@ -60,8 +58,9 @@ const styles = stylex.create({
   // dark), rather than the bleed button's icon colour.
   infoButton: {
     '--card-icon-color': {
-      'default': null,
-      ':not(:hover):not(:hover):not(:hover)': 'var(--card-muted-fg-color)',
+      'default': 'var(--card-muted-fg-color)',
+      ':hover': semantic['--sanity-color-bleed-default-hovered-icon'],
+      ':active': semantic['--sanity-color-bleed-default-pressed-icon'],
     },
   },
 
@@ -80,12 +79,11 @@ const styles = stylex.create({
     // The select's 1px edge is the button's `--card-border-color`, about 1.25:1 against the card
     // in both schemes, and its fill is barely darker than the card, so nothing marked the field
     // (WCAG 1.4.11 asks 3:1 for a component's boundary). The edge takes the muted foreground
-    // instead, the chevron's colour (about 4.5:1 light, 5.3:1 dark). The repeated condition beats
-    // the button's own hover and pressed rules, which set the border colour again; the focus ring
+    // instead, the chevron's colour (about 4.5:1 light, 5.3:1 dark), in every state; the focus ring
     // replaces the edge as before, and a disabled select keeps its disabled border.
     '--card-border-color': {
-      'default': null,
-      ':not(:disabled):not(:disabled):not(:disabled)': 'var(--card-muted-fg-color)',
+      'default': 'var(--card-muted-fg-color)',
+      ':disabled': semantic['--sanity-color-ghost-default-disabled-border'],
     },
   },
 
@@ -285,7 +283,7 @@ export const CreateVariantPicker: ComponentType<{
       key={option.key}
       __unstable_subtitle={option.subtitle}
       aria-checked={option.key === value?.key}
-      className={stylex.props(styles.menuItem).className}
+      xstyle={styles.menuItem}
       icon={option.icon}
       role="menuitemradio"
       text={option.text}
@@ -317,10 +315,10 @@ export const CreateVariantPicker: ComponentType<{
           setMenuWidth(trigger ? trigger.getBoundingClientRect().width : undefined)
         }}
         button={
-          <UIButton
+          <KitButton
             aria-labelledby={`${titleId} ${id}`}
             aria-describedby={description ? descriptionId : undefined}
-            className={stylex.props(styles.select).className}
+            xstyle={styles.select}
             data-testid={`${testId}-button`}
             disabled={
               disabled ||
@@ -336,7 +334,7 @@ export const CreateVariantPicker: ComponentType<{
             radius={2}
             title={value?.text}
           >
-            <Flex alignItems="center" gap={2} minWidth="0">
+            <Flex alignItems="center" flexGrow={1} gap={2} minWidth="0">
               {glyph && (
                 <span
                   {...stylex.props(styles.glyph, empty && styles.mutedGlyph)}
@@ -361,7 +359,7 @@ export const CreateVariantPicker: ComponentType<{
                 <ChevronDownIcon />
               </span>
             </Flex>
-          </UIButton>
+          </KitButton>
         }
         menu={
           <Menu
@@ -392,7 +390,7 @@ export const CreateVariantPicker: ComponentType<{
             gap={0}
             padding={1}
             style={{
-              minWidth: `min(${MIN_MENU_WIDTH}, calc(100vw - 2 * var(--sui-space-3)))`,
+              minWidth: `min(${MIN_MENU_WIDTH}, calc(100vw - 2 * ${primitives['--sanity-space-3']}))`,
               width: menuWidth,
             }}
             xstyle={styles.menu}
@@ -444,7 +442,7 @@ export const CreateVariantPicker: ComponentType<{
       />
       {description && (
         <Text
-          className={stylex.props(styles.description).className}
+          xstyle={styles.description}
           data-testid={`${testId}-description`}
           id={descriptionId}
           muted
@@ -494,9 +492,9 @@ function InfoButton({info, testId}: {info: {text: string; label: string}; testId
         placement="top"
         fallbackPlacements={['bottom']}
       >
-        <UIButton
+        <KitButton
           aria-label={info.label}
-          className={stylex.props(styles.infoButton).className}
+          xstyle={styles.infoButton}
           data-testid={testId}
           fontSize={1}
           icon={InfoOutlineIcon}

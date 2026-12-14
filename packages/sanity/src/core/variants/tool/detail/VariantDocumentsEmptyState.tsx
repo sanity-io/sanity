@@ -1,8 +1,8 @@
 import {ArrowRightIcon} from '@sanity/icons/ArrowRight'
 import {useCallback, useMemo} from 'react'
 import {type SearchParam, useRouter} from 'sanity/router'
-import {Box, Flex, Text, VStack} from 'ui5'
 
+import {Box, Flex, Text, VStack} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'

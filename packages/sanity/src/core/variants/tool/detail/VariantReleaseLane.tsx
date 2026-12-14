@@ -1,6 +1,4 @@
-import {Flex} from 'ui5'
-
-import {TabList} from '../../../../kit'
+import {Flex, TabList} from '../../../../kit'
 import {Tab} from '../../../../ui-components/tab/Tab'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {variantsLocaleNamespace} from '../../i18n'

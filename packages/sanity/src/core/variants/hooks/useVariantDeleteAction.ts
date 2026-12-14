@@ -1,9 +1,9 @@
 import {useTelemetry} from '@sanity/telemetry/react'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useMemo, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {defer} from 'rxjs'
 
+import {useToast} from '../../../kit'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {
   VariantDefinitionDeleted,

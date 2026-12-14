@@ -1,9 +1,8 @@
 import {LockIcon} from '@sanity/icons/Lock'
-import {Checkbox} from '@sanity/ui'
-import {type MouseEvent} from 'react'
-import {Icon} from 'ui5'
 
+import {sx, Checkbox, Icon} from '../../../../kit'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
+import {entryStyles} from './VariantSetEntry.styles'
 
 /**
  * The selection checkbox at the far left of every inventory row and group header. It is always
@@ -46,31 +45,37 @@ export function VariantCheckbox({
       <Tooltip content={blockedReason}>
         <span
           aria-label={`${label}. ${blockedReason}`}
-          className="selection-checkbox"
           data-blocked=""
           data-testid="selection-lock"
           role="img"
           tabIndex={tabbable ? 0 : -1}
+          {...sx([entryStyles.selectionCheckbox, entryStyles.selectionLock], 'selection-checkbox')}
         >
           {/*
            * The same icon, at the same size, as the lock on a scheduled release in the navbar's
            * releases menu. Its colour comes from the row (see VariantSetEntry): muted, or inverted
            * on the open row.
            */}
-          <Icon icon={LockIcon} muted size={1} style={LOCK_STYLE} />
+          <Icon icon={LockIcon} muted size={1} style={LOCK_STYLE} xstyle={entryStyles.lockIcon} />
         </span>
       </Tooltip>
     )
   }
 
   return (
-    <span className="selection-checkbox">
+    <span {...sx(entryStyles.selectionCheckbox, 'selection-checkbox')}>
       <Checkbox
         aria-label={label}
         checked={checked}
         indeterminate={indeterminate}
         tabIndex={tabbable ? undefined : -1}
         readOnly={locked}
+        // A read-only checkbox keeps the kit's own read-only look
+        xstyle={
+          locked
+            ? undefined
+            : [entryStyles.checkbox, (checked || indeterminate) && entryStyles.checkboxChecked]
+        }
         onChange={(event) =>
           onChange(event.currentTarget.checked, {
             // A checkbox's change comes from a click, keyboard or pointer, which carries the modifier
@@ -80,14 +85,6 @@ export function VariantCheckbox({
       />
     </span>
   )
-}
-
-function preventDefault(event: MouseEvent<HTMLInputElement>) {
-  event.preventDefault()
-}
-
-function noop() {
-  // A blocked checkbox never changes
 }
 
 /** Trimmed like the navbar menu's lock, so it takes the checkbox's place without growing the row. */

@@ -1,6 +1,5 @@
-import {Stack} from '@sanity/ui'
-
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Stack} from '../../../../../kit'
 import {type Tool} from '../../../../config/types'
 import {createMockVariant} from '../../../__fixtures__/createMockVariant'
 import {variantsUsEnglishLocaleBundle} from '../../../i18n'

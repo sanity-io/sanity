@@ -1,7 +1,7 @@
-import {PortalProvider} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {type MouseEvent, type ReactNode, useCallback, useEffect, useRef, useState} from 'react'
 
+import {PortalProvider} from '../../../kit'
 import {Popover, type PopoverProps} from '../../../ui-components/popover/Popover'
 import {TOOLTIP_DELAY_PROPS} from '../../../ui-components/tooltip/constants'
 import {Tooltip, type TooltipProps} from '../../../ui-components/tooltip/Tooltip'
@@ -206,7 +206,7 @@ export function PreviewPopover(props: PreviewTooltipProps) {
       {anchor && !suspended && (
         <PortalProvider element={document.body}>
           <Popover
-            className={stylex.props(styles.popover).className}
+            xstyle={styles.popover}
             content={content}
             floatingBoundary={document.body}
             open
