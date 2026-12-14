@@ -1,4 +1,4 @@
-import {type HTMLProps, type ReactNode, type RefAttributes} from 'react'
+import {type ElementType, type HTMLProps, type ReactNode, type RefAttributes} from 'react'
 import {useTranslation} from 'react-i18next'
 
 import {
@@ -38,8 +38,8 @@ export type DialogProps = Pick<
   children?: ReactNode
   zOffset?: number
   footer?: {
-    cancelButton?: Omit<KitButtonProps, 'fontSize' | 'padding'>
-    confirmButton?: Omit<KitButtonProps, 'fontSize' | 'padding'>
+    cancelButton?: Omit<KitButtonProps<ElementType>, 'fontSize' | 'padding'>
+    confirmButton?: Omit<KitButtonProps<ElementType>, 'fontSize' | 'padding'>
     /**
      * Description to be displayed side by side with the buttons.
      */

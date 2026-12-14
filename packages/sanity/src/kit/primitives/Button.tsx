@@ -7,6 +7,7 @@ import {
   type CSSProperties,
   type ElementType,
   type MouseEvent,
+  type MouseEventHandler,
   type ReactElement,
   type ReactNode,
   type SVGProps,
@@ -139,7 +140,7 @@ export interface ButtonOwnProps
   width?: 'fill'
   /** `ui5`'s density has no effect: padding sets the size of a button */
   density?: 'regular' | 'loose'
-  onClick?: (event: MouseEvent<HTMLElement>) => void
+  onClick?: MouseEventHandler<HTMLElement>
 }
 
 export type ButtonProps<E extends ElementType = 'button'> = KitProps<ButtonOwnProps, E>
@@ -371,7 +372,7 @@ export function IconButton<E extends ElementType = 'button'>(props: IconButtonPr
 }
 
 export type PressAreaProps<E extends ElementType = 'button'> = KitProps<
-  KitOwnProps & {onClick?: (event: MouseEvent<HTMLElement>) => void; disabled?: boolean},
+  KitOwnProps & {onClick?: MouseEventHandler<HTMLElement>; disabled?: boolean},
   E
 >
 

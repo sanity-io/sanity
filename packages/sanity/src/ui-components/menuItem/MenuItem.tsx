@@ -1,6 +1,6 @@
 import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
-import {type ElementType, type ReactNode, useMemo} from 'react'
+import {type ComponentProps, type ElementType, type ReactNode, useMemo} from 'react'
 
 import {Hotkeys} from '../../core/components/Hotkeys'
 import {
@@ -78,11 +78,13 @@ const FONT_SIZE = 1
 const SUBTITLE_FONT_SIZE = 0
 
 /** @internal */
-export type MenuItemProps<E extends ElementType = 'button'> = Omit<
+export type MenuItemProps<E extends ElementType = 'button'> = MenuItemOwnProps &
+  Omit<ComponentProps<E>, keyof MenuItemOwnProps | 'as' | 'ref'> & {as?: E}
+
+type MenuItemOwnProps = Omit<
   KitMenuItemProps,
   'as' | 'children' | 'icon' | 'iconRight' | 'text'
 > & {
-  as?: E
   badgeText?: string
   /**
    * Usage of `children` is not supported, import `MenuItem` from the kit instead.

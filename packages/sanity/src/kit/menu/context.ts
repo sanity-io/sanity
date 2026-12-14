@@ -13,9 +13,24 @@ export interface MenuPopoverOptions {
   radius?: Responsive<Radius>
   scheme?: 'light' | 'dark'
   width?: number | 'auto' | Array<number | 'auto'>
-  // The remaining v4 popover props (`portal`, `constrainSize`, `preventOverflow`, boundaries and so
-  // on) have nothing to do: the UI SDK renders the menu in the top layer and keeps it on screen.
-  [key: string]: unknown
+  // The remaining v4 popover props have nothing to do: the UI SDK renders the menu in the top
+  // layer, keeps it on screen and animates it. They are accepted so a call site's options type
+  // checks.
+  __unstable_margins?: unknown
+  animate?: unknown
+  arrow?: unknown
+  boundaryElement?: unknown
+  constrainSize?: unknown
+  fallbackPlacements?: unknown
+  floatingBoundary?: unknown
+  overflow?: unknown
+  padding?: unknown
+  portal?: unknown
+  preventOverflow?: unknown
+  referenceBoundary?: unknown
+  shadow?: unknown
+  tone?: unknown
+  zOffset?: unknown
 }
 
 /** Set by `MenuButton` (and `MenuGroup`) so the `Menu` inside renders the popup that belongs to it. */

@@ -41,7 +41,7 @@ export interface MenuGroupProps extends Omit<
   popover?: MenuPopoverOptions
   radius?: Responsive<Radius>
   text: ReactNode
-  tone?: SelectableTone
+  tone?: SelectableTone | 'neutral'
 }
 
 /** An item that opens a submenu of its children. */
@@ -59,10 +59,11 @@ export function MenuGroup(props: MenuGroupProps) {
     radius = 2,
     style,
     text,
-    tone = 'default',
+    tone: toneProp = 'default',
     xstyle,
     ...rest
   } = props
+  const tone = toneProp === 'neutral' ? 'default' : toneProp
   const {align, side} = parsePlacement(popover?.placement ?? 'right-start')
 
   const triggerStyles = stateStyles<{open: boolean; disabled: boolean}>(

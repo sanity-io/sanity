@@ -1,6 +1,12 @@
 import {type StyleXStyles} from '@stylexjs/stylex'
 import {MenuItem as UiMenuItem} from '@ui-sdk/react/menu'
-import {type ComponentProps, type ElementType, type ReactNode, use} from 'react'
+import {
+  type ComponentProps,
+  type ElementType,
+  type MouseEventHandler,
+  type ReactNode,
+  use,
+} from 'react'
 
 import {renderIcon, stateStyles} from '../interactive/helpers'
 import {
@@ -26,7 +32,7 @@ import {menuStyles} from './menuStyles'
 /** @public */
 export interface MenuItemProps extends Omit<
   ComponentProps<typeof UiMenuItem>,
-  'onSelect' | 'value'
+  'onClick' | 'onSelect' | 'value'
 > {
   /** StyleX styles from the caller, applied last. */
   xstyle?: StyleXStyles
@@ -39,12 +45,13 @@ export interface MenuItemProps extends Omit<
   hotkeys?: string[]
   icon?: ElementType | ReactNode
   iconRight?: ElementType | ReactNode
+  onClick?: MouseEventHandler<HTMLElement>
   padding?: Responsive<number>
   pressed?: boolean
   radius?: Responsive<Radius>
   selected?: boolean
   text?: ReactNode
-  tone?: SelectableTone
+  tone?: SelectableTone | 'neutral'
   // Whatever else v4's `as`-typed `MenuItem` takes goes to the rendered element, like `href`.
   href?: string
   target?: string
@@ -73,10 +80,11 @@ export function MenuItem(props: MenuItemProps) {
     selected,
     style,
     text,
-    tone = 'default',
+    tone: toneProp = 'default',
     xstyle,
     ...rest
   } = props
+  const tone = toneProp === 'neutral' ? 'default' : toneProp
   const items = use(MenuItemsContext)
 
   const itemStyles = stateStyles<{highlighted: boolean; disabled: boolean}>(
