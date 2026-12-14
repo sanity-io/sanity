@@ -42,7 +42,7 @@ export const checkboxInput = css({
     strokeWidth: '1.5px',
     vectorEffect: 'non-scaling-stroke',
   },
-  '&:checked + span > svg:first-child': {opacity: 1},
+  '&:checked:not(:indeterminate) + span > svg:first-child': {opacity: 1},
   '&:indeterminate + span > svg:last-child': {opacity: 1},
 
   '&:checked + span': {
