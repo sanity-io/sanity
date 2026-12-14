@@ -1,7 +1,6 @@
 import {Dialog as AstryxDialog, DialogHeader} from '@astryxdesign/core/Dialog'
 import {Text} from '@astryxdesign/core/Text'
 import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
-import {PortalProvider} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {
   type CSSProperties,
@@ -17,6 +16,7 @@ import {
 } from 'react'
 import {useTranslation} from 'react-i18next'
 
+import {PortalProvider} from '../../core/astryx'
 import {PortalBoundaryProvider} from '../../core/components/portalBoundary/PortalBoundaryProvider'
 import {usePortalBoundary} from '../../core/components/portalBoundary/usePortalBoundary'
 import {useIsTopLayer} from '../_shared/overlayEvents'

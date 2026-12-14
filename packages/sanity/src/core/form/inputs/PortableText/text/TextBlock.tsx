@@ -1,10 +1,12 @@
+import {Text} from '@astryxdesign/core/Text'
 import {type EditorSelection, PortableTextEditor, usePortableTextEditor} from '@portabletext/editor'
 import {type ObjectSchemaType, type Path, type PortableTextTextBlock} from '@sanity/types'
 import {isEqual} from '@sanity/util/paths'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, useCallback, useEffect, useMemo, useState} from 'react'
-import {Text, Flex, Box, type PaddingProps} from 'ui5'
 
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
+import {DEBUG} from '../../../../changeIndicators/constants'
 import {useHoveredChange} from '../../../../changeIndicators/useHoveredChange'
 import {pathToString} from '../../../../field/paths/helpers'
 import {EMPTY_ARRAY} from '../../../../util/empty'
@@ -32,20 +34,13 @@ import {BlockActions} from '../BlockActions'
 import {type SetPortableTextMemberItemElementRef} from '../contexts/PortableTextMemberItemElementRefsProvider'
 import {usePortableTextMemberSchemaTypes} from '../contexts/PortableTextMemberSchemaTypes'
 import {debugRender} from '../debugRender'
+import {useIsDarkScheme} from '../hooks/useIsDarkScheme'
 import {useMemberValidation} from '../hooks/useMemberValidation'
 import {usePortableTextMarkers} from '../hooks/usePortableTextMarkers'
 import {usePortableTextMemberItem} from '../hooks/usePortableTextMembers'
 import {TEXT_STYLE_PADDING} from './constants'
-import {
-  BlockActionsInner,
-  BlockActionsOuter,
-  ChangeIndicatorWrapper,
-  ListPrefixWrapper,
-  TextBlockWrapper,
-  TextFlex,
-  TextRoot,
-  TooltipBox,
-} from './TextBlock.styles'
+import {type BlockPadding, paddingStyle} from './spacing'
+import {styles, TEXT_BLOCK_CSS} from './TextBlock.styles'
 import {TextContainer} from './textStyles'
 
 export interface TextBlockProps {
@@ -129,6 +124,7 @@ export function TextBlock(props: TextBlockProps) {
   const {onChange} = useFormCallbacks()
   const hoveredChange = useHoveredChange()
   const divergenceNavigator = useDocumentDivergences()
+  const isDark = useIsDarkScheme()
 
   /**
    * Save the last valid memberItem data to prevent DOM mutations during text selection.
@@ -187,25 +183,34 @@ export function TextBlock(props: TextBlockProps) {
   }, [path, editor])
 
   const text = useMemo(() => {
+    const textSx = stylex.props(styles.text)
+
     return (
-      <TextFlex alignItems="flex-start" $level={value?.level}>
+      <div {...stylex.props(styles.textFlex, value?.level ? styles.textLevel(value.level) : null)}>
         {listItem && (
-          <ListPrefixWrapper contentEditable={false}>
-            <Text data-list-prefix="" as="div" trim={true}>
-              <span>
+          <div contentEditable={false} {...stylex.props(styles.listPrefixWrapper)}>
+            <Text
+              data-list-prefix=""
+              as="div"
+              color="inherit"
+              hasCapsize
+              type="body"
+              xstyle={[styles.listPrefix, listItem === 'number' && styles.listPrefixNumber]}
+            >
+              <span {...stylex.props(listItem === 'bullet' && styles.listPrefixBullet)}>
                 <TextContainer />
               </span>
             </Text>
-          </ListPrefixWrapper>
+          </div>
         )}
-        <div data-text="" style={debugRender()}>
+        <div data-text="" className={textSx.className} style={{...textSx.style, ...debugRender()}}>
           {children}
         </div>
-      </TextFlex>
+      </div>
     )
   }, [listItem, value.level, children])
 
-  const innerPaddingProps: PaddingProps = useMemo(() => {
+  const innerPaddingProps: BlockPadding = useMemo(() => {
     if (nested) {
       // A nested block sits inside a container that owns horizontal spacing
       // (e.g. a table cell's padding), so the root gutter is dropped.
@@ -230,7 +235,7 @@ export function TextBlock(props: TextBlockProps) {
     return {paddingX: 3}
   }, [isFullscreen, renderBlockActions, nested])
 
-  const outerPaddingProps: PaddingProps = useMemo(() => {
+  const outerPaddingProps: BlockPadding = useMemo(() => {
     // List markers are schema-resolved through `listItem`, but spacing follows
     // the raw value so legacy list blocks keep the same document rhythm.
     if (value.listItem) {
@@ -309,13 +314,13 @@ export function TextBlock(props: TextBlockProps) {
   const toolTipContent = useMemo(
     () =>
       (tooltipEnabled && (
-        <TooltipBox>
+        <div {...stylex.props(styles.tooltipBox)}>
           <Markers
             markers={markers}
             renderCustomMarkers={renderCustomMarkers}
             validation={validation}
           />
-        </TooltipBox>
+        </div>
       )) ||
       null,
     [Markers, markers, renderCustomMarkers, tooltipEnabled, validation],
@@ -324,6 +329,7 @@ export function TextBlock(props: TextBlockProps) {
   const blockActionsEnabled = renderBlockActions && !readOnly
 
   const changeIndicatorVisible = isFullscreen && memberItemRef
+  const changeIndicatorItem = memberItem ?? memberItemRef
 
   const setRef = useCallback(
     (elm: HTMLDivElement) => {
@@ -336,41 +342,52 @@ export function TextBlock(props: TextBlockProps) {
   )
 
   return (
-    <Box
-      {...outerPaddingProps}
+    <div
       data-testid="text-block"
       data-fullscreen={isFullscreen}
       ref={setRef}
-      style={debugRender()}
+      {...stylex.props(styles.outer)}
+      style={{...paddingStyle(outerPaddingProps), ...debugRender()}}
     >
-      <TextBlockWrapper data-testid="text-block__wrapper">
+      <div data-testid="text-block__wrapper" {...stylex.props(styles.wrapper)}>
         <FormNodeDivergenceDetail path={path} readOnly={readOnly}>
-          <Flex flexBasis="0%" flexGrow={1} {...innerPaddingProps}>
-            <Box flexBasis="0%" flexGrow={1} style={{anchorName: anchorIdent}}>
+          <div {...stylex.props(styles.innerRow)} style={paddingStyle(innerPaddingProps)}>
+            <div {...stylex.props(styles.grow)} style={{anchorName: anchorIdent}}>
               <Tooltip
                 content={toolTipContent}
                 disabled={!tooltipEnabled}
                 placement="top"
                 portal="editor"
               >
-                <TextRoot
-                  $level={value.level || 1}
+                <div
+                  {...stylex.props(
+                    styles.root,
+                    isDark ? styles.rootScreen : styles.rootMultiply,
+                    hasMarkers && styles.rootMarkers,
+                    hasWarning && styles.rootWarning,
+                    hasError && styles.rootError,
+                  )}
                   data-error={hasError ? '' : undefined}
                   data-list-item={listItem}
+                  data-list-level={value.level || 1}
                   data-markers={hasMarkers ? '' : undefined}
+                  data-pte-text-root=""
                   data-read-only={readOnly}
                   data-testid="text-block__text"
                   data-warning={hasWarning ? '' : undefined}
                   spellCheck={spellCheck}
                 >
+                  <style href="sanity-pte-text-block" precedence="default">
+                    {TEXT_BLOCK_CSS}
+                  </style>
                   {renderBlock && renderBlock(componentProps)}
-                </TextRoot>
+                </div>
               </Tooltip>
-            </Box>
+            </div>
 
             {blockActionsEnabled && (
-              <BlockActionsOuter contentEditable={false} marginRight={3}>
-                <BlockActionsInner>
+              <div contentEditable={false} {...stylex.props(styles.blockActionsOuter)}>
+                <div {...stylex.props(styles.blockActionsInner)}>
                   {focused && (
                     <BlockActions
                       block={value}
@@ -378,31 +395,35 @@ export function TextBlock(props: TextBlockProps) {
                       renderBlockActions={renderBlockActions}
                     />
                   )}
-                </BlockActionsInner>
-              </BlockActionsOuter>
+                </div>
+              </div>
             )}
 
-            {changeIndicatorVisible && (
-              <ChangeIndicatorWrapper
-                // Use current memberItem when available for accurate data, fallback to cached for stability
-                $hasChanges={(memberItem ?? memberItemRef).member.item.changed}
+            {changeIndicatorVisible && changeIndicatorItem && (
+              <div
                 contentEditable={false}
+                {...stylex.props(
+                  styles.changeIndicatorWrapper,
+                  DEBUG && styles.changeIndicatorDebug,
+                  // Use current memberItem when available for accurate data, fallback to cached for stability
+                  !changeIndicatorItem.member.item.changed && styles.changeIndicatorHidden,
+                )}
               >
                 <StyledChangeIndicatorWithProvidedFullPath
                   hasFocus={focused}
-                  isChanged={(memberItem ?? memberItemRef).member.item.changed}
-                  path={(memberItem ?? memberItemRef).member.item.path}
+                  isChanged={changeIndicatorItem.member.item.changed}
+                  path={changeIndicatorItem.member.item.path}
                   withHoverEffect={false}
                 />
-              </ChangeIndicatorWrapper>
+              </div>
             )}
             {(changeHovered || isFocusedDivergence) && (
-              <ReviewChangesHighlightBlock $fullScreen={Boolean(isFullscreen)} />
+              <ReviewChangesHighlightBlock fullScreen={Boolean(isFullscreen)} />
             )}
-          </Flex>
+          </div>
         </FormNodeDivergenceDetail>
-      </TextBlockWrapper>
-    </Box>
+      </div>
+    </div>
   )
 }
 

@@ -1,3 +1,5 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {EditorProvider} from '@portabletext/editor'
 import {sanitySchemaToPortableTextSchema} from '@portabletext/sanity-bridge'
 import {
@@ -8,15 +10,15 @@ import {
   type ObjectSchemaType,
   type PortableTextBlock,
 } from '@sanity/types'
-import {Card, PortalProvider, TextInput, usePortal} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {useMemo, useState} from 'react'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {PortalProvider, StudioCard, usePortal} from '../../../../astryx'
+import {NativeTextField} from '../../../../form/inputs/common/nativeControls'
 import {useSchema} from '../../../../hooks/useSchema'
 import {PortableTextMemberSchemaTypesProvider} from '../contexts/PortableTextMemberSchemaTypes'
-import {ToolbarCard} from '../Editor.styles'
+import {styles as editorStyles} from '../Editor.styles'
 import {type PortableTextInputHotkeys} from '../hooks/useHotKeys'
 import {PopoverEditDialog} from '../object/modals/PopoverModal'
 import {Toolbar} from '../toolbar/Toolbar'
@@ -63,11 +65,11 @@ function Toolbars({schemaType}: {schemaType: ArraySchemaType<PortableTextBlock>}
       <EditorProvider initialConfig={initialConfig}>
         <VStack gap={5}>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label" weight="medium">
               toolbar (wide)
             </Text>
-            <Card border radius={1}>
-              <ToolbarCard shadow={1}>
+            <StudioCard border radius={1}>
+              <StudioCard shadow={1} xstyle={editorStyles.toolbarCard}>
                 <Toolbar
                   collapsible
                   hotkeys={NO_HOTKEYS}
@@ -75,16 +77,16 @@ function Toolbars({schemaType}: {schemaType: ArraySchemaType<PortableTextBlock>}
                   onMemberOpen={noop}
                   onToggleFullscreen={noop}
                 />
-              </ToolbarCard>
-            </Card>
+              </StudioCard>
+            </StudioCard>
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label" weight="medium">
               toolbar collapsed below 400px
             </Text>
             <div style={{maxWidth: 360}}>
-              <Card border radius={1}>
-                <ToolbarCard shadow={1}>
+              <StudioCard border radius={1}>
+                <StudioCard shadow={1} xstyle={editorStyles.toolbarCard}>
                   <Toolbar
                     collapsible
                     hotkeys={NO_HOTKEYS}
@@ -92,8 +94,8 @@ function Toolbars({schemaType}: {schemaType: ArraySchemaType<PortableTextBlock>}
                     onMemberOpen={noop}
                     onToggleFullscreen={noop}
                   />
-                </ToolbarCard>
-              </Card>
+                </StudioCard>
+              </StudioCard>
             </div>
           </VStack>
         </VStack>
@@ -112,11 +114,11 @@ function PopoverModal() {
   return (
     <PortalProvider __unstable_elements={portalElements} element={portal.element}>
       <div ref={setBoundaryElement} style={{minHeight: 320, position: 'relative'}}>
-        <Card border padding={3} radius={2} ref={setReferenceElement} style={{maxWidth: 240}}>
-          <Text size={1} as="div" trim={true}>
+        <StudioCard border padding={3} radius={2} ref={setReferenceElement} style={{maxWidth: 240}}>
+          <Text as="div" color="inherit" hasCapsize type="supporting">
             Image block
           </Text>
-        </Card>
+        </StudioCard>
         {referenceElement && (
           <PopoverEditDialog
             floatingBoundary={boundaryElement}
@@ -127,16 +129,16 @@ function PopoverModal() {
           >
             <VStack gap={4}>
               <VStack gap={2}>
-                <Text size={1} weight="medium" as="div" trim={true}>
+                <Text as="div" color="inherit" hasCapsize type="label" weight="medium">
                   Alternative text
                 </Text>
-                <TextInput defaultValue="A mountain lake at dawn" />
+                <NativeTextField defaultValue="A mountain lake at dawn" />
               </VStack>
               <VStack gap={2}>
-                <Text size={1} weight="medium" as="div" trim={true}>
+                <Text as="div" color="inherit" hasCapsize type="label" weight="medium">
                   Caption
                 </Text>
-                <TextInput defaultValue="" />
+                <NativeTextField defaultValue="" />
               </VStack>
             </VStack>
           </PopoverEditDialog>
@@ -152,17 +154,17 @@ function EditorChrome() {
   const schemaType = documentType.fields[0].type as ArraySchemaType<PortableTextBlock>
 
   return (
-    <Card padding={4} style={{maxWidth: 640}}>
+    <StudioCard padding={4} style={{maxWidth: 640}}>
       <VStack gap={5}>
         <Toolbars schemaType={schemaType} />
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="secondary" hasCapsize type="label" weight="medium">
             popover edit dialog
           </Text>
           <PopoverModal />
         </VStack>
       </VStack>
-    </Card>
+    </StudioCard>
   )
 }
 

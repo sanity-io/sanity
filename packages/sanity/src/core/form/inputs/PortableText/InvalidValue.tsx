@@ -1,13 +1,13 @@
+import {CodeBlock} from '@astryxdesign/core/CodeBlock'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type InvalidValueResolution} from '@portabletext/editor'
+import {media, primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button,
-  Card,
-} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback} from 'react'
-import {Code, Text, Box, Flex, Grid, VStack} from 'ui5'
 
+import {Button} from '../../../../ui-components/button/Button'
+import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
 import {
@@ -15,6 +15,28 @@ import {
   PortableTextInvalidValueResolve,
 } from '../../__telemetry__/form.telemetry'
 import {Alert} from '../../components/Alert'
+
+const styles = stylex.create({
+  suffix: {
+    display: 'flex',
+    flexDirection: 'column',
+    padding: primitives['--sanity-space-2'],
+  },
+  buttons: {
+    display: 'grid',
+    gap: primitives['--sanity-space-1'],
+    gridTemplateColumns: {
+      default: 'repeat(1, minmax(0, 1fr))',
+      [media.media0]: 'repeat(2, minmax(0, 1fr))',
+    },
+  },
+  disclaimer: {
+    padding: primitives['--sanity-space-3'],
+  },
+  codeBlock: {
+    minWidth: 0,
+  },
+})
 
 interface InvalidValueProps {
   onChange: (...args: any[]) => any
@@ -50,54 +72,48 @@ export function InvalidValue(props: InvalidValueProps) {
     <Alert
       title={<>{t('inputs.portable-text.invalid-value.title')}</>}
       suffix={
-        <Flex padding={2} flexDirection="column">
+        <div {...stylex.props(styles.suffix)}>
           {resolution.action && (
-            <Grid
-              gridTemplateColumns={['repeat(1, minmax(0, 1fr))', 'repeat(2, minmax(0, 1fr))']}
-              gap={1}
-            >
+            <div {...stylex.props(styles.buttons)}>
               <Button
                 mode="ghost"
                 onClick={handleOnIgnore}
                 text={t('inputs.portable-text.invalid-value.ignore-button.text')}
               />
-              {/* @todo: use plain string */}
               {!readOnly && (
                 <Button
                   onClick={handleAction}
-                  text={
-                    <Translate
-                      t={t}
-                      i18nKey={resolution.i18n.action}
-                      values={resolution.i18n.values}
-                    />
-                  }
+                  text={t(resolution.i18n.action, resolution.i18n.values ?? {})}
                   tone="caution"
                 />
               )}
-            </Grid>
+            </div>
           )}
 
-          <Box padding={3}>
+          <div {...stylex.props(styles.disclaimer)}>
             {resolution.action && (
-              <Text as="p" muted size={1} trim={true} tone="caution">
+              <TextWithTone muted size={1} tone="caution">
                 {t('inputs.portable-text.invalid-value.action-disclaimer')}
-              </Text>
+              </TextWithTone>
             )}
-          </Box>
-        </Flex>
+          </div>
+        </div>
       }
     >
       <VStack gap={3}>
-        <Text as="p" muted size={1} trim={true} tone="caution">
+        <TextWithTone muted size={1} tone="caution">
           <Translate t={t} i18nKey={resolution.i18n.description} values={resolution.i18n.values} />
-        </Text>
+        </TextWithTone>
 
-        <Card border overflow="auto" padding={2} tone="inherit">
-          <Code language="json" trim>
-            {JSON.stringify(resolution.item, null, 2)}
-          </Code>
-        </Card>
+        <CodeBlock
+          code={JSON.stringify(resolution.item, null, 2)}
+          hasCopyButton={false}
+          hasLanguageLabel={false}
+          language="json"
+          size="sm"
+          width="100%"
+          xstyle={styles.codeBlock}
+        />
       </VStack>
     </Alert>
   )

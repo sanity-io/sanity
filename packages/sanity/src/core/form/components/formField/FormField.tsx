@@ -24,6 +24,12 @@ const styles = stylex.create({
     flexDirection: 'column',
     gap: primitives['--sanity-space-2'],
   },
+  // A flex item with `min-width: auto` takes its content's minimum width, which a wide editor
+  // toolbar makes wider than the field
+  content: {
+    minHeight: 0,
+    minWidth: 0,
+  },
 })
 
 /** @internal */
@@ -143,7 +149,7 @@ export const FormField = memo(function FormField(
               }
             />
           )}
-          <div>{children}</div>
+          <div {...stylex.props(styles.content)}>{children}</div>
         </div>
       </FormRow>
     </FormNodeDivergenceDetail>

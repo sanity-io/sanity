@@ -1,10 +1,11 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type PortableTextBlock} from '@sanity/types'
-import {Card, PortalProvider, usePortal} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {type ReactNode, useMemo} from 'react'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {PortalProvider, StudioCard, usePortal} from '../../../../../astryx'
 import {BlockObjectActionsMenu} from '../BlockObjectActionsMenu'
 
 const IMAGE_BLOCK: PortableTextBlock = {_type: 'image', _key: 'img1'}
@@ -16,11 +17,11 @@ const REFERENCE_BLOCK: PortableTextBlock = {
 
 function Preview({label}: {label: string}) {
   return (
-    <Card border padding={3} radius={2}>
-      <Text size={1} as="div" trim={true}>
+    <StudioCard border padding={3} radius={2}>
+      <Text as="div" color="inherit" hasCapsize type="supporting">
         {label}
       </Text>
-    </Card>
+    </StudioCard>
   )
 }
 
@@ -46,10 +47,10 @@ export function BlockObjectActionsMenuStory() {
   return (
     <TestWrapper schemaTypes={[]}>
       <DefaultPortal>
-        <Card padding={4} style={{maxWidth: 360}}>
+        <StudioCard padding={4} style={{maxWidth: 360}}>
           <VStack gap={5}>
             <VStack gap={2}>
-              <Text muted size={1} weight="medium" as="div" trim={true}>
+              <Text as="div" color="secondary" hasCapsize type="label" weight="medium">
                 default
               </Text>
               <BlockObjectActionsMenu
@@ -62,7 +63,7 @@ export function BlockObjectActionsMenuStory() {
               </BlockObjectActionsMenu>
             </VStack>
             <VStack gap={2}>
-              <Text muted size={1} weight="medium" as="div" trim={true}>
+              <Text as="div" color="secondary" hasCapsize type="label" weight="medium">
                 read only
               </Text>
               <BlockObjectActionsMenu
@@ -76,7 +77,7 @@ export function BlockObjectActionsMenuStory() {
               </BlockObjectActionsMenu>
             </VStack>
             <VStack gap={2}>
-              <Text muted size={1} weight="medium" as="div" trim={true}>
+              <Text as="div" color="secondary" hasCapsize type="label" weight="medium">
                 reference
               </Text>
               <BlockObjectActionsMenu
@@ -89,7 +90,7 @@ export function BlockObjectActionsMenuStory() {
               </BlockObjectActionsMenu>
             </VStack>
           </VStack>
-        </Card>
+        </StudioCard>
       </DefaultPortal>
     </TestWrapper>
   )
@@ -103,11 +104,11 @@ export function BlockObjectActionsMenuOpenStory() {
   return (
     <TestWrapper schemaTypes={[]}>
       <DefaultPortal>
-        <Card padding={4} style={{minHeight: 240, maxWidth: 360}}>
+        <StudioCard padding={4} style={{minHeight: 240, maxWidth: 360}}>
           <BlockObjectActionsMenu focused onOpen={noop} onRemove={noop} value={IMAGE_BLOCK}>
             <Preview label="Image" />
           </BlockObjectActionsMenu>
-        </Card>
+        </StudioCard>
       </DefaultPortal>
     </TestWrapper>
   )

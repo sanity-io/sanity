@@ -1,7 +1,10 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
 import {PortableTextEditor, usePortableTextEditor} from '@portabletext/editor'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {EditIcon} from '@sanity/icons/Edit'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {useBoundaryElement, useGlobalKeyDown, useTheme} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {
   type ReactNode,
   type RefObject,
@@ -11,13 +14,24 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Text, Flex, Box} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Popover, type PopoverProps} from '../../../../../ui-components/popover/Popover'
+import {useBoundaryElement, useGlobalKeyDown} from '../../../../astryx'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useSelectedAnnotations} from '../contexts/SelectedAnnotationsContext'
 import {usePortableTextMemberItems} from '../hooks/usePortableTextMembers'
+
+const styles = stylex.create({
+  content: {
+    padding: primitives['--sanity-space-1'],
+  },
+  title: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    padding: primitives['--sanity-space-2'],
+  },
+})
 
 const POPOVER_FALLBACK_PLACEMENTS: PopoverProps['fallbackPlacements'] = ['top', 'bottom']
 
@@ -43,12 +57,9 @@ export function CombinedAnnotationPopover(props: CombinedAnnotationPopoverProps)
   const [cursorRect, setCursorRect] = useState<DOMRect | null>(null)
   const [popoverOpen, setPopoverOpen] = useState<boolean>(false)
   const rangeRef = useRef<Range | null>(null)
-  const {sanity} = useTheme()
   const {t} = useTranslation()
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   const editor = usePortableTextEditor()
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const popoverScheme = sanity.color.dark ? 'light' : 'dark'
   const buttonRefs = useRef<Map<string, HTMLButtonElement>>(new Map())
 
   // Virtual element for Popper.js positioning
@@ -192,14 +203,14 @@ export function CombinedAnnotationPopover(props: CombinedAnnotationPopoverProps)
       floatingBoundary={floatingBoundary}
       constrainSize
       content={
-        <Box padding={1} data-testid="annotation-toolbar-popover">
+        <div data-testid="annotation-toolbar-popover" {...stylex.props(styles.content)}>
           {annotations.map((annotation, index) => (
-            <Flex key={annotation.key} gap={1} alignItems="center">
-              <Box padding={2} flexBasis="0%" flexGrow={1}>
-                <Text weight="medium" size={1} as="div" trim={true}>
+            <HStack key={annotation.key} gap={1} align="center">
+              <div {...stylex.props(styles.title)}>
+                <Text as="div" color="inherit" hasCapsize type="label" weight="medium">
                   {annotation.title}
                 </Text>
-              </Box>
+              </div>
               <Button
                 aria-label={t('inputs.portable-text.action.edit-annotation-aria-label')}
                 data-testid={
@@ -235,9 +246,9 @@ export function CombinedAnnotationPopover(props: CombinedAnnotationPopoverProps)
                 tone="critical"
                 tooltipProps={null}
               />
-            </Flex>
+            </HStack>
           ))}
-        </Box>
+        </div>
       }
       fallbackPlacements={POPOVER_FALLBACK_PLACEMENTS}
       placement="top"
@@ -245,7 +256,6 @@ export function CombinedAnnotationPopover(props: CombinedAnnotationPopoverProps)
       preventOverflow
       referenceBoundary={referenceBoundary}
       referenceElement={cursorElement}
-      scheme={popoverScheme}
     />
   )
 }

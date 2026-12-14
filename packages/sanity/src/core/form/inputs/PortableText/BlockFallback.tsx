@@ -1,8 +1,33 @@
-import {Card, Skeleton, TextSkeleton} from '@sanity/ui'
-import {Box, Flex, type PaddingProps} from 'ui5'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Skeleton} from '@astryxdesign/core/Skeleton'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 
+import {StudioCard} from '../../../astryx'
 import {PREVIEW_SIZES} from '../../../components/previews/constants'
 import {TEXT_STYLE_PADDING} from './text/constants'
+import {type BlockPadding, paddingStyle} from './text/spacing'
+
+const styles = stylex.create({
+  row: {
+    minHeight: 0,
+    minWidth: 0,
+    display: 'flex',
+    marginBlock: primitives['--sanity-space-3'],
+    paddingBottom: primitives['--sanity-space-1'],
+  },
+  grow: {
+    minHeight: 0,
+    minWidth: 0,
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+})
+
+// The skeleton lines are as tall as the cap height of the text they stand in for: text size 2 has a
+// line height of 23 and an ascender and descender of 6, text size 1 one of 19, 5 and 5
+const TEXT_SIZE_2_CAP_HEIGHT = 11
+const TEXT_SIZE_1_CAP_HEIGHT = 9
 
 interface BlockFallbackProps {
   hasBlockActions: boolean
@@ -12,7 +37,7 @@ interface BlockFallbackProps {
 }
 
 /** The horizontal gutter `TextBlock` and `BlockObject` give a top-level block. */
-function gutter({hasBlockActions, isFullscreen, nested}: BlockFallbackProps): PaddingProps {
+function gutter({hasBlockActions, isFullscreen, nested}: BlockFallbackProps): BlockPadding {
   if (nested) return {paddingX: 0}
   if (isFullscreen) return hasBlockActions ? {paddingLeft: 5, paddingRight: 2} : {paddingX: 5}
   return hasBlockActions ? {paddingLeft: 3, paddingRight: 2} : {paddingX: 3}
@@ -26,16 +51,20 @@ export function TextBlockFallback(
   props: BlockFallbackProps & {listItem?: string; style?: string},
 ): React.JSX.Element {
   const {listItem, style, ...gutterProps} = props
-  const outerPadding: PaddingProps = listItem
+  const outerPadding: BlockPadding = listItem
     ? {paddingY: 2}
     : TEXT_STYLE_PADDING[style || 'normal'] || {paddingY: 2}
 
   return (
-    <Box {...outerPadding} contentEditable={false} data-testid="text-block-fallback">
-      <Box {...gutter(gutterProps)}>
-        <TextSkeleton animated radius={1} size={2} style={{width: '60%'}} />
-      </Box>
-    </Box>
+    <div
+      contentEditable={false}
+      data-testid="text-block-fallback"
+      style={paddingStyle(outerPadding)}
+    >
+      <div style={paddingStyle(gutter(gutterProps))}>
+        <Skeleton height={TEXT_SIZE_2_CAP_HEIGHT} radius={1} width="60%" />
+      </div>
+    </div>
   )
 }
 
@@ -45,17 +74,21 @@ export function TextBlockFallback(
  */
 export function BlockObjectFallback(props: BlockFallbackProps): React.JSX.Element {
   return (
-    <Box contentEditable={false} data-testid="block-object-fallback">
-      <Flex marginY={3} paddingBottom={1}>
-        <Box flexBasis="0%" flexGrow={1} {...gutter(props)}>
-          <Card border padding={1} radius={1}>
-            <Flex alignItems="center" gap={2} padding={2}>
-              <Skeleton animated radius={1} style={PREVIEW_SIZES.block.media} />
-              <TextSkeleton animated radius={1} size={1} style={{width: 160}} />
-            </Flex>
-          </Card>
-        </Box>
-      </Flex>
-    </Box>
+    <div contentEditable={false} data-testid="block-object-fallback">
+      <div {...stylex.props(styles.row)}>
+        <div {...stylex.props(styles.grow)} style={paddingStyle(gutter(props))}>
+          <StudioCard border padding={1} radius={1}>
+            <HStack align="center" gap={2} padding={2}>
+              <Skeleton
+                height={PREVIEW_SIZES.block.media.height}
+                radius={1}
+                width={PREVIEW_SIZES.block.media.width}
+              />
+              <Skeleton height={TEXT_SIZE_1_CAP_HEIGHT} radius={1} width={160} />
+            </HStack>
+          </StudioCard>
+        </div>
+      </div>
+    </div>
   )
 }
