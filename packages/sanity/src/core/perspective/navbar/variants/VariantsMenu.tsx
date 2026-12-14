@@ -2,14 +2,13 @@ import {AddIcon} from '@sanity/icons/Add'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {SearchIcon} from '@sanity/icons/Search'
 import {TextInput} from '@sanity/ui'
-// oxlint-disable-next-line no-restricted-imports -- audience rows lay out their own content, which the ui-components MenuItem does not take
-import {MenuItem as UIMenuItem} from '@sanity/ui/menu'
 import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, Suspense, use, useCallback, useMemo, useState, type JSX} from 'react'
 import {VariantsModePromiseContext} from 'sanity/_singletons'
 import {useIntentLink} from 'sanity/router'
 import {Text, Flex, Box, Icon} from 'ui5'
 
+import {MenuItem as KitMenuItem} from '../../../../kit'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowStyles} from '../../../../ui-components/menuButton/menuOverflow.styles'
@@ -97,7 +96,7 @@ function VariantMenuItem(props: {
   const title = getVariantTitle(variant)
 
   const menuItem = (
-    <UIMenuItem
+    <KitMenuItem
       {...detailLinkMenuItemProps}
       aria-checked={isSelected}
       data-testid={`variant-${variantId}`}
@@ -122,7 +121,7 @@ function VariantMenuItem(props: {
           }
         />,
       )}
-    </UIMenuItem>
+    </KitMenuItem>
   )
 
   return (
@@ -344,7 +343,7 @@ export function VariantsMenu({
                 >
                   {filteredVariants.map((variant) =>
                     isDefaultVariant(variant) ? (
-                      <UIMenuItem
+                      <KitMenuItem
                         aria-checked={isDefaultSelected}
                         data-testid="variant-default"
                         key={variant._id}
@@ -359,7 +358,7 @@ export function VariantsMenu({
                           mark={<VariantMark size="row" style={{marginInline: '-0.375rem'}} />}
                           title={variant.title}
                         />
-                      </UIMenuItem>
+                      </KitMenuItem>
                     ) : (
                       <VariantMenuItem
                         key={variant._id}

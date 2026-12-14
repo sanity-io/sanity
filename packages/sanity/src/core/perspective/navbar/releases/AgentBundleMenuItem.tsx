@@ -1,10 +1,9 @@
 import {SparkleIcon} from '@sanity/icons/Sparkle'
-// oxlint-disable-next-line no-restricted-imports -- MenuItem with custom children not supported by ui-components
-import {MenuItem} from '@sanity/ui/menu'
 import * as stylex from '@stylexjs/stylex'
 import {memo, useCallback} from 'react'
 import {Text, Box, Flex, Icon} from 'ui5'
 
+import {MenuItem} from '../../../../kit'
 import {MenuLeadingColumn} from '../../../../ui-components/menuLeadingColumn/MenuLeadingColumn'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type AgentBundle} from '../../../store/agent/createAgentBundlesStore'

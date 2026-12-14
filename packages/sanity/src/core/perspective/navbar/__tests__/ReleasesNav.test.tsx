@@ -353,7 +353,7 @@ describe('ReleasesNav', () => {
       it('should show the intended release date for intended schedule releases', async () => {
         const scheduledMenuItem = within(screen.getByTestId('release-menu'))
           .getByText('active Scheduled 2')
-          .closest('button')!
+          .closest('[role="menuitem"]')!
 
         within(scheduledMenuItem).getByText(/\b\d{1,2}\/\d{1,2}\/\d{4}\b/)
         within(scheduledMenuItem).getByTestId('release-avatar-suggest')
@@ -362,7 +362,7 @@ describe('ReleasesNav', () => {
       it('should show the actual release date for a scheduled release', async () => {
         const scheduledMenuItem = within(screen.getByTestId('release-menu'))
           .getByText('scheduled Release')
-          .closest('button')!
+          .closest('[role="menuitem"]')!
 
         within(scheduledMenuItem).getByText(/\b\d{1,2}\/\d{1,2}\/\d{4}\b/)
         within(scheduledMenuItem).getByTestId('release-lock-icon')
@@ -372,7 +372,7 @@ describe('ReleasesNav', () => {
       it('should show the error icon if the release is active and has an error', () => {
         const releaseMenu = screen.getByTestId('release-menu')
         const releaseTitle = within(releaseMenu).getByText('active asap Error Release')
-        const releaseButton = releaseTitle?.closest('button')
+        const releaseButton = releaseTitle?.closest('[role="menuitem"]')
 
         expect(releaseButton).toBeTruthy()
         within(releaseButton!).getByTestId('release-error-icon')
@@ -418,6 +418,11 @@ describe('ReleasesNav', () => {
 
           // select a release that has some other nested layer releases
           await userEvent.click(screen.getByText('active Scheduled 2'))
+
+          // Choosing a release closes the menu, and a closed menu unmounts: open it again to
+          // work with the layers
+          await userEvent.click(screen.getByTestId('global-perspective-menu-button'))
+          await screen.findByTestId('release-menu')
         }
 
         it('should set a given perspective from the menu', async () => {
@@ -431,7 +436,7 @@ describe('ReleasesNav', () => {
 
           const deepLayerRelease = within(screen.getByTestId('release-menu'))
             .getByText('active Release')
-            .closest('button')!
+            .closest('[role="menuitem"]')!
 
           // toggle to hide
           await userEvent.click(within(deepLayerRelease).getByTestId('release-toggle-visibility'))
@@ -451,7 +456,7 @@ describe('ReleasesNav', () => {
 
           const publishedRelease = within(screen.getByTestId('release-menu'))
             .getByText('Published')
-            .closest('button')!
+            .closest('[role="menuitem"]')!
 
           expect(
             within(publishedRelease).queryByTestId('release-toggle-visibility'),
@@ -463,7 +468,7 @@ describe('ReleasesNav', () => {
 
           const drafts = within(screen.getByTestId('release-menu'))
             .getByText('Drafts')
-            .closest('button')!
+            .closest('[role="menuitem"]')!
 
           expect(within(drafts).getByTestId('release-toggle-visibility')).toBeInTheDocument()
           // toggle to hide
@@ -483,7 +488,7 @@ describe('ReleasesNav', () => {
 
           const currentRelease = within(screen.getByTestId('release-menu'))
             .getByText('active Scheduled 2')
-            .closest('button')!
+            .closest('[role="menuitem"]')!
 
           expect(
             within(currentRelease).queryByTestId('release-toggle-visibility'),
@@ -495,7 +500,7 @@ describe('ReleasesNav', () => {
 
           const unNestedRelease = within(screen.getByTestId('release-menu'))
             .getByText('undecided Release')
-            .closest('button')!
+            .closest('[role="menuitem"]')!
 
           expect(
             within(unNestedRelease).queryByTestId('release-toggle-visibility'),
@@ -507,7 +512,7 @@ describe('ReleasesNav', () => {
 
           const scheduledReleaseMenuItem = within(screen.getByTestId('release-menu'))
             .getByText('scheduled Release')
-            .closest('button')!
+            .closest('[role="menuitem"]')!
 
           expect(
             within(scheduledReleaseMenuItem).queryByTestId('release-toggle-visibility'),
@@ -524,7 +529,7 @@ describe('ReleasesNav', () => {
 
         const activeReleaseMenuItem = within(screen.getByTestId('release-menu'))
           .getByText('active Release')
-          .closest('button')!
+          .closest('[role="menuitem"]')!
 
         const indicatorIcon = within(activeReleaseMenuItem).getByTestId('release-indicator-icon')
         expect(indicatorIcon).toHaveStyle({opacity: '0'})

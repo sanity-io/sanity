@@ -265,6 +265,20 @@ describe('MenuDivider', () => {
   })
 })
 
+describe('MenuItem role', () => {
+  it('keeps a role the caller gives it', () => {
+    render(
+      <Menu>
+        <MenuItem aria-checked role="menuitemradio" text="Choice" />
+      </Menu>,
+    )
+    expect(screen.getByRole('menuitemradio', {hidden: true, name: 'Choice'})).toHaveAttribute(
+      'aria-checked',
+      'true',
+    )
+  })
+})
+
 describe('MenuItem children', () => {
   it('renders its children after the icon and text row', () => {
     render(
