@@ -196,6 +196,7 @@ export const AssetThumb = memo(function AssetThumb(props: AssetProps) {
         tabIndex={0}
         data-id={_id}
         mode="ghost"
+        onClick={onClick}
         // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
         onKeyPress={onKeyPress}
         padding={0}
@@ -207,7 +208,6 @@ export const AssetThumb = memo(function AssetThumb(props: AssetProps) {
             xstyle={styles.image}
             alt={originalFilename}
             src={imageUrl}
-            onClick={onClick}
             data-id={_id}
             referrerPolicy="strict-origin-when-cross-origin"
           />

@@ -1,7 +1,8 @@
 import {type Asset} from '@sanity/types'
 import {render, screen} from '@testing-library/react'
+import {userEvent} from '@testing-library/user-event'
 import noop from 'lodash-es/noop.js'
-import {describe, expect, test} from 'vitest'
+import {describe, expect, test, vi} from 'vitest'
 
 import {createMockSanityClient} from '../../../../../../../test/mocks/mockSanityClient'
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
@@ -60,5 +61,38 @@ describe('AssetThumb', () => {
 
     const img = screen.getByAltText('test.png')
     expect(img.getAttribute('referrerpolicy')).toBe('strict-origin-when-cross-origin')
+  })
+
+  test('calls onClick with data-id when the thumbnail button is clicked', async () => {
+    const client = createMockSanityClient()
+    const TestProvider = await createTestProvider({
+      client: client as any,
+      config: defineConfig({projectId: 'mock-project-id', dataset: 'test'}),
+    })
+
+    let clickedId: string | null = null
+    const handleClick = vi.fn((event: React.MouseEvent) => {
+      clickedId = event.currentTarget.getAttribute('data-id')
+    })
+
+    render(
+      <TestProvider>
+        <AssetThumb
+          asset={mockAsset}
+          isSelected={false}
+          onClick={handleClick}
+          onKeyPress={noop}
+          onDeleteFinished={noop}
+        />
+      </TestProvider>,
+    )
+
+    const img = screen.getByAltText('test.png')
+    const button = img.closest('button')
+    expect(button).not.toBeNull()
+
+    await userEvent.click(button!)
+    expect(handleClick).toHaveBeenCalledTimes(1)
+    expect(clickedId).toBe(mockAsset._id)
   })
 })
