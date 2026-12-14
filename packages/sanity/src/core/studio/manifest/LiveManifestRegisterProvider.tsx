@@ -1,4 +1,3 @@
-import {useRootTheme} from '@sanity/ui'
 import {createDebug} from 'obug'
 import {useEffect} from 'react'
 
@@ -20,7 +19,6 @@ const loadRegisterStudioManifest = () => import('./registerLiveStudioManifest.la
 export function LiveManifestRegisterProvider() {
   const workspaces = useWorkspaces()
   const {userApplication} = useLiveUserApplication()
-  const {theme} = useRootTheme()
 
   useEffect(() => {
     if (!userApplication || workspaces.length === 0) return undefined
@@ -31,7 +29,7 @@ export function LiveManifestRegisterProvider() {
     loadRegisterStudioManifest()
       .then(({default: registerStudioManifest}) => {
         if (controller.signal.aborted) return undefined
-        return registerStudioManifest(userApplication, workspaces, theme, controller.signal)
+        return registerStudioManifest(userApplication, workspaces, controller.signal)
       })
       .catch((error) => {
         if (error?.name === 'AbortError') return
@@ -39,7 +37,7 @@ export function LiveManifestRegisterProvider() {
       })
 
     return () => controller.abort()
-  }, [userApplication, workspaces, theme])
+  }, [userApplication, workspaces])
 
   return null
 }

@@ -2,7 +2,6 @@ import {DesktopIcon} from '@sanity/icons/Desktop'
 import {MoonIcon} from '@sanity/icons/Moon'
 import {SunIcon} from '@sanity/icons/Sun'
 import {type MessageBusConnection} from '@sanity/sdk/dashboard'
-import {studioTheme, type ThemeColorSchemeKey, ThemeProvider} from '@sanity/ui'
 import {
   type ComponentType,
   type ReactNode,
@@ -239,15 +238,8 @@ function ColorSchemeStateProvider({
     <ColorSchemeSetValueContext.Provider value={setScheme}>
       <ColorSchemeValueContext.Provider value={scheme}>
         <ColorSchemeSystemValueContext.Provider value={state.systemScheme}>
-          {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
-          <ThemeProvider scheme={resolveScheme(scheme, state.systemScheme)} theme={studioTheme}>
-            {/* Note: this is a fallback ThemeProvider that is for any components */}
-            {/* that may render before the StudioThemeProvider renders. this is */}
-            {/* required because the StudioThemeProvider has a dependence on the */}
-            {/* active workspace provided via the ActiveWorkspaceMatcher */}
-            {children}
-            {state.transitioning && <ColorSchemeTransitionMarker />}
-          </ThemeProvider>
+          {children}
+          {state.transitioning && <ColorSchemeTransitionMarker />}
         </ColorSchemeSystemValueContext.Provider>
       </ColorSchemeValueContext.Provider>
     </ColorSchemeSetValueContext.Provider>
@@ -273,8 +265,7 @@ export function useColorSchemeInternalValue(): StudioThemeColorSchemeKey {
 }
 
 /** @alpha */
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-export function useColorSchemeValue(): ThemeColorSchemeKey {
+export function useColorSchemeValue(): 'light' | 'dark' {
   const scheme = useColorSchemeInternalValue()
   if (scheme !== 'system') return scheme
   const systemScheme = use(ColorSchemeSystemValueContext)

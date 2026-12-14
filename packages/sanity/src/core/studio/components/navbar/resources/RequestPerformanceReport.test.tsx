@@ -1,5 +1,3 @@
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {render, screen} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {describe, expect, it, vi} from 'vitest'
@@ -13,23 +11,21 @@ import {RequestPerformanceReport} from './RequestPerformanceReport'
 describe('RequestPerformanceReport', () => {
   it('renders an empty state for a target without observed requests', () => {
     render(
-      <ThemeProvider theme={buildTheme()}>
-        <RequestPerformanceReport
-          history={{
-            dataset: 'production',
-            entries: [],
-            maxEntries: 500,
-            projectId: 'test-project',
-            sessionSummary: {
-              buckets: [],
-              startedAt: '2026-08-21T11:00:00.000Z',
-              totalRequests: 0,
-            },
+      <RequestPerformanceReport
+        history={{
+          dataset: 'production',
+          entries: [],
+          maxEntries: 500,
+          projectId: 'test-project',
+          sessionSummary: {
+            buckets: [],
+            startedAt: '2026-08-21T11:00:00.000Z',
             totalRequests: 0,
-            truncated: false,
-          }}
-        />
-      </ThemeProvider>,
+          },
+          totalRequests: 0,
+          truncated: false,
+        }}
+      />,
     )
 
     expect(
@@ -42,42 +38,40 @@ describe('RequestPerformanceReport', () => {
 
   it('does not present aborted requests as errors or include them in bucket summaries', () => {
     render(
-      <ThemeProvider theme={buildTheme()}>
-        <RequestPerformanceReport
-          history={{
-            dataset: 'production',
-            entries: [
-              {
-                apiVersion: 'v1',
-                bucket: 'query',
-                dataset: 'production',
-                durationMs: 20,
-                projectId: 'test-project',
-                startedAt: '2026-08-21T12:00:00.000Z',
-                status: 'success',
-              },
-              {
-                apiVersion: 'v1',
-                bucket: 'doc',
-                dataset: 'production',
-                durationMs: 10,
-                projectId: 'test-project',
-                startedAt: '2026-08-21T12:00:01.000Z',
-                status: 'aborted',
-              },
-            ],
-            maxEntries: 500,
-            projectId: 'test-project',
-            sessionSummary: {
-              buckets: [{bucket: 'query', count: 1, maxMs: 20, medianMs: 20, p95Ms: 20}],
-              startedAt: '2026-08-21T11:00:00.000Z',
-              totalRequests: 2,
+      <RequestPerformanceReport
+        history={{
+          dataset: 'production',
+          entries: [
+            {
+              apiVersion: 'v1',
+              bucket: 'query',
+              dataset: 'production',
+              durationMs: 20,
+              projectId: 'test-project',
+              startedAt: '2026-08-21T12:00:00.000Z',
+              status: 'success',
             },
+            {
+              apiVersion: 'v1',
+              bucket: 'doc',
+              dataset: 'production',
+              durationMs: 10,
+              projectId: 'test-project',
+              startedAt: '2026-08-21T12:00:01.000Z',
+              status: 'aborted',
+            },
+          ],
+          maxEntries: 500,
+          projectId: 'test-project',
+          sessionSummary: {
+            buckets: [{bucket: 'query', count: 1, maxMs: 20, medianMs: 20, p95Ms: 20}],
+            startedAt: '2026-08-21T11:00:00.000Z',
             totalRequests: 2,
-            truncated: false,
-          }}
-        />
-      </ThemeProvider>,
+          },
+          totalRequests: 2,
+          truncated: false,
+        }}
+      />,
     )
 
     const points = screen.getAllByTestId('diagnostics-request-history-point')
@@ -261,22 +255,20 @@ function renderReport(
   const sessionSummary = options.sessionSummary ?? summarizeSession(sessionEntries)
 
   return render(
-    <ThemeProvider theme={buildTheme()}>
-      <RequestPerformanceReport
-        diagnosticsCompletedAt={options.diagnosticsCompletedAt}
-        diagnosticsStartedAt={options.diagnosticsStartedAt}
-        history={{
-          dataset: 'production',
-          entries,
-          maxEntries: 500,
-          projectId: 'test-project',
-          sessionSummary,
-          totalRequests: entries.length,
-          truncated: false,
-        }}
-        useUtc={options.useUtc}
-      />
-    </ThemeProvider>,
+    <RequestPerformanceReport
+      diagnosticsCompletedAt={options.diagnosticsCompletedAt}
+      diagnosticsStartedAt={options.diagnosticsStartedAt}
+      history={{
+        dataset: 'production',
+        entries,
+        maxEntries: 500,
+        projectId: 'test-project',
+        sessionSummary,
+        totalRequests: entries.length,
+        truncated: false,
+      }}
+      useUtc={options.useUtc}
+    />,
   )
 }
 

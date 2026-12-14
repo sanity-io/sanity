@@ -1,12 +1,9 @@
-import {Card, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
+import {Card} from '@sanity/ui'
 import {beforeAll, describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 
 import {RatioBox} from '../../../common/RatioBox'
 import {HotspotImage} from '../HotspotImage'
-
-const theme = buildTheme()
 
 // The layout is driven entirely by the styles `calculateStyles` computes, so the
 // intrinsic size of the image is irrelevant here.
@@ -28,21 +25,19 @@ beforeAll(() => {
 
 function renderPreview(aspectRatio: number, srcAspectRatio: number) {
   return render(
-    <ThemeProvider theme={theme}>
-      <div style={{width: 147}}>
-        <RatioBox $ratio={aspectRatio}>
-          <Card __unstable_checkered border>
-            <HotspotImage
-              aspectRatio={aspectRatio}
-              src={SRC}
-              srcAspectRatio={srcAspectRatio}
-              hotspot={HOTSPOT}
-              crop={CROP}
-            />
-          </Card>
-        </RatioBox>
-      </div>
-    </ThemeProvider>,
+    <div style={{width: 147}}>
+      <RatioBox $ratio={aspectRatio}>
+        <Card __unstable_checkered border>
+          <HotspotImage
+            aspectRatio={aspectRatio}
+            src={SRC}
+            srcAspectRatio={srcAspectRatio}
+            hotspot={HOTSPOT}
+            crop={CROP}
+          />
+        </Card>
+      </RatioBox>
+    </div>,
   )
 }
 

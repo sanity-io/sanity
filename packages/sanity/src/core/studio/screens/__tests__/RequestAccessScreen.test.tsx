@@ -1,6 +1,4 @@
 import {type SanityClient} from '@sanity/client'
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {Subject} from 'rxjs'
@@ -28,7 +26,6 @@ function makeClient(projectId: string, stateResponse: unknown = {state: 'eligibl
   return client as unknown as SanityClient
 }
 
-const theme = buildTheme()
 const currentUser = {
   name: 'Test User',
   email: 'test@example.com',
@@ -43,11 +40,7 @@ const currentUser = {
 async function renderScreen() {
   // oxlint-disable-next-line testing-library/no-unnecessary-act -- see doc comment
   await act(async () => {
-    render(
-      <ThemeProvider theme={theme}>
-        <RequestAccessScreen />
-      </ThemeProvider>,
-    )
+    render(<RequestAccessScreen />)
   })
 }
 

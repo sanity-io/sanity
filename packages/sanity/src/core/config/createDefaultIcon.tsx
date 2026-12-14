@@ -1,7 +1,6 @@
 import {COLOR_HUES, hues} from '@sanity/color'
 import {darken, hasBadContrast, lighten, readableColor} from 'color2k'
 import {useState} from 'react'
-import {useTheme} from 'styled-components'
 
 function pseudoRandomNumber(seed: string) {
   const hashCode = seed
@@ -12,15 +11,14 @@ function pseudoRandomNumber(seed: string) {
 
 const possibleTints = ['300', '400', '500', '600', '700'] as const
 
-function DefaultIcon({title, subtitle}: {title: string; subtitle: string}): React.JSX.Element {
-  const theme = useTheme()
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const fontFamily = theme.sanity.fonts.text.family
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const fontWeight = theme.sanity.fonts.text.weights.medium
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const fontSize = `${theme.sanity.fonts.text.sizes[1].fontSize}px`
+// The icon is also rendered to static markup that leaves the Studio (the live manifest), where no
+// stylesheet defines the theme's custom properties, so the text style is spelled out.
+const fontFamily =
+  'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Liberation Sans", Helvetica, Arial, system-ui, sans-serif'
+const fontWeight = 500
+const fontSize = '13px'
 
+function DefaultIcon({title, subtitle}: {title: string; subtitle: string}): React.JSX.Element {
   const [rng1] = useState(() => pseudoRandomNumber(`${title} ${subtitle}`))
 
   const huesWithoutGray = COLOR_HUES.filter((hue) => hue !== 'gray')

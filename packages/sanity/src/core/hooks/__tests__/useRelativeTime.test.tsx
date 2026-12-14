@@ -1,4 +1,3 @@
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {renderHook} from '@testing-library/react'
 import {afterEach, beforeAll, describe, expect, it, vi} from 'vitest'
 
@@ -18,17 +17,14 @@ describe('useRelativeTime', () => {
   })
 
   const wrapper = ({children}: {children: React.ReactNode}) => (
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    <ThemeProvider theme={studioTheme}>
-      <LocaleProviderBase
-        locales={[usEnglishLocale]}
-        i18next={i18next}
-        projectId="test"
-        workspaceName="test"
-      >
-        {children}
-      </LocaleProviderBase>
-    </ThemeProvider>
+    <LocaleProviderBase
+      locales={[usEnglishLocale]}
+      i18next={i18next}
+      projectId="test"
+      workspaceName="test"
+    >
+      {children}
+    </LocaleProviderBase>
   )
 
   beforeAll(async () => {

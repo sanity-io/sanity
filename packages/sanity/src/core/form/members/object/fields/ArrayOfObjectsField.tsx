@@ -5,7 +5,6 @@ import {
   type Path,
   type SchemaType,
 } from '@sanity/types'
-import {useToast} from '@sanity/ui/toast'
 import noop from 'lodash-es/noop.js'
 import {
   type FocusEvent,
@@ -18,6 +17,7 @@ import {
 } from 'react'
 import {tap} from 'rxjs/operators'
 
+import {useToast} from '../../../../../ui-components/toast/useToast'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useResolveInitialValueForType} from '../../../../store/document/useResolveInitialValueForType'
 import {useDidUpdate} from '../../../hooks/useDidUpdate'

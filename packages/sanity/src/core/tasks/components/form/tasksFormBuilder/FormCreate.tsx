@@ -1,11 +1,11 @@
 import {TrashIcon} from '@sanity/icons/Trash'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {Switch} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useEffect, useState, useEffectEvent} from 'react'
 import {Text, Flex, Box} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {useToast} from '../../../../../ui-components/toast/useToast'
 import {set} from '../../../../form/patch/patch'
 import {type ObjectInputProps} from '../../../../form/types/inputProps'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'

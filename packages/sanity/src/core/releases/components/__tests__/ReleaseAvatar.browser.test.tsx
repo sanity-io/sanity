@@ -1,61 +1,57 @@
-import {Button, Card, LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
+import {Button, Card} from '@sanity/ui'
 import {Box, Flex, Text} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../test/browser/testHelpers'
+import {LayerProvider} from '../../../../ui-components/layer/LayerProvider'
 import {Chip} from '../Chip'
 import {ReleaseAvatar, ReleaseAvatarIcon} from '../ReleaseAvatar'
 
-const theme = buildTheme()
-
 function ReleaseAvatarHarness() {
   return (
-    <ThemeProvider theme={theme}>
-      <LayerProvider>
-        <Card padding={4}>
-          <Flex flexDirection="column" gap={4} alignItems="flex-start">
-            {/* The releases tool link in the navbar: an icon-only v4 button. */}
-            <Button
-              data-testid="icon-button"
-              fontSize={2}
-              padding={2}
-              radius="full"
-              mode="bleed"
-              icon={<ReleaseAvatarIcon size="small" release="drafts" fontSize={2} />}
-            />
-            {/* The document header version chip: a v4 button with icon and text. */}
-            <Chip
-              data-testid="chip"
-              mode="bleed"
-              tone="caution"
-              icon={<ReleaseAvatarIcon release="drafts" />}
-              text="Drafts"
-            />
-            {/* A v4 button whose icon is the padded `ReleaseAvatar` box. */}
-            <Button
-              data-testid="avatar-button"
-              mode="bleed"
-              icon={<ReleaseAvatar padding={1} release="drafts" />}
-              text="Drafts"
-            />
-            {/* Standalone next to a ui5 text, which is how migrated call sites render it. */}
-            <Flex data-testid="standalone" alignItems="center" gap={2}>
-              <ReleaseAvatarIcon release="drafts" />
-              <Text data-testid="standalone-text" size={1} weight="medium" as="div" trim>
-                Drafts
-              </Text>
-            </Flex>
-            {/* Standalone in a block container, where nothing else blockifies the glyph. */}
-            <Box data-testid="block-host">
-              <ReleaseAvatarIcon release="drafts" />
-            </Box>
+    <LayerProvider>
+      <Card padding={4}>
+        <Flex flexDirection="column" gap={4} alignItems="flex-start">
+          {/* The releases tool link in the navbar: an icon-only v4 button. */}
+          <Button
+            data-testid="icon-button"
+            fontSize={2}
+            padding={2}
+            radius="full"
+            mode="bleed"
+            icon={<ReleaseAvatarIcon size="small" release="drafts" fontSize={2} />}
+          />
+          {/* The document header version chip: a v4 button with icon and text. */}
+          <Chip
+            data-testid="chip"
+            mode="bleed"
+            tone="caution"
+            icon={<ReleaseAvatarIcon release="drafts" />}
+            text="Drafts"
+          />
+          {/* A v4 button whose icon is the padded `ReleaseAvatar` box. */}
+          <Button
+            data-testid="avatar-button"
+            mode="bleed"
+            icon={<ReleaseAvatar padding={1} release="drafts" />}
+            text="Drafts"
+          />
+          {/* Standalone next to a ui5 text, which is how migrated call sites render it. */}
+          <Flex data-testid="standalone" alignItems="center" gap={2}>
+            <ReleaseAvatarIcon release="drafts" />
+            <Text data-testid="standalone-text" size={1} weight="medium" as="div" trim>
+              Drafts
+            </Text>
           </Flex>
-        </Card>
-      </LayerProvider>
-    </ThemeProvider>
+          {/* Standalone in a block container, where nothing else blockifies the glyph. */}
+          <Box data-testid="block-host">
+            <ReleaseAvatarIcon release="drafts" />
+          </Box>
+        </Flex>
+      </Card>
+    </LayerProvider>
   )
 }
 

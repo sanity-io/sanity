@@ -8,11 +8,17 @@
     "./swatch": "./src/Swatch.tsx",
     "./token-paths": "./generated/token-paths.ts",
     "./resolved.json": "./generated/resolved.json",
-    "./css/*": "./generated/css/*",
+    "./css/*": {
+      "node": "./stubs/empty.js",
+      "default": "./generated/css/*"
+    },
     "./astryx/*": "./generated/astryx/*",
     "./stylex/*": "./generated/stylex/*",
     "./panda/*": "./generated/panda/*",
-    "./ui5/*": "./generated/ui5/*"
+    "./ui5/*": {
+      "node": "./stubs/empty.js",
+      "default": "./generated/ui5/*"
+    }
   },
   "scripts": {
     "extract-seed": "node src/extract-seed.ts",

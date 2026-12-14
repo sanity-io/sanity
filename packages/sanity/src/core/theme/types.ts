@@ -1,30 +1,32 @@
-import {type RootTheme, type ThemeColorSchemeKey} from '@sanity/ui/theme'
-
-/** @public
+/**
+ * The theme of a workspace.
+ *
+ * The Studio is themed by one shared stylesheet of CSS custom properties, and dark mode comes from
+ * `light-dark()`, so a workspace no longer carries a JavaScript theme object. The only thing a
+ * theme can still do is override those custom properties, which `buildLegacyTheme` uses to carry
+ * the legacy colors. The `color`, `fonts` and `v2` fields exist so that the result of `buildTheme`
+ * from `@sanity/ui/theme` still type-checks as a workspace `theme`. Studio ignores them.
+ *
+ * @public
  * @deprecated – Will be removed in upcoming major version
  * */
-export interface StudioTheme extends Omit<
-  RootTheme,
-  | 'avatar'
-  | 'button'
-  | 'container'
-  | 'focusRing'
-  | 'input'
-  | 'layer'
-  | 'media'
-  | 'radius'
-  | 'shadows'
-  | 'space'
-  | 'styles'
-  | 'color'
-  | 'fonts'
-> {
+export interface StudioTheme {
   /** @internal */
   __dark?: boolean
   /** @internal */
   __legacy?: boolean
-  color?: RootTheme['color']
-  fonts?: RootTheme['fonts']
+  /**
+   * Custom properties the Studio sets on the document root, over the shared theme.
+   *
+   * @internal
+   */
+  __cssVariables?: Readonly<Record<`--${string}`, string>>
+  /** Ignored: pass colors as CSS custom properties through `buildLegacyTheme` instead. */
+  color?: unknown
+  /** Ignored: pass fonts as CSS custom properties through `buildLegacyTheme` instead. */
+  fonts?: unknown
+  /** Ignored. */
+  v2?: unknown
 }
 
 /**
@@ -32,7 +34,7 @@ export interface StudioTheme extends Omit<
  * query) use 'system'
  * @public
  */
-export type StudioColorScheme = ThemeColorSchemeKey | 'system'
+export type StudioColorScheme = 'light' | 'dark' | 'system'
 
 /**
  * Used to specify light or dark mode, or to respect system settings (prefers-color-scheme media

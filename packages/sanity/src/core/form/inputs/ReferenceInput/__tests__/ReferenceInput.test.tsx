@@ -1,13 +1,13 @@
 import {Schema} from '@sanity/schema'
 import {type Reference} from '@sanity/types'
-import {LayerProvider, studioTheme, ThemeProvider} from '@sanity/ui'
-import {ToastProvider} from '@sanity/ui/toast'
 import {render, screen} from '@testing-library/react'
 import noop from 'lodash-es/noop.js'
 import {of} from 'rxjs'
 import {route, RouterProvider} from 'sanity/router'
 import {describe, expect, test, vi} from 'vitest'
 
+import {LayerProvider} from '../../../../../ui-components/layer/LayerProvider'
+import {ToastProvider} from '../../../../../ui-components/toast/ToastProvider'
 import {ReferenceInput} from '../ReferenceInput'
 import {type ReferenceInfo, type ReferenceInputProps} from '../types'
 
@@ -36,26 +36,23 @@ function ReferenceInputTester(
 
   return (
     <RouterProvider router={route.intents('/intents')} state={{}} onNavigate={noop}>
-      {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
-      <ThemeProvider scheme="light" theme={studioTheme}>
-        <ToastProvider>
-          <LayerProvider>
-            <ReferenceInput
-              elementProps={{onFocus, onChange, ref: {current: null}}}
-              onChange={onChange}
-              validation={[]}
-              level={0}
-              liveEdit={false}
-              focusPath={[]}
-              presence={[]}
-              onSearch={EMPTY_SEARCH}
-              createOptions={[]}
-              onEditReference={noop}
-              {...(props as any)}
-            />
-          </LayerProvider>
-        </ToastProvider>
-      </ThemeProvider>
+      <ToastProvider>
+        <LayerProvider>
+          <ReferenceInput
+            elementProps={{onFocus, onChange, ref: {current: null}}}
+            onChange={onChange}
+            validation={[]}
+            level={0}
+            liveEdit={false}
+            focusPath={[]}
+            presence={[]}
+            onSearch={EMPTY_SEARCH}
+            createOptions={[]}
+            onEditReference={noop}
+            {...(props as any)}
+          />
+        </LayerProvider>
+      </ToastProvider>
     </RouterProvider>
   )
 }

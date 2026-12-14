@@ -12,7 +12,6 @@ import {
   type VercelSetBypassCookieValue,
 } from '@sanity/preview-url-secret/constants'
 import {Card, usePrefersReducedMotion} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {useSelector} from '@xstate/react'
 import {AnimatePresence, motion, MotionConfig} from 'motion/react'
 import {
@@ -34,6 +33,7 @@ import {Spinner, Code, Text, Flex, VStack, Eyebrow} from 'ui5'
 
 import {STUDIO_RESIZE_TRANSITION_TYPE} from '../../core/viewTransitions/transitionTypes'
 import {Button} from '../../ui-components/button/Button'
+import {useToast} from '../../ui-components/toast/useToast'
 import {TooltipDelayGroupProvider} from '../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import {ErrorCard} from '../components/ErrorCard'
 import {presentationLocaleNamespace} from '../i18n'

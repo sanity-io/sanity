@@ -4,11 +4,11 @@ import {
   Button,
   Card,
 } from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {memo, useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {type Subscription} from 'rxjs'
 import {styled} from 'styled-components'
 
+import {useToast} from '../../../../../ui-components/toast/useToast'
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
 import {useClient} from '../../../../hooks/useClient'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'

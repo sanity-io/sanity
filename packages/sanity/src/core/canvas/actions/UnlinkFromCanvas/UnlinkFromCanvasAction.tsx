@@ -1,7 +1,7 @@
 import {UnlinkIcon} from '@sanity/icons/Unlink'
-import {useToast} from '@sanity/ui/toast'
 import {lazy, Suspense, useCallback, useState} from 'react'
 
+import {useToast} from '../../../../ui-components/toast/useToast'
 import {
   type DocumentActionComponent,
   type DocumentActionProps,

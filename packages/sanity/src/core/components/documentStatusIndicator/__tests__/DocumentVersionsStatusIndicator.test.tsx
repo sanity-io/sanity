@@ -1,5 +1,4 @@
 import {type DocumentSystem} from '@sanity/types'
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import {type ReactNode} from 'react'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
@@ -79,8 +78,7 @@ const INDICATOR_SELECTOR =
   '[data-ui="VariantMark"], [data-sanity-icon="ring"], [data-sanity-icon="circle-small"], [data-testid^="release-avatar-"]'
 
 function wrapper({children}: {children: ReactNode}) {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  return <ThemeProvider theme={studioTheme}>{children}</ThemeProvider>
+  return <>{children}</>
 }
 
 /** The rendered indicators, in DOM order. */

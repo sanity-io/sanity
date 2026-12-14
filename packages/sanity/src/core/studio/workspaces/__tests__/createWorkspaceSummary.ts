@@ -1,9 +1,7 @@
-import {buildTheme} from '@sanity/ui/theme'
 import {of} from 'rxjs'
 
 import {type Workspace, type WorkspaceSummary} from '../../../config/types'
-
-const THEME = buildTheme()
+import {defaultTheme} from '../../../theme'
 
 /**
  * Builds a `WorkspaceSummary` fixture for story harnesses that render under
@@ -23,7 +21,8 @@ export function createWorkspaceSummary(
     projectId: workspace.projectId,
     dataset: workspace.dataset,
     auth: workspace.auth,
-    theme: THEME,
+    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
+    theme: defaultTheme,
     i18n: workspace.i18n,
     i18next: workspace.__internal.i18next,
     workspace$: of(workspace),

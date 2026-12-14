@@ -1,4 +1,4 @@
-import {Card, studioTheme, ThemeProvider} from '@sanity/ui'
+import {Card} from '@sanity/ui'
 import {fireEvent, render} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {useState} from 'react'
@@ -24,15 +24,12 @@ function RenderTestComponent(props: TestProps) {
   })
 
   return (
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    <ThemeProvider theme={studioTheme}>
-      <Card ref={setRootElement} id="rootElement">
-        <Button text="Test" disabled={withDisabledButtons} />
-        <Button text="Test" />
-        <Button text="Test" disabled={withDisabledButtons} />
-        <Button text="Test" />
-      </Card>
-    </ThemeProvider>
+    <Card ref={setRootElement} id="rootElement">
+      <Button text="Test" disabled={withDisabledButtons} />
+      <Button text="Test" />
+      <Button text="Test" disabled={withDisabledButtons} />
+      <Button text="Test" />
+    </Card>
   )
 }
 

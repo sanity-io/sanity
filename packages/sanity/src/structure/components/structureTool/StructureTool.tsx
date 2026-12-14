@@ -1,5 +1,4 @@
 import {PortalProvider, useTheme} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {isHotkey} from 'is-hotkey-esm'
 import {Fragment, memo, useCallback, useEffect, useRef, useState} from 'react'
 import {ResolvedPanesProvider} from 'sanity/_singletons'
@@ -9,6 +8,7 @@ import {styled} from 'styled-components'
 
 import {useSchema} from '../../../core/hooks/useSchema'
 import {_isCustomDocumentTypeDefinition} from '../../../core/util/schemaUtils'
+import {useToast} from '../../../ui-components/toast/useToast'
 import {LOADING_PANE} from '../../constants'
 import {structureLocaleNamespace} from '../../i18n'
 import {LoadingPane} from '../../panes/loading/LoadingPane'

@@ -1,11 +1,12 @@
-import {getTheme_v2, rgba} from '@sanity/ui/theme'
-import {type ComponentType} from 'react'
-import {createGlobalStyle, css} from 'styled-components'
+import {type ComponentType, useLayoutEffect} from 'react'
 
-import {useWorkspace} from './workspace'
+import {useColorSchemeValue} from './colorScheme'
+import {globalStyle} from './GlobalStyle.css'
 
-const SCROLLBAR_SIZE = 12 // px
-const SCROLLBAR_BORDER_SIZE = 4 // px
+// The icon colour of the default surface (`surface.default.icon` in the shared theme) in each
+// scheme. A custom property cannot colour an image, so the resize handle is drawn in the colour
+// of the scheme in use.
+const RESIZE_HANDLE_COLORS = {light: '#515870', dark: '#979cb0'} as const
 
 // Construct a resize handle icon as a data URI, to be displayed in browsers that support the `::-webkit-resizer` selector.
 function buildResizeHandleDataUri(hexColor: string) {
@@ -14,73 +15,23 @@ function buildResizeHandleDataUri(hexColor: string) {
   return `url("data:image/svg+xml,${encodedSvg}")`
 }
 
+const globalClassNames = globalStyle.split(' ')
+
 export const GlobalStyle: ComponentType = () => {
-  const {
-    advancedVersionControl: {enabled: advancedVersionControlEnabled},
-  } = useWorkspace()
+  const scheme = useColorSchemeValue()
 
-  return <GlobalStyleSheet $documentEditorGutterEnabled={advancedVersionControlEnabled} />
+  useLayoutEffect(() => {
+    const root = document.documentElement
+    root.classList.add(...globalClassNames)
+    root.style.setProperty(
+      '--sanity-resizer-image',
+      buildResizeHandleDataUri(RESIZE_HANDLE_COLORS[scheme]),
+    )
+    return () => {
+      root.classList.remove(...globalClassNames)
+      root.style.removeProperty('--sanity-resizer-image')
+    }
+  }, [scheme])
+
+  return null
 }
-
-interface Props {
-  $documentEditorGutterEnabled: boolean
-}
-
-const GlobalStyleSheet = createGlobalStyle<Props>(({theme, $documentEditorGutterEnabled}) => {
-  const {color, font} = getTheme_v2(theme)
-
-  return css`
-    ::-webkit-resizer {
-      background-image: ${buildResizeHandleDataUri(color.icon)};
-      background-repeat: no-repeat;
-      background-position: bottom right;
-    }
-
-    ::-webkit-scrollbar {
-      width: ${SCROLLBAR_SIZE}px;
-      height: ${SCROLLBAR_SIZE}px;
-    }
-
-    ::-webkit-scrollbar-corner {
-      background-color: transparent;
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background-clip: content-box;
-      background-color: var(--card-border-color, ${color.border});
-      border: ${SCROLLBAR_BORDER_SIZE}px solid transparent;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-      background-color: var(--card-muted-fg-color, ${color.muted.fg});
-    }
-
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
-    *::selection {
-      background-color: ${rgba(color.focusRing, 0.3)};
-    }
-
-    html {
-      background-color: ${color.bg};
-    }
-
-    body {
-      scrollbar-gutter: stable;
-    }
-
-    #sanity {
-      font-family: ${font.text.family};
-    }
-
-    b {
-      font-weight: ${font.text.weights.medium};
-    }
-
-    strong {
-      font-weight: ${font.text.weights.medium};
-    }
-  `
-})

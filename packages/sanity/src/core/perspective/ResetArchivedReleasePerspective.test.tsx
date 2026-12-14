@@ -32,7 +32,7 @@ vi.mock('./useSetPerspective', () => ({
   useSetPerspective: vi.fn(() => mockedSetPerspective),
 }))
 
-vi.mock('@sanity/ui/toast', async (importOriginal) => ({
+vi.mock('../../ui-components/toast/useToast', async (importOriginal) => ({
   ...(await importOriginal()),
   useToast: vi.fn(() => ({push: toastPush})),
 }))

@@ -1,6 +1,5 @@
-import {Card, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text} from 'ui5'
+import {Box, Flex, Text} from 'ui5'
 
 import {ErrorBoundary} from '../ErrorBoundary'
 
@@ -9,7 +8,7 @@ function ThrowingField(): never {
 }
 
 /**
- * The studio's `ui-components` wrapper around the `@sanity/ui` ErrorBoundary.
+ * The studio's `ui-components` wrapper around its own `UIErrorBoundary`.
  * It routes caught render errors to the workspace `onUncaughtError` config (via
  * the workspace context, when one is present) and forwards to the `onCatch` prop.
  * On a caught error the underlying boundary swaps its children for a raw
@@ -21,16 +20,16 @@ const meta = {
   component: ErrorBoundary,
   decorators: [
     (Story) => (
-      <Stack gap={3} padding={4} style={{maxWidth: 480}}>
-        <Card border padding={3} radius={2}>
+      <Flex flexDirection="column" gap={3} padding={4} style={{maxWidth: 480}}>
+        <Box tone="default" border padding={3} radius={2}>
           <Text size={1} as="div" trim={true}>
             A healthy sibling, unaffected by the crash below.
           </Text>
-        </Card>
-        <Card border padding={3} radius={2}>
+        </Box>
+        <Box tone="default" border padding={3} radius={2}>
           <Story />
-        </Card>
-      </Stack>
+        </Box>
+      </Flex>
     ),
   ],
 } satisfies Meta<typeof ErrorBoundary>

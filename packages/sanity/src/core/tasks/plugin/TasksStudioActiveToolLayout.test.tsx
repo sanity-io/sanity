@@ -2,12 +2,13 @@ import {readFileSync} from 'node:fs'
 import {createRequire} from 'node:module'
 import {dirname, join} from 'node:path'
 
-import {LayerProvider, studioTheme, ThemeProvider, useMediaIndex} from '@sanity/ui'
+import {useMediaIndex} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import {act} from 'react'
 import {TasksModePromiseContext, TasksNavigationContext} from 'sanity/_singletons'
 import {afterAll, afterEach, beforeAll, describe, expect, it, vi} from 'vitest'
 
+import {LayerProvider} from '../../../ui-components/layer/LayerProvider'
 import {type Tool} from '../../config/types'
 import {type TasksMode} from '../context/enabled/types'
 import {type TasksNavigationContextValue} from '../context/navigation/types'
@@ -61,19 +62,16 @@ describe('TasksStudioActiveToolLayout', () => {
     // oxlint-disable-next-line testing-library/no-unnecessary-act -- the sidebar suspends on the mode promise
     await act(async () => {
       render(
-        // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-        <ThemeProvider theme={studioTheme}>
-          <LayerProvider>
-            <TasksModePromiseContext value={pending}>
-              <TasksNavigationContext value={openSidebar}>
-                <TasksStudioActiveToolLayout
-                  activeTool={tool}
-                  renderDefault={() => <div data-testid="tool" />}
-                />
-              </TasksNavigationContext>
-            </TasksModePromiseContext>
-          </LayerProvider>
-        </ThemeProvider>,
+        <LayerProvider>
+          <TasksModePromiseContext value={pending}>
+            <TasksNavigationContext value={openSidebar}>
+              <TasksStudioActiveToolLayout
+                activeTool={tool}
+                renderDefault={() => <div data-testid="tool" />}
+              />
+            </TasksNavigationContext>
+          </TasksModePromiseContext>
+        </LayerProvider>,
       )
     })
 
@@ -88,19 +86,16 @@ describe('TasksStudioActiveToolLayout', () => {
     // oxlint-disable-next-line testing-library/no-unnecessary-act -- the sidebar suspends on the mode promise
     await act(async () => {
       render(
-        // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-        <ThemeProvider theme={studioTheme}>
-          <LayerProvider>
-            <TasksModePromiseContext value={pending}>
-              <TasksNavigationContext value={openSidebar}>
-                <TasksStudioActiveToolLayout
-                  activeTool={tool}
-                  renderDefault={() => <div data-testid="pane-layout" data-ui="PaneLayout" />}
-                />
-              </TasksNavigationContext>
-            </TasksModePromiseContext>
-          </LayerProvider>
-        </ThemeProvider>,
+        <LayerProvider>
+          <TasksModePromiseContext value={pending}>
+            <TasksNavigationContext value={openSidebar}>
+              <TasksStudioActiveToolLayout
+                activeTool={tool}
+                renderDefault={() => <div data-testid="pane-layout" data-ui="PaneLayout" />}
+              />
+            </TasksNavigationContext>
+          </TasksModePromiseContext>
+        </LayerProvider>,
       )
     })
 

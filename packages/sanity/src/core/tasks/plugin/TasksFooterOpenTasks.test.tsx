@@ -1,10 +1,11 @@
-import {LayerProvider, studioTheme, ThemeProvider, useMediaIndex} from '@sanity/ui'
+import {useMediaIndex} from '@sanity/ui'
 import {uuid} from '@sanity/uuid'
 import {render, screen} from '@testing-library/react'
 import {act, Suspense} from 'react'
 import {TasksModePromiseContext} from 'sanity/_singletons'
 import {beforeAll, beforeEach, describe, expect, it, vi} from 'vitest'
 
+import {LayerProvider} from '../../../ui-components/layer/LayerProvider'
 import {type TasksMode} from '../context/enabled/types'
 import {TasksNavigationProvider} from '../context/navigation/TasksNavigationProvider'
 import {TasksProvider} from '../context/tasks/TasksProvider'
@@ -35,8 +36,8 @@ vi.mock('@sanity/ui', async () => {
     },
   })
 })
-vi.mock('@sanity/ui/toast', async () => {
-  const actual = await vi.importActual('@sanity/ui/toast')
+vi.mock('../../../ui-components/toast/useToast', async () => {
+  const actual = await vi.importActual('../../../ui-components/toast/useToast')
   const useToastMock = vi.fn()
   return new Proxy(actual, {
     get: (target, property: keyof typeof actual) => {
@@ -100,18 +101,15 @@ const wrapperFor = (mode: TasksMode) => {
   const modePromise = Promise.resolve<TasksMode>(mode)
   return function Wrapper({children}: {children?: React.ReactNode}) {
     return (
-      // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-      <ThemeProvider theme={studioTheme}>
-        <LayerProvider>
-          <TasksModePromiseContext value={modePromise}>
-            <TasksProvider>
-              <TasksNavigationProvider>
-                <Suspense fallback={null}>{children}</Suspense>
-              </TasksNavigationProvider>
-            </TasksProvider>
-          </TasksModePromiseContext>
-        </LayerProvider>
-      </ThemeProvider>
+      <LayerProvider>
+        <TasksModePromiseContext value={modePromise}>
+          <TasksProvider>
+            <TasksNavigationProvider>
+              <Suspense fallback={null}>{children}</Suspense>
+            </TasksNavigationProvider>
+          </TasksProvider>
+        </TasksModePromiseContext>
+      </LayerProvider>
     )
   }
 }

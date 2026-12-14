@@ -1,5 +1,4 @@
 import {type SanityClient} from '@sanity/client'
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen, waitFor} from '@testing-library/react'
 import {of} from 'rxjs'
 import {afterEach, describe, expect, it, vi} from 'vitest'
@@ -122,10 +121,7 @@ describe('LoginComponent redirectOnSingle', () => {
 
     render(
       // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-      <ThemeProvider theme={studioTheme}>
-        {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
-        <LoginComponent projectId="p" basePath="/" />
-      </ThemeProvider>,
+      <LoginComponent projectId="p" basePath="/" />,
     )
     return {setHref}
   }
@@ -180,10 +176,7 @@ describe('LoginComponent with no providers', () => {
 
     render(
       // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-      <ThemeProvider theme={studioTheme}>
-        {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
-        <LoginComponent projectId="p" basePath="/" />
-      </ThemeProvider>,
+      <LoginComponent projectId="p" basePath="/" />,
     )
 
     await screen.findByText('No login providers available')
@@ -219,10 +212,7 @@ describe('LoginComponent with no providers', () => {
 
     render(
       // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-      <ThemeProvider theme={studioTheme}>
-        {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
-        <LoginComponent projectId="p" basePath="/" />
-      </ThemeProvider>,
+      <LoginComponent projectId="p" basePath="/" />,
     )
 
     await screen.findByText('No login providers available')

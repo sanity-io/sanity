@@ -7,11 +7,6 @@ import {useWorkspaces} from '../../workspaces/useWorkspaces'
 import {LiveManifestRegisterProvider} from '../LiveManifestRegisterProvider'
 import {registerStudioManifest} from '../registerLiveStudioManifest'
 
-const theme = {}
-
-vi.mock('@sanity/ui', () => ({
-  useRootTheme: vi.fn(() => ({theme})),
-}))
 vi.mock('../../liveUserApplication/useLiveUserApplication', () => ({
   useLiveUserApplication: vi.fn(),
 }))
@@ -30,13 +25,12 @@ describe('LiveManifestRegisterProvider', () => {
     vi.mocked(useLiveUserApplication).mockReturnValue({userApplication} as never)
   })
 
-  it('registers the manifest with the resolved user application, workspaces and theme', async () => {
+  it('registers the manifest with the resolved user application, workspaces', async () => {
     render(<LiveManifestRegisterProvider />)
     await vi.waitFor(() =>
       expect(registerStudioManifest).toHaveBeenCalledWith(
         userApplication,
         workspaces,
-        theme,
         expect.any(AbortSignal),
       ),
     )
@@ -54,7 +48,7 @@ describe('LiveManifestRegisterProvider', () => {
     await vi.waitFor(() => expect(registerStudioManifest).toHaveBeenCalledTimes(1))
     await vi.dynamicImportSettled()
     expect(registerStudioManifest).toHaveBeenCalledTimes(1)
-    expect(vi.mocked(registerStudioManifest).mock.calls[0][3]?.aborted).toBe(false)
+    expect(vi.mocked(registerStudioManifest).mock.calls[0][2]?.aborted).toBe(false)
   })
 
   it('does not register when there is no user application', async () => {
