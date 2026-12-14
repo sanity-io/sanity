@@ -41,7 +41,7 @@ import {Box, type BoxProps, Grid} from '../../../../../kit'
 import {restrictToParentElementWithMargins} from './dndkit-modifier/restrictToParentElementWithMargins'
 import {movingItemMarker} from './list.stylex'
 
-export const MOVING_ITEM_CLASS_NAME = 'moving'
+const MOVING_ITEM_CLASS_NAME = 'moving'
 
 const MOVING_ITEM_MARKER = stylex.props(movingItemMarker).className
 

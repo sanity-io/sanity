@@ -2,7 +2,7 @@ import * as stylex from '@stylexjs/stylex'
 import {type ComponentProps} from 'react'
 
 const styles = stylex.create({
-  // `container-name` is `inventoryContainerName`, which a StyleX rule cannot read
+  // The `container-name` that the inventory's `@container` queries (`VariantSet`) name
   container: {
     containerName: 'sanity-document-group-inventory',
     containerType: 'inline-size',

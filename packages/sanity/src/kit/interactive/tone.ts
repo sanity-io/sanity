@@ -1,6 +1,5 @@
 import {
   bleedDisabled,
-  bleedHighlighted,
   bleedItem,
   bleedMuted,
   bleedSelected,
@@ -44,11 +43,6 @@ export function bleedMutedStyle(tone: SelectableTone = 'default') {
 /** The colours of a list item that is selected or pressed, in its tone. */
 export function bleedSelectedStyle(tone: SelectableTone = 'default') {
   return bleedSelected[tone]
-}
-
-/** The colours of a list item the keyboard or pointer is on, in its tone. */
-export function bleedHighlightedStyle(tone: SelectableTone = 'default') {
-  return bleedHighlighted[tone]
 }
 
 /** The colours of a disabled list item, in its tone. */

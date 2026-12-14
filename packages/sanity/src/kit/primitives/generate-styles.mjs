@@ -490,16 +490,6 @@ ${STATE_TONES.map((tone) =>
 ).join('\n')}
 })`)
 
-tonesParts.push(`export const bleedHighlighted = stylex.create({
-${STATE_TONES.map((tone) =>
-  block(tone, [
-    ['--item-muted-fg-color', bleedToken(tone, 'hovered', 'muted-fg')],
-    ['backgroundColor', bleedToken(tone, 'hovered', 'bg')],
-    ['color', bleedToken(tone, 'hovered', 'fg')],
-  ]),
-).join('\n')}
-})`)
-
 tonesParts.push(`export const bleedMuted = stylex.create({
 ${STATE_TONES.map((tone) =>
   block(tone, [

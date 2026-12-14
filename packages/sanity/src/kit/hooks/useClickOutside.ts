@@ -35,6 +35,3 @@ export function useClickOutsideEvent(
     return () => document.removeEventListener('mousedown', handle)
   }, [enabled])
 }
-
-/** The same as `useClickOutsideEvent`, under the name `@sanity/ui` v3 gave it. */
-export const useClickOutside = useClickOutsideEvent

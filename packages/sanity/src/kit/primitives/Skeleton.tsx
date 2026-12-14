@@ -100,18 +100,3 @@ function textSkeleton(family: FontFamily, ui: string, props: TextSkeletonProps) 
 export function TextSkeleton(props: TextSkeletonProps) {
   return textSkeleton('text', 'TextSkeleton', props)
 }
-
-/** A `Skeleton` as tall as a line of `Label`. */
-export function LabelSkeleton(props: TextSkeletonProps) {
-  return textSkeleton('label', 'LabelSkeleton', props)
-}
-
-/** A `Skeleton` as tall as a line of `Heading`. */
-export function HeadingSkeleton(props: TextSkeletonProps) {
-  return textSkeleton('heading', 'HeadingSkeleton', props)
-}
-
-/** A `Skeleton` as tall as a line of `Code`. */
-export function CodeSkeleton(props: TextSkeletonProps) {
-  return textSkeleton('code', 'CodeSkeleton', props)
-}
