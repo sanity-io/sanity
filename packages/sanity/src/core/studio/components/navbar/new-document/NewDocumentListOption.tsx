@@ -1,9 +1,9 @@
 import {type CurrentUser} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {type MouseEvent, useCallback, useMemo} from 'react'
 import {useIntentLink} from 'sanity/router'
 import {Text, Flex, Box, Icon, type IconProps} from 'ui5'
 
+import {SelectableCard} from '../../../../../ui-components/selectableCard/SelectableCard'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {InsufficientPermissionsMessage} from '../../../../components/InsufficientPermissionsMessage'
 import {useI18nText} from '../../../../i18n/hooks/useI18nText'
@@ -84,7 +84,7 @@ export function NewDocumentListOption(props: NewDocumentListOptionProps) {
     >
       <div>
         {option.hasPermission ? (
-          <Card
+          <SelectableCard
             as="a"
             data-testid={`create-new-${option.templateId}`}
             href={href}
@@ -94,10 +94,9 @@ export function NewDocumentListOption(props: NewDocumentListOptionProps) {
             radius={2}
           >
             {cardContent}
-          </Card>
+          </SelectableCard>
         ) : (
-          <Card
-            as="button"
+          <SelectableCard
             data-testid={`create-new-${option.templateId}`}
             disabled
             marginBottom={1}
@@ -106,7 +105,7 @@ export function NewDocumentListOption(props: NewDocumentListOptionProps) {
             radius={2}
           >
             {cardContent}
-          </Card>
+          </SelectableCard>
         )}
       </div>
     </Tooltip>

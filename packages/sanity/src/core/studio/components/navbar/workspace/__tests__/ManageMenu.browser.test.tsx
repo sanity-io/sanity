@@ -1,15 +1,15 @@
-import {Card} from '@sanity/ui'
-import {Menu} from '@sanity/ui/menu'
 import noop from 'lodash-es/noop.js'
 import {preloadObservablePromise} from 'react-rx'
 import {of} from 'rxjs'
 import {ActiveWorkspaceMatcherContext} from 'sanity/_singletons'
+import {Box} from 'ui5'
 import {describe, expect, test, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {Menu} from '../../../../../../ui-components/menu/Menu'
 import {createWorkspaceSummaries} from '../../__tests__/workspaceSummaryFixtures'
 import {ManageMenu} from '../ManageMenu'
 
@@ -30,11 +30,11 @@ function ManageMenuHarness() {
   return (
     <TestWrapper schemaTypes={[]}>
       <ActiveWorkspaceMatcherContext.Provider value={ACTIVE_WORKSPACE_MATCHER}>
-        <Card style={{maxWidth: 350}}>
+        <Box maxWidth="350px" tone="default">
           <Menu padding={0}>
             <ManageMenu multipleWorkspaces={false} projectNamePromise={PROJECT_NAME_PROMISE} />
           </Menu>
-        </Card>
+        </Box>
       </ActiveWorkspaceMatcherContext.Provider>
     </TestWrapper>
   )

@@ -1,6 +1,5 @@
 /* oxlint-disable i18next/no-literal-string, @sanity/i18n/no-attribute-string-literals -- Diagnostics uses fixed English terminology so support and users see the same technical labels. */
 import {DownloadIcon} from '@sanity/icons/Download'
-import {Card} from '@sanity/ui'
 import {
   useCallback,
   useEffect,
@@ -10,11 +9,12 @@ import {
   useState,
   version as reactVersion,
 } from 'react'
-import {Spinner, Text, Flex, VStack} from 'ui5'
+import {Box, Spinner, Text, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
 import {useToast} from '../../../../../ui-components/toast/useToast'
+import {toneProps} from '../../../../../ui-components/tones/tones'
 import {useClient} from '../../../../hooks/useClient'
 import {SANITY_VERSION} from '../../../../version'
 import {downloadSchema} from '../../../diagnostics/downloadSchema'
@@ -180,7 +180,7 @@ export function DiagnosticsDialog({onClose}: DiagnosticsDialogProps) {
         ) : null}
 
         {error ? (
-          <Card padding={4} radius={2} tone="critical">
+          <Box padding={4} radius={2} tone="critical">
             <VStack gap={4}>
               <Text size={1} tone="critical" as="div" trim={true}>
                 Could not gather diagnostics: {error}
@@ -189,17 +189,25 @@ export function DiagnosticsDialog({onClose}: DiagnosticsDialogProps) {
                 <Button mode="ghost" onClick={handleRunAgain} text="Run again" />
               </Flex>
             </VStack>
-          </Card>
+          </Box>
         ) : null}
 
         {diagnostics ? (
-          <Card flex={1} overflow="auto" padding={3} radius={2} tone="transparent">
+          <Box
+            {...toneProps('transparent')}
+            flexBasis="0%"
+            flexGrow={1}
+            flexShrink={1}
+            overflow="auto"
+            padding={3}
+            radius={2}
+          >
             <DiagnosticsReport
               diagnostics={diagnostics}
               onDownloadSchema={handleOpenSchemaWarning}
               onRunAgain={handleRunAgain}
             />
-          </Card>
+          </Box>
         ) : null}
       </Flex>
 
@@ -219,12 +227,12 @@ export function DiagnosticsDialog({onClose}: DiagnosticsDialogProps) {
           onClose={handleCloseSchemaWarning}
           width={1}
         >
-          <Card padding={3} radius={2} tone="caution">
+          <Box padding={3} radius={2} tone="caution">
             <Text size={1}>
               The schema may contain sensitive information, such as field names, descriptions and
               initial values. Only share it with Sanity support.
             </Text>
-          </Card>
+          </Box>
         </Dialog>
       ) : null}
     </Dialog>

@@ -1,11 +1,10 @@
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {LeaveIcon} from '@sanity/icons/Leave'
-import {Card} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
 import {useCallback, useMemo} from 'react'
-import {VStack} from 'ui5'
+import {Box, VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {MenuDivider} from '../../../../../ui-components/menu/MenuDivider'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
 import {isDev} from '../../../../environment'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -60,7 +59,7 @@ function UserMenuAuthActionInner({
 
   if (layout === 'drawer') {
     return (
-      <Card flex="none" padding={2} borderTop>
+      <Box borderTop flexShrink={0} padding={2}>
         <VStack>
           <Button
             iconRight={icon}
@@ -71,7 +70,7 @@ function UserMenuAuthActionInner({
             {...actionProps}
           />
         </VStack>
-      </Card>
+      </Box>
     )
   }
 

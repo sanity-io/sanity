@@ -1,10 +1,10 @@
-import {BoundaryElementProvider} from '@sanity/ui'
 import {describe, expect, test, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {BoundaryElementProvider} from '../../../../../../ui-components/boundaryElement/BoundaryElementProvider'
 import {type GlobalPresence} from '../../../../../store/presence/types'
 import {PresenceMenu} from '../PresenceMenu'
 

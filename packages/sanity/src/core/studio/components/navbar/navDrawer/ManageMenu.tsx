@@ -1,7 +1,6 @@
 import {AddUserIcon} from '@sanity/icons/AddUser'
 import {CogIcon} from '@sanity/icons/Cog'
-import {Card} from '@sanity/ui'
-import {VStack} from 'ui5'
+import {Box, VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -18,7 +17,7 @@ export function ManageMenu() {
   const canInviteMembers = useCanInviteProjectMembers()
 
   return (
-    <Card borderTop flex="none" padding={2}>
+    <Box borderTop flexShrink={0} padding={2}>
       <VStack as="ul" gap={1}>
         <VStack as="li">
           <FreeTrial type="sidebar" />
@@ -54,6 +53,6 @@ export function ManageMenu() {
           </VStack>
         )}
       </VStack>
-    </Card>
+    </Box>
   )
 }

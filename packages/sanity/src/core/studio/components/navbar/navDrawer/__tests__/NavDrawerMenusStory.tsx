@@ -1,9 +1,8 @@
 import {DashboardIcon} from '@sanity/icons/Dashboard'
 import {EyeOpenIcon} from '@sanity/icons/EyeOpen'
 import {MasterDetailIcon} from '@sanity/icons/MasterDetail'
-import {Card} from '@sanity/ui'
 import {RouterProvider} from 'sanity/router'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
 import {type Tool} from '../../../../../config/types'
@@ -33,7 +32,7 @@ const router = createRouter({tools: TOOLS})
  * Chromatic sentinel for the nav drawer's stacked button lists after the ui5
  * Stack to VStack migration: the tool list (`as="ul"` / `as="li"` rows of
  * bleed buttons, one selected) and the appearance menu (icon buttons with a
- * trailing checkmark on the selected scheme, inside a `borderTop` Card). The
+ * trailing checkmark on the selected scheme, inside a `borderTop` Box). The
  * list semantics and the gap between rows are what the swap can silently
  * change. Tools are fixtures; the scheme is pinned to `system` so the
  * checkmark position never depends on the browser's stored preference.
@@ -43,15 +42,15 @@ export function NavDrawerMenusStory() {
     <TestWrapper schemaTypes={[]}>
       <RouterProvider router={router} state={{}} onNavigate={NOOP}>
         <ColorSchemeProvider scheme="system">
-          <Card padding={4} style={{maxWidth: 280}}>
+          <Box maxWidth="280px" padding={4} tone="default">
             <VStack gap={5}>
               <VStack gap={2}>
                 <Text muted size={1} weight="medium" as="div" trim={true}>
                   tool menu (structure active)
                 </Text>
-                <Card padding={2}>
+                <Box padding={2} tone="default">
                   <ToolVerticalMenu activeToolName="structure" isVisible tools={TOOLS} />
-                </Card>
+                </Box>
               </VStack>
               <VStack gap={2}>
                 <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -60,7 +59,7 @@ export function NavDrawerMenusStory() {
                 <AppearanceMenu setScheme={NOOP} />
               </VStack>
             </VStack>
-          </Card>
+          </Box>
         </ColorSchemeProvider>
       </RouterProvider>
     </TestWrapper>

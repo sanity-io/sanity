@@ -1,12 +1,12 @@
 import {CloseIcon} from '@sanity/icons/Close'
-import {Card, Layer, usePortal} from '@sanity/ui'
 import {AnimatePresence, motion, type Transition, type Variants} from 'motion/react'
-import {type KeyboardEvent, memo, useCallback, useMemo} from 'react'
+import {type CSSProperties, type KeyboardEvent, memo, useCallback, useMemo} from 'react'
 import TrapFocus, {type ReactFocusLockProps} from 'react-focus-lock'
-import {styled} from 'styled-components'
 import {Text, Box, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {Layer} from '../../../../../ui-components/layer/Layer'
+import {usePortal} from '../../../../../ui-components/portal/usePortal'
 import {CapabilityGate} from '../../../../components/CapabilityGate'
 import {UserAvatar} from '../../../../components/userAvatar/UserAvatar'
 import {type NavbarAction} from '../../../../config/studio/types'
@@ -23,6 +23,7 @@ import {WorkspaceMenuButton} from '../workspace/WorkspaceMenuButton'
 import {AppearanceMenu} from './ApperanceMenu'
 import {LocaleMenu} from './LocaleMenu'
 import {ManageMenu} from './ManageMenu'
+import {backdrop, innerCard, root} from './NavDrawer.css'
 
 const ANIMATION_TRANSITION: Transition = {
   bounce: 0,
@@ -50,32 +51,10 @@ const INNER_CARD_VARIANTS: Variants = {
   },
 }
 
-const Root = styled(Layer)`
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-`
+// `Layer` sets its own `position` inline, so the drawer's has to be passed the same way.
+const ROOT_STYLE: CSSProperties = {position: 'fixed'}
 
-const BackdropMotion = styled(motion.create(Card))`
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: var(--card-shadow-penumbra-color);
-`
-
-const InnerCardMotion = styled(motion.create(Card))`
-  position: relative;
-  pointer-events: all;
-  flex-direction: column;
-  height: 100%;
-  min-width: 200px;
-  max-width: 280px;
-  overflow: auto;
-`
+const InnerCardMotion = motion.create(Flex)
 
 interface NavDrawerProps {
   __internal_actions?: NavbarAction[]
@@ -156,8 +135,9 @@ export const NavDrawer = memo(function NavDrawer(props: NavDrawerProps) {
     <AnimatePresence>
       {isOpen && (
         <TrapFocus returnFocus whiteList={trapDrawerFocus}>
-          <Root onKeyDown={handleKeyDown}>
-            <BackdropMotion
+          <Layer className={root} onKeyDown={handleKeyDown} style={ROOT_STYLE}>
+            <motion.div
+              className={backdrop}
               animate="open"
               data-open={isOpen}
               exit="closed"
@@ -168,16 +148,18 @@ export const NavDrawer = memo(function NavDrawer(props: NavDrawerProps) {
             />
             <InnerCardMotion
               animate="open"
+              className={innerCard}
               data-open={isOpen}
-              display="flex"
               exit="closed"
-              height="fill"
+              flexDirection="column"
+              height="100%"
               initial="closed"
               shadow={1}
+              tone="default"
               transition={ANIMATION_TRANSITION}
               variants={INNER_CARD_VARIANTS}
             >
-              <Card borderBottom>
+              <Box borderBottom>
                 <Flex gap={3} padding={3} flexDirection="column">
                   <Flex alignItems="center">
                     {/* Current user */}
@@ -214,14 +196,14 @@ export const NavDrawer = memo(function NavDrawer(props: NavDrawerProps) {
                     </Flex>
                   )}
                 </Flex>
-              </Card>
+              </Box>
 
               {showPerspectives && (
-                <Card borderBottom flex="none" padding={3}>
+                <Box borderBottom flexShrink={0} padding={3}>
                   <Flex flexDirection="column" gap={2}>
                     <GlobalPerspectiveNav fullWidth />
                   </Flex>
-                </Card>
+                </Box>
               )}
 
               <Flex
@@ -232,7 +214,7 @@ export const NavDrawer = memo(function NavDrawer(props: NavDrawerProps) {
                 overflow="auto"
               >
                 {/* Tools */}
-                <Card flex="none" padding={2}>
+                <Box flexShrink={0} padding={2}>
                   {/* oxlint-disable-next-line react/static-components -- ToolMenu comes from useToolMenuComponent(), stable per workspace */}
                   <ToolMenu
                     activeToolName={activeToolName}
@@ -241,13 +223,13 @@ export const NavDrawer = memo(function NavDrawer(props: NavDrawerProps) {
                     isSidebarOpen={isOpen}
                     tools={tools}
                   />
-                </Card>
+                </Box>
 
                 <Flex flexDirection="column">
                   {actionNodes && (
-                    <Card flex="none" padding={2}>
+                    <Box flexShrink={0} padding={2}>
                       <VStack gap={1}>{actionNodes}</VStack>
-                    </Card>
+                    </Box>
                   )}
 
                   {setScheme && <AppearanceMenu setScheme={setScheme} />}
@@ -262,7 +244,7 @@ export const NavDrawer = memo(function NavDrawer(props: NavDrawerProps) {
                 <UserMenuAuthAction layout="drawer" />
               </CapabilityGate>
             </InnerCardMotion>
-          </Root>
+          </Layer>
         </TrapFocus>
       )}
     </AnimatePresence>

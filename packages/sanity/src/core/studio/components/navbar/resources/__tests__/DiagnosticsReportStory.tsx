@@ -1,4 +1,4 @@
-import {Card} from '@sanity/ui'
+import {Box} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
 import {DiagnosticsReport} from '../DiagnosticsReport'
@@ -11,13 +11,13 @@ import {DIAGNOSTICS_FIXTURE} from './diagnosticsFixture'
 export function DiagnosticsReportStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4}>
+      <Box padding={4} tone="default">
         <DiagnosticsReport
           diagnostics={DIAGNOSTICS_FIXTURE}
           onDownloadSchema={() => undefined}
           onRunAgain={() => undefined}
         />
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

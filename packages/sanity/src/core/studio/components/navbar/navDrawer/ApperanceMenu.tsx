@@ -1,6 +1,5 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
-import {Card} from '@sanity/ui'
-import {VStack} from 'ui5'
+import {Box, VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -18,7 +17,7 @@ export function AppearanceMenu({
   const options = useColorSchemeOptions(setScheme, t)
 
   return (
-    <Card borderTop flex="none" padding={2} overflow="auto">
+    <Box borderTop flexShrink={0} overflow="auto" padding={2}>
       <VStack as="ul" gap={1}>
         {options.map(({icon, label, name, onSelect, selected, title}) => (
           <VStack key={name} as="li">
@@ -36,6 +35,6 @@ export function AppearanceMenu({
           </VStack>
         ))}
       </VStack>
-    </Card>
+    </Box>
   )
 }

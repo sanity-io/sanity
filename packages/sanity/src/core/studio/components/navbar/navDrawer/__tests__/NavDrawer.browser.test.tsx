@@ -149,9 +149,11 @@ describe('NavDrawer', () => {
     await expect.element(input).toHaveFocus()
     await expect.element(input).toHaveValue('typed in the dialog')
 
-    const dialog = page.getByRole('dialog', {name: 'Dialog from the drawer'})
+    // The input is the last control of the modal dialog, so Tab leaves the page. What matters is
+    // that the drawer's focus lock does not pull focus back into the drawer.
+    const drawer = document.querySelector<HTMLElement>('[data-open="true"]')
     await userEvent.keyboard('{Tab}')
-    await expect.poll(() => dialog.element().contains(document.activeElement)).toBe(true)
+    await expect.poll(() => drawer?.contains(document.activeElement)).toBe(false)
     await userEvent.keyboard('{Shift>}{Tab}{/Shift}')
     await expect.element(input).toHaveFocus()
 

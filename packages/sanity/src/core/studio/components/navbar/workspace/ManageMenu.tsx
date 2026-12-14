@@ -1,16 +1,17 @@
 import {AddUserIcon} from '@sanity/icons/AddUser'
 import {CogIcon} from '@sanity/icons/Cog'
-import {TextSkeleton} from '@sanity/ui'
 import {Suspense, use} from 'react'
 import {type ObservablePromise} from 'react-rx'
 import {Text, Flex} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {TextSkeleton} from '../../../../../ui-components/skeleton/TextSkeleton'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useActiveWorkspace} from '../../../activeWorkspaceMatcher/useActiveWorkspace'
 import {useEnvAwareSanityWebsiteUrl} from '../../../hooks/useEnvAwareSanityWebsiteUrl'
 import {useWorkspace} from '../../../workspace'
 import {useCanInviteProjectMembers} from '../useCanInviteMembers'
+import {projectNameSkeleton} from './ManageMenu.css'
 import {WorkspacePreviewIcon} from './WorkspacePreview'
 
 function ProjectName({promise}: {promise: ObservablePromise<string | null>}) {
@@ -47,7 +48,7 @@ export function ManageMenu({
       <Flex alignItems="center">
         <WorkspacePreviewIcon icon={activeWorkspace.icon} size="large" />
         <Flex marginLeft={2} gap={2} flexDirection="column">
-          <Suspense fallback={<TextSkeleton size={0} animated style={{width: '8ch'}} />}>
+          <Suspense fallback={<TextSkeleton className={projectNameSkeleton} size={0} animated />}>
             <ProjectName promise={projectNamePromise} />
           </Suspense>
           <Text size={2} weight="medium" as="div" trim={true}>
@@ -64,7 +65,6 @@ export function ManageMenu({
           target="_blank"
           icon={CogIcon}
           text={t('user-menu.action.manage-project-aria-label')}
-          style={{'--card-border-color': 'unset'}}
         />
         {canInviteMembers && (
           <Button
@@ -74,7 +74,6 @@ export function ManageMenu({
             target="_blank"
             icon={AddUserIcon}
             text={t('user-menu.action.invite-members')}
-            style={{'--card-border-color': 'unset'}}
           />
         )}
       </Flex>
