@@ -1,30 +1,18 @@
-import {Card} from '@sanity/ui'
-import {type ReactNode, useCallback, useEffect, useRef, useState} from 'react'
-import {type ExecutionProps, styled} from 'styled-components'
-import {Code, Text, VStack, Box, type BoxProps} from 'ui5'
+import {type ElementType, type ReactNode, useCallback, useEffect, useRef, useState} from 'react'
 
+import {Box, type BoxProps, Card, Code, Text, VStack} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {pathToString} from '../../paths/helpers'
 import {type FieldChangeNode} from '../../types'
+import {codeWrapper, meta} from './DiffInspectWrapper.css'
 import {FromToArrow} from './FromToArrow'
 
 /** @internal */
 export interface DiffInspectWrapperProps {
   children: ReactNode
   change: FieldChangeNode
-  as?: ExecutionProps['as']
+  as?: ElementType
 }
-
-const CodeWrapper = styled.pre`
-  overflow-x: auto;
-  position: relative;
-`
-
-const Meta = styled.div`
-  position: absolute;
-  top: 0;
-  right: 0;
-`
 
 /** @internal */
 export function DiffInspectWrapper(
@@ -58,7 +46,7 @@ export function DiffInspectWrapper(
 }
 
 const MetaLabel = ({title}: {title: string}) => (
-  <Box padding={3} display="inline-block" as={Meta}>
+  <Box className={meta} padding={3} display="inline-block">
     <Text muted size={1} weight="medium" as="div" trim={true}>
       {title}
     </Text>
@@ -69,7 +57,7 @@ function DiffInspector({change}: {change: FieldChangeNode}): React.JSX.Element |
   const {t} = useTranslation()
   return (
     <VStack gap={3}>
-      <Card padding={3} tone="transparent" as={CodeWrapper} radius={1}>
+      <Card className={codeWrapper} padding={3} tone="transparent" as="pre" radius={1}>
         <MetaLabel title={t('changes.inspector.meta-label')} />
         <Code language="json" size={1} trim>
           {printMeta({
@@ -82,7 +70,7 @@ function DiffInspector({change}: {change: FieldChangeNode}): React.JSX.Element |
           })}
         </Code>
       </Card>
-      <Card as={CodeWrapper} tone="critical" padding={3} radius={1}>
+      <Card as="pre" className={codeWrapper} tone="critical" padding={3} radius={1}>
         <MetaLabel title={t('changes.inspector.from-label')} />
         <Code language="json" size={1} trim>
           {jsonify(change.diff.fromValue)}
@@ -91,7 +79,7 @@ function DiffInspector({change}: {change: FieldChangeNode}): React.JSX.Element |
       <Card>
         <FromToArrow direction="down" align="center" />
       </Card>
-      <Card as={CodeWrapper} tone="positive" padding={3} radius={1}>
+      <Card as="pre" className={codeWrapper} tone="positive" padding={3} radius={1}>
         <MetaLabel title={t('changes.inspector.to-label')} />
         <Code language="json" size={1} trim>
           {jsonify(change.diff.toValue)}

@@ -1,6 +1,6 @@
 import {type Slug} from '@sanity/types'
-import {Box} from 'ui5'
 
+import {Box} from '../../../../../ui-kit'
 import {type FieldPreviewComponent} from '../../../preview/types'
 import {slugWrapper} from './SlugPreview.css'
 

@@ -1,10 +1,16 @@
-import {type AvatarSize, AvatarStack, Skeleton} from '@sanity/ui'
-import {getTheme_v2, type ThemeColorAvatarColorKey} from '@sanity/ui/theme'
-import {useMemo} from 'react'
-import {css, styled} from 'styled-components'
-import {Text, Box, Flex, VStack, Icon} from 'ui5'
+import {type CSSProperties, useMemo} from 'react'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
+import {
+  type AvatarSize,
+  AvatarStack,
+  Box,
+  Flex,
+  Icon,
+  Skeleton,
+  Text,
+  VStack,
+} from '../../../../ui-kit'
 import {UserAvatar} from '../../../components/userAvatar/UserAvatar'
 import {useDateTimeFormat} from '../../../hooks/useDateTimeFormat'
 import {type RelativeTimeOptions, useRelativeTime} from '../../../hooks/useRelativeTime'
@@ -26,6 +32,7 @@ import {
   TIMELINE_ITEM_EVENT_TONE,
   TIMELINE_ITEM_I18N_KEY_MAPPING,
 } from './constants'
+import {avatarSkeleton, iconBox, nameSkeleton} from './Event.css'
 
 interface UserAvatarStackProps {
   maxLength?: number
@@ -44,59 +51,27 @@ function UserAvatarStack({maxLength, userIds, size, withTooltip = true}: UserAva
   )
 }
 
-const IconBox = styled(Flex)<{$color: ThemeColorAvatarColorKey}>((props) => {
-  const theme = getTheme_v2(props.theme)
-  const color = props.$color
-
-  return css`
-    background-color: ${theme.color.avatar[color].bg};
-    box-shadow: 0 0 0 1px var(--card-bg-color);
-
-    position: absolute;
-    width: ${theme.avatar.sizes[0].size}px;
-    height: ${theme.avatar.sizes[0].size}px;
-    right: -3px;
-    bottom: -3px;
-    border-radius: 50%;
-
-    & svg {
-      --sui-icon-color: ${theme.color.avatar[color].fg};
-    }
-  `
-})
-
 const RELATIVE_TIME_OPTIONS: RelativeTimeOptions = {
   minimal: true,
   useTemporalPhrase: true,
 }
-
-const AvatarSkeleton = styled(Skeleton)((props) => {
-  const theme = getTheme_v2(props.theme)
-  return css`
-    border-radius: 50%;
-    width: ${theme.avatar.sizes[1].size}px;
-    height: ${theme.avatar.sizes[1].size}px;
-  `
-})
-
-const NameSkeleton = styled(Skeleton)((props) => {
-  const theme = getTheme_v2(props.theme)
-  return css`
-    width: 6ch;
-    height: ${theme.font.text.sizes[0].lineHeight}px;
-  `
-})
 
 const UserLine = ({userId}: {userId: string}) => {
   const [user, loading] = useUser(userId)
 
   return (
     <Flex key={userId} alignItems="center" gap={2} padding={1}>
-      <Box>{loading || !user ? <AvatarSkeleton animated /> : <UserAvatar user={user} />}</Box>
+      <Box>
+        {loading || !user ? (
+          <Skeleton className={avatarSkeleton} animated />
+        ) : (
+          <UserAvatar user={user} />
+        )}
+      </Box>
       <Box>
         {loading || !user?.displayName ? (
           <Text size={1} as="div" trim={true}>
-            <NameSkeleton animated />
+            <Skeleton className={nameSkeleton} animated />
           </Text>
         ) : (
           <Text muted size={1} as="div" trim={true}>
@@ -190,13 +165,19 @@ export function Event({event, showChangesBy = 'tooltip'}: TimelineItemProps) {
       <Flex alignItems="center" gap={3}>
         <div style={{position: 'relative'}}>
           <UserAvatarStack maxLength={3} userIds={userIds.filter(Boolean)} size={2} />
-          <IconBox
+          <Flex
+            className={iconBox}
             alignItems="center"
             justifyContent="center"
-            $color={TIMELINE_ITEM_EVENT_TONE[type]}
+            style={
+              {
+                '--event-icon-box-bg-color': `var(--card-avatar-${TIMELINE_ITEM_EVENT_TONE[type]}-bg-color)`,
+                '--event-icon-box-fg-color': `var(--card-avatar-${TIMELINE_ITEM_EVENT_TONE[type]}-fg-color)`,
+              } as CSSProperties
+            }
           >
             {IconComponent && <Icon icon={IconComponent} size={0} />}
-          </IconBox>
+          </Flex>
         </div>
         <VStack gap={2}>
           <Text size={1} weight="medium" as="div" trim={true}>

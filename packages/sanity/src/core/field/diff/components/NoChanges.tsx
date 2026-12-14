@@ -1,5 +1,4 @@
-import {Text, Flex} from 'ui5'
-
+import {Flex, Text} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 
 /** @internal */
