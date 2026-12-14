@@ -1,7 +1,8 @@
 import {createDefaultConfig} from '@repo/package.bundle'
-import {defineConfig, mergeConfig} from 'vite'
+import {defineConfig, mergeConfig, type Plugin} from 'vite'
 
 import pkg from './package.json' with {type: 'json'}
+import {bundledFonts} from './scripts/bundledFonts.ts'
 
 export default defineConfig(() => {
   const {version, browserslist} = pkg
@@ -26,6 +27,9 @@ export default defineConfig(() => {
       },
     }),
     {
+      // The theme's fonts, from the same source as the `bundle.css` of the package build: prepended
+      // to the CDN stylesheet, with the woff2 files emitted next to it in `fonts/`
+      plugins: [bundledFonts('index.css') as Plugin],
       build: {
         lib: {
           // The browser entries only: `…/cli`, `sanity/cli` and `sanity/_internal` are for the CLI at
