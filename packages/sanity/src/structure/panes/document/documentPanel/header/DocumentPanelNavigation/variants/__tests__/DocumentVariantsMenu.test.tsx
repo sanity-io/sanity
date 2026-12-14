@@ -255,17 +255,17 @@ describe('DocumentVariantsMenu', () => {
     expect(within(firstTimeItem).queryByTestId('variant-version-count')).toBeNull()
   })
 
-  it('exposes the selected variant as the checked radio item', async () => {
+  it('exposes the selected variant as the checked item', async () => {
     mockUsePerspective.mockReturnValue(createPerspective({selectedVariants: [firstTime]}))
     render(<DocumentVariantsMenu />, {wrapper})
 
     const menu = await openMenu()
 
     const selectedItem = within(menu).getByTestId(`document-variant-${firstTime._id}`)
-    expect(selectedItem).toHaveAttribute('role', 'menuitemradio')
+    expect(selectedItem).toHaveAttribute('role', 'menuitem')
     expect(selectedItem).toHaveAttribute('aria-checked', 'true')
     const defaultItem = within(menu).getByTestId('document-variant-default')
-    expect(defaultItem).toHaveAttribute('role', 'menuitemradio')
+    expect(defaultItem).toHaveAttribute('role', 'menuitem')
     expect(defaultItem).toHaveAttribute('aria-checked', 'false')
     expect(within(menu).getByLabelText('Search variant definitions…')).toBe(
       within(menu).getByPlaceholderText('Search variant definitions…'),

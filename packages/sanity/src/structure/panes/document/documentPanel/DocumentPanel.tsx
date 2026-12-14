@@ -1,4 +1,3 @@
-import {BoundaryElementProvider, PortalProvider, usePortal} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {useEffect, useMemo, useRef, useState} from 'react'
 import {type ReleaseDocument, usePerspective, useWorkspace} from 'sanity'
@@ -28,6 +27,9 @@ import {
   isPausedCardinalityOneRelease,
 } from '../../../../core/util/releaseUtils'
 import {isDraftVersion} from '../../../../core/util/versionsUtils'
+import {BoundaryElementProvider} from '../../../../ui-components/boundaryElement/BoundaryElementProvider'
+import {PortalProvider} from '../../../../ui-components/portal/PortalProvider'
+import {usePortal} from '../../../../ui-components/portal/usePortal'
 import {PaneContent} from '../../../components/pane/PaneContent'
 import {usePane} from '../../../components/pane/usePane'
 import {usePaneLayout} from '../../../components/pane/usePaneLayout'

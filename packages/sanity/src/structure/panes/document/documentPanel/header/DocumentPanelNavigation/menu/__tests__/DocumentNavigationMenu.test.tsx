@@ -78,7 +78,7 @@ describe('DocumentNavigationMenu', () => {
     await userEvent.keyboard('{ArrowDown}')
 
     await waitFor(() => expect(screen.getByPlaceholderText('Find')).not.toHaveFocus())
-    expect(document.activeElement).toHaveAttribute('data-ui', 'MenuItem')
+    expect(document.activeElement).toHaveAttribute('role', 'menuitem')
   })
 
   it('leaves the filter alone on a touch device, where focus opens the on-screen keyboard', async () => {

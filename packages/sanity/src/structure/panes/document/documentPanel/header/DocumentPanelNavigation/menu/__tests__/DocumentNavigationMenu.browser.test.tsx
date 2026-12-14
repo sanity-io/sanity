@@ -1,6 +1,5 @@
 import {configure} from '@chromatic-com/vitest'
 import {AddIcon} from '@sanity/icons/Add'
-import {BoundaryElementProvider, Button} from '@sanity/ui'
 import {useState} from 'react'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -8,6 +7,8 @@ import {page, userEvent} from 'vitest/browser'
 
 import {expectStable} from '../../../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../../../test/browser/TestWrapper'
+import {BoundaryElementProvider} from '../../../../../../../../ui-components/boundaryElement/BoundaryElementProvider'
+import {Button} from '../../../../../../../../ui-components/button/Button'
 import {MenuItem} from '../../../../../../../../ui-components/menuItem/MenuItem'
 import {DocumentNavigationMenu} from '../DocumentNavigationMenu'
 
@@ -34,7 +35,7 @@ function MenuStory({
       {/* The page, not the short test pane, bounds the popover, so it opens at its full height */}
       <BoundaryElementProvider element={document.documentElement}>
         <DocumentNavigationMenu
-          button={<Button data-testid="open-menu" text="Open" />}
+          button={<Button data-testid="open-menu" text="Open" tooltipProps={null} />}
           filterPlaceholder="Search"
           filterQuery={filterQuery}
           // Every row of the pill menus has an icon, so every row reserves the icon slot

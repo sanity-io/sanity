@@ -1,6 +1,5 @@
-import {Card} from '@sanity/ui'
 import {type ReactNode} from 'react'
-import {Flex, Text} from 'ui5'
+import {Box, Flex, Text} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../../test/browser/TestWrapper'
 import {VariantMark} from '../../../../../../../core/variants/components/VariantMark'
@@ -30,7 +29,7 @@ function Labelled(props: {label: string; testId: string; children: ReactNode}) {
 export function DropdownButtonStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 480}}>
+      <Box padding={4} style={{maxWidth: 480}} tone="default">
         <Flex alignItems="flex-start" flexDirection="column" gap={5}>
           <Labelled label="No selection" testId="dropdown-button-idle">
             <DropdownButton icon={<VariantMark />} text="Variants" />
@@ -52,7 +51,7 @@ export function DropdownButtonStory() {
             />
           </Labelled>
         </Flex>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

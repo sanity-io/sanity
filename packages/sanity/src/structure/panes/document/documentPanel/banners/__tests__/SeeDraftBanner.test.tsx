@@ -245,7 +245,7 @@ describe('SeeDraftBanner', () => {
     await renderBanner()
 
     const banner = await screen.findByTestId('see-draft-banner')
-    expect(banner).toHaveAttribute('data-tone', 'suggest')
+    expect(banner).toHaveClass('sui-tone-suggest')
   })
 
   it('is neutral grey with Variants on, so it keeps a background', async () => {
@@ -253,7 +253,7 @@ describe('SeeDraftBanner', () => {
 
     const banner = await screen.findByTestId('see-draft-banner')
     // `default` would paint the pane's own colour and the banner would have no visible fill
-    expect(banner).toHaveAttribute('data-tone', 'neutral')
+    expect(banner).toHaveClass('sui-tone-neutral')
     expect(screen.getByRole('button', {name: 'View draft'})).toBeInTheDocument()
   })
 })

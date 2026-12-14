@@ -11,3 +11,14 @@ export const contentTruncatesChips = css({
     maxWidth: '100%',
   },
 })
+
+/**
+ * Resets a banner's tint around a filled action: no fill and no shadow of its own, so the button
+ * sits on the banner's tint.
+ */
+export const neutralAction = css({
+  '&&': {
+    background: 'transparent',
+    boxShadow: 'none',
+  },
+})

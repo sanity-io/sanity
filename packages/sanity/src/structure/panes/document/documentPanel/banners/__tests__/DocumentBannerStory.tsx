@@ -1,9 +1,9 @@
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {type CardTone, Card} from '@sanity/ui'
-import {Text, type TextProps, VStack} from 'ui5'
+import {Box, Text, type TextProps, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {type CardTone} from '../../../../../../ui-components/tones/tones'
 import {Banner} from '../Banner'
 
 const TONES: CardTone[] = ['transparent', 'primary', 'caution', 'critical', 'suggest']
@@ -17,7 +17,7 @@ const TONES: CardTone[] = ['transparent', 'primary', 'caution', 'critical', 'sug
 export function DocumentBannerStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 560}}>
+      <Box padding={4} style={{maxWidth: 560}} tone="default">
         <VStack gap={3}>
           {TONES.map((tone) => (
             <VStack key={tone} gap={2}>
@@ -61,7 +61,7 @@ export function DocumentBannerStory() {
             />
           </VStack>
         </VStack>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

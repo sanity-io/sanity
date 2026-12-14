@@ -1,7 +1,6 @@
 import {takeSnapshot} from '@chromatic-com/vitest'
 import {type ReleaseDocument, type SanityDocument} from '@sanity/client'
 import {defineField, defineType, type ObjectSchemaType} from '@sanity/types'
-import {ThemeColorProvider} from '@sanity/ui'
 import {type ReactNode, useMemo, useState} from 'react'
 import {BehaviorSubject} from 'rxjs'
 import {
@@ -722,16 +721,14 @@ describe('document panel banners', () => {
     })
     const setParams = vi.fn()
     const draftsBanner = (scheme: 'light' | 'dark', testId: string) => (
-      <ThemeColorProvider scheme={scheme}>
-        <div data-testid={testId}>
-          <BannerHarness
-            perspective={withVariant(draftsPerspective)}
-            router={{params: {inspect: DOCUMENT_GROUP_INSPECTOR_NAME}, setParams}}
-          >
-            <DocumentNotInVariantBanner bannerCase={{kind: 'create', perspective: 'drafts'}} />
-          </BannerHarness>
-        </div>
-      </ThemeColorProvider>
+      <div data-testid={testId} style={{colorScheme: scheme}}>
+        <BannerHarness
+          perspective={withVariant(draftsPerspective)}
+          router={{params: {inspect: DOCUMENT_GROUP_INSPECTOR_NAME}, setParams}}
+        >
+          <DocumentNotInVariantBanner bannerCase={{kind: 'create', perspective: 'drafts'}} />
+        </BannerHarness>
+      </div>
     )
 
     await render(

@@ -1,9 +1,10 @@
-import {type BadgeTone} from '@sanity/ui'
-import {type ReactNode} from 'react'
+import {type ComponentProps, type ReactNode} from 'react'
 
 import {VersionInlineBadge} from '../../../../../core/releases/components/VersionInlineBadge'
 import {VariantMark} from '../../../../../core/variants/components/VariantMark'
 import {leadWithChip, variantChipMark} from './VariantBannerChips.css'
+
+type BadgeTone = ComponentProps<typeof VersionInlineBadge>['$tone']
 
 /**
  * The props `<Translate>` forwards to every chip in a variant banner's sentence (it passes the

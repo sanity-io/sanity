@@ -1,16 +1,16 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {ChevronUpIcon} from '@sanity/icons/ChevronUp'
-import {Container, useClickOutsideEvent} from '@sanity/ui'
 import {useMemo, useRef, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Flex} from 'ui5'
+import {Container, Flex} from 'ui5'
 
 import {Chip} from '../../../../../core/releases/components/Chip'
 import {VersionChip} from '../../../../../core/releases/components/documentHeader/VersionChip'
 import {type VersionInfoDocumentStub} from '../../../../../core/releases/store/types'
 import {type AgentVersionDisplay} from '../../../../../core/store/agent/useAgentVersionDisplay'
 import {getPublishedId, getVersionFromId} from '../../../../../core/util/draftUtils'
+import {useClickOutsideEvent} from '../../../../../ui-components/hooks/useClickOutsideEvent'
 import {Popover} from '../../../../../ui-components/popover/Popover'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 
@@ -101,8 +101,6 @@ export function NonReleaseVersionsSelect(props: {
           content={t(`release.chip.tooltip.other-${mode}`, {
             count: otherNonReleaseVersions.length,
           })}
-          fallbackPlacements={[]}
-          portal
           placement={nonReleaseDropdownOpen ? 'top' : 'bottom'}
         >
           <Chip
@@ -119,16 +117,12 @@ export function NonReleaseVersionsSelect(props: {
       ) : null}
 
       <Popover
-        animate={false}
         open={nonReleaseDropdownOpen}
-        portal
-        arrow
         ref={popoverRef}
         placement="bottom"
         referenceElement={popoverReferenceElement}
-        zOffset={10}
         content={
-          <Container width={1}>
+          <Container size={1}>
             <Flex padding={3} gap={2} flexWrap="wrap">
               {otherNonReleaseVersions.map((nonReleaseVersion) => {
                 const scopeId = nonReleaseVersion._system.scopeId!

@@ -247,9 +247,10 @@ describe('CopyDocumentActions', () => {
       renderActions()
       await clickMenuItem('copy-link-to-document')
 
+      // The toaster's live region repeats the toast text
       expect(
-        await screen.findByText('panes.document-operation-results.operation-success_copy-url'),
-      ).toBeInTheDocument()
+        await screen.findAllByText('panes.document-operation-results.operation-success_copy-url'),
+      ).not.toHaveLength(0)
     })
 
     it('logs DocumentURLCopied telemetry event', async () => {
@@ -401,9 +402,10 @@ describe('CopyDocumentActions', () => {
       renderActions()
       await clickMenuItem('copy-document-id')
 
+      // The toaster's live region repeats the toast text
       expect(
-        await screen.findByText('panes.document-operation-results.operation-success_copy-id'),
-      ).toBeInTheDocument()
+        await screen.findAllByText('panes.document-operation-results.operation-success_copy-id'),
+      ).not.toHaveLength(0)
     })
 
     it('logs DocumentIDCopied telemetry event', async () => {
