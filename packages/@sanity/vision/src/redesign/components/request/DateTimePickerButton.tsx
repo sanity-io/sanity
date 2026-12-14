@@ -86,7 +86,17 @@ export function DateTimePickerButton(props: DateTimePickerButtonProps) {
           constrainSize
           content={
             <PickerContent onClose={close} popover={popover}>
-              <Box overflow="auto">
+              <Box
+                onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
+                  // Closes the calendar alone: Escape would otherwise also close the dialog or
+                  // popover the field sits in
+                  if (event.key !== 'Escape') return
+                  event.preventDefault()
+                  event.stopPropagation()
+                  close()
+                }}
+                overflow="auto"
+              >
                 <FocusLock
                   onDeactivation={() => {
                     input?.focus()

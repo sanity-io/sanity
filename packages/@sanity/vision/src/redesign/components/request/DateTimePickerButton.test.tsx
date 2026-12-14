@@ -116,6 +116,19 @@ describe('the date and time param input', () => {
     expect(screen.queryByTestId('date-picker')).toBeNull()
   })
 
+  it('closes on Escape alone, so the dialog or popover around the form stays open', () => {
+    const onKeyDown = vi.fn()
+    render(
+      <div onKeyDown={onKeyDown}>
+        <Harness initial="{}" />
+      </div>,
+    )
+    fireEvent.click(screen.getByRole('button', {name: 'calendar.button.aria-label'}))
+    fireEvent.keyDown(screen.getByTestId('date-picker'), {key: 'Escape'})
+    expect(screen.queryByTestId('date-picker')).toBeNull()
+    expect(onKeyDown).not.toHaveBeenCalled()
+  })
+
   it('forwards focus and blur of the text input', () => {
     const onFocus = vi.fn()
     const onBlur = vi.fn()
