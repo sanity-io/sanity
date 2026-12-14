@@ -25,8 +25,10 @@ const styles = stylex.create({
   },
 })
 
-/** A stand-in for an element: all a popover needs of it is where it is. */
-type VirtualElement = Pick<HTMLElement, 'getBoundingClientRect'>
+/** Not an element, though typed as one: a text cursor, for instance, only has a rectangle. */
+function isVirtual(reference: unknown): boolean {
+  return reference !== null && reference !== undefined && !(reference instanceof Element)
+}
 
 /** @internal */
 export type PopoverProps = {
@@ -56,7 +58,7 @@ export type PopoverProps = {
    * An element, or a virtual one that only has a `getBoundingClientRect()` (a text cursor): the
    * popover anchors to a hidden box placed at that rectangle.
    */
-  referenceElement?: HTMLElement | VirtualElement | null
+  referenceElement?: HTMLElement | null
   tone?: StateTone | 'transparent'
   /**
    * A container width index (`0` to `5`), or `auto`. A list of them, one for each breakpoint, takes
@@ -124,7 +126,7 @@ export function Popover(
   const anchorRef = useRef<Element | null>(null)
   const [childElement, setChildElement] = useState<HTMLElement | null>(null)
   const virtualAnchorRef = useRef<HTMLDivElement | null>(null)
-  const isVirtualReference = Boolean(referenceElement) && !(referenceElement instanceof Element)
+  const isVirtualReference = isVirtual(referenceElement)
   const {placement, alignment} = toAstryxPlacement(placementProp)
   const width = Array.isArray(widthProp) ? (widthProp.at(-1) ?? 'auto') : widthProp
 
