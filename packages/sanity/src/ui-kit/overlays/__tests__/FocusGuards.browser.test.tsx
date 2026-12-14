@@ -6,6 +6,7 @@ import {page, userEvent} from 'vitest/browser'
 import {Popover} from '..'
 import {Menu, MenuButton, MenuItem} from '../../menu'
 import {KitProvider} from '../../theme'
+import {shownElement} from './shownElement'
 
 function TabStops(props: {withMenu?: boolean}) {
   const [open, setOpen] = useState(false)
@@ -95,7 +96,7 @@ describe('focus guards', () => {
     await userEvent.click(page.getByTestId('menu-button'))
     await expect.element(page.getByRole('menuitem', {name: 'Item'})).toBeVisible()
     await userEvent.keyboard('{Escape}')
-    await expect.poll(() => document.querySelector('[role="menu"]')).toBeNull()
+    await expect.poll(() => shownElement('[role="menu"]')).toBeNull()
 
     page.getByTestId('before').element().focus()
     const visited = await walk(4)

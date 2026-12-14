@@ -3,7 +3,14 @@ import {type ComponentProps, type ElementType, type JSX} from 'react'
 import {type Radius} from '../props'
 
 /** @public */
-export type SelectableTone = 'default' | 'primary' | 'positive' | 'caution' | 'critical' | 'suggest'
+export type SelectableTone =
+  | 'default'
+  | 'neutral'
+  | 'primary'
+  | 'positive'
+  | 'caution'
+  | 'critical'
+  | 'suggest'
 
 /** @public */
 export type ControlFontWeight = 'regular' | 'medium' | 'semibold' | 'bold'

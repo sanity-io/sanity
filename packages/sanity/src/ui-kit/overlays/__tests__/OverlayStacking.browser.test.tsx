@@ -4,6 +4,7 @@ import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
 import {Dialog, Popover, Tooltip, TooltipDelayGroupProvider} from '..'
+import {shownElement} from './shownElement'
 
 function zIndexOf(testId: string): number {
   const element = document.querySelector(`[data-testid="${testId}"]`)
@@ -134,7 +135,7 @@ describe('overlay stacking', () => {
 
     await userEvent.hover(page.getByTestId('first-reference'))
     // The group's delay is 1s: the first tooltip is not there yet
-    expect(document.querySelector('[data-testid="first"]')).toBeNull()
+    expect(shownElement('[data-testid="first"]')).toBeNull()
     await expect.element(page.getByTestId('first'), {timeout: 5000}).toBeVisible()
 
     await userEvent.hover(page.getByTestId('second-reference'))

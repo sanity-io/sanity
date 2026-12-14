@@ -1,6 +1,6 @@
 import {Popover as BasePopover} from '@base-ui/react/popover'
 import {clsx} from 'clsx'
-import {type CSSProperties, type ReactNode} from 'react'
+import {Activity, type CSSProperties, type ReactNode} from 'react'
 
 import {useBoundaryElement} from '../layer/BoundaryElementProvider'
 import {LAYER_Z_OFFSET} from '../layer/constants'
@@ -8,8 +8,12 @@ import {LayerProvider} from '../layer/LayerProvider'
 import {usePopupContainer} from '../layer/Portal'
 import {popupPortal} from '../layer/Portal.css'
 import {useLayer} from '../layer/useLayer'
+import {containerWidthToPx} from '../overlays/containerSizes'
 import {getCollisionAvoidance} from '../overlays/placement'
+import {type PopoverMargins, type PopoverWidth} from '../overlays/popover/Popover'
+import {useOverlayVisibility} from '../overlays/useOverlayVisibility'
 import {useReferenceHidden} from '../overlays/useReferenceHidden'
+import {resolveProps, sizeDefs} from '../props'
 import {type PopupTone, PortalThemeProvider, usePortalTheme} from '../theme/portalTheme'
 import {type KitScheme, type KitTheme} from '../theme/types'
 import {menuPopup, menuPositioner} from './MenuPopover.css'
@@ -39,6 +43,13 @@ export type MenuPopoverPlacement =
  * @public
  */
 export interface MenuPopoverProps {
+  /**
+   * Space kept free around the popup: top, right, bottom, left. The top and left margins move it
+   * away from the reference, the sum of each axis is taken off the room `constrainSize` leaves.
+   *
+   * @beta
+   */
+  '__unstable_margins'?: PopoverMargins
   'animate'?: boolean
   'arrow'?: boolean
   /** Keep the popup within the space left in the viewport, scrolling it when it does not fit */
@@ -54,10 +65,10 @@ export interface MenuPopoverProps {
   'padding'?: number | number[]
   'placement'?: MenuPopoverPlacement
   /**
-   * Where the popup renders: the portal element (`document.body` without one), or, for `false`,
-   * in place
+   * Where the popup renders: the default portal element (`document.body` without one), the portal
+   * element of that name from `PortalProvider`'s `__unstable_elements`, or, for `false`, in place
    */
-  'portal'?: boolean
+  'portal'?: boolean | string
   'preventOverflow'?: boolean
   'radius'?: number | 'full' | (number | 'full')[]
   /**
@@ -71,13 +82,23 @@ export interface MenuPopoverProps {
   'shadow'?: number | number[]
   /** Defaults to the tone of the `Card` or `KitProvider` the popup is declared in */
   'tone'?: PopupTone
-  'width'?: number | 'auto'
+  /** An index of the theme's container widths, or one for each media breakpoint */
+  'width'?: PopoverWidth | PopoverWidth[]
   'zOffset'?: number | number[]
   'className'?: string
   'style'?: CSSProperties
   'data-testid'?: string
   'data-ui'?: string
 }
+
+const NO_MARGINS: PopoverMargins = [0, 0, 0, 0]
+
+/**
+ * Base UI sets `pointer-events: none` on the positioner of a closed popup. The closed content is
+ * hidden (`display: none`) and takes no pointer in a browser, as `@sanity/ui`'s does not, but a
+ * test of a studio that goes for the items of a menu that has just closed would be refused.
+ */
+const CLOSED_POINTER_EVENTS = {pointerEvents: 'auto'} as const
 
 /** The menu decides when it closes, so Base UI's dismissal does nothing but let the event through */
 function keepOpenState(
@@ -109,6 +130,7 @@ export function usePopoverParts(
   state: {anchor: HTMLElement | null | undefined; open: boolean},
 ) {
   const {
+    '__unstable_margins': margins = NO_MARGINS,
     className,
     constrainSize,
     disabled,
@@ -141,6 +163,14 @@ export function usePopoverParts(
     state.open && !disabled,
   )
   const shiftAlign = preventOverflow || constrainSize || matchReferenceWidth
+  const size = resolveProps(
+    {
+      width: matchReferenceWidth
+        ? undefined
+        : containerWidthToPx(width === undefined ? [] : [width].flat(), null),
+    },
+    sizeDefs,
+  )
 
   return {
     disabled,
@@ -163,6 +193,10 @@ export function usePopoverParts(
       },
       'collisionBoundary': floatingBoundary ?? boundary.element ?? undefined,
       'className': menuPositioner,
+      'style': {
+        marginTop: margins[0] || undefined,
+        marginLeft: margins[3] || undefined,
+      },
       'data-reference-hidden': referenceHidden ? '' : undefined,
     },
     popup: {
@@ -174,8 +208,13 @@ export function usePopoverParts(
       'data-match-width': matchReferenceWidth ? '' : undefined,
       'data-radius': baseValue(radius),
       'data-shadow': baseValue(shadow),
-      'className': clsx(portalTheme.className, menuPopup, className),
-      'style': typeof width === 'number' ? {...style, width} : style,
+      'className': clsx(portalTheme.className, menuPopup, size.className, className),
+      'style': {
+        ...size.style,
+        '--kit-popover-margin-x': `${margins[1] + margins[3]}px`,
+        '--kit-popover-margin-y': `${margins[0] + margins[2]}px`,
+        ...style,
+      } as CSSProperties,
     },
   }
 }
@@ -188,13 +227,15 @@ export function usePopoverParts(
  * @internal
  */
 export function PopupLayer(props: {
+  /** Whether the layer takes part in the layer stack: `false` for the popup of a closed menu */
+  active?: boolean
   children: (zIndex: number) => ReactNode
   theme: KitTheme
   zOffset: number | number[]
 }) {
   return (
     <PortalThemeProvider theme={props.theme}>
-      <LayerProvider zOffset={props.zOffset}>
+      <LayerProvider active={props.active} zOffset={props.zOffset}>
         <PopupLayerChildren>{props.children}</PopupLayerChildren>
       </LayerProvider>
     </PortalThemeProvider>
@@ -208,7 +249,10 @@ function PopupLayerChildren(props: {children: (zIndex: number) => ReactNode}) {
 /**
  * The surface a menu opens in: a Base UI popover (portal, positioner and popup) anchored to
  * `anchorElement`. Dismissal is not Base UI's: the `Menu` inside owns Escape, clicks outside and
- * focus leaving, because its callbacks are part of the `Menu` API.
+ * focus leaving, because its callbacks are part of the `Menu` API. The menu is rendered from the
+ * first time it opens, or the button gets focus or the pointer (as in `@sanity/ui`), and stays
+ * mounted while closed, under a hidden `Activity`: its Escape and outside press handling is
+ * switched off and its layer is inactive.
  *
  * @internal
  */
@@ -221,6 +265,7 @@ export function MenuPopover(props: {
 }) {
   const {anchorElement, children, defaultPlacement = 'bottom', open, popover = {}} = props
   const parts = usePopoverParts(popover, defaultPlacement, {anchor: anchorElement, open})
+  const visibility = useOverlayVisibility(open, {intent: anchorElement, lazy: true})
 
   if (parts.disabled) return null
 
@@ -228,27 +273,43 @@ export function MenuPopover(props: {
     <>
       {parts.inline}
       {parts.isWaitingForContainer ? null : (
-        <BasePopover.Root open={open} modal={false} onOpenChange={keepOpenState}>
-          <BasePopover.Portal className={popupPortal} container={parts.portalContainer}>
-            <PopupLayer theme={parts.theme} zOffset={parts.zOffset}>
-              {(zIndex) => (
-                <BasePopover.Positioner
-                  anchor={parts.anchorElement ?? anchorElement}
-                  {...parts.positioner}
-                  style={{zIndex}}
-                >
-                  <BasePopover.Popup
-                    initialFocus={false}
-                    finalFocus={false}
-                    role="presentation"
-                    {...parts.popup}
-                  >
-                    {children}
-                  </BasePopover.Popup>
-                </BasePopover.Positioner>
-              )}
-            </PopupLayer>
-          </BasePopover.Portal>
+        <BasePopover.Root
+          open={open}
+          modal={false}
+          onOpenChange={keepOpenState}
+          onOpenChangeComplete={visibility.onOpenChangeComplete}
+        >
+          {visibility.rendered ? (
+            <BasePopover.Portal
+              className={popupPortal}
+              container={parts.portalContainer}
+              keepMounted
+            >
+              <PopupLayer active={open} theme={parts.theme} zOffset={parts.zOffset}>
+                {(zIndex) => (
+                  <Activity mode={visibility.mode}>
+                    <BasePopover.Positioner
+                      anchor={parts.anchorElement ?? anchorElement}
+                      {...parts.positioner}
+                      // See the positioner of `Popover`: the content has to be there to focus as
+                      // soon as `open` is
+                      hidden={false}
+                      style={{...parts.positioner.style, ...CLOSED_POINTER_EVENTS, zIndex}}
+                    >
+                      <BasePopover.Popup
+                        initialFocus={false}
+                        finalFocus={false}
+                        role="presentation"
+                        {...parts.popup}
+                      >
+                        {children}
+                      </BasePopover.Popup>
+                    </BasePopover.Positioner>
+                  </Activity>
+                )}
+              </PopupLayer>
+            </BasePopover.Portal>
+          ) : null}
         </BasePopover.Root>
       )}
     </>

@@ -15,7 +15,7 @@ import {KitTabListContext} from 'sanity/_singletons'
 import {renderIcon} from '../controls/internal/renderIcon'
 import {text as textStyle} from '../menu/text.css'
 import {type MenuTone} from '../menu/types'
-import {baseValue, propsOf, setRef} from '../menu/utils'
+import {baseValue, propsOf, setRef, toneOf} from '../menu/utils'
 import {
   gapDefs,
   paddingDefs,
@@ -120,10 +120,10 @@ export function Tab(props: TabProps) {
     'data-ui': 'Tab',
     ...rest,
     'aria-selected': selected ? ('true' as const) : ('false' as const),
-    'className': clsx(tab, tabTone[disabled ? 'default' : tone], shape.className),
+    'className': clsx(tab, tabTone[toneOf(tone, disabled)], shape.className),
     'data-disabled': disabled ? '' : undefined,
     'data-selected': selected ? '' : undefined,
-    'data-tone': disabled ? 'default' : tone,
+    'data-tone': toneOf(tone, disabled),
     'onBlur': (event: React.FocusEvent<HTMLButtonElement>) => {
       focusedRef.current = false
       onBlur?.(event)

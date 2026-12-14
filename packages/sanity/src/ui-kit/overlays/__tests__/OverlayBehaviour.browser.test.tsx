@@ -5,6 +5,7 @@ import {page, userEvent} from 'vitest/browser'
 
 import {Dialog, DialogProvider, Popover, Tooltip} from '..'
 import {PortalProvider} from '../../layer'
+import {shownElement} from './shownElement'
 
 /**
  * A dialog that closes itself on Escape, like the studio's dialogs do, with a popover the studio
@@ -179,7 +180,7 @@ describe('overlay behaviour', () => {
     await expect.element(page.getByTestId('tooltip')).toBeVisible()
 
     await userEvent.keyboard('{Escape}')
-    await expect.poll(() => document.querySelector('[data-testid="tooltip"]')).toBeNull()
+    await expect.poll(() => shownElement('[data-testid="tooltip"]')).toBeNull()
     expect(onDialogClose).not.toHaveBeenCalled()
   })
 

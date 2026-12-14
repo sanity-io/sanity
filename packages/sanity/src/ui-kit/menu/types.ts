@@ -11,5 +11,17 @@ export type PolymorphicProps<Own, E extends ElementType> = Own & {as?: E} & Omit
     keyof Own | 'as'
   >
 
-/** The tones a menu row can have @public */
-export type MenuTone = 'default' | 'primary' | 'positive' | 'caution' | 'critical' | 'suggest'
+/**
+ * The tones a menu row can have. `neutral` is painted as `default`, as the Sanity theme has no
+ * separate neutral surface.
+ *
+ * @public
+ */
+export type MenuTone =
+  | 'default'
+  | 'neutral'
+  | 'primary'
+  | 'positive'
+  | 'caution'
+  | 'critical'
+  | 'suggest'

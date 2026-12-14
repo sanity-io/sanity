@@ -1,6 +1,14 @@
 import {Tooltip as TooltipPrimitive} from '@base-ui/react/tooltip'
 import {clsx} from 'clsx'
-import {type CSSProperties, type HTMLProps, type ReactElement, type ReactNode, use} from 'react'
+import {
+  Activity,
+  type CSSProperties,
+  type HTMLProps,
+  type ReactElement,
+  type ReactNode,
+  use,
+  useState,
+} from 'react'
 import {KitTooltipDelayGroupContext} from 'sanity/_singletons'
 
 import {useBoundaryElement} from '../../layer/BoundaryElementProvider'
@@ -21,6 +29,7 @@ import {
 } from '../placement'
 import {animated, arrow as arrowClass, surface} from '../popup.css'
 import {arrowStyle, PopupArrowGraphic} from '../PopupArrow'
+import {useOverlayVisibility} from '../useOverlayVisibility'
 import {useReferenceChild} from '../useReference'
 import {positioner as positionerClass, popup as popupClass} from './Tooltip.css'
 
@@ -74,7 +83,12 @@ function toArray<T>(value: T | T[] | undefined): T[] {
   return Array.isArray(value) ? value : [value]
 }
 
-/** Opens on hover and keyboard focus of its child, closes on leave, blur, click and Escape. */
+/**
+ * Opens on hover and keyboard focus of its child, closes on leave, blur, click and Escape. Its
+ * content is rendered from the first render and stays mounted while the tooltip is closed, as in
+ * `@sanity/ui`, under a hidden `Activity` and outside the layer stack. A `disabled` tooltip renders
+ * its child and nothing else.
+ */
 export function Tooltip(
   props: TooltipProps & Omit<HTMLProps<HTMLDivElement>, 'as' | 'children' | 'content'>,
 ): React.JSX.Element {
@@ -107,6 +121,8 @@ export function Tooltip(
   const {container, inline} = usePopupContainer(portal)
   const {child} = useReferenceChild(children)
   const portalTheme = usePortalTheme('inherit', scheme)
+  const [open, setOpen] = useState(false)
+  const visibility = useOverlayVisibility(open)
 
   if (!child) return <></>
 
@@ -121,60 +137,68 @@ export function Tooltip(
     <TooltipPrimitive.Root
       disableHoverablePopup
       disabled={disabled || !content}
-      onOpenChange={(_open, details) => {
+      onOpenChange={(nextOpen, details) => {
         // Escape closes a tooltip without keeping the key press from the listeners of the window
         if (details.reason === 'escape-key') details.allowPropagation()
+        setOpen(nextOpen)
       }}
+      onOpenChangeComplete={visibility.onOpenChangeComplete}
+      open={open}
     >
       <TooltipPrimitive.Trigger
         closeDelay={inGroup ? undefined : closeDelay}
         delay={inGroup ? undefined : openDelay}
         render={child}
       />
-      {portal === false && !container ? null : (
-        <TooltipPrimitive.Portal container={container ?? undefined}>
+      {disabled || (portal === false && !container) ? null : (
+        <TooltipPrimitive.Portal container={container ?? undefined} keepMounted>
           <PortalThemeProvider theme={portalTheme.theme}>
-            <LayerProvider zOffset={zOffset}>
-              <TooltipLayer
-                align={align}
-                boundaryElement={boundaryElement}
-                collisionAvoidance={getCollisionAvoidance({
-                  avoidCollisions: true,
-                  fallbackPlacements,
-                  placement,
-                })}
-                side={side}
-              >
-                <TooltipPrimitive.Popup
-                  data-ui="Tooltip__card"
-                  render={(popupProps, state) => (
-                    <div {...popupProps} data-placement={joinPlacement(state.side, state.align)} />
-                  )}
-                  {...portalTheme.attributes}
-                  {...rest}
-                  className={clsx(
-                    surface,
-                    popupClass,
-                    animate ? animated : undefined,
-                    portalTheme.className,
-                    shape.className,
-                    paddingProps.className,
-                    className,
-                  )}
-                  ref={ref}
-                  style={{...paddingProps.style, ...style}}
+            <LayerProvider active={open} zOffset={zOffset}>
+              <Activity mode={visibility.mode}>
+                <TooltipLayer
+                  align={align}
+                  boundaryElement={boundaryElement}
+                  collisionAvoidance={getCollisionAvoidance({
+                    avoidCollisions: true,
+                    fallbackPlacements,
+                    placement,
+                  })}
+                  side={side}
                 >
-                  {content}
-                  {arrow ? (
-                    <TooltipPrimitive.Arrow
-                      className={arrowClass}
-                      style={arrowStyle(15, 6) as CSSProperties}
-                    >
-                      <PopupArrowGraphic width={15} height={6} />
-                    </TooltipPrimitive.Arrow>
-                  ) : null}
-                </TooltipPrimitive.Popup>
-              </TooltipLayer>
+                  <TooltipPrimitive.Popup
+                    data-ui="Tooltip__card"
+                    render={(popupProps, state) => (
+                      <div
+                        {...popupProps}
+                        data-placement={joinPlacement(state.side, state.align)}
+                      />
+                    )}
+                    {...portalTheme.attributes}
+                    {...rest}
+                    className={clsx(
+                      surface,
+                      popupClass,
+                      animate ? animated : undefined,
+                      portalTheme.className,
+                      shape.className,
+                      paddingProps.className,
+                      className,
+                    )}
+                    ref={ref}
+                    style={{...paddingProps.style, ...style}}
+                  >
+                    {content}
+                    {arrow ? (
+                      <TooltipPrimitive.Arrow
+                        className={arrowClass}
+                        style={arrowStyle(15, 6) as CSSProperties}
+                      >
+                        <PopupArrowGraphic width={15} height={6} />
+                      </TooltipPrimitive.Arrow>
+                    ) : null}
+                  </TooltipPrimitive.Popup>
+                </TooltipLayer>
+              </Activity>
             </LayerProvider>
           </PortalThemeProvider>
         </TooltipPrimitive.Portal>

@@ -1,7 +1,14 @@
 import {Toast} from '@base-ui/react/toast'
 import {CloseIcon} from '@sanity/icons/Close'
 import {clsx} from 'clsx'
-import {type CSSProperties, useEffect, useEffectEvent, useLayoutEffect, useMemo} from 'react'
+import {
+  type CSSProperties,
+  useEffect,
+  useEffectEvent,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+} from 'react'
 
 import {usePrefersReducedMotion} from '../hooks/usePrefersReducedMotion'
 import {LayerProvider, useLayer} from '../layer'
@@ -24,6 +31,7 @@ import {
 import {DEFAULT_DURATION, type ToastController, type ToastData} from './toastController'
 import {type ToastProviderProps} from './ToastProvider'
 import {type ToastStatus} from './types'
+import {useLegacyToastOffset} from './useLegacyToastOffset'
 
 type ToastItem = Toast.Root.ToastObject<ToastData>
 
@@ -137,6 +145,7 @@ function ToastList(props: ToastLayoutProps) {
   const {gap = 3, padding = 4, ...paddingProps} = props
   const {toasts, close} = Toast.useToastManager<ToastData>()
   const {zIndex} = useLayer()
+  const viewportRef = useRef<HTMLDivElement>(null)
   // The viewport renders where the provider is, which may be outside every `KitProvider`
   const portalTheme = usePortalTheme()
 
@@ -153,11 +162,14 @@ function ToastList(props: ToastLayoutProps) {
     [toasts],
   )
 
+  useLegacyToastOffset(viewportRef, stacked.length > 0)
+
   return (
     <Toast.Viewport
       className={clsx(portalTheme.className, resolved.className)}
       data-ui="ToastProvider"
       {...portalTheme.attributes}
+      ref={viewportRef}
       style={{...resolved.style, zIndex}}
     >
       {stacked.map((toast) => (

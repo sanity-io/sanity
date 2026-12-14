@@ -23,7 +23,7 @@ export type ButtonMode = 'default' | 'ghost' | 'bleed'
 export type ButtonTextAlign = 'left' | 'right' | 'center'
 
 /** @public */
-export type ButtonTone = SelectableTone | 'neutral'
+export type ButtonTone = SelectableTone
 
 /** @public */
 export type ButtonWidth = 'fill'

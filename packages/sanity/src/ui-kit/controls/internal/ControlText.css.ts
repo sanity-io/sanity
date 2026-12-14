@@ -9,14 +9,17 @@ export const textBase = css({
   'margin': 0,
   'padding': '1px 0',
   'fontFamily': '{fonts.sans}',
-  'color': 'var(--card-fg-color)',
   '&::before': {content: '""', display: 'block', height: 0},
   '&::after': {content: '""', display: 'block', height: 0},
   '& > code, & > span': {display: 'block'},
   '&:not([hidden])': {display: 'block'},
 })
 
-export const textMuted = css({'&&': {color: 'var(--card-muted-fg-color)'}})
+/** The color of the text: exactly one of these is on an element */
+export const textColor = {
+  fg: css({color: 'var(--card-fg-color)'}),
+  muted: css({color: 'var(--card-muted-fg-color)'}),
+} as const
 
 export const textOverflow = css({
   display: 'block',
@@ -25,9 +28,9 @@ export const textOverflow = css({
 })
 
 export const textAlign = {
-  left: css({'&&': {textAlign: 'left'}}),
-  right: css({'&&': {textAlign: 'right'}}),
-  center: css({'&&': {textAlign: 'center'}}),
+  left: css({textAlign: 'left'}),
+  right: css({textAlign: 'right'}),
+  center: css({textAlign: 'center'}),
 } as const
 
 /** The `weight` of a text block, as `fontWeights.text.*`. */

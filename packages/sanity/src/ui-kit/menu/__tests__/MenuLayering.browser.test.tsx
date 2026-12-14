@@ -3,6 +3,7 @@ import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
 import {Dialog} from '../../overlays'
+import {shownElement} from '../../overlays/__tests__/shownElement'
 import {Menu} from '../Menu'
 import {MenuButton} from '../MenuButton'
 import {MenuGroup} from '../MenuGroup'
@@ -79,7 +80,7 @@ describe('menus in a dialog', () => {
     await expect.element(page.getByTestId('menu')).toBeVisible()
 
     await userEvent.keyboard('{Escape}')
-    await expect.poll(() => document.querySelector('[data-testid="menu"]')).toBeNull()
+    await expect.poll(() => shownElement('[data-testid="menu"]')).toBeNull()
     expect(onMenuClose).toHaveBeenCalledTimes(1)
     expect(onClose).not.toHaveBeenCalled()
 
@@ -99,8 +100,8 @@ describe('menus in a dialog', () => {
     await expect.element(page.getByTestId('submenu')).toBeVisible()
 
     await userEvent.keyboard('{Escape}')
-    await expect.poll(() => document.querySelector('[data-testid="submenu"]')).toBeNull()
-    await expect.poll(() => document.querySelector('[data-testid="menu"]')).toBeNull()
+    await expect.poll(() => shownElement('[data-testid="submenu"]')).toBeNull()
+    await expect.poll(() => shownElement('[data-testid="menu"]')).toBeNull()
     expect(onMenuClose).toHaveBeenCalledTimes(1)
     expect(onClose).not.toHaveBeenCalled()
   })

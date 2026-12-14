@@ -42,6 +42,13 @@ const sanityIcon = {
  */
 const resetMargin: object = {':where(&)': {margin: 0}}
 
+/**
+ * The links of the text, except a kit `Link`: that one sets all of this itself, with one class per
+ * rule, so that a call site's `&&` override of its color is not met by a more specific kit rule.
+ * `:where()` keeps the selector as specific as a plain `& a`.
+ */
+const LINK = '& a:where(:not([data-ui="Link"]))'
+
 const link = {
   'textDecoration': 'none',
   'borderRadius': '{radii.1}',
@@ -63,7 +70,7 @@ export const textBase = css({
     backgroundColor: 'var(--card-code-bg-color)',
     color: 'var(--card-code-fg-color)',
   },
-  '& a': link,
+  [LINK]: link,
   '& strong': {fontWeight: '{fontWeights.text.bold}'},
   ...icons,
   '& [data-sanity-icon]:not([data-ui="Icon"])': {
@@ -77,7 +84,7 @@ export const headingBase = css({
   'fontFamily': '{fonts.sans}',
   ...resetMargin,
   '& code': {fontFamily: '{fonts.mono}', borderRadius: '{radii.1}'},
-  '& a': link,
+  [LINK]: link,
   '& strong': {fontWeight: '{fontWeights.heading.bold}'},
   ...icons,
   '& [data-sanity-icon]:not([data-ui="Icon"])': sanityIcon,
@@ -89,7 +96,7 @@ export const labelBase = css({
   'textTransform': 'uppercase',
   ...resetMargin,
   '& code': {fontFamily: '{fonts.mono}', borderRadius: '{radii.1}'},
-  '& a': {textDecoration: 'none', borderRadius: '{radii.1}'},
+  [LINK]: {textDecoration: 'none', borderRadius: '{radii.1}'},
   ...icons,
   '& [data-sanity-icon]:not([data-ui="Icon"])': sanityIcon,
 })
@@ -99,7 +106,7 @@ export const codeBase = css({
   'fontFamily': '{fonts.mono}',
   ...resetMargin,
   '& code': {fontFamily: 'inherit'},
-  '& a': {
+  [LINK]: {
     color: 'inherit',
     textDecoration: 'underline',
     borderRadius: '{radii.1}',

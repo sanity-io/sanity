@@ -34,7 +34,7 @@ import {
 import {selectableTone} from './selectableTone.css'
 import {text as textStyle} from './text.css'
 import {type MenuTone, type PolymorphicProps} from './types'
-import {baseValue, propsOf, setRef} from './utils'
+import {baseValue, propsOf, setRef, toneOf} from './utils'
 
 /** @public */
 export interface MenuItemOwnProps extends PaddingProps {
@@ -160,8 +160,8 @@ export function MenuItem<E extends ElementType = 'button'>(props: MenuItemProps<
       data-pressed={pressed ? '' : undefined}
       data-selected={active ? '' : undefined}
       data-disabled={disabled ? '' : undefined}
-      data-tone={disabled ? 'default' : tone}
-      className={clsx(menuItem, selectableTone[disabled ? 'default' : tone], shape.className)}
+      data-tone={toneOf(tone, disabled)}
+      className={clsx(menuItem, selectableTone[toneOf(tone, disabled)], shape.className)}
       style={shape.style}
       disabled={disabled}
       onClick={handleClick}

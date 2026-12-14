@@ -50,6 +50,11 @@ come only from the shared Sanity theme (`@repo/eval-sanity-theme`, wired as the 
 9. **Call binaries as `node_modules/.bin/<bin>`** (`oxlint`, `oxfmt`, `vitest`, `tsc`, `panda`).
    `pnpm exec` and `pnpm vitest` run an install first, which rewrites `pnpm-workspace.yaml`:
    `git checkout pnpm-workspace.yaml` after any `pnpm` command.
+10. **Never double a kit rule (`&&`) to beat another kit rule.** The migrate skill's `&&` is how a
+    call site beats a kit rule, so it has to meet nothing of equal specificity in the kit. Kit-internal
+    precedence comes from rules that exclude each other (a data attribute, `:not()`), one class per
+    rule, or `:where()` for a reset. `typography/__tests__/CallSiteOverride.browser.test.tsx` checks
+    it for `Link`, `Text` and `Button`.
 
 ## API: drop-in for the call sites
 
@@ -123,10 +128,17 @@ the element from `usePortal()` (`PortalProvider`), falling back to `document.bod
 tooltip). So a menu in a dialog stacks above the dialog, a submenu above its menu, and Escape
 and outside presses only reach the layer that is on top (`isTopLayer`).
 
-A `Popover` keeps its content mounted once it has been opened, as `@sanity/ui` does, and its
-layer is inactive while it is closed (`LayerProvider active`), so it takes no part in Escape and
-outside press handling. It hides while its reference is out of `referenceBoundary` and reports the
-placement it ended up in as `data-placement`.
+Closed overlays keep their content mounted, as `@sanity/ui` does, under a hidden `<Activity>`:
+a `Tooltip` renders it from the first render, a `Popover` and the popup of a `MenuButton` or
+`MenuGroup` from the first time they open or their reference gets focus or the pointer (`focusin`,
+`pointerenter`, `pointerdown`), which is when `@sanity/ui` mounts them. A hidden `Activity` runs the
+cleanup of every effect below it, so a closed overlay holds no Escape or outside press listener, and
+its layer is inactive (`LayerProvider active={false}`): it takes no part in the layer stack and has no
+z-index registered. The content stays visible while the exit transition plays. A `disabled`
+`Tooltip` renders its child only. A `Popover` with no reference (`referenceElement` and `children`
+both missing) is not positioned by Base UI: it renders `position: absolute` at the place its own
+`style` gives it. A popover reports the placement it ended up in as `data-placement`, and hides
+while its reference is out of `referenceBoundary`.
 
 Popups that do not trap focus (popover, menu, autocomplete) are anchored to a plain element, with no
 Base UI trigger. The focus guards Base UI renders for them would leave dead Tab stops, so

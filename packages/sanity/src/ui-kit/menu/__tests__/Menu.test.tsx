@@ -3,7 +3,8 @@ import userEvent from '@testing-library/user-event'
 import {type ReactElement} from 'react'
 import {describe, expect, it, vi} from 'vitest'
 
-import {LayerProvider} from '../../layer'
+import {LayerProvider, PortalProvider, useLayer} from '../../layer'
+import {isHidden} from '../../overlays/__tests__/hiddenContent'
 import {Menu} from '../Menu'
 import {MenuButton} from '../MenuButton'
 import {MenuDivider} from '../MenuDivider'
@@ -241,6 +242,71 @@ describe('MenuButton', () => {
     await user.click(button)
     await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument())
     expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('mounts the menu when the button gets the pointer, then keeps it hidden and out of the layer stack while closed', async () => {
+    function TopLayerProbe() {
+      const {isTopLayer} = useLayer()
+      return <output data-testid="top-layer">{String(isTopLayer)}</output>
+    }
+    const user = userEvent.setup()
+    const onEscape = vi.fn()
+    renderInLayer(
+      <>
+        <TopLayerProbe />
+        <MenuButton
+          id="actions"
+          button={<button type="button">Actions</button>}
+          menu={
+            <Menu onEscape={onEscape}>
+              <MenuItem text="Edit" />
+            </Menu>
+          }
+        />
+      </>,
+    )
+    expect(screen.queryByText('Edit')).not.toBeInTheDocument()
+
+    await user.hover(screen.getByRole('button', {name: 'Actions'}))
+    const item = await screen.findByText('Edit')
+    expect(isHidden(item)).toBe(true)
+    expect(screen.getByTestId('top-layer').textContent).toBe('true')
+
+    await user.click(screen.getByRole('button', {name: 'Actions'}))
+    expect(await screen.findByRole('menuitem', {name: 'Edit'})).toBe(
+      item.closest('[role=menuitem]'),
+    )
+    expect(isHidden(item)).toBe(false)
+    expect(screen.getByTestId('top-layer').textContent).toBe('false')
+
+    await user.keyboard('{Escape}')
+    await waitFor(() => expect(isHidden(item)).toBe(true))
+    expect(screen.getByTestId('top-layer').textContent).toBe('true')
+  })
+
+  it('renders into the portal element a `portal` name picks', async () => {
+    const user = userEvent.setup()
+    const target = document.createElement('div')
+    document.body.append(target)
+    render(
+      <PortalProvider __unstable_elements={{timeline: target}}>
+        <MenuButton
+          id="actions"
+          button={<button type="button">Actions</button>}
+          menu={
+            <Menu>
+              <MenuItem text="Edit" />
+            </Menu>
+          }
+          popover={{portal: 'timeline'}}
+        />
+      </PortalProvider>,
+      {wrapper: LayerProvider},
+    )
+    await user.click(screen.getByRole('button', {name: 'Actions'}))
+    const item = await screen.findByRole('menuitem', {name: 'Edit'})
+    expect(target.contains(item)).toBe(true)
+    target.remove()
   })
 
   it('opens on the first item with ArrowDown and on the last with ArrowUp', async () => {
