@@ -119,4 +119,38 @@ describe('TabPanel', () => {
     expect(panel).toHaveAttribute('aria-labelledby', 'one')
     expect(screen.queryByRole('tabpanel', {name: 'Two'})).not.toBeInTheDocument()
   })
+
+  it('takes the layout props of a Box as styles, not attributes', () => {
+    render(
+      <TabPanel aria-labelledby="one" height="fill" id="panel" overflow="auto" padding={4}>
+        Content
+      </TabPanel>,
+    )
+    const panel = screen.getByRole('tabpanel')
+    expect(panel).not.toHaveAttribute('height')
+    expect(panel).not.toHaveAttribute('overflow')
+    expect(panel).not.toHaveAttribute('padding')
+    expect(panel).toHaveAttribute('data-ui', 'TabPanel')
+    expect(panel.className).not.toBe('')
+  })
+
+  it('hides itself with the hidden prop while it takes layout props', () => {
+    render(
+      <TabPanel aria-labelledby="one" height="fill" hidden id="panel">
+        Content
+      </TabPanel>,
+    )
+    expect(screen.getByRole('tabpanel', {hidden: true})).toHaveAttribute('hidden')
+  })
+})
+
+describe('TabList layout', () => {
+  it('takes the flex item shorthand as a style, not an attribute', () => {
+    render(
+      <TabList aria-label="Flexing" flex={1}>
+        <Tab aria-controls="a" id="a" label="A" />
+      </TabList>,
+    )
+    expect(screen.getByRole('tablist', {name: 'Flexing'})).not.toHaveAttribute('flex')
+  })
 })

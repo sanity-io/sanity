@@ -34,7 +34,8 @@ export interface DocumentInspectorHeaderProps {
  * @internal
  */
 export function DocumentInspectorHeader(
-  props: DocumentInspectorHeaderProps & Omit<HTMLProps<HTMLDivElement>, 'as' | 'height' | 'ref'>,
+  props: DocumentInspectorHeaderProps &
+    Omit<HTMLProps<HTMLDivElement>, 'as' | 'height' | 'ref' | 'width'>,
 ) {
   const {
     actions,
