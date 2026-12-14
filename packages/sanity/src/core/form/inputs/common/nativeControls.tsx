@@ -329,6 +329,7 @@ const controlStyles = stylex.create({
   radioBox: {
     borderRadius: '50%',
     boxSizing: 'border-box',
+    display: 'block',
     height: '17px',
     position: 'relative',
     width: '17px',
@@ -352,6 +353,7 @@ const controlStyles = stylex.create({
   switchTrack: {
     borderRadius: '8.5px',
     boxSizing: 'border-box',
+    display: 'block',
     height: '17px',
     position: 'relative',
     width: '25px',

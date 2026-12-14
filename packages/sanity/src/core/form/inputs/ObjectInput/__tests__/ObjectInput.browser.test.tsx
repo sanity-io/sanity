@@ -1,8 +1,9 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {defineField, defineType, type SanityDocument} from '@sanity/types'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import noop from 'lodash-es/noop.js'
 import {type ComponentProps} from 'react'
-import {Text, VStack} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
@@ -10,10 +11,15 @@ import {page} from 'vitest/browser'
 import {TestForm} from '../../../../../../test/browser/TestForm'
 import {testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {DefaultPreview} from '../../../../components/previews/general/DefaultPreview'
 import {type RenderPreviewCallback} from '../../../types/renderCallback'
 import {ObjectInput} from '../ObjectInput'
 import {UnknownFields} from '../UnknownFields'
+
+const styles = stylex.create({
+  card: {maxWidth: '560px'},
+})
 
 const DOCUMENT: SanityDocument = {
   _id: 'object-input',
@@ -58,9 +64,9 @@ function ObjectInputHarness() {
 function UnknownFieldsHarness() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 560}}>
+      <StudioCard padding={4} xstyle={styles.card}>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text type="label" color="secondary" display="block" hasCapsize>
             unknown object fields
           </Text>
           <UnknownFields
@@ -73,7 +79,7 @@ function UnknownFieldsHarness() {
             }}
           />
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }
