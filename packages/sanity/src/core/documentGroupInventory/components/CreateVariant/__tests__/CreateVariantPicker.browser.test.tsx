@@ -6,7 +6,7 @@ import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
-import {expectStable} from '../../../../../../test/browser/testHelpers'
+import {expectNotShown, expectStable} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {CreateVariantPicker, TrimmedGlyph} from '../CreateVariantPicker'
 
@@ -128,7 +128,7 @@ describe('CreateVariantPicker menu: reopening a scrolled list', () => {
 
   async function close() {
     await userEvent.keyboard('{Escape}')
-    await expect.element(page.getByTestId('picker')).not.toBeVisible()
+    await expectNotShown(page.getByTestId('picker'))
   }
 
   /** Leaves the list scrolled so a row is cut in half at its top. */
@@ -160,7 +160,7 @@ describe('CreateVariantPicker menu: reopening a scrolled list', () => {
     await open()
     list().scrollTop = list().scrollHeight
     await page.getByRole('menuitemradio', {name: 'Option 20'}).click()
-    await expect.element(page.getByTestId('picker')).not.toBeVisible()
+    await expectNotShown(page.getByTestId('picker'))
     await open()
     scrollToHalfRow()
     await close()

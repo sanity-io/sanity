@@ -3,6 +3,7 @@ import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
+import {expectNotShown} from '../../../../../../test/browser/testHelpers'
 import {VariantsMenuStory} from './VariantsMenuStory'
 
 // Focus is asserted, not compared visually
@@ -36,7 +37,7 @@ describe('VariantsMenu search field', () => {
     // A filter hides the footer (View all, New audience) but keeps its rows mounted. It still
     // matches more than one row, so the first and the last shown rows differ.
     await userEvent.type(search, 'a')
-    await expect.element(page.getByTestId('view-all')).not.toBeVisible()
+    await expectNotShown(page.getByTestId('view-all'))
     const shownRows = () =>
       [
         ...search

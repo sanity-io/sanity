@@ -5,7 +5,7 @@ import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
-import {expectStable} from '../../../../../../../../../test/browser/testHelpers'
+import {expectNotShown, expectStable} from '../../../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../../../test/browser/TestWrapper'
 import {BoundaryElementProvider} from '../../../../../../../../core/astryx'
 import {Button} from '../../../../../../../../ui-components/button/Button'
@@ -218,7 +218,7 @@ describe('DocumentNavigationMenu: reopening a scrolled list', () => {
 
   async function close() {
     await userEvent.keyboard('{Escape}')
-    await expect.element(page.getByTestId('pill-menu')).not.toBeVisible()
+    await expectNotShown(page.getByTestId('pill-menu'))
   }
 
   /** Leaves the list scrolled so a row is cut in half at its top. */
