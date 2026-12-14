@@ -1,11 +1,10 @@
-import {Card, type CardProps, rem, useTheme} from '@sanity/ui'
 import {useVirtualizer, type VirtualItem} from '@tanstack/react-virtual'
 import {isValid} from 'date-fns/isValid'
 import get from 'lodash-es/get.js'
 import {type CSSProperties, type ElementType, Fragment, useMemo} from 'react'
-import {Text, Box, Flex} from 'ui5'
 
 import {TooltipDelayGroupProvider} from '../../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
+import {Box, Card, type CardProps, Flex, rem, Text, useKitTheme} from '../../../../../ui-kit'
 import {TableEmptyState} from './TableEmptyState'
 import {TableHeader} from './TableHeader'
 import {TableLayout} from './TableLayout'
@@ -224,9 +223,9 @@ const TableInner = <TableData, AdditionalRowTableData>({
     [amalgamatedColumnDefs],
   )
 
-  const theme = useTheme()
-  const maxInlineSize = (!hideTableInlinePadding && theme.sanity.v2?.container[3]) || 0
-  const paddingInline = rem(theme.sanity.v2?.space[3] ?? 0)
+  const {container, space} = useKitTheme()
+  const maxInlineSize = (!hideTableInlinePadding && container[3]) || 0
+  const paddingInline = rem(space[3] ?? 0)
   const tableInlinePadding = hideTableInlinePadding
     ? '0px'
     : `max(${paddingInline}, calc((100% - var(--maxInlineSize)) / 2))`

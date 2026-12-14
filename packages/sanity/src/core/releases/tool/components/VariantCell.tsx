@@ -1,7 +1,7 @@
 import {memo} from 'react'
-import {Text, Box, Flex} from 'ui5'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
+import {Box, Flex, Text} from '../../../../ui-kit'
 import {VariantMark} from '../../../variants/components/VariantMark'
 import {getVariantConditionsText, getVariantTitle} from '../../../variants/tool/util'
 import {type SystemVariant} from '../../../variants/types'

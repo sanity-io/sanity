@@ -1,8 +1,7 @@
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Card, Text, VStack} from '../../../../../ui-kit'
 import {activeCardinalityOneRelease} from '../../../__fixtures__/release.fixture'
 import {ConfirmActiveScheduledDraftsBanner} from '../ConfirmActiveScheduledDraftsBanner'
 import {DraftsDisabledBanner} from '../DraftsDisabledBanner'

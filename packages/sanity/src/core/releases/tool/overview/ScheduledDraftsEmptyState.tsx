@@ -1,6 +1,5 @@
-import {Text, Flex} from 'ui5'
-
 import {Button} from '../../../../ui-components/button/Button'
+import {Flex, Text} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useSingleDocReleaseEnabled} from '../../../singleDocRelease/context/SingleDocReleaseEnabledProvider'
 import {singleDocReleaseNamespace} from '../../../singleDocRelease/i18n'
