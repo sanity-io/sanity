@@ -66,7 +66,7 @@ function Toolbars({schemaType}: {schemaType: ArraySchemaType<PortableTextBlock>}
               toolbar (wide)
             </Text>
             <Card border radius={1}>
-              <Card className={toolbarCard} shadow={1} tone="inherit">
+              <Card className={toolbarCard} shadow={1}>
                 <Toolbar
                   collapsible
                   hotkeys={NO_HOTKEYS}
@@ -83,7 +83,7 @@ function Toolbars({schemaType}: {schemaType: ArraySchemaType<PortableTextBlock>}
             </Text>
             <div style={{maxWidth: 360}}>
               <Card border radius={1}>
-                <Card className={toolbarCard} shadow={1} tone="inherit">
+                <Card className={toolbarCard} shadow={1}>
                   <Toolbar
                     collapsible
                     hotkeys={NO_HOTKEYS}

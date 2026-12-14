@@ -102,7 +102,7 @@ function BlockStyleSelectHarness() {
         <EditorProvider initialConfig={initialConfig}>
           <div ref={setBoundaryElement} style={{minHeight: 480}}>
             <Card border radius={1} style={{maxWidth: 480}}>
-              <Card className={toolbarCard} shadow={1} tone="inherit">
+              <Card className={toolbarCard} shadow={1}>
                 <div data-testid="block-style-select" style={{maxWidth: 200}}>
                   <StyleSelect boundaryElement={boundaryElement} />
                 </div>

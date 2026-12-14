@@ -306,7 +306,7 @@ export const DefaultInlineObjectComponent = (props: BlockProps): React.JSX.Eleme
         data-warning={hasWarning || undefined}
         onClick={readOnly ? onOpen : undefined}
         onDoubleClick={onOpen}
-        tone={tone ?? 'inherit'}
+        tone={tone}
       >
         <span className={previewSpan}>
           {renderPreview({
