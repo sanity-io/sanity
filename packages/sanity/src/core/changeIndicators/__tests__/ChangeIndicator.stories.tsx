@@ -1,9 +1,8 @@
-import {Card, TextInput} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {expect, waitFor} from 'storybook/test'
-import {Text, Flex, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
+import {Card, Flex, Text, TextInput, VStack} from '../../../ui-kit'
 import {ChangeFieldWrapper} from '../ChangeFieldWrapper'
 import {ChangeIndicator} from '../ChangeIndicator'
 import {ChangeConnectorRoot} from '../overlay/ChangeConnectorRoot'

@@ -1,8 +1,7 @@
-import {type ButtonTone} from '@sanity/ui'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex} from 'ui5'
 
 import {TextWithTone} from '../../../../../core/components/textWithTone/TextWithTone'
+import {type ButtonTone, Flex, Text} from '../../../../../ui-kit'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {AnimatedStatusIcon} from './AnimatedStatusIcon'
 

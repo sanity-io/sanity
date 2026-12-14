@@ -1,11 +1,10 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {DocumentIcon} from '@sanity/icons/Document'
 import {type DocumentSystem} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {PerspectiveContext} from 'sanity/_singletons'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {Card, Text, VStack} from '../../../../ui-kit'
 import {DefaultPreview} from '../../../components/previews/general/DefaultPreview'
 import {type PerspectiveContextValue} from '../../../perspective/types'
 import {

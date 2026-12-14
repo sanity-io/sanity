@@ -1,10 +1,7 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {type Placement, PortalProvider, useClickOutsideEvent, useGlobalKeyDown} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useMemo, useState} from 'react'
 import {type DocumentGroupEvent} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Flex} from 'ui5'
 
 import {TIMELINE_ITEM_I18N_KEY_MAPPING} from '../../../../../core/field/diff/components/constants'
 import {useEvents} from '../../../../../core/store/events/EventsProvider'
@@ -17,6 +14,14 @@ import {
 } from '../../../../../core/store/events/types'
 import {Button} from '../../../../../ui-components/button/Button'
 import {Popover} from '../../../../../ui-components/popover/Popover'
+import {
+  Flex,
+  type Placement,
+  PortalProvider,
+  useClickOutsideEvent,
+  useGlobalKeyDown,
+  useToast,
+} from '../../../../../ui-kit'
 import {TIMELINE_MENU_PORTAL} from '../../constants'
 import {useDocumentPane} from '../../useDocumentPane'
 import {TimelineError} from '../TimelineError'

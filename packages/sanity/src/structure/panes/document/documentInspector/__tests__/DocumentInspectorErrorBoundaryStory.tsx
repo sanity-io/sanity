@@ -1,6 +1,5 @@
-import {Card} from '@sanity/ui'
-
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Card} from '../../../../../ui-kit'
 import {DocumentInspectorErrorBoundary} from '../DocumentInspectorErrorBoundary'
 
 const NOOP = () => undefined

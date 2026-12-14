@@ -1,8 +1,7 @@
 import {motion, type Variants} from 'motion/react'
-import {useCallback, useEffect, useMemo, useState} from 'react'
+import {type CSSProperties, useCallback, useEffect, useMemo, useState} from 'react'
 import {type DocumentGroupEvent} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Spinner, Text, Flex, Box} from 'ui5'
 
 import {CommandList} from '../../../../../core/components/commandList/CommandList'
 import {type CommandListRenderItemCallback} from '../../../../../core/components/commandList/types'
@@ -14,9 +13,10 @@ import {
   isPublishDocumentVersionEvent,
 } from '../../../../../core/store/events/types'
 import {getDocumentVariantType} from '../../../../../core/util/getDocumentVariantType'
+import {Box, Flex, Spinner, Text} from '../../../../../ui-kit'
 import {TIMELINE_LIST_WRAPPER_ID} from '../../constants'
 import {ExpandableTimelineItemButton} from '../expandableTimelineItemButton'
-import {ListWrapper, Root} from '../timeline.styled'
+import {listMaxHeightVar, listWrapper, root} from '../timeline.css'
 import {EventTimelineItem} from './EventTimelineItem'
 import {PublishedEventMenu} from './PublishedEventMenu'
 
@@ -220,7 +220,8 @@ export const EventsTimeline = ({
   const selectedIndex = events.findIndex((event) => event.id === selectedEventId)
 
   return (
-    <Root
+    <Box
+      className={root}
       /**
        * We delay initial rendering if `selectedIndex` is present.
        * This is a _temporary_ workaround to allow the virtual <CommandList>
@@ -229,14 +230,15 @@ export const EventsTimeline = ({
        * Without this, there'll be a noticeable 'flash' where the virtual list
        * will render with its child items at the top and then scroll into position.
        */
-      $visible={!selectedIndex || mounted}
+      data-visible={!selectedIndex || mounted ? '' : undefined}
       data-ui="timeline"
     >
       {events.length > 0 ? (
-        <ListWrapper
+        <Flex
+          className={listWrapper}
           flexDirection="column"
-          $maxHeight={listMaxHeight}
           id={TIMELINE_LIST_WRAPPER_ID}
+          style={{[listMaxHeightVar]: listMaxHeight} as CSSProperties}
         >
           <CommandList
             activeItemDataAttr="data-hovered"
@@ -252,7 +254,7 @@ export const EventsTimeline = ({
             renderItem={renderItem}
             wrapAround={false}
           />
-        </ListWrapper>
+        </Flex>
       ) : (
         <Flex padding={3} gap={3} flexDirection="column">
           <Text size={1} weight="medium" as="div" trim={true}>
@@ -263,6 +265,6 @@ export const EventsTimeline = ({
           </Text>
         </Flex>
       )}
-    </Root>
+    </Box>
   )
 }
