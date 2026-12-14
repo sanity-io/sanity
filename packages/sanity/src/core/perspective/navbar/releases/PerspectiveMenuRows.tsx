@@ -21,9 +21,13 @@ import {RingIcon} from '../../../components/temporary-icons/Ring'
  */
 export function MenuMarkSlot(props: {children: ReactNode}): JSX.Element {
   return (
-    <Flex flexShrink={0} justifyContent="center" style={{width: 14}}>
-      {props.children}
-    </Flex>
+    // As `ui-components/menuItem/MenuItem` lays out its icon: a 13px box (25px glyph box with
+    // -0.375rem on each side), then 4px, then the row's 8px gap before the title
+    <Box flexShrink={0} paddingRight={1}>
+      <Flex alignItems="center" justifyContent="center" style={{width: 13, height: 13}}>
+        {props.children}
+      </Flex>
+    </Box>
   )
 }
 
