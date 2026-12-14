@@ -46,7 +46,7 @@ interface LiveState<T> {
 
 const styles = stylex.create({
   page: {boxSizing: 'border-box', height: '100%', overflowY: 'auto'},
-  container: {maxWidth: 'var(--sanity-container-2)', width: '100%'},
+  container: {marginInline: 'auto', maxWidth: 'var(--sanity-container-2)', width: '100%'},
   grow: {flex: '1 1 0%', minWidth: 0},
   noShrink: {flexShrink: 0},
   clickable: {cursor: 'pointer'},

@@ -95,14 +95,13 @@ export function RegressionsDialog(props: {
     <Dialog
       isOpen
       id="releases-regressions"
-      width={320}
-      padding={0}
+      width="var(--sanity-container-1)"
       onOpenChange={(isOpen) => {
         if (!isOpen) onClose()
       }}
     >
       <DialogHeader title={`${pluralize(total, 'regression')} in ${tag}`} onOpenChange={onClose} />
-      <VStack padding={5}>
+      <VStack>
         <VStack gap={5}>
           {total === 0 && (
             <Text type="supporting" color="secondary" as="div">

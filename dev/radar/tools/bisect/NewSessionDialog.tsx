@@ -86,12 +86,11 @@ export function NewSessionDialog(props: {
       onOpenChange={(isOpen) => {
         if (!isOpen) onClose()
       }}
-      width={320}
-      padding={0}
+      width="var(--sanity-container-1)"
       purpose="form"
     >
       <DialogHeader title="Start bisect" onOpenChange={onClose} />
-      <VStack padding={5}>
+      <VStack>
         <VStack gap={8}>
           <VStack gap={3}>
             <TextArea

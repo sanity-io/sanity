@@ -42,10 +42,9 @@ export function ModalObjectInput(props: InputProps) {
           id="modal-object-input"
           onOpenChange={setOpen}
           width="var(--sanity-container-4)"
-          padding={0}
         >
           <DialogHeader title={_title} onOpenChange={setOpen} />
-          <VStack padding={5}>{renderDefault(props)}</VStack>
+          <VStack>{renderDefault(props)}</VStack>
         </Dialog>
       )}
     </VStack>

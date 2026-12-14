@@ -89,15 +89,14 @@ export function AddRegressionDialog(props: {
     <Dialog
       isOpen
       id="releases-add-regression"
-      width={320}
-      padding={0}
+      width="var(--sanity-container-1)"
       purpose="form"
       onOpenChange={(isOpen) => {
         if (!isOpen) onClose()
       }}
     >
       <DialogHeader title="Add regression" onOpenChange={onClose} />
-      <VStack padding={5}>
+      <VStack>
         <VStack gap={5}>
           <Text type="supporting" color="secondary" as="div">
             Pin a regression on the release that introduced it — for issues found outside a bisect

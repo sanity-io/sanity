@@ -17,9 +17,14 @@ export const useTestCustomComponentAction: DocumentActionComponent = () => {
     dialog: {
       type: 'custom',
       component: open && (
-        <Dialog isOpen onOpenChange={toggleOpen} id="custom-modal" width={320} padding={0}>
+        <Dialog
+          isOpen
+          onOpenChange={toggleOpen}
+          id="custom-modal"
+          width="var(--sanity-container-1)"
+        >
           <DialogHeader title="Custom action component" onOpenChange={toggleOpen} />
-          <VStack padding={8}>
+          <VStack>
             <Text as="div">This dialog is rendered using a custom dialog component.</Text>
           </VStack>
           <HStack justify="end" padding={2}>

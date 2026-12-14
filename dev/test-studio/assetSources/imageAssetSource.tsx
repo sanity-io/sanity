@@ -26,8 +26,7 @@ function ImageAssetSource(props: AssetSourceComponentProps) {
       onOpenChange={(isOpen) => {
         if (!isOpen) onClose()
       }}
-      width={320}
-      padding={0}
+      width="var(--sanity-container-1)"
     >
       <DialogHeader
         title={dialogHeaderTitle || 'Custom: browse images'}
@@ -35,7 +34,7 @@ function ImageAssetSource(props: AssetSourceComponentProps) {
           if (!isOpen) onClose()
         }}
       />
-      <VStack padding={5} gap={5}>
+      <VStack gap={5}>
         <Text type="supporting" color="secondary" weight="medium" as="div">
           (custom image asset source)
         </Text>

@@ -49,7 +49,7 @@ interface LiveState {
 
 const styles = stylex.create({
   page: {boxSizing: 'border-box', height: '100%', overflowY: 'auto'},
-  container: {maxWidth: 'var(--sanity-container-2)', width: '100%'},
+  container: {marginInline: 'auto', maxWidth: 'var(--sanity-container-2)', width: '100%'},
   grow: {flex: '1 1 0%', minWidth: 0},
 })
 
@@ -460,14 +460,13 @@ export function SessionView(props: {
         <Dialog
           isOpen
           id="bisect-delete-session"
-          width={280}
-          padding={0}
+          width="var(--sanity-container-0)"
           onOpenChange={(isOpen) => {
             if (!isOpen) setConfirmingDelete(false)
           }}
         >
           <DialogHeader title="Delete session" onOpenChange={() => setConfirmingDelete(false)} />
-          <VStack padding={5} gap={5}>
+          <VStack gap={5}>
             <Text type="supporting" as="div">
               Delete “{session?.title ?? sessionId}”? The session, its marks log, and any verdict
               (including a regression pinned on a release) are permanently removed.

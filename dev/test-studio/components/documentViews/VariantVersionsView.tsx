@@ -305,7 +305,6 @@ function DocumentJsonDialog(props: {documentId: string; label: string; onClose: 
       id={`variant-versions-document-${documentId}`}
       onOpenChange={onClose}
       width="var(--sanity-container-4)"
-      padding={0}
     >
       <DialogHeader title={`${label} document`} onOpenChange={onClose} />
       <VStack isScrollable padding={5} style={{maxHeight: '70vh'}}>

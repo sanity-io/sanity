@@ -34,7 +34,7 @@ const VERDICTS: ComparisonVerdict[] = ['regression', 'improvement', 'inconclusiv
 
 const styles = stylex.create({
   page: {boxSizing: 'border-box', height: '100%', overflowY: 'auto'},
-  container: {maxWidth: 'var(--sanity-container-2)', width: '100%'},
+  container: {marginInline: 'auto', maxWidth: 'var(--sanity-container-2)', width: '100%'},
   grow: {flexBasis: '0%', flexGrow: 1},
   metricName: {width: 220},
 })

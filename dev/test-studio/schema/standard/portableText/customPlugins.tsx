@@ -141,10 +141,9 @@ function TableInDialogInput(props: ArrayOfObjectsInputProps) {
           id="table-in-dialog"
           onOpenChange={setOpen}
           width="var(--sanity-container-2)"
-          padding={0}
         >
           <DialogHeader title="Table in dialog" onOpenChange={setOpen} />
-          <VStack padding={5}>{props.renderDefault(props)}</VStack>
+          <VStack>{props.renderDefault(props)}</VStack>
         </Dialog>
       )}
     </>

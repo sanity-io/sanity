@@ -235,7 +235,7 @@ const styles = stylex.create({
   },
   plainLink: {color: 'inherit', textDecoration: 'none'},
   page: {boxSizing: 'border-box', height: '100%', overflow: 'auto'},
-  container: {maxWidth: 'var(--sanity-container-3)', width: '100%'},
+  container: {marginInline: 'auto', maxWidth: 'var(--sanity-container-3)', width: '100%'},
   grid: {
     display: 'grid',
     gap: 16,
@@ -740,7 +740,7 @@ function SoakPanel(props: {
 
   return (
     <VStack gap={3}>
-      <TabList value={active.id} onChange={setView}>
+      <TabList role="tablist" value={active.id} onChange={setView}>
         {views.map((v) => (
           <Tab key={v.id} value={v.id} label={v.label} panelId={`soak-panel-${v.id}`} />
         ))}
@@ -811,6 +811,7 @@ function SettlePanel(props: {
   return (
     <VStack gap={3}>
       <TabList
+        role="tablist"
         value={active.id}
         onChange={(id) => {
           props.onViewChange(id)
@@ -964,6 +965,7 @@ function StylesPanel(props: {
   return (
     <VStack gap={3}>
       <TabList
+        role="tablist"
         value={activeId}
         onChange={(id) => {
           props.onViewChange(id)
@@ -1153,13 +1155,12 @@ function MaximizedChartDialog(props: {
       isOpen
       id="chart-maximize"
       width="var(--sanity-container-4)"
-      padding={0}
       onOpenChange={(isOpen) => {
         if (!isOpen) onClose()
       }}
     >
       <DialogHeader title={series.title} onOpenChange={onClose} />
-      <VStack padding={3}>
+      <VStack>
         {/* No border/padding duplication: the card renders inside the dialog's
             own content box.
 
@@ -1669,6 +1670,7 @@ export function TrendsTool() {
             {activeTab && (
               <VStack gap={3}>
                 <TabList
+                  role="tablist"
                   value={activeTab.id}
                   onChange={(id) => {
                     setTabParam(id)

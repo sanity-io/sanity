@@ -16,7 +16,7 @@ import {
 
 const styles = stylex.create({
   page: {boxSizing: 'border-box', height: '100%', overflow: 'auto'},
-  container: {maxWidth: 'var(--sanity-container-2)', width: '100%'},
+  container: {marginInline: 'auto', maxWidth: 'var(--sanity-container-2)', width: '100%'},
 })
 
 /**

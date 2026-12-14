@@ -22,7 +22,7 @@ export function RouterDebug() {
 
   return (
     <VStack padding={8}>
-      <VStack gap={5}>
+      <VStack gap={5} align="start">
         <Button
           label="Create Secret"
           onClick={() => createPreviewSecret(client, 'test-studio', location.href)}

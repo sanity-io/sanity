@@ -51,7 +51,7 @@ function Main() {
     <Theme theme={sanityTheme}>
       <VStack>
         <VStack padding={5}>
-          <TabList value={id} onChange={(value) => setId(value as TabId)}>
+          <TabList role="tablist" value={id} onChange={(value) => setId(value as TabId)}>
             {TABS.map((tab) => (
               <Tab key={tab.id} value={tab.id} label={tab.label} panelId={`${tab.id}-panel`} />
             ))}

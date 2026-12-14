@@ -68,12 +68,11 @@ export const useCreateAnonymousVersion: DocumentActionComponent = (props) => {
           isOpen
           id="create-anonymous-version-dialog"
           onOpenChange={toggleOpen}
-          width={320}
-          padding={0}
+          width="var(--sanity-container-1)"
         >
           <DialogHeader title="Create anonymous version" onOpenChange={toggleOpen} />
           <form onSubmit={handleSubmit}>
-            <VStack padding={8} gap={3}>
+            <VStack gap={3}>
               <VStack gap={5}>
                 <Text type="supporting" as="div">
                   Create an anonymous version of the document. This will create a new document with

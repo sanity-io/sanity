@@ -71,9 +71,14 @@ export function PresenceDebugDialog(props: PresenceDebugDialogProps) {
     : pathToString(target.path)
 
   return (
-    <Dialog isOpen id="presence-debug-dialog" onOpenChange={onClose} width={320} padding={0}>
+    <Dialog
+      isOpen
+      id="presence-debug-dialog"
+      onOpenChange={onClose}
+      width="var(--sanity-container-0)"
+    >
       <DialogHeader title="Fake presence here" onOpenChange={onClose} />
-      <VStack padding={3} gap={3}>
+      <VStack gap={3}>
         <Card padding={2} variant="transparent">
           <Text type="supporting" color="secondary" as="div">
             Present at{' '}

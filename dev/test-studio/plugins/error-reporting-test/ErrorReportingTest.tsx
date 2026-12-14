@@ -22,7 +22,7 @@ import {
 
 const styles = stylex.create({
   page: {overflow: 'auto'},
-  container: {maxWidth: 'var(--sanity-container-1)', width: '100%'},
+  container: {marginInline: 'auto', maxWidth: 'var(--sanity-container-1)', width: '100%'},
   rowText: {flexBasis: '0%', flexGrow: 1, minWidth: 240},
   overlay: {position: 'fixed', inset: 0, zIndex: 1000},
   grow: {flexBasis: '0%', flexGrow: 1, overflow: 'auto'},
@@ -131,7 +131,7 @@ export function ErrorReportingTest() {
   return (
     <VStack padding={5} xstyle={styles.page}>
       <VStack gap={5} xstyle={styles.container}>
-        <TabList value={activeTab} onChange={(tab) => setActiveTab(tab as TabId)}>
+        <TabList role="tablist" value={activeTab} onChange={(tab) => setActiveTab(tab as TabId)}>
           <Tab value="boundary" label="Error boundary" panelId="errors-panel-boundary" />
           <Tab value="request" label="Request errors" panelId="errors-panel-request" />
         </TabList>
