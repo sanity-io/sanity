@@ -2,11 +2,11 @@ import {primitives, semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex
 import {CloseIcon} from '@sanity/icons/Close'
 import {useTelemetry} from '@sanity/telemetry/react'
 import * as stylex from '@stylexjs/stylex'
-import {useEffect} from 'react'
+import {useEffect, useState} from 'react'
 
-import {Box, Card, Text, VStack} from '../../../kit'
+import {Box, Card, Layer, Text, VStack} from '../../../kit'
 import {Button} from '../../../ui-components/button/Button'
-import {Popover} from '../../../ui-components/popover/Popover'
+import {useZIndex} from '../../components/zOffsets/useZIndex'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {SANITY_VERSION} from '../../version'
 import {ProductAnnouncementCardSeen} from './__telemetry__/studioAnnouncements.telemetry'
@@ -18,6 +18,13 @@ const slide = stylex.keyframes({
 })
 
 const styles = stylex.create({
+  // Pinned to the viewport's bottom-left corner, where v4's anchorless popover sat
+  floating: {
+    bottom: 12,
+    left: 12,
+    maxWidth: `min(${primitives['--sanity-container-0']}, calc(100vw - 24px))`,
+    position: 'fixed',
+  },
   root: {
     position: 'relative',
     cursor: 'pointer',
@@ -131,19 +138,15 @@ export function StudioAnnouncementsCard({
     }
   }, [telemetry, id, title, isOpen, name])
 
+  const zIndex = useZIndex()
+  // As v4's popover did: nothing renders until the card first opens, then it stays mounted, hidden
+  const [hasOpened, setHasOpened] = useState(isOpen)
+  if (isOpen && !hasOpened) setHasOpened(true)
+  if (!hasOpened) return null
+
   return (
-    <Popover
-      open={isOpen}
-      shadow={3}
-      portal
-      style={{
-        bottom: 12,
-        left: 12,
-        top: 'none',
-      }}
-      width={0}
-      placement="bottom-start"
-      content={
+    <Layer hidden={!isOpen} open={isOpen} xstyle={styles.floating} zOffset={zIndex.popover}>
+      <Card radius={3} shadow={3}>
         <div data-ui="whats-new-root" {...stylex.props(styles.root, announcementRootMarker)}>
           <Card
             xstyle={styles.card}
@@ -181,7 +184,7 @@ export function StudioAnnouncementsCard({
             </div>
           </div>
         </div>
-      }
-    />
+      </Card>
+    </Layer>
   )
 }
