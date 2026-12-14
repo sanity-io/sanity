@@ -39,12 +39,12 @@ export const root = css({
 
   '&[data-warning]:not([data-invalid])': {
     '&::after': {
-      backgroundColor: '{colors.bleed.caution.hovered.bg}',
+      backgroundColor: '{colors.ghost.caution.hovered.bg}',
     },
 
     '@media (hover: hover)': {
       '&:hover': {
-        '--card-border-color': '{colors.bleed.caution.hovered.border}',
+        '--card-border-color': '{colors.ghost.caution.hovered.border}',
       },
     },
   },

@@ -13,11 +13,11 @@ const root = css.raw({
   },
 
   '&[data-warning]': {
-    backgroundColor: '{colors.bleed.caution.hovered.bg}',
+    backgroundColor: '{colors.ghost.caution.hovered.bg}',
   },
 
   '&[data-error]': {
-    backgroundColor: '{colors.bleed.critical.hovered.bg}',
+    backgroundColor: '{colors.ghost.critical.hovered.bg}',
   },
 })
 

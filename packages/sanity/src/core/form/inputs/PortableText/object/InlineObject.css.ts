@@ -36,11 +36,11 @@ export const root = css({
   },
 
   '&[data-warning]': {
-    '--card-bg-color': '{colors.bleed.caution.hovered.bg}',
+    '--card-bg-color': '{colors.ghost.caution.hovered.bg}',
 
     '@media (hover: hover)': {
       '&:hover': {
-        '--card-border-color': '{colors.bleed.caution.hovered.border}',
+        '--card-border-color': '{colors.ghost.caution.hovered.border}',
       },
     },
   },
