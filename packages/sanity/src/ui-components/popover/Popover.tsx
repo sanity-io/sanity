@@ -1,4 +1,5 @@
 import {usePopover} from '@astryxdesign/core/Popover'
+import {usePortal} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {
   Activity,
@@ -11,6 +12,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import {createPortal} from 'react-dom'
 
 import {type Placement, toAstryxPlacement} from '../_shared/placement'
 import {spacePx} from '../_shared/space'
@@ -79,7 +81,11 @@ export type PopoverProps = {
   /** A `@sanity/ui` 4 spacing index. */
   padding?: number
   placement?: Placement
-  /** Popovers render in the top layer, so there is no portal to pick. */
+  /**
+   * Renders the popover into the element of the nearest `PortalProvider` (the one named by a string,
+   * when given one) instead of next to its anchor. Native events of a portalled popover then do
+   * not bubble to the DOM ancestors of its anchor, as with the `@sanity/ui` 4 popover.
+   */
   portal?: boolean | string
   referenceElement?: HTMLElement | null
   tone?: StateTone | 'transparent'
@@ -136,7 +142,7 @@ export function Popover(
     constrainSize: _constrainSize,
     preventOverflow: _preventOverflow,
     modal: _modal,
-    portal: _portal,
+    portal,
     animate: _animate,
     arrow: _arrow,
     zOffset: _zOffset,
@@ -146,6 +152,15 @@ export function Popover(
     __unstable_margins,
     ...rest
   } = props
+  // The v4 portal context also carries what the gap kit's `PortalProvider` sets, so it sees the
+  // innermost portal of either stack while ported and unported surfaces mix (leaves in phase D)
+  const portalContext = usePortal()
+  // As v4's `Portal` does: a named portal nobody provides (and no `default` one) renders nothing
+  const portalElement = portal
+    ? (typeof portal === 'string' ? portalContext.elements?.[portal] : portalContext.element) ||
+      portalContext.elements?.default ||
+      null
+    : null
   const anchorRef = useRef<Element | null>(null)
   const [childElement, setChildElement] = useState<HTMLElement | null>(null)
   const {placement, alignment} = toAstryxPlacement(placementProp)
@@ -234,7 +249,9 @@ export function Popover(
   return (
     <>
       {children ? withElementRef(children, {}, setChildElement) : null}
-      {renderPopover(body, {placement, alignment})}
+      {portal
+        ? portalElement && createPortal(renderPopover(body, {placement, alignment}), portalElement)
+        : renderPopover(body, {placement, alignment})}
     </>
   )
 }
