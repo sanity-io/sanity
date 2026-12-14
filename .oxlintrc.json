@@ -511,7 +511,8 @@
                 "group",
                 "textWeight",
                 "showChangesBy",
-                "$area"
+                "$area",
+                "position"
               ]
             }
           }

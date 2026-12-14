@@ -1,6 +1,7 @@
-import {usePortal} from '@sanity/ui'
 import {use} from 'react'
 import {PortalBoundaryContext} from 'sanity/_singletons'
+
+import {usePortal} from '../../../ui-components/portal/usePortal'
 
 /**
  * The boundary declared by the nearest {@link PortalBoundaryProvider}, provided the caller still
