@@ -57,7 +57,6 @@ const StyledPopover = styled(Popover)(({theme}) => {
       flex-direction: column;
       overflow: clip;
       overflow: hidden;
-      position: relative;
       width: 300px; // todo: improve
     }
   `

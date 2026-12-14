@@ -161,6 +161,7 @@ export function Popover(
         <LayerProvider>
           <Flex
             data-ui="Popover"
+            data-placement={placement}
             data-ui-popover-frame=""
             {...rest}
             className={clsx(
