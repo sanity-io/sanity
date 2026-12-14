@@ -12,7 +12,7 @@ export type StackProps<E extends ElementType = 'div'> = KitProps<StackOwnProps, 
 
 /** Children one under the other, `gap` apart. */
 export function Stack<E extends ElementType = 'div'>(props: StackProps<E>) {
-  return layoutElement('Stack', 'div', [flexStyles.flex, flexStyles.column], props, true)
+  return layoutElement('Stack', 'div', [flexStyles.flex, flexStyles.column], props)
 }
 
 export interface InlineOwnProps extends LayoutProps, GapProps, KitOwnProps {}
@@ -21,7 +21,7 @@ export type InlineProps<E extends ElementType = 'div'> = KitProps<InlineOwnProps
 
 /** Children in a row that wraps, `gap` apart and centred on the cross axis. */
 export function Inline<E extends ElementType = 'div'>(props: InlineProps<E>) {
-  return layoutElement('Inline', 'div', [flexStyles.flex, flexStyles.wrapCenter], props, true)
+  return layoutElement('Inline', 'div', [flexStyles.flex, flexStyles.wrapCenter], props)
 }
 
 export type VStackProps<E extends ElementType = 'div'> = KitProps<
@@ -35,7 +35,7 @@ export type VStackProps<E extends ElementType = 'div'> = KitProps<
  */
 export function VStack<E extends ElementType = 'div'>(props: VStackProps<E>) {
   const {flexStyles: parent, rest} = splitFlexProps(props)
-  return layoutElement('VStack', 'div', [flexStyles.flex, flexStyles.column, ...parent], rest, true)
+  return layoutElement('VStack', 'div', [flexStyles.flex, flexStyles.column, ...parent], rest)
 }
 
 export type HStackProps<E extends ElementType = 'div'> = VStackProps<E>
@@ -51,7 +51,6 @@ export function HStack<E extends ElementType = 'div'>(props: HStackProps<E>) {
     'div',
     [flexStyles.flex, hStack.inline, flexStyles.wrapCenter, ...parent],
     rest,
-    true,
   )
 }
 

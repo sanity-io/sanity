@@ -23,10 +23,9 @@ export function layoutElement(
   tag: ElementType,
   base: readonly StyleXArg[],
   props: object,
-  gap = false,
 ): ReactElement {
   const {as, xstyle, className, style, ...others} = props as LayoutElementProps
-  const {layout, rest} = splitLayoutProps(others, gap)
+  const {layout, rest} = splitLayoutProps(others)
   const styles = layoutStyles(layout, [baseStyles.box, ...base])
   styles.push(xstyle)
   const Component = as ?? tag

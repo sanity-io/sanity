@@ -61,5 +61,5 @@ export function Grid<E extends ElementType = 'div'>(props: GridProps<E>) {
   addChannel(grid, channels.gridAutoFlow, gridAutoFlow ?? autoFlow, asString)
   addChannel(grid, channels.alignItems, alignItems, asString)
   addChannel(grid, channels.justifyContent, justifyContent, asString)
-  return layoutElement('Grid', 'div', grid, rest, true)
+  return layoutElement('Grid', 'div', grid, rest)
 }

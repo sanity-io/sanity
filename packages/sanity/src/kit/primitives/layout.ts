@@ -212,7 +212,6 @@ const BORDER_ENTRIES: readonly Entry[] = [
 const LAYOUT_PROPS: ReadonlySet<string> = new Set(
   [...ENTRIES, ...BORDER_ENTRIES].map(([prop]) => prop),
 )
-const GAP_PROPS: ReadonlySet<string> = new Set(['gap', 'rowGap', 'columnGap'])
 
 export const layoutPropNames = LAYOUT_PROPS
 
@@ -260,18 +259,14 @@ function isShadowProp(prop: string): boolean {
   return prop === 'shadow' || prop.startsWith('border')
 }
 
-/**
- * Splits `props` into the layout props of the Studio kit and the rest, which are the DOM props.
- * `gap` is a layout prop only for the components that pass `gap: true`.
- */
+/** Splits `props` into the layout props of the Studio kit and the rest, which are the DOM props. */
 export function splitLayoutProps<P extends object>(
   props: P,
-  gap = false,
 ): {layout: LayoutProps & GapProps; rest: Record<string, unknown>} {
   const layout: Record<string, unknown> = {}
   const rest: Record<string, unknown> = {}
   for (const [key, value] of Object.entries(props)) {
-    if (LAYOUT_PROPS.has(key) || (gap && GAP_PROPS.has(key))) layout[key] = value
+    if (LAYOUT_PROPS.has(key)) layout[key] = value
     else rest[key] = value
   }
   return {layout, rest}
