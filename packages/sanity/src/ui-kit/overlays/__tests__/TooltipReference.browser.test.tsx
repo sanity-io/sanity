@@ -39,9 +39,11 @@ describe('Popover around a Tooltip', () => {
         return {
           // Below the reference, centred on it, not at the origin of the page
           below: Math.round(popover.top - referenceRect.bottom),
-          centred: Math.round(
-            popover.left + popover.width / 2 - (referenceRect.left + referenceRect.width / 2),
-          ),
+          // WebKit rounds a centred offset to -0, which `toEqual` tells apart from 0
+          centred:
+            Math.round(
+              popover.left + popover.width / 2 - (referenceRect.left + referenceRect.width / 2),
+            ) || 0,
         }
       })
       .toEqual({below: 4, centred: 0})
