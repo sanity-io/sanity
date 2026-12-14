@@ -9,7 +9,7 @@ import {useTranslation} from 'sanity/i18n'
 
 import {Menu} from '../../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../../ui-components/menuButton/MenuButton'
-import {menuOverflowScroller} from '../../../../../../../ui-components/menuButton/menuOverflow.css'
+import {menuOverflowScroller} from '../../../../../../../ui-components/menuButton/menuOverflow'
 import {useFocusSearchOnOpen} from '../../../../../../../ui-components/menuButton/useFocusSearchOnOpen'
 import {useMenuOverflow} from '../../../../../../../ui-components/menuButton/useMenuOverflow'
 import {textStyles} from '../../../../textStyles'
@@ -160,7 +160,7 @@ export function DocumentNavigationMenu(props: DocumentNavigationMenuProps) {
               />
             </VStack>
             {hasMatches ? (
-              <VStack className={menuOverflowScroller} ref={scrollerRef} xstyle={styles.scroller}>
+              <VStack ref={scrollerRef} xstyle={[menuOverflowScroller, styles.scroller]}>
                 {/* Menu items are flex children with min-height: 0, so they collapse when they sit
               directly in this scroller. Keep them in a column that sizes to its content. The 4px
               top, with the search field's 4px, puts the first row 8px below the field. The 4px
