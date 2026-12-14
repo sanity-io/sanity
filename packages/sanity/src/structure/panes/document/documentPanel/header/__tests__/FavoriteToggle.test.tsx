@@ -12,6 +12,7 @@ import {beforeAll, expect, it, onTestFinished, vi} from 'vitest'
 import {stubMessageBusHost} from '../../../../../../../test/testUtils/stubMessageBusHost'
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
+import {isDisabled} from '../../../__tests__/isDisabled'
 import {FavoriteToggle} from '../FavoriteToggle'
 
 type FavoritesUpdate = MessageBusMessage<
@@ -72,7 +73,7 @@ function renderToggle(props: {documentId?: string; documentExists?: boolean} = {
 function findEnabledToggle() {
   return waitFor(() => {
     const button = screen.getByRole('button')
-    expect(button).toBeEnabled()
+    expect(isDisabled(button)).toBe(false)
     return button
   })
 }
@@ -111,7 +112,7 @@ it('shows a disabled star until the host publishes its favorites', async () => {
   host.publish('applications.capabilities', {favorites: true})
 
   renderToggle()
-  expect(screen.getByRole('button', {name: 'Add to favorites'})).toBeDisabled()
+  expect(isDisabled(screen.getByRole('button', {name: 'Add to favorites'}))).toBe(true)
 
   act(() => host.publish('favorites.documents', [FAVORITE]))
   expect(await findEnabledToggle()).toHaveAccessibleName('Remove from favorites')
@@ -163,7 +164,7 @@ it('is disabled while the document does not exist', async () => {
 
   renderToggle({documentExists: false})
 
-  expect(await screen.findByRole('button', {name: 'Remove from favorites'})).toBeDisabled()
+  expect(isDisabled(await screen.findByRole('button', {name: 'Remove from favorites'}))).toBe(true)
 })
 
 it('logs a failed write and falls back to the host value', async () => {

@@ -1,5 +1,5 @@
 import {render, screen} from '@testing-library/react'
-import {describe, expect, type Mock, test, vi} from 'vitest'
+import {beforeAll, describe, expect, type Mock, test, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {structureUsEnglishLocaleBundle} from '../../../i18n'
@@ -30,6 +30,16 @@ function findTab(name: 'Parsed' | 'Raw JSON') {
 }
 
 describe('InspectDialog', () => {
+  // jsdom has no modal dialogs
+  beforeAll(() => {
+    HTMLDialogElement.prototype.showModal ??= function showModal(this: HTMLDialogElement) {
+      this.setAttribute('open', '')
+    }
+    HTMLDialogElement.prototype.close ??= function close(this: HTMLDialogElement) {
+      this.removeAttribute('open')
+    }
+  })
+
   test('shows the stored view mode', async () => {
     await renderDialog('raw')
 

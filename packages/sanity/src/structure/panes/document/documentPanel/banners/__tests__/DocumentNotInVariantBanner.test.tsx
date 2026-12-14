@@ -15,6 +15,7 @@ import {useVariantDocumentOperations} from '../../../../../../core/variants/hook
 import {type PaneRouterContextValue} from '../../../../../components/paneRouter/types'
 import {PaneRouterContext} from '../../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace, structureUsEnglishLocaleBundle} from '../../../../../i18n'
+import {isDisabled} from '../../../__tests__/isDisabled'
 import {CREATE_VARIANT_PARAM, DOCUMENT_GROUP_INSPECTOR_NAME} from '../../../constants'
 import {useDocumentPane} from '../../../useDocumentPane'
 import {
@@ -342,7 +343,7 @@ describe('DocumentNotInVariantBanner', () => {
         'This document has no version for the variant Alpha audience in the ASAP release Summer release yet.',
       )
       const button = screen.getByRole('button', {name: 'Add to release'})
-      expect(button).toBeEnabled()
+      expect(isDisabled(button)).toBe(false)
       expect(button).toHaveAttribute('data-mode', 'default')
       expect(screen.queryByRole('button', {name: 'Create variant'})).not.toBeInTheDocument()
     })
@@ -639,7 +640,7 @@ describe('DocumentNotInVariantBanner', () => {
       await userEvent.click(button)
 
       await waitFor(() => {
-        expect(button).toBeDisabled()
+        expect(isDisabled(button)).toBe(true)
       })
     })
 
@@ -663,7 +664,7 @@ describe('DocumentNotInVariantBanner', () => {
           }),
         )
       })
-      expect(button).not.toBeDisabled()
+      expect(isDisabled(button)).toBe(false)
     })
   })
 
@@ -712,7 +713,7 @@ describe('DocumentNotInVariantBanner', () => {
           'This document has no version for the variant Alpha audience in the ASAP release Summer release yet.',
         )
         const button = screen.getByRole('button', {name: 'Add to release'})
-        expect(button).toBeEnabled()
+        expect(isDisabled(button)).toBe(false)
         // Add to release is the view's one filled button; the inventory's Create variant steps down
         expect(button).toHaveAttribute('data-mode', 'default')
         expect(

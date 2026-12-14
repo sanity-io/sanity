@@ -19,6 +19,7 @@ import {useFilteredReleases} from '../../../../../../../core/hooks/useFilteredRe
 import {useDocumentVersions} from '../../../../../../../core/releases/hooks/useDocumentVersions'
 import {useActiveReleases} from '../../../../../../../core/releases/store/useActiveReleases'
 import {getDraftId, getVersionId} from '../../../../../../../core/util/draftUtils'
+import {isDisabled} from '../../../../__tests__/isDisabled'
 import {
   type DocumentPaneContextValue,
   type DocumentPaneInfoContextValue,
@@ -319,8 +320,8 @@ describe('DocumentPerspectiveList', () => {
       const wrapper = await getTestProvider()
       render(<DocumentPerspectiveList />, {wrapper})
 
-      expect(screen.getByRole('button', {name: 'Published'})).toBeDisabled()
-      expect(screen.getByRole('button', {name: 'Draft'})).not.toBeDisabled()
+      expect(isDisabled(screen.getByRole('button', {name: 'Published'}))).toBe(true)
+      expect(isDisabled(screen.getByRole('button', {name: 'Draft'}))).toBe(false)
     })
 
     it('should enable the "Published" chip when there is no published document and IS live edit, draft should be disabled', async () => {
@@ -339,8 +340,8 @@ describe('DocumentPerspectiveList', () => {
 
       render(<DocumentPerspectiveList />, {wrapper})
 
-      expect(screen.getByRole('button', {name: 'Published'})).not.toBeDisabled()
-      expect(screen.getByRole('button', {name: 'Draft'})).toBeDisabled()
+      expect(isDisabled(screen.getByRole('button', {name: 'Published'}))).toBe(false)
+      expect(isDisabled(screen.getByRole('button', {name: 'Draft'}))).toBe(true)
     })
 
     it('should enable the "Published" chip when the document is "liveEdit" and published exists', async () => {
@@ -349,7 +350,7 @@ describe('DocumentPerspectiveList', () => {
       const wrapper = await getTestProvider({liveEdit: true})
       render(<DocumentPerspectiveList />, {wrapper})
 
-      expect(screen.getByRole('button', {name: 'Published'})).toBeEnabled()
+      expect(isDisabled(screen.getByRole('button', {name: 'Published'}))).toBe(false)
     })
 
     it('should disable the "Draft" chip when the document only has one version, no pinned version', async () => {
@@ -380,7 +381,7 @@ describe('DocumentPerspectiveList', () => {
       const wrapper = await getTestProvider({liveEdit: false})
       render(<DocumentPerspectiveList />, {wrapper})
 
-      expect(screen.getByRole('button', {name: 'Draft'})).toBeDisabled()
+      expect(isDisabled(screen.getByRole('button', {name: 'Draft'}))).toBe(true)
     })
   })
 
@@ -393,7 +394,7 @@ describe('DocumentPerspectiveList', () => {
       const wrapper = await getTestProvider()
       render(<DocumentPerspectiveList />, {wrapper})
       expect(screen.getByRole('button', {name: 'Draft'})).toHaveAttribute('data-selected')
-      expect(screen.getByRole('button', {name: 'Published'})).not.toBeEnabled()
+      expect(isDisabled(screen.getByRole('button', {name: 'Published'}))).toBe(true)
     })
 
     it('the draft is selected when the perspective is null, even if draft is missing', async () => {
@@ -405,7 +406,7 @@ describe('DocumentPerspectiveList', () => {
       render(<DocumentPerspectiveList />, {wrapper})
       expect(screen.getByRole('button', {name: 'Draft'})).toHaveAttribute('data-selected')
       // Publish is enabled, users should be able to navigate to the published document
-      expect(screen.getByRole('button', {name: 'Published'})).toBeEnabled()
+      expect(isDisabled(screen.getByRole('button', {name: 'Published'}))).toBe(false)
     })
     it('when there is no draft (new document)', async () => {
       mockUseDocumentPane.mockReturnValue(
@@ -415,7 +416,7 @@ describe('DocumentPerspectiveList', () => {
       const wrapper = await getTestProvider()
       render(<DocumentPerspectiveList />, {wrapper})
       expect(screen.getByRole('button', {name: 'Draft'})).toHaveAttribute('data-selected')
-      expect(screen.getByRole('button', {name: 'Published'})).not.toBeEnabled()
+      expect(isDisabled(screen.getByRole('button', {name: 'Published'}))).toBe(true)
     })
   })
 
@@ -436,9 +437,9 @@ describe('DocumentPerspectiveList', () => {
         const publishedChip = screen.getByRole('button', {name: 'Published'})
         // draft is not selected and disabled, the document is live edit and draft doesn't exist.
         expect(draftChip).not.toHaveAttribute('data-selected')
-        expect(draftChip).toBeDisabled()
+        expect(isDisabled(draftChip)).toBe(true)
         // Published is selected because the user is creating a live edit document
-        expect(publishedChip).not.toBeDisabled()
+        expect(isDisabled(publishedChip)).toBe(false)
         expect(publishedChip).toHaveAttribute('data-selected')
       })
       it('no draft and no published - perspective is published', async () => {
@@ -460,9 +461,9 @@ describe('DocumentPerspectiveList', () => {
         const publishedChip = screen.getByRole('button', {name: 'Published'})
         // draft is not selected and disabled, the document is live edit and draft doesn't exist.
         expect(draftChip).not.toHaveAttribute('data-selected')
-        expect(draftChip).toBeDisabled()
+        expect(isDisabled(draftChip)).toBe(true)
         // Published is selected because the user is creating a live edit document
-        expect(publishedChip).not.toBeDisabled()
+        expect(isDisabled(publishedChip)).toBe(false)
         expect(publishedChip).toHaveAttribute('data-selected')
       })
       it('no draft and no published - perspective is version', async () => {
@@ -484,8 +485,8 @@ describe('DocumentPerspectiveList', () => {
         const wrapper = await getTestProvider({liveEdit: true})
         render(<DocumentPerspectiveList />, {wrapper})
         // Perspective is published and the user is creating a live edit document, so the draft chip should be disabled
-        expect(screen.getByRole('button', {name: 'Draft'})).not.toBeEnabled()
-        expect(screen.getByRole('button', {name: 'Published'})).not.toBeEnabled()
+        expect(isDisabled(screen.getByRole('button', {name: 'Draft'}))).toBe(true)
+        expect(isDisabled(screen.getByRole('button', {name: 'Published'}))).toBe(true)
         expect(screen.getByRole('button', {name: 'Spring Drop'})).toHaveAttribute('data-selected')
       })
       it('draft and no published - perspective is undefined', async () => {
@@ -494,7 +495,7 @@ describe('DocumentPerspectiveList', () => {
         const wrapper = await getTestProvider({liveEdit: true})
         render(<DocumentPerspectiveList />, {wrapper})
         expect(screen.getByRole('button', {name: 'Draft'})).toHaveAttribute('data-selected')
-        expect(screen.getByRole('button', {name: 'Published'})).toBeEnabled()
+        expect(isDisabled(screen.getByRole('button', {name: 'Published'}))).toBe(false)
       })
       it('draft and published - perspective is undefined', async () => {
         mockUseDocumentPane.mockReturnValue(
@@ -504,7 +505,7 @@ describe('DocumentPerspectiveList', () => {
         const wrapper = await getTestProvider({liveEdit: true})
         render(<DocumentPerspectiveList />, {wrapper})
         expect(screen.getByRole('button', {name: 'Draft'})).toHaveAttribute('data-selected')
-        expect(screen.getByRole('button', {name: 'Published'})).toBeEnabled()
+        expect(isDisabled(screen.getByRole('button', {name: 'Published'}))).toBe(false)
       })
     })
     describe('not liveEditDocument', () => {
@@ -520,7 +521,7 @@ describe('DocumentPerspectiveList', () => {
         const wrapper = await getTestProvider({liveEdit: false})
         render(<DocumentPerspectiveList />, {wrapper})
         expect(screen.getByRole('button', {name: 'Draft'})).toHaveAttribute('data-selected')
-        expect(screen.getByRole('button', {name: 'Published'})).not.toBeEnabled()
+        expect(isDisabled(screen.getByRole('button', {name: 'Published'}))).toBe(true)
       })
       it('draft and no published - perspective is undefined', async () => {
         mockUseDocumentPane.mockReturnValue(
@@ -533,7 +534,7 @@ describe('DocumentPerspectiveList', () => {
         const wrapper = await getTestProvider({liveEdit: false})
         render(<DocumentPerspectiveList />, {wrapper})
         expect(screen.getByRole('button', {name: 'Draft'})).toHaveAttribute('data-selected')
-        expect(screen.getByRole('button', {name: 'Published'})).not.toBeEnabled()
+        expect(isDisabled(screen.getByRole('button', {name: 'Published'}))).toBe(true)
       })
       it('no draft and published - perspective is undefined', async () => {
         mockUseDocumentPane.mockReturnValue(
@@ -546,7 +547,7 @@ describe('DocumentPerspectiveList', () => {
         const wrapper = await getTestProvider({liveEdit: false})
         render(<DocumentPerspectiveList />, {wrapper})
         expect(screen.getByRole('button', {name: 'Draft'})).toHaveAttribute('data-selected')
-        expect(screen.getByRole('button', {name: 'Published'})).toBeEnabled()
+        expect(isDisabled(screen.getByRole('button', {name: 'Published'}))).toBe(false)
       })
       it('draft and published - perspective is undefined', async () => {
         mockUseDocumentPane.mockReturnValue(
@@ -559,7 +560,7 @@ describe('DocumentPerspectiveList', () => {
         const wrapper = await getTestProvider({liveEdit: false})
         render(<DocumentPerspectiveList />, {wrapper})
         expect(screen.getByRole('button', {name: 'Draft'})).toHaveAttribute('data-selected')
-        expect(screen.getByRole('button', {name: 'Published'})).toBeEnabled()
+        expect(isDisabled(screen.getByRole('button', {name: 'Published'}))).toBe(false)
       })
       it('no draft, no published and no version - perspective is version', async () => {
         mockUseDocumentPane.mockReturnValue(
@@ -590,8 +591,8 @@ describe('DocumentPerspectiveList', () => {
         })
         const wrapper = await getTestProvider({liveEdit: false})
         render(<DocumentPerspectiveList />, {wrapper})
-        expect(screen.getByRole('button', {name: 'Draft'})).not.toBeEnabled()
-        expect(screen.getByRole('button', {name: 'Published'})).not.toBeEnabled()
+        expect(isDisabled(screen.getByRole('button', {name: 'Draft'}))).toBe(true)
+        expect(isDisabled(screen.getByRole('button', {name: 'Published'}))).toBe(true)
         expect(screen.getByRole('button', {name: 'Spring Drop'})).toHaveAttribute('data-selected')
       })
       it('draft, no published and no version - perspective is version', async () => {
@@ -622,8 +623,8 @@ describe('DocumentPerspectiveList', () => {
         })
         const wrapper = await getTestProvider({liveEdit: false})
         render(<DocumentPerspectiveList />, {wrapper})
-        expect(screen.getByRole('button', {name: 'Draft'})).toBeEnabled()
-        expect(screen.getByRole('button', {name: 'Published'})).not.toBeEnabled()
+        expect(isDisabled(screen.getByRole('button', {name: 'Draft'}))).toBe(false)
+        expect(isDisabled(screen.getByRole('button', {name: 'Published'}))).toBe(true)
       })
       it('no draft, published and no version - perspective is version', async () => {
         mockUseDocumentPane.mockReturnValue(
@@ -649,8 +650,8 @@ describe('DocumentPerspectiveList', () => {
         })
         const wrapper = await getTestProvider({liveEdit: false})
         render(<DocumentPerspectiveList />, {wrapper})
-        expect(screen.getByRole('button', {name: 'Draft'})).not.toBeEnabled()
-        expect(screen.getByRole('button', {name: 'Published'})).toBeEnabled()
+        expect(isDisabled(screen.getByRole('button', {name: 'Draft'}))).toBe(true)
+        expect(isDisabled(screen.getByRole('button', {name: 'Published'}))).toBe(false)
         expect(screen.getByRole('button', {name: 'Spring Drop'})).toHaveAttribute('data-selected')
       })
       it('no draft, published and version - perspective is version', async () => {
@@ -668,8 +669,8 @@ describe('DocumentPerspectiveList', () => {
         })
         const wrapper = await getTestProvider({liveEdit: false})
         render(<DocumentPerspectiveList />, {wrapper})
-        expect(screen.getByRole('button', {name: 'Draft'})).toBeEnabled()
-        expect(screen.getByRole('button', {name: 'Published'})).toBeEnabled()
+        expect(isDisabled(screen.getByRole('button', {name: 'Draft'}))).toBe(false)
+        expect(isDisabled(screen.getByRole('button', {name: 'Published'}))).toBe(false)
         expect(screen.getByRole('button', {name: 'Spring Drop'})).toHaveAttribute('data-selected')
       })
       it('draft, no published and version - perspective is version', async () => {
@@ -687,8 +688,8 @@ describe('DocumentPerspectiveList', () => {
         })
         const wrapper = await getTestProvider({liveEdit: false})
         render(<DocumentPerspectiveList />, {wrapper})
-        expect(screen.getByRole('button', {name: 'Draft'})).toBeEnabled()
-        expect(screen.getByRole('button', {name: 'Published'})).not.toBeEnabled()
+        expect(isDisabled(screen.getByRole('button', {name: 'Draft'}))).toBe(false)
+        expect(isDisabled(screen.getByRole('button', {name: 'Published'}))).toBe(true)
         expect(screen.getByRole('button', {name: 'Spring Drop'})).toHaveAttribute('data-selected')
       })
     })

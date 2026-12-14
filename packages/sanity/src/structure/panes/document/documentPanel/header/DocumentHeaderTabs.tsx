@@ -27,7 +27,7 @@ export function DocumentHeaderTabs() {
 
   return (
     // Each tab switches the view through its own `onClick`
-    <TabList value={activeTabId} onChange={NOOP}>
+    <TabList role="tablist" value={activeTabId} onChange={NOOP}>
       {views.map((view, index) => (
         <DocumentHeaderTab
           key={view.id}

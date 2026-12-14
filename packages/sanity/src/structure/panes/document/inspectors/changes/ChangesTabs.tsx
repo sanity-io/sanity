@@ -89,6 +89,7 @@ export function ChangesTabs(props: DocumentInspectorProps) {
       <StudioCard paddingBottom={1}>
         <HStack align="center" padding={3} gap={2}>
           <TabList
+            role="tablist"
             value={paneRouterTab === 'history' ? 'history-tab' : 'changes-tab'}
             onChange={NOOP}
             xstyle={layoutStyles.tabs}

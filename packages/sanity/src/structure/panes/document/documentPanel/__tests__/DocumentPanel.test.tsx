@@ -11,6 +11,7 @@ import {perspectiveContextValueMock} from '../../../../__mocks__/usePerspective.
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureUsEnglishLocaleBundle} from '../../../../i18n'
 import {useStructureTool} from '../../../../useStructureTool'
+import {isDisabled} from '../../__tests__/isDisabled'
 import {DOCUMENT_GROUP_INSPECTOR_NAME} from '../../constants'
 import {useDocumentPane} from '../../useDocumentPane'
 import {DocumentPanel} from '../DocumentPanel'
@@ -577,7 +578,7 @@ describe('DocumentPanel Add to release', () => {
 
       const buttons = await screen.findAllByRole('button', {name: 'Add to release'})
       expect(buttons).toHaveLength(1)
-      expect(buttons[0]).toBeEnabled()
+      expect(isDisabled(buttons[0])).toBe(false)
       expect(buttons[0]).toHaveAttribute('data-mode', 'default')
       expect(screen.queryByRole('button', {name: 'Create variant'})).toBeNull()
       expect(

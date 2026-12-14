@@ -101,7 +101,7 @@ export function InspectDialog(props: InspectDialogProps) {
     >
       <VStack height="100%">
         <StudioCard padding={3} paddingTop={0} shadow={1} xstyle={styles.tabs}>
-          <TabList value={`${dialogIdPrefix}tab-${viewMode.id}`} onChange={NOOP}>
+          <TabList role="tablist" value={`${dialogIdPrefix}tab-${viewMode.id}`} onChange={NOOP}>
             <Tab
               aria-controls={`${dialogIdPrefix}tabpanel`}
               id={`${dialogIdPrefix}tab-${VIEW_MODE_PARSED.id}`}
