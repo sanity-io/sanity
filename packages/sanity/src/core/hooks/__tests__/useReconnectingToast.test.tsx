@@ -18,14 +18,17 @@ function setVisibility(state: DocumentVisibilityState) {
   })
 }
 
+let view: ReturnType<typeof render> | undefined
+
 async function renderReconnecting(isReconnecting = true) {
   const TestProvider = await createTestProvider()
   vi.useFakeTimers({shouldAdvanceTime: true})
-  return render(
+  view = render(
     <TestProvider>
       <Reconnecting isReconnecting={isReconnecting} />
     </TestProvider>,
   )
+  return view
 }
 
 async function advance(ms: number) {
@@ -38,7 +41,26 @@ beforeEach(() => {
   vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible')
 })
 
+/**
+ * Astryx removes a dismissed toast once its exit transition ends, and jsdom runs no transitions, so
+ * a toast that was dismissed would stay in the page and show up in the next test. This ends the
+ * exit transition of every toast row.
+ */
+function finishToastExits() {
+  act(() => {
+    for (const row of document.querySelectorAll('[data-toast-id]')) {
+      const event = new Event('transitionend', {bubbles: true})
+      Object.defineProperty(event, 'propertyName', {value: 'grid-template-rows'})
+      row.dispatchEvent(event)
+    }
+  })
+}
+
 afterEach(() => {
+  // Unmounting dismisses the toast, and the exits end before the test runner's own cleanup
+  view?.unmount()
+  view = undefined
+  finishToastExits()
   vi.useRealTimers()
   vi.restoreAllMocks()
 })
