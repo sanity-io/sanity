@@ -19,7 +19,7 @@ import {WorkspaceMenuItem} from './WorkspaceMenuItem'
 
 const POPOVER_PROPS: MenuButtonProps['popover'] = {
   constrainSize: true,
-  placement: 'bottom-end',
+  placement: 'bottom-start',
   tone: 'default',
 }
 
