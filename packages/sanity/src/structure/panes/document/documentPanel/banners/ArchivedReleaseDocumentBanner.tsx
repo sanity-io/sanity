@@ -1,7 +1,7 @@
+import {Text} from '@astryxdesign/core/Text'
 import {useMemo} from 'react'
 import {type TargetPerspective} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text} from 'ui5'
 
 import {ReleaseTitle} from '../../../../../core/releases/components/ReleaseTitle'
 import {VersionInlineBadge} from '../../../../../core/releases/components/VersionInlineBadge'
@@ -69,7 +69,7 @@ export function ArchivedReleaseDocumentBanner({
     <Banner
       tone="caution"
       content={
-        <Text size={1} as="div" trim={true} tone="caution">
+        <Text type="supporting" color="inherit" as="div" hasCapsize>
           <ReleaseTitle
             title={release?.metadata.title}
             fallback={tCore('release.placeholder-untitled-release')}

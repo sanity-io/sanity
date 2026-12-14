@@ -1,4 +1,5 @@
-import {DialogProvider, type DialogProviderProps, useElementSize} from '@sanity/ui'
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 import {clsx} from 'clsx'
 import {isHotkey} from 'is-hotkey-esm'
 import {type ComponentProps, useCallback, useMemo, useState} from 'react'
@@ -10,10 +11,9 @@ import {
 } from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
-import {Flex} from 'ui5'
 
+import {useElementSize} from '../../../../core/astryx'
 import {ChangeConnectorRoot} from '../../../../core/changeIndicators/overlay/ChangeConnectorRoot'
-import {useZIndex} from '../../../../core/components/zOffsets/useZIndex'
 import {GetFormValueProvider} from '../../../../core/form/contexts/GetFormValue'
 import {FieldActionsProvider} from '../../../../core/form/field/actions/FieldActionsProvider'
 import {FieldActionsResolver} from '../../../../core/form/field/actions/FieldActionsResolver'
@@ -44,13 +44,12 @@ import {DocumentLayoutFooter} from './DocumentLayoutFooter'
 
 const EMPTY_ARRAY: [] = []
 
-const DIALOG_PROVIDER_POSITION: DialogProviderProps['position'] = [
-  // We use the `position: fixed` for dialogs on narrower screens (first two media breakpoints).
-  'fixed',
-  'fixed',
-  // And we use the `position: absolute` strategy (within panes) on wide screens.
-  'absolute',
-]
+const styles = stylex.create({
+  content: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+})
 
 function StyledChangeConnectorRoot(props: ComponentProps<typeof ChangeConnectorRoot>) {
   const {className, ...restProps} = props
@@ -86,8 +85,6 @@ export function DocumentLayout() {
   const {features} = useStructureTool()
   const {t} = useTranslation(structureLocaleNamespace)
   const {collapsed: layoutCollapsed} = usePaneLayout()
-
-  const zOffsets = useZIndex()
 
   const [rootElement, setRootElement] = useState<HTMLDivElement | null>(null)
   const [footerElement, setFooterElement] = useState<HTMLDivElement | null>(null)
@@ -236,36 +233,29 @@ export function DocumentLayout() {
             rootRef={setRootElement}
           >
             <DocumentPanelHeader ref={setHeaderElement} menuItems={menuItems} />
-            <DialogProvider position={DIALOG_PROVIDER_POSITION} zOffset={zOffsets.paneDialog}>
-              <Flex
-                flexDirection="column"
-                flexBasis="0%"
-                flexGrow={1}
-                height={layoutCollapsed ? undefined : '100%'}
+            <VStack height={layoutCollapsed ? undefined : '100%'} xstyle={styles.content}>
+              <StyledChangeConnectorRoot
+                data-testid="change-connector-root"
+                isReviewChangesOpen={changesOpen && paneParams?.changesInspectorTab === 'review'}
+                onOpenReviewChanges={handleOpenReviewChanges}
+                onSetFocus={onConnectorSetFocus}
               >
-                <StyledChangeConnectorRoot
-                  data-testid="change-connector-root"
-                  isReviewChangesOpen={changesOpen && paneParams?.changesInspectorTab === 'review'}
-                  onOpenReviewChanges={handleOpenReviewChanges}
-                  onSetFocus={onConnectorSetFocus}
-                >
-                  <DocumentPanel
-                    footerHeight={footerHeight || null}
-                    headerHeight={headerHeight || null}
-                    isInspectOpen={inspectOpen}
-                    rootElement={rootElement}
-                    setDocumentPanelPortalElement={setDocumentPanelPortalElement}
-                    footer={
-                      <DocumentLayoutFooter
-                        documentPanelPortalElement={documentPanelPortalElement}
-                        setFooterElement={setFooterElement}
-                        setActionsBoxElement={setActionsBoxElement}
-                      />
-                    }
-                  />
-                </StyledChangeConnectorRoot>
-              </Flex>
-            </DialogProvider>
+                <DocumentPanel
+                  footerHeight={footerHeight || null}
+                  headerHeight={headerHeight || null}
+                  isInspectOpen={inspectOpen}
+                  rootElement={rootElement}
+                  setDocumentPanelPortalElement={setDocumentPanelPortalElement}
+                  footer={
+                    <DocumentLayoutFooter
+                      documentPanelPortalElement={documentPanelPortalElement}
+                      setFooterElement={setFooterElement}
+                      setActionsBoxElement={setActionsBoxElement}
+                    />
+                  }
+                />
+              </StyledChangeConnectorRoot>
+            </VStack>
             <DocumentOperationResults />
           </DocumentActionShortcuts>
         </FieldActionsProvider>

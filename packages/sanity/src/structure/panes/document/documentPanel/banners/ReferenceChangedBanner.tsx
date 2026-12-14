@@ -1,3 +1,4 @@
+import {Text} from '@astryxdesign/core/Text'
 import {CloseIcon} from '@sanity/icons/Close'
 import {SyncIcon} from '@sanity/icons/Sync'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
@@ -9,7 +10,6 @@ import {concat, type Observable, of} from 'rxjs'
 import {distinctUntilChanged, map} from 'rxjs/operators'
 import {type EditStateFor, usePerspective} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text} from 'ui5'
 
 import {useTargetScopeId} from '../../../../../core/hooks/useTargetScopeId'
 import {isGoingToUnpublish} from '../../../../../core/releases/util/isGoingToUnpublish'
@@ -176,7 +176,7 @@ const ReferenceChangedBannerComponent: ComponentType = () => {
       }
       data-testid="reference-changed-banner"
       content={
-        <Text size={1} weight="medium" as="div" trim={true} tone="caution">
+        <Text type="supporting" color="inherit" weight="medium" as="div" hasCapsize>
           {parentReferenceInfo.result?.refValue
             ? t('banners.reference-changed-banner.reason-changed.text')
             : t('banners.reference-changed-banner.reason-removed.text')}

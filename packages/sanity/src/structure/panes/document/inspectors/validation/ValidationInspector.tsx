@@ -1,3 +1,7 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type IconComponent} from '@sanity/icons'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
@@ -9,19 +13,38 @@ import {
   type SchemaType,
   type ValidationMarker,
 } from '@sanity/types'
-import {Card, type CardTone} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ErrorInfo, Fragment, type MouseEvent, useCallback, useMemo, useState} from 'react'
 import {type DocumentInspectorProps} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box, VStack, Icon} from 'ui5'
 
+import {StudioCard, type StudioCardTone} from '../../../../../core/astryx'
 import {mergeParseErrors} from '../../../../../core/form/store/utils/mergeParseErrors'
 import {useParseErrors} from '../../../../../core/form/studio/contexts/ParseErrors'
 import {isGoingToUnpublish} from '../../../../../core/releases/util/isGoingToUnpublish'
 import {ErrorBoundary} from '../../../../../ui-components/errorBoundary/ErrorBoundary'
 import {DocumentInspectorHeader} from '../../documentInspector/DocumentInspectorHeader'
+import {textStyles} from '../../textStyles'
 import {useDocumentPane} from '../../useDocumentPane'
 import {getPathTitles} from './getPathTitles'
+
+const layoutStyles = stylex.create({
+  layout1: {
+    overflow: 'hidden',
+  },
+  layout2: {
+    flex: 1,
+  },
+  layout3: {
+    flexBasis: 'auto',
+    flexGrow: 0,
+    flexShrink: 0,
+  },
+  layout4: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+})
 
 const MARKER_ICON: Record<'error' | 'warning' | 'info', IconComponent> = {
   error: ErrorOutlineIcon,
@@ -29,11 +52,13 @@ const MARKER_ICON: Record<'error' | 'warning' | 'info', IconComponent> = {
   info: InfoOutlineIcon,
 }
 
-const MARKER_TONE: Record<'error' | 'warning' | 'info', CardTone> = {
+const MARKER_TONE: Record<'error' | 'warning' | 'info', StudioCardTone> = {
   error: 'critical',
   warning: 'caution',
   info: 'primary',
 }
+
+const ICON_STYLE = {margin: '-0.375rem'}
 
 export function ValidationInspector(props: DocumentInspectorProps) {
   const {onClose} = props
@@ -57,7 +82,7 @@ export function ValidationInspector(props: DocumentInspectorProps) {
     editState && editState.version && isGoingToUnpublish(editState.version)
 
   return (
-    <Flex flexDirection="column" height="100%" overflow="hidden">
+    <VStack height="100%" xstyle={layoutStyles.layout1}>
       <DocumentInspectorHeader
         as="header"
         closeButtonLabel={t('panel.close-button-aria-label')}
@@ -66,21 +91,27 @@ export function ValidationInspector(props: DocumentInspectorProps) {
         title={t('panel.title')}
       />
 
-      <Card flex={1} overflow="auto" padding={3}>
+      <StudioCard overflow="auto" padding={3} xstyle={layoutStyles.layout2}>
         {isVersionGoingToUnpublish ? (
-          <Box padding={2}>
-            <Text muted size={1} as="div" trim={true}>
+          <VStack padding={2}>
+            <Text type="supporting" color="inherit" as="div" hasCapsize xstyle={textStyles.muted}>
               {t('panel.unpublish-message')}
             </Text>
-          </Box>
+          </VStack>
         ) : (
           <>
             {mergedValidation.length === 0 && (
-              <Box padding={2}>
-                <Text muted size={1} as="div" trim={true}>
+              <VStack padding={2}>
+                <Text
+                  type="supporting"
+                  color="inherit"
+                  as="div"
+                  hasCapsize
+                  xstyle={textStyles.muted}
+                >
                   {t('panel.no-errors-message')}
                 </Text>
-              </Box>
+              </VStack>
             )}
             {mergedValidation.length > 0 && (
               <VStack gap={2}>
@@ -98,8 +129,8 @@ export function ValidationInspector(props: DocumentInspectorProps) {
             )}
           </>
         )}
-      </Card>
-    </Flex>
+      </StudioCard>
+    </VStack>
   )
 }
 
@@ -132,16 +163,16 @@ function ValidationCard(props: {
   return (
     <ErrorBoundary onCatch={setErrorInfo}>
       {errorInfo && (
-        <Card padding={3} radius={2} tone="critical">
-          <Text size={1} as="div" trim={true} tone="critical">
+        <StudioCard padding={3} radius={2} tone="critical">
+          <Text type="supporting" color="inherit" as="div" hasCapsize>
             {errorInfo.error.message}
           </Text>
-        </Card>
+        </StudioCard>
       )}
 
       {!errorInfo && (
-        <Card
-          __unstable_focusRing
+        <StudioCard
+          focusRing
           as="button"
           onClick={handleClick}
           padding={3}
@@ -149,34 +180,24 @@ function ValidationCard(props: {
           style={{userSelect: 'text'}}
           tone={MARKER_TONE[marker.level]}
         >
-          <Flex alignItems="flex-start" gap={3}>
-            <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
-              <Icon
-                size={1}
-                icon={MarkerIcon}
-                style={{color: 'var(--card-icon-color)', margin: '-0.375rem'}}
-              />
-            </Box>
+          <HStack align="start" gap={3}>
+            <VStack xstyle={layoutStyles.layout3}>
+              <Icon size="md" icon={MarkerIcon} style={ICON_STYLE} xstyle={textStyles.icon} />
+            </VStack>
 
-            <Flex flexBasis="0%" flexGrow={1} gap={2} flexDirection="column">
+            <VStack gap={2} xstyle={layoutStyles.layout4}>
               <DocumentNodePathBreadcrumbs
                 path={marker.path}
                 schemaType={schemaType}
                 value={value}
               />
 
-              <Text
-                muted
-                size={1}
-                as="div"
-                trim={true}
-                style={{color: 'var(--card-muted-fg-color)'}}
-              >
+              <Text type="supporting" color="inherit" as="div" hasCapsize xstyle={textStyles.muted}>
                 {marker.message}
               </Text>
-            </Flex>
-          </Flex>
-        </Card>
+            </VStack>
+          </HStack>
+        </StudioCard>
       )}
     </ErrorBoundary>
   )
@@ -201,7 +222,7 @@ function DocumentNodePathBreadcrumbs(props: {
   if (!pathTitles?.length) return null
 
   return (
-    <Text size={1} as="div" trim={true} style={{color: 'var(--card-fg-color)'}}>
+    <Text type="supporting" color="inherit" as="div" hasCapsize>
       {pathTitles.map((t, i) => (
         // oxlint-disable-next-line no-array-index-key
         <Fragment key={i}>

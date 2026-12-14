@@ -1,11 +1,12 @@
+import {Text} from '@astryxdesign/core/Text'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useState} from 'react'
 import {type TargetPerspective, usePerspective} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
-import {Text} from 'ui5'
 
+import {useStudioToast} from '../../../../../core/astryx'
 import {useConditionalToast} from '../../../../../core/hooks/useConditionalToast'
 import {getDefaultVariant} from '../../../../../core/perspective/getDefaultVariant'
 import {useSetPerspective} from '../../../../../core/perspective/useSetPerspective'
@@ -23,10 +24,39 @@ import {structureLocaleNamespace} from '../../../../i18n'
 import {CREATE_VARIANT_PARAM, DOCUMENT_GROUP_INSPECTOR_NAME} from '../../constants'
 import {useDocumentPane} from '../../useDocumentPane'
 import {Banner} from './Banner'
-import {inlineAction} from './DocumentNotInVariantBanner.css'
 import {findVariantCreateBaseDocument} from './findVariantCreateBaseDocument'
 import {type VariantBannerCase} from './getVariantBannerCase'
 import {DraftsBadge, ReleaseBadge, VariantBadge} from './VariantBannerChips'
+
+const styles = stylex.create({
+  // The banner's action as a link at the end of its sentence, used while the document inventory is
+  // open, where the inventory's own Create variant button is the view's filled one. A real button,
+  // in the sentence's colour and underlined, with the focus ring the studio's controls use.
+  inlineAction: {
+    appearance: 'none',
+    backgroundColor: 'transparent',
+    borderRadius: 2,
+    borderWidth: 0,
+    boxShadow: {
+      'default': null,
+      ':focus-visible': `0 0 0 1px var(--card-bg-color), 0 0 0 3px var(--card-focus-ring-color)`,
+    },
+    color: 'var(--card-fg-color)',
+    cursor: 'pointer',
+    display: 'inline',
+    font: 'inherit',
+    margin: 0,
+    outline: 'none',
+    padding: 0,
+    textAlign: 'start',
+    textDecorationLine: 'underline',
+    textDecorationThickness: {
+      'default': null,
+      ':hover': 2,
+    },
+    textUnderlineOffset: '0.15em',
+  },
+})
 
 // Once the create action resolves, there's a short delay before the new variant-scoped version
 // propagates and this banner unmounts. Surface a toast if that window exceeds this threshold.
@@ -85,7 +115,7 @@ export function DocumentNotInVariantBanner({bannerCase}: {bannerCase: NotInVaria
 
   const {createVariantDocument} = useVariantDocumentOperations()
   const [status, setStatus] = useState<VariantDocumentCreateStatus>('idle')
-  const toast = useToast()
+  const toast = useStudioToast()
 
   const variantTitle = selectedVariant ? getVariantTitle(selectedVariant) : ''
   const release = isReleaseDocument(selectedPerspective) ? selectedPerspective : undefined
@@ -264,9 +294,10 @@ export function DocumentNotInVariantBanner({bannerCase}: {bannerCase: NotInVaria
       icon={InfoOutlineIcon}
       content={
         <Text
-          size={1}
+          type="supporting"
+          color="inherit"
           as="div"
-          trim={true}
+          hasCapsize
           data-testid="document-not-in-variant-banner"
           data-case={bannerCase.kind}
         >
@@ -303,7 +334,7 @@ export function DocumentNotInVariantBanner({bannerCase}: {bannerCase: NotInVaria
             <>
               {' '}
               <button
-                className={inlineAction}
+                {...stylex.props(styles.inlineAction)}
                 data-testid="document-not-in-variant-banner-inventory-link"
                 disabled={busy}
                 onClick={handleCreateInInventory}

@@ -15,12 +15,20 @@ import {useVariantDocumentOperations} from '../../../../../../core/variants/hook
 import {type PaneRouterContextValue} from '../../../../../components/paneRouter/types'
 import {PaneRouterContext} from '../../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace, structureUsEnglishLocaleBundle} from '../../../../../i18n'
+import {isDisabled} from '../../../__tests__/isDisabled'
 import {CREATE_VARIANT_PARAM, DOCUMENT_GROUP_INSPECTOR_NAME} from '../../../constants'
 import {useDocumentPane} from '../../../useDocumentPane'
 import {
   DocumentNotInVariantBanner,
   type NotInVariantBannerCase,
 } from '../DocumentNotInVariantBanner'
+
+// Astryx draws toasts in a viewport outside the rendered tree, which outlives the test and takes the
+// first Tab of the next one. The test asserts on what the banner asks the toast to show instead.
+const mockPushToast = vi.hoisted(() => vi.fn())
+vi.mock('../../../../../../core/astryx/toast/useStudioToast', () => ({
+  useStudioToast: () => ({push: mockPushToast}),
+}))
 
 vi.mock('../../../useDocumentPane', () => ({
   useDocumentPane: vi.fn(),
@@ -335,7 +343,7 @@ describe('DocumentNotInVariantBanner', () => {
         'This document has no version for the variant Alpha audience in the ASAP release Summer release yet.',
       )
       const button = screen.getByRole('button', {name: 'Add to release'})
-      expect(button).toBeEnabled()
+      expect(isDisabled(button)).toBe(false)
       expect(button).toHaveAttribute('data-mode', 'default')
       expect(screen.queryByRole('button', {name: 'Create variant'})).not.toBeInTheDocument()
     })
@@ -407,7 +415,9 @@ describe('DocumentNotInVariantBanner', () => {
       await userEvent.click(await screen.findByRole('button', {name: 'Create variant'}))
 
       await waitFor(() => {
-        expect(screen.getByText('Error adding document to variant')).toBeInTheDocument()
+        expect(mockPushToast).toHaveBeenCalledWith(
+          expect.objectContaining({status: 'error', title: 'Error adding document to variant'}),
+        )
       })
       expect(setPerspective).not.toHaveBeenCalled()
     })
@@ -630,7 +640,7 @@ describe('DocumentNotInVariantBanner', () => {
       await userEvent.click(button)
 
       await waitFor(() => {
-        expect(button).toBeDisabled()
+        expect(isDisabled(button)).toBe(true)
       })
     })
 
@@ -646,12 +656,15 @@ describe('DocumentNotInVariantBanner', () => {
       await userEvent.click(button)
 
       await waitFor(() => {
-        expect(screen.getByText('Error adding document to variant')).toBeInTheDocument()
+        expect(mockPushToast).toHaveBeenCalledWith(
+          expect.objectContaining({
+            status: 'error',
+            title: 'Error adding document to variant',
+            description: 'An error occurred when adding document to the variant: create failed',
+          }),
+        )
       })
-      expect(
-        screen.getByText('An error occurred when adding document to the variant: create failed'),
-      ).toBeInTheDocument()
-      expect(button).not.toBeDisabled()
+      expect(isDisabled(button)).toBe(false)
     })
   })
 
@@ -700,7 +713,7 @@ describe('DocumentNotInVariantBanner', () => {
           'This document has no version for the variant Alpha audience in the ASAP release Summer release yet.',
         )
         const button = screen.getByRole('button', {name: 'Add to release'})
-        expect(button).toBeEnabled()
+        expect(isDisabled(button)).toBe(false)
         // Add to release is the view's one filled button; the inventory's Create variant steps down
         expect(button).toHaveAttribute('data-mode', 'default')
         expect(

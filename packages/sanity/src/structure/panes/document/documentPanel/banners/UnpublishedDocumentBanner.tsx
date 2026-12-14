@@ -1,8 +1,9 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ReleaseDocument} from '@sanity/client'
 import {UnpublishIcon} from '@sanity/icons/Unpublish'
 import {usePerspective} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text, VStack} from 'ui5'
 
 import {ReleaseTitle} from '../../../../../core/releases/components/ReleaseTitle'
 import {VersionInlineBadge} from '../../../../../core/releases/components/VersionInlineBadge'
@@ -48,7 +49,7 @@ export function UnpublishedDocumentBanner() {
         tone="critical"
         content={
           <VStack gap={2}>
-            <Text size={1} as="div" trim={true} tone="critical">
+            <Text type="supporting" color="inherit" as="div" hasCapsize>
               <Translate
                 t={t}
                 i18nKey="banners.unpublished-release-banner.text"
@@ -62,7 +63,7 @@ export function UnpublishedDocumentBanner() {
                 }}
               />
             </Text>
-            <Text size={1} as="div" trim={true} tone="critical">
+            <Text type="supporting" color="inherit" as="div" hasCapsize>
               <Translate t={t} i18nKey="banners.unpublished-release-banner.text-with-published" />
             </Text>
           </VStack>

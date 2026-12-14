@@ -1,7 +1,9 @@
-import {Card} from '@sanity/ui'
+import {CodeBlock} from '@astryxdesign/core/CodeBlock'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Code, Text, VStack} from 'ui5'
 
+import {StudioCard} from '../../../../core/astryx'
 import {isDev} from '../../../../core/environment'
 import {structureLocaleNamespace} from '../../../i18n'
 import {ErrorPane} from '../../error'
@@ -35,7 +37,7 @@ export function DocumentLayoutError(props: DocumentLayoutErrorProps) {
     >
       <VStack gap={4}>
         {documentType && (
-          <Text as="p" trim={true}>
+          <Text color="inherit" as="p" hasCapsize>
             <Translate
               t={t}
               i18nKey="panes.document-pane.document-unknown-type.text"
@@ -45,7 +47,7 @@ export function DocumentLayoutError(props: DocumentLayoutErrorProps) {
         )}
 
         {!documentType && (
-          <Text as="p" trim={true}>
+          <Text color="inherit" as="p" hasCapsize>
             {t('panes.document-pane.document-unknown-type.without-schema.text')}
           </Text>
         )}
@@ -53,15 +55,20 @@ export function DocumentLayoutError(props: DocumentLayoutErrorProps) {
         {isDev && value && (
           /* oxlint-disable i18next/no-literal-string */
           <>
-            <Text as="p" trim={true}>
+            <Text color="inherit" as="p" hasCapsize>
               Here is the JSON representation of the document:
             </Text>
 
-            <Card padding={3} overflow="auto" radius={2} shadow={1} tone="inherit">
-              <Code language="json" size={[1, 1, 2]} trim>
-                {JSON.stringify(value, null, 2)}
-              </Code>
-            </Card>
+            <StudioCard padding={3} overflow="auto" radius={2} shadow={1} tone="inherit">
+              <CodeBlock
+                code={JSON.stringify(value, null, 2)}
+                language="json"
+                hasCopyButton={false}
+                hasLanguageLabel={false}
+                size="sm"
+                width="100%"
+              />
+            </StudioCard>
           </>
           /* oxlint-enable i18next/no-literal-string */
         )}

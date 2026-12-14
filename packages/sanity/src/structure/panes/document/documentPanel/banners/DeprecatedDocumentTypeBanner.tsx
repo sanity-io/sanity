@@ -1,7 +1,7 @@
+import {Text} from '@astryxdesign/core/Text'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {isDeprecatedSchemaType} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text} from 'ui5'
 
 import {structureLocaleNamespace} from '../../../../i18n'
 import {useDocumentPaneInfo} from '../../useDocumentPaneInfo'
@@ -18,7 +18,7 @@ export function DeprecatedDocumentTypeBanner() {
   return (
     <Banner
       content={
-        <Text size={1} weight="medium" as="div" trim={true}>
+        <Text type="supporting" color="inherit" weight="medium" as="div" hasCapsize>
           <Translate t={t} i18nKey="banners.deprecated-document-type-banner.text" />{' '}
           {schemaType.deprecated.reason}
         </Text>

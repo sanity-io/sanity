@@ -22,6 +22,7 @@ import {
 import {type PaneLayoutContextValue} from '../../../../../components/pane/types'
 import {useDocumentPerspectiveList} from '../../../../../hooks/useDocumentPerspectiveList'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
+import {isDisabled} from '../../../__tests__/isDisabled'
 import {type DocumentPaneContextValue} from '../../../DocumentPaneContext'
 import {useDocumentPane} from '../../../useDocumentPane'
 import {CompareVersionsAction} from '../CompareVersionsAction'
@@ -348,11 +349,11 @@ describe('DocumentGroupInspector', () => {
     await userEvent.click(await screen.findByRole('button', {name: 'Send feedback to Sanity'}))
 
     expect(lastInventoryHandle().inventory.getSnapshot().matches('feedback')).toBe(true)
-    expect(screen.getByRole('button', {name: 'Send feedback to Sanity'})).toBeDisabled()
+    expect(isDisabled(screen.getByRole('button', {name: 'Send feedback to Sanity'}))).toBe(true)
 
     act(() => lastInventoryHandle().inventory.send({type: 'feedback.end'}))
 
-    expect(screen.getByRole('button', {name: 'Send feedback to Sanity'})).toBeEnabled()
+    expect(isDisabled(screen.getByRole('button', {name: 'Send feedback to Sanity'}))).toBe(false)
   })
 
   test('disables the feedback action while the inventory refuses to begin feedback', async ({
@@ -361,7 +362,7 @@ describe('DocumentGroupInspector', () => {
     const {lastInventoryHandle} = await renderInspector()
 
     const feedbackButton = await screen.findByRole('button', {name: 'Send feedback to Sanity'})
-    expect(feedbackButton).toBeEnabled()
+    expect(isDisabled(feedbackButton)).toBe(false)
 
     const {inventory} = lastInventoryHandle()
 
@@ -370,7 +371,7 @@ describe('DocumentGroupInspector', () => {
     )
 
     expect(inventory.getSnapshot().matches('creatingVariant')).toBe(true)
-    expect(feedbackButton).toBeDisabled()
+    expect(isDisabled(feedbackButton)).toBe(true)
   })
 
   test('marks the displayed document as open when no variant is selected', async ({

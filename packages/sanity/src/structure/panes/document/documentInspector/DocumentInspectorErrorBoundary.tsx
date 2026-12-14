@@ -1,14 +1,36 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {SyncIcon} from '@sanity/icons/Sync'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, useCallback, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box, VStack, Icon} from 'ui5'
 
+import {StudioCard} from '../../../../core/astryx'
 import {Button} from '../../../../ui-components/button/Button'
 import {ErrorBoundary} from '../../../../ui-components/errorBoundary/ErrorBoundary'
 import {structureLocaleNamespace} from '../../../i18n'
+import {textStyles} from '../textStyles'
 import {DocumentInspectorHeader} from './DocumentInspectorHeader'
+
+const styles = stylex.create({
+  root: {
+    height: '100%',
+    overflow: 'hidden',
+  },
+  body: {
+    flex: 1,
+    overflow: 'auto',
+  },
+  message: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+})
+
+const ICON_STYLE = {margin: '-0.375rem'}
 
 interface DocumentInspectorErrorBoundaryProps {
   children: ReactNode
@@ -36,7 +58,7 @@ export function DocumentInspectorErrorBoundary(props: DocumentInspectorErrorBoun
 
   if (error) {
     return (
-      <Flex flexDirection="column" height="100%" overflow="hidden">
+      <VStack xstyle={styles.root}>
         <DocumentInspectorHeader
           as="header"
           closeButtonLabel={t('document-inspector.error.close-button.aria-label')}
@@ -45,39 +67,44 @@ export function DocumentInspectorErrorBoundary(props: DocumentInspectorErrorBoun
           title={t('document-inspector.error.title')}
         />
 
-        <Card flex={1} overflow="auto" padding={3}>
+        <StudioCard padding={3} xstyle={styles.body}>
           <VStack gap={3}>
-            <Card padding={3} radius={2} tone="critical">
-              <Flex gap={3}>
+            <StudioCard padding={3} radius={2} tone="critical">
+              <HStack gap={3}>
                 <Icon
-                  size={1}
-                  muted
-                  tone="critical"
+                  size="md"
                   icon={ErrorOutlineIcon}
-                  style={{margin: '-0.375rem'}}
+                  style={ICON_STYLE}
+                  xstyle={textStyles.icon}
                 />
-                <Flex flexBasis="0%" flexGrow={1} gap={3} flexDirection="column">
-                  <Text size={1} as="div" trim={true} tone="critical">
+                <VStack gap={3} xstyle={styles.message}>
+                  <Text type="supporting" color="inherit" as="div" hasCapsize>
                     {t('document-inspector.error.description')}
                   </Text>
-                  <Text muted size={1} as="div" trim={true} tone="critical">
+                  <Text
+                    type="supporting"
+                    color="inherit"
+                    as="div"
+                    hasCapsize
+                    xstyle={textStyles.muted}
+                  >
                     {error.message}
                   </Text>
-                </Flex>
-              </Flex>
-            </Card>
+                </VStack>
+              </HStack>
+            </StudioCard>
 
-            <Box>
+            <div>
               <Button
                 icon={SyncIcon}
                 mode="ghost"
                 onClick={handleRetry}
                 text={t('document-inspector.error.retry-button.text')}
               />
-            </Box>
+            </div>
           </VStack>
-        </Card>
-      </Flex>
+        </StudioCard>
+      </VStack>
     )
   }
 

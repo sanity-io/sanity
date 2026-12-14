@@ -1,10 +1,14 @@
-import {type ButtonMode, type ButtonTone, Card, type CardTone} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {type ComponentType, type ElementType, type ReactNode} from 'react'
 import {useWorkspace} from 'sanity'
-import {Box, Flex, Icon} from 'ui5'
 
-import {Button} from '../../../../../ui-components/button/Button'
-import {contentTruncatesChips} from './Banner.css'
+import {StudioCard, type StudioCardTone} from '../../../../../core/astryx'
+import {Button, type ButtonProps} from '../../../../../ui-components/button/Button'
+import {textStyles} from '../../textStyles'
 
 interface BannerProps {
   action?: {
@@ -12,9 +16,9 @@ interface BannerProps {
     icon?: ComponentType
     onClick?: () => void
     text: string
-    tone?: ButtonTone
+    tone?: ButtonProps['tone']
     disabled?: boolean
-    mode?: ButtonMode
+    mode?: ButtonProps['mode']
   }
   /** Several controls in the action column, for a banner with more than one action. Use instead of `action`. */
   actions?: ReactNode
@@ -25,7 +29,7 @@ interface BannerProps {
    */
   truncateChips?: boolean
   icon?: ComponentType
-  tone?: CardTone
+  tone?: StudioCardTone
   paddingY?: number
 }
 
@@ -34,37 +38,68 @@ const TEXT_MIN_WIDTH = '280px'
 /** The widest the text gets, so lines stay readable in a wide pane */
 const TEXT_MAX_WIDTH = '720px'
 
-/**
- * The card that resets a banner's tint around a filled action: no fill, no shadow and no box of
- * its own. It is a flex box so the button is a flex item, not inline content on a text line.
- */
-const NEUTRAL_ACTION_STYLE = {
-  background: 'transparent',
-  boxShadow: 'none',
-  display: 'flex',
-  alignItems: 'center',
-  flex: 'none',
-} as const
+const styles = stylex.create({
+  // The banner's actions wrap under the text with this much between them and it
+  row: {
+    columnGap: primitives['--sanity-space-4'],
+  },
+  text: {
+    flexBasis: TEXT_MIN_WIDTH,
+    flexGrow: 1,
+    flexShrink: 1,
+    maxWidth: TEXT_MAX_WIDTH,
+    minWidth: 0,
+  },
+  icon: {
+    flexShrink: 0,
+  },
+  content: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+    textWrap: 'balance',
+  },
+  legacyContent: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  // For the variant banners: the sentence may narrow below its longest unbreakable run (an inline
+  // name chip), so a chip truncates inside the banner instead of widening it.
+  contentTruncatesChips: {
+    maxWidth: '100%',
+    minWidth: 0,
+  },
+  actionsEnd: {
+    flexShrink: 0,
+  },
+  // The card that resets a banner's tint around a filled action: no fill, no shadow and no box of
+  // its own. It is a flex box so the button is a flex item, not inline content on a text line.
+  neutralAction: {
+    alignItems: 'center',
+    backgroundColor: 'transparent',
+    boxShadow: 'none',
+    display: 'flex',
+    flex: 'none',
+  },
+})
 
-function getIconTone(tone: CardTone) {
+const ICON_STYLE = {margin: '-0.3125rem'}
+
+function getIconTone(tone: StudioCardTone) {
   return tone === 'default' || tone === 'inherit' || tone === 'primary' || tone === 'transparent'
     ? undefined
     : tone
 }
 
-function BannerIconView({icon, tone}: {icon: ComponentType; tone: CardTone}) {
+function BannerIconView({icon, tone}: {icon: ComponentType; tone: StudioCardTone}) {
+  const isMuted = !(tone === 'inherit' || tone === 'primary') && !getIconTone(tone)
+
   return (
     <Icon
-      muted={!(tone === 'inherit' || tone === 'primary')}
-      size={0}
       icon={icon}
-      tone={getIconTone(tone)}
-      style={{
-        margin: '-0.3125rem',
-        ...((tone === 'inherit' || tone === 'primary') && {
-          color: 'var(--card-icon-color)',
-        }),
-      }}
+      size="sm"
+      style={ICON_STYLE}
+      xstyle={isMuted ? textStyles.muted : textStyles.icon}
     />
   )
 }
@@ -90,62 +125,43 @@ export function Banner(props: BannerProps) {
   } = props
 
   return (
-    <Box padding={1}>
-      <Card radius={3} paddingX={2} paddingY={paddingY} tone={tone} {...rest}>
+    <VStack padding={1}>
+      <StudioCard radius={3} paddingX={2} paddingY={paddingY} tone={tone} {...rest}>
         {/* Always wraps: the text asks for at least 280px, so the actions go under it only when
             the banner is too narrow for both. space-between puts the actions at the right edge
             when they share the line, and at the start of their own line when they wrap. */}
-        <Flex
-          alignItems="center"
-          justifyContent="space-between"
-          flexWrap="wrap"
-          columnGap={4}
-          paddingX={2}
-        >
-          <Flex
-            gap={3}
-            flexGrow={1}
-            flexShrink={1}
-            flexBasis={TEXT_MIN_WIDTH}
-            minWidth="0"
-            maxWidth={TEXT_MAX_WIDTH}
-          >
+        <HStack align="center" justify="between" wrap="wrap" paddingInline={2} xstyle={styles.row}>
+          <HStack gap={3} xstyle={styles.text}>
             {BannerIcon && (
               // Top aligned with the text's first line
-              <Box flexShrink={0} paddingTop={2}>
+              <VStack paddingBlockStart={2} xstyle={styles.icon}>
                 <BannerIconView icon={BannerIcon} tone={tone} />
-              </Box>
+              </VStack>
             )}
-            <Flex
-              alignItems="center"
-              flexWrap="wrap"
-              gap={2}
-              flexGrow={1}
-              flexBasis="0%"
-              minWidth="0"
-              paddingY={2}
-              className={truncateChips ? contentTruncatesChips : undefined}
-              style={{textWrap: 'balance'}}
-            >
-              {content}
-            </Flex>
-          </Flex>
+            <HStack align="center" wrap="wrap" gap={2} paddingBlock={2} xstyle={styles.content}>
+              {truncateChips ? (
+                <div {...stylex.props(styles.contentTruncatesChips)}>{content}</div>
+              ) : (
+                content
+              )}
+            </HStack>
+          </HStack>
 
           {actions && !action && (
-            <Flex alignItems="center" flexWrap="wrap" gap={2} flexShrink={0}>
+            <HStack align="center" wrap="wrap" gap={2} xstyle={styles.actionsEnd}>
               {actions}
-            </Flex>
+            </HStack>
           )}
 
           {action && (
-            <Flex alignItems="center" flexShrink={0}>
+            <HStack align="center" xstyle={styles.actionsEnd}>
               {action.mode === 'default' ? (
                 /*
                   A filled (primary) action is the default primary (black in light mode, white in
                   dark) whatever the banner's tint. A button takes its colours from the card around
                   it, so it sits on a neutral card; any tone but critical is the default tone.
                 */
-                <Card tone="default" style={NEUTRAL_ACTION_STYLE}>
+                <StudioCard tone="default" xstyle={styles.neutralAction}>
                   <Button
                     {...action}
                     // Which style the action has, filled or secondary, for tests to read: one filled button per view.
@@ -153,7 +169,7 @@ export function Banner(props: BannerProps) {
                     mode="default"
                     tone={action.tone === 'critical' ? 'critical' : 'default'}
                   />
-                </Card>
+                </StudioCard>
               ) : (
                 // A ghost or bleed (secondary) action keeps its tone and the banner's tint
                 <Button
@@ -163,11 +179,11 @@ export function Banner(props: BannerProps) {
                   tone={action.tone || 'default'}
                 />
               )}
-            </Flex>
+            </HStack>
           )}
-        </Flex>
-      </Card>
-    </Box>
+        </HStack>
+      </StudioCard>
+    </VStack>
   )
 }
 
@@ -186,22 +202,22 @@ function LegacyBanner(props: BannerProps) {
   } = props
 
   return (
-    <Box padding={1}>
-      <Card radius={3} paddingX={2} paddingY={paddingY} tone={tone} {...rest}>
-        <Flex alignItems="center" gap={3} paddingX={2}>
+    <VStack padding={1}>
+      <StudioCard radius={3} paddingX={2} paddingY={paddingY} tone={tone} {...rest}>
+        <HStack align="center" gap={3} paddingInline={2}>
           {BannerIcon && <BannerIconView icon={BannerIcon} tone={tone} />}
 
           {/* Several actions sit right after the text, 8px apart, as they did before `actions` existed */}
-          <Flex alignItems="center" flexBasis="0%" flexGrow={1} gap={2} paddingY={2}>
+          <HStack align="center" gap={2} paddingBlock={2} xstyle={styles.legacyContent}>
             {content}
             {actions && !action && actions}
-          </Flex>
+          </HStack>
 
           {action && (
             <Button {...action} mode={action.mode || 'ghost'} tone={action.tone || 'default'} />
           )}
-        </Flex>
-      </Card>
-    </Box>
+        </HStack>
+      </StudioCard>
+    </VStack>
   )
 }

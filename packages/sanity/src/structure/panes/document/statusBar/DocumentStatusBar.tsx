@@ -1,8 +1,9 @@
-import {Card} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import * as stylex from '@stylexjs/stylex'
 import {type Ref, useCallback, useMemo, useState} from 'react'
 import {usePerspective, useWorkspace} from 'sanity'
-import {Flex} from 'ui5'
 
+import {StudioCard} from '../../../../core/astryx'
 import {getCreatableVariantTarget} from '../../../../core/hooks/useTargetDocumentState'
 import {getDefaultVariant} from '../../../../core/perspective/getDefaultVariant'
 import {isReleaseDocument} from '../../../../core/releases/store/types'
@@ -13,11 +14,34 @@ import {EMPTY_PARAMS} from '../constants'
 import {DocumentGroupInventoryButton} from '../documentPanel/header/DocumentGroupInventoryButton'
 import {useDocumentPane} from '../useDocumentPane'
 import {DocumentBadges} from './DocumentBadges'
-import {root} from './DocumentStatusBar.css'
 import {DocumentStatusBarActions, HistoryStatusBarActions} from './DocumentStatusBarActions'
 import {DocumentStatusLine} from './DocumentStatusLine'
 import {RevisionStatusLine} from './RevisionStatusLine'
 import {useResizeObserver} from './useResizeObserver'
+
+const fadeIn = stylex.keyframes({
+  from: {opacity: 0.2},
+  to: {opacity: 1},
+})
+
+const styles = stylex.create({
+  root: {
+    animationName: fadeIn,
+    animationDuration: '0.3s',
+    animationTimingFunction: 'ease-out',
+  },
+  grow: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  actions: {
+    flexShrink: 0,
+    marginLeft: 'auto',
+  },
+  actionsGreyed: {
+    flexShrink: 0,
+  },
+})
 
 export interface DocumentStatusBarProps {
   actionsBoxRef?: Ref<HTMLDivElement>
@@ -105,51 +129,44 @@ export function DocumentStatusBar(props: DocumentStatusBarProps) {
   }
 
   return (
-    <Card
-      className={root}
+    <StudioCard
       key={showingRevision ? 'revision' : 'published'}
       tone={showingRevision ? 'caution' : undefined}
       radius={3}
       ref={setRootElement}
-      sizing="border"
       padding={2}
+      xstyle={styles.root}
     >
       {shouldRender && (
-        <Flex
-          alignItems="stretch"
+        <HStack
+          align="stretch"
           gap={1}
-          justifyContent="space-between"
-          paddingLeft={showingRevision ? 0 : 1}
-          paddingRight={showingRevision ? 0 : 1}
+          justify="between"
+          paddingInlineStart={showingRevision ? 0 : 1}
+          paddingInlineEnd={showingRevision ? 0 : 1}
         >
-          <Flex
-            alignItems="center"
-            flexBasis="0%"
-            flexGrow={1}
+          <HStack
+            align="center"
             gap={collapsed ? 2 : 3}
-            flexWrap="wrap"
-            paddingRight={3}
+            wrap="wrap"
+            paddingInlineEnd={3}
+            xstyle={styles.grow}
           >
-            <Flex alignItems="center">
+            <HStack align="center">
               {showingRevision ? <RevisionStatusLine /> : <DocumentStatusLine />}
               <SpacerButton />
-            </Flex>
+            </HStack>
             <DocumentBadges />
-          </Flex>
+          </HStack>
 
-          <Flex
-            alignItems="flex-start"
-            justifyContent="flex-end"
-            ref={actionsBoxRef}
-            style={{flexShrink: 0, marginLeft: 'auto'}}
-          >
+          <HStack align="start" justify="end" ref={actionsBoxRef} xstyle={styles.actions}>
             <SpacerButton />
-            <Flex alignItems="center" gap={2}>
+            <HStack align="center" gap={2}>
               {inventoryButton}
               {actions}
-            </Flex>
-          </Flex>
-        </Flex>
+            </HStack>
+          </HStack>
+        </HStack>
       )}
       {/* Nothing to show in the bar (a variant with no document here, the published perspective with
           no published document, a release the document is not in): Manage versions stays, and the
@@ -158,23 +175,23 @@ export function DocumentStatusBar(props: DocumentStatusBarProps) {
       !showingRevision &&
       editState?.ready &&
       (variantNotReady || inventoryButton) ? (
-        <Flex
-          alignItems="stretch"
+        <HStack
+          align="stretch"
           gap={1}
-          justifyContent="flex-end"
-          paddingLeft={1}
-          paddingRight={1}
+          justify="end"
+          paddingInlineStart={1}
+          paddingInlineEnd={1}
           data-testid={variantNotReady ? 'document-status-bar-greyed' : 'document-status-bar-empty'}
         >
-          <Flex alignItems="flex-start" justifyContent="flex-end" style={{flexShrink: 0}}>
+          <HStack align="start" justify="end" xstyle={styles.actionsGreyed}>
             <SpacerButton />
-            <Flex alignItems="center" gap={2}>
+            <HStack align="center" gap={2}>
               {inventoryButton}
               {variantNotReady ? <DocumentStatusBarActions disabled /> : null}
-            </Flex>
-          </Flex>
-        </Flex>
+            </HStack>
+          </HStack>
+        </HStack>
       ) : null}
-    </Card>
+    </StudioCard>
   )
 }

@@ -1,8 +1,8 @@
-import {PortalProvider, usePortal} from '@sanity/ui'
+import {Text} from '@astryxdesign/core/Text'
 import {type ReactNode, useId} from 'react'
 import {type DocumentActionDialogProps} from 'sanity'
-import {Text} from 'ui5'
 
+import {PortalProvider, usePortal} from '../../../../core/astryx'
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
 import {DOCUMENT_PANEL_PORTAL_ELEMENT} from '../../../constants'
 import {ConfirmDialog} from './dialogs/ConfirmDialog'
@@ -61,7 +61,7 @@ export function ActionStateDialog(props: ActionStateDialogProps) {
       width={1}
     >
       {unknownModal.content || (
-        <Text size={1} as="div" trim={true}>
+        <Text type="supporting" color="inherit" as="div" hasCapsize>
           Unexpected modal type (<code>{unknownModal.type}</code>)
         </Text>
       )}

@@ -1,7 +1,7 @@
+import {Text} from '@astryxdesign/core/Text'
 import {type SanityDocument} from '@sanity/client'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text} from 'ui5'
 
 import {useScheduledDraftDocument} from '../../../../../core/singleDocRelease/hooks/useScheduledDraftDocument'
 import {getPublishedId} from '../../../../../core/util/draftUtils'
@@ -40,7 +40,7 @@ export function ScheduledDraftOverrideBanner({
       tone="caution"
       icon={WarningOutlineIcon}
       content={
-        <Text size={1} as="div" trim={true} tone="caution">
+        <Text type="supporting" color="inherit" as="div" hasCapsize>
           <Translate t={t} i18nKey="banners.scheduled-draft-override-banner.text" />
         </Text>
       }

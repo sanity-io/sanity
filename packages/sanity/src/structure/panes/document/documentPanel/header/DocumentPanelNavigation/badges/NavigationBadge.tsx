@@ -1,4 +1,4 @@
-import {type BadgeTone} from '@sanity/ui'
+import {type ComponentProps} from 'react'
 import {type TargetPerspective} from 'sanity'
 
 import {Chip} from '../../../../../../../core/releases/components/Chip'
@@ -15,7 +15,7 @@ export interface NavigationBadgeProps {
   'selected': boolean
   'text': string
   /** Tone of an active badge. Inactive badges are neutral. */
-  'tone': BadgeTone
+  'tone': NonNullable<ComponentProps<typeof Chip>['tone']>
 }
 
 /**

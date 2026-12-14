@@ -1,9 +1,10 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type Path} from '@sanity/types'
 import {fromString as pathFromString} from '@sanity/util/paths'
 import {memo, Suspense, useMemo} from 'react'
 import {usePerspective} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text, VStack} from 'ui5'
 
 import {ReferenceInputOptionsProvider} from '../../../core/form/studio/contexts/ReferenceInputOptions'
 import {
@@ -118,7 +119,7 @@ function DocumentPaneInner(props: DocumentPaneProviderProps) {
         title={t('panes.document-pane.document-not-found.title')}
       >
         <VStack gap={4}>
-          <Text as="p" trim={true}>
+          <Text color="inherit" as="p" hasCapsize>
             <Translate
               t={t}
               i18nKey="panes.document-pane.document-not-found.text"

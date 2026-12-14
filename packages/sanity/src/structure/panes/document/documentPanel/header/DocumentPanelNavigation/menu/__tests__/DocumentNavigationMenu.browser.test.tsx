@@ -1,6 +1,5 @@
 import {configure} from '@chromatic-com/vitest'
 import {AddIcon} from '@sanity/icons/Add'
-import {BoundaryElementProvider, Button} from '@sanity/ui'
 import {useState} from 'react'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -8,6 +7,8 @@ import {page, userEvent} from 'vitest/browser'
 
 import {expectStable} from '../../../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../../../test/browser/TestWrapper'
+import {BoundaryElementProvider} from '../../../../../../../../core/astryx'
+import {Button} from '../../../../../../../../ui-components/button/Button'
 import {MenuItem} from '../../../../../../../../ui-components/menuItem/MenuItem'
 import {DocumentNavigationMenu} from '../DocumentNavigationMenu'
 
@@ -69,11 +70,11 @@ function MenuStory({
 const gapBetween = (above: Element, below: Element) =>
   below.getBoundingClientRect().top - above.getBoundingClientRect().bottom
 
-/** The search field's visible box: the text input's root, not the bare `input` inside it. */
+/** The search field's visible box: the bordered control that holds the `input`, not the bare `input`. */
 function fieldOf(menu: Element): Element {
   const input = menu.querySelector('input')
   if (!input) throw new Error('search field not found')
-  return input.closest('[data-ui="TextInput"]') ?? input
+  return input.parentElement ?? input
 }
 
 async function expectGap(above: () => Element, below: () => Element) {

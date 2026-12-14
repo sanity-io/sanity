@@ -1,9 +1,34 @@
-import {type BadgeTone} from '@sanity/ui'
-import {type ReactNode} from 'react'
+import * as stylex from '@stylexjs/stylex'
+import {type ComponentProps, type ReactNode} from 'react'
 
 import {VersionInlineBadge} from '../../../../../core/releases/components/VersionInlineBadge'
 import {VariantMark} from '../../../../../core/variants/components/VariantMark'
-import {leadWithChip, variantChipMark} from './VariantBannerChips.css'
+
+type BadgeTone = ComponentProps<typeof VersionInlineBadge>['$tone']
+
+const styles = stylex.create({
+  // The space between a variant chip's diamond and its name. The inline chip sets no gap, since a
+  // release's glyph carries its own space; the 8px diamond is drawn tip to tip and needs one.
+  variantChipMark: {
+    marginInlineEnd: 4,
+  },
+  // The lead word ("variant", "release") and its chip as one unit that never breaks and is no wider
+  // than the sentence.
+  leadWithChip: {
+    alignItems: 'baseline',
+    display: 'inline-flex',
+    maxWidth: '100%',
+    verticalAlign: 'baseline',
+    whiteSpace: 'nowrap',
+  },
+  // The chip may shrink below its name, so a long name truncates next to the word instead of the
+  // unit running past the banner's edge.
+  chip: {
+    minWidth: 0,
+  },
+})
+
+const chipClassName = stylex.props(styles.chip).className
 
 /**
  * The props `<Translate>` forwards to every chip in a variant banner's sentence (it passes the
@@ -24,7 +49,7 @@ function Lead({lead, children}: {lead?: string; children: ReactNode}) {
   // The lead and its chip are one unit (see `leadWithChip`): a no-break space alone would not hold
   // them together, since browsers break a line next to an inline block even after one.
   return (
-    <span className={leadWithChip}>
+    <span {...stylex.props(styles.leadWithChip)}>
       {lead}&nbsp;{children}
     </span>
   )
@@ -35,9 +60,10 @@ export function VariantBadge({children, variantLead}: VariantBannerChipProps) {
   return (
     <Lead lead={variantLead}>
       <VersionInlineBadge
+        className={chipClassName}
         $tone="suggest"
         data-testid="variant-banner-variant-chip"
-        icon={<VariantMark className={variantChipMark} size="inline" />}
+        icon={<VariantMark {...stylex.props(styles.variantChipMark)} size="inline" />}
       >
         {children}
       </VersionInlineBadge>
@@ -49,7 +75,7 @@ export function VariantBadge({children, variantLead}: VariantBannerChipProps) {
 export function ReleaseBadge({children, releaseLead, releaseTone}: VariantBannerChipProps) {
   return (
     <Lead lead={releaseLead}>
-      <VersionInlineBadge $tone={releaseTone} truncate>
+      <VersionInlineBadge className={chipClassName} $tone={releaseTone} truncate>
         {children}
       </VersionInlineBadge>
     </Lead>
@@ -59,7 +85,7 @@ export function ReleaseBadge({children, releaseLead, releaseTone}: VariantBanner
 /** Drafts, where the Published banners point: a display chip, not a control. */
 export function DraftsBadge({children, draftsTone}: VariantBannerChipProps) {
   return (
-    <VersionInlineBadge $tone={draftsTone} truncate>
+    <VersionInlineBadge className={chipClassName} $tone={draftsTone} truncate>
       {children}
     </VersionInlineBadge>
   )

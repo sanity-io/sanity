@@ -1,9 +1,12 @@
-import {LayerProvider} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 import {lazy, memo, Suspense, use, useEffect, useMemo, useState} from 'react'
 import {isSanityDefinedAction, usePerspective} from 'sanity'
 import {TasksModePromiseContext} from 'sanity/_singletons'
-import {Text, Flex, VStack} from 'ui5'
 
+import {LayerProvider} from '../../../../core/astryx'
 import {Hotkeys} from '../../../../core/components/Hotkeys'
 import {usePausedScheduledDraft} from '../../../../core/singleDocRelease/hooks/usePausedScheduledDraft'
 import {Button} from '../../../../ui-components/button/Button'
@@ -18,6 +21,16 @@ import {toLowerCaseNoSpaces} from '../../../util/toLowerCaseNoSpaces'
 import {useDocumentPane} from '../useDocumentPane'
 import {ActionMenuButton} from './ActionMenuButton'
 import {ActionStateDialog} from './ActionStateDialog'
+
+const styles = stylex.create({
+  tooltipContent: {
+    maxWidth: 300,
+  },
+  hotkeys: {
+    marginBottom: -4,
+    marginTop: -4,
+  },
+})
 
 // The open-tasks footer button needs the tasks store and navigation internals, which stay
 // private to `src/core/tasks` rather than becoming an entry point other plugins could reach.
@@ -70,9 +83,9 @@ const DocumentStatusBarActionsInner = memo(function DocumentStatusBarActionsInne
     if (!firstActionState || (!firstActionState.title && !firstActionState.shortcut)) return null
 
     return (
-      <Flex style={{maxWidth: 300}} alignItems="center" gap={3}>
+      <HStack align="center" gap={3} xstyle={styles.tooltipContent}>
         {firstActionState.title && (
-          <Text size={1} as="div" trim={true}>
+          <Text type="supporting" color="inherit" as="div" hasCapsize>
             {firstActionState.title}
           </Text>
         )}
@@ -80,13 +93,13 @@ const DocumentStatusBarActionsInner = memo(function DocumentStatusBarActionsInne
           <Hotkeys
             data-testid="document-status-bar-hotkeys"
             fontSize={1}
-            style={{marginTop: -4, marginBottom: -4}}
+            {...stylex.props(styles.hotkeys)}
             keys={String(firstActionState.shortcut)
               .split('+')
               .map((s) => s.slice(0, 1).toUpperCase() + s.slice(1).toLowerCase())}
           />
         )}
-      </Flex>
+      </HStack>
     )
   }, [firstActionState])
 
@@ -116,7 +129,7 @@ const DocumentStatusBarActionsInner = memo(function DocumentStatusBarActionsInne
   }, [showFirstActionButton, firstActionState, menuActionStates])
 
   return (
-    <Flex alignItems="center" gap={3}>
+    <HStack align="center" gap={3}>
       <Suspense>
         <MaybeTasksFooter />
       </Suspense>
@@ -143,7 +156,7 @@ const DocumentStatusBarActionsInner = memo(function DocumentStatusBarActionsInne
       {showFirstActionButton && firstActionState && firstActionState.dialog && (
         <ActionStateDialog dialog={firstActionState.dialog} referenceElement={buttonElement} />
       )}
-    </Flex>
+    </HStack>
   )
 })
 

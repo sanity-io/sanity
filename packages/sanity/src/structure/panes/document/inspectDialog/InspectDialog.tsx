@@ -1,10 +1,14 @@
+import {CodeBlock} from '@astryxdesign/core/CodeBlock'
+import {TabList} from '@astryxdesign/core/TabList'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {JsonInspector} from '@rexxars/react-json-inspector'
 import {type SanityDocument} from '@sanity/types'
-import {Card, TabList, TabPanel} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback} from 'react'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Code, Flex} from 'ui5'
 
+import {StudioCard} from '../../../../core/astryx'
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
 import {Tab} from '../../../../ui-components/tab/Tab'
 import {DocTitle} from '../../../components/DocTitle'
@@ -15,6 +19,22 @@ import {VIEW_MODE_PARSED, VIEW_MODE_RAW, VIEW_MODES} from './constants'
 import {isDocumentLike, isExpanded, maybeSelectAll, select, toggleExpanded} from './helpers'
 import {JSONInspectorWrapper} from './InspectDialog.styles'
 import {Search} from './Search'
+
+const NOOP = () => {}
+
+const styles = stylex.create({
+  tabs: {
+    bottom: 0,
+    position: 'sticky',
+    zIndex: 3,
+  },
+  panel: {
+    flex: 1,
+    outline: 'none',
+    overflow: 'auto',
+    padding: primitives['--sanity-space-4'],
+  },
+})
 
 const JSON_INSPECTOR_SEARCH_OPTIONS = {debounceTime: 200}
 
@@ -79,14 +99,9 @@ export function InspectDialog(props: InspectDialogProps) {
       padding={false}
       width={2}
     >
-      <Flex flexDirection="column" height="100%">
-        <Card
-          padding={3}
-          paddingTop={0}
-          shadow={1}
-          style={{position: 'sticky', bottom: 0, zIndex: 3}}
-        >
-          <TabList gap={1}>
+      <VStack height="100%">
+        <StudioCard padding={3} paddingTop={0} shadow={1} xstyle={styles.tabs}>
+          <TabList role="tablist" value={`${dialogIdPrefix}tab-${viewMode.id}`} onChange={NOOP}>
             <Tab
               aria-controls={`${dialogIdPrefix}tabpanel`}
               id={`${dialogIdPrefix}tab-${VIEW_MODE_PARSED.id}`}
@@ -102,15 +117,13 @@ export function InspectDialog(props: InspectDialogProps) {
               selected={viewMode === VIEW_MODE_RAW}
             />
           </TabList>
-        </Card>
+        </StudioCard>
 
-        <TabPanel
+        <div
+          {...stylex.props(styles.panel)}
           aria-labelledby={`${dialogIdPrefix}tab-${viewMode.id}`}
-          flex={1}
           id={`${dialogIdPrefix}tabpanel`}
-          overflow="auto"
-          padding={4}
-          style={{outline: 'none'}}
+          role="tabpanel"
         >
           {viewMode === VIEW_MODE_PARSED && (
             <JSONInspectorWrapper>
@@ -126,19 +139,21 @@ export function InspectDialog(props: InspectDialogProps) {
           )}
 
           {viewMode === VIEW_MODE_RAW && (
-            <Code
+            <CodeBlock
+              code={JSON.stringify(value, null, 2)}
+              container="section"
+              hasCopyButton={false}
+              hasLanguageLabel={false}
               language="json"
-              tabIndex={0}
-              onKeyDown={maybeSelectAll}
               onDoubleClick={select}
-              size={1}
-              trim
-            >
-              {JSON.stringify(value, null, 2)}
-            </Code>
+              onKeyDown={maybeSelectAll}
+              size="sm"
+              tabIndex={0}
+              width="100%"
+            />
           )}
-        </TabPanel>
-      </Flex>
+        </div>
+      </VStack>
     </Dialog>
   )
 }

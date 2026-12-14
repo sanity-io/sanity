@@ -1,10 +1,10 @@
+import {Text} from '@astryxdesign/core/Text'
 import {type SanityDocument} from '@sanity/client'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {type ComponentType, useCallback, useState} from 'react'
 import {type ObjectSchemaType, usePerspective, useWorkspace} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text, Flex} from 'ui5'
 
 import {useDocumentOperation} from '../../../../../core/hooks/useDocumentOperation'
 import {getTargetSiblings} from '../../../../../core/hooks/useTargetDocumentState'
@@ -110,7 +110,7 @@ export const ObsoleteDraftBanner: ComponentType<ObsoleteDraftBannerProps> = ({
   }
 
   const message = (
-    <Text size={1} weight="medium" as="div" trim={true}>
+    <Text type="supporting" color="inherit" weight="medium" as="div" hasCapsize>
       <Translate t={t} i18nKey={i18nKey} values={{schemaType: schemaType.title}} />
     </Text>
   )

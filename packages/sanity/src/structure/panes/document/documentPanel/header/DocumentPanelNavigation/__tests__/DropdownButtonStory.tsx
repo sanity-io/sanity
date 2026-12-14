@@ -1,10 +1,19 @@
-import {Card} from '@sanity/ui'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode} from 'react'
-import {Flex, Text} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../../../../core/astryx'
 import {VariantMark} from '../../../../../../../core/variants/components/VariantMark'
+import {textStyles} from '../../../../textStyles'
 import {DropdownButton} from '../DropdownButton'
+
+const styles = stylex.create({
+  card: {
+    maxWidth: 480,
+  },
+})
 
 /** The selected chip only needs the control mounted; the story does not change selection. */
 function handleClear() {
@@ -13,12 +22,19 @@ function handleClear() {
 
 function Labelled(props: {label: string; testId: string; children: ReactNode}) {
   return (
-    <Flex alignItems="flex-start" flexDirection="column" gap={2}>
-      <Text as="div" muted size={1} trim={true} weight="medium">
+    <VStack align="start" gap={2}>
+      <Text
+        as="div"
+        type="supporting"
+        color="inherit"
+        hasCapsize
+        weight="medium"
+        xstyle={textStyles.muted}
+      >
         {props.label}
       </Text>
       <div data-testid={props.testId}>{props.children}</div>
-    </Flex>
+    </VStack>
   )
 }
 
@@ -30,8 +46,8 @@ function Labelled(props: {label: string; testId: string; children: ReactNode}) {
 export function DropdownButtonStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 480}}>
-        <Flex alignItems="flex-start" flexDirection="column" gap={5}>
+      <StudioCard padding={4} xstyle={styles.card}>
+        <VStack align="start" gap={8}>
           <Labelled label="No selection" testId="dropdown-button-idle">
             <DropdownButton icon={<VariantMark />} text="Variants" />
           </Labelled>
@@ -51,8 +67,8 @@ export function DropdownButtonStory() {
               text="Returning customers from the Nordic region"
             />
           </Labelled>
-        </Flex>
-      </Card>
+        </VStack>
+      </StudioCard>
     </TestWrapper>
   )
 }

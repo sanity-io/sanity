@@ -1,7 +1,7 @@
+import {Text} from '@astryxdesign/core/Text'
 import {useCallback} from 'react'
 import {usePerspective, useWorkspace} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text} from 'ui5'
 
 import {getTargetSiblings} from '../../../../../core/hooks/useTargetDocumentState'
 import {useSetPerspective} from '../../../../../core/perspective/useSetPerspective'
@@ -46,7 +46,7 @@ export function SeeDraftBanner() {
       tone={tone}
       data-testid="see-draft-banner"
       content={
-        <Text size={1} as="div" trim={true} tone={variantsEnabled ? undefined : 'suggest'}>
+        <Text type="supporting" color="inherit" as="div" hasCapsize>
           {t('banners.published.see-draft.text')}
         </Text>
       }

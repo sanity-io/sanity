@@ -1,8 +1,17 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../../core/astryx'
+import {textStyles} from '../../textStyles'
 import {TimelineError} from '../TimelineError'
+
+const styles = stylex.create({
+  card: {
+    maxWidth: 420,
+  },
+})
 
 /**
  * Chromatic sentinel for review-changes timeline error chrome after the
@@ -13,22 +22,36 @@ import {TimelineError} from '../TimelineError'
 export function TimelineErrorStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 420}}>
-        <VStack gap={5}>
+      <StudioCard padding={4} xstyle={styles.card}>
+        <VStack gap={8}>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text
+              type="supporting"
+              color="inherit"
+              weight="medium"
+              as="div"
+              hasCapsize
+              xstyle={textStyles.muted}
+            >
               load changes
             </Text>
             <TimelineError />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text
+              type="supporting"
+              color="inherit"
+              weight="medium"
+              as="div"
+              hasCapsize
+              xstyle={textStyles.muted}
+            >
               load version changes
             </Text>
             <TimelineError versionError />
           </VStack>
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

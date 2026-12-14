@@ -1,15 +1,73 @@
-import {Text, TextInput} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {TextInput} from '@astryxdesign/core/TextInput'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
-import {type ChangeEvent, type ReactElement, type ReactNode, useCallback, useId} from 'react'
+import {type ReactElement, type ReactNode, useCallback, useId} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, Eyebrow} from 'ui5'
 
 import {Menu} from '../../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowScroller} from '../../../../../../../ui-components/menuButton/menuOverflow'
 import {useFocusSearchOnOpen} from '../../../../../../../ui-components/menuButton/useFocusSearchOnOpen'
 import {useMenuOverflow} from '../../../../../../../ui-components/menuButton/useMenuOverflow'
-import {documentNavigationMenu, menuSectionLabel} from './DocumentNavigationMenu.css'
+import {textStyles} from '../../../../textStyles'
+
+/**
+ * `--perspective-menu-viewport-inset` is the space kept on each side, as in the navbar perspective
+ * menus. Both widths subtract it twice so the menu fits a phone.
+ *
+ * The minimum is the maximum, 360px, so the Variants, Releases and Scheduled drafts pill menus all
+ * open at one width, whatever their rows hold. Rows that are too long still end in an ellipsis.
+ */
+const MENU_WIDTH = 'min(360px, calc(100vw - (var(--perspective-menu-viewport-inset, 12px) * 2)))'
+
+const styles = stylex.create({
+  // Caps the menu to the popover height and scrolls the list section, which is why the menu and
+  // its content are flex columns that may shrink below their content.
+  menu: {
+    '--perspective-menu-viewport-inset': '12px',
+    'display': 'flex',
+    'flex': 1,
+    'flexDirection': 'column',
+    'maxHeight': '100%',
+    'maxWidth': MENU_WIDTH,
+    'minHeight': 0,
+    'minWidth': MENU_WIDTH,
+    'overflow': 'hidden',
+  },
+  content: {
+    flex: 1,
+    minHeight: 0,
+    overflow: 'hidden',
+  },
+  search: {
+    flexShrink: 0,
+  },
+  scroller: {
+    flexBasis: 'auto',
+    flexGrow: 1,
+    flexShrink: 1,
+    minHeight: 0,
+    overflowY: 'auto',
+  },
+  list: {
+    flexShrink: 0,
+  },
+  section: {
+    borderTop: '1px solid var(--card-border-color)',
+  },
+  // A section's label starts where its rows' text does, past the icon slot every row of these menus
+  // reserves: 33px from the row's edge (the menu item's padding, icon slot and gap), so 41px from
+  // the menu's. The browser test checks that the label and the row text line up.
+  sectionLabel: {
+    paddingLeft: 33,
+  },
+  noMatches: {
+    padding: primitives['--sanity-space-2'],
+  },
+})
 
 /** @internal */
 export interface DocumentNavigationMenuSection {
@@ -37,21 +95,27 @@ export interface DocumentNavigationMenuProps {
 function MenuSection(props: {children?: ReactNode; label: string; testId: string}) {
   const {children, label, testId} = props
   return (
-    <Flex borderTop data-testid={testId} flexDirection="column" gap={1} paddingTop={1}>
-      <Flex
-        alignItems="center"
-        className={menuSectionLabel}
+    <VStack data-testid={testId} gap={1} paddingBlockStart={1} xstyle={styles.section}>
+      <HStack
+        align="center"
         gap={2}
-        paddingBottom={2}
-        paddingRight={3}
-        paddingTop={3}
+        paddingBlockEnd={2}
+        paddingBlockStart={3}
+        paddingInlineEnd={3}
+        xstyle={styles.sectionLabel}
       >
-        <Eyebrow muted size={1} as="div" trim>
+        <Text
+          type="label"
+          color="inherit"
+          as="div"
+          hasCapsize
+          xstyle={[textStyles.muted, textStyles.eyebrow]}
+        >
           {label}
-        </Eyebrow>
-      </Flex>
+        </Text>
+      </HStack>
       {children}
-    </Flex>
+    </VStack>
   )
 }
 
@@ -73,10 +137,6 @@ export function DocumentNavigationMenu(props: DocumentNavigationMenuProps) {
   const visibleSections = sections.filter((section) => section.items.length > 0)
   const hasMatches = Boolean(leadingItems) || visibleSections.length > 0
 
-  const handleFilterChange = useCallback(
-    (event: ChangeEvent<HTMLInputElement>) => onFilterChange(event.currentTarget.value),
-    [onFilterChange],
-  )
   const handleClose = useCallback(() => onFilterChange(''), [onFilterChange])
 
   return (
@@ -86,56 +146,50 @@ export function DocumentNavigationMenu(props: DocumentNavigationMenuProps) {
       onClose={handleClose}
       onOpen={scrollListToSelection}
       menu={
-        <Menu className={documentNavigationMenu} data-testid={testId} padding={1}>
-          <Box flexShrink={0} padding={1}>
-            <TextInput
-              aria-label={filterPlaceholder}
-              fontSize={1}
-              onChange={handleFilterChange}
-              placeholder={filterPlaceholder}
-              radius={2}
-              ref={focusSearchField}
-              value={filterQuery}
-            />
-          </Box>
-          {hasMatches ? (
-            <Flex
-              {...stylex.props(menuOverflowScroller)}
-              flexDirection="column"
-              flexGrow={1}
-              flexShrink={1}
-              minHeight="0"
-              overflowY="auto"
-              ref={scrollerRef}
-            >
-              {/* Menu items are flex children with min-height: 0, so they collapse when they sit
+        <Menu className={stylex.props(styles.menu).className} data-testid={testId} padding={1}>
+          <VStack xstyle={styles.content}>
+            <VStack padding={1} xstyle={styles.search}>
+              <TextInput
+                label={filterPlaceholder}
+                isLabelHidden
+                size="sm"
+                onChange={onFilterChange}
+                placeholder={filterPlaceholder}
+                ref={focusSearchField}
+                value={filterQuery}
+              />
+            </VStack>
+            {hasMatches ? (
+              <VStack ref={scrollerRef} xstyle={[menuOverflowScroller, styles.scroller]}>
+                {/* Menu items are flex children with min-height: 0, so they collapse when they sit
               directly in this scroller. Keep them in a column that sizes to its content. The 4px
               top, with the search field's 4px, puts the first row 8px below the field. The 4px
               bottom, with the menu's own 4px, puts the last row 8px above the menu's edge. */}
-              <Flex flexDirection="column" flexShrink={0} gap={1} paddingX={1} paddingY={1}>
-                {leadingItems}
-                {visibleSections.map((section) => (
-                  <MenuSection
-                    key={section.key}
-                    label={section.label}
-                    testId={`${testId}-section-${section.key}`}
-                  >
-                    {section.items}
-                  </MenuSection>
-                ))}
-              </Flex>
-            </Flex>
-          ) : (
-            // The two boxes of the navbar menus' `FilterNoMatches`, with paddings that account for
-            // this menu's tighter search field: 8px below the field, as the first row is
-            <Box paddingBottom={2} paddingTop={1} paddingX={2}>
-              <Box data-testid={`${testId}-no-matches`} padding={2}>
-                <Text muted size={1}>
-                  {t('navbar.filter.no-matches', {filter: filterQuery.trim()})}
-                </Text>
-              </Box>
-            </Box>
-          )}
+                <VStack gap={1} paddingBlock={1} paddingInline={1} xstyle={styles.list}>
+                  {leadingItems}
+                  {visibleSections.map((section) => (
+                    <MenuSection
+                      key={section.key}
+                      label={section.label}
+                      testId={`${testId}-section-${section.key}`}
+                    >
+                      {section.items}
+                    </MenuSection>
+                  ))}
+                </VStack>
+              </VStack>
+            ) : (
+              // The two boxes of the navbar menus' `FilterNoMatches`, with paddings that account for
+              // this menu's tighter search field: 8px below the field, as the first row is
+              <VStack paddingBlockEnd={2} paddingBlockStart={1} paddingInline={2}>
+                <div data-testid={`${testId}-no-matches`} {...stylex.props(styles.noMatches)}>
+                  <Text type="supporting" color="inherit" xstyle={textStyles.muted}>
+                    {t('navbar.filter.no-matches', {filter: filterQuery.trim()})}
+                  </Text>
+                </div>
+              </VStack>
+            )}
+          </VStack>
         </Menu>
       }
       popover={{
