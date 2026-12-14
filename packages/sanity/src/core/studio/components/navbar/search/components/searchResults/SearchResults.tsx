@@ -1,9 +1,10 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type StackablePerspective} from '@sanity/client'
-import {Card} from '@sanity/ui'
-import {clsx} from 'clsx'
+import * as stylex from '@stylexjs/stylex'
 import {type MouseEvent, useCallback, useDeferredValue} from 'react'
-import {Flex} from 'ui5'
 
+import {StudioCard} from '../../../../../../astryx'
 import {CommandList} from '../../../../../../components/commandList/CommandList'
 import {type CommandListRenderItemCallback} from '../../../../../../components/commandList/types'
 import {useTranslation} from '../../../../../../i18n/hooks/useTranslation'
@@ -14,7 +15,26 @@ import {NoResults} from '../NoResults'
 import {SearchError} from '../SearchError'
 import {SortMenu} from '../SortMenu'
 import {type ItemSelectHandler, SearchResultItem} from './item/SearchResultItem'
-import {loadingFirstPage, searchResultsInnerFlex} from './SearchResults.css'
+
+const styles = stylex.create({
+  card: {
+    flex: 1,
+  },
+  results: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    opacity: 1,
+    overflowX: 'hidden',
+    overflowY: 'auto',
+    position: 'relative',
+    transitionDuration: '300ms',
+    transitionProperty: 'opacity',
+    width: '100%',
+  },
+  loadingFirstPage: {
+    opacity: 0.5,
+  },
+})
 
 const VIRTUAL_LIST_SEARCH_RESULT_ITEM_HEIGHT = 57 // px
 const VIRTUAL_LIST_OVERSCAN = 4
@@ -94,24 +114,19 @@ export function SearchResults({
   )
 
   return (
-    <Flex>
-      <Card
+    <HStack>
+      <StudioCard
         borderTop={fullscreen || !!(hasError || hasSearchResults || hasNoSearchResults)}
-        flex={1}
+        xstyle={styles.card}
       >
-        <Flex flexDirection="column" height="100%">
+        <VStack height="100%">
           {/* Sort menu */}
           {hasSearchResults && <SortMenu />}
 
           {/* Results */}
-          <Flex
+          <HStack
             aria-busy={result.loading || isPending}
-            className={clsx(
-              searchResultsInnerFlex,
-              result.loading && cursor === null && loadingFirstPage,
-            )}
-            flexBasis="0%"
-            flexGrow={1}
+            xstyle={[styles.results, result.loading && cursor === null && styles.loadingFirstPage]}
           >
             {hasError ? (
               <SearchError />
@@ -138,9 +153,9 @@ export function SearchResults({
                 {hasNoSearchResults && <NoResults />}
               </>
             )}
-          </Flex>
-        </Flex>
-      </Card>
-    </Flex>
+          </HStack>
+        </VStack>
+      </StudioCard>
+    </HStack>
   )
 }

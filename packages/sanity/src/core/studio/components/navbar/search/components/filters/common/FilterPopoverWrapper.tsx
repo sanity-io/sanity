@@ -1,12 +1,11 @@
-import {Card, useGlobalKeyDown, useLayer} from '@sanity/ui'
-import {clsx} from 'clsx'
+import {HStack} from '@astryxdesign/core/HStack'
+import * as stylex from '@stylexjs/stylex'
 import {isHotkey} from 'is-hotkey-esm'
-import {type ComponentProps, type ReactNode, useCallback, useEffect, useState} from 'react'
+import {type ReactNode, useCallback, useEffect, useState} from 'react'
 import FocusLock from 'react-focus-lock'
-import {Flex} from 'ui5'
 
+import {LayerProvider, StudioCard, useGlobalKeyDown, useLayer} from '../../../../../../../astryx'
 import {POPOVER_INPUT_PADDING, POPOVER_RADIUS, POPOVER_VERTICAL_MARGIN} from '../../../constants'
-import {hiddenOverlay} from './FilterPopoverWrapper.css'
 
 interface FilterPopoverWrapperProps {
   anchorElement?: HTMLElement | null
@@ -18,16 +17,26 @@ const isEscape = isHotkey('escape')
 
 const MAX_HEIGHT = 500 // px
 
-function HiddenOverlay(props: ComponentProps<'div'>) {
-  const {className, ...rest} = props
-  return <div {...rest} className={clsx(hiddenOverlay, className)} />
+const styles = stylex.create({
+  card: {
+    display: 'flex',
+    zIndex: 1,
+  },
+})
+
+/**
+ * The surface of a filter popover. It is a layer of its own, so the search behind it leaves Escape
+ * and a press outside alone while it is open.
+ */
+export function FilterPopoverWrapper(props: FilterPopoverWrapperProps) {
+  return (
+    <LayerProvider>
+      <FilterPopoverSurface {...props} />
+    </LayerProvider>
+  )
 }
 
-export function FilterPopoverWrapper({
-  anchorElement,
-  children,
-  onClose,
-}: FilterPopoverWrapperProps) {
+function FilterPopoverSurface({anchorElement, children, onClose}: FilterPopoverWrapperProps) {
   const {isTopLayer} = useLayer()
 
   const handleGlobalKeyDown = useCallback(
@@ -44,22 +53,18 @@ export function FilterPopoverWrapper({
   const popoverOffset = usePopoverOffset(anchorElement || null)
 
   return (
-    <>
-      <HiddenOverlay onClick={onClose} />
-      <FocusLock autoFocus={false} returnFocus>
-        <Card
-          display="flex"
-          overflow="hidden"
-          radius={POPOVER_RADIUS}
-          style={{
-            maxHeight: `min(calc(100vh - ${popoverOffset}px - ${POPOVER_VERTICAL_MARGIN}px - ${POPOVER_INPUT_PADDING}px), ${MAX_HEIGHT}px`,
-            zIndex: 1,
-          }}
-        >
-          <Flex>{children}</Flex>
-        </Card>
-      </FocusLock>
-    </>
+    <FocusLock autoFocus={false} returnFocus>
+      <StudioCard
+        overflow="hidden"
+        radius={POPOVER_RADIUS}
+        style={{
+          maxHeight: `min(calc(100vh - ${popoverOffset}px - ${POPOVER_VERTICAL_MARGIN}px - ${POPOVER_INPUT_PADDING}px), ${MAX_HEIGHT}px`,
+        }}
+        xstyle={styles.card}
+      >
+        <HStack>{children}</HStack>
+      </StudioCard>
+    </FocusLock>
   )
 }
 

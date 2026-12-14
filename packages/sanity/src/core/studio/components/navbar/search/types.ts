@@ -1,7 +1,8 @@
 import {type ClientPerspective} from '@sanity/client'
 import {type SchemaType} from '@sanity/types'
-import {type ButtonTone, type CardTone} from '@sanity/ui'
 
+import {type StateTone} from '../../../../../ui-components/_shared/tones'
+import {type StudioCardTone} from '../../../../astryx'
 import {
   type SearchHit,
   type SearchOptions,
@@ -37,13 +38,13 @@ export interface FilterMenuItemFilter {
   filterDefinition: SearchFilterDefinition
   filter: SearchFilter
   group?: string
-  tone?: ButtonTone
+  tone?: StateTone
   type: 'filter'
 }
 
 export interface FilterMenuItemHeader {
   title: string
-  tone?: CardTone
+  tone?: StudioCardTone
   type: 'header'
 }
 

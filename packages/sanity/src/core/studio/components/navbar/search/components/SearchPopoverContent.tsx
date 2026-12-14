@@ -1,10 +1,10 @@
 import {type StackablePerspective} from '@sanity/client'
-import {Card, Portal} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {motion, type Transition, type Variants} from 'motion/react'
 import {type RefObject, useState} from 'react'
 import FocusLock from 'react-focus-lock'
-import {styled} from 'styled-components'
 
+import {Portal, StudioCard} from '../../../../../astryx'
 import {supportsTouch} from '../../../../../util/supportsTouch'
 import {
   POPOVER_INPUT_PADDING,
@@ -48,27 +48,31 @@ const OVERLAY_VARIANTS: Variants = {
 
 const Y_POSITION = 12 // vh
 
-const MotionOverlay = styled(motion.create(Card))`
-  background-color: var(--card-backdrop-color);
-  bottom: 0;
-  left: 0;
-  position: absolute;
-  right: 0;
-  top: 0;
-`
+const MotionCard = motion.create(StudioCard)
 
-const SearchMotionCard = styled(motion.create(Card))`
-  display: flex !important;
-  flex-direction: column;
-  left: 50%;
-  max-height: min(
-    calc(100vh - ${Y_POSITION}vh - ${POPOVER_INPUT_PADDING}px),
-    ${POPOVER_MAX_HEIGHT}px
-  );
-  position: absolute;
-  top: ${Y_POSITION}vh;
-  width: min(calc(100vw - ${POPOVER_INPUT_PADDING * 2}px), ${POPOVER_MAX_WIDTH}px);
-`
+const styles = stylex.create({
+  overlay: {
+    backgroundColor: 'var(--card-backdrop-color)',
+    inset: 0,
+    position: 'absolute',
+  },
+  card: {
+    display: 'flex',
+    flexDirection: 'column',
+    left: '50%',
+    position: 'absolute',
+    top: `${Y_POSITION}vh`,
+  },
+  header: {
+    flex: 'none',
+  },
+})
+
+// StyleX cannot read these from the module, so the card's size is set inline
+const CARD_SIZE = {
+  maxHeight: `min(calc(100vh - ${Y_POSITION}vh - ${POPOVER_INPUT_PADDING}px), ${POPOVER_MAX_HEIGHT}px)`,
+  width: `min(calc(100vw - ${POPOVER_INPUT_PADDING * 2}px), ${POPOVER_MAX_WIDTH}px)`,
+}
 
 /**
  * The open search popover: the search field, the filters and the results or recent searches.
@@ -95,16 +99,17 @@ export default function SearchPopoverContent({
   return (
     <Portal>
       <FocusLock autoFocus={!supportsTouch} disabled={disableFocusLock} returnFocus>
-        <MotionOverlay
+        <MotionCard
           animate="open"
           exit="closed"
           initial="closed"
           style={{zIndex}}
           transition={ANIMATION_TRANSITION}
           variants={OVERLAY_VARIANTS}
+          xstyle={styles.overlay}
         />
 
-        <SearchMotionCard
+        <MotionCard
           animate="open"
           exit="closed"
           initial="closed"
@@ -112,15 +117,16 @@ export default function SearchPopoverContent({
           radius={POPOVER_RADIUS}
           ref={popoverRef}
           shadow={2}
-          style={{zIndex}}
+          style={{...CARD_SIZE, zIndex}}
           transition={ANIMATION_TRANSITION}
           variants={CARD_VARIANTS}
+          xstyle={styles.card}
         >
           <SearchHeader onClose={onClose} ref={setInputElement} />
           {filtersVisible && (
-            <Card borderTop flex="none">
+            <StudioCard borderTop xstyle={styles.header}>
               <Filters />
-            </Card>
+            </StudioCard>
           )}
           {hasValidTerms ? (
             <SearchResults
@@ -133,7 +139,7 @@ export default function SearchPopoverContent({
           ) : (
             <RecentSearches inputElement={inputElement} />
           )}
-        </SearchMotionCard>
+        </MotionCard>
       </FocusLock>
     </Portal>
   )

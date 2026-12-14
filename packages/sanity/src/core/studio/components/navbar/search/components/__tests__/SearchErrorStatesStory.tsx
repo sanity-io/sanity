@@ -1,7 +1,9 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 
 import {TestWrapper} from '../../../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../../../astryx'
+import {mutedStyles} from '../../../../../../form/inputs/arrays/common/typography'
 import {FilterError} from '../filters/filter/FilterError'
 import {AssetSourceError} from '../filters/filter/inputs/asset/AssetSourceError'
 import {SearchError} from '../SearchError'
@@ -17,28 +19,28 @@ import {SearchError} from '../SearchError'
 export function SearchErrorStatesStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 420}}>
-        <VStack gap={5}>
+      <StudioCard padding={4} style={{maxWidth: 420}}>
+        <VStack gap={8}>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" hasCapsize type="label" xstyle={mutedStyles.text}>
               search error
             </Text>
             <SearchError />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" hasCapsize type="label" xstyle={mutedStyles.text}>
               filter error
             </Text>
             <FilterError padding={4} />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" hasCapsize type="label" xstyle={mutedStyles.text}>
               asset source error
             </Text>
             <AssetSourceError padding={2} />
           </VStack>
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

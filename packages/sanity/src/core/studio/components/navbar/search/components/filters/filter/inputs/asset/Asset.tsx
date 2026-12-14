@@ -1,17 +1,19 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {ImageIcon} from '@sanity/icons/Image'
 import {SearchIcon} from '@sanity/icons/Search'
 import {UndoIcon} from '@sanity/icons/Undo'
 import {type AssetFromSource, type AssetSource, type ReferenceValue} from '@sanity/types'
-import {Portal} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import get from 'lodash-es/get.js'
 import {useCallback, useEffect, useId, useMemo, useState} from 'react'
-import {Box, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../../../../../../../ui-components/button/Button'
 import {Menu} from '../../../../../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../../../../../../../ui-components/menuItem/MenuItem'
+import {Portal} from '../../../../../../../../../astryx'
 import {type Workspace} from '../../../../../../../../../config/types'
 import {getAssetSourceDisplayName} from '../../../../../../../../../form/inputs/files/common/assetSourceUtils'
 import {sourceName as defaultSourceName} from '../../../../../../../../../form/studio/assetSourceDataset'
@@ -21,9 +23,14 @@ import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../../../../../../../studioCl
 import {useWorkspace} from '../../../../../../../../workspace'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'
 import {type OperatorInputComponentProps} from '../../../../../definitions/operators/operatorTypes'
-import {containerBox} from './Asset.css'
 import {AssetSourceError} from './AssetSourceError'
 import {AssetPreview} from './preview/AssetPreview'
+
+const styles = stylex.create({
+  container: {
+    width: 'min(calc(100vw - 40px), 320px)',
+  },
+})
 
 type AssetType = keyof Pick<Workspace['form'], 'file' | 'image'>
 
@@ -115,7 +122,7 @@ export function SearchFilterAssetInput(type?: AssetType) {
     const accept = get(type, 'options.accept', type === 'image' ? 'image/*' : '')
 
     return (
-      <Box className={containerBox}>
+      <div {...stylex.props(styles.container)}>
         <VStack gap={3}>
           {/* Asset source component */}
           {selectedAssetSource && AssetSourceComponent && (
@@ -136,7 +143,7 @@ export function SearchFilterAssetInput(type?: AssetType) {
           {/* Selected asset preview */}
           {value && <AssetPreview reference={value} />}
 
-          <Flex gap={2}>
+          <HStack gap={2}>
             {/* No asset sources found */}
             {assetSources.length === 0 && <AssetSourceError padding={2} />}
 
@@ -197,9 +204,9 @@ export function SearchFilterAssetInput(type?: AssetType) {
                 tone="critical"
               />
             )}
-          </Flex>
+          </HStack>
         </VStack>
-      </Box>
+      </div>
     )
   }
 }

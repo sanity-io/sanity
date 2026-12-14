@@ -1,11 +1,13 @@
+import {semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type StackablePerspective} from '@sanity/client'
 import {type SanityDocumentLike} from '@sanity/types'
+import * as stylex from '@stylexjs/stylex'
 import {type MouseEvent, useCallback, useMemo} from 'react'
 import {useSyncObservable} from 'react-rx'
 import {of} from 'rxjs'
 import {useIntentLink} from 'sanity/router'
-import {Box, type MarginProps, type PaddingProps} from 'ui5'
 
+import {spacePx} from '../../../../../../../../ui-components/_shared/space'
 import {Tooltip} from '../../../../../../../../ui-components/tooltip/Tooltip'
 import {PreviewCard} from '../../../../../../../components/previewCard/PreviewCard'
 import {type GeneralPreviewLayoutKey} from '../../../../../../../components/previews/types'
@@ -18,9 +20,19 @@ import {getPublishedId} from '../../../../../../../util/draftUtils'
 import {useSearchState} from '../../../contexts/search/useSearchState'
 import {SearchResultItemPreview} from './SearchResultItemPreview'
 
+const styles = stylex.create({
+  card: {
+    // The row the command list has made its active one looks as if the pointer were over it
+    backgroundColor: {
+      'default': `var(--card-bg-color, ${semantic['--sanity-color-surface-default-bg']})`,
+      ':is([data-hovered])': semantic['--sanity-color-selectable-default-hovered-bg'],
+    },
+  },
+})
+
 export type ItemSelectHandler = (item: Pick<SanityDocumentLike, '_id' | '_type' | 'title'>) => void
 
-interface SearchResultItemProps extends MarginProps, PaddingProps {
+interface SearchResultItemProps {
   disableIntentLink?: boolean
   documentId: string
   documentType: string
@@ -32,6 +44,15 @@ interface SearchResultItemProps extends MarginProps, PaddingProps {
    * The variant the result previews are resolved in, as a bare variant id.
    */
   previewVariant?: string
+  /** A `@sanity/ui` 4 spacing index. */
+  paddingBottom?: number
+  /** A `@sanity/ui` 4 spacing index. */
+  paddingY?: number
+  /** Set by a list that marks its active option, such as the autocomplete. */
+  selected?: boolean
+  /** Set by a list that disables its options while it loads. Not used: the row has its own state. */
+  disabled?: boolean
+  tabIndex?: number
 }
 
 export function SearchResultItem({
@@ -43,7 +64,12 @@ export function SearchResultItem({
   onItemSelect,
   previewPerspective,
   previewVariant,
-  ...rest
+  paddingBottom,
+  paddingY,
+  selected,
+  // The row is not focusable: the list that owns it moves the focus
+  disabled: _disabled,
+  tabIndex: _tabIndex,
 }: SearchResultItemProps) {
   const schema = useSchema()
   const type = schema.get(documentType)
@@ -108,14 +134,21 @@ export function SearchResultItem({
   if (!type) return null
 
   const content = (
-    <Box {...rest}>
+    <div
+      style={{
+        paddingBlock: paddingY !== undefined ? spacePx(paddingY) : undefined,
+        paddingBottom: paddingBottom !== undefined ? spacePx(paddingBottom) : undefined,
+      }}
+    >
       <PreviewCard
         as={disabledAction ? undefined : 'a'}
         data-as="a"
         href={disabledAction || disableIntentLink ? undefined : href}
         onClick={handleClick}
         radius={2}
+        selected={selected}
         tabIndex={-1}
+        xstyle={styles.card}
         style={{
           flex: 1,
           pointerEvents: disabledAction ? 'none' : undefined,
@@ -135,7 +168,7 @@ export function SearchResultItem({
           quietVersionsStatus={!disabledAction && !disableIntentLink && !onItemSelect}
         />
       </PreviewCard>
-    </Box>
+    </div>
   )
 
   const tooltipContent = existsInRelease

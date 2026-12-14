@@ -1,10 +1,20 @@
+import {Skeleton} from '@astryxdesign/core/Skeleton'
 import {type SchemaType} from '@sanity/types'
-import {Skeleton} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
 import {useObservable} from 'react-rx'
 
 import {getPreviewStateObservable} from '../../../../../../../preview/utils/getPreviewStateObservable'
 import {useDocumentPreviewStore} from '../../../../../../../store/datastores'
+
+const styles = stylex.create({
+  skeleton: {
+    display: 'inline-block',
+    height: '1em',
+    marginInlineStart: '4px',
+    width: '10ch',
+  },
+})
 
 const INITIAL_PREVIEW_STATE = {
   isLoading: true,
@@ -28,7 +38,11 @@ export function ReferencePreviewTitle({
   const {snapshot, original, isLoading} = useObservable(observable, INITIAL_PREVIEW_STATE)
 
   if (isLoading) {
-    return <Skeleton animated marginLeft={1} radius={2} style={{width: '10ch', height: '1em'}} />
+    return (
+      <span {...stylex.props(styles.skeleton)}>
+        <Skeleton height="100%" radius={2} width="100%" />
+      </span>
+    )
   }
 
   return <>{snapshot?.title || original?.title || documentId.slice(0, 8)}</>

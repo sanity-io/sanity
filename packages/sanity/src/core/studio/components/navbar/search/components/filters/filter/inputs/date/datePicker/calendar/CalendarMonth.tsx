@@ -1,11 +1,24 @@
-import {Text, Grid, Box} from 'ui5'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 
 import {useTranslation} from '../../../../../../../../../../../i18n/hooks/useTranslation'
 import {CalendarDay} from './CalendarDay'
-import {customGrid} from './CalendarMonth.css'
 import {SHORT_WEEK_DAY_KEYS} from './constants'
 import {useCalendar} from './contexts/useDatePicker'
 import {useWeeksOfMonth} from './utils'
+
+const styles = stylex.create({
+  grid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(7, minmax(44px, auto))',
+    rowGap: primitives['--sanity-space-1'],
+  },
+  weekday: {
+    paddingBlockEnd: primitives['--sanity-space-3'],
+    paddingBlockStart: primitives['--sanity-space-2'],
+  },
+})
 
 const WEEK_DAY_NAME_KEYS = {
   // Monday is start of the week
@@ -28,14 +41,14 @@ export function CalendarMonth({hidden, onSelect}: CalendarMonthProps) {
   const {t} = useTranslation()
 
   return (
-    <Box aria-hidden={hidden || false} data-ui="CalendarMonth">
-      <Grid className={customGrid} rowGap={1}>
+    <div aria-hidden={hidden || false} data-ui="CalendarMonth">
+      <div {...stylex.props(styles.grid)}>
         {WEEK_DAY_NAME_KEYS[firstWeekDay].map((weekdayDay) => (
-          <Box key={weekdayDay} paddingBottom={3} paddingTop={2}>
-            <Text align="center" size={1} weight="medium" as="div" trim={true}>
+          <div key={weekdayDay} {...stylex.props(styles.weekday)}>
+            <Text as="div" hasCapsize justify="center" type="label">
               {t(weekdayDay)}
             </Text>
-          </Box>
+          </div>
         ))}
 
         {useWeeksOfMonth(focusedDate).map((week, weekIdx) =>
@@ -45,7 +58,7 @@ export function CalendarMonth({hidden, onSelect}: CalendarMonthProps) {
             )
           }),
         )}
-      </Grid>
-    </Box>
+      </div>
+    </div>
   )
 }

@@ -1,5 +1,5 @@
-import {Select} from '@sanity/ui'
-import {type ChangeEvent, useCallback} from 'react'
+import {Selector} from '@astryxdesign/core/Selector'
+import {useCallback, useMemo} from 'react'
 
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'
@@ -11,22 +11,29 @@ export function SearchFilterBooleanInput({onChange, value}: OperatorInputCompone
   } = useSearchState()
   const {t} = useTranslation()
 
+  const options = useMemo(
+    () => [
+      {value: 'true', label: t('search.filter-boolean-true')},
+      {value: 'false', label: t('search.filter-boolean-false')},
+    ],
+    [t],
+  )
+
   const handleChange = useCallback(
-    (event: ChangeEvent<HTMLSelectElement>) => {
-      onChange(event.currentTarget.value === 'true')
+    (nextValue: string | null) => {
+      onChange(nextValue === 'true')
     },
     [onChange],
   )
 
   return (
-    <Select
-      fontSize={fullscreen ? 2 : 1}
+    <Selector
+      isLabelHidden
+      label={t('search.filter-string-value-placeholder')}
       onChange={handleChange}
-      radius={2}
+      options={options}
+      size={fullscreen ? 'lg' : 'md'}
       value={String(value ?? true)}
-    >
-      <option value="true">{t('search.filter-boolean-true')}</option>
-      <option value="false">{t('search.filter-boolean-false')}</option>
-    </Select>
+    />
   )
 }

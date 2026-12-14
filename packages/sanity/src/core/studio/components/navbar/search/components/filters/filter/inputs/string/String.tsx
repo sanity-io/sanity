@@ -1,5 +1,5 @@
-import {TextInput} from '@sanity/ui'
-import {type ChangeEvent, useCallback} from 'react'
+import {TextInput} from '@astryxdesign/core/TextInput'
+import {useCallback} from 'react'
 
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'
@@ -14,18 +14,16 @@ export function SearchFilterStringInput({
   } = useSearchState()
   const {t} = useTranslation()
 
-  const handleChange = useCallback(
-    (event: ChangeEvent<HTMLInputElement>) => onChange(event.currentTarget.value || null),
-    [onChange],
-  )
+  const handleChange = useCallback((nextValue: string) => onChange(nextValue || null), [onChange])
 
   return (
     <TextInput
-      fontSize={fullscreen ? 2 : 1}
+      isLabelHidden
+      label={t('search.filter-string-value-placeholder')}
       onChange={handleChange}
       placeholder={t('search.filter-string-value-placeholder')}
-      radius={2}
-      value={value || ''}
+      size={fullscreen ? 'lg' : 'md'}
+      value={String(value || '')}
     />
   )
 }

@@ -1,8 +1,17 @@
-import {Card} from '@sanity/ui'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {memo} from 'react'
-import {Text, Box} from 'ui5'
 
+import {StudioCard} from '../../../../../../../../astryx'
+import {mutedStyles} from '../../../../../../../../form/inputs/arrays/common/typography'
 import {type FilterMenuItemHeader} from '../../../../types'
+
+const styles = stylex.create({
+  root: {
+    paddingBlockStart: primitives['--sanity-space-1'],
+  },
+})
 
 interface MenuItemHeaderFields {
   item: FilterMenuItemHeader
@@ -10,20 +19,19 @@ interface MenuItemHeaderFields {
 
 export const MenuItemHeader = memo(function MenuItemHeader({item}: MenuItemHeaderFields) {
   return (
-    <Box paddingTop={1}>
-      <Card borderBottom paddingX={2} paddingY={3} tone={item?.tone}>
+    <div {...stylex.props(styles.root)}>
+      <StudioCard borderBottom paddingX={2} paddingY={3} tone={item?.tone}>
         <Text
-          muted
-          size={1}
-          truncate={1}
-          weight="medium"
           as="div"
-          trim={true}
-          style={{color: 'var(--card-muted-fg-color)'}}
+          hasCapsize
+          hasTruncateTooltip={false}
+          maxLines={1}
+          type="label"
+          xstyle={mutedStyles.text}
         >
           {item.title}
         </Text>
-      </Card>
-    </Box>
+      </StudioCard>
+    </div>
   )
 })

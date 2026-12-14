@@ -1,9 +1,9 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {HStack} from '@astryxdesign/core/HStack'
 import {type SchemaType} from '@sanity/types'
-import {Badge} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
 import {useObservable} from 'react-rx'
-import {styled} from 'styled-components'
-import {Flex, Box} from 'ui5'
 
 import {DocumentVersionsMarks} from '../../../../../../../components/documentStatus/DocumentVersionsMarks'
 import {DocumentVersionsStatus} from '../../../../../../../components/documentStatus/DocumentVersionsStatus'
@@ -44,17 +44,17 @@ const INITIAL_PREVIEW_STATE = {
   original: null,
 }
 
-/**
- * Temporary workaround: force all nested boxes on iOS to use `background-attachment: scroll`
- * to allow <Skeleton> components to render correctly within virtual lists.
- */
-const SearchResultItemPreviewBox = styled(Box)`
-  @supports (-webkit-overflow-scrolling: touch) {
-    * [data-ui='Box'] {
-      background-attachment: scroll;
-    }
-  }
-`
+const styles = stylex.create({
+  // Temporary workaround: all nested boxes on iOS use `background-attachment: scroll`, to allow
+  // skeletons to render correctly within virtual lists.
+  box: {
+    '@supports (-webkit-overflow-scrolling: touch)': {
+      ':is(*) *': {
+        backgroundAttachment: 'scroll',
+      },
+    },
+  },
+})
 
 /**
  * @internal
@@ -97,9 +97,9 @@ export function SearchResultItemPreview({
   const status = useMemo(() => {
     if (isLoading) return null
     return (
-      <Flex alignItems="center" gap={3}>
+      <HStack align="center" gap={3}>
         {presence && presence.length > 0 && <DocumentPreviewPresence presence={presence} />}
-        {showBadge && <Badge>{schemaType.title}</Badge>}
+        {showBadge && <Badge label={schemaType.title ?? ''} />}
         {quiet ? (
           <DocumentVersionsMarks versionCount={versions.length}>
             <DocumentVersionsStatusIndicator documentVersions={versions} />
@@ -107,14 +107,14 @@ export function SearchResultItemPreview({
         ) : (
           <DocumentVersionsStatusIndicator documentVersions={versions} />
         )}
-      </Flex>
+      </HStack>
     )
   }, [isLoading, presence, quiet, schemaType.title, showBadge, versions])
 
   const tooltip = quiet ? undefined : <DocumentVersionsStatus documentGroupId={documentId} />
 
   return (
-    <SearchResultItemPreviewBox>
+    <div {...stylex.props(styles.box)}>
       <SanityDefaultPreview
         {...getPreviewValueWithFallback({snapshot, original, fallback: documentStub})}
         isPlaceholder={isLoading ?? true}
@@ -123,6 +123,6 @@ export function SearchResultItemPreview({
         status={status}
         tooltip={tooltip}
       />
-    </SearchResultItemPreviewBox>
+    </div>
   )
 }

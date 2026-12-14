@@ -1,10 +1,14 @@
-import {Card} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 import startCase from 'lodash-es/startCase.js'
 import uniq from 'lodash-es/uniq.js'
-import {Text, Flex, VStack} from 'ui5'
 
 import {Tooltip} from '../../../../../../../../../ui-components/tooltip/Tooltip'
+import {StudioCard} from '../../../../../../../../astryx'
 import {TextWithTone} from '../../../../../../../../components/textWithTone/TextWithTone'
+import {mutedStyles} from '../../../../../../../../form/inputs/arrays/common/typography'
 import {useSchema} from '../../../../../../../../hooks/useSchema'
 import {useTranslation} from '../../../../../../../../i18n/hooks/useTranslation'
 import {EMPTY_ARRAY} from '../../../../../../../../util/empty'
@@ -24,6 +28,15 @@ interface FilterTooltipProps {
 }
 
 const MAX_VISIBLE_TYPES = 10
+
+const styles = stylex.create({
+  card: {
+    maxWidth: '250px',
+  },
+  mono: {
+    fontFamily: 'monospace',
+  },
+})
 
 export function FilterTooltip({
   children,
@@ -77,21 +90,16 @@ export function FilterTooltip({
   return (
     <Tooltip
       content={
-        <Card tone="default" radius={2} style={{maxWidth: '250px'}}>
-          <VStack gap={4}>
+        <StudioCard tone="default" radius={2} xstyle={styles.card}>
+          <VStack gap={5}>
             {/* Field name */}
             {fieldDefinition && (
               <VStack gap={3}>
-                <Text muted size={1} weight="medium" as="div" trim={true}>
+                <Text as="div" hasCapsize type="label" xstyle={mutedStyles.text}>
                   {t('search.filter-field-tooltip-name')}
                 </Text>
-                <TextWithTone
-                  size={1}
-                  style={{fontFamily: 'monospace'}}
-                  tone="primary"
-                  truncate={1}
-                >
-                  {fieldDefinition?.name}
+                <TextWithTone size={1} tone="primary" truncate={1}>
+                  <span {...stylex.props(styles.mono)}>{fieldDefinition?.name}</span>
                 </TextWithTone>
               </VStack>
             )}
@@ -99,10 +107,10 @@ export function FilterTooltip({
             {/* Field description */}
             {fieldDefinitionDescription && (
               <VStack gap={3}>
-                <Text muted size={1} weight="medium" as="div" trim={true}>
+                <Text as="div" hasCapsize type="label" xstyle={mutedStyles.text}>
                   {t('search.filter-field-tooltip-description')}
                 </Text>
-                <Text muted size={1} as="div" trim={true}>
+                <Text as="div" hasCapsize type="supporting" xstyle={mutedStyles.text}>
                   {truncateString(fieldDefinitionDescription, 256)}
                 </Text>
               </VStack>
@@ -110,7 +118,7 @@ export function FilterTooltip({
 
             {/* Filter description */}
             {filterDefinition?.description && (
-              <Text muted size={1} as="div" trim={true}>
+              <Text as="div" hasCapsize type="supporting" xstyle={mutedStyles.text}>
                 {truncateString(filterDefinition.description, 256)}
               </Text>
             )}
@@ -118,17 +126,17 @@ export function FilterTooltip({
             {/* Field document titles */}
             {!documentTypesNarrowed.length && fieldDefinitionDocumentTypeTitles.length > 0 && (
               <VStack gap={2}>
-                <Flex alignItems="center" gap={1}>
-                  <Text muted size={1} weight="medium" as="div" trim={true}>
+                <HStack align="center" gap={1}>
+                  <Text as="div" hasCapsize type="label" xstyle={mutedStyles.text}>
                     {t('search.filter-field-tooltip-used-in-document-types')}
                   </Text>
-                  <Card padding={1} radius={2} tone="transparent">
-                    <Text size={1} muted as="div" trim={true}>
+                  <StudioCard padding={1} radius={2} tone="transparent">
+                    <Text as="div" hasCapsize type="supporting" xstyle={mutedStyles.text}>
                       {fieldDefinitionDocumentTypeTitles.length}
                     </Text>
-                  </Card>
-                </Flex>
-                <Text size={1} weight="regular" muted as="div" trim={true}>
+                  </StudioCard>
+                </HStack>
+                <Text as="div" hasCapsize type="supporting" xstyle={mutedStyles.text}>
                   {fieldDefinitionDocumentTypeTitles.slice(0, MAX_VISIBLE_TYPES).join(', ')}
                   {fieldDefinitionDocumentTypeTitles?.length > MAX_VISIBLE_TYPES
                     ? ` +${fieldDefinitionDocumentTypeTitles.length - MAX_VISIBLE_TYPES} more`
@@ -137,7 +145,7 @@ export function FilterTooltip({
               </VStack>
             )}
           </VStack>
-        </Card>
+        </StudioCard>
       }
       disabled={!visible}
       fallbackPlacements={['left']}

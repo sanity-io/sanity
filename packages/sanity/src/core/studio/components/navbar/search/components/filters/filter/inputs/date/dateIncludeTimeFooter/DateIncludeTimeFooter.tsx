@@ -1,8 +1,20 @@
-import {Switch} from '@sanity/ui'
-import {Text, Flex, VStack} from 'ui5'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Switch} from '@astryxdesign/core/Switch'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 
+import {mutedStyles} from '../../../../../../../../../../form/inputs/arrays/common/typography'
 import {useTranslation} from '../../../../../../../../../../i18n/hooks/useTranslation'
-import {timeLabelText} from './DateIncludeTimeFooter.css'
+
+const styles = stylex.create({
+  root: {
+    marginBlockStart: primitives['--sanity-space-1'],
+  },
+  label: {
+    cursor: 'default',
+  },
+})
 
 interface DateIncludeTimeFooterProps {
   onChange: () => void
@@ -11,22 +23,24 @@ interface DateIncludeTimeFooterProps {
 
 export function DateIncludeTimeFooter({onChange, value}: DateIncludeTimeFooterProps) {
   const {t} = useTranslation()
+
   return (
-    <Flex alignItems="center" gap={2} justifyContent="flex-end" marginTop={1}>
-      <VStack>
-        <Text
-          className={timeLabelText}
-          muted
-          onClick={onChange}
-          size={1}
-          weight="medium"
-          as="div"
-          trim={true}
-        >
-          {t('calendar.action.include-time-label')}
-        </Text>
-      </VStack>
-      <Switch checked={value} label={t('calendar.action.include-time-label')} onChange={onChange} />
-    </Flex>
+    <HStack align="center" gap={2} justify="end" xstyle={styles.root}>
+      <Text
+        as="div"
+        hasCapsize
+        onClick={onChange}
+        type="label"
+        xstyle={[mutedStyles.text, styles.label]}
+      >
+        {t('calendar.action.include-time-label')}
+      </Text>
+      <Switch
+        isLabelHidden
+        label={t('calendar.action.include-time-label')}
+        onChange={onChange}
+        value={value}
+      />
+    </HStack>
   )
 }

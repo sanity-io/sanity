@@ -1,16 +1,22 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type Schema, type SchemaType} from '@sanity/types'
-import {MenuDivider} from '@sanity/ui/menu'
+import * as stylex from '@stylexjs/stylex'
 import partition from 'lodash-es/partition.js'
-import {type ChangeEvent, useCallback, useMemo, useRef, useState} from 'react'
-import {Text, Box, Flex, VStack} from 'ui5'
+import {useCallback, useMemo, useRef, useState} from 'react'
 
 import {Button} from '../../../../../../../../ui-components/button/Button'
+import {MenuDivider} from '../../../../../../../../ui-components/menu/MenuDivider'
+import {StudioCard} from '../../../../../../../astryx'
 import {CommandList} from '../../../../../../../components/commandList/CommandList'
 import {
   type CommandListGetItemSelectedCallback,
   type CommandListHandle,
   type CommandListRenderItemCallback,
 } from '../../../../../../../components/commandList/types'
+import {mutedStyles} from '../../../../../../../form/inputs/arrays/common/typography'
 import {useSchema} from '../../../../../../../hooks/useSchema'
 import {useTranslation} from '../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../contexts/search/useSearchState'
@@ -19,7 +25,21 @@ import {getSelectableOmnisearchTypes} from '../../../utils/selectors'
 import {FilterPopoverContentHeader} from '../common/FilterPopoverContentHeader'
 import {DocumentTypeFilterItem} from './items/DocumentTypeFilterItem'
 
-const POPOVER_STYLES = {width: '250px'}
+const styles = stylex.create({
+  divider: {
+    paddingBlock: primitives['--sanity-space-1'],
+  },
+  header: {
+    margin: primitives['--sanity-space-2'],
+    padding: primitives['--sanity-space-1'],
+  },
+  noMatches: {
+    padding: primitives['--sanity-space-3'],
+  },
+  clear: {
+    flexShrink: 0,
+  },
+})
 
 export function DocumentTypesPopoverContent() {
   const [inputElement, setInputElement] = useState<HTMLInputElement | null>(null)
@@ -45,12 +65,6 @@ export function DocumentTypesPopoverContent() {
     selectedTypesSnapshot,
     typeFilter,
   )
-
-  const handleFilterChange = useCallback(
-    (e: ChangeEvent<HTMLInputElement>) => setTypeFilter(e.currentTarget.value),
-    [setTypeFilter],
-  )
-  const handleFilterClear = useCallback(() => setTypeFilter(''), [])
 
   const handleTypesClear = useCallback(() => {
     setSelectedTypesSnapshot([])
@@ -81,18 +95,18 @@ export function DocumentTypesPopoverContent() {
   const renderItem = useCallback<CommandListRenderItemCallback<DocumentTypeMenuItem>>((item) => {
     if (item.type === 'divider') {
       return (
-        <Box paddingY={1}>
+        <div {...stylex.props(styles.divider)}>
           <MenuDivider />
-        </Box>
+        </div>
       )
     }
     if (item.type === 'header') {
       return (
-        <Box margin={2} padding={1}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+        <div {...stylex.props(styles.header)}>
+          <Text as="div" hasCapsize type="label" xstyle={mutedStyles.text}>
             {item.title}
           </Text>
-        </Box>
+        </div>
       )
     }
     if (item.type === 'item') {
@@ -118,17 +132,16 @@ export function DocumentTypesPopoverContent() {
   )
 
   return (
-    <Flex flexDirection="column" style={POPOVER_STYLES}>
+    <VStack width={250}>
       {/* Search header */}
       <FilterPopoverContentHeader
         ariaInputLabel={t('search.action.filter-by-document-type-aria-label')}
-        onChange={handleFilterChange}
-        onClear={handleFilterClear}
+        onChange={setTypeFilter}
         ref={setInputElement}
         typeFilter={typeFilter}
       />
 
-      <Flex>
+      <HStack>
         {documentTypeItems.length > 0 && (
           <CommandList
             activeItemDataAttr="data-hovered"
@@ -151,19 +164,19 @@ export function DocumentTypesPopoverContent() {
 
         {/* No results */}
         {!documentTypeItems.length && (
-          <Box padding={3}>
-            <Text muted size={1} truncate={1} as="div" trim={true}>
+          <div {...stylex.props(styles.noMatches)}>
+            <Text as="div" hasCapsize maxLines={1} type="supporting" xstyle={mutedStyles.text}>
               {t('search.document-types-no-matches-found', {filter: typeFilter})}
             </Text>
-          </Box>
+          </div>
         )}
-      </Flex>
+      </HStack>
 
       {/* Clear button */}
       {!typeFilter && selectedTypes.length > 0 && (
         <ClearButton onClick={handleTypesClear} selectedTypes={selectedTypes} />
       )}
-    </Flex>
+    </VStack>
   )
 }
 
@@ -171,7 +184,7 @@ function ClearButton({onClick, selectedTypes}: {onClick: () => void; selectedTyp
   const {t} = useTranslation()
 
   return (
-    <Box borderTop flexShrink={0} padding={1}>
+    <StudioCard borderTop padding={1} xstyle={styles.clear}>
       <VStack>
         <Button
           aria-label={t('search.action.clear-type-filters-aria-label')}
@@ -183,7 +196,7 @@ function ClearButton({onClick, selectedTypes}: {onClick: () => void; selectedTyp
           tone="primary"
         />
       </VStack>
-    </Box>
+    </StudioCard>
   )
 }
 
