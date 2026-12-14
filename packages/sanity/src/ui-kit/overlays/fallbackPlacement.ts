@@ -193,25 +193,33 @@ function getBoundary(boundaryElement: Element | null, positioner: Element): Rect
 }
 
 /**
- * The size the popup would have with no room constraints: what it renders, plus what its content
- * would need where it is clipped (`overflow`, `max-height` from the room Base UI measured).
+ * The size the popup would have with no room constraints: what it renders without the `max-width` and
+ * `max-height` Base UI sets from the room of the side it is on, plus what its content would need
+ * where it is clipped (`overflow`).
+ *
+ * Measured where it is, the popup is as high as the room of its side. Which side fits then depends on
+ * which side it is on: a popup that fits below its reference at the height it has there is measured
+ * on the other side at the height it has there, which does not fit, and it flips back, for good.
+ * `@sanity/ui` v4 did not constrain a popup that was not `constrainSize`, so its flip saw the same
+ * size from every side.
  */
 function getPopupSize(popup: HTMLElement): Size {
-  // Layout sizes: an enter transition scales the popup, which `getBoundingClientRect()` reports
-  const wrapper = popup.querySelector<HTMLElement>('[data-ui="Popover__wrapper"]')
-  if (!wrapper) {
-    // A tooltip has no wrapper and is as narrow as the room Base UI measured for the side it is on
-    // (`max-width`), which wraps its content: measure it as wide as its content wants to be
-    const {maxWidth} = popup.style
-    popup.style.maxWidth = 'none'
-    const size = {width: popup.offsetWidth, height: popup.offsetHeight}
+  const {maxHeight, maxWidth} = popup.style
+  popup.style.maxHeight = 'none'
+  popup.style.maxWidth = 'none'
+  try {
+    // Layout sizes: an enter transition scales the popup, which `getBoundingClientRect()` reports
+    const {offsetWidth: width, offsetHeight: height} = popup
+    const wrapper = popup.querySelector<HTMLElement>('[data-ui="Popover__wrapper"]')
+    // A tooltip has no wrapper: its content wraps at its `max-width`, which is removed
+    if (!wrapper) return {width, height}
+    return {
+      width: Math.max(width, width - wrapper.clientWidth + wrapper.scrollWidth),
+      height: Math.max(height, height - wrapper.clientHeight + wrapper.scrollHeight),
+    }
+  } finally {
+    popup.style.maxHeight = maxHeight
     popup.style.maxWidth = maxWidth
-    return size
-  }
-  const {offsetWidth: width, offsetHeight: height} = popup
-  return {
-    width: Math.max(width, width - wrapper.clientWidth + wrapper.scrollWidth),
-    height: Math.max(height, height - wrapper.clientHeight + wrapper.scrollHeight),
   }
 }
 
@@ -308,13 +316,19 @@ export function useFallbackPlacementState(options: FallbackPlacementOptions): {
     observer.observe(popup)
     if (reference instanceof Element) observer.observe(reference)
     window.addEventListener('resize', schedule)
-    document.addEventListener('scroll', schedule, {capture: true, passive: true})
+    // What scrolls inside the popup does not move it. Measuring it takes its `max-height` off for a
+    // moment, which can scroll a menu in it, and that must not measure it again
+    const scheduleOutside = (event: Event) => {
+      if (event.target instanceof Node && popup.contains(event.target)) return
+      schedule()
+    }
+    document.addEventListener('scroll', scheduleOutside, {capture: true, passive: true})
     return () => {
       cancelAnimationFrame(frame)
       cancelAnimationFrame(idleFrame)
       observer.disconnect()
       window.removeEventListener('resize', schedule)
-      document.removeEventListener('scroll', schedule, {capture: true})
+      document.removeEventListener('scroll', scheduleOutside, {capture: true})
     }
   }, [boundary, fallbackKey, key, placement, popupSelector, positioner, reference])
 
