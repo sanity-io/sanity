@@ -111,9 +111,16 @@ function ConfirmPopoverContent({
   const isTopLayer = useIsTopLayer()
   const ref = useRef<HTMLDivElement | null>(null)
 
-  useGlobalKeyDown((event) => {
-    if (event.key === 'Escape' && isTopLayer) onCancel()
-  })
+  // The innermost overlay owns Escape: this one claims the press before the dialog it may sit in
+  // hears it, so one press closes the confirmation and the next one the dialog
+  useGlobalKeyDown(
+    (event) => {
+      if (event.key !== 'Escape' || !isTopLayer || event.defaultPrevented) return
+      event.preventDefault()
+      onCancel()
+    },
+    {capture: true},
+  )
   useClickOutsideEvent(isTopLayer && onCancel, () => [ref.current])
 
   return (
