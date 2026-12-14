@@ -47,6 +47,14 @@ export const border = [
     }),
     false: css({'@media screen and (min-width: 1800px)': {'&&': {border: '0'}}}),
   },
+  {
+    true: css({
+      '@media screen and (min-width: 2400px)': {
+        '&&': {border: '{sizes.size.border-width} solid var(--card-border-color)'},
+      },
+    }),
+    false: css({'@media screen and (min-width: 2400px)': {'&&': {border: '0'}}}),
+  },
 ] as const
 
 /** `borderTop`: one record of classes per breakpoint, keyed by value */
@@ -94,6 +102,14 @@ export const borderTop = [
       },
     }),
     false: css({'@media screen and (min-width: 1800px)': {'&&': {borderTop: '0'}}}),
+  },
+  {
+    true: css({
+      '@media screen and (min-width: 2400px)': {
+        '&&': {borderTop: '{sizes.size.border-width} solid var(--card-border-color)'},
+      },
+    }),
+    false: css({'@media screen and (min-width: 2400px)': {'&&': {borderTop: '0'}}}),
   },
 ] as const
 
@@ -143,6 +159,14 @@ export const borderRight = [
     }),
     false: css({'@media screen and (min-width: 1800px)': {'&&': {borderRight: '0'}}}),
   },
+  {
+    true: css({
+      '@media screen and (min-width: 2400px)': {
+        '&&': {borderRight: '{sizes.size.border-width} solid var(--card-border-color)'},
+      },
+    }),
+    false: css({'@media screen and (min-width: 2400px)': {'&&': {borderRight: '0'}}}),
+  },
 ] as const
 
 /** `borderBottom`: one record of classes per breakpoint, keyed by value */
@@ -191,6 +215,14 @@ export const borderBottom = [
     }),
     false: css({'@media screen and (min-width: 1800px)': {'&&': {borderBottom: '0'}}}),
   },
+  {
+    true: css({
+      '@media screen and (min-width: 2400px)': {
+        '&&': {borderBottom: '{sizes.size.border-width} solid var(--card-border-color)'},
+      },
+    }),
+    false: css({'@media screen and (min-width: 2400px)': {'&&': {borderBottom: '0'}}}),
+  },
 ] as const
 
 /** `borderLeft`: one record of classes per breakpoint, keyed by value */
@@ -238,6 +270,14 @@ export const borderLeft = [
       },
     }),
     false: css({'@media screen and (min-width: 1800px)': {'&&': {borderLeft: '0'}}}),
+  },
+  {
+    true: css({
+      '@media screen and (min-width: 2400px)': {
+        '&&': {borderLeft: '{sizes.size.border-width} solid var(--card-border-color)'},
+      },
+    }),
+    false: css({'@media screen and (min-width: 2400px)': {'&&': {borderLeft: '0'}}}),
   },
 ] as const
 
@@ -303,6 +343,16 @@ export const radius = [
     6: css({'@media screen and (min-width: 1800px)': {borderRadius: '{radii.6}'}}),
     full: css({'@media screen and (min-width: 1800px)': {borderRadius: '9999px'}}),
   },
+  {
+    0: css({'@media screen and (min-width: 2400px)': {borderRadius: '{radii.0}'}}),
+    1: css({'@media screen and (min-width: 2400px)': {borderRadius: '{radii.1}'}}),
+    2: css({'@media screen and (min-width: 2400px)': {borderRadius: '{radii.2}'}}),
+    3: css({'@media screen and (min-width: 2400px)': {borderRadius: '{radii.3}'}}),
+    4: css({'@media screen and (min-width: 2400px)': {borderRadius: '{radii.4}'}}),
+    5: css({'@media screen and (min-width: 2400px)': {borderRadius: '{radii.5}'}}),
+    6: css({'@media screen and (min-width: 2400px)': {borderRadius: '{radii.6}'}}),
+    full: css({'@media screen and (min-width: 2400px)': {borderRadius: '9999px'}}),
+  },
 ] as const
 
 /** `shadow`: one record of classes per breakpoint, keyed by value */
@@ -354,5 +404,13 @@ export const shadow = [
     3: css({'@media screen and (min-width: 1800px)': {boxShadow: '{shadows.elevation.3}'}}),
     4: css({'@media screen and (min-width: 1800px)': {boxShadow: '{shadows.elevation.4}'}}),
     5: css({'@media screen and (min-width: 1800px)': {boxShadow: '{shadows.elevation.5}'}}),
+  },
+  {
+    0: css({'@media screen and (min-width: 2400px)': {boxShadow: 'none'}}),
+    1: css({'@media screen and (min-width: 2400px)': {boxShadow: '{shadows.elevation.1}'}}),
+    2: css({'@media screen and (min-width: 2400px)': {boxShadow: '{shadows.elevation.2}'}}),
+    3: css({'@media screen and (min-width: 2400px)': {boxShadow: '{shadows.elevation.3}'}}),
+    4: css({'@media screen and (min-width: 2400px)': {boxShadow: '{shadows.elevation.4}'}}),
+    5: css({'@media screen and (min-width: 2400px)': {boxShadow: '{shadows.elevation.5}'}}),
   },
 ] as const

@@ -6,6 +6,7 @@ import * as free from '../../props/free.css'
 import * as layout from '../../props/layout.css'
 import * as shape from '../../props/shape.css'
 import * as space from '../../props/space.css'
+import {spaceVars} from '../../props/spaceTokens'
 import {KitProvider} from '../../theme/KitProvider'
 import {
   interactiveTone,
@@ -54,7 +55,8 @@ describe('Box', () => {
     expect(element.tagName).toBe('DIV')
     expect(element.getAttribute('data-ui')).toBe('Box')
     expect(element.getAttribute('data-as')).toBeNull()
-    expectClasses(classesOf('box'), box, layout.display[0].block, space.padding[0][2])
+    expectClasses(classesOf('box'), box, layout.display[0].block, space.padding[0])
+    expect(screen.getByTestId('box').style.getPropertyValue('--kit-padding')).toBe(spaceVars[2])
   })
 
   test('renders the element in `as` and names it in data-as', () => {
@@ -126,10 +128,23 @@ describe('Box', () => {
       classesOf('box'),
       layout.display[0].none,
       layout.display[2].block,
-      space.paddingX[0][1],
-      space.paddingX[1][2],
-      space.marginTop[0].auto,
+      space.paddingX[0],
+      space.paddingX[1],
+      space.marginTop[0],
     )
+    const {style} = screen.getByTestId('box')
+    expect(style.getPropertyValue('--kit-padding-x')).toBe(spaceVars[1])
+    expect(style.getPropertyValue('--kit-padding-x-bp1')).toBe(spaceVars[2])
+    expect(style.getPropertyValue('--kit-margin-top')).toBe('auto')
+  })
+
+  test('takes negative margins as the negation of the space variable', () => {
+    render(<Box data-testid="box" margin={-3} marginLeft={[-1, 2]} />)
+
+    const {style} = screen.getByTestId('box')
+    expect(style.getPropertyValue('--kit-margin')).toBe(`calc(-1 * ${spaceVars[3]})`)
+    expect(style.getPropertyValue('--kit-margin-left')).toBe(`calc(-1 * ${spaceVars[1]})`)
+    expect(style.getPropertyValue('--kit-margin-left-bp1')).toBe(spaceVars[2])
   })
 })
 
@@ -143,7 +158,7 @@ describe('Flex', () => {
       classesOf('flex'),
       box,
       layout.display[0].flex,
-      space.gap[0][3],
+      space.gap[0],
       layout.alignItems[0].center,
       layout.flexDirection[0].column,
     )
@@ -201,7 +216,8 @@ describe('VStack and HStack', () => {
     render(<VStack data-testid="v" gap={4} />)
 
     expect(screen.getByTestId('v').getAttribute('data-ui')).toBe('VStack')
-    expectClasses(classesOf('v'), layout.flexDirection[0].column, space.gap[0][4])
+    expectClasses(classesOf('v'), layout.flexDirection[0].column, space.gap[0])
+    expect(screen.getByTestId('v').style.getPropertyValue('--kit-gap')).toBe(spaceVars[4])
   })
 
   test('HStack is an inline, centred, wrapping Flex that names itself HStack', () => {
@@ -213,7 +229,7 @@ describe('VStack and HStack', () => {
       layout.display[0]['inline-flex'],
       layout.alignItems[0].center,
       layout.flexWrap[0].wrap,
-      space.gap[0][1],
+      space.gap[0],
     )
   })
 })
@@ -224,7 +240,8 @@ describe('Grid', () => {
 
     const element = screen.getByTestId('grid')
     expect(element.getAttribute('data-ui')).toBe('Grid')
-    expectClasses(classesOf('grid'), layout.display[0].grid, space.gap[0][2], space.columnGap[0][4])
+    expectClasses(classesOf('grid'), layout.display[0].grid, space.gap[0], space.columnGap[0])
+    expect(element.style.getPropertyValue('--kit-column-gap')).toBe(spaceVars[4])
     expect(element.style.getPropertyValue('--kit-grid-template-columns')).toBe('1fr 2fr')
   })
 
@@ -253,7 +270,9 @@ describe('Grid', () => {
     )
     expect(element.style.getPropertyValue('--kit-grid-auto-rows')).toBe('min-content')
     expect(element.style.getPropertyValue('--kit-grid-auto-flow')).toBe('column')
-    expectClasses(classesOf('grid'), space.columnGap[0][2], space.rowGap[0][1])
+    expectClasses(classesOf('grid'), space.columnGap[0], space.rowGap[0])
+    expect(element.style.getPropertyValue('--kit-column-gap')).toBe(spaceVars[2])
+    expect(element.style.getPropertyValue('--kit-row-gap')).toBe(spaceVars[1])
   })
 
   test('takes v4 grid item placement', () => {
@@ -276,9 +295,12 @@ describe('Stack', () => {
       box,
       stack,
       layout.display[0].grid,
-      space.gap[0][2],
-      space.gap[1][4],
+      space.gap[0],
+      space.gap[1],
     )
+    const {style} = screen.getByTestId('stack')
+    expect(style.getPropertyValue('--kit-gap')).toBe(spaceVars[2])
+    expect(style.getPropertyValue('--kit-gap-bp1')).toBe(spaceVars[4])
   })
 })
 
@@ -295,7 +317,8 @@ describe('Inline', () => {
 
     const element = screen.getByTestId('inline')
     expect(element.getAttribute('data-ui')).toBe('Inline')
-    expectClasses(classesOf('inline'), box, inline, space.inlineGap[0][2])
+    expectClasses(classesOf('inline'), box, inline, space.inlineGap[0])
+    expect(element.style.getPropertyValue('--kit-inline-gap')).toBe(spaceVars[2])
     expect(Array.from(element.children).map((child) => child.tagName)).toEqual(['DIV', 'DIV'])
     expect(element.textContent).toBe('onetwo')
   })
@@ -303,7 +326,10 @@ describe('Inline', () => {
   test('takes half a space', () => {
     render(<Inline data-testid="inline" gap={0.5} />)
 
-    expectClasses(classesOf('inline'), space.inlineGap[0][0.5])
+    expectClasses(classesOf('inline'), space.inlineGap[0])
+    expect(screen.getByTestId('inline').style.getPropertyValue('--kit-inline-gap')).toBe(
+      `calc(${spaceVars[1]} / 2)`,
+    )
   })
 })
 
@@ -312,7 +338,8 @@ describe('Container', () => {
     render(<Container data-testid="container" />)
 
     expect(screen.getByTestId('container').getAttribute('data-ui')).toBe('Container')
-    expectClasses(classesOf('container'), container, layout.container[0][2], space.marginX[0].auto)
+    expectClasses(classesOf('container'), container, layout.container[0][2], space.marginX[0])
+    expect(screen.getByTestId('container').style.getPropertyValue('--kit-margin-x')).toBe('auto')
   })
 
   test('takes the ui5 `size` and the v4 numeric `width`, responsive too', () => {
@@ -356,7 +383,7 @@ describe('Card', () => {
       surface,
       toneClass.default,
       schemeClass.light,
-      space.padding[0][3],
+      space.padding[0],
       shape.radius[0][2],
       shape.shadow[0][1],
       shape.border[0].true,

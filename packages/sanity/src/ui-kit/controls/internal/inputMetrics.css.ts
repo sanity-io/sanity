@@ -305,6 +305,58 @@ export const inputFontSize = [
       },
     }),
   },
+  {
+    '0': css({
+      '@media screen and (min-width: 2400px)': {
+        'fontSize': '{fontSizes.text.0}',
+        'lineHeight': '{lineHeights.text.0}',
+        '--input-ascender': '{sizes.font.text.0.ascender}',
+        '--input-descender': '{sizes.font.text.0.descender}',
+        '--input-em':
+          'calc({lineHeights.text.0} - {sizes.font.text.0.ascender} - {sizes.font.text.0.descender})',
+      },
+    }),
+    '1': css({
+      '@media screen and (min-width: 2400px)': {
+        'fontSize': '{fontSizes.text.1}',
+        'lineHeight': '{lineHeights.text.1}',
+        '--input-ascender': '{sizes.font.text.1.ascender}',
+        '--input-descender': '{sizes.font.text.1.descender}',
+        '--input-em':
+          'calc({lineHeights.text.1} - {sizes.font.text.1.ascender} - {sizes.font.text.1.descender})',
+      },
+    }),
+    '2': css({
+      '@media screen and (min-width: 2400px)': {
+        'fontSize': '{fontSizes.text.2}',
+        'lineHeight': '{lineHeights.text.2}',
+        '--input-ascender': '{sizes.font.text.2.ascender}',
+        '--input-descender': '{sizes.font.text.2.descender}',
+        '--input-em':
+          'calc({lineHeights.text.2} - {sizes.font.text.2.ascender} - {sizes.font.text.2.descender})',
+      },
+    }),
+    '3': css({
+      '@media screen and (min-width: 2400px)': {
+        'fontSize': '{fontSizes.text.3}',
+        'lineHeight': '{lineHeights.text.3}',
+        '--input-ascender': '{sizes.font.text.3.ascender}',
+        '--input-descender': '{sizes.font.text.3.descender}',
+        '--input-em':
+          'calc({lineHeights.text.3} - {sizes.font.text.3.ascender} - {sizes.font.text.3.descender})',
+      },
+    }),
+    '4': css({
+      '@media screen and (min-width: 2400px)': {
+        'fontSize': '{fontSizes.text.4}',
+        'lineHeight': '{lineHeights.text.4}',
+        '--input-ascender': '{sizes.font.text.4.ascender}',
+        '--input-descender': '{sizes.font.text.4.descender}',
+        '--input-em':
+          'calc({lineHeights.text.4} - {sizes.font.text.4.ascender} - {sizes.font.text.4.descender})',
+      },
+    }),
+  },
 ] as const
 
 /** `padding` of a text field */
@@ -601,6 +653,58 @@ export const inputPadding = [
       },
     }),
   },
+  {
+    '0': css({
+      '@media screen and (min-width: 2400px)': {
+        '--input-padding': '{spacing.0}',
+      },
+    }),
+    '1': css({
+      '@media screen and (min-width: 2400px)': {
+        '--input-padding': '{spacing.1}',
+      },
+    }),
+    '2': css({
+      '@media screen and (min-width: 2400px)': {
+        '--input-padding': '{spacing.2}',
+      },
+    }),
+    '3': css({
+      '@media screen and (min-width: 2400px)': {
+        '--input-padding': '{spacing.3}',
+      },
+    }),
+    '4': css({
+      '@media screen and (min-width: 2400px)': {
+        '--input-padding': '{spacing.4}',
+      },
+    }),
+    '5': css({
+      '@media screen and (min-width: 2400px)': {
+        '--input-padding': '{spacing.5}',
+      },
+    }),
+    '6': css({
+      '@media screen and (min-width: 2400px)': {
+        '--input-padding': '{spacing.6}',
+      },
+    }),
+    '7': css({
+      '@media screen and (min-width: 2400px)': {
+        '--input-padding': '{spacing.7}',
+      },
+    }),
+    '8': css({
+      '@media screen and (min-width: 2400px)': {
+        '--input-padding': '{spacing.8}',
+      },
+    }),
+    '9': css({
+      '@media screen and (min-width: 2400px)': {
+        '--input-padding': '{spacing.9}',
+      },
+    }),
+  },
 ] as const
 
 /** `gap` between the icon and the text of a text field */
@@ -893,6 +997,58 @@ export const inputGap = [
     }),
     '9': css({
       '@media screen and (min-width: 1800px)': {
+        '--input-gap': '{spacing.9}',
+      },
+    }),
+  },
+  {
+    '0': css({
+      '@media screen and (min-width: 2400px)': {
+        '--input-gap': '{spacing.0}',
+      },
+    }),
+    '1': css({
+      '@media screen and (min-width: 2400px)': {
+        '--input-gap': '{spacing.1}',
+      },
+    }),
+    '2': css({
+      '@media screen and (min-width: 2400px)': {
+        '--input-gap': '{spacing.2}',
+      },
+    }),
+    '3': css({
+      '@media screen and (min-width: 2400px)': {
+        '--input-gap': '{spacing.3}',
+      },
+    }),
+    '4': css({
+      '@media screen and (min-width: 2400px)': {
+        '--input-gap': '{spacing.4}',
+      },
+    }),
+    '5': css({
+      '@media screen and (min-width: 2400px)': {
+        '--input-gap': '{spacing.5}',
+      },
+    }),
+    '6': css({
+      '@media screen and (min-width: 2400px)': {
+        '--input-gap': '{spacing.6}',
+      },
+    }),
+    '7': css({
+      '@media screen and (min-width: 2400px)': {
+        '--input-gap': '{spacing.7}',
+      },
+    }),
+    '8': css({
+      '@media screen and (min-width: 2400px)': {
+        '--input-gap': '{spacing.8}',
+      },
+    }),
+    '9': css({
+      '@media screen and (min-width: 2400px)': {
         '--input-gap': '{spacing.9}',
       },
     }),

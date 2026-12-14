@@ -35,7 +35,7 @@ import {MenuPopover, type MenuPopoverProps} from './MenuPopover'
 import {selectableTone} from './selectableTone.css'
 import {text as textStyle} from './text.css'
 import {type MenuTone, type PolymorphicProps} from './types'
-import {baseValue, propsClassName, setRef} from './utils'
+import {baseValue, propsOf, setRef} from './utils'
 
 /** @public */
 export interface MenuGroupOwnProps {
@@ -196,8 +196,7 @@ export function MenuGroup<E extends ElementType = 'button'>(props: MenuGroupProp
     [forwardedRef],
   )
 
-  const paddingClassName = propsClassName({padding}, paddingDefs)
-  const gapClassName = propsClassName({gap}, gapDefs)
+  const content = propsOf({padding, gap}, {...paddingDefs, ...gapDefs})
   const shape = resolveProps({radius, className, style}, shapeDefs)
   const Component: ElementType = as
 
@@ -222,7 +221,7 @@ export function MenuGroup<E extends ElementType = 'button'>(props: MenuGroupProp
         tabIndex={-1}
         type={isButton ? 'button' : undefined}
       >
-        <span className={clsx(menuItemContent, paddingClassName, gapClassName)}>
+        <span className={clsx(menuItemContent, content.className)} style={content.style}>
           {icon && (
             <span className={clsx(textStyle, menuItemIcon)} data-size={fontSize}>
               {renderIcon(icon)}

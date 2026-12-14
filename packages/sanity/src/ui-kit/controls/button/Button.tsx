@@ -213,8 +213,8 @@ export function Button<E extends ElementType = 'button'>(props: ButtonProps<E>) 
         </div>
       )}
       {hasContent && (
-        <span className={boxProps.className}>
-          <span className={clsx(buttonRow, rowProps.className)}>
+        <span className={boxProps.className} style={boxProps.style}>
+          <span className={clsx(buttonRow, rowProps.className)} style={rowProps.style}>
             {startIcon && <ControlText size={fontSize}>{renderIcon(startIcon)}</ControlText>}
             {text && (
               <span className={buttonTextBox}>
@@ -227,7 +227,11 @@ export function Button<E extends ElementType = 'button'>(props: ButtonProps<E>) 
           </span>
         </span>
       )}
-      {children && <span className={boxProps.className}>{children}</span>}
+      {children && (
+        <span className={boxProps.className} style={boxProps.style}>
+          {children}
+        </span>
+      )}
     </Component>
   )
 }

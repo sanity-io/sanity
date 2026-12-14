@@ -1,14 +1,15 @@
 // Generates `avatarSize.css.ts`: the responsive size classes of `Avatar`, `AvatarCounter` and
-// `AvatarStack`, one record of classes per breakpoint (index 0 = base, then the theme's `media`
-// 360, 600, 900, 1200 and 1800 px) keyed by avatar size, as in `props/*.css.ts`.
+// `AvatarStack`, one record of classes per breakpoint (index 0 = base, then the theme's `media`,
+// see `theme/breakpoints.mjs`) keyed by avatar size, as in `props/*.css.ts`.
 // Run: `node packages/sanity/src/ui-kit/display/generate.mjs`, then `pnpm exec oxfmt` the output.
 import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 
+import {BREAKPOINTS} from '../theme/breakpoints.mjs'
+
 const outDir = path.dirname(fileURLToPath(import.meta.url))
 
-const BREAKPOINTS = [0, 360, 600, 900, 1200, 1800]
 const SIZES = [0, 1, 2, 3]
 
 /** The overlap between the avatars of a stack, per avatar size: a step of the space scale */

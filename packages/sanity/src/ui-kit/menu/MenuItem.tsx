@@ -34,7 +34,7 @@ import {
 import {selectableTone} from './selectableTone.css'
 import {text as textStyle} from './text.css'
 import {type MenuTone, type PolymorphicProps} from './types'
-import {baseValue, propsClassName, setRef} from './utils'
+import {baseValue, propsOf, setRef} from './utils'
 
 /** @public */
 export interface MenuItemOwnProps extends PaddingProps {
@@ -144,8 +144,8 @@ export function MenuItem<E extends ElementType = 'button'>(props: MenuItemProps<
     paddingBottom,
     paddingLeft,
   }
-  const paddingClassName = propsClassName(paddingProps, paddingDefs)
-  const gapClassName = propsClassName({gap}, gapDefs)
+  const padded = propsOf(paddingProps, paddingDefs)
+  const content = propsOf({...paddingProps, gap}, {...paddingDefs, ...gapDefs})
   const shape = resolveProps({radius, className, style}, shapeDefs)
 
   const Component: ElementType = as
@@ -172,7 +172,7 @@ export function MenuItem<E extends ElementType = 'button'>(props: MenuItemProps<
       type={isButton ? 'button' : undefined}
     >
       {(icon || text || iconRight || hotkeys) && (
-        <span className={clsx(menuItemContent, paddingClassName, gapClassName)}>
+        <span className={clsx(menuItemContent, content.className)} style={content.style}>
           {icon && (
             <span className={clsx(textStyle, menuItemIcon)} data-size={fontSize}>
               {renderIcon(icon)}
@@ -195,7 +195,11 @@ export function MenuItem<E extends ElementType = 'button'>(props: MenuItemProps<
           )}
         </span>
       )}
-      {children && <span className={clsx(menuItemChildren, paddingClassName)}>{children}</span>}
+      {children && (
+        <span className={clsx(menuItemChildren, padded.className)} style={padded.style}>
+          {children}
+        </span>
+      )}
     </Component>
   )
 }

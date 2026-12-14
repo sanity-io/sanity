@@ -31,11 +31,11 @@ export interface KBDProps
  */
 export function KBD({children, fontSize = 0, padding = 1, radius = 2, text, ...props}: KBDProps) {
   const {className, rest, style} = resolveProps({...props, radius}, defs)
-  const {className: paddingClassName} = resolveProps({padding}, defs)
+  const paddedProps = resolveProps({padding}, defs)
 
   return (
     <kbd data-ui="KBD" {...rest} className={clsx(kbd, className)} style={style}>
-      <span className={clsx(padded, paddingClassName)}>
+      <span className={clsx(padded, paddedProps.className)} style={paddedProps.style}>
         <Text as="span" className={label} size={fontSize} trim weight="semibold">
           {children ?? text}
         </Text>

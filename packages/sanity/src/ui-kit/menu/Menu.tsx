@@ -15,7 +15,7 @@ import {
 } from '../props'
 import {menu as menuStyle, menuStack} from './Menu.css'
 import {useMenuController} from './useMenuController'
-import {propsClassName, setRef} from './utils'
+import {propsOf, setRef} from './utils'
 
 /** @public */
 export interface MenuOwnProps extends PaddingProps {
@@ -149,7 +149,7 @@ export function Menu(props: MenuProps) {
     },
     paddingDefs,
   )
-  const gapClassName = propsClassName({gap}, gapDefs)
+  const stack = propsOf({gap}, gapDefs)
 
   return (
     <KitMenuContext value={value}>
@@ -163,7 +163,9 @@ export function Menu(props: MenuProps) {
         role="menu"
         tabIndex={-1}
       >
-        <div className={clsx(menuStack, gapClassName)}>{children}</div>
+        <div className={clsx(menuStack, stack.className)} style={stack.style}>
+          {children}
+        </div>
       </div>
     </KitMenuContext>
   )

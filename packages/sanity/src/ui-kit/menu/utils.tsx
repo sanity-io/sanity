@@ -1,4 +1,4 @@
-import {type Ref} from 'react'
+import {type CSSProperties, type Ref} from 'react'
 
 import {resolveProps} from '../props'
 import {type PropDefs} from '../props/resolve'
@@ -60,7 +60,14 @@ export function sortElements(rootElement: HTMLElement | null, elements: HTMLElem
   })
 }
 
-/** The class names the props engine makes of the props in `defs`, for an element of its own */
-export function propsClassName(props: object, defs: PropDefs): string {
-  return resolveProps(props, defs).className
+/**
+ * The class names and the inline custom properties the props engine makes of the props in `defs`,
+ * for an element of its own: the classes read the custom properties, so both go on the element.
+ */
+export function propsOf(
+  props: object,
+  defs: PropDefs,
+): {className: string; style: CSSProperties | undefined} {
+  const {className, style} = resolveProps(props, defs)
+  return {className, style}
 }

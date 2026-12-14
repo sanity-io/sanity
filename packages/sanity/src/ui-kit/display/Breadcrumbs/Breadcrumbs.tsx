@@ -48,7 +48,7 @@ export function Breadcrumbs({
   const [open, setOpen] = useState(false)
   const rawItems = Children.toArray(children).filter(isValidElement)
   const len = rawItems.length
-  const separatorClassName = resolveProps({paddingX: gap}, separatorDefs).className
+  const separatorProps = resolveProps({paddingX: gap}, separatorDefs)
   const hidden = resolveProps({padding: gap, gap}, hiddenDefs)
 
   let items: ReactElement[] = rawItems
@@ -79,7 +79,11 @@ export function Breadcrumbs({
       {items.map((breadcrumb, index) => (
         <Fragment key={index}>
           {index > 0 && (
-            <li aria-hidden className={clsx(item, separatorClassName)}>
+            <li
+              aria-hidden
+              className={clsx(item, separatorProps.className)}
+              style={separatorProps.style}
+            >
               {separator || (
                 <Text as="span" muted trim>
                   /

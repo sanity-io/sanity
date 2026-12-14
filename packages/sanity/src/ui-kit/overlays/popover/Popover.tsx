@@ -259,7 +259,9 @@ export function Popover(
               style={popupStyle}
             >
               <div className={clsx(column, overflowProps.className)} data-ui="Popover__wrapper">
-                <div className={clsx(column, paddingProps.className)}>{content}</div>
+                <div className={clsx(column, paddingProps.className)} style={paddingProps.style}>
+                  {content}
+                </div>
               </div>
               {arrow ? (
                 <PopoverPrimitive.Arrow

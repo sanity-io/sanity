@@ -9,6 +9,7 @@ export const flexVars = [
   '--kit-flex-bp3',
   '--kit-flex-bp4',
   '--kit-flex-bp5',
+  '--kit-flex-bp6',
 ] as const
 /** `flex`: one class per breakpoint, reading `flexVars` */
 export const flex = [
@@ -18,6 +19,7 @@ export const flex = [
   css({'@media screen and (min-width: 900px)': {flex: '[var(--kit-flex-bp3)]'}}),
   css({'@media screen and (min-width: 1200px)': {flex: '[var(--kit-flex-bp4)]'}}),
   css({'@media screen and (min-width: 1800px)': {flex: '[var(--kit-flex-bp5)]'}}),
+  css({'@media screen and (min-width: 2400px)': {flex: '[var(--kit-flex-bp6)]'}}),
 ] as const
 
 /** `flexGrow`: the custom property each breakpoint reads, set inline */
@@ -28,6 +30,7 @@ export const flexGrowVars = [
   '--kit-flex-grow-bp3',
   '--kit-flex-grow-bp4',
   '--kit-flex-grow-bp5',
+  '--kit-flex-grow-bp6',
 ] as const
 /** `flexGrow`: one class per breakpoint, reading `flexGrowVars` */
 export const flexGrow = [
@@ -37,6 +40,7 @@ export const flexGrow = [
   css({'@media screen and (min-width: 900px)': {flexGrow: '[var(--kit-flex-grow-bp3)]'}}),
   css({'@media screen and (min-width: 1200px)': {flexGrow: '[var(--kit-flex-grow-bp4)]'}}),
   css({'@media screen and (min-width: 1800px)': {flexGrow: '[var(--kit-flex-grow-bp5)]'}}),
+  css({'@media screen and (min-width: 2400px)': {flexGrow: '[var(--kit-flex-grow-bp6)]'}}),
 ] as const
 
 /** `flexShrink`: the custom property each breakpoint reads, set inline */
@@ -47,6 +51,7 @@ export const flexShrinkVars = [
   '--kit-flex-shrink-bp3',
   '--kit-flex-shrink-bp4',
   '--kit-flex-shrink-bp5',
+  '--kit-flex-shrink-bp6',
 ] as const
 /** `flexShrink`: one class per breakpoint, reading `flexShrinkVars` */
 export const flexShrink = [
@@ -56,6 +61,7 @@ export const flexShrink = [
   css({'@media screen and (min-width: 900px)': {flexShrink: '[var(--kit-flex-shrink-bp3)]'}}),
   css({'@media screen and (min-width: 1200px)': {flexShrink: '[var(--kit-flex-shrink-bp4)]'}}),
   css({'@media screen and (min-width: 1800px)': {flexShrink: '[var(--kit-flex-shrink-bp5)]'}}),
+  css({'@media screen and (min-width: 2400px)': {flexShrink: '[var(--kit-flex-shrink-bp6)]'}}),
 ] as const
 
 /** `flexBasis`: the custom property each breakpoint reads, set inline */
@@ -66,6 +72,7 @@ export const flexBasisVars = [
   '--kit-flex-basis-bp3',
   '--kit-flex-basis-bp4',
   '--kit-flex-basis-bp5',
+  '--kit-flex-basis-bp6',
 ] as const
 /** `flexBasis`: one class per breakpoint, reading `flexBasisVars` */
 export const flexBasis = [
@@ -75,6 +82,7 @@ export const flexBasis = [
   css({'@media screen and (min-width: 900px)': {flexBasis: '[var(--kit-flex-basis-bp3)]'}}),
   css({'@media screen and (min-width: 1200px)': {flexBasis: '[var(--kit-flex-basis-bp4)]'}}),
   css({'@media screen and (min-width: 1800px)': {flexBasis: '[var(--kit-flex-basis-bp5)]'}}),
+  css({'@media screen and (min-width: 2400px)': {flexBasis: '[var(--kit-flex-basis-bp6)]'}}),
 ] as const
 
 /** `width`: the custom property each breakpoint reads, set inline */
@@ -85,6 +93,7 @@ export const widthVars = [
   '--kit-width-bp3',
   '--kit-width-bp4',
   '--kit-width-bp5',
+  '--kit-width-bp6',
 ] as const
 /** `width`: one class per breakpoint, reading `widthVars` */
 export const width = [
@@ -94,6 +103,7 @@ export const width = [
   css({'@media screen and (min-width: 900px)': {width: '[var(--kit-width-bp3)]'}}),
   css({'@media screen and (min-width: 1200px)': {width: '[var(--kit-width-bp4)]'}}),
   css({'@media screen and (min-width: 1800px)': {width: '[var(--kit-width-bp5)]'}}),
+  css({'@media screen and (min-width: 2400px)': {width: '[var(--kit-width-bp6)]'}}),
 ] as const
 
 /** `minWidth`: the custom property each breakpoint reads, set inline */
@@ -104,6 +114,7 @@ export const minWidthVars = [
   '--kit-min-width-bp3',
   '--kit-min-width-bp4',
   '--kit-min-width-bp5',
+  '--kit-min-width-bp6',
 ] as const
 /** `minWidth`: one class per breakpoint, reading `minWidthVars` */
 export const minWidth = [
@@ -113,6 +124,7 @@ export const minWidth = [
   css({'@media screen and (min-width: 900px)': {minWidth: '[var(--kit-min-width-bp3)]'}}),
   css({'@media screen and (min-width: 1200px)': {minWidth: '[var(--kit-min-width-bp4)]'}}),
   css({'@media screen and (min-width: 1800px)': {minWidth: '[var(--kit-min-width-bp5)]'}}),
+  css({'@media screen and (min-width: 2400px)': {minWidth: '[var(--kit-min-width-bp6)]'}}),
 ] as const
 
 /** `maxWidth`: the custom property each breakpoint reads, set inline */
@@ -123,6 +135,7 @@ export const maxWidthVars = [
   '--kit-max-width-bp3',
   '--kit-max-width-bp4',
   '--kit-max-width-bp5',
+  '--kit-max-width-bp6',
 ] as const
 /** `maxWidth`: one class per breakpoint, reading `maxWidthVars` */
 export const maxWidth = [
@@ -132,6 +145,7 @@ export const maxWidth = [
   css({'@media screen and (min-width: 900px)': {maxWidth: '[var(--kit-max-width-bp3)]'}}),
   css({'@media screen and (min-width: 1200px)': {maxWidth: '[var(--kit-max-width-bp4)]'}}),
   css({'@media screen and (min-width: 1800px)': {maxWidth: '[var(--kit-max-width-bp5)]'}}),
+  css({'@media screen and (min-width: 2400px)': {maxWidth: '[var(--kit-max-width-bp6)]'}}),
 ] as const
 
 /** `height`: the custom property each breakpoint reads, set inline */
@@ -142,6 +156,7 @@ export const heightVars = [
   '--kit-height-bp3',
   '--kit-height-bp4',
   '--kit-height-bp5',
+  '--kit-height-bp6',
 ] as const
 /** `height`: one class per breakpoint, reading `heightVars` */
 export const height = [
@@ -151,6 +166,7 @@ export const height = [
   css({'@media screen and (min-width: 900px)': {height: '[var(--kit-height-bp3)]'}}),
   css({'@media screen and (min-width: 1200px)': {height: '[var(--kit-height-bp4)]'}}),
   css({'@media screen and (min-width: 1800px)': {height: '[var(--kit-height-bp5)]'}}),
+  css({'@media screen and (min-width: 2400px)': {height: '[var(--kit-height-bp6)]'}}),
 ] as const
 
 /** `minHeight`: the custom property each breakpoint reads, set inline */
@@ -161,6 +177,7 @@ export const minHeightVars = [
   '--kit-min-height-bp3',
   '--kit-min-height-bp4',
   '--kit-min-height-bp5',
+  '--kit-min-height-bp6',
 ] as const
 /** `minHeight`: one class per breakpoint, reading `minHeightVars` */
 export const minHeight = [
@@ -170,6 +187,7 @@ export const minHeight = [
   css({'@media screen and (min-width: 900px)': {minHeight: '[var(--kit-min-height-bp3)]'}}),
   css({'@media screen and (min-width: 1200px)': {minHeight: '[var(--kit-min-height-bp4)]'}}),
   css({'@media screen and (min-width: 1800px)': {minHeight: '[var(--kit-min-height-bp5)]'}}),
+  css({'@media screen and (min-width: 2400px)': {minHeight: '[var(--kit-min-height-bp6)]'}}),
 ] as const
 
 /** `maxHeight`: the custom property each breakpoint reads, set inline */
@@ -180,6 +198,7 @@ export const maxHeightVars = [
   '--kit-max-height-bp3',
   '--kit-max-height-bp4',
   '--kit-max-height-bp5',
+  '--kit-max-height-bp6',
 ] as const
 /** `maxHeight`: one class per breakpoint, reading `maxHeightVars` */
 export const maxHeight = [
@@ -189,6 +208,7 @@ export const maxHeight = [
   css({'@media screen and (min-width: 900px)': {maxHeight: '[var(--kit-max-height-bp3)]'}}),
   css({'@media screen and (min-width: 1200px)': {maxHeight: '[var(--kit-max-height-bp4)]'}}),
   css({'@media screen and (min-width: 1800px)': {maxHeight: '[var(--kit-max-height-bp5)]'}}),
+  css({'@media screen and (min-width: 2400px)': {maxHeight: '[var(--kit-max-height-bp6)]'}}),
 ] as const
 
 /** `gridTemplateColumns`: the custom property each breakpoint reads, set inline */
@@ -199,6 +219,7 @@ export const gridTemplateColumnsVars = [
   '--kit-grid-template-columns-bp3',
   '--kit-grid-template-columns-bp4',
   '--kit-grid-template-columns-bp5',
+  '--kit-grid-template-columns-bp6',
 ] as const
 /** `gridTemplateColumns`: one class per breakpoint, reading `gridTemplateColumnsVars` */
 export const gridTemplateColumns = [
@@ -228,6 +249,11 @@ export const gridTemplateColumns = [
       gridTemplateColumns: '[var(--kit-grid-template-columns-bp5)]',
     },
   }),
+  css({
+    '@media screen and (min-width: 2400px)': {
+      gridTemplateColumns: '[var(--kit-grid-template-columns-bp6)]',
+    },
+  }),
 ] as const
 
 /** `gridTemplateRows`: the custom property each breakpoint reads, set inline */
@@ -238,6 +264,7 @@ export const gridTemplateRowsVars = [
   '--kit-grid-template-rows-bp3',
   '--kit-grid-template-rows-bp4',
   '--kit-grid-template-rows-bp5',
+  '--kit-grid-template-rows-bp6',
 ] as const
 /** `gridTemplateRows`: one class per breakpoint, reading `gridTemplateRowsVars` */
 export const gridTemplateRows = [
@@ -267,6 +294,11 @@ export const gridTemplateRows = [
       gridTemplateRows: '[var(--kit-grid-template-rows-bp5)]',
     },
   }),
+  css({
+    '@media screen and (min-width: 2400px)': {
+      gridTemplateRows: '[var(--kit-grid-template-rows-bp6)]',
+    },
+  }),
 ] as const
 
 /** `gridAutoRows`: the custom property each breakpoint reads, set inline */
@@ -277,6 +309,7 @@ export const gridAutoRowsVars = [
   '--kit-grid-auto-rows-bp3',
   '--kit-grid-auto-rows-bp4',
   '--kit-grid-auto-rows-bp5',
+  '--kit-grid-auto-rows-bp6',
 ] as const
 /** `gridAutoRows`: one class per breakpoint, reading `gridAutoRowsVars` */
 export const gridAutoRows = [
@@ -286,6 +319,7 @@ export const gridAutoRows = [
   css({'@media screen and (min-width: 900px)': {gridAutoRows: '[var(--kit-grid-auto-rows-bp3)]'}}),
   css({'@media screen and (min-width: 1200px)': {gridAutoRows: '[var(--kit-grid-auto-rows-bp4)]'}}),
   css({'@media screen and (min-width: 1800px)': {gridAutoRows: '[var(--kit-grid-auto-rows-bp5)]'}}),
+  css({'@media screen and (min-width: 2400px)': {gridAutoRows: '[var(--kit-grid-auto-rows-bp6)]'}}),
 ] as const
 
 /** `gridAutoColumns`: the custom property each breakpoint reads, set inline */
@@ -296,6 +330,7 @@ export const gridAutoColumnsVars = [
   '--kit-grid-auto-columns-bp3',
   '--kit-grid-auto-columns-bp4',
   '--kit-grid-auto-columns-bp5',
+  '--kit-grid-auto-columns-bp6',
 ] as const
 /** `gridAutoColumns`: one class per breakpoint, reading `gridAutoColumnsVars` */
 export const gridAutoColumns = [
@@ -319,6 +354,11 @@ export const gridAutoColumns = [
       gridAutoColumns: '[var(--kit-grid-auto-columns-bp5)]',
     },
   }),
+  css({
+    '@media screen and (min-width: 2400px)': {
+      gridAutoColumns: '[var(--kit-grid-auto-columns-bp6)]',
+    },
+  }),
 ] as const
 
 /** `gridAutoFlow`: the custom property each breakpoint reads, set inline */
@@ -329,6 +369,7 @@ export const gridAutoFlowVars = [
   '--kit-grid-auto-flow-bp3',
   '--kit-grid-auto-flow-bp4',
   '--kit-grid-auto-flow-bp5',
+  '--kit-grid-auto-flow-bp6',
 ] as const
 /** `gridAutoFlow`: one class per breakpoint, reading `gridAutoFlowVars` */
 export const gridAutoFlow = [
@@ -338,6 +379,7 @@ export const gridAutoFlow = [
   css({'@media screen and (min-width: 900px)': {gridAutoFlow: '[var(--kit-grid-auto-flow-bp3)]'}}),
   css({'@media screen and (min-width: 1200px)': {gridAutoFlow: '[var(--kit-grid-auto-flow-bp4)]'}}),
   css({'@media screen and (min-width: 1800px)': {gridAutoFlow: '[var(--kit-grid-auto-flow-bp5)]'}}),
+  css({'@media screen and (min-width: 2400px)': {gridAutoFlow: '[var(--kit-grid-auto-flow-bp6)]'}}),
 ] as const
 
 /** `gridColumn`: the custom property each breakpoint reads, set inline */
@@ -348,6 +390,7 @@ export const gridColumnVars = [
   '--kit-grid-column-bp3',
   '--kit-grid-column-bp4',
   '--kit-grid-column-bp5',
+  '--kit-grid-column-bp6',
 ] as const
 /** `gridColumn`: one class per breakpoint, reading `gridColumnVars` */
 export const gridColumn = [
@@ -357,6 +400,7 @@ export const gridColumn = [
   css({'@media screen and (min-width: 900px)': {gridColumn: '[var(--kit-grid-column-bp3)]'}}),
   css({'@media screen and (min-width: 1200px)': {gridColumn: '[var(--kit-grid-column-bp4)]'}}),
   css({'@media screen and (min-width: 1800px)': {gridColumn: '[var(--kit-grid-column-bp5)]'}}),
+  css({'@media screen and (min-width: 2400px)': {gridColumn: '[var(--kit-grid-column-bp6)]'}}),
 ] as const
 
 /** `gridColumnStart`: the custom property each breakpoint reads, set inline */
@@ -367,6 +411,7 @@ export const gridColumnStartVars = [
   '--kit-grid-column-start-bp3',
   '--kit-grid-column-start-bp4',
   '--kit-grid-column-start-bp5',
+  '--kit-grid-column-start-bp6',
 ] as const
 /** `gridColumnStart`: one class per breakpoint, reading `gridColumnStartVars` */
 export const gridColumnStart = [
@@ -390,6 +435,11 @@ export const gridColumnStart = [
       gridColumnStart: '[var(--kit-grid-column-start-bp5)]',
     },
   }),
+  css({
+    '@media screen and (min-width: 2400px)': {
+      gridColumnStart: '[var(--kit-grid-column-start-bp6)]',
+    },
+  }),
 ] as const
 
 /** `gridColumnEnd`: the custom property each breakpoint reads, set inline */
@@ -400,6 +450,7 @@ export const gridColumnEndVars = [
   '--kit-grid-column-end-bp3',
   '--kit-grid-column-end-bp4',
   '--kit-grid-column-end-bp5',
+  '--kit-grid-column-end-bp6',
 ] as const
 /** `gridColumnEnd`: one class per breakpoint, reading `gridColumnEndVars` */
 export const gridColumnEnd = [
@@ -419,6 +470,9 @@ export const gridColumnEnd = [
   css({
     '@media screen and (min-width: 1800px)': {gridColumnEnd: '[var(--kit-grid-column-end-bp5)]'},
   }),
+  css({
+    '@media screen and (min-width: 2400px)': {gridColumnEnd: '[var(--kit-grid-column-end-bp6)]'},
+  }),
 ] as const
 
 /** `gridRow`: the custom property each breakpoint reads, set inline */
@@ -429,6 +483,7 @@ export const gridRowVars = [
   '--kit-grid-row-bp3',
   '--kit-grid-row-bp4',
   '--kit-grid-row-bp5',
+  '--kit-grid-row-bp6',
 ] as const
 /** `gridRow`: one class per breakpoint, reading `gridRowVars` */
 export const gridRow = [
@@ -438,6 +493,7 @@ export const gridRow = [
   css({'@media screen and (min-width: 900px)': {gridRow: '[var(--kit-grid-row-bp3)]'}}),
   css({'@media screen and (min-width: 1200px)': {gridRow: '[var(--kit-grid-row-bp4)]'}}),
   css({'@media screen and (min-width: 1800px)': {gridRow: '[var(--kit-grid-row-bp5)]'}}),
+  css({'@media screen and (min-width: 2400px)': {gridRow: '[var(--kit-grid-row-bp6)]'}}),
 ] as const
 
 /** `gridRowStart`: the custom property each breakpoint reads, set inline */
@@ -448,6 +504,7 @@ export const gridRowStartVars = [
   '--kit-grid-row-start-bp3',
   '--kit-grid-row-start-bp4',
   '--kit-grid-row-start-bp5',
+  '--kit-grid-row-start-bp6',
 ] as const
 /** `gridRowStart`: one class per breakpoint, reading `gridRowStartVars` */
 export const gridRowStart = [
@@ -457,6 +514,7 @@ export const gridRowStart = [
   css({'@media screen and (min-width: 900px)': {gridRowStart: '[var(--kit-grid-row-start-bp3)]'}}),
   css({'@media screen and (min-width: 1200px)': {gridRowStart: '[var(--kit-grid-row-start-bp4)]'}}),
   css({'@media screen and (min-width: 1800px)': {gridRowStart: '[var(--kit-grid-row-start-bp5)]'}}),
+  css({'@media screen and (min-width: 2400px)': {gridRowStart: '[var(--kit-grid-row-start-bp6)]'}}),
 ] as const
 
 /** `gridRowEnd`: the custom property each breakpoint reads, set inline */
@@ -467,6 +525,7 @@ export const gridRowEndVars = [
   '--kit-grid-row-end-bp3',
   '--kit-grid-row-end-bp4',
   '--kit-grid-row-end-bp5',
+  '--kit-grid-row-end-bp6',
 ] as const
 /** `gridRowEnd`: one class per breakpoint, reading `gridRowEndVars` */
 export const gridRowEnd = [
@@ -476,6 +535,7 @@ export const gridRowEnd = [
   css({'@media screen and (min-width: 900px)': {gridRowEnd: '[var(--kit-grid-row-end-bp3)]'}}),
   css({'@media screen and (min-width: 1200px)': {gridRowEnd: '[var(--kit-grid-row-end-bp4)]'}}),
   css({'@media screen and (min-width: 1800px)': {gridRowEnd: '[var(--kit-grid-row-end-bp5)]'}}),
+  css({'@media screen and (min-width: 2400px)': {gridRowEnd: '[var(--kit-grid-row-end-bp6)]'}}),
 ] as const
 
 /** `zIndex`: the custom property each breakpoint reads, set inline */
@@ -486,6 +546,7 @@ export const zIndexVars = [
   '--kit-z-index-bp3',
   '--kit-z-index-bp4',
   '--kit-z-index-bp5',
+  '--kit-z-index-bp6',
 ] as const
 /** `zIndex`: one class per breakpoint, reading `zIndexVars` */
 export const zIndex = [
@@ -495,4 +556,5 @@ export const zIndex = [
   css({'@media screen and (min-width: 900px)': {zIndex: '[var(--kit-z-index-bp3)]'}}),
   css({'@media screen and (min-width: 1200px)': {zIndex: '[var(--kit-z-index-bp4)]'}}),
   css({'@media screen and (min-width: 1800px)': {zIndex: '[var(--kit-z-index-bp5)]'}}),
+  css({'@media screen and (min-width: 2400px)': {zIndex: '[var(--kit-z-index-bp6)]'}}),
 ] as const

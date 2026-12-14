@@ -8,6 +8,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 
+import {MEDIA} from './breakpoints.mjs'
+
 const here = path.dirname(fileURLToPath(import.meta.url))
 const resolved = JSON.parse(
   fs.readFileSync(
@@ -54,7 +56,7 @@ function writeTokens() {
   const tokens = {
     space: scale('space', 10),
     radius: scale('radius', 7),
-    media: scale('media', 6),
+    media: MEDIA,
     container: scale('container', 6),
     avatar: {sizes: scale('size.avatar', 4)},
     font: {

@@ -155,7 +155,7 @@ export function Tooltip(
                 className,
               )}
               ref={ref}
-              style={style}
+              style={{...paddingProps.style, ...style}}
             >
               {content}
               {arrow ? (

@@ -92,7 +92,7 @@ export function Icon({
   if (!wrapped) return element
 
   return (
-    <span {...data} className={clsx(container, margins.className)}>
+    <span {...data} className={clsx(container, margins.className)} style={margins.style}>
       {element}
     </span>
   )

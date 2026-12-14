@@ -1,77 +1,31 @@
 // Generates the static Panda CSS classes behind the responsive layout props of the Studio UI kit
 // (`src/ui-kit/props/*.css.ts`). Every class is a literal `css()` call so the build extracts it
 // into `bundle.css` and rewrites the call to its class name, leaving no Panda runtime behind.
-// Run: `pnpm --filter sanity generate:ui-kit-props`, then format the output with oxfmt.
+// Run (after `panda codegen`): `pnpm --filter sanity generate:ui-kit-props`, then format the output
+// with oxfmt.
+//
+// Two designs, whichever is cheaper for the prop:
+// - enumerated props (`display`, `overflow`, `radius`, …) get one class per value and breakpoint;
+// - free props get one class per breakpoint, reading a custom property that the component sets
+//   inline. The space props (`padding*`, `margin*`, `gap`, `inset`, …) are free props whose inline
+//   value is the CSS variable of the space step (`var(--sanity-…)`, from `spaceTokens.ts`), so the
+//   ten steps, the negative ones and `auto` cost no classes of their own.
 import fs from 'node:fs'
 import path from 'node:path'
-import {fileURLToPath} from 'node:url'
+import {fileURLToPath, pathToFileURL} from 'node:url'
 
-const outDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src/ui-kit/props')
+import {BREAKPOINTS} from '../src/ui-kit/theme/breakpoints.mjs'
 
-/** Index 0 is the base value, index n applies from `BREAKPOINTS[n]` px up (theme `media`). */
-const BREAKPOINTS = [0, 360, 600, 900, 1200, 1800]
+const here = path.dirname(fileURLToPath(import.meta.url))
+const outDir = path.resolve(here, '../src/ui-kit/props')
 
 const SPACE = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
-const NEGATIVE_SPACE = [-9, -8, -7, -6, -5, -4, -3, -2, -1]
-const SPACE_INHERIT = [...SPACE, 'inherit']
-const SPACE_AUTO = [...SPACE, 'auto']
 
 /**
  * Enumerated props: one class per value and breakpoint. `css` maps a value to the style object,
  * which may set more than one property (`paddingX`).
  */
 const unionProps = {
-  space: {
-    padding: {values: SPACE, css: (v) => ({padding: `{spacing.${v}}`})},
-    paddingX: {values: SPACE, css: (v) => ({paddingInline: `{spacing.${v}}`})},
-    paddingY: {values: SPACE, css: (v) => ({paddingBlock: `{spacing.${v}}`})},
-    paddingTop: {values: SPACE, css: (v) => ({paddingTop: `{spacing.${v}}`})},
-    paddingRight: {values: SPACE, css: (v) => ({paddingRight: `{spacing.${v}}`})},
-    paddingBottom: {values: SPACE, css: (v) => ({paddingBottom: `{spacing.${v}}`})},
-    paddingLeft: {values: SPACE, css: (v) => ({paddingLeft: `{spacing.${v}}`})},
-    margin: {values: [...NEGATIVE_SPACE, ...SPACE, 'auto'], css: (v) => ({margin: spaceOrAuto(v)})},
-    marginX: {
-      values: [...NEGATIVE_SPACE, ...SPACE, 'auto'],
-      css: (v) => ({marginInline: spaceOrAuto(v)}),
-    },
-    marginY: {
-      values: [...NEGATIVE_SPACE, ...SPACE, 'auto'],
-      css: (v) => ({marginBlock: spaceOrAuto(v)}),
-    },
-    marginTop: {
-      values: [...NEGATIVE_SPACE, ...SPACE, 'auto'],
-      css: (v) => ({marginTop: spaceOrAuto(v)}),
-    },
-    marginRight: {
-      values: [...NEGATIVE_SPACE, ...SPACE, 'auto'],
-      css: (v) => ({marginRight: spaceOrAuto(v)}),
-    },
-    marginBottom: {
-      values: [...NEGATIVE_SPACE, ...SPACE, 'auto'],
-      css: (v) => ({marginBottom: spaceOrAuto(v)}),
-    },
-    marginLeft: {
-      values: [...NEGATIVE_SPACE, ...SPACE, 'auto'],
-      css: (v) => ({marginLeft: spaceOrAuto(v)}),
-    },
-    gap: {values: SPACE_INHERIT, css: (v) => ({gap: spaceOrKeyword(v)})},
-    rowGap: {values: SPACE_INHERIT, css: (v) => ({rowGap: spaceOrKeyword(v)})},
-    columnGap: {values: SPACE_INHERIT, css: (v) => ({columnGap: spaceOrKeyword(v)})},
-    inset: {values: SPACE_AUTO, css: (v) => ({inset: spaceOrKeyword(v)})},
-    top: {values: SPACE_AUTO, css: (v) => ({top: spaceOrKeyword(v)})},
-    right: {values: SPACE_AUTO, css: (v) => ({right: spaceOrKeyword(v)})},
-    bottom: {values: SPACE_AUTO, css: (v) => ({bottom: spaceOrKeyword(v)})},
-    left: {values: SPACE_AUTO, css: (v) => ({left: spaceOrKeyword(v)})},
-    // v4 `Inline`: the negative margin and the children's padding that make the gap, applied to the
-    // root; `0.5` is half of space 1
-    inlineGap: {
-      values: [0.5, ...SPACE],
-      css: (v) => ({
-        'margin': `${inlineOffset(v)} 0 0 ${inlineOffset(v)}`,
-        '& > div': {padding: `${inlineSpace(v)} 0 0 ${inlineSpace(v)}`},
-      }),
-    },
-  },
   layout: {
     display: {
       values: [
@@ -156,52 +110,65 @@ const unionProps = {
 /**
  * Free-valued props: the component writes the value to a custom property in the inline `style`
  * (`--kit-flex-basis`, `--kit-flex-basis-bp2`, …) and one static class per breakpoint reads it.
+ * `css` maps the `var()` of the custom property to the style of the class (default: the prop's
+ * own CSS property).
  */
-const varProps = [
-  'flex',
-  'flexGrow',
-  'flexShrink',
-  'flexBasis',
-  'width',
-  'minWidth',
-  'maxWidth',
-  'height',
-  'minHeight',
-  'maxHeight',
-  'gridTemplateColumns',
-  'gridTemplateRows',
-  'gridAutoRows',
-  'gridAutoColumns',
-  'gridAutoFlow',
-  'gridColumn',
-  'gridColumnStart',
-  'gridColumnEnd',
-  'gridRow',
-  'gridRowStart',
-  'gridRowEnd',
-  'zIndex',
-]
-
-function spaceOrAuto(v) {
-  return v === 'auto' ? 'auto' : `{spacing.${v}}`
-}
-
-function spaceOrKeyword(v) {
-  return typeof v === 'string' ? v : `{spacing.${v}}`
+const varProps = {
+  free: [
+    'flex',
+    'flexGrow',
+    'flexShrink',
+    'flexBasis',
+    'width',
+    'minWidth',
+    'maxWidth',
+    'height',
+    'minHeight',
+    'maxHeight',
+    'gridTemplateColumns',
+    'gridTemplateRows',
+    'gridAutoRows',
+    'gridAutoColumns',
+    'gridAutoFlow',
+    'gridColumn',
+    'gridColumnStart',
+    'gridColumnEnd',
+    'gridRow',
+    'gridRowStart',
+    'gridRowEnd',
+    'zIndex',
+  ].map((name) => ({name, css: (ref) => ({[name]: ref})})),
+  // The inline value is a step of the space scale, `auto` or `inherit`: `toSpace()` in
+  // `props/resolve.ts` turns it into the CSS variable of the step, `calc(-1 * var(…))` for a
+  // negative one
+  space: [
+    ...['padding', 'margin'].flatMap((base) => [
+      {name: base, css: (ref) => ({[base]: ref})},
+      {name: `${base}X`, css: (ref) => ({[`${base}Inline`]: ref})},
+      {name: `${base}Y`, css: (ref) => ({[`${base}Block`]: ref})},
+      ...['Top', 'Right', 'Bottom', 'Left'].map((side) => ({
+        name: `${base}${side}`,
+        css: (ref) => ({[`${base}${side}`]: ref}),
+      })),
+    ]),
+    ...['gap', 'rowGap', 'columnGap', 'inset', 'top', 'right', 'bottom', 'left'].map((name) => ({
+      name,
+      css: (ref) => ({[name]: ref}),
+    })),
+    // v4 `Inline`: the negative margin and the children's padding that make the gap, applied to
+    // the root. The inline value is the gap itself (`0.5` is half of space 1)
+    {
+      name: 'inlineGap',
+      css: (ref) => ({
+        'margin': `[calc(-1 * ${ref}) 0 0 calc(-1 * ${ref})]`,
+        '& > div': {padding: `[${ref} 0 0 ${ref}]`},
+      }),
+    },
+  ],
 }
 
 function borderValue(v) {
   return v ? '{sizes.size.border-width} solid var(--card-border-color)' : '0'
-}
-
-function inlineSpace(v) {
-  if (v === 0) return '0'
-  return v === 0.5 ? 'calc({spacing.1} / 2)' : `{spacing.${v}}`
-}
-
-function inlineOffset(v) {
-  if (v === 0) return '0'
-  return v === 0.5 ? 'calc({spacing.1} / -2)' : `{spacing.-${v}}`
 }
 
 function kebab(name) {
@@ -250,9 +217,9 @@ for (const [file, props] of Object.entries(unionProps)) {
   written.push(target)
 }
 
-{
+function writeVarProps(file, props) {
   const lines = header()
-  for (const name of varProps) {
+  for (const {name, css} of props) {
     const vars = BREAKPOINTS.map((_, i) => `--kit-${kebab(name)}${i === 0 ? '' : `-bp${i}`}`)
     lines.push(`/** \`${name}\`: the custom property each breakpoint reads, set inline */`)
     lines.push(`export const ${name}Vars = ${JSON.stringify(vars)} as const`)
@@ -260,14 +227,54 @@ for (const [file, props] of Object.entries(unionProps)) {
     lines.push(`export const ${name} = [`)
     BREAKPOINTS.forEach((_, index) => {
       // `[…]` is Panda's escape hatch for a raw value under `strictPropertyValues`
-      const style = atBreakpoint(index, {[name]: `[var(${vars[index]})]`})
+      const style = atBreakpoint(index, rawValues(css(`var(${vars[index]})`)))
       lines.push(`  css(${JSON.stringify(style)}),`)
     })
     lines.push('] as const')
     lines.push('')
   }
-  const target = path.join(outDir, 'free.css.ts')
+  const target = path.join(outDir, file)
   fs.writeFileSync(target, lines.join('\n'))
+  written.push(target)
+}
+
+/** Wraps the plain `var()` values of a style in Panda's raw value escape hatch */
+function rawValues(style) {
+  return Object.fromEntries(
+    Object.entries(style).map(([key, value]) => [
+      key,
+      typeof value === 'object' ? rawValues(value) : /^\[.*\]$/.test(value) ? value : `[${value}]`,
+    ]),
+  )
+}
+
+writeVarProps('free.css.ts', varProps.free)
+writeVarProps('space.css.ts', varProps.space)
+
+{
+  // The CSS variable Panda gives each step of the space scale (`hash: true` hashes the names), from
+  // the generated token runtime, so that the kit ships none of Panda's runtime
+  const {token} = await import(
+    pathToFileURL(path.resolve(here, '../styled-system/tokens/index.js'))
+  )
+  const entries = SPACE.map((step) => {
+    const ref = token.var(`spacing.${step}`)
+    if (!ref) throw new Error(`The token spacing.${step} is missing: run \`panda codegen\``)
+    return `  ${step}: ${JSON.stringify(ref)},`
+  })
+  const target = path.join(outDir, 'spaceTokens.ts')
+  fs.writeFileSync(
+    target,
+    [
+      '// Generated by `node packages/sanity/scripts/generateUiKitProps.mjs`. Do not edit.',
+      '',
+      '/** The CSS variable of each step of the space scale (`spacing.<step>`), as Panda hashes it */',
+      'export const spaceVars = {',
+      ...entries,
+      '} as const',
+      '',
+    ].join('\n'),
+  )
   written.push(target)
 }
 
