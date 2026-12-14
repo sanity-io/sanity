@@ -313,7 +313,7 @@ export function Dialog(props: DialogProps) {
   // An inline dialog stacks among its parent's content, so it takes its layer's z-index, as in v4
   const zOffsetValue = zOffset === undefined ? undefined : atMedia(zOffset, mediaIndex)
   const inlineZIndex =
-    inline && zOffsetValue !== undefined ? parentLayerZIndex + 1 + zOffsetValue : undefined
+    inline && zOffsetValue !== undefined ? parentLayerZIndex + zOffsetValue : undefined
   const hidden = dialogHidden !== undefined
   const topLayerRef = useRef(true)
   const showCloseButton = Boolean(onClose) && !__unstable_hideCloseButton

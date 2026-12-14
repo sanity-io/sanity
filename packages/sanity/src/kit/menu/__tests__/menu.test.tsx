@@ -478,6 +478,28 @@ describe('MenuDivider', () => {
     await userEvent.click(screen.getByRole('button', {name: 'Actions'}))
     expect(screen.getByRole('separator', {hidden: true})).toBeInTheDocument()
   })
+
+  it('renders a plain divider outside a menu, as v4 does, instead of throwing', () => {
+    const {container} = render(
+      <>
+        <MenuDivider className="outside" data-testid="divider" />
+        <p>after</p>
+      </>,
+    )
+    const divider = screen.getByTestId('divider')
+    expect(divider.tagName).toBe('HR')
+    expect(divider).toHaveAttribute('data-ui', 'MenuDivider')
+    expect(divider).toHaveClass('outside')
+    expect(container).toHaveTextContent('after')
+  })
+
+  it('is the UI SDK separator inside a menu and not a plain hr', async () => {
+    render(<Example />)
+    await userEvent.click(screen.getByRole('button', {name: 'Actions'}))
+    const separator = screen.getByRole('separator', {hidden: true})
+    expect(separator).toHaveAttribute('data-ui', 'MenuDivider')
+    expect(separator.tagName).not.toBe('HR')
+  })
 })
 
 describe('MenuItem role', () => {

@@ -60,6 +60,38 @@ describe('Layer zOffset', () => {
     expect(zIndexOf(1000, 7).zIndex).toBe(base + 7)
   })
 
+  it('adds the offset to the layer above and nothing else, as v4 does', () => {
+    const seen: Record<string, number> = {}
+    function Probe(props: {name: string}) {
+      seen[props.name] = useLayer().zIndex
+      return null
+    }
+    render(
+      <LayerProvider zOffset={10}>
+        <Probe name="outer" />
+        <LayerProvider>
+          <Probe name="providerWithoutOffset" />
+        </LayerProvider>
+        <LayerProvider zOffset={3}>
+          <Probe name="providerWithOffset" />
+        </LayerProvider>
+        <Layer data-testid="default">
+          <Probe name="layerWithoutOffset" />
+        </Layer>
+        <Layer data-testid="explicit" zOffset={0}>
+          <Probe name="layerWithZeroOffset" />
+        </Layer>
+      </LayerProvider>,
+    )
+    expect(seen.outer).toBe(10)
+    expect(seen.providerWithoutOffset).toBe(10)
+    expect(seen.providerWithOffset).toBe(13)
+    expect(seen.layerWithoutOffset).toBe(11)
+    expect(screen.getByTestId('default').style.zIndex).toBe('11')
+    expect(seen.layerWithZeroOffset).toBe(10)
+    expect(screen.getByTestId('explicit').style.zIndex).toBe('10')
+  })
+
   it('lets a caller replace data-ui', () => {
     render(
       <LayerProvider>

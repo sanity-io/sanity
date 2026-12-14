@@ -10,12 +10,22 @@ export interface StackOwnProps extends LayoutProps, GapProps, KitOwnProps {}
 
 export type StackProps<E extends ElementType = 'div'> = KitProps<StackOwnProps, E>
 
+const stackStyles = stylex.create({
+  grid: {
+    display: {'default': 'grid', ':where([hidden])': 'none'},
+    gridTemplateColumns: 'minmax(0, 1fr)',
+    gridAutoRows: 'min-content',
+  },
+})
+
 /**
- * Children one under the other, `gap` apart.
+ * Children one under the other, `gap` apart. As in v4 it is a CSS grid with one column that may
+ * shrink and rows as high as their content, so in a container with a limited height the children
+ * keep their height and overflow instead of shrinking and overlapping, as flex items would.
  * @internal
  */
 export function Stack<E extends ElementType = 'div'>(props: StackProps<E>) {
-  return layoutElement('Stack', 'div', [flexStyles.flex, flexStyles.column], props)
+  return layoutElement('Stack', 'div', [baseStyles.minSize, stackStyles.grid], props)
 }
 
 export interface InlineOwnProps extends LayoutProps, GapProps, KitOwnProps {}

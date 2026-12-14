@@ -391,7 +391,7 @@ describe('Dialog stacking', () => {
         <p>Body text</p>
       </Dialog>,
     )
-    expect(screen.getByRole('dialog', {hidden: true}).style.zIndex).toBe('41')
+    expect(screen.getByRole('dialog', {hidden: true}).style.zIndex).toBe('40')
   })
 })
 

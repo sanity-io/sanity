@@ -1045,8 +1045,8 @@ const heightStatic = stylex.create({
   k100_: {height: '100%'},
   kauto: {height: 'auto'},
   kfitncontent: {height: 'fit-content'},
-  kstretch: {height: '100%'},
-  kfill: {height: stylex.firstThatWorks('stretch', '-webkit-fill-available', '100%')},
+  kstretch: {height: stylex.firstThatWorks('stretch', '-webkit-fill-available', '100%')},
+  kfill: {height: '100%'},
 })
 const heightDyn = stylex.create({
   r: (v0: string, v1: string, v2: string, v3: string, v4: string, v5: string, v6: string) => ({

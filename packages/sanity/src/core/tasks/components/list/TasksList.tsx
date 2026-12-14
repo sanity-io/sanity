@@ -2,7 +2,7 @@ import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import * as stylex from '@stylexjs/stylex'
 import {Fragment, useMemo} from 'react'
 
-import {Box, Flex, Icon, Text} from '../../../../kit'
+import {Box, Flex, Icon, MenuDivider, Text} from '../../../../kit'
 import {TASK_STATUS} from '../../constants/TaskStatus'
 import {type TaskDocument, type TaskStatus} from '../../types'
 import {EmptyStatusListState, EmptyTasksListState} from './EmptyStates'
@@ -25,12 +25,6 @@ const styles = stylex.create({
   // below its content.
   list: {
     minHeight: 'auto',
-  },
-  divider: {
-    backgroundColor: 'var(--card-hairline-soft-color)',
-    borderWidth: 0,
-    height: 1,
-    margin: 0,
   },
   summaryIcon: {
     transition: 'transform 0.2s',
@@ -82,7 +76,7 @@ function TaskList(props: TaskListProps) {
                   status={task.status}
                 />
 
-                {showDivider && <hr data-ui="MenuDivider" {...stylex.props(styles.divider)} />}
+                {showDivider && <MenuDivider />}
               </Fragment>
             )
           })
