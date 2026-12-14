@@ -1,12 +1,12 @@
-import {PortalProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import {type ReactElement} from 'react'
+import {type PropsWithChildren, type ReactElement} from 'react'
 import {type PerspectiveContextValue, type ReleaseDocument, type SystemVariant} from 'sanity'
 import {DocumentPaneInfoContext, PerspectiveContext} from 'sanity/_singletons'
 import {test as baseTest, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
+import {PortalProvider, ToastProvider} from '../../../../../kit'
 import {perspectiveContextValueMock} from '../../../../__mocks__/usePerspective.mock'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureUsEnglishLocaleBundle} from '../../../../i18n'
@@ -52,7 +52,7 @@ const portalBoundaryCapture = vi.hoisted(() => ({current: null as HTMLElement | 
 vi.mock('../documentViews/FormView', async () => {
   const {useState} = await import('react')
   const {createPortal} = await import('react-dom')
-  const {usePortal} = await import('@sanity/ui')
+  const {usePortal} = await import('../../../../../kit')
   const {usePortalBoundary} =
     await import('../../../../../core/components/portalBoundary/usePortalBoundary')
 
@@ -84,7 +84,7 @@ const ANCESTOR_PORTAL_ELEMENT = vi.hoisted(() => 'test-ancestor-portal')
 
 // Portals by name, as `ConfirmDeleteDialog` in the document group inspector does.
 vi.mock('../../documentInspector/DocumentInspectorPanel', async () => {
-  const {Portal} = await import('@sanity/ui')
+  const {Portal} = await import('../../../../../kit')
   const {DOCUMENT_PANEL_PORTAL_ELEMENT} = await import('../../../../constants')
 
   return {
@@ -160,9 +160,21 @@ function renderDocumentPanel() {
   )
 }
 
+/** The studio test providers, plus the kit's toasts that the banners push to. */
+async function createWrapper(options: Parameters<typeof createTestProvider>[0]) {
+  const TestProvider = await createTestProvider(options)
+  return function Wrapper({children}: PropsWithChildren) {
+    return (
+      <TestProvider>
+        <ToastProvider>{children}</ToastProvider>
+      </TestProvider>
+    )
+  }
+}
+
 async function renderPanel(ui: ReactElement = renderDocumentPanel()) {
   mockUseDocumentPane.mockReturnValue(documentPaneValue())
-  const wrapper = await createTestProvider({resources: [structureUsEnglishLocaleBundle]})
+  const wrapper = await createWrapper({resources: [structureUsEnglishLocaleBundle]})
   return render(ui, {wrapper})
 }
 
@@ -300,7 +312,7 @@ describe('DocumentPanel banners', () => {
   }
 
   async function renderBanners() {
-    const wrapper = await createTestProvider({resources: [structureUsEnglishLocaleBundle]})
+    const wrapper = await createWrapper({resources: [structureUsEnglishLocaleBundle]})
     return render(
       <PerspectiveContext.Provider value={publishedPerspectiveContextValue}>
         {renderDocumentPanel()}
@@ -369,7 +381,7 @@ describe('DocumentPanel scheduled draft banners', () => {
   }
 
   async function renderBannersIn(perspective: PerspectiveContextValue) {
-    const wrapper = await createTestProvider({resources: [structureUsEnglishLocaleBundle]})
+    const wrapper = await createWrapper({resources: [structureUsEnglishLocaleBundle]})
     return render(
       <PerspectiveContext.Provider value={perspective}>
         {renderDocumentPanel()}
@@ -553,7 +565,7 @@ describe('DocumentPanel Add to release', () => {
         setParams: vi.fn(),
       } as unknown as ReturnType<typeof usePaneRouter>)
 
-      const wrapper = await createTestProvider({
+      const wrapper = await createWrapper({
         resources: [structureUsEnglishLocaleBundle],
         // The open beta banner layout (one filled action) only shows with Variants on
         config: {beta: {variants: {enabled: true}}},
@@ -628,7 +640,7 @@ describe('DocumentPanel variant published without a draft', () => {
     } as unknown as ReturnType<typeof useDocumentPane>
     mockUseDocumentPane.mockReturnValue(paneValue)
 
-    const wrapper = await createTestProvider({
+    const wrapper = await createWrapper({
       resources: [structureUsEnglishLocaleBundle],
       config: {beta: {variants: {enabled: true}}},
     })

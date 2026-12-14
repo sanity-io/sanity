@@ -1,9 +1,9 @@
-import {type BadgeTone} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {type ReactNode} from 'react'
 
 import {VersionInlineBadge} from '../../../../../core/releases/components/VersionInlineBadge'
 import {VariantMark} from '../../../../../core/variants/components/VariantMark'
+import {type BadgeTone} from '../../../../../kit'
 
 const styles = stylex.create({
   /**

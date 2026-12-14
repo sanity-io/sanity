@@ -1,7 +1,7 @@
 import {useCallback, useMemo, type MouseEvent, type ReactNode} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Flex, PressArea, Text} from 'ui5'
 
+import {Flex, PressArea, Text} from '../../../../../kit'
 import {usePane} from '../../../../components/pane/usePane'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../../../i18n'
@@ -87,7 +87,7 @@ function TitleFieldButton(props: {focus: () => void; children: ReactNode}) {
   const {setView} = usePaneRouter()
 
   const handleClick = useCallback(
-    (event: MouseEvent<HTMLButtonElement>) => {
+    (event: MouseEvent<HTMLElement>) => {
       // The pane header collapses when its title card is clicked.
       event.stopPropagation()
 
@@ -103,7 +103,7 @@ function TitleFieldButton(props: {focus: () => void; children: ReactNode}) {
     [activeViewId, focus, setView, views],
   )
 
-  const handleMouseDown = useCallback((event: MouseEvent<HTMLButtonElement>) => {
+  const handleMouseDown = useCallback((event: MouseEvent<HTMLElement>) => {
     // Leave focus where it is until the title field mounts and takes it.
     event.preventDefault()
   }, [])

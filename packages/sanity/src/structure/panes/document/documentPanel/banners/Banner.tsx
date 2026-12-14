@@ -1,4 +1,3 @@
-import {type ButtonMode, type ButtonTone, Card, type CardTone} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {
   cloneElement,
@@ -8,8 +7,16 @@ import {
   type ReactNode,
 } from 'react'
 import {useWorkspace} from 'sanity'
-import {Box, Flex, Icon} from 'ui5'
 
+import {
+  type ButtonMode,
+  type ButtonTone,
+  Card,
+  type CardTone,
+  Box,
+  Flex,
+  Icon,
+} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 
 const styles = stylex.create({

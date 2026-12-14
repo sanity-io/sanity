@@ -1,9 +1,8 @@
-import {Text, TextInput} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {type ChangeEvent, type ReactElement, type ReactNode, useCallback, useId} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, Eyebrow} from 'ui5'
 
+import {Text, TextInput, Box, Flex, Eyebrow} from '../../../../../../../kit'
 import {Menu} from '../../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowStyles} from '../../../../../../../ui-components/menuButton/menuOverflow.styles'
@@ -175,7 +174,7 @@ export function DocumentNavigationMenu(props: DocumentNavigationMenuProps) {
             // this menu's tighter search field: 8px below the field, as the first row is
             <Box paddingBottom={2} paddingTop={1} paddingX={2}>
               <Box data-testid={`${testId}-no-matches`} padding={2}>
-                <Text muted size={1}>
+                <Text as="span" muted size={1}>
                   {t('navbar.filter.no-matches', {filter: filterQuery.trim()})}
                 </Text>
               </Box>
