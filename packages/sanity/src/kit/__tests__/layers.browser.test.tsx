@@ -5,6 +5,7 @@ import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
 import {
+  Autocomplete,
   Dialog,
   Menu,
   MenuButton,
@@ -183,6 +184,33 @@ describe('layers', () => {
     await page.getByRole('combobox').click()
     await page.getByRole('option', {name: 'Beta'}).click()
     await expect.element(page.getByRole('combobox')).toHaveTextContent('Beta')
+    expect(onPopoverClosed).not.toHaveBeenCalled()
+  })
+
+  test('Escape in an open autocomplete inside a popover closes the list, not the popover', async () => {
+    const onPopoverClosed = vi.fn()
+    function Host() {
+      const [host, setHost] = useState<HTMLDivElement | null>(null)
+      return (
+        <>
+          <div ref={setHost} />
+          <PortalProvider element={host}>
+            <ClosablePopover label="Anchor" onClosed={onPopoverClosed} portal>
+              <Autocomplete
+                aria-label="Search"
+                id="search"
+                options={[{value: 'alpha'}, {value: 'beta'}]}
+              />
+            </ClosablePopover>
+          </PortalProvider>
+        </>
+      )
+    }
+    await render(<Host />)
+    await page.getByRole('combobox', {name: 'Search'}).fill('be')
+    await expect.element(page.getByRole('option', {name: 'beta'})).toBeVisible()
+    await userEvent.keyboard('{Escape}')
+    await expect.element(page.getByRole('option', {name: 'beta'})).not.toBeInTheDocument()
     expect(onPopoverClosed).not.toHaveBeenCalled()
   })
 

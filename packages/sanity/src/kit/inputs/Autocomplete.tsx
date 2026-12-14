@@ -22,9 +22,13 @@ import {
   type Responsive,
 } from '../interactive/responsive'
 import {shared} from '../interactive/styles'
+import {Layer} from '../overlays/Layer'
 import {sx} from '../sx'
 
 const styles = stylex.create({
+  popupLayer: {
+    display: 'contents',
+  },
   content: {
     boxSizing: 'border-box',
     maxHeight: 'min(var(--available-height, 320px), 320px)',
@@ -323,7 +327,8 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
           anchor={popupAnchor}
           ref={popupRef}
         >
-          {popup}
+          {/* A layer while open, so a popover or dialog around the field ignores presses in it */}
+          <Layer xstyle={styles.popupLayer}>{popup}</Layer>
         </AutocompleteContent>
       )}
     </UiAutocomplete>
