@@ -1,4 +1,3 @@
-import {arrayI18n} from './arrayI18n'
 import {article} from './article'
 import {
   customInputs,
@@ -19,7 +18,6 @@ import {wrappedForm} from './wrappedForm'
 
 export const SCENARIOS: BenchScenario[] = [
   singleString,
-  arrayI18n,
   article,
   recipe,
   synthetic,

@@ -1,7 +1,6 @@
 import {defineConfig} from 'sanity'
 
 import {apiConfig} from './studio/apiConfig'
-import {arrayI18nWorkspace} from './studio/schemas/arrayI18n'
 import {articleWorkspace} from './studio/schemas/article'
 import {emptyToolWorkspace} from './studio/schemas/emptyTool'
 import {recipeWorkspace} from './studio/schemas/recipe'
@@ -26,11 +25,6 @@ export default defineConfig([
     basePath: '/singleString',
     ...common,
     ...singleStringWorkspace,
-  },
-  {
-    basePath: '/arrayI18n',
-    ...common,
-    ...arrayI18nWorkspace,
   },
   {
     basePath: '/article',
