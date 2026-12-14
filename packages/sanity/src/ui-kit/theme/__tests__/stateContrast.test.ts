@@ -237,3 +237,29 @@ describe('the text colours of a Button state', () => {
     })
   })
 })
+
+describe('the text of a primary card', () => {
+  // The theme's primary surface is the accent's: the accent is never text, so the code and muted
+  // text of the tone come from other surfaces of the theme
+  describe.each(SCHEMES)('in the %s scheme', (scheme) => {
+    const declarations = declarationsOf(tones.primary)
+
+    test('does not take the accent shades the theme gives that surface', () => {
+      expect(declarations['--card-code-fg-color']).not.toBe('{colors.surface.primary.code-fg}')
+      expect(declarations['--card-muted-fg-color']).not.toBe('{colors.surface.primary.muted-fg}')
+    })
+
+    test('is readable', () => {
+      const surface = resolveColor(declarations['--card-bg-color'], scheme, declarations)
+      const codeSurface = resolveColor(declarations['--card-code-bg-color'], scheme, declarations)
+      for (const [role, background] of [
+        ['--card-fg-color', surface],
+        ['--card-muted-fg-color', surface],
+        ['--card-code-fg-color', codeSurface],
+      ] as const) {
+        const ratio = contrast(resolveColor(declarations[role], scheme, declarations), background)
+        expect(ratio, `${role}: ${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(MIN_CONTRAST)
+      }
+    })
+  })
+})
