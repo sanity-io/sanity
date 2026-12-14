@@ -1,15 +1,11 @@
-import {type BadgeTone} from '@sanity/ui'
-import {
-  type ComponentType,
-  type CSSProperties,
-  type MouseEvent,
-  type ReactNode,
-  useId,
-  useState,
-} from 'react'
-import {Flex, Text} from 'ui5'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import * as stylex from '@stylexjs/stylex'
+import {type ComponentType, type MouseEvent, type ReactNode, useId, useState} from 'react'
 
+import {type StateTone} from '../../../ui-components/_shared/tones'
 import {type StatusMarkName} from '../../../ui-components/statusMark/statusMarkGeometry'
+import {mergeStyleXProps} from '../../form/components/mergeStyleXProps'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../i18n/localeNamespaces'
 import {isReleaseDocument} from '../../releases/store/types'
@@ -20,9 +16,19 @@ import {isPausedCardinalityOneRelease} from '../../util/releaseUtils'
 import {type VariantSetBundle} from '../machines/documentGroupInventoryMachine'
 import {type GroupSelectionState} from '../utils/selection'
 import {LeadingGlyph} from './VariantSet/LeadingGlyph'
+import {actionMarker} from './VariantSet/markers.stylex'
+import {rowStyles} from './VariantSet/rowStyles'
 import {VariantCheckbox} from './VariantSet/VariantCheckbox'
 import {VariantSet, VariantSetRows} from './VariantSet/VariantSet'
 import {VariantSetHeader} from './VariantSet/VariantSetHeader'
+
+const styles = stylex.create({
+  // The name and count take the room left by a header action
+  text: {flex: 1, minWidth: 0},
+  nameLine: {minWidth: 0},
+  // The second line sits 8px under the name, as a row's second line does
+  note: {marginTop: 8},
+})
 
 /**
  * A named card of document-group versions. Shared by the inventory and picker
@@ -86,30 +92,36 @@ export const DocumentGroupSet: ComponentType<{
   return (
     <VariantSet
       data-variant-set={name}
-      data-selectable={!readOnly}
+      selectable={!readOnly}
       // A set that exists only for a ghost row is outlined as one not-yet-created whole
-      data-ghost-set={nothingToSelect ? '' : undefined}
+      ghost={nothingToSelect}
     >
       <VariantSetHeader
-        as="header"
-        data-collapsed={expanded ? undefined : ''}
-        data-open-inside={!expanded && containsOpen ? '' : undefined}
-        data-pending={nothingToSelect ? '' : undefined}
+        collapsed={!expanded}
+        openInside={!expanded && containsOpen}
+        pending={nothingToSelect}
       >
         {/* The toggle covers the header; the checkbox and header actions sit above it */}
         <button
           type="button"
-          className="group-toggle"
+          {...mergeStyleXProps(stylex.props(actionMarker, rowStyles.action, rowStyles.toggle), {
+            className: 'group-toggle',
+          })}
           aria-expanded={expanded}
           aria-controls={rowsId}
           aria-labelledby={typeof count === 'number' ? `${nameId} ${countId}` : nameId}
           aria-describedby={note ? noteId : undefined}
           onClick={() => setExpanded((current) => !current)}
         />
-        {!readOnly && nothingToSelect && <div className="atom" />}
+        {!readOnly && nothingToSelect && (
+          <div {...mergeStyleXProps(stylex.props(rowStyles.atom), {className: 'atom'})} />
+        )}
         {!readOnly && !nothingToSelect && (
           // The checkbox never toggles the group
-          <div className="atom" onClick={stopPropagation}>
+          <div
+            {...mergeStyleXProps(stylex.props(rowStyles.atom), {className: 'atom'})}
+            onClick={stopPropagation}
+          >
             <VariantCheckbox
               label={t('document-group.select-group', {name})}
               checked={selectionState === 'checked'}
@@ -122,56 +134,73 @@ export const DocumentGroupSet: ComponentType<{
         )}
         <LeadingGlyph
           className="variant-set-icon"
+          kind="set"
           data-testid="variant-set-icon"
           {...(bundle ? bundleMark(bundle) : {})}
         />
-        <div className="variant-set-text">
+        <div
+          {...mergeStyleXProps(
+            stylex.props(rowStyles.setText, headerActions ? rowStyles.setTextWithActions : null),
+            {className: 'variant-set-text'},
+          )}
+        >
           {/* The name and count, then any header action on the same line, at the end */}
-          <Flex alignItems="center" gap={2}>
-            <div style={TEXT_STYLE}>
+          <HStack align="center" gap={2}>
+            <div {...stylex.props(styles.text)}>
               {/* Read once, as the toggle's name */}
-              <Flex gap={2} alignItems="center" aria-hidden style={NAME_LINE_STYLE}>
+              <HStack align="center" aria-hidden gap={2} xstyle={styles.nameLine}>
                 {/* A long name ends in an ellipsis, like a row's; the count stays whole */}
-                <div className="version-title">
+                <div
+                  {...mergeStyleXProps(stylex.props(rowStyles.clip), {className: 'version-title'})}
+                >
                   <Text
-                    size={1}
-                    weight="medium"
                     as="div"
-                    trim={true}
-                    id={nameId}
                     data-testid="variant-set-name"
+                    hasCapsize
+                    hasTruncateTooltip={false}
+                    id={nameId}
+                    maxLines={1}
+                    type="label"
                   >
                     {name}
                   </Text>
                 </div>
                 {typeof count === 'number' && (
                   <Text
-                    size={1}
-                    muted
                     as="div"
-                    trim={true}
-                    id={countId}
+                    color="secondary"
                     data-testid="variant-set-count"
+                    hasCapsize
+                    id={countId}
+                    type="supporting"
                   >
                     {count}
                   </Text>
                 )}
-              </Flex>
+              </HStack>
               {note && (
                 <Text
-                  size={1}
-                  muted
                   as="div"
-                  id={noteId}
+                  color="secondary"
                   data-testid="variant-set-blocked-note"
-                  style={NOTE_STYLE}
+                  id={noteId}
+                  type="supporting"
+                  xstyle={styles.note}
                 >
                   {note}
                 </Text>
               )}
             </div>
-            {headerActions && <div className="header-actions">{headerActions}</div>}
-          </Flex>
+            {headerActions && (
+              <div
+                {...mergeStyleXProps(stylex.props(rowStyles.headerActions), {
+                  className: 'header-actions',
+                })}
+              >
+                {headerActions}
+              </div>
+            )}
+          </HStack>
         </div>
       </VariantSetHeader>
       <VariantSetRows id={rowsId} hidden={!expanded}>
@@ -180,13 +209,6 @@ export const DocumentGroupSet: ComponentType<{
     </VariantSet>
   )
 }
-
-/** The name and count take the room left by a header action. */
-const TEXT_STYLE: CSSProperties = {flex: 1, minWidth: 0}
-const NAME_LINE_STYLE: CSSProperties = {minWidth: 0}
-
-/** The second line sits 8px under the name, as a row's second line does. */
-const NOTE_STYLE: CSSProperties = {marginTop: 8}
 
 function stopPropagation(event: MouseEvent) {
   event.stopPropagation()
@@ -197,7 +219,7 @@ function stopPropagation(event: MouseEvent) {
  * paused release the clock), an agent bundle the sparkle. A release keeps the tone it has
  * elsewhere, so an archived or paused one does not take its type's tone.
  */
-function bundleMark(bundle: VariantSetBundle): {mark: StatusMarkName; tone?: BadgeTone} {
+function bundleMark(bundle: VariantSetBundle): {mark: StatusMarkName; tone?: StateTone} {
   if (bundle.type === 'agent') return {mark: 'agent'}
   const {perspective} = bundle
   if (isReleaseDocument(perspective)) {

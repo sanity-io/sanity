@@ -1,18 +1,22 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {CopyIcon} from '@sanity/icons/Copy'
 import {DocumentsIcon} from '@sanity/icons/Documents'
 import {UnknownIcon} from '@sanity/icons/Unknown'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {getPublishedId} from '@sanity/id-utils'
-import {Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {useSelector} from '@xstate/react'
 import {type ComponentType, type ReactNode, useCallback, useMemo} from 'react'
-import {Text, VStack, Box, Flex, Icon} from 'ui5'
 import {type ActorRefFromLogic} from 'xstate'
 
 import {Button} from '../../../ui-components/button/Button'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
+import {StudioCard, useStudioToast} from '../../astryx'
 import {useSchema} from '../../hooks/useSchema'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../i18n/localeNamespaces'
@@ -28,14 +32,100 @@ import {
   type DocumentGroupInventoryComponents,
   type DocumentGroupInventoryReferencePreviewLinkProps,
 } from '../types'
-import {
-  ChevronWrapper,
-  CrossDatasetReferencesDetails,
-  CrossDatasetReferencesSummary,
-  DocumentIdFlex,
-  OtherReferenceCount,
-  Table,
-} from './ConfirmDeleteDialog.styles'
+import {OtherReferenceCount} from './OtherReferenceCount'
+
+const styles = stylex.create({
+  icon: {
+    width: primitives['--sanity-font-text-1-icon-size'],
+    height: primitives['--sanity-font-text-1-icon-size'],
+    margin: '-0.375rem',
+  },
+  mutedIcon: {
+    color: 'var(--card-muted-fg-color)',
+  },
+  cautionIcon: {
+    color: 'var(--card-icon-color)',
+  },
+  noShrink: {
+    flex: 'none',
+  },
+  autoFlex: {
+    flex: '1 1 auto',
+  },
+  cautionMessage: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    marginLeft: primitives['--sanity-space-3'],
+  },
+  chevronWrapper: {
+    marginInlineStart: 'auto',
+    transform: {
+      default: null,
+      [stylex.when.ancestor(':is([open])')]: 'rotate(180deg)',
+    },
+  },
+  details: {
+    flex: 'none',
+  },
+  detailsBordered: {
+    borderTop: '1px solid var(--card-shadow-outline-color)',
+  },
+  summary: {
+    'listStyle': 'none',
+    '::-webkit-details-marker': {
+      display: 'none',
+    },
+  },
+  summaryCard: {
+    marginTop: primitives['--sanity-space-0'],
+    paddingBlock: primitives['--sanity-space-1'],
+  },
+  summaryCardSpaced: {
+    marginTop: primitives['--sanity-space-2'],
+  },
+  summaryRow: {
+    paddingInline: primitives['--sanity-space-3'],
+    paddingBlock: primitives['--sanity-space-1'],
+  },
+  tableWrapper: {
+    overflow: 'auto',
+    paddingTop: primitives['--sanity-space-2'],
+  },
+  table: {
+    inlineSize: '100%',
+    textAlign: 'start',
+    paddingBlock: 0,
+    paddingInline: primitives['--sanity-space-2'],
+    borderCollapse: 'collapse',
+  },
+  th: {
+    padding: primitives['--sanity-space-1'],
+  },
+  td: {
+    paddingBlock: 0,
+    paddingInline: primitives['--sanity-space-1'],
+  },
+  alignEnd: {
+    textAlign: 'end',
+  },
+  projectIdLabel: {
+    minWidth: '5rem',
+  },
+  documentIdRow: {
+    minHeight: 33,
+  },
+  previewUnavailable: {
+    padding: primitives['--sanity-space-2'],
+  },
+  listItemCount: {
+    padding: primitives['--sanity-space-3'],
+  },
+  list: {
+    margin: 0,
+    padding: 0,
+    listStyle: 'none',
+  },
+})
 
 const EMPTY_INTERNAL_REFERENCES: InternalReferences = {totalCount: 0, references: []}
 const EMPTY_CROSS_DATASET_REFERENCES: CrossDatasetReferences = {totalCount: 0, references: []}
@@ -129,28 +219,26 @@ export const ConfirmDeleteDialog: ComponentType<Props> = ({
       }}
       onClose={() => deletionRef.send({type: 'delete.cancel'})}
     >
-      <VStack gap={4}>
+      <VStack gap={5}>
         {error ? (
-          <Card tone="critical" padding={3}>
-            <Text size={1} as="div" trim={true} tone="critical">
+          <StudioCard tone="critical" padding={3}>
+            <Text as="div" color="inherit" hasCapsize type="supporting">
               {t('document-group.delete.error.message')}
             </Text>
-          </Card>
+          </StudioCard>
         ) : null}
         <VersionsPreviewList documentType={documentType} documentVersions={[...variantIds]} />
         {warnIncomingReferences && (
           <>
-            <Card padding={3} radius={2} tone="caution" flex="none">
-              <Flex>
+            <StudioCard padding={3} radius={2} tone="caution" xstyle={styles.noShrink}>
+              <HStack>
                 <Icon
-                  icon={WarningOutlineIcon}
                   aria-hidden="true"
-                  size={1}
-                  style={{margin: '-0.375rem'}}
-                  tone="caution"
+                  icon={WarningOutlineIcon}
+                  xstyle={[styles.icon, styles.cautionIcon]}
                 />
-                <Box flexBasis="0%" flexGrow={1} marginLeft={3}>
-                  <Text size={1} as="div" trim={true} tone="caution">
+                <div {...stylex.props(styles.cautionMessage)}>
+                  <Text as="div" color="inherit" hasCapsize type="supporting">
                     <Translate
                       i18nKey="document-group.delete.referring-document-count.text"
                       components={{DocumentTitle}}
@@ -159,9 +247,9 @@ export const ConfirmDeleteDialog: ComponentType<Props> = ({
                       values={{count: totalCount}}
                     />
                   </Text>
-                </Box>
-              </Flex>
-            </Card>
+                </div>
+              </HStack>
+            </StudioCard>
             <References
               documentId={documentId}
               documentTitle={documentTitle}
@@ -200,7 +288,7 @@ const References: ComponentType<ReferencesProps> = ({
   ReferencePreviewLink,
 }) => {
   const schema = useSchema()
-  const toast = useToast()
+  const toast = useStudioToast()
   const {t} = useTranslation(studioLocaleNamespace)
 
   const renderPreviewItem = useCallback(
@@ -211,7 +299,7 @@ const References: ComponentType<ReferencesProps> = ({
       }
 
       return (
-        <Box padding={2}>
+        <div {...stylex.props(styles.previewUnavailable)}>
           <SanityDefaultPreview
             icon={UnknownIcon}
             title={t('document-group.delete.preview-item.preview-unavailable.title')}
@@ -220,7 +308,7 @@ const References: ComponentType<ReferencesProps> = ({
             })}
             layout="default"
           />
-        </Box>
+        </div>
       )
     },
     [schema, t, onReferenceLinkClick, ReferencePreviewLink],
@@ -246,8 +334,8 @@ const References: ComponentType<ReferencesProps> = ({
 
   return (
     <>
-      <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
-        <Text size={1} as="div" trim={true}>
+      <div {...stylex.props(styles.noShrink)}>
+        <Text as="div" hasCapsize type="supporting">
           <Translate
             i18nKey="document-group.delete.referring-documents-descriptor.text"
             t={t}
@@ -255,46 +343,45 @@ const References: ComponentType<ReferencesProps> = ({
             componentProps={{documentTitle}}
           />
         </Text>
-      </Box>
-      <Card radius={2} shadow={1} flex="auto" padding={1}>
-        <Flex flexDirection="column">
+      </div>
+      <StudioCard padding={1} radius={2} shadow={1} xstyle={styles.autoFlex}>
+        <VStack>
           {internalReferences.totalCount > 0 && (
-            <VStack as="ul" gap={2} data-testid="internal-references">
+            <VStack as="ul" gap={2} data-testid="internal-references" xstyle={styles.list}>
               {internalReferences.references.map((item) => (
-                <Box key={item._id} as="li">
-                  {renderPreviewItem(item)}
-                </Box>
+                <li key={item._id}>{renderPreviewItem(item)}</li>
               ))}
               {internalReferences.totalCount > internalReferences.references.length && (
-                <Box as="li" padding={3}>
+                <li {...stylex.props(styles.listItemCount)}>
                   <OtherReferenceCount {...internalReferences} />
-                </Box>
+                </li>
               )}
             </VStack>
           )}
           {crossDatasetReferences.totalCount > 0 && (
-            <CrossDatasetReferencesDetails
+            <details
               data-testid="cross-dataset-references"
-              style={{
+              {...stylex.props(
+                stylex.defaultMarker(),
+                styles.details,
                 // only add the border if needed
-                borderTop:
-                  internalReferences.totalCount > 0
-                    ? '1px solid var(--card-shadow-outline-color)'
-                    : undefined,
-              }}
+                internalReferences.totalCount > 0 && styles.detailsBordered,
+              )}
             >
-              <CrossDatasetReferencesSummary>
-                <Card
+              <summary {...stylex.props(styles.summary)}>
+                <StudioCard
                   as="a"
-                  marginTop={internalReferences.totalCount > 0 ? 2 : 0}
                   radius={2}
                   shadow={1}
-                  paddingY={1}
+                  xstyle={[
+                    styles.summaryCard,
+                    internalReferences.totalCount > 0 && styles.summaryCardSpaced,
+                  ]}
                 >
-                  <Flex alignItems="center" gap={3} paddingX={3} paddingY={1}>
-                    <Icon icon={DocumentsIcon} size={1} />
+                  <HStack align="center" gap={3} xstyle={styles.summaryRow}>
+                    <Icon icon={DocumentsIcon} xstyle={styles.icon} />
                     <VStack gap={2}>
-                      <Text truncate={1} size={1} as="div" trim={true}>
+                      <Text as="div" hasCapsize maxLines={1} type="supporting">
                         {t('document-group.delete.cdr-summary.title', {
                           count: normalizedDatasetNames.length,
                           documentCount: t('document-group.delete.cdr-summary.document-count', {
@@ -302,46 +389,38 @@ const References: ComponentType<ReferencesProps> = ({
                           }),
                         })}
                       </Text>
-                      <Text
-                        title={datasetSubtitle}
-                        truncate={1}
-                        size={1}
-                        muted
-                        as="div"
-                        trim={true}
-                      >
+                      <Text as="div" color="secondary" hasCapsize maxLines={1} type="supporting">
                         {datasetSubtitle}
                       </Text>
                     </VStack>
-                    <ChevronWrapper>
-                      <Icon icon={ChevronDownIcon} size={1} muted />
-                    </ChevronWrapper>
-                  </Flex>
-                </Card>
-              </CrossDatasetReferencesSummary>
-              <Box overflow="auto" paddingTop={2}>
-                <Table>
+                    <div {...stylex.props(styles.chevronWrapper)}>
+                      <Icon icon={ChevronDownIcon} xstyle={[styles.icon, styles.mutedIcon]} />
+                    </div>
+                  </HStack>
+                </StudioCard>
+              </summary>
+              <div {...stylex.props(styles.tableWrapper)}>
+                <table {...stylex.props(styles.table)}>
                   <thead>
                     <tr>
-                      <th>
+                      <th {...stylex.props(styles.th)}>
                         <Text
-                          muted
-                          size={1}
-                          style={{minWidth: '5rem'}}
-                          weight="medium"
                           as="div"
-                          trim={true}
+                          color="secondary"
+                          hasCapsize
+                          type="label"
+                          xstyle={styles.projectIdLabel}
                         >
                           {t('document-group.delete.cdr-table.project-id.label')}
                         </Text>
                       </th>
-                      <th>
-                        <Text muted size={1} weight="medium" as="div" trim={true}>
+                      <th {...stylex.props(styles.th)}>
+                        <Text as="div" color="secondary" hasCapsize type="label">
                           {t('document-group.delete.cdr-table.dataset.label')}
                         </Text>
                       </th>
-                      <th>
-                        <Text muted size={1} weight="medium" as="div" trim={true}>
+                      <th {...stylex.props(styles.th, styles.alignEnd)}>
+                        <Text as="div" color="secondary" hasCapsize type="label">
                           {t('document-group.delete.cdr-table.document-id.label')}
                         </Text>
                       </th>
@@ -354,19 +433,30 @@ const References: ComponentType<ReferencesProps> = ({
                       })
                       .map(({projectId, datasetName, documentId: referenceId}, index) => (
                         <tr key={`${documentId}-${index}`}>
-                          <td>
-                            <Text size={1} as="div" trim={true}>
+                          <td {...stylex.props(styles.td)}>
+                            <Text as="div" hasCapsize type="supporting">
                               {projectId}
                             </Text>
                           </td>
-                          <td>
-                            <Text size={1} as="div" trim={true}>
+                          <td {...stylex.props(styles.td)}>
+                            <Text as="div" hasCapsize type="supporting">
                               {datasetName || 'unavailable'}
                             </Text>
                           </td>
-                          <td>
-                            <DocumentIdFlex alignItems="center" gap={2} justifyContent="flex-end">
-                              <Text truncate={1} size={1} as="div" trim={true}>
+                          <td {...stylex.props(styles.td, styles.alignEnd)}>
+                            <HStack
+                              align="center"
+                              gap={2}
+                              justify="end"
+                              xstyle={styles.documentIdRow}
+                            >
+                              <Text
+                                as="div"
+                                hasCapsize
+                                hasTruncateTooltip={false}
+                                maxLines={1}
+                                type="supporting"
+                              >
                                 {referenceId || 'unavailable'}
                               </Text>
                               {referenceId && (
@@ -390,18 +480,18 @@ const References: ComponentType<ReferencesProps> = ({
                                   }}
                                 />
                               )}
-                            </DocumentIdFlex>
+                            </HStack>
                           </td>
                         </tr>
                       ))}
                   </tbody>
-                </Table>
+                </table>
                 <OtherReferenceCount {...crossDatasetReferences} />
-              </Box>
-            </CrossDatasetReferencesDetails>
+              </div>
+            </details>
           )}
-        </Flex>
-      </Card>
+        </VStack>
+      </StudioCard>
     </>
   )
 }

@@ -1,6 +1,5 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Box} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {
@@ -75,9 +74,9 @@ const meta = {
   decorators: [
     (Story) => (
       <TestWrapper schemaTypes={[]}>
-        <Box style={{width: 360}}>
+        <div style={{width: 360}}>
           <Story />
-        </Box>
+        </div>
       </TestWrapper>
     ),
   ],

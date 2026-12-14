@@ -1,5 +1,4 @@
 import {configure} from '@chromatic-com/vitest'
-import {Card} from '@sanity/ui'
 import {of} from 'rxjs'
 import {afterAll, describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -8,6 +7,7 @@ import {type ActorRefFromLogic, createActor, fromObservable, setup} from 'xstate
 
 import {expectStable} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {type ReleasesReducerState} from '../../../../releases/store/reducer'
 import {type VersionInfoDocumentStub} from '../../../../releases/store/types'
 import {ColorSchemeProvider} from '../../../../studio/colorScheme'
@@ -107,7 +107,7 @@ function Harness({scheme}: {scheme: 'light' | 'dark'}) {
     <TestWrapper schemaTypes={[]}>
       <ColorSchemeProvider scheme={scheme}>
         {/* The inventory panel the inset card sits on */}
-        <Card padding={3}>
+        <StudioCard padding={3}>
           <div style={{width: 360}}>
             <CreateVariant
               variantCreationRef={createVariantCreationRef()}
@@ -115,7 +115,7 @@ function Harness({scheme}: {scheme: 'light' | 'dark'}) {
               documentTitle="Summer sale"
             />
           </div>
-        </Card>
+        </StudioCard>
       </ColorSchemeProvider>
     </TestWrapper>
   )

@@ -1,6 +1,5 @@
 import {configure} from '@chromatic-com/vitest'
 import {type ReleaseDocument} from '@sanity/client'
-import {Card} from '@sanity/ui'
 import {of} from 'rxjs'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -9,6 +8,7 @@ import {type ActorRefFromLogic, createActor, fromObservable, setup} from 'xstate
 
 import {visibleTooltips} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {activeASAPRelease} from '../../../../releases/__fixtures__/release.fixture'
 import {type ReleasesReducerState} from '../../../../releases/store/reducer'
 import {type VersionInfoDocumentStub} from '../../../../releases/store/types'
@@ -105,12 +105,12 @@ function createVariantCreationRef() {
 function Harness({creationRef = createVariantCreationRef()}: {creationRef?: CreationRef}) {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={3}>
+      <StudioCard padding={3}>
         {/* Room left of the form for the tooltips, as the document pane gives it in the studio */}
         <div style={{width: 360, marginLeft: 320}}>
           <CreateVariant variantCreationRef={creationRef} sets={SETS} documentTitle="Summer sale" />
         </div>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

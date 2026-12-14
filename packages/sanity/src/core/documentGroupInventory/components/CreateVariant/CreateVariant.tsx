@@ -1,12 +1,14 @@
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type ReleaseDocument} from '@sanity/client'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useSelector} from '@xstate/react'
 import {type ComponentType, type ReactNode, useCallback, useEffect, useId, useRef} from 'react'
 import {CreateVariantInfoTooltipContext} from 'sanity/_singletons'
-import {Box, Text} from 'ui5'
 import {type ActorRefFromLogic} from 'xstate'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {StudioCard} from '../../../astryx'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../../i18n/localeNamespaces'
 import {Translate} from '../../../i18n/Translate'
@@ -18,7 +20,6 @@ import {
   type VariantCreationBundle,
   type variantCreationMachine,
 } from '../../machines/variantCreationMachine'
-import {createVariantActions, createVariantCard, createVariantStack} from './CreateVariant.css'
 import {
   type CreateVariantBundleOption,
   getAvailableBundles,
@@ -28,6 +29,29 @@ import {getVariantBaseVersion} from './getVariantBaseVersion'
 import {SelectBaseVersion} from './SelectBaseVersion'
 import {SelectBundle} from './SelectBundle'
 import {SelectVariantDefinition} from './SelectVariantDefinition'
+
+const styles = stylex.create({
+  outer: {
+    flexShrink: 0,
+    padding: primitives['--sanity-space-2'],
+  },
+  card: {
+    minWidth: 0,
+  },
+  // The header, the three fields and the actions, one step of the spacing scale apart. The header,
+  // the field titles and the selects' borders share one left edge.
+  stack: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: primitives['--sanity-space-4'],
+  },
+  // Cancel and Create variant, at the right
+  actions: {
+    display: 'flex',
+    justifyContent: 'flex-end',
+    gap: primitives['--sanity-space-2'],
+  },
+})
 
 interface Props {
   variantCreationRef: ActorRefFromLogic<typeof variantCreationMachine>
@@ -257,19 +281,19 @@ export const CreateVariant: ComponentType<Props> = ({
   }
 
   return (
-    <Box flexShrink={0} padding={2}>
-      <Card
+    <div {...stylex.props(styles.outer)}>
+      <StudioCard
         border
-        className={createVariantCard}
         data-testid="create-variant-form"
         padding={4}
         radius={3}
         ref={cardRef}
         tone="transparent"
+        xstyle={styles.card}
       >
         <CreateVariantInfoTooltipContext value={setInfoTooltipShown}>
-          <div className={createVariantStack}>
-            <Text data-testid="create-variant-header" size={1} weight="medium" as="h2">
+          <div {...stylex.props(styles.stack)}>
+            <Text as="h2" data-testid="create-variant-header" hasCapsize type="label">
               <Translate
                 t={t}
                 i18nKey="document-group.create-variant.description"
@@ -304,7 +328,7 @@ export const CreateVariant: ComponentType<Props> = ({
               }
               disabled={isVariantCreationPending}
             />
-            <div className={createVariantActions}>
+            <div {...stylex.props(styles.actions)}>
               <Button
                 data-testid="create-variant-cancel"
                 mode="bleed"
@@ -322,8 +346,8 @@ export const CreateVariant: ComponentType<Props> = ({
             </div>
           </div>
         </CreateVariantInfoTooltipContext>
-      </Card>
-    </Box>
+      </StudioCard>
+    </div>
   )
 }
 
