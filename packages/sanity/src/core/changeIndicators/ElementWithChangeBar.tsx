@@ -1,8 +1,8 @@
-import {useLayer} from '@sanity/ui'
 import {type ReactNode, use, useMemo} from 'react'
 import {ReviewChangesContext} from 'sanity/_singletons'
 
 import {Tooltip} from '../../ui-components/tooltip/Tooltip'
+import {useLayer} from '../../ui-kit'
 import {useTranslation} from '../i18n/hooks/useTranslation'
 import {
   ChangeBar,

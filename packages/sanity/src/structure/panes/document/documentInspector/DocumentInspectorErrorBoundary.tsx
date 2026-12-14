@@ -1,12 +1,11 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {SyncIcon} from '@sanity/icons/Sync'
-import {Card} from '@sanity/ui'
 import {type ReactNode, useCallback, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box, VStack, Icon} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {ErrorBoundary} from '../../../../ui-components/errorBoundary/ErrorBoundary'
+import {Box, Card, Flex, Icon, Text, VStack} from '../../../../ui-kit'
 import {structureLocaleNamespace} from '../../../i18n'
 import {DocumentInspectorHeader} from './DocumentInspectorHeader'
 

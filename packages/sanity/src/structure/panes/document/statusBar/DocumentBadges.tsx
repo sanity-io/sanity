@@ -1,8 +1,8 @@
-import {Badge, type BadgeTone, Inline} from '@sanity/ui'
 import {memo, useCallback, useDeferredValue} from 'react'
 import {type DocumentBadgeDescription} from 'sanity'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
+import {Badge, type BadgeTone, Inline} from '../../../../ui-kit'
 import {RenderBadgeCollectionState} from '../../../components/RenderBadgeCollectionState'
 import {useDocumentPane} from '../useDocumentPane'
 

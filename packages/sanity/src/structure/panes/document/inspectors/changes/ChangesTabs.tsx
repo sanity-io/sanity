@@ -1,15 +1,14 @@
 import {CloseIcon} from '@sanity/icons/Close'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {Card, TabList, TabPanel} from '@sanity/ui'
 import {useState} from 'react'
 import {type DocumentInspectorProps, type TargetPerspective, usePerspective} from 'sanity'
 import {Translate, useTranslation, type TFunction} from 'sanity/i18n'
-import {Text, Flex, Box, Icon} from 'ui5'
 
 import {isReleaseDocument} from '../../../../../core/releases/store/types'
 import {Button} from '../../../../../ui-components/button/Button'
 import {Tab} from '../../../../../ui-components/tab/Tab'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
+import {Box, Card, Flex, Icon, TabList, TabPanel, Text} from '../../../../../ui-kit'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {

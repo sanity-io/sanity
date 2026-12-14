@@ -1,19 +1,18 @@
 import {JsonInspector} from '@rexxars/react-json-inspector'
 import {type SanityDocument} from '@sanity/types'
-import {Card, TabList, TabPanel} from '@sanity/ui'
 import {useCallback} from 'react'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Code, Flex} from 'ui5'
 
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
 import {Tab} from '../../../../ui-components/tab/Tab'
+import {Card, Code, Flex, TabList, TabPanel} from '../../../../ui-kit'
 import {DocTitle} from '../../../components/DocTitle'
 import {structureLocaleNamespace} from '../../../i18n'
 import {useStructureToolSetting} from '../../../useStructureToolSetting'
 import {useDocumentPane} from '../useDocumentPane'
 import {VIEW_MODE_PARSED, VIEW_MODE_RAW, VIEW_MODES} from './constants'
 import {isDocumentLike, isExpanded, maybeSelectAll, select, toggleExpanded} from './helpers'
-import {JSONInspectorWrapper} from './InspectDialog.styles'
+import {jsonInspectorWrapper} from './InspectDialog.css'
 import {Search} from './Search'
 
 const JSON_INSPECTOR_SEARCH_OPTIONS = {debounceTime: 200}
@@ -113,7 +112,7 @@ export function InspectDialog(props: InspectDialogProps) {
           style={{outline: 'none'}}
         >
           {viewMode === VIEW_MODE_PARSED && (
-            <JSONInspectorWrapper>
+            <div className={jsonInspectorWrapper}>
               <JsonInspector
                 data={value}
                 isExpanded={isExpanded}
@@ -122,7 +121,7 @@ export function InspectDialog(props: InspectDialogProps) {
                 searchOptions={JSON_INSPECTOR_SEARCH_OPTIONS}
                 filterOptions={{ignoreCase: true}}
               />
-            </JSONInspectorWrapper>
+            </div>
           )}
 
           {viewMode === VIEW_MODE_RAW && (
