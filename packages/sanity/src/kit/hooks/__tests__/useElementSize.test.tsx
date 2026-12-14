@@ -26,11 +26,15 @@ class FakeResizeObserver {
 function resize(element: Element, width: number, height: number) {
   const observer = FakeResizeObserver.instances.find((candidate) => candidate.observed.has(element))
   if (!observer) throw new Error('Nobody observes this element')
-  const entry = {
+  const borderBox: ResizeObserverSize = {inlineSize: width, blockSize: height}
+  const contentBox: ResizeObserverSize = {inlineSize: width - 4, blockSize: height - 4}
+  const entry: ResizeObserverEntry = {
     target: element,
-    contentRect: {x: 2, y: 3, width: width - 4, height: height - 4},
-    borderBoxSize: [{inlineSize: width, blockSize: height}],
-  } as unknown as ResizeObserverEntry
+    contentRect: new DOMRectReadOnly(2, 3, width - 4, height - 4),
+    borderBoxSize: [borderBox],
+    contentBoxSize: [contentBox],
+    devicePixelContentBoxSize: [contentBox],
+  }
   act(() => observer.callback([entry]))
 }
 
