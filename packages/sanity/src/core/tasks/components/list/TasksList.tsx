@@ -1,9 +1,12 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {VStack} from '@astryxdesign/core/VStack'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {MenuDivider} from '@sanity/ui/menu'
-import {Fragment, useMemo} from 'react'
-import {styled} from 'styled-components'
-import {Text, Flex, Box, Icon} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
+import {Fragment, useMemo, useState} from 'react'
 
+import {MenuDivider} from '../../../../ui-components/menu/MenuDivider'
+import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {TASK_STATUS} from '../../constants/TaskStatus'
 import {type TaskDocument, type TaskStatus} from '../../types'
 import {EmptyStatusListState, EmptyTasksListState} from './EmptyStates'
@@ -16,21 +19,32 @@ const getLabelForStatus = (status: string) => {
   return statusConfig?.title
 }
 
-const DetailsFlex = styled(Flex)`
-  [data-ui='summary-icon'] {
-    transition: transform 0.2s;
-    transform: rotate(-90deg);
-  }
-  &[open] [data-ui='summary-icon'] {
-    transform: rotate(0);
-  }
-  > summary::-webkit-details-marker {
-    display: none;
-  }
-`
-const SummaryBox = styled(Box)`
-  list-style: none;
-`
+const styles = stylex.create({
+  details: {
+    display: 'flex',
+    flexDirection: 'column',
+  },
+  summary: {
+    '::-webkit-details-marker': {display: 'none'},
+    'listStyle': 'none',
+    'paddingBlock': 4,
+  },
+  icon: {
+    transform: 'rotate(-90deg)',
+    transitionDuration: '0.2s',
+    transitionProperty: 'transform',
+  },
+  iconOpen: {
+    transform: 'rotate(0)',
+  },
+  items: {
+    marginTop: 12,
+  },
+  grow: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+})
 
 interface TaskListProps {
   status: TaskStatus
@@ -41,24 +55,30 @@ interface TaskListProps {
 function TaskList(props: TaskListProps) {
   const {status, tasks, onTaskSelect} = props
 
-  return (
-    <DetailsFlex forwardedAs="details" flexDirection="column" open={status === 'open'}>
-      <SummaryBox forwardedAs="summary" paddingY={1}>
-        <Flex alignItems="center" gap={1} paddingY={1}>
-          <Text size={1} weight="medium" muted as="div" trim={true}>
-            {getLabelForStatus(status)}
-          </Text>
-          <Icon
-            icon={ChevronDownIcon}
-            muted
-            size={1}
-            data-ui="summary-icon"
-            style={{margin: '-0.375rem'}}
-          />
-        </Flex>
-      </SummaryBox>
+  const [isOpen, setIsOpen] = useState(status === 'open')
 
-      <Flex gap={4} marginTop={3} paddingBottom={5} flexDirection="column">
+  return (
+    <details
+      {...stylex.props(styles.details)}
+      onToggle={(event) => setIsOpen(event.currentTarget.open)}
+      open={status === 'open'}
+    >
+      <summary {...stylex.props(styles.summary)}>
+        <HStack align="center" gap={1} paddingBlock={1}>
+          <TextWithTone tone="neutral" muted size={1} weight="medium">
+            {getLabelForStatus(status)}
+          </TextWithTone>
+          <Icon
+            color="secondary"
+            data-ui="summary-icon"
+            icon={ChevronDownIcon}
+            size="sm"
+            xstyle={[styles.icon, isOpen && styles.iconOpen]}
+          />
+        </HStack>
+      </summary>
+
+      <VStack gap={5} paddingBlockEnd={8} xstyle={styles.items}>
         {tasks?.length > 0 ? (
           tasks.map((task, index) => {
             const showDivider = index < tasks.length - 1
@@ -82,8 +102,8 @@ function TaskList(props: TaskListProps) {
         ) : (
           <EmptyStatusListState status={status} />
         )}
-      </Flex>
-    </DetailsFlex>
+      </VStack>
+    </details>
   )
 }
 
@@ -114,7 +134,7 @@ export function TasksList(props: TasksListProps) {
   const hasClosedTasks = tasksByStatus.closed?.length > 0
 
   return (
-    <Flex gap={4} flexBasis="0%" flexGrow={1} flexDirection="column">
+    <VStack gap={5} xstyle={styles.grow}>
       {!hasOpenTasks && !hasClosedTasks ? (
         <EmptyTasksListState />
       ) : (
@@ -124,6 +144,6 @@ export function TasksList(props: TasksListProps) {
           <TaskList status="closed" tasks={tasksByStatus.closed} onTaskSelect={onTaskSelect} />
         </>
       )}
-    </Flex>
+    </VStack>
   )
 }
