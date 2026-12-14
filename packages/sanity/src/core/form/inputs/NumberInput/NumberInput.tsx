@@ -1,8 +1,8 @@
-import {TextInput} from '@sanity/ui'
 import {useEffect, useImperativeHandle, useRef} from 'react'
 
 import {type NumberInputProps} from '../../types/inputProps'
 import {getValidationRule} from '../../utils/getValidationRule'
+import {NativeTextField} from '../common/nativeControls'
 
 function getScrollableParent(node: EventTarget) {
   if (!node || !(node instanceof Element)) return null
@@ -81,7 +81,7 @@ export function NumberInput(props: NumberInputProps) {
   }, [inputElementRef])
 
   return (
-    <TextInput
+    <NativeTextField
       {...elementProps}
       ref={inputElementRef}
       type="number"

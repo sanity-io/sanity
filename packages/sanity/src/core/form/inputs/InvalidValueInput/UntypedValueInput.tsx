@@ -1,16 +1,36 @@
-import {Card} from '@sanity/ui'
+import {CodeBlock} from '@astryxdesign/core/CodeBlock'
+import {Heading} from '@astryxdesign/core/Heading'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo} from 'react'
-import {Code, Text, Grid, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {StudioCard} from '../../../astryx'
 import {isDev} from '../../../environment'
 import {useSchema} from '../../../hooks/useSchema'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
 import {Alert} from '../../components/Alert'
 import {Details} from '../../components/Details'
+import {ColumnsGrid} from '../../components/layout/ColumnsGrid'
 import {setIfMissing, unset} from '../../patch/patch'
 import {PatchEvent} from '../../patch/PatchEvent'
+
+const styles = stylex.create({
+  codeBlock: {
+    minWidth: 0,
+  },
+  muted: {
+    color: 'var(--card-muted-fg-color)',
+  },
+  jsonTitle: {
+    color: 'var(--card-fg-color)',
+    fontSize: primitives['--sanity-font-text-1-font-size'],
+    lineHeight: primitives['--sanity-font-text-1-line-height'],
+  },
+})
 
 interface UntypedValueInputProps {
   validTypes: string[]
@@ -96,18 +116,39 @@ export function UntypedValueInput({validTypes, value, onChange}: UntypedValueInp
     >
       <Details open={isDev} title={t('inputs.untyped-value.details.title')} tone="caution">
         <VStack gap={3}>
-          <Text as="p" muted size={1} trim={true} tone="caution">
+          <Text
+            as="p"
+            type="supporting"
+            color="inherit"
+            display="block"
+            hasCapsize
+            xstyle={styles.muted}
+          >
             <Translate t={t} i18nKey="inputs.untyped-value.description" />
           </Text>
 
           {isSingleValidType && !isHoistedType && (
-            <Text as="p" muted size={1} trim={true} tone="caution">
+            <Text
+              as="p"
+              type="supporting"
+              color="inherit"
+              display="block"
+              hasCapsize
+              xstyle={styles.muted}
+            >
               <Translate t={t} i18nKey="inputs.untyped-value.details.description" />
             </Text>
           )}
 
           {!isSingleValidType && (
-            <Text as="p" muted size={1} trim={true} tone="caution">
+            <Text
+              as="p"
+              type="supporting"
+              color="inherit"
+              display="block"
+              hasCapsize
+              xstyle={styles.muted}
+            >
               {t('inputs.untyped-value.details.multi-type-description')}
             </Text>
           )}
@@ -115,39 +156,43 @@ export function UntypedValueInput({validTypes, value, onChange}: UntypedValueInp
           {!isSingleValidType && (
             <VStack as="ul" gap={2}>
               {validTypes.map((validType) => (
-                <Text key={validType} as="li" muted size={1} trim={true} tone="caution">
-                  <code>{validType}</code>
-                </Text>
+                <li key={validType}>
+                  <Text
+                    type="supporting"
+                    color="inherit"
+                    display="block"
+                    hasCapsize
+                    xstyle={styles.muted}
+                  >
+                    <code>{validType}</code>
+                  </Text>
+                </li>
               ))}
             </VStack>
           )}
 
           <VStack gap={2}>
-            <Text as="h4" weight="medium" size={1} trim={true} tone="caution">
+            <Heading level={4} weight="medium" color="inherit" hasCapsize xstyle={styles.jsonTitle}>
               {t('inputs.untyped-value.details.json-dump-prefix')}
-            </Text>
+            </Heading>
 
-            <Card border overflow="auto" padding={2} radius={2} tone="inherit">
-              <Code language="json" trim>
-                {JSON.stringify(value, null, 2)}
-              </Code>
-            </Card>
+            <CodeBlock
+              code={JSON.stringify(value, null, 2)}
+              language="json"
+              hasCopyButton={false}
+              hasLanguageLabel={false}
+              xstyle={styles.codeBlock}
+              width="100%"
+            />
           </VStack>
 
-          <Grid
-            gridTemplateColumns={[
-              'repeat(1, minmax(0, 1fr))',
-              'repeat(2, minmax(0, 1fr))',
-              'repeat(2, minmax(0, 1fr))',
-            ]}
-            gap={1}
-          >
+          <ColumnsGrid columns={[1, 2, 2]} gap={1}>
             {isSingleValidType && (
               <SetMissingTypeButton onChange={onChange} targetType={validTypes[0]} value={value} />
             )}
 
             <UnsetItemButton onChange={onChange} validTypes={validTypes} value={value} />
-          </Grid>
+          </ColumnsGrid>
         </VStack>
       </Details>
     </Alert>

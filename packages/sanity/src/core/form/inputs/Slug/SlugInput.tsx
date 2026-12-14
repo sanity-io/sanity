@@ -1,3 +1,5 @@
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {
   type Path,
   type SanityDocument,
@@ -7,12 +9,12 @@ import {
   type SlugSourceFn,
   type SlugValue,
 } from '@sanity/types'
-import {Card, TextInput} from '@sanity/ui'
 import * as PathUtils from '@sanity/util/paths'
+import * as stylex from '@stylexjs/stylex'
 import {type FormEvent, useCallback, useImperativeHandle, useMemo, useRef} from 'react'
-import {Box, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {StudioCard} from '../../../astryx'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useGetFormValue} from '../../contexts/GetFormValue'
 import {useDidUpdate} from '../../hooks/useDidUpdate'
@@ -20,9 +22,22 @@ import {set, setIfMissing, unset} from '../../patch/patch'
 import {PatchEvent} from '../../patch/PatchEvent'
 import {type ObjectInputProps} from '../../types/inputProps'
 import {stripStegaFromPasteEvent} from '../../utils/stegaPaste'
+import {NativeTextField} from '../common/nativeControls'
 import {slugify} from './utils/slugify'
 import {useAsync} from './utils/useAsync'
 import {type SlugContext, useSlugContext} from './utils/useSlugContext'
+
+const styles = stylex.create({
+  row: {
+    display: 'flex',
+    gap: primitives['--sanity-space-1'],
+  },
+  grow: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+})
 
 /**
  *
@@ -146,9 +161,9 @@ export function SlugInput(props: SlugInputProps) {
 
   return (
     <VStack gap={3}>
-      <Flex gap={1}>
-        <Box flexBasis="0%" flexGrow={1}>
-          <TextInput
+      <div {...stylex.props(styles.row)}>
+        <div {...stylex.props(styles.grow)}>
+          <NativeTextField
             customValidity={errors.length > 0 ? errors[0].message : ''}
             disabled={isUpdating}
             onChange={handleChange}
@@ -158,7 +173,7 @@ export function SlugInput(props: SlugInputProps) {
             {...elementProps}
             ref={inputRef}
           />
-        </Box>
+        </div>
         {sourceField && (
           <Button
             mode="ghost"
@@ -173,12 +188,12 @@ export function SlugInput(props: SlugInputProps) {
             }
           />
         )}
-      </Flex>
+      </div>
 
       {generateState?.status === 'error' && (
-        <Card padding={2} tone="critical">
+        <StudioCard padding={2} tone="critical">
           {generateState.error.message}
-        </Card>
+        </StudioCard>
       )}
     </VStack>
   )

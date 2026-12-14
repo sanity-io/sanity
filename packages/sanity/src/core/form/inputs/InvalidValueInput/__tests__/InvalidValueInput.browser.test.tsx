@@ -1,15 +1,21 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {defineField, defineType} from '@sanity/types'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import noop from 'lodash-es/noop.js'
-import {Text, VStack} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {InvalidValueInput} from '../InvalidValueInput'
 import {UntypedValueInput} from '../UntypedValueInput'
+
+const styles = stylex.create({
+  card: {maxWidth: '560px'},
+})
 
 const SCHEMA = [
   defineType({
@@ -23,10 +29,10 @@ const SCHEMA = [
 function InvalidValueInputHarness() {
   return (
     <TestWrapper schemaTypes={SCHEMA}>
-      <Card padding={4} style={{maxWidth: 560}}>
-        <VStack gap={5}>
+      <StudioCard padding={4} xstyle={styles.card}>
+        <VStack gap={8}>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text type="label" color="secondary" display="block" hasCapsize>
               invalid primitive value
             </Text>
             <InvalidValueInput
@@ -37,7 +43,7 @@ function InvalidValueInputHarness() {
             />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text type="label" color="secondary" display="block" hasCapsize>
               object without a type
             </Text>
             <UntypedValueInput
@@ -47,7 +53,7 @@ function InvalidValueInputHarness() {
             />
           </VStack>
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

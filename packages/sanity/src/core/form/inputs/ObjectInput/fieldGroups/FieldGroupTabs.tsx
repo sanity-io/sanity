@@ -1,12 +1,14 @@
+import {TabList} from '@astryxdesign/core/TabList'
 import {type FormNodeValidation, type Path} from '@sanity/types'
-import {ElementQuery, Select, TabList} from '@sanity/ui'
-import {type ChangeEvent, memo, useCallback} from 'react'
-import {styled} from 'styled-components'
+import * as stylex from '@stylexjs/stylex'
+import {type ChangeEvent, memo, useCallback, useState} from 'react'
 
+import {MEDIA_BREAKPOINTS, useElementSize} from '../../../../astryx'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {StatusIcon} from '../../../components/formField/ValidationStatusIcon'
 import {type FormFieldGroup} from '../../../store/types/fieldGroup'
 import {useChildValidation} from '../../../studio/contexts/Validation'
+import {NativeSelect} from '../../common/nativeControls'
 import {getFieldGroupValidationLevel} from './getFieldGroupValidationLevel'
 import {GroupOption, GroupTab} from './GroupTab'
 
@@ -19,24 +21,15 @@ interface FieldGroupTabsProps {
   path: Path
 }
 
-const Root = styled(ElementQuery)`
-  /* Hide on small screens */
-  &[data-eq-max~='0'] [data-ui='TabList'] {
-    display: none;
-  }
+const styles = stylex.create({
+  hidden: {
+    display: 'none',
+  },
+})
 
-  /* Hide on medium to large screens */
-  [data-ui='Select'] {
-    display: none;
-  }
+const noop = () => undefined
 
-  /* Show on small screens */
-  &[data-eq-max~='0'] [data-ui='Select'] {
-    display: block;
-  }
-`
-
-/* For medium to large screens, use TabList and Tab from Sanity UI  */
+/* For medium to large screens, use a tab list */
 const GroupTabs = ({
   inputId,
   groups,
@@ -50,7 +43,11 @@ const GroupTabs = ({
 }) => {
   const {t} = useTranslation()
   return (
-    <TabList gap={2} data-testid="field-group-tabs">
+    <TabList
+      data-testid="field-group-tabs"
+      onChange={noop}
+      value={`${groups.find((group) => group.selected)?.name}-tab`}
+    >
       {groups.map((group) => {
         const title = group.i18n?.title
           ? t(group.i18n.title.key, {ns: group.i18n.title.ns})
@@ -82,7 +79,7 @@ const GroupTabs = ({
   )
 }
 
-/* For small screens, use Select from Sanity UI  */
+/* For small screens, use a select */
 const GroupSelect = ({
   disabled,
   groups,
@@ -105,13 +102,11 @@ const GroupSelect = ({
   const {t} = useTranslation()
 
   return (
-    <Select
+    <NativeSelect
       aria-label={t('inputs.object.field-group-tabs.aria-label')}
       autoFocus={shouldAutoFocus}
       data-testid="field-group-select"
       disabled={disabled}
-      fontSize={2}
-      muted
       onChange={handleSelect}
       value={groups.find((g) => g.selected)?.name}
     >
@@ -136,7 +131,7 @@ const GroupSelect = ({
           />
         )
       })}
-    </Select>
+    </NativeSelect>
   )
 }
 
@@ -152,11 +147,24 @@ export const FieldGroupTabs = memo(function FieldGroupTabs({
     [onClick],
   )
   const validation = useChildValidation(props.path, true)
+  const [rootElement, setRootElement] = useState<HTMLDivElement | null>(null)
+  const size = useElementSize(rootElement)
+  // Tabs from the first breakpoint up, a select below it
+  const isSmall = size !== null && size.border.width < MEDIA_BREAKPOINTS[0]
 
   return (
-    <Root data-testid="field-group-root">
-      <GroupTabs {...props} disabled={disabled} onClick={handleClick} validation={validation} />
-      <GroupSelect {...props} disabled={disabled} onSelect={handleClick} validation={validation} />
-    </Root>
+    <div data-testid="field-group-root" ref={setRootElement}>
+      <div {...stylex.props(isSmall && styles.hidden)}>
+        <GroupTabs {...props} disabled={disabled} onClick={handleClick} validation={validation} />
+      </div>
+      <div {...stylex.props(!isSmall && styles.hidden)}>
+        <GroupSelect
+          {...props}
+          disabled={disabled}
+          onSelect={handleClick}
+          validation={validation}
+        />
+      </div>
+    </div>
   )
 })

@@ -16,6 +16,9 @@ import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
 
 const styles = stylex.create({
+  codeBlock: {
+    minWidth: 0,
+  },
   popoverCard: {
     margin: primitives['--sanity-space-1'],
     maxWidth: primitives['--sanity-container-1'],
@@ -116,17 +119,15 @@ export function IncompatibleItemType(props: Props) {
               <Text type="label" display="block" hasCapsize>
                 {t('inputs.array.error.json-representation-description')}
               </Text>
-              <StudioCard padding={2} overflow="auto" border>
-                <CodeBlock
-                  code={JSON.stringify(value, null, 2)}
-                  language="json"
-                  size="sm"
-                  container="section"
-                  hasCopyButton={false}
-                  hasLanguageLabel={false}
-                  width="100%"
-                />
-              </StudioCard>
+              <CodeBlock
+                code={JSON.stringify(value, null, 2)}
+                language="json"
+                size="sm"
+                hasCopyButton={false}
+                hasLanguageLabel={false}
+                xstyle={styles.codeBlock}
+                width="100%"
+              />
             </VStack>
           </VStack>
         </StudioCard>

@@ -1,21 +1,7 @@
-import {css, type RuleSet} from 'styled-components'
-
-import {Segment} from './segments'
-
-export function stringDiffContainerStyles(): RuleSet {
-  return css`
-    del${Segment} {
-      opacity: 0.5;
-      text-decoration: line-through;
-
-      &::before {
-        text-decoration: line-through;
-        content: attr(data-text);
-      }
-    }
-
-    ins${Segment} {
-      text-decoration: none;
-    }
-  `
+/**
+ * The deleted and inserted segments style themselves (see `segments.tsx`), so a container has no
+ * styles to add. Kept for the containers that still interpolate it in their own styles.
+ */
+export function stringDiffContainerStyles(): string {
+  return ''
 }

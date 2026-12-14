@@ -9,67 +9,136 @@ import {
 import {defineBehavior, forward, raise} from '@portabletext/editor/behaviors'
 import {BehaviorPlugin, EventListenerPlugin} from '@portabletext/editor/plugins'
 import {OneLinePlugin} from '@portabletext/plugin-one-line'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {stegaClean} from '@sanity/client/stega'
-import {Card, useRootTheme} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type RefObject, useCallback, useEffect, useState} from 'react'
-import {styled} from 'styled-components'
 
+import {StudioCard} from '../../../../astryx'
 import {set, unset} from '../../../patch/patch'
 import {type StringInputProps} from '../../../types/inputProps'
 import {DeletedSegment} from '../../common/diff/string/segments'
-import {stringDiffContainerStyles} from '../../common/diff/string/styles'
 import {UpdateReadOnlyPlugin} from '../../PortableText/PortableTextInput'
 import {useOptimisticDiff} from './diff/useOptimisticDiff'
 import {packageValue} from './packageValue'
-import {
-  responsiveInputPaddingStyle,
-  textInputBaseStyle,
-  textInputFontSizeStyle,
-  type TextInputInputStyleProps,
-  textInputRepresentationStyle,
-  type TextInputRepresentationStyleProps,
-  type TextInputResponsivePaddingStyleProps,
-  textInputRootStyle,
-} from './styles'
 import {unpackageValue} from './unpackageValue'
 
-const INVALID_CLASS_NAME = 'invalid'
-const FONT_SIZE = [2]
-const PADDING = [3]
-const RADIUS = [2]
-const SPACE = [3]
+const FOCUS_RING = `var(--card-focus-ring-color, ${semantic['--sanity-color-focus-ring']})`
 
-const StyledRoot = styled.div`
-  flex: 1;
-  min-width: 0;
-  display: block;
-  position: relative;
-`
+const SHADOW_0: string = `inset 0 0 0 1px ${semantic['--sanity-color-input-default-enabled-border']}`
+const SHADOW_1: string = `inset 0 0 0 1px ${semantic['--sanity-color-input-default-hovered-border']}`
+const SHADOW_2: string = `inset 0 0 0 ${semantic['--sanity-focus-ring-width']} ${FOCUS_RING}, inset 0 0 0 1px ${semantic['--sanity-color-input-default-enabled-border']}`
+const SHADOW_3: string = `inset 0 0 0 1px ${semantic['--sanity-color-input-invalid-enabled-border']}`
+const SHADOW_4: string = `inset 0 0 0 1px ${semantic['--sanity-color-input-invalid-hovered-border']}`
 
-const StyledInput = styled(PortableTextEditable)<
-  TextInputInputStyleProps & TextInputResponsivePaddingStyleProps
->`
-  ${textInputRootStyle}
-  ${textInputBaseStyle}
-  ${responsiveInputPaddingStyle}
-  ${textInputFontSizeStyle}
-  ${stringDiffContainerStyles}
-
-  /* A text value's line breaks show as lines, and long lines wrap */
-  &[data-multiline] {
-    align-items: flex-start;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
-`
-
-const StyledEditorRepresentation = styled(Card)<TextInputRepresentationStyleProps>(
-  textInputRepresentationStyle,
-)
-
-const StyledPlaceholder = styled.span<TextInputResponsivePaddingStyleProps>`
-  ${responsiveInputPaddingStyle}
-`
+const styles = stylex.create({
+  root: {
+    display: 'block',
+    flex: 1,
+    minWidth: 0,
+    position: 'relative',
+  },
+  // Based on the styling of a native text input: the editable carries the text, the representation
+  // behind it draws the background and the border, and reads the state of the editable through its
+  // marker.
+  input: {
+    alignItems: 'center',
+    appearance: 'none',
+    background: 'none',
+    borderRadius: 0,
+    borderWidth: 0,
+    boxSizing: 'border-box',
+    display: 'flex',
+    fontFamily: 'inherit',
+    fontSize: primitives['--sanity-font-text-2-font-size'],
+    fontWeight: 400,
+    lineHeight: `calc(${primitives['--sanity-font-text-2-line-height']} / ${primitives['--sanity-font-text-2-font-size']})`,
+    margin: 0,
+    outline: 'none',
+    paddingBottom: `calc(${primitives['--sanity-space-3']} - ${primitives['--sanity-font-text-2-descender']})`,
+    paddingLeft: primitives['--sanity-space-3'],
+    paddingRight: primitives['--sanity-space-3'],
+    paddingTop: `calc(${primitives['--sanity-space-3']} - ${primitives['--sanity-font-text-2-ascender']})`,
+    position: 'relative',
+    width: '100%',
+    zIndex: 1,
+  },
+  inputEnabled: {
+    '--input-fg-color': semantic['--sanity-color-input-default-enabled-fg'],
+    'color': 'var(--input-fg-color)',
+  },
+  inputInvalid: {
+    '--input-fg-color': semantic['--sanity-color-input-invalid-enabled-fg'],
+    'color': 'var(--input-fg-color)',
+  },
+  inputReadOnly: {
+    '--input-fg-color': semantic['--sanity-color-input-default-read-only-fg'],
+    'color': 'var(--input-fg-color)',
+  },
+  inputReadOnlyInvalid: {
+    '--input-fg-color': semantic['--sanity-color-input-invalid-read-only-fg'],
+    'color': 'var(--input-fg-color)',
+  },
+  // A text value's line breaks show as lines, and long lines wrap
+  multiline: {
+    alignItems: 'flex-start',
+    overflowWrap: 'anywhere',
+    whiteSpace: 'pre-wrap',
+  },
+  placeholder: {
+    paddingBottom: `calc(${primitives['--sanity-space-3']} - ${primitives['--sanity-font-text-2-descender']})`,
+    paddingLeft: primitives['--sanity-space-3'],
+    paddingRight: primitives['--sanity-space-3'],
+    paddingTop: `calc(${primitives['--sanity-space-3']} - ${primitives['--sanity-font-text-2-ascender']})`,
+  },
+  representation: {
+    borderRadius: primitives['--sanity-radius-2'],
+    bottom: 0,
+    display: 'block',
+    left: 0,
+    pointerEvents: 'none',
+    position: 'absolute',
+    right: 0,
+    top: 0,
+    zIndex: 0,
+  },
+  representationEnabled: {
+    backgroundColor: {
+      default: semantic['--sanity-color-input-default-enabled-bg'],
+      [stylex.when.siblingBefore(':hover')]: semantic['--sanity-color-input-default-hovered-bg'],
+    },
+    boxShadow: {
+      default: SHADOW_0,
+      [stylex.when.siblingBefore(':hover')]: SHADOW_1,
+      [stylex.when.siblingBefore(':focus')]: SHADOW_2,
+    },
+  },
+  representationInvalid: {
+    backgroundColor: {
+      default: semantic['--sanity-color-input-invalid-enabled-bg'],
+      [stylex.when.siblingBefore(':hover')]: semantic['--sanity-color-input-invalid-hovered-bg'],
+    },
+    boxShadow: {
+      default: SHADOW_3,
+      [stylex.when.siblingBefore(':hover')]: SHADOW_4,
+      [stylex.when.siblingBefore(':focus')]: SHADOW_2,
+    },
+  },
+  representationReadOnly: {
+    backgroundColor: semantic['--sanity-color-input-default-read-only-bg'],
+    boxShadow: {
+      default: SHADOW_0,
+      [stylex.when.siblingBefore(':focus')]: SHADOW_2,
+    },
+  },
+  representationReadOnlyInvalid: {
+    backgroundColor: semantic['--sanity-color-input-invalid-read-only-bg'],
+    boxShadow: {
+      default: SHADOW_3,
+      [stylex.when.siblingBefore(':focus')]: SHADOW_2,
+    },
+  },
+})
 
 /**
  * This string input implementation is powered by the Portable Text Editor. It's used when inline
@@ -162,7 +231,8 @@ export function PortableTextStringInput(props: StringInputProps & {multiline: bo
     schemaDefinition: defineSchema({}),
   }))
 
-  const rootTheme = useRootTheme()
+  const invalid = Boolean(props.validationError)
+  const readOnly = props.readOnly ?? false
 
   const diffSegments = diff.type === 'string' ? diff.segments : undefined
 
@@ -177,9 +247,9 @@ export function PortableTextStringInput(props: StringInputProps & {multiline: bo
 
     if (isEntireValuedDeleted && diffSegments) {
       return (
-        <StyledPlaceholder $fontSize={FONT_SIZE} $space={SPACE} $padding={PADDING}>
+        <span {...stylex.props(styles.placeholder)}>
           <DeletedSegment segment={diffSegments[0]} />
-        </StyledPlaceholder>
+        </span>
       )
     }
 
@@ -187,7 +257,7 @@ export function PortableTextStringInput(props: StringInputProps & {multiline: bo
   }, [diff.fromValue, diff.toValue, diffSegments])
 
   return (
-    <StyledRoot>
+    <div {...stylex.props(styles.root)}>
       <EditorProvider initialConfig={initialConfig}>
         {!multiline && <OneLinePlugin />}
         <EventListenerPlugin on={handleEditorEvent} />
@@ -201,31 +271,40 @@ export function PortableTextStringInput(props: StringInputProps & {multiline: bo
               : [plainTextPasteBehaviour, plainTextOneLineBehaviour]
           }
         />
-        <StyledInput
-          className={props.validationError ? INVALID_CLASS_NAME : undefined}
+        <PortableTextEditable
+          {...stylex.props(
+            styles.input,
+            readOnly
+              ? invalid
+                ? styles.inputReadOnlyInvalid
+                : styles.inputReadOnly
+              : invalid
+                ? styles.inputInvalid
+                : styles.inputEnabled,
+            multiline && styles.multiline,
+            stylex.defaultMarker(),
+          )}
           style={style}
           renderPlaceholder={props.displayInlineChanges ? renderPlaceholder : undefined}
           rangeDecorations={props.displayInlineChanges ? rangeDecorations : undefined}
-          $fontSize={FONT_SIZE}
-          $space={SPACE}
-          $padding={PADDING}
-          $scheme={rootTheme.scheme}
-          $tone={rootTheme.tone}
-          data-scheme={rootTheme.scheme}
-          data-tone={rootTheme.tone}
           data-testid="string-input-portable-text"
           data-multiline={multiline || undefined}
         />
       </EditorProvider>
-      <StyledEditorRepresentation
-        radius={RADIUS}
-        $scheme={rootTheme.scheme}
-        $tone={rootTheme.tone}
-        data-scheme={rootTheme.scheme}
-        data-tone={rootTheme.tone}
+      <StudioCard
         data-border
+        xstyle={[
+          styles.representation,
+          readOnly
+            ? invalid
+              ? styles.representationReadOnlyInvalid
+              : styles.representationReadOnly
+            : invalid
+              ? styles.representationInvalid
+              : styles.representationEnabled,
+        ]}
       />
-    </StyledRoot>
+    </div>
   )
 }
 

@@ -31,23 +31,28 @@ const styles = stylex.create({
   radius: (borderRadius: string) => ({borderRadius}),
 })
 
+interface Styleable {
+  className?: string
+  style?: CSSProperties
+}
+
 interface FocusRingProps {
   $border?: boolean
   $radius?: number
 }
 
-export function withFocusRing<Props extends {className?: string; style?: CSSProperties}>(
+export function withFocusRing<Props extends object>(
   Component: ComponentType<Props>,
-) {
+): ComponentType<Props & FocusRingProps> {
   function WithFocusRing(props: Props & FocusRingProps) {
-    const {$border, $radius, ...rest} = props
+    const {$border, $radius, ...rest} = props as Props & FocusRingProps & Styleable
     const sx = stylex.props(
       styles.root,
       $border ? styles.border : styles.noBorder,
       styles.radius(RADIUS_VARS[$radius ?? 1] ?? primitives['--sanity-radius-1']),
     )
 
-    return <Component {...(rest as unknown as Props)} {...mergeStyleXProps(sx, rest)} />
+    return <Component {...({...rest, ...mergeStyleXProps(sx, rest)} as unknown as Props)} />
   }
 
   return WithFocusRing
