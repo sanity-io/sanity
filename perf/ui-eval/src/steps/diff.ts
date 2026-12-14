@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 import {runDiff} from '../diff/run'
+import {selectShots} from '../manifest/load'
 import {captureCorpus} from './shots'
 import {type Step} from './types'
 
@@ -11,6 +12,7 @@ export const diffStep: Step = async (context) => {
     throw new Error('no shots/ in the output folder: run the shots step first')
   const summary: Record<string, unknown> = {}
   const notes: string[] = []
+  const only = new Set(selectShots(context.manifest, context.filter).map((job) => job.id))
 
   if (context.selfDiff) {
     await captureCorpus(context, 'shots-repeat', false)
@@ -18,6 +20,7 @@ export const diffStep: Step = async (context) => {
       current: shots,
       reference: path.join(context.outDir, 'shots-repeat'),
       outDir: path.join(context.outDir, 'diff-self'),
+      only,
     })
     summary.noiseFloor = {
       overall: self.summary.overall,
@@ -41,6 +44,7 @@ export const diffStep: Step = async (context) => {
       current: shots,
       reference,
       outDir: path.join(context.outDir, 'diff'),
+      only,
     })
     summary.reference = context.referenceDir
     summary.overall = result.summary.overall

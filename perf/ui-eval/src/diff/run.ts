@@ -79,14 +79,19 @@ export async function runDiff({
   current,
   reference,
   outDir,
+  only,
 }: {
   current: string
   reference: string
   outDir: string
+  /** Shot ids to compare; others on either side are ignored (a baseline holds every phase). */
+  only?: ReadonlySet<string>
 }): Promise<{summary: DiffSummary; diffs: ShotDiff[]}> {
   const currentRecords = readRecords(current)
   const referenceRecords = readRecords(reference)
-  const ids = [...new Set([...currentRecords.keys(), ...referenceRecords.keys()])].sort()
+  const ids = [...new Set([...currentRecords.keys(), ...referenceRecords.keys()])]
+    .filter((id) => !only || only.has(id))
+    .sort()
   const imagesDir = path.join(outDir, 'images')
   fs.mkdirSync(imagesDir, {recursive: true})
   const diffs: ShotDiff[] = []
