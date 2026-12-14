@@ -17,7 +17,7 @@ import {formatSchemaErrorsToMarkdown} from './formatSchemaErrorsToMarkdown'
 import {reportWarnings} from './reportWarnings'
 import {SchemaProblemGroups} from './SchemaProblemGroups'
 
-interface SchemaErrorsScreenProps {
+export interface SchemaErrorsScreenProps {
   schema: Schema
   /** Which workspace and source the schema belongs to, when the thrower knew it */
   context?: SchemaErrorContext
