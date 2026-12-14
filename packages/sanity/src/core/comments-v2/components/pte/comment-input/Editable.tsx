@@ -43,15 +43,9 @@ const StyledPopover = styled(Popover)(({theme}) => {
   const {space, radius} = theme.sanity
 
   return css`
-    &[data-placement='bottom'] {
-      transform: translateY(${space[1]}px);
-    }
-
-    &[data-placement='top'] {
-      transform: translateY(-${space[1]}px);
-    }
-
     &&[data-ui-popover-frame] {
+      /* The gap from the caret on whichever side the browser places the menu (it can flip) */
+      margin-block: ${space[1]}px;
       border-radius: ${radius[3]}px;
       display: flex;
       flex-direction: column;
