@@ -1,4 +1,4 @@
-import {act, render, screen} from '@testing-library/react'
+import {act, render, screen, waitFor} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {Suspense} from 'react'
 import {preloadObservablePromise} from 'react-rx'
@@ -136,7 +136,10 @@ describe('CommentsStudioLayout', () => {
       await userEvent.click(screen.getByRole('button', {name: 'open upsell'}))
     })
 
-    expect(await screen.findByRole('dialog')).toHaveTextContent('Comments need a bigger plan')
+    // The kit dialog is up before the lazily loaded content has resolved
+    await waitFor(() =>
+      expect(screen.getByRole('dialog')).toHaveTextContent('Comments need a bigger plan'),
+    )
   })
 
   it('never shows the upsell dialog on a plan with comments, whatever asks for it', async () => {
@@ -177,6 +180,9 @@ describe('CommentsStudioLayout', () => {
 
     await settleMode('upsell')
 
-    expect(await screen.findByRole('dialog')).toHaveTextContent('Comments need a bigger plan')
+    // The kit dialog is up before the lazily loaded content has resolved
+    await waitFor(() =>
+      expect(screen.getByRole('dialog')).toHaveTextContent('Comments need a bigger plan'),
+    )
   })
 })

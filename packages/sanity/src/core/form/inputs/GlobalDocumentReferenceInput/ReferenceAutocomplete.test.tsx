@@ -21,13 +21,13 @@
  * `useFormBuilder` mocked with a `focusPath` that matches the `path` passed in props so the
  * component can mount.
  */
-import {PortalProvider} from '@sanity/ui'
 import {type Autocomplete, type AutocompleteProps} from '@sanity/ui/autocomplete'
 import {render, waitFor} from '@testing-library/react'
 import {type ReactNode, type Ref, useLayoutEffect, useRef, useState} from 'react'
 import {describe, expect, test, vi, beforeEach} from 'vitest'
 
 import {type PopoverProps as UIPopoverProps} from '../../../../ui-components/popover/Popover'
+import {PortalProvider} from '../../../../ui-kit'
 import {PortalBoundaryProvider} from '../../../components/portalBoundary/PortalBoundaryProvider'
 import {ReferenceAutocomplete as CrossDatasetReferenceAutocomplete} from '../CrossDatasetReferenceInput/ReferenceAutocomplete'
 import {ReferenceAutocomplete as SameDatasetReferenceAutocomplete} from '../ReferenceInput/ReferenceAutocomplete'
@@ -112,7 +112,7 @@ vi.mock('@sanity/ui/autocomplete', async (importOriginal) => {
 // Mock `useBoundaryElement` so we can drive the hook under test without rendering a real
 // `BoundaryElementProvider` (which would require importing from the mocked module and trips
 // hoisting inside `importOriginal`).
-vi.mock('@sanity/ui', async (importOriginal) => ({
+vi.mock('../../../../ui-kit/layer/BoundaryElementProvider', async (importOriginal) => ({
   ...((await importOriginal()) as Record<string, unknown>),
   useBoundaryElement: () => ({version: 0.0, element: mockBoundaryElement}),
 }))

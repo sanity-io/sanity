@@ -297,7 +297,11 @@ describe('VariantsMenu', () => {
       const user = userEvent.setup()
 
       await renderMenuInMode('upsell')
-      await user.click(screen.getByTestId('new-audience'))
+      // The dialog loads lazily on open, and a render that suspends only resumes inside an awaited act
+      // oxlint-disable-next-line testing-library/no-unnecessary-act -- the dialog suspends on the click
+      await act(async () => {
+        await user.click(screen.getByTestId('new-audience'))
+      })
 
       expect(
         await screen.findByRole('heading', {
