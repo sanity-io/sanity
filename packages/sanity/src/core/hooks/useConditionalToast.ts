@@ -1,5 +1,6 @@
-import {type ToastParams, useToast} from '@sanity/ui/toast'
 import {startTransition, useEffect, useState} from 'react'
+
+import {type ToastParams, useToast} from '../../kit'
 /**
  * Workaround to support conditional toast (e.g. a toast that is visible as long as a condition holds true)
  * @hidden
@@ -28,7 +29,7 @@ export function useConditionalToast(
       return () => {
         toast.push({
           ...params,
-          // Note: @sanity/ui fallbacks to the default duration of 4s in case of falsey values
+          // Note: a zero duration keeps the toast, so this is as short as a toast gets
           duration: 0.01,
         })
       }

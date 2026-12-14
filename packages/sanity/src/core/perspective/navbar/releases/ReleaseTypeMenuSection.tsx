@@ -1,8 +1,7 @@
 import {type ReleaseDocument, type ReleaseType} from '@sanity/client'
-import {Card} from '@sanity/ui'
 import {useCallback} from 'react'
-import {Flex, VStack, Eyebrow} from 'ui5'
 
+import {Card, Eyebrow, Flex, VStack} from '../../../../kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {getReleaseIdFromReleaseDocumentId} from '../../../releases/util/getReleaseIdFromReleaseDocumentId'
 import {type ReleaseId, type ReleasesNavMenuItemPropsGetter} from '../../types'
@@ -68,12 +67,7 @@ export function ReleaseTypeMenuSection({
     >
       {showDivider && <MenuSectionDivider placement="start" />}
       <VStack gap={1}>
-        <ReleasesMenuLabelIndicator
-          $withinRange={labelWithinStack}
-          paddingLeft={2}
-          paddingTop={3}
-          paddingBottom={1}
-        >
+        <ReleasesMenuLabelIndicator withinRange={labelWithinStack} paddingTop={3} paddingBottom={1}>
           <Eyebrow muted size={1} as="div" trim>
             {t(RELEASE_TYPE_LABELS[releaseType])}
           </Eyebrow>

@@ -1,12 +1,12 @@
 import {configure} from '@chromatic-com/vitest'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
-import {Icon} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {expectStable} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Icon} from '../../../../../kit'
 import {ToneIcon} from '../../../../../ui-components/toneIcon/ToneIcon'
 import {VariantMark} from '../../../../variants/components/VariantMark'
 import {renderWithDetailLinkSpace} from '../../PerspectiveDetailLink'

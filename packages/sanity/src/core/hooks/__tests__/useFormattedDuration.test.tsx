@@ -1,7 +1,7 @@
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {renderHook} from '@testing-library/react'
 import {beforeAll, describe, expect, it} from 'vitest'
 
+import {KitRoot} from '../../../kit'
 import {studioDefaultLocaleResources} from '../../i18n/bundles/studio'
 import {LocaleProviderBase} from '../../i18n/components/LocaleProvider'
 import {prepareI18n} from '../../i18n/i18nConfig'
@@ -17,8 +17,7 @@ describe('useFormattedDuration', () => {
   })
 
   const wrapper = ({children}: {children: React.ReactNode}) => (
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    <ThemeProvider theme={studioTheme}>
+    <KitRoot>
       <LocaleProviderBase
         locales={[usEnglishLocale]}
         i18next={i18next}
@@ -27,7 +26,7 @@ describe('useFormattedDuration', () => {
       >
         {children}
       </LocaleProviderBase>
-    </ThemeProvider>
+    </KitRoot>
   )
 
   beforeAll(async () => {

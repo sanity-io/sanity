@@ -1,8 +1,7 @@
 import {type ReleaseDocument} from '@sanity/client'
-import {useToast} from '@sanity/ui/toast'
 import {useEffect, useEffectEvent} from 'react'
-import {Text} from 'ui5'
 
+import {Text, useToast} from '../../kit'
 import {useTranslation} from '../i18n/hooks/useTranslation'
 import {Translate} from '../i18n/Translate'
 import {useArchivedReleases} from '../releases/store/useArchivedReleases'

@@ -2,12 +2,11 @@ import {diffInput, wrap} from '@sanity/diff'
 import {ArrowLeftIcon} from '@sanity/icons/ArrowLeft'
 import {ArrowRightIcon} from '@sanity/icons/ArrowRight'
 import {CloseIcon} from '@sanity/icons/Close'
-import {Card, Skeleton, useLayer} from '@sanity/ui'
 import {fromString} from '@sanity/util/paths'
 import {type RefObject, type ComponentType, Fragment} from 'react'
 import {DocumentChangeContext} from 'sanity/_singletons'
-import {Spinner, Text, Box, Flex, type Space} from 'ui5'
 
+import {Box, Card, Flex, Skeleton, Spinner, Text, useLayer} from '../../../kit'
 import {Button} from '../../../ui-components/button/Button'
 import {type DiffComponent, type DiffComponentOptions} from '../../field/types'
 import {useVersionRelease} from '../../hooks/useVersionRelease'
@@ -90,9 +89,9 @@ export const DivergenceDetail: ComponentType<DivergenceDetailProps> = ({
           border
           radius={3}
           shadow={2}
-          $path={fromString(divergence.path)}
+          path={fromString(divergence.path)}
           contentEditable={false}
-          $layer={layer}
+          layer={layer}
         >
           <Flex justifyContent="space-between" alignItems="center">
             <Box paddingX={sectionPadding} paddingY={sectionPadding}>
@@ -138,7 +137,7 @@ export const DivergenceDetail: ComponentType<DivergenceDetailProps> = ({
               </>
             )}
           </Card>
-          <Box paddingX={sectionPadding} paddingY={(sectionPadding - 1) as Space}>
+          <Box paddingX={sectionPadding} paddingY={sectionPadding - 1}>
             <Flex flexBasis="0%" flexGrow={1} gap={2} justifyContent="space-between">
               <Flex flexBasis="0%" flexGrow={1} gap={3} alignItems="center">
                 <Flex gap={2} alignItems="center">

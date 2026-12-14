@@ -1,8 +1,8 @@
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import {type ComponentProps, memo, type ReactNode} from 'react'
 import {describe, expect, it, vi} from 'vitest'
 
+import {KitRoot} from '../../../kit'
 import {LocaleProviderBase} from '../components/LocaleProvider'
 import {useTranslation} from '../hooks/useTranslation'
 import {prepareI18n} from '../i18nConfig'
@@ -33,8 +33,7 @@ async function getWrapper(bundles: LocaleResourceBundle[]) {
 
   return function wrapper({children}: {children: ReactNode}) {
     return (
-      // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-      <ThemeProvider theme={studioTheme}>
+      <KitRoot>
         <LocaleProviderBase
           locales={[
             {
@@ -49,7 +48,7 @@ async function getWrapper(bundles: LocaleResourceBundle[]) {
         >
           {children}
         </LocaleProviderBase>
-      </ThemeProvider>
+      </KitRoot>
     )
   }
 }

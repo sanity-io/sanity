@@ -1,7 +1,5 @@
-import {Card} from '@sanity/ui'
-import {Flex, Text} from 'ui5'
-
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {Card, Flex, Text} from '../../../../kit'
 import {VariantMark} from '../../../variants/components/VariantMark'
 import {GlobalPerspectiveButton} from '../GlobalPerspectiveButton'
 

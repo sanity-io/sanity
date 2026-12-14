@@ -1,5 +1,4 @@
-import {BoundaryElementProvider} from '@sanity/ui'
-
+import {BoundaryElementProvider} from '../../../kit'
 import {useWorkspace} from '../../studio/workspace'
 import {ReleasesNav} from './releases/ReleasesNav'
 import {VariantsStudioNavbarLayout} from './variants/VariantsStudioNavbarLayout'

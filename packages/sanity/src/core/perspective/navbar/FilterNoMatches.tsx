@@ -1,5 +1,4 @@
-import {Box, Text} from 'ui5'
-
+import {Box, Text} from '../../../kit'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 
 export function FilterNoMatches(props: {filter: string; variantsEnabled?: boolean}) {

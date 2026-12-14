@@ -1,9 +1,9 @@
 import {type InitialValueResolverContext, type SanityDocumentLike} from '@sanity/types'
-import {useToast} from '@sanity/ui/toast'
 import {useMemo} from 'react'
 import {useSyncObservable} from 'react-rx'
 import {map, startWith, tap} from 'rxjs/operators'
 
+import {useToast} from '../../../kit'
 import {useDataset} from '../../hooks/useDataset'
 import {useProjectId} from '../../hooks/useProjectId'
 import {useSchema} from '../../hooks/useSchema'

@@ -334,10 +334,10 @@ export function ReleasesMenuItem(
 
   return (
     <ReleasesMenuItemIndicator
-      $isDefaultPerspective={isDefaultPerspective && joinsSectionBelow}
-      $first={rangePosition === 'first'}
-      $last={rangePosition === 'last'}
-      $inRange={Boolean(rangePosition)}
+      isDefaultPerspective={isDefaultPerspective && joinsSectionBelow}
+      first={rangePosition === 'first'}
+      last={rangePosition === 'last'}
+      inRange={Boolean(rangePosition)}
       data-detail-link-row={hasDetailLink ? '' : undefined}
       data-stack-line={rangePosition ? 'true' : undefined}
       ref={ref}

@@ -1,7 +1,7 @@
 import * as stylex from '@stylexjs/stylex'
 import {lazy, Suspense} from 'react'
-import {Container, Flex} from 'ui5'
 
+import {Container, Flex} from '../../../../kit'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {FallbackErrorScreen} from '../../../studio/screens/FallbackErrorScreen'
 import {useDocumentLimitsUpsellContext} from './DocumentLimitUpsellProvider'
