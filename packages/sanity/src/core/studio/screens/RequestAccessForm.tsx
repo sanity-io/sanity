@@ -8,9 +8,15 @@ import {
   useRequestAccessLoad,
 } from '@sanity/access-ui'
 import {LaunchIcon} from '@sanity/icons/Launch'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, Suspense} from 'react'
 
 import {Avatar, Box, Button, Card, Flex, Spinner, Text, TextArea, VStack} from '../../../kit'
+
+const styles = stylex.create({
+  // v4's `TextArea` does not resize
+  note: {resize: 'none'},
+})
 
 /** @internal */
 export interface RequestAccessFormProps extends RequestAccessOptions {
@@ -143,6 +149,7 @@ function RequestAccessFormContent(
                 placeholder={labels.notePlaceholder}
                 rows={3}
                 value={note}
+                xstyle={styles.note}
               />
               <Text align="right" muted size={0} as="div" trim={true}>
                 {`${note.length}/${maxNoteLength}`}
