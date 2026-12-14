@@ -7,6 +7,7 @@ import {
   type UploadState,
 } from '@sanity/types'
 import {isEqual} from '@sanity/util/paths'
+import * as stylex from '@stylexjs/stylex'
 import {
   type MouseEvent,
   type PropsWithChildren,
@@ -16,9 +17,10 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Flex, Box, type PaddingProps} from 'ui5'
 
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
+import {StudioCard} from '../../../../astryx'
+import {DEBUG} from '../../../../changeIndicators/constants'
 import {useHoveredChange} from '../../../../changeIndicators/useHoveredChange'
 import {pathToString} from '../../../../field/paths/helpers'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -46,17 +48,12 @@ import {BlockActions} from '../BlockActions'
 import {type SetPortableTextMemberItemElementRef} from '../contexts/PortableTextMemberItemElementRefsProvider'
 import {usePortableTextMemberSchemaTypes} from '../contexts/PortableTextMemberSchemaTypes'
 import {debugRender} from '../debugRender'
+import {useIsDarkScheme} from '../hooks/useIsDarkScheme'
 import {useMemberValidation} from '../hooks/useMemberValidation'
 import {usePortableTextMarkers} from '../hooks/usePortableTextMarkers'
 import {usePortableTextMemberItem} from '../hooks/usePortableTextMembers'
-import {
-  BlockActionsInner,
-  BlockActionsOuter,
-  ChangeIndicatorWrapper,
-  PreviewContainer,
-  Root,
-  TooltipBox,
-} from './BlockObject.styles'
+import {type BlockPadding, paddingStyle} from '../text/spacing'
+import {BLOCK_OBJECT_CSS, styles} from './BlockObject.styles'
 import {BlockObjectActionsMenu} from './BlockObjectActionsMenu'
 import {ObjectEditModal} from './modals/ObjectEditModal'
 
@@ -185,7 +182,7 @@ export function BlockObject(props: BlockObjectProps) {
     [editor],
   )
 
-  const innerPaddingProps: PaddingProps = useMemo(() => {
+  const innerPaddingProps: BlockPadding = useMemo(() => {
     if (nested) {
       // A nested block sits inside a container that owns horizontal spacing
       // (e.g. a table cell's padding), so the root gutter is dropped.
@@ -225,13 +222,13 @@ export function BlockObject(props: BlockObjectProps) {
   const toolTipContent = useMemo(
     () =>
       (tooltipEnabled && (
-        <TooltipBox>
+        <div {...stylex.props(styles.tooltipBox)}>
           <Markers
             markers={markers}
             validation={validation}
             renderCustomMarkers={renderCustomMarkers}
           />
-        </TooltipBox>
+        </div>
       )) ||
       null,
     [Markers, markers, renderCustomMarkers, tooltipEnabled, validation],
@@ -318,10 +315,13 @@ export function BlockObject(props: BlockObjectProps) {
   )
 
   return (
-    <Box ref={setRef} contentEditable={false}>
-      <Flex paddingBottom={1} marginY={3} style={debugRender()}>
-        <PreviewContainer {...innerPaddingProps}>
-          <Box flexBasis="0%" flexGrow={1}>
+    <div ref={setRef} contentEditable={false}>
+      <style href="sanity-pte-block-object" precedence="default">
+        {BLOCK_OBJECT_CSS}
+      </style>
+      <div {...stylex.props(styles.row)} style={debugRender()}>
+        <div {...stylex.props(styles.container)} style={paddingStyle(innerPaddingProps)}>
+          <div {...stylex.props(styles.grow)}>
             <Tooltip
               placement="top"
               portal="editor"
@@ -333,11 +333,15 @@ export function BlockObject(props: BlockObjectProps) {
                 {renderBlock && <RenderBlock {...componentProps} renderBlock={renderBlock} />}
               </div>
             </Tooltip>
-          </Box>
+          </div>
 
           {blockActionsEnabled && (
-            <BlockActionsOuter contentEditable={false} marginRight={3}>
-              <BlockActionsInner>
+            <div
+              contentEditable={false}
+              data-pte-block-actions-outer=""
+              {...stylex.props(styles.blockActionsOuter)}
+            >
+              <div data-pte-block-actions-inner="" {...stylex.props(styles.blockActionsInner)}>
                 {focused && (
                   <BlockActions
                     block={value}
@@ -345,14 +349,19 @@ export function BlockObject(props: BlockObjectProps) {
                     renderBlockActions={renderBlockActions}
                   />
                 )}
-              </BlockActionsInner>
-            </BlockActionsOuter>
+              </div>
+            </div>
           )}
 
           {changeIndicatorVisible && (
-            <ChangeIndicatorWrapper
-              $hasChanges={memberItem.member.item.changed}
+            <div
               contentEditable={false}
+              data-pte-block-change-indicator=""
+              {...stylex.props(
+                styles.changeIndicatorWrapper,
+                DEBUG && styles.changeIndicatorDebug,
+                !memberItem.member.item.changed && styles.changeIndicatorHidden,
+              )}
             >
               <StyledChangeIndicatorWithProvidedFullPath
                 hasFocus={focused}
@@ -360,12 +369,12 @@ export function BlockObject(props: BlockObjectProps) {
                 path={memberItem.member.item.path}
                 withHoverEffect={false}
               />
-            </ChangeIndicatorWrapper>
+            </div>
           )}
-          {changeHovered && <ReviewChangesHighlightBlock $fullScreen={Boolean(isFullscreen)} />}
-        </PreviewContainer>
-      </Flex>
-    </Box>
+          {changeHovered && <ReviewChangesHighlightBlock fullScreen={Boolean(isFullscreen)} />}
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -405,6 +414,17 @@ export const DefaultBlockObjectComponent = (props: BlockProps) => {
   const hasWarning = validation.filter((v) => v.level === 'warning').length > 0
   const hasMarkers = Boolean(markers.length > 0)
   const tone = selected || focused ? 'primary' : 'default'
+  const isDark = useIsDarkScheme()
+  const hasOverlay = hasError || hasWarning || hasMarkers
+  const hasHoverBorder = !focused && !selected
+  // The border colour is a custom property of the block's own, which the StyleX styles a card takes
+  // do not allow, so it goes on the card's class name
+  const border = stylex.props(
+    focused && styles.focused,
+    hasHoverBorder && styles.hoverDefault,
+    !hasHoverBorder && hasWarning && styles.hoverWarning,
+    !hasHoverBorder && hasError && styles.hoverInvalid,
+  )
 
   const uploadState = (value as any)[UPLOAD_STATUS_KEY] as UploadState | undefined
   const uploadProgress =
@@ -421,7 +441,7 @@ export const DefaultBlockObjectComponent = (props: BlockProps) => {
 
   return (
     <>
-      <Root
+      <StudioCard
         aria-label={t('inputs.portable-text.block.aria-label')}
         data-focused={focused ? '' : undefined}
         data-image-preview={isImagePreview ? '' : undefined}
@@ -431,10 +451,17 @@ export const DefaultBlockObjectComponent = (props: BlockProps) => {
         data-selected={selected ? '' : undefined}
         data-testid="pte-block-object"
         data-warning={hasWarning ? '' : undefined}
-        flex={1}
         onDoubleClick={handleDoubleClickToOpen}
         padding={isImagePreview ? 0 : 1}
         tone={tone}
+        {...border}
+        xstyle={[
+          styles.root,
+          hasMarkers && styles.overlayMarkers,
+          hasWarning && styles.overlayWarning,
+          hasError && styles.overlayInvalid,
+          hasOverlay && (isDark ? styles.overlayScreen : styles.overlayMultiply),
+        ]}
       >
         {renderPreview({
           actions: (
@@ -454,7 +481,7 @@ export const DefaultBlockObjectComponent = (props: BlockProps) => {
           skipVisibilityCheck: true,
           value,
         })}
-      </Root>
+      </StudioCard>
       {open && (
         <ObjectEditModal
           floatingBoundary={__unstable_floatingBoundary}

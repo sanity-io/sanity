@@ -1,19 +1,27 @@
+import {HStack} from '@astryxdesign/core/HStack'
 import {EditIcon} from '@sanity/icons/Edit'
 import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
 import {EyeOpenIcon} from '@sanity/icons/EyeOpen'
 import {LinkIcon} from '@sanity/icons/Link'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {isReference, type PortableTextBlock} from '@sanity/types'
-import {useGlobalKeyDown} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type MouseEvent, type PropsWithChildren, useCallback, useEffect, useId, useRef} from 'react'
 import {IntentLink} from 'sanity/router'
-import {Flex, Box} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuButton, type MenuButtonProps} from '../../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
+import {useGlobalKeyDown} from '../../../../astryx'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
+
+const styles = stylex.create({
+  grow: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+})
 
 interface BlockObjectActionsMenuProps extends PropsWithChildren {
   focused: boolean
@@ -74,11 +82,9 @@ export function BlockObjectActionsMenu(props: BlockObjectActionsMenuProps): Reac
   )
 
   return (
-    <Flex>
-      <Box flexBasis="0%" flexGrow={1}>
-        {children}
-      </Box>
-      <Box>
+    <HStack>
+      <div {...stylex.props(styles.grow)}>{children}</div>
+      <div>
         <MenuButton
           button={
             <Button
@@ -133,7 +139,7 @@ export function BlockObjectActionsMenu(props: BlockObjectActionsMenuProps): Reac
           }
           popover={POPOVER_PROPS}
         />
-      </Box>
-    </Flex>
+      </div>
+    </HStack>
   )
 }

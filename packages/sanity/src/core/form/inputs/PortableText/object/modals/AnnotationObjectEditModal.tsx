@@ -1,7 +1,7 @@
 import {PortableTextEditor, usePortableTextEditor} from '@portabletext/editor'
-import {useBoundaryElement} from '@sanity/ui'
 import {type RefObject, useCallback, useEffect, useMemo} from 'react'
 
+import {useBoundaryElement} from '../../../../../astryx'
 import {isEmptyItem} from '../../../../store/utils/isEmptyItem'
 import {usePortableTextMemberItemElementRefs} from '../../contexts/PortableTextMemberItemElementRefsProvider'
 import {usePortableTextMemberItems} from '../../hooks/usePortableTextMembers'

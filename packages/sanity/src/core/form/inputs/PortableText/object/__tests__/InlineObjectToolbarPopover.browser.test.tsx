@@ -1,3 +1,4 @@
+import {Text} from '@astryxdesign/core/Text'
 import {EditorProvider} from '@portabletext/editor'
 import {sanitySchemaToPortableTextSchema} from '@portabletext/sanity-bridge'
 import {
@@ -8,16 +9,15 @@ import {
   type ObjectSchemaType,
   type PortableTextBlock,
 } from '@sanity/types'
-import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {useMemo, useState} from 'react'
-import {Text} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../../astryx'
 import {useSchema} from '../../../../../hooks/useSchema'
 import {InlineObjectToolbarPopover} from '../InlineObjectToolbarPopover'
 
@@ -68,15 +68,15 @@ function InlineObjectToolbar() {
   return (
     <EditorProvider initialConfig={initialConfig}>
       <div ref={setBoundaryElement} style={{paddingTop: 80}}>
-        <Card border padding={4} radius={2}>
-          <Text as="div" trim={true}>
+        <StudioCard border padding={4} radius={2}>
+          <Text as="div" color="inherit" hasCapsize type="body">
             Text with an{' '}
             <span data-testid="inline-object" ref={setReferenceElement}>
               [inline note]
             </span>{' '}
             in the middle.
           </Text>
-        </Card>
+        </StudioCard>
       </div>
       <InlineObjectToolbarPopover
         floatingBoundary={boundaryElement}

@@ -1,42 +1,48 @@
-import {hues} from '@sanity/color'
-import {type Theme, type ThemeColorToneKey} from '@sanity/ui'
-import {css, styled} from 'styled-components'
-import {Box} from 'ui5'
+import {semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-export const Root = styled.span<{$toneKey?: Exclude<ThemeColorToneKey, 'transparent'>}>(
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  (props: {$toneKey?: Exclude<ThemeColorToneKey, 'transparent'>; theme: Theme}) => {
-    const {$toneKey = 'default', theme} = props
-
-    return css`
-      text-decoration: none;
-      display: inline;
-      background-color: ${theme.sanity.color.selectable?.[$toneKey].enabled.bg /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-      border-bottom: 1px dashed
-        ${theme.sanity.color.selectable?.[$toneKey].enabled.fg /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-      color: ${theme.sanity.color.selectable?.[$toneKey].enabled.fg /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-
-      &[data-link] {
-        border-bottom: 1px solid
-          ${theme.sanity.color.selectable?.[$toneKey].enabled.fg /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-      }
-
-      &[data-custom-markers] {
-        background-color: ${theme.sanity.color.dark ? hues.purple[950].hex : hues.purple[50].hex /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-      }
-
-      &[data-warning] {
-        background-color: ${theme.sanity.color.muted.caution.hovered.bg /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-      }
-
-      &[data-error] {
-        background-color: ${theme.sanity.color.muted.critical.hovered.bg /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-      }
-    `
+export const styles = stylex.create({
+  root: {
+    textDecoration: 'none',
+    display: 'inline',
   },
-)
-
-export const TooltipBox = styled(Box).attrs({forwardedAs: 'span'})`
-  max-width: 250px;
-`
+  default: {
+    backgroundColor: semantic['--sanity-color-selectable-default-enabled-bg'],
+    borderBottom: `1px dashed ${semantic['--sanity-color-selectable-default-enabled-fg']}`,
+    color: semantic['--sanity-color-selectable-default-enabled-fg'],
+  },
+  primary: {
+    backgroundColor: semantic['--sanity-color-selectable-primary-enabled-bg'],
+    borderBottom: `1px dashed ${semantic['--sanity-color-selectable-primary-enabled-fg']}`,
+    color: semantic['--sanity-color-selectable-primary-enabled-fg'],
+  },
+  caution: {
+    backgroundColor: semantic['--sanity-color-selectable-caution-enabled-bg'],
+    borderBottom: `1px dashed ${semantic['--sanity-color-selectable-caution-enabled-fg']}`,
+    color: semantic['--sanity-color-selectable-caution-enabled-fg'],
+  },
+  critical: {
+    backgroundColor: semantic['--sanity-color-selectable-critical-enabled-bg'],
+    borderBottom: `1px dashed ${semantic['--sanity-color-selectable-critical-enabled-fg']}`,
+    color: semantic['--sanity-color-selectable-critical-enabled-fg'],
+  },
+  linkPrimary: {
+    borderBottom: `1px solid ${semantic['--sanity-color-selectable-primary-enabled-fg']}`,
+  },
+  linkCaution: {
+    borderBottom: `1px solid ${semantic['--sanity-color-selectable-caution-enabled-fg']}`,
+  },
+  linkCritical: {
+    borderBottom: `1px solid ${semantic['--sanity-color-selectable-critical-enabled-fg']}`,
+  },
+  warning: {
+    backgroundColor: semantic['--sanity-color-selectable-caution-hovered-bg'],
+  },
+  error: {
+    backgroundColor: semantic['--sanity-color-selectable-critical-hovered-bg'],
+  },
+  tooltipBox: {
+    display: 'block',
+    maxWidth: '250px',
+  },
+})

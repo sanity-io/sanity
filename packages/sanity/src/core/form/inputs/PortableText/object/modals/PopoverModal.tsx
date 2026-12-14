@@ -1,5 +1,8 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {CloseIcon} from '@sanity/icons/Close'
-import {BoundaryElementProvider, useClickOutsideEvent, useGlobalKeyDown} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {
   type ComponentProps,
   type ReactNode,
@@ -11,15 +14,54 @@ import {
 } from 'react'
 import FocusLock from 'react-focus-lock'
 import {type PortableTextEditorElement} from 'sanity/_singletons'
-import {Text, Flex, Box} from 'ui5'
 
 import {Button} from '../../../../../../ui-components/button/Button'
-import {type PopoverProps} from '../../../../../../ui-components/popover/Popover'
+import {Popover, type PopoverProps} from '../../../../../../ui-components/popover/Popover'
+import {
+  BoundaryElementProvider,
+  useClickOutsideEvent,
+  useGlobalKeyDown,
+} from '../../../../../astryx'
 import {LoadingBlock} from '../../../../../components/loadingBlock/LoadingBlock'
 import {PresenceOverlay} from '../../../../../presence/overlay/PresenceOverlay'
 import {VirtualizerScrollInstanceProvider} from '../../../arrays/ArrayOfObjectsInput/List/VirtualizerScrollInstanceProvider'
-import {ContentHeaderBox, ContentScrollerBox, RootPopover} from './PopoverModal.styles'
 import {type ModalWidth} from './types'
+
+const styles = stylex.create({
+  popover: {
+    overflow: 'auto',
+    maxHeight: '60vh',
+  },
+  column: {
+    display: 'flex',
+    flexDirection: 'column',
+    height: '100%',
+  },
+  header: {
+    boxShadow: '0 1px 0 var(--card-border-color)',
+    flexBasis: 'auto',
+    flexGrow: 0,
+    flexShrink: 0,
+    minHeight: 'auto',
+    padding: primitives['--sanity-space-1'],
+    position: 'relative',
+    zIndex: 10,
+  },
+  title: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    padding: primitives['--sanity-space-2'],
+  },
+  scroller: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    // Prevent overflow caused by change indicator
+    overflowX: 'hidden',
+  },
+  content: {
+    padding: primitives['--sanity-space-3'],
+  },
+})
 
 interface PopoverEditDialogProps {
   autoFocus?: boolean
@@ -52,7 +94,8 @@ const POPOVER_FALLBACK_PLACEMENTS: PopoverProps['fallbackPlacements'] = ['top', 
 export function PopoverEditDialog(props: PopoverEditDialogProps): ReactNode {
   const {floatingBoundary, referenceBoundary, referenceElement, width = 1} = props
   return (
-    <RootPopover
+    <Popover
+      {...stylex.props(styles.popover)}
       content={<Content {...props} />}
       constrainSize
       data-testid="popover-edit-dialog"
@@ -142,14 +185,14 @@ function Content(props: PopoverEditDialogProps) {
     >
       <BoundaryElementProvider element={boundaryElement}>
         <FocusLock autoFocus whiteList={handleFocusLockWhiteList}>
-          <Flex as={NoopContainer} ref={containerElement} flexDirection="column" height="100%">
-            <ContentHeaderBox flexBasis="auto" flexGrow={0} flexShrink={0} padding={1}>
-              <Flex alignItems="center">
-                <Box flexBasis="0%" flexGrow={1} padding={2}>
-                  <Text weight="medium" as="div" trim={true}>
+          <NoopContainer ref={containerElement} {...stylex.props(styles.column)}>
+            <div {...stylex.props(styles.header)}>
+              <HStack align="center">
+                <div {...stylex.props(styles.title)}>
+                  <Text as="div" color="inherit" hasCapsize type="body" weight="medium">
                     {title}
                   </Text>
-                </Box>
+                </div>
 
                 <Button
                   autoFocus
@@ -159,18 +202,18 @@ function Content(props: PopoverEditDialogProps) {
                   tooltipProps={{content: 'Close'}}
                   data-testid="close-popover-edit-dialog-button"
                 />
-              </Flex>
-            </ContentHeaderBox>
-            <ContentScrollerBox flexBasis="0%" flexGrow={1}>
+              </HStack>
+            </div>
+            <div {...stylex.props(styles.scroller)}>
               <PresenceOverlay margins={[0, 0, 1, 0]}>
-                <Box padding={3} ref={setContentElement}>
+                <div ref={setContentElement} {...stylex.props(styles.content)}>
                   {/* The popover owns the boundary for the form nodes it shows: a lazy input
                       loads behind its loading block instead of hiding the block that opened it. */}
                   <Suspense fallback={<LoadingBlock showText />}>{props.children}</Suspense>
-                </Box>
+                </div>
               </PresenceOverlay>
-            </ContentScrollerBox>
-          </Flex>
+            </div>
+          </NoopContainer>
         </FocusLock>
       </BoundaryElementProvider>
     </VirtualizerScrollInstanceProvider>

@@ -1,13 +1,25 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
 import {PortableTextEditor, usePortableTextEditor} from '@portabletext/editor'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {EditIcon} from '@sanity/icons/Edit'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {useGlobalKeyDown, useTheme} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, useCallback, useEffect, useRef, useState} from 'react'
-import {Text, Flex, Box} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Popover, type PopoverProps} from '../../../../../ui-components/popover/Popover'
+import {useGlobalKeyDown} from '../../../../astryx'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
+
+const styles = stylex.create({
+  content: {
+    padding: primitives['--sanity-space-1'],
+  },
+  title: {
+    padding: primitives['--sanity-space-2'],
+  },
+})
 
 const POPOVER_FALLBACK_PLACEMENTS: PopoverProps['fallbackPlacements'] = ['top', 'bottom']
 
@@ -34,13 +46,10 @@ export function InlineObjectToolbarPopover(props: InlineObjectToolbarPopoverProp
     title,
   } = props
   const [popoverOpen, setPopoverOpen] = useState<boolean>(false)
-  const {sanity} = useTheme()
   const {t} = useTranslation()
   const editButtonRef = useRef<HTMLButtonElement | null>(null)
   const deleteButtonRef = useRef<HTMLButtonElement | null>(null)
   const focusTrappedRef = useRef<HTMLButtonElement | null>(null)
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const popoverScheme = sanity.color.dark ? 'light' : 'dark'
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   const editor = usePortableTextEditor()
   const contentRef = useRef<HTMLDivElement | null>(null)
@@ -119,13 +128,17 @@ export function InlineObjectToolbarPopover(props: InlineObjectToolbarPopoverProp
       floatingBoundary={floatingBoundary}
       constrainSize
       content={
-        <Box padding={1} data-testid="inline-object-toolbar-popover" ref={contentRef}>
-          <Flex gap={1}>
-            <Box padding={2}>
-              <Text weight="medium" size={1} as="div" trim={true}>
+        <div
+          data-testid="inline-object-toolbar-popover"
+          ref={contentRef}
+          {...stylex.props(styles.content)}
+        >
+          <HStack gap={1}>
+            <div {...stylex.props(styles.title)}>
+              <Text as="div" color="inherit" hasCapsize type="label" weight="medium">
                 {title}
               </Text>
-            </Box>
+            </div>
             <Button
               aria-label={t('inputs.portable-text.inline-object.edit-aria-label')}
               data-testid="edit-inline-object-button"
@@ -147,8 +160,8 @@ export function InlineObjectToolbarPopover(props: InlineObjectToolbarPopoverProp
               tone="critical"
               tooltipProps={{content: t('inputs.portable-text.inline-object.remove')}}
             />
-          </Flex>
-        </Box>
+          </HStack>
+        </div>
       }
       fallbackPlacements={POPOVER_FALLBACK_PLACEMENTS}
       placement="top"
@@ -156,7 +169,6 @@ export function InlineObjectToolbarPopover(props: InlineObjectToolbarPopoverProp
       preventOverflow
       referenceBoundary={referenceBoundary}
       referenceElement={referenceElement}
-      scheme={popoverScheme}
     />
   )
 }
