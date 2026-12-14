@@ -27,7 +27,7 @@ describe('portalled popups under a dark KitProvider', () => {
     await render(
       <KitProvider scheme="dark">
         <LayerProvider>
-          <Popover content={<span>content</span>} data-testid="popover" open>
+          <Popover content={<span>content</span>} data-testid="popover" open portal>
             <button type="button">reference</button>
           </Popover>
         </LayerProvider>
