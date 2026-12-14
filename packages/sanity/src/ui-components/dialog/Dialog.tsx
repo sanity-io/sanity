@@ -8,6 +8,7 @@ import {
   useEffect,
   useMemo,
   useRef,
+  useState,
 } from 'react'
 import {createPortal} from 'react-dom'
 import {useTranslation} from 'react-i18next'
@@ -17,6 +18,7 @@ import {Button} from '../button/Button'
 import {composeRefs} from '../hooks/composeRefs'
 import {focusFirstDescendant} from '../hooks/focus'
 import {LayerProvider} from '../layer/LayerProvider'
+import {PortalProvider} from '../portal/PortalProvider'
 import {usePortal} from '../portal/usePortal'
 import {type ContainerWidth, toDialogSize} from './containerWidth'
 import {dialog, dialogContent, dialogFooter, hideCloseButton} from './Dialog.css'
@@ -136,6 +138,7 @@ export function Dialog({
   const {t} = useTranslation()
   const {element: portalElement} = usePortal()
   const dialogRef = useRef<HTMLDialogElement | null>(null)
+  const [dialogElement, setDialogElement] = useState<HTMLDialogElement | null>(null)
   const bodyRef = useRef<HTMLDivElement | null>(null)
   const mounted = useRef(true)
   const pressedBackdrop = useRef(false)
@@ -156,11 +159,13 @@ export function Dialog({
     dialogRef.current?.focus()
   }, [autoFocus])
 
-  const handleClose: ReactEventHandler<HTMLDialogElement> = () => {
+  const handleClose: ReactEventHandler<HTMLDialogElement> = (event) => {
+    if (event.target !== event.currentTarget) return
     if (mounted.current) onClose?.()
   }
 
   const handleCancel: ReactEventHandler<HTMLDialogElement> = (event) => {
+    if (event.target !== event.currentTarget) return
     if (pressedBackdrop.current) {
       pressedBackdrop.current = false
       event.preventDefault()
@@ -177,7 +182,10 @@ export function Dialog({
 
   const bodyRefs = useMemo(() => composeRefs<HTMLDivElement>(bodyRef, contentRef), [contentRef])
 
-  const dialogRefs = useMemo(() => composeRefs<HTMLDialogElement>(dialogRef, ref), [ref])
+  const dialogRefs = useMemo(
+    () => composeRefs<HTMLDialogElement>(dialogRef, setDialogElement, ref),
+    [ref],
+  )
 
   if (!portalElement) return null
 
@@ -198,53 +206,55 @@ export function Dialog({
         size={toDialogSize(width) as ComponentProps<typeof UIDialog>['size']}
         tabIndex={-1}
       >
-        <UIDialog.Content className={dialogContent} ref={bodyRefs}>
-          {bodyHeaderNode && (
-            <Box paddingX={4} paddingBottom={2}>
-              {bodyHeaderNode}
+        <PortalProvider element={dialogElement}>
+          <UIDialog.Content className={dialogContent} ref={bodyRefs}>
+            {bodyHeaderNode && (
+              <Box paddingX={4} paddingBottom={2}>
+                {bodyHeaderNode}
+              </Box>
+            )}
+            <Box
+              height={bodyHeight}
+              //  oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals
+              minHeight={bodyHeight === undefined ? 'min-content' : undefined}
+              padding={padding ? 4 : 0}
+            >
+              {children}
             </Box>
+          </UIDialog.Content>
+          {(footer?.confirmButton || footer?.cancelButton) && (
+            <UIDialog.Footer className={dialogFooter}>
+              <Flex gap={3} justifyContent="flex-end" padding={3} alignItems="center">
+                {footer?.description && (
+                  <Box flexBasis="0%" flexGrow={1} paddingLeft={1}>
+                    <Text size={1} muted as="div" trim={true}>
+                      {footer.description}
+                    </Text>
+                  </Box>
+                )}
+                {onClose && (
+                  <Button
+                    mode="bleed"
+                    tone="default"
+                    onClick={onClose}
+                    data-testid="cancel-button"
+                    {...footer.cancelButton}
+                    text={footer.cancelButton?.text ?? t('common.dialog.cancel-button.text')}
+                  />
+                )}
+                {footer.confirmButton && (
+                  <Button
+                    mode="default"
+                    tone="critical"
+                    data-testid="confirm-button"
+                    {...footer.confirmButton}
+                    text={footer.confirmButton.text ?? t('common.dialog.confirm-button.text')}
+                  />
+                )}
+              </Flex>
+            </UIDialog.Footer>
           )}
-          <Box
-            height={bodyHeight}
-            //  oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals
-            minHeight={bodyHeight === undefined ? 'min-content' : undefined}
-            padding={padding ? 4 : 0}
-          >
-            {children}
-          </Box>
-        </UIDialog.Content>
-        {(footer?.confirmButton || footer?.cancelButton) && (
-          <UIDialog.Footer className={dialogFooter}>
-            <Flex gap={3} justifyContent="flex-end" padding={3} alignItems="center">
-              {footer?.description && (
-                <Box flexBasis="0%" flexGrow={1} paddingLeft={1}>
-                  <Text size={1} muted as="div" trim={true}>
-                    {footer.description}
-                  </Text>
-                </Box>
-              )}
-              {onClose && (
-                <Button
-                  mode="bleed"
-                  tone="default"
-                  onClick={onClose}
-                  data-testid="cancel-button"
-                  {...footer.cancelButton}
-                  text={footer.cancelButton?.text ?? t('common.dialog.cancel-button.text')}
-                />
-              )}
-              {footer.confirmButton && (
-                <Button
-                  mode="default"
-                  tone="critical"
-                  data-testid="confirm-button"
-                  {...footer.confirmButton}
-                  text={footer.confirmButton.text ?? t('common.dialog.confirm-button.text')}
-                />
-              )}
-            </Flex>
-          </UIDialog.Footer>
-        )}
+        </PortalProvider>
       </UIDialog>
     </LayerProvider>,
     portalElement,

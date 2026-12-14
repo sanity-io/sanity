@@ -1,7 +1,9 @@
+import {useState} from 'react'
 import {describe, expect, it, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
+import {Tooltip} from '../../tooltip/Tooltip'
 import {Dialog} from '../Dialog'
 
 describe('Dialog', () => {
@@ -53,5 +55,63 @@ describe('Dialog', () => {
     await new Promise((resolve) => setTimeout(resolve, 300))
     expect(onClose).not.toHaveBeenCalled()
     expect(document.querySelector('dialog')?.open).toBe(true)
+  })
+
+  it('portals a nested dialog inside the parent modal so it can be focused and closed independently', async () => {
+    const onOuterClose = vi.fn()
+    const onConfirm = vi.fn()
+
+    function NestedDialogs() {
+      const [nestedOpen, setNestedOpen] = useState(false)
+      return (
+        <Dialog header="Outer dialog" id="outer" onClose={onOuterClose}>
+          <button type="button" onClick={() => setNestedOpen(true)}>
+            Open nested
+          </button>
+          {nestedOpen && (
+            <Dialog header="Inner dialog" id="inner" onClose={() => setNestedOpen(false)}>
+              <button type="button" onClick={onConfirm}>
+                Confirm inner
+              </button>
+            </Dialog>
+          )}
+        </Dialog>
+      )
+    }
+
+    await render(<NestedDialogs />)
+
+    await userEvent.click(page.getByRole('button', {name: 'Open nested'}))
+    await expect.element(page.getByRole('dialog', {name: 'Inner dialog'})).toBeVisible()
+    await expect.element(page.getByRole('button', {name: 'Confirm inner'})).toHaveFocus()
+
+    const outer = document.getElementById('outer')!
+    const inner = document.getElementById('inner')!
+    expect(outer.contains(inner)).toBe(true)
+
+    await userEvent.click(page.getByRole('button', {name: 'Confirm inner'}))
+    expect(onConfirm).toHaveBeenCalledTimes(1)
+
+    await userEvent.keyboard('{Escape}')
+    await expect.poll(() => document.getElementById('inner')).toBeNull()
+    expect(onOuterClose).not.toHaveBeenCalled()
+    expect(document.getElementById('outer')).not.toBeNull()
+  })
+
+  it('portals tooltips inside the modal dialog element', async () => {
+    await render(
+      <Dialog header="Dialog with tooltip" id="tooltip-dialog" onClose={() => undefined}>
+        <Tooltip content="Helpful tip">
+          <button type="button">Hover target</button>
+        </Tooltip>
+      </Dialog>,
+    )
+
+    await userEvent.hover(page.getByRole('button', {name: 'Hover target'}))
+    await expect.element(page.getByRole('tooltip'), {timeout: 3000}).toBeVisible()
+
+    const dialog = document.getElementById('tooltip-dialog')!
+    const tooltip = document.querySelector('[role="tooltip"]')!
+    expect(dialog.contains(tooltip)).toBe(true)
   })
 })

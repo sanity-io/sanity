@@ -29,4 +29,18 @@ describe('Dialog', () => {
     )
     expect(screen.getByText('Rich header')).toBeInTheDocument()
   })
+
+  it('portals nested dialogs inside the parent dialog element', () => {
+    render(
+      <Dialog header="Outer dialog" id="outer" onClose={() => undefined}>
+        <Dialog header="Inner dialog" id="inner" onClose={() => undefined}>
+          <p>Inner body</p>
+        </Dialog>
+      </Dialog>,
+    )
+
+    const outer = screen.getByRole('dialog', {name: 'Outer dialog'})
+    const inner = screen.getByRole('dialog', {name: 'Inner dialog'})
+    expect(outer.contains(inner)).toBe(true)
+  })
 })
