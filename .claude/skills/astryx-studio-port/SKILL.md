@@ -129,19 +129,82 @@ Astryx gap steps are ×4px (`0 0.5 1 1.5 2 3 4 5 6 8 10`). v4 space index → As
 
 ## Gaps: local pieces built in phase A
 
-Import them relatively from `packages/sanity/src/core/astryx/` (inside `packages/sanity`):
+Import them relatively from `packages/sanity/src/core/astryx/` (the barrel `index.ts`, or the file
+itself). Every export is `@internal`. Until a gap piece exists, do not invent your own copy: tell
+the lead.
 
-- `StudioCard`: Studio's tone surface (`tone`, `border`, `radius`, `shadow`, `padding`, `selected`,
-  `pressed`, `as`, `scheme` inversion) on StyleX with the theme's surface/selectable tokens.
-- `Layer`, `LayerProvider`, `useLayer`, `Portal`, `PortalProvider`, `usePortal`,
-  `BoundaryElementProvider`, `useBoundaryElement`: minimal context-based replacements.
-- Hooks: `useClickOutsideEvent`, `useGlobalKeyDown`, `useElementSize`, `useMediaIndex`,
-  `usePrefersDark`, `usePrefersReducedMotion`, `focusFirstDescendant`, `focusLastDescendant`.
-- `useStudioToast()`: v4's `push({id, status, title, description, closable, duration})` on Astryx
-  `useToast`. Astryx toasts have two types (`info`, `error`): `error` stays `error`, everything else
-  is `info`.
+### Gap kit API
 
-Until a gap piece exists, do not invent your own copy: tell the lead.
+**`StudioCard`** (`card/StudioCard.tsx`): replaces v4 `Card`. Polymorphic: `as` takes an element name
+or a component, and its props and `ref` type follow.
+
+- `tone`: `'default'` (the default, as in v4) `| 'transparent' | 'primary' | 'positive' | 'caution' |
+  'critical' | 'suggest' | 'neutral' | 'inherit'`. `neutral` renders like `default`. `inherit` keeps
+  the colours of the nearest `StudioCard` (what v4's `tone="inherit"` did).
+- `border`, `borderTop`, `borderRight`, `borderBottom`, `borderLeft`: booleans, 1px in the card's
+  border colour. A side prop wins over `border`.
+- `radius` (v4 radius index 0 to 6), `shadow` (0 to 5, from `--sanity-elevation-N`), `padding`,
+  `paddingX`, `paddingY`, `paddingTop`, `paddingRight`, `paddingBottom`, `paddingLeft` (v4 space index
+  0 to 9). Each can be an array, as in v4: entry 0 below the first breakpoint, entry N from the Nth
+  theme breakpoint (`media0` to `media5`). Precedence is v4's: `padding`, then `paddingX` / `paddingY`,
+  then the single sides.
+- `selected`, `pressed`, `disabled`: set `data-selected` / `data-pressed` and the matching
+  `selectable` colours. `disabled` sets `disabled` on a `button` and `aria-disabled` + `data-disabled`
+  on anything else.
+- `muted`: background is `--card-muted-bg-color`. `focusRing`: v4's `__unstable_focusRing`, an inset
+  ring on `:focus-visible`. `overflow`: `auto | clip | hidden | scroll | visible`.
+- `scheme`: `'light' | 'dark'` forces a colour scheme for the subtree (a nested Astryx `Theme` plus
+  `color-scheme`). Descendant cards inherit it.
+- `xstyle` (StyleX styles, applied last), `className`, `style`, `ref`, `children`, and every
+  attribute of the rendered element.
+- No `flex`, `height`, `width`, `display` or `margin*` props (v4 had them): lay the card out with an
+  Astryx stack or `xstyle`.
+- It is interactive (hover, press, `selectable-<tone>-enabled|hovered|pressed` tokens) when `as` is
+  `'button'`, `'a'` or a component. `selected`, `pressed` and `disabled` use the selectable tokens on
+  any element.
+- It renders `data-ui="Card"`, `data-tone` (the effective tone), `data-scheme` (when forced),
+  `data-as`, as v4 did, so existing tests and CSS keep working.
+- Descendants read the card's colours as CSS custom properties, like v4's `var(--card-fg-color)`:
+  `--card-bg-color`, `--card-muted-bg-color`, `--card-fg-color`, `--card-muted-fg-color` (also
+  `--card-fg-muted-color`), `--card-border-color`, `--card-icon-color`, `--card-link-color` (also
+  `--card-link-fg-color`), `--card-accent-fg-color`, `--card-code-bg-color`, `--card-code-fg-color`,
+  `--card-backdrop-color`, `--card-focus-ring-color`. v4's `--card-badge-*` and `--card-shadow-*` are
+  not set: use `semantic['--sanity-color-badge-<tone>-…']` and `semantic['--sanity-elevation-N']`.
+- `useStudioCardTone()` returns `{tone, scheme}` of the nearest card (`tone` is `'default'`, `scheme`
+  `undefined` outside one). It replaces `useRootTheme().tone` / `.scheme`.
+
+**Layering** (`layer/`), shaped like v4:
+
+- `LayerProvider` (`zOffset?: number | number[]`, default 0) starts a layer. Its `zIndex` is the
+  parent's plus `zOffset`. `useLayer()` returns `{zIndex, isTopLayer, level, size, registerChild,
+  version}` and **throws outside a `LayerProvider`**, like v4. `isTopLayer` is `false` while a nested
+  provider is mounted below it.
+- `Layer` (`as?`, `zOffset?` default 1, `onActivate?`, plus `div` props) renders an element with the
+  layer's `z-index`.
+- `PortalProvider` (`element?`, `__unstable_elements?`), `usePortal()` returns `{element, elements,
+  boundaryElement}`, `Portal` (`__unstable_name?`) renders into `element` (or the named one). Without
+  a provider the element is a `<div data-portal>` on `document.body`, as in v4; a provider with no
+  `element` uses `document.body`. The deprecated `boundaryElement` prop is dropped.
+- `BoundaryElementProvider` (`element`), `useBoundaryElement()` returns `{element}`, `null` outside.
+- These are not Astryx's `LayerProvider`. Astryx overlays use the top layer and need no z-index.
+  Astryx toasts want Astryx's own `LayerProvider` near the root (see `useStudioToast`).
+
+**Hooks** (`hooks/`), same signatures as v4:
+
+- `useClickOutsideEvent(listener | false | undefined, elementsGetter?, boundaryGetter?)`
+- `useGlobalKeyDown(handler, options?)` (keep `options` referentially stable)
+- `useElementSize(element | null)` returns `{content, border}` (`{width, height}` each) or `null`;
+  `useElementRect(element | null)` returns a content rect or `null`
+- `useMediaIndex()` (0 to 6, from the theme breakpoints 360, 600, 900, 1200, 1800, 2400),
+  `usePrefersDark(getServerSnapshot?)`, `usePrefersReducedMotion(getServerSnapshot?)`
+- `focusFirstDescendant(el)`, `focusLastDescendant(el)`, `rem(px)` (`0` stays `0`)
+
+**`useStudioToast()`** (`toast/`): returns `{push(params)}`, stable across renders. `params` is v4's
+`{id, status, title, description, closable, duration}`; `push` returns the id. `error` is an Astryx
+`error` toast, every other status an `info` toast. `id` updates a visible toast in place.
+`duration` defaults to 5000, `Infinity` never closes, `0.01` removes the toast with that `id`.
+Without `closable` the toast has no close button. Add Astryx's `LayerProvider` near the app root,
+or the first toast mounts a fallback viewport and warns once in development.
 
 ## What to report
 
