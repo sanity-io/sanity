@@ -1,16 +1,15 @@
 import {AddUserIcon} from '@sanity/icons/AddUser'
 import {UsersIcon} from '@sanity/icons/Users'
-import {MenuDivider} from '@sanity/ui/menu'
 import {useCallback, useMemo, useState} from 'react'
 import {Text, Box, VStack} from 'ui5'
 
 import {Menu} from '../../../../../ui-components/menu/Menu'
+import {MenuDivider} from '../../../../../ui-components/menu/MenuDivider'
 import {MenuButton, type MenuButtonProps} from '../../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
 import {StatusButton} from '../../../../components/StatusButton'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useGlobalPresence} from '../../../../store/presence/useGlobalPresence'
-import {useColorSchemeValue} from '../../../colorScheme'
 import {useEnvAwareSanityWebsiteUrl} from '../../../hooks/useEnvAwareSanityWebsiteUrl'
 import {useWorkspace} from '../../../workspace'
 import {useCanInviteProjectMembers} from '../useCanInviteMembers'
@@ -20,7 +19,6 @@ import {PresenceMenuItem} from './PresenceMenuItem'
 export function PresenceMenu() {
   const presence = useGlobalPresence()
   const {projectId} = useWorkspace()
-  const scheme = useColorSchemeValue()
   const {t} = useTranslation()
   const hasPresence = presence.length > 0
 
@@ -67,13 +65,10 @@ export function PresenceMenu() {
   const popoverProps = useMemo(
     (): MenuButtonProps['popover'] => ({
       constrainSize: true,
-      fallbackPlacements: ['bottom'],
       placement: 'bottom',
-      portal: true,
-      scheme: scheme,
       tone: 'default',
     }),
-    [scheme],
+    [],
   )
 
   const envAwareWebsiteUrl = useEnvAwareSanityWebsiteUrl()

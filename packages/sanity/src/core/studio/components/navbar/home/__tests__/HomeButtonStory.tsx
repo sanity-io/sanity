@@ -1,7 +1,6 @@
-import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {ActiveWorkspaceMatcherContext} from 'sanity/_singletons'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
 import {createWorkspaceSummaries} from '../../__tests__/workspaceSummaryFixtures'
@@ -13,8 +12,8 @@ const [ACTIVE_WORKSPACE] = createWorkspaceSummaries([
 const ACTIVE_WORKSPACE_MATCHER = {activeWorkspace: ACTIVE_WORKSPACE, setActiveWorkspace: noop}
 
 /**
- * Chromatic sentinel for the navbar home control: a 25px rounded Sanity UI
- * Card wrapping a ui5 Flex that centres the workspace icon. Distinct from
+ * Chromatic sentinel for the navbar home control: a 25px rounded
+ * surface wrapping a ui5 Flex that centres the workspace icon. Distinct from
  * StudioLogo (the title text) and WorkspacePreview (the login / switcher
  * row). The mock workspace uses the auto-generated default icon, so the
  * snapshot is fixture-only.
@@ -23,14 +22,14 @@ export function HomeButtonStory() {
   return (
     <TestWrapper schemaTypes={[]}>
       <ActiveWorkspaceMatcherContext.Provider value={ACTIVE_WORKSPACE_MATCHER}>
-        <Card padding={4} style={{maxWidth: 240}}>
+        <Box maxWidth="240px" padding={4} tone="default">
           <VStack gap={2}>
             <Text muted size={1} weight="medium" as="div" trim={true}>
               navbar home mark
             </Text>
             <HomeButton />
           </VStack>
-        </Card>
+        </Box>
       </ActiveWorkspaceMatcherContext.Provider>
     </TestWrapper>
   )

@@ -13,7 +13,6 @@ import {type WorkspaceOptions, type WorkspaceSummary} from '../../../../../confi
 import {_createLegacyAuthStore} from '../../../../../store/auth/legacy/createLegacyAuthStore'
 import {createMockAuthStore} from '../../../../../store/auth/mock/createMockAuthStore'
 import {type AuthStore} from '../../../../../store/auth/types'
-import {V4ThemeBridge} from '../../../../transitional/V4ThemeBridge'
 import {UnclaimedProjectProvider} from '../../../../unclaimedProject/UnclaimedProjectProvider'
 import {UserMenuAuthAction} from '../UserMenuAuthAction'
 
@@ -92,13 +91,11 @@ function setActiveWorkspace(projectId: string) {
 }
 
 const wrapper = ({children}: {children: ReactNode}) => (
-  <V4ThemeBridge scheme="light">
-    <LayerProvider>
-      <WorkspacesContext.Provider value={workspaces}>
-        <UnclaimedProjectProvider>{children}</UnclaimedProjectProvider>
-      </WorkspacesContext.Provider>
-    </LayerProvider>
-  </V4ThemeBridge>
+  <LayerProvider>
+    <WorkspacesContext.Provider value={workspaces}>
+      <UnclaimedProjectProvider>{children}</UnclaimedProjectProvider>
+    </WorkspacesContext.Provider>
+  </LayerProvider>
 )
 
 function renderAction(layout: 'drawer' | 'menu') {

@@ -1,15 +1,13 @@
 /* oxlint-disable i18next/no-literal-string */
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
 import {useCallback, useId, useState} from 'react'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
 import {StatusButton} from '../../../../components/StatusButton'
 import {getCollectedConfigWarnings} from '../../../../config/configWarnings'
 import {useSchema} from '../../../../hooks/useSchema'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
-import {useColorSchemeValue} from '../../../colorScheme'
 import {SchemaProblemGroups} from '../../../screens/schemaErrors/SchemaProblemGroups'
 
 export function ConfigIssuesButton() {
@@ -22,8 +20,6 @@ export function ConfigIssuesButton() {
   const configWarnings = getCollectedConfigWarnings()
   const totalWarnings = groupsWithWarnings.length + configWarnings.length
 
-  // get root scheme
-  const scheme = useColorSchemeValue()
   const {t} = useTranslation()
 
   const dialogId = useId()
@@ -54,7 +50,7 @@ export function ConfigIssuesButton() {
         selected={isDialogOpen}
         tone="caution"
         aria-label={t('configuration-issues.button.label')}
-        tooltipProps={{scheme, content: t('configuration-issues.button.tooltip')}}
+        tooltipProps={{content: t('configuration-issues.button.tooltip')}}
       />
 
       {isDialogOpen && (
@@ -63,8 +59,6 @@ export function ConfigIssuesButton() {
           width={2}
           onClickOutside={handleClose}
           onClose={handleClose}
-          // force root scheme here to "break out" of the navbar's dark scheme
-          scheme={scheme}
           id={dialogId}
         >
           <VStack gap={4}>
@@ -81,7 +75,7 @@ export function ConfigIssuesButton() {
             {configWarnings.length > 0 && (
               <VStack gap={3}>
                 {configWarnings.map((warning, index) => (
-                  <Card
+                  <Box
                     key={`${warning.type}-${warning.projectId}-${index}`}
                     padding={3}
                     radius={2}
@@ -102,7 +96,7 @@ export function ConfigIssuesButton() {
                         {warning.message}
                       </Text>
                     </VStack>
-                  </Card>
+                  </Box>
                 ))}
               </VStack>
             )}
