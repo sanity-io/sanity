@@ -74,10 +74,18 @@ export function getCollisionAvoidance(options: {
   fallbackPlacements?: Placement[]
   /** `false` keeps the popup on its side and aligned, wherever it ends up */
   avoidCollisions: boolean
+  /**
+   * The placement was already chosen from `fallbackPlacements` (`useFallbackPlacement`): Base UI
+   * only shifts it along the alignment axis and never flips it somewhere else.
+   */
+  resolved?: boolean
 }) {
-  const {avoidCollisions, fallbackPlacements, placement} = options
+  const {avoidCollisions, fallbackPlacements, placement, resolved = false} = options
   if (!avoidCollisions) {
     return {side: 'none', align: 'none', fallbackAxisSide: 'none'} as const
+  }
+  if (resolved) {
+    return {side: 'none', align: 'shift', fallbackAxisSide: 'none'} as const
   }
   return {
     side: 'flip',

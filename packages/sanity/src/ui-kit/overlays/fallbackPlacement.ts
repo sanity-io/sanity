@@ -1,0 +1,238 @@
+import {type RefObject, useLayoutEffect, useState} from 'react'
+
+import {type Placement, splitPlacement} from './placement'
+
+type Side = 'top' | 'right' | 'bottom' | 'left'
+
+interface Rect {
+  top: number
+  right: number
+  bottom: number
+  left: number
+}
+
+interface Size {
+  width: number
+  height: number
+}
+
+/** The room a popup needs from the edge of its boundary, in px, as in `@sanity/ui` */
+const PADDING = 4
+
+/** The gap between the reference and the popup, in px */
+const SIDE_OFFSET = 4
+
+function placementRect(reference: Rect, size: Size, placement: Placement, offset: number): Rect {
+  const {side, align} = splitPlacement(placement)
+  const referenceWidth = reference.right - reference.left
+  const referenceHeight = reference.bottom - reference.top
+
+  let left: number
+  let top: number
+  if (side === 'top' || side === 'bottom') {
+    top = side === 'top' ? reference.top - offset - size.height : reference.bottom + offset
+    left =
+      align === 'start'
+        ? reference.left
+        : align === 'end'
+          ? reference.right - size.width
+          : reference.left + (referenceWidth - size.width) / 2
+  } else {
+    left = side === 'left' ? reference.left - offset - size.width : reference.right + offset
+    top =
+      align === 'start'
+        ? reference.top
+        : align === 'end'
+          ? reference.bottom - size.height
+          : reference.top + (referenceHeight - size.height) / 2
+  }
+  return {top, left, bottom: top + size.height, right: left + size.width}
+}
+
+/** How far `rect` sticks out of `boundary` on each side, negative when there is room to spare */
+function overflowOf(rect: Rect, boundary: Rect, padding: number): Record<Side, number> {
+  return {
+    top: boundary.top + padding - rect.top,
+    right: rect.right - (boundary.right - padding),
+    bottom: rect.bottom - (boundary.bottom - padding),
+    left: boundary.left + padding - rect.left,
+  }
+}
+
+/**
+ * The placement the popup takes: the first of `placement` and `fallbackPlacements` that fits, as the
+ * `flip` middleware of Floating UI (what `@sanity/ui` v4 used) chooses it. A placement fits when the
+ * popup does not stick out of the boundary on the side it is placed on, nor along that side. When
+ * none fits, the one that sticks out the least wins (`bestFit`).
+ *
+ * Base UI has no list of fallback placements: it can only flip to the opposite side, then to the
+ * other axis. So the kit decides, and gives Base UI the placement that fits.
+ *
+ * @internal
+ */
+export function resolvePlacement(options: {
+  boundary: Rect
+  fallbackPlacements: Placement[]
+  padding?: number
+  placement: Placement
+  popup: Size
+  reference: Rect
+  sideOffset?: number
+}): Placement {
+  const {
+    boundary,
+    fallbackPlacements,
+    padding = PADDING,
+    placement,
+    popup,
+    reference,
+    sideOffset = SIDE_OFFSET,
+  } = options
+
+  const candidates = [placement, ...fallbackPlacements.filter((fallback) => fallback !== placement)]
+  let best = placement
+  let bestOverflow = Number.POSITIVE_INFINITY
+
+  for (const candidate of candidates) {
+    const overflow = overflowOf(
+      placementRect(reference, popup, candidate, sideOffset),
+      boundary,
+      padding,
+    )
+    const {side} = splitPlacement(candidate)
+    const vertical = side === 'top' || side === 'bottom'
+    // The side the popup is on, and both ends along that side
+    const checked = [
+      overflow[side],
+      ...(vertical ? [overflow.left, overflow.right] : [overflow.top, overflow.bottom]),
+    ]
+    if (checked.every((value) => value <= 0)) return candidate
+
+    const total = checked.reduce((sum, value) => sum + Math.max(0, value), 0)
+    if (total < bestOverflow) {
+      best = candidate
+      bestOverflow = total
+    }
+  }
+  return best
+}
+
+function intersect(a: Rect, b: Rect): Rect {
+  return {
+    top: Math.max(a.top, b.top),
+    right: Math.min(a.right, b.right),
+    bottom: Math.min(a.bottom, b.bottom),
+    left: Math.max(a.left, b.left),
+  }
+}
+
+function rectOf(element: Pick<Element, 'getBoundingClientRect'>): Rect {
+  const {top, right, bottom, left} = element.getBoundingClientRect()
+  return {top, right, bottom, left}
+}
+
+/**
+ * The area a popup has to stay in: the viewport, the boundary element if there is one, and the
+ * ancestors of the popup that clip it, as Base UI's `clipping-ancestors` boundary does.
+ */
+function getBoundary(boundaryElement: Element | null, positioner: Element): Rect {
+  let area: Rect = {
+    top: 0,
+    left: 0,
+    right: document.documentElement.clientWidth,
+    bottom: document.documentElement.clientHeight,
+  }
+  if (boundaryElement) return intersect(area, rectOf(boundaryElement))
+
+  for (let element = positioner.parentElement; element; element = element.parentElement) {
+    if (element === document.body || element === document.documentElement) continue
+    const {overflowX, overflowY, position} = getComputedStyle(element)
+    if (position === 'fixed') break
+    if (overflowX !== 'visible' || overflowY !== 'visible') {
+      area = intersect(area, rectOf(element))
+    }
+  }
+  return area
+}
+
+/**
+ * The size the popup would have with no room constraints: what it renders, plus what its content
+ * would need where it is clipped (`overflow`, `max-height` from the room Base UI measured).
+ */
+function getPopupSize(popup: HTMLElement): Size {
+  // Layout sizes: an enter transition scales the popup, which `getBoundingClientRect()` reports
+  const wrapper = popup.querySelector<HTMLElement>('[data-ui="Popover__wrapper"]')
+  const {offsetWidth: width, offsetHeight: height} = popup
+  if (!wrapper) return {width, height}
+  return {
+    width: Math.max(width, width - wrapper.clientWidth + wrapper.scrollWidth),
+    height: Math.max(height, height - wrapper.clientHeight + wrapper.scrollHeight),
+  }
+}
+
+/**
+ * The placement of a popover that has `fallbackPlacements`, measured the way `@sanity/ui` v4's
+ * `flip` did and kept up to date while the popover is open: it changes with the size of the popup
+ * and of the reference, the scroll position and the window. Without `fallbackPlacements` it is
+ * `placement`, and Base UI flips on its own.
+ *
+ * @internal
+ */
+export function useFallbackPlacement(options: {
+  boundary: Element | null
+  fallbackPlacements: Placement[] | undefined
+  placement: Placement
+  positioner: RefObject<HTMLElement | null>
+  reference: Pick<Element, 'getBoundingClientRect'> | null
+}): Placement {
+  const {boundary, fallbackPlacements, placement, positioner, reference} = options
+  const [resolved, setResolved] = useState<{key: string; placement: Placement} | null>(null)
+  // Call sites pass a new array on every render
+  const fallbackKey = fallbackPlacements?.join(',')
+  const key = `${placement}|${fallbackKey}`
+
+  useLayoutEffect(() => {
+    const element = positioner.current
+    const popup = element?.querySelector('[data-ui="Popover"]')
+    if (fallbackKey === undefined || !element || !(popup instanceof HTMLElement) || !reference) {
+      return undefined
+    }
+    const fallbacks = fallbackKey ? (fallbackKey.split(',') as Placement[]) : []
+
+    let frame = 0
+    const update = () => {
+      const size = getPopupSize(popup)
+      // A popup that is not painted has no size to place
+      if (size.width === 0 && size.height === 0) return
+      const next = resolvePlacement({
+        boundary: getBoundary(boundary, element),
+        fallbackPlacements: fallbacks,
+        placement,
+        popup: size,
+        reference: rectOf(reference),
+      })
+      setResolved((current) =>
+        current?.key === key && current.placement === next ? current : {key, placement: next},
+      )
+    }
+    const schedule = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(update)
+    }
+
+    update()
+    const observer = new ResizeObserver(schedule)
+    observer.observe(popup)
+    if (reference instanceof Element) observer.observe(reference)
+    window.addEventListener('resize', schedule)
+    document.addEventListener('scroll', schedule, {capture: true, passive: true})
+    return () => {
+      cancelAnimationFrame(frame)
+      observer.disconnect()
+      window.removeEventListener('resize', schedule)
+      document.removeEventListener('scroll', schedule, {capture: true})
+    }
+  }, [boundary, fallbackKey, key, placement, positioner, reference])
+
+  return resolved?.key === key ? resolved.placement : placement
+}

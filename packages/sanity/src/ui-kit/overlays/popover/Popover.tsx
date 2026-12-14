@@ -8,6 +8,7 @@ import {
   type ReactNode,
   type Ref,
   useImperativeHandle,
+  useRef,
 } from 'react'
 
 import {useBoundaryElement} from '../../layer/BoundaryElementProvider'
@@ -21,6 +22,7 @@ import {overflowDefs, paddingDefs, shapeDefs, sizeDefs, resolveProps} from '../.
 import {type PopupTone, PortalThemeProvider, usePortalTheme} from '../../theme/portalTheme'
 import {type KitScheme} from '../../theme/types'
 import {containerWidthToPx} from '../containerSizes'
+import {useFallbackPlacement} from '../fallbackPlacement'
 import {
   CLIPPING_ANCESTORS,
   getCollisionAvoidance,
@@ -217,7 +219,6 @@ export function Popover(
     [],
   )
 
-  const {side, align} = splitPlacement(placement)
   const avoidCollisions = constrainSize || preventOverflow
 
   const {className: popupSizeClass, style: popupSizeStyle} = resolveProps(
@@ -305,14 +306,12 @@ export function Popover(
                   </UnanchoredPopup>
                 ) : (
                   <PopoverLayer
-                    align={align}
                     anchor={anchor}
                     avoidCollisions={avoidCollisions}
                     fallbackPlacements={fallbackPlacements}
                     floatingBoundary={floatingBoundary}
                     positionerStyle={positionerStyle}
                     referenceHidden={referenceHidden}
-                    side={side}
                     placement={placement}
                   >
                     <PopoverPrimitive.Popup
@@ -368,7 +367,6 @@ function ModalOverlay() {
 }
 
 function PopoverLayer(props: {
-  align: 'start' | 'center' | 'end'
   anchor: HTMLElement | null
   avoidCollisions: boolean
   children: ReactElement
@@ -377,11 +375,10 @@ function PopoverLayer(props: {
   placement: Placement
   positionerStyle: CSSProperties
   referenceHidden: boolean
-  side: 'top' | 'right' | 'bottom' | 'left'
 }) {
   const {zIndex} = useLayer()
+  const positionerRef = useRef<HTMLDivElement | null>(null)
   const {
-    align,
     anchor,
     avoidCollisions,
     children,
@@ -390,8 +387,18 @@ function PopoverLayer(props: {
     placement,
     positionerStyle,
     referenceHidden,
-    side,
   } = props
+  // Base UI can only flip a popup to the opposite side: a list of fallback placements is resolved
+  // here, and Base UI is given the one that fits
+  const hasFallbackPlacements = avoidCollisions && fallbackPlacements !== undefined
+  const resolvedPlacement = useFallbackPlacement({
+    boundary: floatingBoundary,
+    fallbackPlacements: hasFallbackPlacements ? fallbackPlacements : undefined,
+    placement,
+    positioner: positionerRef,
+    reference: anchor,
+  })
+  const {side, align} = splitPlacement(resolvedPlacement)
 
   return (
     <PopoverPrimitive.Positioner
@@ -402,11 +409,13 @@ function PopoverLayer(props: {
         avoidCollisions,
         fallbackPlacements,
         placement,
+        resolved: hasFallbackPlacements,
       })}
       collisionBoundary={floatingBoundary ?? CLIPPING_ANCESTORS}
       collisionPadding={4}
       data-reference-hidden={referenceHidden ? '' : undefined}
       data-ui="PopoverPositioner"
+      ref={positionerRef}
       // `Activity` hides the closed popover. Base UI also sets `hidden` until its own open state has
       // propagated, one commit after `open`, so an effect of the caller that focuses the content
       // when it opens would find it hidden
