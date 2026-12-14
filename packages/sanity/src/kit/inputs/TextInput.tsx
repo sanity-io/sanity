@@ -1,4 +1,5 @@
 import {CloseIcon} from '@sanity/icons/Close'
+import {type StyleXStyles} from '@stylexjs/stylex'
 import {Input, InputClear, InputGroup} from '@ui-sdk/react/input'
 import {type ComponentPropsWithRef, type ElementType, type HTMLProps, type ReactNode} from 'react'
 
@@ -40,6 +41,8 @@ export interface TextInputProps extends Omit<
   HTMLProps<HTMLInputElement>,
   'as' | 'prefix' | 'type' | 'ref' | 'size' | 'width' | 'value' | 'defaultValue'
 > {
+  /** StyleX styles from the caller, applied last. */
+  xstyle?: StyleXStyles
   /** @beta */
   __unstable_disableFocusRing?: boolean
   border?: boolean
@@ -97,6 +100,7 @@ export function TextInput(props: TextInputProps) {
     type,
     value,
     weight = 'regular',
+    xstyle,
     ...inputProps
   } = props
 
@@ -118,7 +122,7 @@ export function TextInput(props: TextInputProps) {
   ])
 
   return (
-    <div {...sx(styles.root, className, style)} data-ui="TextInput">
+    <div {...sx([styles.root, xstyle], className, style)} data-ui="TextInput">
       {prefix ? <span {...sx(styles.affix)}>{prefix}</span> : null}
       <InputGroup {...fieldProps}>
         {icon ? <span {...sx(styles.slot)}>{renderIcon(icon)}</span> : null}

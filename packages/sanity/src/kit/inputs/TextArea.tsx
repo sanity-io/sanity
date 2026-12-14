@@ -79,6 +79,8 @@ export interface TextAreaProps extends Omit<
   ComponentPropsWithRef<'textarea'>,
   'as' | 'children' | 'value' | 'defaultValue' | 'onSubmit'
 > {
+  /** StyleX styles from the caller, applied last. */
+  xstyle?: stylex.StyleXStyles
   /** @beta */
   __unstable_disableFocusRing?: boolean
   border?: boolean
@@ -107,6 +109,7 @@ export function TextArea(props: TextAreaProps) {
     style,
     value,
     weight = 'regular',
+    xstyle,
     ...textareaProps
   } = props
   const invalid = Boolean(customValidity)
@@ -126,6 +129,7 @@ export function TextArea(props: TextAreaProps) {
           paddingStyles(padding),
           radiusStyles(radius),
           fontSizeStyles(fontSize),
+          xstyle,
         ],
         className,
         style,

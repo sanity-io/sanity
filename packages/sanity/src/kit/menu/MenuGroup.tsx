@@ -1,4 +1,5 @@
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
+import {type StyleXStyles} from '@stylexjs/stylex'
 import {MenuContent, MenuSub, MenuSubContent, MenuSubTrigger} from '@ui-sdk/react/menu'
 import {type ElementType, type HTMLProps, type ReactNode} from 'react'
 
@@ -29,6 +30,8 @@ export interface MenuGroupProps extends Omit<
   HTMLProps<HTMLButtonElement>,
   'as' | 'ref' | 'children' | 'type' | 'size' | 'popover'
 > {
+  /** StyleX styles from the caller, applied last. */
+  xstyle?: StyleXStyles
   children?: ReactNode
   fontSize?: Responsive<number>
   gap?: Responsive<number>
@@ -57,6 +60,7 @@ export function MenuGroup(props: MenuGroupProps) {
     style,
     text,
     tone = 'default',
+    xstyle,
     ...rest
   } = props
   const {align, side} = parsePlacement(popover?.placement ?? 'right-start')
@@ -72,6 +76,7 @@ export function MenuGroup(props: MenuGroupProps) {
       radiusStyles(radius),
       fontSizeStyles(fontSize),
       gapStyles(gap),
+      xstyle,
     ],
     className,
     style,

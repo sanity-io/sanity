@@ -54,6 +54,8 @@ export interface TooltipProps extends Omit<
   HTMLProps<HTMLDivElement>,
   'as' | 'children' | 'content' | 'ref'
 > {
+  /** StyleX styles from the caller, applied last. */
+  xstyle?: stylex.StyleXStyles
   /** @beta */
   animate?: boolean
   arrow?: boolean
@@ -98,6 +100,7 @@ export function Tooltip(props: TooltipProps) {
     scheme,
     shadow: _shadow,
     style,
+    xstyle,
     zOffset,
     ...rest
   } = props
@@ -124,6 +127,7 @@ export function Tooltip(props: TooltipProps) {
             scheme === 'dark' && styles.dark,
             scheme === 'light' && styles.light,
             paddingStyles(padding),
+            xstyle,
           ],
           className,
           style,

@@ -39,7 +39,10 @@ const styles = stylex.create({
     display: 'flex',
     flexDirection: 'column',
     fontFamily: primitives['--sanity-font-family-sans'],
-    margin: 'auto',
+    height: 'fit-content',
+    inset: 0,
+    marginBlock: 'auto',
+    marginInline: 'auto',
     maxHeight: 'calc(100dvh - 2 * 8px)',
     maxWidth: 'calc(100vw - 2 * 8px)',
     overflow: 'hidden',
@@ -143,6 +146,8 @@ export interface DialogProps extends Omit<
   HTMLProps<HTMLDivElement>,
   'as' | 'id' | 'width' | 'ref' | 'content' | 'height'
 > {
+  /** StyleX styles from the caller, applied last. */
+  xstyle?: stylex.StyleXStyles
   /** @beta */
   __unstable_autoFocus?: boolean
   /** @beta */
@@ -195,6 +200,7 @@ export function Dialog(props: DialogProps) {
     scheme,
     style,
     width = 0,
+    xstyle,
     zOffset: zOffsetProp,
     ...rest
   } = props
@@ -234,6 +240,7 @@ export function Dialog(props: DialogProps) {
               ? styles.autoWidth
               : styles.width(CONTAINERS[Math.min(widthValue, CONTAINERS.length - 1)]!),
             radiusStyles(cardRadius),
+            xstyle,
           ],
           className,
           style,

@@ -63,6 +63,8 @@ export interface CheckboxProps extends Omit<
   ComponentPropsWithRef<'button'>,
   'as' | 'type' | 'onChange' | 'value'
 > {
+  /** StyleX styles from the caller, applied last. */
+  xstyle?: stylex.StyleXStyles
   checked?: boolean
   defaultChecked?: boolean
   indeterminate?: boolean
@@ -117,6 +119,7 @@ export function Checkbox(props: CheckboxProps) {
     indeterminate,
     onChange,
     style,
+    xstyle,
     ...rest
   } = props
   const invalid = Boolean(customValidity)
@@ -147,6 +150,7 @@ export function Checkbox(props: CheckboxProps) {
       (state.checked || state.indeterminate) && styles.checked,
       invalid && styles.invalid,
       state.disabled && styles.disabled,
+      xstyle,
     ],
     className,
     style,

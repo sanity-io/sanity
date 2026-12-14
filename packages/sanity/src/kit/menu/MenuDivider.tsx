@@ -1,19 +1,26 @@
+import {type StyleXStyles} from '@stylexjs/stylex'
 import {MenuSeparator} from '@ui-sdk/react/menu'
-import {type ComponentProps} from 'react'
+import {type HTMLProps} from 'react'
 
 import {sx} from '../sx'
 import {menuStyles} from './menuStyles'
 
 /** @public */
-export type MenuDividerProps = Omit<ComponentProps<typeof MenuSeparator>, 'children'>
+export interface MenuDividerProps extends Omit<
+  HTMLProps<HTMLDivElement>,
+  'as' | 'children' | 'ref'
+> {
+  /** StyleX styles from the caller, applied last. */
+  xstyle?: StyleXStyles
+}
 
 /** A line between groups of menu items. */
 export function MenuDivider(props: MenuDividerProps) {
-  const {className, style, ...rest} = props
+  const {className, style, xstyle, ...rest} = props
   return (
     <MenuSeparator
       {...rest}
-      {...sx(menuStyles.separator, className as string, style as never)}
+      {...sx([menuStyles.separator, xstyle], className, style)}
       data-ui="MenuDivider"
     />
   )

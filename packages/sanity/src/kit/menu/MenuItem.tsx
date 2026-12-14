@@ -1,3 +1,4 @@
+import {type StyleXStyles} from '@stylexjs/stylex'
 import {MenuItem as UiMenuItem} from '@ui-sdk/react/menu'
 import {type ComponentProps, type ElementType, type ReactNode, use} from 'react'
 
@@ -27,6 +28,8 @@ export interface MenuItemProps extends Omit<
   ComponentProps<typeof UiMenuItem>,
   'children' | 'onSelect' | 'value'
 > {
+  /** StyleX styles from the caller, applied last. */
+  xstyle?: StyleXStyles
   /** Renders the item as another element or component, like `as="a"` for a link. */
   as?: ElementType
   fontSize?: Responsive<number>
@@ -68,6 +71,7 @@ export function MenuItem(props: MenuItemProps) {
     style,
     text,
     tone = 'default',
+    xstyle,
     ...rest
   } = props
   const items = use(MenuItemsContext)
@@ -84,6 +88,7 @@ export function MenuItem(props: MenuItemProps) {
       radiusStyles(radius),
       fontSizeStyles(fontSize),
       gapStyles(gap),
+      xstyle,
     ],
     className,
     style,

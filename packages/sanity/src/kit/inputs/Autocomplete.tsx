@@ -69,6 +69,8 @@ export interface BaseAutocompleteOption {
 
 /** @public */
 export interface AutocompleteProps<Option extends BaseAutocompleteOption = BaseAutocompleteOption> {
+  /** StyleX styles from the caller, applied last. */
+  xstyle?: stylex.StyleXStyles
   border?: boolean
   customValidity?: string
   filterOption?: (query: string, option: Option) => boolean
@@ -161,6 +163,7 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
     style,
     suffix,
     value = '',
+    xstyle,
     ...inputProps
   } = props
 
@@ -225,7 +228,7 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
       status={loading ? 'loading' : 'idle'}
       value={text}
     >
-      <div {...sx(fieldStyles.root, className, style)} data-ui="Autocomplete">
+      <div {...sx([fieldStyles.root, xstyle], className, style)} data-ui="Autocomplete">
         {prefix ? <span {...sx(fieldStyles.affix)}>{prefix}</span> : null}
         <div {...fieldClassName}>
           {icon ? <span {...sx(fieldStyles.slot)}>{renderIcon(icon)}</span> : null}

@@ -52,6 +52,8 @@ const styles = stylex.create({
 
 /** @public */
 export interface RadioProps extends Omit<HTMLProps<HTMLInputElement>, 'as' | 'type'> {
+  /** StyleX styles from the caller, applied last. */
+  xstyle?: stylex.StyleXStyles
   customValidity?: string
 }
 
@@ -60,13 +62,13 @@ export interface RadioProps extends Omit<HTMLProps<HTMLInputElement>, 'as' | 'ty
  * sites group radios by `name` across the page, so this stays a native radio input with kit styles.
  */
 export function Radio(props: RadioProps) {
-  const {className, customValidity, ref, style, ...rest} = props
+  const {className, customValidity, ref, style, xstyle, ...rest} = props
   const invalid = Boolean(customValidity)
 
   return (
     <input
       {...rest}
-      {...sx([styles.root, invalid && styles.invalid], className, style)}
+      {...sx([styles.root, invalid && styles.invalid, xstyle], className, style)}
       aria-invalid={invalid || undefined}
       data-ui="Radio"
       ref={(node) => {

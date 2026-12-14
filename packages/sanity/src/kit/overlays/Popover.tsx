@@ -63,6 +63,8 @@ export interface PopoverProps extends Omit<
   HTMLProps<HTMLDivElement>,
   'as' | 'children' | 'content' | 'width' | 'ref'
 > {
+  /** StyleX styles from the caller, applied last. */
+  xstyle?: stylex.StyleXStyles
   /** @beta */
   __unstable_margins?: [number, number, number, number]
   animate?: boolean
@@ -120,6 +122,7 @@ export function Popover(props: PopoverProps) {
     style,
     tone = 'default',
     width,
+    xstyle,
     zOffset,
     ...rest
   } = props
@@ -138,6 +141,7 @@ export function Popover(props: PopoverProps) {
     typeof widthValue === 'number' && styles.width(`${widthValue}px`),
     radiusStyles(radius),
     paddingStyles(padding),
+    xstyle,
   ]
 
   const trigger = children && !referenceElement ? <PopoverTrigger render={children} /> : null

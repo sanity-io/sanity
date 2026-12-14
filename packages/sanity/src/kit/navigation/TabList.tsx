@@ -20,6 +20,8 @@ const styles = stylex.create({
 
 /** @public */
 export interface TabListProps extends Omit<HTMLProps<HTMLDivElement>, 'as' | 'height' | 'ref'> {
+  /** StyleX styles from the caller, applied last. */
+  xstyle?: stylex.StyleXStyles
   children: ReactNode
   gap?: Responsive<number>
 }
@@ -39,7 +41,7 @@ function selectedTabId(children: ReactNode): string | null {
  * tabs never change it themselves. Arrow keys move focus only, as in v4.
  */
 export function TabList(props: TabListProps) {
-  const {children, className, gap = 1, style, ...rest} = props
+  const {children, className, gap = 1, style, xstyle, ...rest} = props
 
   return (
     <Tabs
@@ -50,7 +52,7 @@ export function TabList(props: TabListProps) {
     >
       <TabsList
         {...rest}
-        {...sx([styles.list, gapStyles(gap)], className, style)}
+        {...sx([styles.list, gapStyles(gap), xstyle], className, style)}
         data-ui="TabList"
       >
         {children}

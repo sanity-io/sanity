@@ -1,3 +1,4 @@
+import {type StyleXStyles} from '@stylexjs/stylex'
 import {Menu as UiMenu, MenuContent} from '@ui-sdk/react/menu'
 import {type HTMLProps, type ReactNode, use, useMemo} from 'react'
 
@@ -13,6 +14,8 @@ export interface MenuProps extends Omit<
   HTMLProps<HTMLDivElement>,
   'as' | 'height' | 'role' | 'tabIndex' | 'ref'
 > {
+  /** StyleX styles from the caller, applied last. */
+  xstyle?: StyleXStyles
   children?: ReactNode
   gap?: Responsive<number>
   /** Runs when an item is clicked, before the menu closes. */
@@ -27,7 +30,7 @@ export interface MenuProps extends Omit<
  * moves focus into the menu and closes it itself.
  */
 export function Menu(props: MenuProps) {
-  const {children, className, gap = 1, onItemClick, padding = 1, style, ...rest} = props
+  const {children, className, gap = 1, onItemClick, padding = 1, style, xstyle, ...rest} = props
   const host = use(MenuHostContext)
   const items = useMemo<MenuItemsValue>(() => ({onItemClick}), [onItemClick])
   const popover = host?.popover
@@ -51,6 +54,7 @@ export function Menu(props: MenuProps) {
             popover?.radius !== undefined && radiusStyles(popover.radius),
             paddingStyles(padding),
             gapStyles(gap),
+            xstyle,
           ],
           className,
           style,

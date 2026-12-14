@@ -136,6 +136,8 @@ export interface SelectProps extends Omit<
   ComponentPropsWithRef<'button'>,
   'as' | 'onChange' | 'value' | 'defaultValue' | 'type' | 'children'
 > {
+  /** StyleX styles from the caller, applied last. */
+  xstyle?: stylex.StyleXStyles
   children?: ReactNode
   customValidity?: string
   defaultValue?: string
@@ -246,6 +248,7 @@ export function Select(props: SelectProps) {
     required,
     style,
     value,
+    xstyle,
     ...triggerProps
   } = props
 
@@ -276,6 +279,7 @@ export function Select(props: SelectProps) {
       radiusStyles(radius),
       fontSizeStyles(fontSize),
       gapStyles(gap),
+      xstyle,
     ],
     className,
     style,

@@ -148,6 +148,16 @@ describe('TextInput', () => {
     expect(screen.getByRole('textbox', {name: 'Search'})).toHaveValue('')
   })
 
+  it('merges className and style onto the root and passes the rest to the input', () => {
+    render(
+      <TextInput aria-label="Name" className="custom" data-testid="input" style={{opacity: 0.5}} />,
+    )
+    const root = screen.getByRole('textbox', {name: 'Name'}).closest('[data-ui="TextInput"]')!
+    expect(root).toHaveClass('custom')
+    expect(root).toHaveStyle({opacity: '0.5'})
+    expect(screen.getByTestId('input').tagName).toBe('INPUT')
+  })
+
   it('forwards ref to the input and marks customValidity as invalid', () => {
     const ref = {current: null as HTMLInputElement | null}
     render(<TextInput aria-label="Name" customValidity="Required" ref={ref} />)

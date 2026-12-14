@@ -67,6 +67,8 @@ export interface SwitchProps extends Omit<
   ComponentPropsWithRef<'button'>,
   'as' | 'type' | 'onChange' | 'value'
 > {
+  /** StyleX styles from the caller, applied last. */
+  xstyle?: stylex.StyleXStyles
   checked?: boolean
   defaultChecked?: boolean
   indeterminate?: boolean
@@ -89,6 +91,7 @@ export function Switch(props: SwitchProps) {
     indeterminate: _indeterminate,
     onChange,
     style,
+    xstyle,
     ...rest
   } = props
 
@@ -111,6 +114,7 @@ export function Switch(props: SwitchProps) {
       !state.disabled && styles.hover,
       state.checked && styles.checked,
       state.disabled && styles.disabled,
+      xstyle,
     ],
     className,
     style,

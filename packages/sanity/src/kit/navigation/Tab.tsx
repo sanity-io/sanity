@@ -47,6 +47,8 @@ export interface TabProps extends Omit<
   HTMLProps<HTMLButtonElement>,
   'as' | 'label' | 'type' | 'width' | 'ref'
 > {
+  /** StyleX styles from the caller, applied last. */
+  'xstyle'?: stylex.StyleXStyles
   'aria-controls': string
   'focused'?: boolean
   'fontSize'?: Responsive<number>
@@ -76,6 +78,7 @@ export function Tab(props: TabProps) {
     selected,
     style,
     tone = 'default',
+    xstyle,
     ...rest
   } = props
 
@@ -89,6 +92,7 @@ export function Tab(props: TabProps) {
       state.disabled && [styles.disabled, bleedDisabledStyle(tone)],
       paddingStyles(padding),
       fontSizeStyles(fontSize),
+      xstyle,
     ],
     className,
     style,

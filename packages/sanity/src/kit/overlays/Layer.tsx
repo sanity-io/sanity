@@ -1,3 +1,4 @@
+import {type StyleXStyles} from '@stylexjs/stylex'
 import {
   // oxlint-disable-next-line eslint/no-restricted-imports -- the kit is imported relatively into the one `sanity` bundle, so its contexts cannot be duplicated
   createContext,
@@ -81,6 +82,8 @@ export function useLayer(): LayerContextValue {
 
 /** @public */
 export interface LayerProps extends Omit<HTMLProps<HTMLDivElement>, 'as'> {
+  /** StyleX styles from the caller, applied last. */
+  xstyle?: StyleXStyles
   as?: ElementType
   /** Fires when the layer becomes the top layer after it wasn't. */
   onActivate?: (props: {activeElement: HTMLElement | null}) => void
@@ -107,7 +110,16 @@ function ActivationWatcher(props: {onActivate?: LayerProps['onActivate']}) {
  * layers above it close, and `zOffset` moves its `zIndex`.
  */
 export function Layer(props: LayerProps) {
-  const {as: Element = 'div', children, className, onActivate, style, zOffset, ...rest} = props
+  const {
+    as: Element = 'div',
+    children,
+    className,
+    onActivate,
+    style,
+    xstyle,
+    zOffset,
+    ...rest
+  } = props
   const parent = use(LayerContext)
   const registerWithParent = parent?.registerChild
   const zIndex = (parent?.zIndex ?? 0) + 1 + firstOffset(zOffset)
@@ -115,7 +127,7 @@ export function Layer(props: LayerProps) {
   useEffect(() => registerWithParent?.(), [registerWithParent])
 
   return (
-    <Element {...rest} {...sx([], className, {...style, zIndex})} data-ui="Layer">
+    <Element {...rest} {...sx([xstyle], className, {...style, zIndex})} data-ui="Layer">
       <LayerProvider zOffset={zOffset}>
         <ActivationWatcher onActivate={onActivate} />
         {children}

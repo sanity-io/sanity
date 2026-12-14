@@ -1,3 +1,4 @@
+import {type StyleXStyles} from '@stylexjs/stylex'
 import {type HTMLProps} from 'react'
 
 import {paddingStyles, type Responsive} from '../interactive/responsive'
@@ -8,6 +9,8 @@ export interface TabPanelProps extends Omit<
   HTMLProps<HTMLDivElement>,
   'as' | 'aria-labelledby' | 'id' | 'role' | 'ref'
 > {
+  /** StyleX styles from the caller, applied last. */
+  'xstyle'?: StyleXStyles
   'aria-labelledby': string
   'id': string
   'padding'?: Responsive<number>
@@ -19,11 +22,11 @@ export interface TabPanelProps extends Omit<
  * `TabList`, pairing the two by `id` and `aria-labelledby`.
  */
 export function TabPanel(props: TabPanelProps) {
-  const {className, padding, style, ...rest} = props
+  const {className, padding, style, xstyle, ...rest} = props
   return (
     <div
       {...rest}
-      {...sx(padding === undefined ? [] : paddingStyles(padding), className, style)}
+      {...sx([padding === undefined ? [] : paddingStyles(padding), xstyle], className, style)}
       data-ui="TabPanel"
       role="tabpanel"
     />
