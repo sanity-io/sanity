@@ -4,8 +4,8 @@ import {type KitScales} from './tokens'
 export type KitScheme = 'light' | 'dark'
 
 /**
- * The tones a `Card` or the `KitProvider` can have. `neutral` renders with the default tone's
- * colours, as the Sanity theme has no separate neutral surface.
+ * The tones a `Card` or the `KitProvider` can have. `neutral` is the muted gray surface of v4's
+ * neutral tone, which the Sanity theme calls `transparent`.
  * @internal
  */
 export type KitTone =
