@@ -1,29 +1,73 @@
+import {CodeBlock} from '@astryxdesign/core/CodeBlock'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {BulbOutlineIcon} from '@sanity/icons/BulbOutline'
 import {UnknownIcon} from '@sanity/icons/Unknown'
-import {Card, type Theme, useClickOutsideEvent} from '@sanity/ui'
 import {resolveTypeName} from '@sanity/util/content'
+import * as stylex from '@stylexjs/stylex'
 import {type FocusEvent, useCallback, useRef, useState} from 'react'
-import {styled} from 'styled-components'
-import {Code, Text, Box, Flex, VStack, type TextProps, Icon} from 'ui5'
 
 import {Popover} from '../../../../../../ui-components/popover/Popover'
+import {StudioCard, useClickOutsideEvent} from '../../../../../astryx'
 import {InlineCode} from '../../../../../i18n/components/InlineCode'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../../../i18n/Translate'
+import {
+  iconSizeStyles,
+  iconToneStyles,
+  textToneStyles,
+  type TextTone,
+} from '../../common/typography'
 
-const PopoverCard = styled(Card)`
-  max-width: ${({theme}: {theme: Theme}) => theme.sanity.container[1] /* oxlint-disable-line no-deprecated -- will fix in follow up PR */}px;
-`
+const styles = stylex.create({
+  popoverCard: {
+    margin: primitives['--sanity-space-1'],
+    maxWidth: primitives['--sanity-container-1'],
+  },
+  inlineIcon: {
+    display: 'inline',
+    margin: '-0.375rem',
+  },
+  flex1: {
+    flex: 1,
+  },
+  fullHeight: {
+    height: '100%',
+  },
+  listIcon: {
+    margin: '-0.4375rem',
+  },
+  listIconBox: {
+    marginInlineEnd: primitives['--sanity-space-3'],
+  },
+  listText: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  gridContent: {
+    marginTop: primitives['--sanity-space-2'],
+  },
+  gridIconBox: {
+    margin: primitives['--sanity-space-1'],
+  },
+  gridIcon: {
+    margin: '-0.5625rem',
+  },
+})
 
 interface Props {
   value: unknown
   onFocus?: (event: FocusEvent) => void
   vertical?: boolean
-  tone?: TextProps['tone']
+  tone?: TextTone
 }
 
 export function IncompatibleItemType(props: Props) {
-  const {value, onFocus, vertical, tone, ...rest} = props
+  const {value, onFocus, vertical: _vertical, tone = 'default', ...rest} = props
   const [showDetails, setShowDetails] = useState(false)
   const popoverRef = useRef<HTMLDivElement | null>(null)
 
@@ -54,14 +98,20 @@ export function IncompatibleItemType(props: Props) {
       constrainSize
       tone="default"
       content={
-        <PopoverCard margin={1} padding={3} onKeyDown={handleKeyDown} tabIndex={0} overflow="auto">
-          <VStack gap={4}>
-            <Box>
-              <Text weight="medium" as="div" trim={true}>
+        <StudioCard
+          padding={3}
+          onKeyDown={handleKeyDown}
+          tabIndex={0}
+          overflow="auto"
+          xstyle={styles.popoverCard}
+        >
+          <VStack gap={5}>
+            <div>
+              <Text display="block" weight="medium">
                 {t('inputs.array.error.type-is-incompatible-title')}
               </Text>
-            </Box>
-            <Text size={1} as="div" trim={true}>
+            </div>
+            <Text display="block" type="supporting">
               <Translate
                 t={t}
                 i18nKey="inputs.array.error.current-schema-not-declare-description"
@@ -69,50 +119,58 @@ export function IncompatibleItemType(props: Props) {
                 components={{code: InlineCode}}
               />
             </Text>
-            <Box>
-              <Text size={1} as="div" trim={true}>
+            <div>
+              <Text display="block" type="supporting">
                 <Icon
-                  size={1}
-                  muted
                   icon={BulbOutlineIcon}
-                  style={{margin: '-0.375rem', display: 'inline'}}
+                  size="md"
+                  color="secondary"
+                  xstyle={[iconSizeStyles.size1, styles.inlineIcon]}
                 />{' '}
                 {t('inputs.array.error.can-delete-but-no-edit-description')}
               </Text>
-            </Box>
+            </div>
             <VStack gap={2}>
-              <Text size={1} weight="medium" as="div" trim={true}>
+              <Text display="block" type="supporting" weight="medium">
                 {t('inputs.array.error.json-representation-description')}
               </Text>
-              <Card padding={2} overflow="auto" border>
-                <Code size={1} language="json" trim>
-                  {JSON.stringify(value, null, 2)}
-                </Code>
-              </Card>
+              <StudioCard padding={2} overflow="auto" border>
+                <CodeBlock
+                  code={JSON.stringify(value, null, 2)}
+                  language="json"
+                  hasCopyButton={false}
+                  hasLanguageLabel={false}
+                  size="sm"
+                />
+              </StudioCard>
             </VStack>
           </VStack>
-        </PopoverCard>
+        </StudioCard>
       }
     >
-      <Card
+      <StudioCard
         as="button"
         type="button"
         radius={2}
         tone="inherit"
         paddingX={2}
         paddingY={3}
-        style={{height: '100%'}}
         onFocus={onFocus}
         onClick={handleShowDetails}
         onKeyDown={handleKeyDown}
-        __unstable_focusRing
+        focusRing
+        xstyle={styles.fullHeight}
         {...rest}
       >
-        <Flex gap={4} marginTop={2} flexDirection="column">
-          <Flex margin={1} justifyContent="center">
-            <Icon size={4} icon={UnknownIcon} tone={tone} style={{margin: '-0.5625rem'}} />
-          </Flex>
-          <Text align="center" size={1} as="div" trim={true} tone={tone}>
+        <VStack gap={5} xstyle={styles.gridContent}>
+          <HStack justify="center" xstyle={styles.gridIconBox}>
+            <Icon
+              icon={UnknownIcon}
+              size="md"
+              xstyle={[iconSizeStyles.size4, iconToneStyles[tone], styles.gridIcon]}
+            />
+          </HStack>
+          <Text display="block" type="supporting" justify="center" xstyle={textToneStyles[tone]}>
             <Translate
               t={t}
               i18nKey="inputs.array.error.type-is-incompatible-prompt"
@@ -120,8 +178,8 @@ export function IncompatibleItemType(props: Props) {
               components={{code: InlineCode}}
             />
           </Text>
-        </Flex>
-      </Card>
+        </VStack>
+      </StudioCard>
     </Popover>
   )
 }

@@ -1,14 +1,15 @@
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {AddDocumentIcon} from '@sanity/icons/AddDocument'
 import {CopyIcon} from '@sanity/icons/Copy'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {type SchemaType, type UploadState} from '@sanity/types'
-import {Card, type CardTone} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useImperativeHandle, useMemo, useRef, useState} from 'react'
-import {Box} from 'ui5'
 
 import {Menu} from '../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../../../ui-components/menuItem/MenuItem'
+import {StudioCard, type StudioCardTone} from '../../../../../astryx'
 import {ChangeIndicator} from '../../../../../changeIndicators/ChangeIndicator'
 import {ContextMenuButton} from '../../../../../components/contextMenuButton/ContextMenuButton'
 import {LoadingBlock} from '../../../../../components/loadingBlock/LoadingBlock'
@@ -34,6 +35,19 @@ import {useInsertMenuMenuItems} from '../InsertMenuMenuItems'
 
 type PreviewItemProps<Item extends ObjectItem> = Omit<ObjectItemProps<Item>, 'renderDefault'>
 
+const styles = stylex.create({
+  validation: {
+    paddingBlock: primitives['--sanity-space-3'],
+    paddingInline: primitives['--sanity-space-1'],
+  },
+  item: {
+    paddingInline: primitives['--sanity-space-1'],
+  },
+  previewCard: {
+    position: 'relative',
+  },
+})
+
 function getTone({
   readOnly,
   hasErrors,
@@ -42,7 +56,7 @@ function getTone({
   readOnly: boolean | undefined
   hasErrors: boolean
   hasWarnings: boolean
-}): CardTone {
+}): StudioCardTone {
   if (readOnly) {
     return 'transparent'
   }
@@ -53,7 +67,6 @@ function getTone({
 }
 const MENU_POPOVER_PROPS = {portal: true, tone: 'default'} as const
 
-const BUTTON_CARD_STYLE = {position: 'relative'} as const
 const EMPTY_ARRAY: never[] = []
 export function PreviewItem<Item extends ObjectItem = ObjectItem>(props: PreviewItemProps<Item>) {
   const {
@@ -154,9 +167,9 @@ export function PreviewItem<Item extends ObjectItem = ObjectItem>(props: Preview
   const childValidation = useChildValidation(path, true)
   const validation = useMemo(() => {
     return childValidation.length === 0 ? null : (
-      <Box paddingX={1} paddingY={3}>
+      <div {...stylex.props(styles.validation)}>
         <FormFieldValidationStatus validation={childValidation} __unstable_showSummary />
-      </Box>
+      </div>
     )
   }, [childValidation])
 
@@ -274,7 +287,7 @@ export function PreviewItem<Item extends ObjectItem = ObjectItem>(props: Preview
       selected={open}
       readOnly={!!readOnly}
     >
-      <Card
+      <StudioCard
         as="button"
         type="button"
         tone="inherit"
@@ -289,8 +302,8 @@ export function PreviewItem<Item extends ObjectItem = ObjectItem>(props: Preview
         onClick={handleClick}
         ref={setPreviewCardElement}
         onFocus={onFocus}
-        __unstable_focusRing
-        style={BUTTON_CARD_STYLE}
+        focusRing
+        xstyle={styles.previewCard}
       >
         {renderPreview({
           schemaType: props.schemaType,
@@ -302,7 +315,7 @@ export function PreviewItem<Item extends ObjectItem = ObjectItem>(props: Preview
         })}
 
         {resolvingInitialValue && <LoadingBlock fill />}
-      </Card>
+      </StudioCard>
     </RowLayout>
   )
 
@@ -312,7 +325,7 @@ export function PreviewItem<Item extends ObjectItem = ObjectItem>(props: Preview
     // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
     <EnhancedObjectDialogProvider>
       <ChangeIndicator path={path} isChanged={changed} hasFocus={Boolean(focused)}>
-        <Box paddingX={1}>{item}</Box>
+        <div {...stylex.props(styles.item)}>{item}</div>
       </ChangeIndicator>
 
       {openPortal && (

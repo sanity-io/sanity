@@ -1,5 +1,4 @@
 import {type SchemaType} from '@sanity/types'
-import {useClickOutsideEvent, useGlobalKeyDown} from '@sanity/ui'
 import {useCallback, useMemo, useReducer, useRef} from 'react'
 
 import {
@@ -7,6 +6,7 @@ import {
   type InsertMenuProps as SanityInsertMenuProps,
 } from '../../../../../insert-menu/InsertMenu'
 import {Popover, type PopoverProps} from '../../../../../ui-components/popover/Popover'
+import {useClickOutsideEvent, useGlobalKeyDown} from '../../../../astryx'
 import {usePortalBoundary} from '../../../../components/portalBoundary/usePortalBoundary'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 

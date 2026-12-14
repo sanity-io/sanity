@@ -1,14 +1,24 @@
+import {CheckboxInput} from '@astryxdesign/core/CheckboxInput'
+import {HStack} from '@astryxdesign/core/HStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type ArraySchemaType} from '@sanity/types'
-import {Checkbox} from '@sanity/ui'
 import {resolveTypeName} from '@sanity/util/content'
+import * as stylex from '@stylexjs/stylex'
 import startCase from 'lodash-es/startCase.js'
 import {useMemo} from 'react'
-import {Text, Grid, Flex, Box} from 'ui5'
 
 import {ChangeIndicator} from '../../../../changeIndicators/ChangeIndicator'
 import {set, unset} from '../../../patch/patch'
 import {type ArrayOfPrimitivesInputProps} from '../../../types/inputProps'
 import {IncompatibleItemType} from '../ArrayOfObjectsInput/List/IncompatibleItemType'
+
+const styles = stylex.create({
+  grid: (columns: number) => ({
+    display: 'grid',
+    gap: primitives['--sanity-space-2'],
+    gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+  }),
+})
 
 function isPrimitiveOption(option: unknown): option is NormalizedPrimitiveOption {
   return Boolean(option && typeof option === 'object' && 'title' in option && 'value' in option)
@@ -78,13 +88,12 @@ export function ArrayOfPrimitiveOptionsInput(props: ArrayOfPrimitivesInputProps)
 
   return (
     <ChangeIndicator path={path} isChanged={changed} hasFocus={false}>
-      <Grid
-        gap={2}
-        gridTemplateColumns={`repeat(${isGrid ? Math.min(options.length, 4) : 1}, minmax(0, 1fr))`}
+      <div
         // The field's focus ref lands here, and a div only takes `focus()` (and scrolls into
         // view) with a tabIndex. -1 keeps the checkboxes the only tab stops.
         tabIndex={-1}
         {...elementProps}
+        {...stylex.props(styles.grid(isGrid ? Math.min(options.length, 4) : 1))}
       >
         {options.map((option, index) => {
           const optionType = getMemberTypeOfItem(schemaType, option)
@@ -94,28 +103,23 @@ export function ArrayOfPrimitiveOptionsInput(props: ArrayOfPrimitivesInputProps)
 
           return (
             // oxlint-disable-next-line no-array-index-key
-            <Flex key={index} alignItems="center" as="label">
-              <Checkbox
-                disabled={disabled}
-                checked={checked}
-                onChange={(e) => handleChange(e.currentTarget.checked, option.value)}
+            <HStack key={index} align="center">
+              <CheckboxInput
+                isDisabled={disabled}
+                value={checked}
+                onChange={(nextChecked) => handleChange(nextChecked, option.value)}
                 onFocus={() => onIndexFocus(index)}
-                readOnly={readOnly}
+                isReadOnly={readOnly}
+                label={option.title}
               />
-
-              <Box padding={2}>
-                <Text as="div" trim={true}>
-                  {option.title}
-                </Text>
-              </Box>
 
               {!optionType && (
                 <IncompatibleItemType value={option} onFocus={() => onIndexFocus(index)} />
               )}
-            </Flex>
+            </HStack>
           )
         })}
-      </Grid>
+      </div>
     </ChangeIndicator>
   )
 }

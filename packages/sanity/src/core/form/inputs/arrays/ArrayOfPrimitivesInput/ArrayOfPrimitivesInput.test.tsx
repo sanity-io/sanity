@@ -1,5 +1,4 @@
 import {type ArraySchemaType, type Path} from '@sanity/types'
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {type ReactNode} from 'react'
@@ -81,12 +80,7 @@ function renderArrayOfPrimitivesInput(options: {
     value: members.map((member) => member.item.value),
   } as unknown as ArrayOfPrimitivesInputProps
 
-  return render(<ArrayOfPrimitivesInput {...props} />, {
-    wrapper: ({children}: {children: ReactNode}) => (
-      // oxlint-disable-next-line no-deprecated -- matches the surrounding array input tests
-      <ThemeProvider theme={studioTheme}>{children}</ThemeProvider>
-    ),
-  })
+  return render(<ArrayOfPrimitivesInput {...props} />)
 }
 
 function renderedMemberCount(): number {

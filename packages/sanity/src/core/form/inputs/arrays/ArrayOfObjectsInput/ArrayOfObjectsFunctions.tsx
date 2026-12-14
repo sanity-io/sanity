@@ -1,8 +1,9 @@
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {AddIcon} from '@sanity/icons/Add'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {type ArraySchemaType} from '@sanity/types'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useState} from 'react'
-import {Grid} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
@@ -14,6 +15,17 @@ import {type ArrayInputFunctionsProps} from '../../../types/_transitional'
 import {type ObjectItem} from '../../../types/itemProps'
 import {useArrayValidation} from '../common/ArrayValidationContext'
 import {useInsertMenuPopover} from './InsertMenuPopover'
+
+const styles = stylex.create({
+  grid: {
+    display: 'grid',
+  },
+  buttons: {
+    display: 'grid',
+    gap: primitives['--sanity-space-1'],
+    gridTemplateColumns: 'repeat(auto-fit, minmax(100px, 1fr))',
+  },
+})
 
 /**
  * @hidden
@@ -92,9 +104,9 @@ export function ArrayOfObjectsFunctions<
   if (readOnly) {
     return (
       <Tooltip portal content={t('inputs.array.read-only-label')}>
-        <Grid>
+        <div {...stylex.props(styles.grid)}>
           <Button {...insertButtonProps} data-testid="add-read-object-button" disabled />
-        </Grid>
+        </div>
       </Tooltip>
     )
   }
@@ -102,19 +114,15 @@ export function ArrayOfObjectsFunctions<
   if (maxReached) {
     return (
       <Tooltip portal content={t('inputs.array.action.max-reached')}>
-        <Grid>
+        <div {...stylex.props(styles.grid)}>
           <Button {...insertButtonProps} data-testid="add-max-reached-object-button" disabled />
-        </Grid>
+        </div>
       </Tooltip>
     )
   }
 
   return (
-    <Grid
-      ref={setGridElement}
-      gap={1}
-      style={{gridTemplateColumns: 'repeat(auto-fit, minmax(100px, 1fr))'}}
-    >
+    <div ref={setGridElement} {...stylex.props(styles.buttons)}>
       {schemaType.of.length === 1 ? (
         <Button
           {...insertButtonProps}
@@ -136,6 +144,6 @@ export function ArrayOfObjectsFunctions<
         </>
       )}
       {children}
-    </Grid>
+    </div>
   )
 }

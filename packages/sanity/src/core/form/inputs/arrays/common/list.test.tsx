@@ -1,6 +1,5 @@
 import {DndContext} from '@dnd-kit/core'
 import {SortableContext} from '@dnd-kit/sortable'
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import {type ReactNode, type RefObject, useEffect} from 'react'
 import {describe, expect, it, vi} from 'vitest'
@@ -18,14 +17,9 @@ function Probe({onRootRef}: {onRootRef: (ref: ObservedRef) => void}) {
   return <div data-testid="probe" />
 }
 
-function renderWithTheme(children: ReactNode) {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  return render(<ThemeProvider theme={studioTheme}>{children}</ThemeProvider>)
-}
-
 describe('List', () => {
   it.each([false, true])('keeps the sorting props off the grid when sortable is %s', (sortable) => {
-    renderWithTheme(
+    render(
       <List axis="y" items={['item-1']} sortable={sortable} data-testid="list">
         <Item id="item-1" sortable={sortable}>
           item
@@ -43,7 +37,7 @@ describe('List', () => {
 describe('Item', () => {
   it('provides its root element to descendants when not sortable', () => {
     const onRootRef = vi.fn<(ref: ObservedRef) => void>()
-    renderWithTheme(
+    render(
       <Item id="item-1" sortable={false}>
         <Probe onRootRef={onRootRef} />
       </Item>,
@@ -57,7 +51,7 @@ describe('Item', () => {
 
   it('provides its root element to descendants when sortable', () => {
     const onRootRef = vi.fn<(ref: ObservedRef) => void>()
-    renderWithTheme(
+    render(
       <DndContext>
         <SortableContext items={['item-1']}>
           <Item id="item-1" sortable>
@@ -75,7 +69,7 @@ describe('Item', () => {
 
   it('still forwards its ref to the caller', () => {
     const forwardedRef = vi.fn()
-    renderWithTheme(
+    render(
       <Item id="item-1" sortable={false} ref={forwardedRef}>
         <Probe onRootRef={vi.fn()} />
       </Item>,
@@ -86,7 +80,7 @@ describe('Item', () => {
 
   it('does not provide a root element outside of an array item', () => {
     const onRootRef = vi.fn<(ref: ObservedRef) => void>()
-    renderWithTheme(<Probe onRootRef={onRootRef} />)
+    render(<Probe onRootRef={onRootRef} />)
 
     expect(onRootRef).toHaveBeenCalledWith(null)
   })

@@ -1,20 +1,50 @@
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {TextInput} from '@astryxdesign/core/TextInput'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ImageIcon} from '@sanity/icons/Image'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {type FormNodeValidation} from '@sanity/types'
-import {Card, TextInput} from '@sanity/ui'
-import {type ReactNode} from 'react'
-import {Text, Box, VStack, Icon} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
+import {type ReactNode, useState} from 'react'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
+import {StudioCard} from '../../../../astryx'
 import {ContextMenuButton} from '../../../../components/contextMenuButton/ContextMenuButton'
 import {FieldPresenceInner} from '../../../../presence/FieldPresence'
 import {FormFieldValidationStatus} from '../../../components/formField/FormFieldValidationStatus'
 import {Item, List} from '../common/list'
+import {iconSizeStyles, mutedStyles} from '../common/typography'
 import {CellLayout} from '../layouts/CellLayout'
 import {RowLayout} from '../layouts/RowLayout'
+
+const styles = stylex.create({
+  validation: {
+    paddingBlock: primitives['--sanity-space-3'],
+    paddingInline: primitives['--sanity-space-1'],
+  },
+  footer: {
+    paddingInline: primitives['--sanity-space-2'],
+    paddingBottom: primitives['--sanity-space-2'],
+  },
+  page: {
+    maxWidth: 640,
+  },
+  previewCard: {
+    flex: 1,
+  },
+  media: {
+    display: 'flex',
+    justifyContent: 'center',
+  },
+  mediaIcon: {
+    margin: '-0.5625rem',
+  },
+})
 
 const MENU_POPOVER_PROPS = {portal: true, tone: 'default'} as const
 const GRID_ITEMS = ['cell-a', 'cell-b', 'cell-c']
@@ -49,35 +79,47 @@ function ItemMenu({id}: {id: string}) {
 }
 
 const validation = (
-  <Box paddingX={1} paddingY={3}>
+  <div {...stylex.props(styles.validation)}>
     <FormFieldValidationStatus validation={REQUIRED_ERROR} />
-  </Box>
+  </div>
 )
 
 const presence = <FieldPresenceInner presence={PRESENCE} maxAvatars={1} />
 
+function StoryInput({defaultValue, readOnly}: {defaultValue: string; readOnly?: boolean}) {
+  const [value, setValue] = useState(defaultValue)
+  return (
+    <TextInput
+      isLabelHidden
+      isReadOnly={readOnly}
+      label={defaultValue}
+      onChange={setValue}
+      value={value}
+    />
+  )
+}
+
 function CellPreview({title, media}: {title: string; media?: ReactNode}) {
   return (
-    <Card flex={1} padding={3} tone="inherit">
+    <StudioCard padding={3} tone="inherit" xstyle={styles.previewCard}>
       <VStack gap={3}>
         {media}
-        <Text size={1} truncate={1} weight="medium" as="div" trim={true}>
+        <Text display="block" type="supporting" weight="medium" maxLines={1} hasCapsize>
           {title}
         </Text>
       </VStack>
-    </Card>
+    </StudioCard>
   )
 }
 
 const MEDIA = (
-  <Card
-    padding={4}
-    radius={2}
-    tone="transparent"
-    style={{display: 'flex', justifyContent: 'center'}}
-  >
-    <Icon muted size={4} icon={ImageIcon} style={{margin: '-0.5625rem'}} />
-  </Card>
+  <StudioCard padding={4} radius={2} tone="transparent" xstyle={styles.media}>
+    <Icon
+      icon={ImageIcon}
+      size="md"
+      xstyle={[iconSizeStyles.size4, mutedStyles.text, styles.mediaIcon]}
+    />
+  </StudioCard>
 )
 
 /**
@@ -93,13 +135,19 @@ const MEDIA = (
 export function ArrayItemLayoutsStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 640}}>
+      <StudioCard padding={4} xstyle={styles.page}>
         <VStack gap={5}>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text
+              display="block"
+              type="supporting"
+              weight="medium"
+              xstyle={mutedStyles.text}
+              hasCapsize
+            >
               grid cells (default, presence, error + selected)
             </Text>
-            <Card border padding={1} radius={1}>
+            <StudioCard border padding={1} radius={1}>
               <List
                 gap={3}
                 gridTemplateColumns="repeat(3, minmax(0, 1fr))"
@@ -136,18 +184,24 @@ export function ArrayItemLayoutsStory() {
                   </CellLayout>
                 </Item>
               </List>
-            </Card>
+            </StudioCard>
           </VStack>
 
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text
+              display="block"
+              type="supporting"
+              weight="medium"
+              xstyle={mutedStyles.text}
+              hasCapsize
+            >
               rows (default, presence + error + selected, read-only + footer)
             </Text>
-            <Card border padding={1} radius={1}>
+            <StudioCard border padding={1} radius={1}>
               <List axis="y" gap={1} items={ROW_ITEMS} sortable>
                 <Item id="row-a" sortable>
                   <RowLayout dragHandle menu={<ItemMenu id="row-a" />} readOnly={false}>
-                    <TextInput defaultValue="First tag" />
+                    <StoryInput defaultValue="First tag" />
                   </RowLayout>
                 </Item>
                 <Item id="row-b" sortable>
@@ -160,30 +214,35 @@ export function ArrayItemLayoutsStory() {
                     tone="critical"
                     validation={validation}
                   >
-                    <TextInput defaultValue="Second tag" />
+                    <StoryInput defaultValue="Second tag" />
                   </RowLayout>
                 </Item>
                 <Item id="row-c" sortable>
                   <RowLayout
                     dragHandle
                     footer={
-                      <Box paddingX={2} paddingBottom={2}>
-                        <Text muted size={1} as="div" trim={true}>
+                      <div {...stylex.props(styles.footer)}>
+                        <Text
+                          display="block"
+                          type="supporting"
+                          xstyle={mutedStyles.text}
+                          hasCapsize
+                        >
                           Footer slot
                         </Text>
-                      </Box>
+                      </div>
                     }
                     readOnly
                     tone="transparent"
                   >
-                    <TextInput defaultValue="Read-only tag" readOnly />
+                    <StoryInput defaultValue="Read-only tag" readOnly />
                   </RowLayout>
                 </Item>
               </List>
-            </Card>
+            </StudioCard>
           </VStack>
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

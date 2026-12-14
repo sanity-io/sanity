@@ -1,13 +1,30 @@
+import {CheckboxInput} from '@astryxdesign/core/CheckboxInput'
+import {HStack} from '@astryxdesign/core/HStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type ArraySchemaType, isKeyedObject} from '@sanity/types'
-import {Card, Checkbox} from '@sanity/ui'
 import {resolveTypeName} from '@sanity/util/content'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo} from 'react'
-import {Grid, Flex, Box} from 'ui5'
 
+import {StudioCard} from '../../../../astryx'
 import {ChangeIndicator} from '../../../../changeIndicators/ChangeIndicator'
 import {IncompatibleItemType} from '../../../members/array/IncompatibleItemType'
 import {set, unset} from '../../../patch/patch'
 import {type ArrayOfObjectsInputProps} from '../../../types/inputProps'
+
+const styles = stylex.create({
+  grid: (columns: number) => ({
+    display: 'grid',
+    gap: primitives['--sanity-space-2'],
+    gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+  }),
+  preview: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    marginInlineStart: primitives['--sanity-space-2'],
+    minWidth: 0,
+  },
+})
 
 function isEqual(item: any, otherItem: any): boolean {
   if (item === otherItem) {
@@ -45,6 +62,12 @@ function getMemberTypeOfItem(schemaType: ArraySchemaType, item: unknown) {
 }
 
 const EMPTY_ARRAY: unknown[] = []
+
+/** The accessible name of an option's checkbox: its title when it has one, otherwise its key. */
+function getOptionLabel(option: ObjectOption): string {
+  const title = 'title' in option ? option.title : undefined
+  return typeof title === 'string' && title ? title : (option._key ?? '')
+}
 
 interface ObjectOption {
   _key?: string
@@ -108,11 +131,10 @@ export function ArrayOfObjectOptionsInput(props: ArrayOfObjectsInputProps) {
 
   return (
     <ChangeIndicator path={path} isChanged={changed} hasFocus={false}>
-      <Grid
-        gap={2}
-        gridTemplateColumns={`repeat(${isGrid ? Math.min(options.length, 4) : 1}, minmax(0, 1fr))`}
+      <div
         tabIndex={0}
         {...elementProps}
+        {...stylex.props(styles.grid(isGrid ? Math.min(options.length, 4) : 1))}
       >
         {options.map((option, index) => {
           const optionType = getMemberTypeOfItem(schemaType, option)
@@ -121,15 +143,17 @@ export function ArrayOfObjectOptionsInput(props: ArrayOfObjectsInputProps) {
 
           return (
             // oxlint-disable-next-line no-array-index-key
-            <Flex key={index} alignItems="center" as="label">
-              <Checkbox
-                disabled={disabled}
-                checked={checked}
-                onChange={(e) => handleChange(e.currentTarget.checked, option)}
+            <HStack key={index} align="center">
+              <CheckboxInput
+                isDisabled={disabled}
+                value={checked}
+                onChange={(nextChecked) => handleChange(nextChecked, option)}
                 onFocus={() => handleItemFocus(index)}
-                readOnly={readOnly}
+                isReadOnly={readOnly}
+                isLabelHidden
+                label={getOptionLabel(option)}
               />
-              <Box flexBasis="0%" flexGrow={1} marginLeft={2}>
+              <div {...stylex.props(styles.preview)}>
                 {optionType ? (
                   renderPreview({
                     layout: 'default',
@@ -137,15 +161,15 @@ export function ArrayOfObjectOptionsInput(props: ArrayOfObjectsInputProps) {
                     value: option,
                   })
                 ) : (
-                  <Card tone="caution" radius={2}>
+                  <StudioCard tone="caution" radius={2}>
                     <IncompatibleItemType value={option} onFocus={() => handleItemFocus(index)} />
-                  </Card>
+                  </StudioCard>
                 )}
-              </Box>
-            </Flex>
+              </div>
+            </HStack>
           )
         })}
-      </Grid>
+      </div>
     </ChangeIndicator>
   )
 }

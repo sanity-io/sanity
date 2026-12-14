@@ -1,11 +1,12 @@
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {AddDocumentIcon} from '@sanity/icons/AddDocument'
 import {CopyIcon} from '@sanity/icons/Copy'
 import {InsertAboveIcon} from '@sanity/icons/InsertAbove'
 import {InsertBelowIcon} from '@sanity/icons/InsertBelow'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {type SchemaType} from '@sanity/types'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo, type RefAttributes} from 'react'
-import {Flex, Box} from 'ui5'
 
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../ui-components/menuButton/MenuButton'
@@ -25,6 +26,39 @@ export type DefaultItemProps = Omit<PrimitiveItemProps, 'renderDefault'> & {
   insertableTypes: SchemaType[]
   sortable: boolean
 }
+
+const styles = stylex.create({
+  validation: {
+    paddingBlock: primitives['--sanity-space-3'],
+    paddingInline: primitives['--sanity-space-1'],
+  },
+  cell: {
+    padding: primitives['--sanity-space-2'],
+  },
+  row: {
+    display: 'flex',
+    minWidth: 0,
+  },
+  rowEnd: {
+    alignItems: 'flex-end',
+  },
+  rowCenter: {
+    alignItems: 'center',
+  },
+  inner: {
+    display: 'flex',
+    alignItems: 'flex-end',
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  content: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    marginInlineEnd: primitives['--sanity-space-2'],
+    minWidth: 0,
+  },
+})
 
 const MENU_BUTTON_POPOVER_PROPS = {portal: true, tone: 'default'} as const
 const EMPTY_ARRAY: never[] = []
@@ -178,13 +212,13 @@ export function ItemRow(props: DefaultItemProps & RefAttributes<HTMLDivElement>)
         }
         validation={
           validation.length > 0 ? (
-            <Box paddingX={1} paddingY={3}>
+            <div {...stylex.props(styles.validation)}>
               <FormFieldValidationStatus validation={validation} />
-            </Box>
+            </div>
           ) : null
         }
       >
-        <Box padding={2}>{children}</Box>
+        <div {...stylex.props(styles.cell)}>{children}</div>
       </CellLayout>
     )
   }
@@ -198,19 +232,17 @@ export function ItemRow(props: DefaultItemProps & RefAttributes<HTMLDivElement>)
       presence={presence.length === 0 ? null : <FieldPresence presence={presence} maxAvatars={1} />}
       validation={
         validation.length > 0 ? (
-          <Box paddingX={1} paddingY={3}>
+          <div {...stylex.props(styles.validation)}>
             <FormFieldValidationStatus validation={validation} />
-          </Box>
+          </div>
         ) : null
       }
     >
-      <Flex alignItems={schemaType ? 'flex-end' : 'center'} ref={ref}>
-        <Flex alignItems="flex-end" flexBasis="0%" flexGrow={1}>
-          <Box flexBasis="0%" flexGrow={1} marginRight={2}>
-            {children}
-          </Box>
-        </Flex>
-      </Flex>
+      <div ref={ref} {...stylex.props(styles.row, schemaType ? styles.rowEnd : styles.rowCenter)}>
+        <div {...stylex.props(styles.inner)}>
+          <div {...stylex.props(styles.content)}>{children}</div>
+        </div>
+      </div>
     </RowLayout>
   )
 }

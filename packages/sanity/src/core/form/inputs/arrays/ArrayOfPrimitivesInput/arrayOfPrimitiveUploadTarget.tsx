@@ -1,15 +1,17 @@
 // This upload target is similar to the one in files/input, but uses resolveUploader instead of resolveUploadAssetSources
 // in order to keep backwards compatibility with existing uploaders and custom upload implementations.
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {AccessDeniedIcon} from '@sanity/icons/AccessDenied'
 import {UploadIcon} from '@sanity/icons/Upload'
 import {type SchemaType} from '@sanity/types'
-import {Card, Inline, Layer} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import sortBy from 'lodash-es/sortBy.js'
 import {type ComponentType, type ReactNode, type RefAttributes, useCallback, useState} from 'react'
-import {styled} from 'styled-components'
-import {Text, Flex, Box, Icon} from 'ui5'
 
+import {Layer, StudioCard, type StudioCardProps, useStudioToast} from '../../../../astryx'
 import {type FIXME} from '../../../../FIXME'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {withFocusRing} from '../../../components/withFocusRing/withFocusRing'
@@ -20,6 +22,7 @@ import {
 } from '../../../studio/uploads/types'
 import {type UploadEvent} from '../../../types/event'
 import {type FileInfo, fileTarget} from '../../files/common/fileTarget/fileTarget'
+import {iconSizeStyles, mutedStyles} from '../common/typography'
 
 export interface UploadTargetProps {
   types: SchemaType[]
@@ -33,9 +36,39 @@ interface UploadTask {
   uploaderCandidates: ResolvedUploader[]
 }
 
-const Root = styled.div`
-  position: relative;
-`
+const styles = stylex.create({
+  root: {
+    position: 'relative',
+  },
+  card: {
+    height: '100%',
+  },
+  overlay: {
+    position: 'absolute',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    top: '-2px',
+    left: '-2px',
+    right: '-2px',
+    bottom: '-2px',
+    backgroundColor: `var(--card-bg-color, ${semantic['--sanity-color-surface-default-bg']})`,
+    opacity: 0.8,
+  },
+  rejectedFile: {
+    padding: primitives['--sanity-space-2'],
+  },
+  rejectedMessage: {
+    marginTop: primitives['--sanity-space-4'],
+  },
+  icon: {
+    margin: '-0.4375rem',
+  },
+  smallIcon: {
+    margin: '-0.375rem',
+  },
+})
 
 function getUploadCandidates(
   types: SchemaType[],
@@ -57,7 +90,7 @@ function uploadTarget<Props>(
 
   return function UploadTarget(props: UploadTargetProps & Props & RefAttributes<HTMLElement>) {
     const {ref: forwardedRef, children, resolveUploader, onUpload, types, ...rest} = props
-    const {push: pushToast} = useToast()
+    const {push: pushToast} = useStudioToast()
     const {t} = useTranslation()
 
     const uploadFile = useCallback(
@@ -88,18 +121,18 @@ function uploadTarget<Props>(
               count: rejected.length,
             }),
             description: rejected.map((task, i) => (
-              <Flex key={i} gap={2} padding={2}>
-                <Box>
-                  <Text weight="medium" as="div" trim={true}>
+              <HStack key={i} gap={2} xstyle={styles.rejectedFile}>
+                <div>
+                  <Text display="block" weight="medium">
                     {task.file.name}
                   </Text>
-                </Box>
-                <Box>
-                  <Text size={1} as="div" trim={true}>
+                </div>
+                <div>
+                  <Text display="block" type="supporting">
                     ({task.file.type})
                   </Text>
-                </Box>
-              </Flex>
+                </div>
+              </HStack>
             )),
           })
         }
@@ -122,7 +155,7 @@ function uploadTarget<Props>(
     const handleFilesOut = useCallback(() => setHoveringFiles([]), [])
 
     return (
-      <Root>
+      <div {...stylex.props(styles.root)}>
         <FileTarget
           {...rest}
           ref={forwardedRef}
@@ -131,40 +164,26 @@ function uploadTarget<Props>(
           onFilesOut={handleFilesOut}
         >
           {resolveUploader && hoveringFiles.length > 0 && (
-            <Overlay zOffset={10}>
+            <Layer zOffset={10} {...stylex.props(styles.overlay)}>
               <DropMessage
                 hoveringFiles={hoveringFiles}
                 types={types}
                 resolveUploader={resolveUploader}
               />
-            </Overlay>
+            </Layer>
           )}
           {children}
         </FileTarget>
-      </Root>
+      </div>
     )
   }
 }
 
-const StyledCard = styled(Card)`
-  height: 100%;
-`
+function FullHeightCard(props: StudioCardProps) {
+  return <StudioCard {...props} xstyle={styles.card} />
+}
 
-export const UploadTargetCard = withFocusRing(uploadTarget(StyledCard))
-
-const Overlay = styled(Layer)`
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  top: -2px;
-  left: -2px;
-  right: -2px;
-  bottom: -2px;
-  background-color: var(--card-bg-color);
-  opacity: 0.8;
-`
+export const UploadTargetCard = withFocusRing(uploadTarget(FullHeightCard))
 
 interface DropMessageProps {
   hoveringFiles: FileLike[]
@@ -184,37 +203,42 @@ function DropMessage(props: DropMessageProps) {
     <>
       {acceptedFiles.length > 0 ? (
         <>
-          <Inline gap={2}>
-            <Icon icon={UploadIcon} style={{margin: '-0.4375rem'}} />
-            {multiple
-              ? t('inputs.files.common.drop-message.drop-to-upload-multi', {
-                  count: acceptedFiles.length,
-                })
-              : t('inputs.files.common.drop-message.drop-to-upload')}
-            <Text as="div" trim={true} />
-          </Inline>
+          <HStack align="center" gap={2}>
+            <Icon icon={UploadIcon} size="md" xstyle={[iconSizeStyles.size2, styles.icon]} />
+            <Text>
+              {multiple
+                ? t('inputs.files.common.drop-message.drop-to-upload-multi', {
+                    count: acceptedFiles.length,
+                  })
+                : t('inputs.files.common.drop-message.drop-to-upload')}
+            </Text>
+          </HStack>
           {rejectedFilesCount > 0 && (
-            <Box marginTop={4}>
-              <Inline gap={2}>
-                <Icon muted size={1} icon={AccessDeniedIcon} style={{margin: '-0.375rem'}} />
-                <Text muted size={1} as="div" trim={true}>
+            <div {...stylex.props(styles.rejectedMessage)}>
+              <HStack align="center" gap={2}>
+                <Icon
+                  icon={AccessDeniedIcon}
+                  size="md"
+                  xstyle={[iconSizeStyles.size1, mutedStyles.text, styles.smallIcon]}
+                />
+                <Text type="supporting" xstyle={mutedStyles.text}>
                   {t('inputs.files.common.drop-message.drop-to-upload.rejected-file-message', {
                     count: rejectedFilesCount,
                   })}
                 </Text>
-              </Inline>
-            </Box>
+              </HStack>
+            </div>
           )}
         </>
       ) : (
-        <Inline gap={2}>
-          <Icon icon={AccessDeniedIcon} style={{margin: '-0.4375rem'}} />
-          <Text as="div" trim={true}>
+        <HStack align="center" gap={2}>
+          <Icon icon={AccessDeniedIcon} size="md" xstyle={[iconSizeStyles.size2, styles.icon]} />
+          <Text>
             {t('inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message', {
               count: hoveringFiles.length,
             })}
           </Text>
-        </Inline>
+        </HStack>
       )}
     </>
   )

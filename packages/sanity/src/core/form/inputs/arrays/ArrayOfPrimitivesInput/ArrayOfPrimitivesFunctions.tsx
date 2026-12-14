@@ -1,7 +1,8 @@
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {AddIcon} from '@sanity/icons/Add'
 import {type ArraySchemaType, isReferenceSchemaType} from '@sanity/types'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useId, useMemo} from 'react'
-import {Grid} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Menu} from '../../../../../ui-components/menu/Menu'
@@ -11,6 +12,17 @@ import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {type ArrayInputFunctionsProps} from '../../../types/_transitional'
 import {useArrayValidation} from '../common/ArrayValidationContext'
+
+const styles = stylex.create({
+  grid: {
+    display: 'grid',
+  },
+  buttons: {
+    display: 'grid',
+    gap: primitives['--sanity-space-1'],
+    gridTemplateColumns: 'repeat(auto-fit, minmax(100px, 1fr))',
+  },
+})
 
 /**
  * @hidden
@@ -53,7 +65,7 @@ export function ArrayOfPrimitivesFunctions<
   if (readOnly) {
     return (
       <Tooltip portal content={t('inputs.array.read-only-label')}>
-        <Grid>
+        <div {...stylex.props(styles.grid)}>
           <Button
             data-testid="add-single-primitive-button"
             icon={AddIcon}
@@ -62,7 +74,7 @@ export function ArrayOfPrimitivesFunctions<
             size="large"
             text={t(addItemI18nKey)}
           />
-        </Grid>
+        </div>
       </Tooltip>
     )
   }
@@ -70,7 +82,7 @@ export function ArrayOfPrimitivesFunctions<
   if (maxReached) {
     return (
       <Tooltip portal content={t('inputs.array.action.max-reached')}>
-        <Grid>
+        <div {...stylex.props(styles.grid)}>
           <Button
             data-testid="add-max-reached-primitive-button"
             icon={AddIcon}
@@ -79,13 +91,13 @@ export function ArrayOfPrimitivesFunctions<
             size="large"
             text={t(addItemI18nKey)}
           />
-        </Grid>
+        </div>
       </Tooltip>
     )
   }
 
   return (
-    <Grid gap={1} style={{gridTemplateColumns: 'repeat(auto-fit, minmax(100px, 1fr))'}}>
+    <div {...stylex.props(styles.buttons)}>
       {schemaType.of.length === 1 ? (
         <Button
           data-testid="add-multiple--primitive-button"
@@ -126,6 +138,6 @@ export function ArrayOfPrimitivesFunctions<
       )}
 
       {children}
-    </Grid>
+    </div>
   )
 }
