@@ -82,7 +82,7 @@ const styles = stylex.create({
   },
   itemContent: {
     display: 'flex',
-    gap: spacePx(3),
+    gap: 12,
   },
   itemText: {
     flexBasis: '0%',

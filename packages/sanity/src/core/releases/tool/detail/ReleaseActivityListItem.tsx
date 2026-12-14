@@ -1,15 +1,18 @@
-import {Card} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 import {motion} from 'motion/react'
 import {memo, type ReactNode, useMemo} from 'react'
-import {styled} from 'styled-components'
-import {Text, Flex, VStack} from 'ui5'
 
+import {StudioCard} from '../../../astryx'
 import {UserAvatar} from '../../../components/userAvatar/UserAvatar'
 import {useDateTimeFormat} from '../../../hooks/useDateTimeFormat'
 import {useRelativeTime} from '../../../hooks/useRelativeTime'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
 import {releasesLocaleNamespace} from '../../i18n'
+import {textStyles} from '../../textStyles'
 import {ReleaseDocumentPreview} from '../components/ReleaseDocumentPreview'
 import {
   type AddDocumentToReleaseEvent,
@@ -22,15 +25,16 @@ import {
   type ReleaseEvent,
 } from './events/types'
 
-const StatusText = styled(Text)`
-  strong {
-    font-weight: 500;
-    color: var(--card-fg-color);
-  }
-  time {
-    white-space: nowrap;
-  }
-`
+const layout = stylex.create({
+  flexBasis0FlexGrow1: {flexBasis: '0%', flexGrow: 1},
+  strong: {color: 'var(--card-fg-color)', fontWeight: 500},
+  nowrap: {whiteSpace: 'nowrap'},
+  card: {overflow: 'hidden'},
+})
+
+function StatusStrong({children}: {children?: ReactNode}) {
+  return <strong {...stylex.props(layout.strong)}>{children}</strong>
+}
 const ACTIVITY_TEXT_118N: Record<ReleaseEvent['type'], string> = {
   addDocumentToRelease: 'activity.event.add-document',
   archiveRelease: 'activity.event.archive',
@@ -88,12 +92,17 @@ const ScheduleTarget = ({children, event}: {children?: ReactNode; event: Release
   if (!formattedDate && isCreateReleaseEvent(event)) return null
   return (
     <span>
-      {children} <strong>{formattedDate || '---'}</strong>
+      {children} <StatusStrong>{formattedDate || '---'}</StatusStrong>
     </span>
   )
 }
 
-const FadeInCard = motion.create(Card)
+/** The middle dot between the event and its time */
+const SEPARATOR = '\u00b7'
+
+const ACTIVITY_COMPONENTS = {strong: StatusStrong, ScheduleTarget}
+
+const FadeInCard = motion.create(StudioCard)
 
 function ActivityTimestamp({timestamp}: {timestamp: string}) {
   const dateTimeFormat = useDateTimeFormat({
@@ -105,7 +114,7 @@ function ActivityTimestamp({timestamp}: {timestamp: string}) {
   const relativeTime = useRelativeTime(date, {useTemporalPhrase: true, minimal: true})
 
   return (
-    <time dateTime={date.toISOString()} title={relativeTime}>
+    <time dateTime={date.toISOString()} title={relativeTime} {...stylex.props(layout.nowrap)}>
       {formattedDate}
     </time>
   )
@@ -128,33 +137,33 @@ export const ReleaseActivityListItem = memo(
         paddingX={1}
         paddingTop={1}
         paddingBottom={2}
-        overflow="hidden"
+        xstyle={layout.card}
         // This card animates on entrance when a new event is added, not for every event that is rendered.
         // So if the user is seeing the list and a new event lands, the list will animate the new event. (That is by the <AnimatePresence initial=false> component wrapping the list)
         initial={{opacity: 0}}
         animate={{opacity: 1}}
         transition={{type: 'spring', bounce: 0, duration: 0.4}}
       >
-        <Flex alignItems="center" gap={2}>
+        <HStack align="center" gap={2}>
           <UserAvatar user={event.author} />
-          <Flex flexBasis="0%" flexGrow={1} flexDirection="column">
-            <Flex gap={2} alignItems="center">
-              <StatusText muted size={1} trim={true} forwardedAs="div">
+          <VStack xstyle={layout.flexBasis0FlexGrow1}>
+            <HStack align="center" gap={2}>
+              <Text as="div" color="inherit" hasCapsize type="supporting" xstyle={textStyles.muted}>
                 <Translate
                   t={t}
-                  components={{ScheduleTarget}}
+                  components={ACTIVITY_COMPONENTS}
                   componentProps={{event}}
                   values={{releaseTitle}}
                   i18nKey={ACTIVITY_TEXT_118N[event.type]}
                 />{' '}
-                &middot; <ActivityTimestamp timestamp={event.timestamp} />
-              </StatusText>
-            </Flex>
+                {SEPARATOR} <ActivityTimestamp timestamp={event.timestamp} />
+              </Text>
+            </HStack>
             {isAddDocumentToReleaseEvent(event) || isDiscardDocumentFromReleaseEvent(event) ? (
               <ReleaseEventDocumentPreview event={event} releaseId={releaseId} />
             ) : null}
-          </Flex>
-        </Flex>
+          </VStack>
+        </HStack>
       </FadeInCard>
     )
   },

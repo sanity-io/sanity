@@ -1,6 +1,7 @@
+import {HStack} from '@astryxdesign/core/HStack'
 import {type ReleaseDocument} from '@sanity/client'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
-import {Flex} from 'ui5'
 
 import {RelativeTime} from '../../../components/RelativeTime'
 import {AvatarSkeleton, UserAvatar} from '../../../components/userAvatar/UserAvatar'
@@ -15,6 +16,10 @@ import {
   isUnarchiveReleaseEvent,
   type ReleaseEvent,
 } from './events/types'
+
+const layout = stylex.create({
+  flexBasis0FlexGrow1: {flexBasis: '0%', flexGrow: 1},
+})
 
 const STATUS_TITLE_I18N = {
   createRelease: 'footer.status.created',
@@ -43,7 +48,7 @@ export function ReleaseStatusItems({
 
   if (!footerEvents.length) {
     return (
-      <Flex flexBasis="0%" flexGrow={1} gap={1}>
+      <HStack gap={1} xstyle={layout.flexBasis0FlexGrow1}>
         <StatusItem
           avatar={<AvatarSkeleton $size={0} />}
           text={
@@ -53,11 +58,11 @@ export function ReleaseStatusItems({
             </>
           }
         />
-      </Flex>
+      </HStack>
     )
   }
   return (
-    <Flex flexBasis="0%" flexGrow={1} gap={1}>
+    <HStack gap={1} xstyle={layout.flexBasis0FlexGrow1}>
       {footerEvents.map((event) => (
         <StatusItem
           key={event.id}
@@ -71,6 +76,6 @@ export function ReleaseStatusItems({
           }
         />
       ))}
-    </Flex>
+    </HStack>
   )
 }

@@ -1,14 +1,17 @@
+import {CheckboxInput} from '@astryxdesign/core/CheckboxInput'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ReleaseDocument} from '@sanity/client'
 import {RestoreIcon} from '@sanity/icons/Restore'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card, Checkbox} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useState} from 'react'
 import {useRouter} from 'sanity/router'
-import {Text, Box, Flex} from 'ui5'
 
 import {Button} from '../../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../../ui-components/dialog/Dialog'
+import {StudioCard, useStudioToast} from '../../../../../astryx'
+import {TextWithTone} from '../../../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../../../i18n/Translate'
 import {ReleaseDetailLinkClicked, RevertRelease} from '../../../../__telemetry__/releases.telemetry'
@@ -23,6 +26,12 @@ import {getReleaseIdFromReleaseDocumentId} from '../../../../util/getReleaseIdFr
 import {type DocumentInRelease} from '../../../detail/types'
 import {useDocumentRevertStates} from './useDocumentRevertStates'
 import {usePostPublishTransactions} from './usePostPublishTransactions'
+
+const layout = stylex.create({
+  paddingTop12: {paddingTop: 12},
+  marginTop20: {marginTop: 20},
+  boxLayout: {paddingLeft: 12, flexBasis: '0%', flexGrow: 1},
+})
 
 interface ReleasePublishAllButtonProps {
   release: ReleaseDocument
@@ -42,18 +51,14 @@ function RevertStageSuccessLink({
 }) {
   return (
     <Text
-      size={1}
+      as="div"
+      hasCapsize
+      type="supporting"
       weight="medium"
+      style={{cursor: 'pointer', marginBottom: '0.5rem', display: 'flex'}}
       data-as="a"
       onClick={onLinkClick}
-      style={{
-        cursor: 'pointer',
-        marginBottom: '0.5rem',
-        display: 'flex',
-      }}
       data-testid="revert-stage-success-link"
-      as="div"
-      trim={true}
     >
       {linkText}
     </Text>
@@ -86,7 +91,7 @@ const ConfirmReleaseDialog = ({
     ).length ?? 0
   const historyUnavailableCount = unresolvedCount - requestFailedCount
   const [stageNewRevertRelease, setStageNewRevertRelease] = useState(true)
-  const toast = useToast()
+  const toast = useStudioToast()
   const telemetry = useTelemetry()
   const {revertRelease} = useReleaseOperations()
   const router = useRouter()
@@ -138,7 +143,7 @@ const ConfirmReleaseDialog = ({
           closable: true,
           status: 'success',
           title: (
-            <Text muted size={1} as="div" trim={true}>
+            <Text as="div" hasCapsize type="supporting" color="secondary">
               <Translate
                 components={{Link: RevertStageSuccessLink}}
                 componentProps={{
@@ -161,7 +166,7 @@ const ConfirmReleaseDialog = ({
           closable: true,
           status: 'success',
           title: (
-            <Text muted size={1} as="div" trim={true}>
+            <Text as="div" hasCapsize type="supporting" color="secondary">
               <Translate
                 t={t}
                 i18nKey="toast.immediate-revert.success"
@@ -181,7 +186,7 @@ const ConfirmReleaseDialog = ({
         toast.push({
           status: 'error',
           title: (
-            <Text muted size={1} as="div" trim={true}>
+            <Text as="div" hasCapsize type="supporting" color="secondary">
               <Translate t={t} i18nKey="toast.revert.error" values={{error: revertError.message}} />
             </Text>
           ),
@@ -231,7 +236,7 @@ const ConfirmReleaseDialog = ({
         },
       }}
     >
-      <Text muted size={1} as="div" trim={true}>
+      <Text as="div" hasCapsize type="supporting" color="secondary">
         {
           <Translate
             t={t}
@@ -243,81 +248,91 @@ const ConfirmReleaseDialog = ({
         }
       </Text>
       {isResolvingRevertStates && (
-        <Box paddingTop={3}>
-          <Text muted size={1} data-testid="revert-resolving" as="div" trim={true}>
+        <div {...stylex.props(layout.paddingTop12)}>
+          <Text
+            as="div"
+            hasCapsize
+            type="supporting"
+            color="secondary"
+            data-testid="revert-resolving"
+          >
             {t('revert-dialog.confirm-revert.resolving')}
           </Text>
-        </Box>
+        </div>
       )}
       {documentRevertStates && documentRevertStates.revertCount > 0 && (
-        <Box paddingTop={3}>
-          <Text muted size={1} data-testid="revert-summary-restore" as="div" trim={true}>
+        <div {...stylex.props(layout.paddingTop12)}>
+          <Text
+            as="div"
+            hasCapsize
+            type="supporting"
+            color="secondary"
+            data-testid="revert-summary-restore"
+          >
             {t('revert-dialog.confirm-revert.summary-restore', {
               count: documentRevertStates.revertCount,
             })}
           </Text>
-        </Box>
+        </div>
       )}
       {documentRevertStates && documentRevertStates.unpublishCount > 0 && (
-        <Box paddingTop={3}>
-          <Text muted size={1} data-testid="revert-summary-unpublish" as="div" trim={true}>
+        <div {...stylex.props(layout.paddingTop12)}>
+          <Text
+            as="div"
+            hasCapsize
+            type="supporting"
+            color="secondary"
+            data-testid="revert-summary-unpublish"
+          >
             {t('revert-dialog.confirm-revert.summary-unpublish', {
               count: documentRevertStates.unpublishCount,
             })}
           </Text>
-        </Box>
+        </div>
       )}
       {historyUnavailableCount > 0 && (
-        <Card
-          marginTop={4}
+        <StudioCard
           padding={3}
           radius={2}
           shadow={1}
           tone="critical"
           data-testid="revert-history-unavailable-card"
+          xstyle={layout.marginTop20}
         >
-          <Text muted size={1} as="div" trim={true} tone="critical">
+          <TextWithTone tone="critical" size={1} muted>
             {t('revert-dialog.confirm-revert.history-unavailable-card', {
               count: historyUnavailableCount,
             })}
-          </Text>
-        </Card>
+          </TextWithTone>
+        </StudioCard>
       )}
       {requestFailedCount > 0 && (
-        <Card
-          marginTop={4}
+        <StudioCard
           padding={3}
           radius={2}
           shadow={1}
           tone="critical"
           data-testid="revert-unresolved-card"
+          xstyle={layout.marginTop20}
         >
-          <Text muted size={1} as="div" trim={true} tone="critical">
+          <TextWithTone tone="critical" size={1} muted>
             {t('revert-dialog.confirm-revert.unresolved-card', {count: requestFailedCount})}
-          </Text>
-        </Card>
+          </TextWithTone>
+        </StudioCard>
       )}
-      <Flex alignItems="center" paddingTop={4}>
-        <Checkbox
+      <VStack paddingBlockStart={5}>
+        <CheckboxInput
+          label={t('revert-dialog.confirm-revert.stage-revert-checkbox-label')}
           onChange={() => setStageNewRevertRelease((current) => !current)}
-          id="immediate-revert-release"
-          style={{display: 'block'}}
-          checked={!stageNewRevertRelease}
+          value={!stageNewRevertRelease}
         />
-        <Box flexBasis="0%" flexGrow={1} paddingLeft={3}>
-          <Text muted size={1} as="div" trim={true}>
-            <label htmlFor="immediate-revert-release">
-              {t('revert-dialog.confirm-revert.stage-revert-checkbox-label')}
-            </label>
-          </Text>
-        </Box>
-      </Flex>
+      </VStack>
       {hasPostPublishTransactions && !stageNewRevertRelease && (
-        <Card marginTop={4} padding={3} radius={2} shadow={1} tone="critical">
-          <Text muted size={1} as="div" trim={true} tone="critical">
+        <StudioCard padding={3} radius={2} shadow={1} tone="critical" xstyle={layout.marginTop20}>
+          <TextWithTone tone="critical" size={1} muted>
             {t('revert-dialog.confirm-revert.warning-card')}
-          </Text>
-        </Card>
+          </TextWithTone>
+        </StudioCard>
       )}
     </Dialog>
   )

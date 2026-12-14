@@ -1,12 +1,15 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Skeleton} from '@astryxdesign/core/Skeleton'
 import {TabList} from '@astryxdesign/core/TabList'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ReleaseState} from '@sanity/client'
-import {Skeleton} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
-import {Container, Box, Flex} from 'ui5'
 
 import {Tab} from '../../../../../ui-components/tab/Tab'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {releasesLocaleNamespace} from '../../../i18n'
+import {containerStyles} from '../../components/containerStyles'
 import {
   countDocumentsByAction,
   type DocumentFilterType,
@@ -14,6 +17,10 @@ import {
   type FilterTabConfig,
 } from '../releaseDocumentActions'
 import {type DocumentInRelease} from '../types'
+
+const layout = stylex.create({
+  padding12: {padding: 12},
+})
 
 // Each tab reports its own click, so the list's change callback has nothing to add
 const NOOP = () => {}
@@ -45,22 +52,23 @@ export function ReleaseDocumentFilterTabs({
 
   if (isLoading) {
     const skeletons = (
-      <Flex alignItems="center" gap={2}>
+      <HStack align="center" gap={2}>
         {FILTER_TAB_CONFIGS.filter((config) => config.key !== 'errors').map((config) => (
           <Skeleton
+            data-ui="Skeleton"
+            height={32}
             key={`loading-skeleton-${config.key}`}
-            animated
-            style={{width: '70px', height: '32px'}}
             radius={2}
+            width={70}
           />
         ))}
-      </Flex>
+      </HStack>
     )
     if (inline) return skeletons
     return (
-      <Container size={3}>
-        <Box padding={3}>{skeletons}</Box>
-      </Container>
+      <VStack xstyle={containerStyles.size3}>
+        <div {...stylex.props(layout.padding12)}>{skeletons}</div>
+      </VStack>
     )
   }
 
@@ -146,8 +154,8 @@ function ReleaseDocumentFilterTabsInner({
   if (inline) return tabList
 
   return (
-    <Container size={3}>
-      <Box padding={3}>{tabList}</Box>
-    </Container>
+    <VStack xstyle={containerStyles.size3}>
+      <div {...stylex.props(layout.padding12)}>{tabList}</div>
+    </VStack>
   )
 }

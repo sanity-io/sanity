@@ -1,20 +1,43 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ReleaseDocument} from '@sanity/client'
 import {CloseIcon} from '@sanity/icons/Close'
-import {Card, Layer, useLayer} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {clsx} from 'clsx'
 import {AnimatePresence, motion} from 'motion/react'
 import {type ComponentProps, useEffect} from 'react'
 import TrapFocus from 'react-focus-lock'
-import {Text, Box, Flex} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {Layer, StudioCard, useLayer} from '../../../astryx'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {Resizable} from '../../../components/resizer/Resizable'
+import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {releasesLocaleNamespace} from '../../i18n'
 import {type ReleaseEvents} from './events/useReleaseEvents'
 import {ReleaseActivityList} from './ReleaseActivityList'
-import {fillHeight} from './ReleaseDashboardActivityPanel.css'
+
+const layout = stylex.create({
+  padding8: {padding: 8},
+  panel: {flex: 'none'},
+  fillHeight: {
+    '--card-border-color': 'transparent',
+    'display': 'flex',
+    'flexDirection': 'column',
+    'height': '100%',
+  },
+  drawer: {
+    bottom: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    position: 'absolute',
+    right: 0,
+    top: 0,
+    zIndex: 200,
+  },
+})
 
 interface ReleaseDashboardActivityPanelProps {
   events: ReleaseEvents
@@ -28,12 +51,12 @@ interface ReleaseDashboardActivityPanelProps {
   overlay?: boolean
   onClose?: () => void
 }
-const MotionFlex = motion.create(Flex)
-const MotionCard = motion.create(Card)
+const MotionVStack = motion.create(VStack)
+const MotionCard = motion.create(StudioCard)
 
 function FillHeight(props: ComponentProps<'div'>) {
   const {className, ...rest} = props
-  return <div {...rest} className={clsx(fillHeight, className)} />
+  return <div {...rest} className={clsx(stylex.props(layout.fillHeight).className, className)} />
 }
 // In overlay mode the panel is not part of the layout, so Escape is the keyboard escape hatch (in
 // addition to the header close button and the Activity toggle). It sits in its own Layer so it only
@@ -63,9 +86,9 @@ export function ReleaseDashboardActivityPanel({
   const {t: tCore} = useTranslation()
 
   const content = (
-    <MotionFlex flexBasis="auto" flexGrow={0} flexShrink={0} height="100%" flexDirection="column">
-      <Flex alignItems="center" gap={2} justifyContent="space-between" padding={4}>
-        <Text size={1} weight="medium" as="div" trim={true}>
+    <MotionVStack height="100%" xstyle={layout.panel}>
+      <HStack align="center" justify="between" gap={2} padding={5}>
+        <Text as="div" hasCapsize type="supporting" weight="medium">
           {t('activity.panel.title')}
         </Text>
         {overlay && onClose && (
@@ -76,15 +99,15 @@ export function ReleaseDashboardActivityPanel({
             tooltipProps={{content: t('activity.panel.close')}}
           />
         )}
-      </Flex>
+      </HStack>
       {events.error && !events.events.length && (
-        <Card padding={3} tone="caution">
-          <Box padding={2}>
-            <Text size={0} as="div" trim={true} tone="caution">
+        <StudioCard padding={3} tone="caution">
+          <div {...stylex.props(layout.padding8)}>
+            <TextWithTone tone="caution" size={0}>
               {t('activity.panel.error')}
-            </Text>
-          </Box>
-        </Card>
+            </TextWithTone>
+          </div>
+        </StudioCard>
       )}
       {events.loading && !events.events.length && (
         <LoadingBlock title={t('activity.panel.loading')} />
@@ -97,7 +120,7 @@ export function ReleaseDashboardActivityPanel({
         loadMore={events.loadMore}
         isLoading={events.loading}
       />
-    </MotionFlex>
+    </MotionVStack>
   )
 
   if (overlay) {
@@ -150,15 +173,7 @@ export function ReleaseDashboardActivityPanel({
               animate={{x: 0}}
               exit={{x: '100%'}}
               transition={{type: 'spring', bounce: 0, duration: 0.2}}
-              style={{
-                position: 'absolute',
-                top: 0,
-                right: 0,
-                bottom: 0,
-                zIndex: 200,
-                display: 'flex',
-                flexDirection: 'column',
-              }}
+              xstyle={layout.drawer}
             >
               {/* preventScroll on both the open (focusOptions) and close (returnFocus) focus moves:
                   the drawer mounts translated off-screen (translateX(100%)) and then slides in, so a

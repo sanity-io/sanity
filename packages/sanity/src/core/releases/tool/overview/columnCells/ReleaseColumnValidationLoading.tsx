@@ -1,4 +1,4 @@
-import {Spinner} from 'ui5'
+import {Spinner} from '@astryxdesign/core/Spinner'
 
 import {getReleaseIdFromReleaseDocumentId} from '../../../util/getReleaseIdFromReleaseDocumentId'
 import {useReleaseDocuments} from '../../detail/useReleaseDocuments'
@@ -9,12 +9,7 @@ export function ReleaseColumnValidationLoading({releaseId}: {releaseId: string})
   const {results: documents, loading} = useReleaseDocuments(rId)
 
   return loading ? (
-    <Spinner
-      size={1}
-      style={{
-        color: 'var(--sui-foreground-low)',
-      }}
-    />
+    <Spinner shade="subtle" size="sm" />
   ) : (
     <ValidationProgressIndicator layout="minimal" documents={documents} />
   )

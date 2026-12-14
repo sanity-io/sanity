@@ -1,17 +1,20 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Skeleton} from '@astryxdesign/core/Skeleton'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ReleaseState} from '@sanity/client'
 import {CheckmarkCircleIcon} from '@sanity/icons/CheckmarkCircle'
 import {ClockIcon} from '@sanity/icons/Clock'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
-import {Badge, Skeleton} from '@sanity/ui'
 import {toString as pathToString} from '@sanity/util/paths'
+import * as stylex from '@stylexjs/stylex'
 // oxlint-disable-next-line @sanity/i18n/no-i18next-import -- figure out how to have the linter be fine with importing types-only
 import {type TFunction} from 'i18next'
 import {memo, useCallback, useEffect, useRef, useState} from 'react'
 import {IntentLink} from 'sanity/router'
-import {styled} from 'styled-components'
-import {Text, Box, Flex, Icon} from 'ui5'
 
-import {ToneIcon} from '../../../../../ui-components/toneIcon/ToneIcon'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {EditedByAvatar} from '../../../../components/documentTable/EditedByCell'
 import {RelativeTime} from '../../../../components/RelativeTime'
@@ -21,6 +24,7 @@ import {SanityDefaultPreview} from '../../../../preview/components/SanityDefault
 import {getDocumentVersionVariantId} from '../../../../util/getDocumentVersionVariant'
 import {getVariantId, getVariantTitle} from '../../../../variants/tool/util'
 import {type SystemVariant} from '../../../../variants/types'
+import {BADGE_VARIANTS} from '../../../util/badgeVariant'
 import {getReleaseIdFromReleaseDocumentId} from '../../../util/getReleaseIdFromReleaseDocumentId'
 import {isGoingToUnpublish} from '../../../util/isGoingToUnpublish'
 import {getReleaseDocumentIntent} from '../../components/getReleaseDocumentIntent'
@@ -32,6 +36,19 @@ import {getDocumentActionType, getReleaseDocumentActionConfig} from '../releaseD
 import {type BundleDocumentRow} from '../ReleaseSummary'
 import {type DocumentInRelease} from '../types'
 import {useReleaseHistory} from './useReleaseHistory'
+
+const layout = stylex.create({
+  paddingInline8: {paddingInline: 8},
+  flexBasis0FlexGrow1: {flexBasis: '0%', flexGrow: 1},
+  boxLayout: {padding: 4, paddingRight: 8, flexBasis: '0%', flexGrow: 1},
+  padding4: {padding: 4},
+  truncated: {
+    display: 'block',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
+  },
+})
 
 const MemoReleaseDocumentPreview = memo(
   function MemoReleaseDocumentPreview({
@@ -68,14 +85,6 @@ const MemoReleaseDocumentPreview = memo(
     prev.releaseId === next.releaseId &&
     prev.releaseState === next.releaseState,
 )
-
-// Carries its own overflow CSS because @sanity/ui's `textOverflow` prop is inert here.
-const TruncatedSpan = styled.span`
-  display: block;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-`
 
 /** @internal - exported for unit testing only */
 export function DocumentType({type}: {type: string}) {
@@ -125,8 +134,10 @@ export function DocumentType({type}: {type: string}) {
   }, [title, checkTruncation])
 
   const textElement = (
-    <Text size={1} as="div" trim={true}>
-      <TruncatedSpan ref={measureRef}>{title}</TruncatedSpan>
+    <Text as="div" hasCapsize type="supporting">
+      <span ref={measureRef} {...stylex.props(layout.truncated)}>
+        {title}
+      </span>
     </Text>
   )
 
@@ -135,7 +146,7 @@ export function DocumentType({type}: {type: string}) {
       <Tooltip
         portal
         content={
-          <Text size={1} as="div" trim={true}>
+          <Text as="div" hasCapsize type="supporting">
             {title}
           </Text>
         }
@@ -164,13 +175,13 @@ const documentActionColumn: (
   sortTransform: variantsEnabled ? (value) => getDocumentActionType(value) || '' : undefined,
   header: (props) =>
     variantsEnabled ? (
-      <Flex {...props.headerProps} paddingY={3}>
+      <HStack paddingBlock={3} {...props.headerProps}>
         <Headers.SortHeaderButton text={t('table-header.action')} {...props} />
-      </Flex>
+      </HStack>
     ) : (
-      <Flex {...props.headerProps} paddingY={3}>
+      <HStack paddingBlock={3} {...props.headerProps}>
         <Headers.BasicHeader text={t('table-header.action')} />
-      </Flex>
+      </HStack>
     ),
   cell: ({cellProps, datum}) => {
     const actionBadge = () => {
@@ -182,19 +193,17 @@ const documentActionColumn: (
 
       return (
         <Badge
-          radius={2}
-          tone={documentActionConfig.tone}
           data-testid={`${actionType}-badge-${datum.document._id}`}
-        >
-          {t(documentActionConfig.labelKey)}
-        </Badge>
+          label={t(documentActionConfig.labelKey)}
+          variant={BADGE_VARIANTS[documentActionConfig.tone]}
+        />
       )
     }
 
     return (
-      <Flex alignItems="center" {...cellProps}>
-        <Box paddingX={2}>{actionBadge()}</Box>
-      </Flex>
+      <HStack align="center" {...cellProps}>
+        <div {...stylex.props(layout.paddingInline8)}>{actionBadge()}</div>
+      </HStack>
     )
   },
 })
@@ -262,16 +271,16 @@ export const getDocumentTableColumnDefs: (
       width: variantsEnabled ? 120 : 150,
       sorting: true,
       header: (props) => (
-        <Flex {...props.headerProps} paddingY={3}>
+        <HStack paddingBlock={3} {...props.headerProps}>
           <Headers.SortHeaderButton text={t('table-header.type')} {...props} />
-        </Flex>
+        </HStack>
       ),
       cell: ({cellProps, datum}) => (
-        <Flex alignItems="center" {...cellProps}>
-          <Box paddingX={2}>
+        <HStack align="center" {...cellProps}>
+          <div {...stylex.props(layout.paddingInline8)}>
             {!datum.isLoading && <MemoDocumentType type={datum.document._type} />}
-          </Box>
-        </Flex>
+          </div>
+        </HStack>
       ),
     },
     // "Variant" column — shows which variant each document targets. Only present when the caller
@@ -289,24 +298,24 @@ export const getDocumentTableColumnDefs: (
               return variant ? getVariantTitle(variant).toLowerCase() : ''
             },
             header: (props) => (
-              <Flex {...props.headerProps} paddingY={3}>
+              <HStack paddingBlock={3} {...props.headerProps}>
                 <Headers.SortHeaderButton text={t('table-header.variant')} {...props} />
-              </Flex>
+              </HStack>
             ),
             cell: ({cellProps, datum}) => (
-              <Flex alignItems="center" {...cellProps}>
-                <Box paddingX={2}>
+              <HStack align="center" {...cellProps}>
+                <div {...stylex.props(layout.paddingInline8)}>
                   {!datum.isLoading &&
                     (variantsLoading ? (
-                      <Skeleton animated radius={1} style={{width: 60, height: 11}} />
+                      <Skeleton data-ui="Skeleton" height={11} radius={1} width={60} />
                     ) : (
                       <DocumentVariantCell
                         document={datum.document}
                         variantsById={options.variantsById!}
                       />
                     ))}
-                </Box>
-              </Flex>
+                </div>
+              </HStack>
             ),
           } satisfies Column<BundleDocumentRow>,
         ]
@@ -331,14 +340,14 @@ export const getDocumentTableColumnDefs: (
         options?.searchInCommandLane ? (
           // Search moved to the command lane; the header is a plain sortable "Document" label that
           // grows to fill (flex) in both header and body.
-          <Flex {...props.headerProps} flexBasis="0%" flexGrow={1} paddingY={3}>
+          <HStack paddingBlock={3} {...props.headerProps} xstyle={layout.flexBasis0FlexGrow1}>
             <Headers.SortHeaderButton text={t('table-header.document')} {...props} />
-          </Flex>
+          </HStack>
         ) : (
           <Headers.TableHeaderSearch {...props} placeholder={t('search-documents-placeholder')} />
         ),
       cell: ({cellProps, datum}) => (
-        <Box {...cellProps} flexBasis="0%" flexGrow={1} padding={1} paddingRight={2}>
+        <VStack {...cellProps} xstyle={layout.boxLayout}>
           {datum.isPending || datum.isLoading ? (
             <SanityDefaultPreview isPlaceholder />
           ) : (
@@ -349,7 +358,7 @@ export const getDocumentTableColumnDefs: (
               documentRevision={datum.document._rev}
             />
           )}
-        </Box>
+        </VStack>
       ),
     },
     // Beta splits authorship into two columns ("Last edited" time + "Edited by" person). Production
@@ -365,30 +374,30 @@ export const getDocumentTableColumnDefs: (
             sorting: true,
             width: 130,
             header: (props) => (
-              <Flex {...props.headerProps} paddingY={3}>
+              <HStack paddingBlock={3} {...props.headerProps}>
                 <Headers.SortHeaderButton
                   paddingLeft={2}
                   text={t('table-header.last-edited')}
                   {...props}
                 />
-              </Flex>
+              </HStack>
             ),
             cell: ({cellProps, datum}) => (
-              <Flex
+              <HStack
+                align="center"
+                paddingInline={2}
+                paddingBlock={3}
                 {...cellProps}
-                alignItems="center"
-                paddingX={2}
-                paddingY={3}
                 style={{
                   minWidth: 130,
                 }}
               >
                 {!datum.isLoading && datum.document._updatedAt && (
-                  <Text muted size={1} as="div" trim={true}>
+                  <Text as="div" hasCapsize type="supporting" color="secondary">
                     <RelativeTime time={datum.document._updatedAt} useTemporalPhrase minimal />
                   </Text>
                 )}
-              </Flex>
+              </HStack>
             ),
           },
           {
@@ -400,11 +409,19 @@ export const getDocumentTableColumnDefs: (
             width: 170,
             style: {minWidth: 44, maxWidth: 170},
             header: ({headerProps}) => (
-              <Flex {...headerProps} alignItems="center" paddingX={2} paddingY={3}>
-                <Text muted size={1} truncate={1} weight="medium" as="div" trim={true}>
+              <HStack align="center" paddingInline={2} paddingBlock={3} {...headerProps}>
+                <Text
+                  as="div"
+                  hasCapsize
+                  type="supporting"
+                  weight="medium"
+                  color="secondary"
+                  maxLines={1}
+                  hasTruncateTooltip={false}
+                >
                   {t('table-header.edited-by')}
                 </Text>
-              </Flex>
+              </HStack>
             ),
             cell: (props) => <EditedByReleaseCell {...props} releaseDocumentId={releaseId} />,
           },
@@ -415,9 +432,9 @@ export const getDocumentTableColumnDefs: (
             sorting: true,
             width: 130,
             header: (props) => (
-              <Flex {...props.headerProps} paddingY={3}>
+              <HStack paddingBlock={3} {...props.headerProps}>
                 <Headers.SortHeaderButton text={t('table-header.edited')} {...props} />
-              </Flex>
+              </HStack>
             ),
             cell: (props) => <UpdatedAtCell {...props} releaseDocumentId={releaseId} />,
           },
@@ -428,9 +445,9 @@ export const getDocumentTableColumnDefs: (
       sorting: false,
       width: 50,
       header: ({headerProps}) => (
-        <Flex {...headerProps} paddingY={3}>
+        <HStack paddingBlock={3} {...headerProps}>
           <Headers.BasicHeader text={''} />
-        </Flex>
+        </HStack>
       ),
       cell: ({cellProps, datum}) => {
         if (datum.isLoading) return null
@@ -466,31 +483,32 @@ export const getDocumentTableColumnDefs: (
         return (
           // In the command-lane layout only the Document column grows; keep validation fixed at its
           // width (flex:1 here would split the free space with Document and misalign the header/body).
-          <Flex
-            {...cellProps}
-            {...(options?.searchInCommandLane ? {} : {flexBasis: '0%', flexGrow: 1})}
+          <HStack
+            align="center"
+            justify="center"
             padding={1}
-            justifyContent="center"
-            alignItems="center"
+            {...cellProps}
+            xstyle={options?.searchInCommandLane ? undefined : layout.flexBasis0FlexGrow1}
           >
             {datum.validation.hasError && (
               <Tooltip
                 portal
                 placement="bottom-end"
                 content={
-                  <Text muted size={1} as="div" trim={true}>
-                    <Flex alignItems={'center'} gap={3} padding={1}>
+                  <Text as="div" hasCapsize type="supporting" color="secondary">
+                    <HStack align="center" gap={3} padding={1}>
                       <Icon
-                        size={1}
+                        icon={ErrorOutlineIcon}
+                        color="error"
+                        size="md"
                         style={{margin: '-0.375rem'}}
-                        icon={<ToneIcon icon={ErrorOutlineIcon} tone="critical" />}
                       />
                       {errorLabel}
-                    </Flex>
+                    </HStack>
                   </Text>
                 }
               >
-                <Text size={1} as="div" trim={true}>
+                <Text as="div" hasCapsize type="supporting">
                   <IntentLink
                     intent="edit"
                     params={intent.params}
@@ -499,9 +517,10 @@ export const getDocumentTableColumnDefs: (
                     data-testid={`validation-error-link-${datum.document._id}`}
                   >
                     <Icon
-                      size={1}
+                      icon={ErrorOutlineIcon}
+                      color="error"
+                      size="md"
                       style={{margin: '-0.375rem'}}
-                      icon={<ToneIcon icon={ErrorOutlineIcon} tone="critical" />}
                     />
                   </IntentLink>
                 </Text>
@@ -514,16 +533,19 @@ export const getDocumentTableColumnDefs: (
                 portal
                 placement="bottom-end"
                 content={
-                  <Text muted size={1} as="div" trim={true}>
-                    <Box padding={1}>{t('dashboard.details.metadata.status-validating')}</Box>
+                  <Text as="div" hasCapsize type="supporting" color="secondary">
+                    <div {...stylex.props(layout.padding4)}>
+                      {t('dashboard.details.metadata.status-validating')}
+                    </div>
                   </Text>
                 }
               >
                 <Icon
-                  muted
-                  size={1}
+                  icon={ClockIcon}
+                  color="secondary"
+                  size="md"
                   style={{margin: '-0.375rem'}}
-                  icon={<ToneIcon icon={ClockIcon} tone="default" />}
+
                   data-testid={`validation-validating-${datum.document._id}`}
                 />
               </Tooltip>
@@ -533,20 +555,22 @@ export const getDocumentTableColumnDefs: (
                 portal
                 placement="bottom-end"
                 content={
-                  <Text muted size={1} as="div" trim={true}>
-                    <Box padding={1}>{t('document-validation.valid')}</Box>
+                  <Text as="div" hasCapsize type="supporting" color="secondary">
+                    <div {...stylex.props(layout.padding4)}>{t('document-validation.valid')}</div>
                   </Text>
                 }
               >
                 <Icon
-                  size={1}
+                  icon={CheckmarkCircleIcon}
+                  color="success"
+                  size="md"
                   style={{margin: '-0.375rem'}}
-                  icon={<ToneIcon icon={CheckmarkCircleIcon} tone="positive" />}
+
                   data-testid={`validation-valid-${datum.document._id}`}
                 />
               </Tooltip>
             )}
-          </Flex>
+          </HStack>
         )
       },
     },
@@ -572,16 +596,16 @@ function UpdatedAtCell({
   const {documentHistory, loading} = useReleaseHistory(historyDocumentId, bundleId, document?._rev)
 
   return (
-    <Flex
+    <HStack
+      align="center"
+      paddingInline={2}
+      paddingBlock={3}
       {...cellProps}
-      alignItems="center"
-      paddingX={2}
-      paddingY={3}
       style={{
         minWidth: 130,
       }}
     >
-      <Flex alignItems="center" gap={2}>
+      <HStack align="center" gap={2}>
         {/* Skeleton only while the history is actually loading — NOT whenever there is no editor.
             A settled-but-empty or failed history has loading:false and no lastEditedBy, and must
             render just the timestamp (or nothing) rather than an endless skeleton. */}
@@ -591,13 +615,13 @@ function UpdatedAtCell({
             {documentHistory?.lastEditedBy && (
               <UserAvatar size={0} user={documentHistory.lastEditedBy} />
             )}
-            <Text muted size={1} as="div" trim={true}>
+            <Text as="div" hasCapsize type="supporting" color="secondary">
               <RelativeTime time={document._updatedAt} useTemporalPhrase minimal />
             </Text>
           </>
         )}
-      </Flex>
-    </Flex>
+      </HStack>
+    </HStack>
   )
 }
 
@@ -620,8 +644,8 @@ function EditedByReleaseCell({
   const {documentHistory, loading} = useReleaseHistory(historyDocumentId, bundleId, document?._rev)
 
   return (
-    <Flex {...cellProps} alignItems="center" paddingX={2} paddingY={3}>
+    <HStack align="center" paddingInline={2} paddingBlock={3} {...cellProps}>
       <EditedByAvatar loading={isLoading || loading} userId={documentHistory?.lastEditedBy} />
-    </Flex>
+    </HStack>
   )
 }

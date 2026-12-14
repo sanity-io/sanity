@@ -1,8 +1,9 @@
-import {Card} from '@sanity/ui'
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
 import {IntentLink} from 'sanity/router'
-import {Box} from 'ui5'
 
+import {StudioCard} from '../../../../astryx'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {SanityDefaultPreview} from '../../../../preview/components/SanityDefaultPreview'
 import {useDocumentPreviewValues} from '../../../../tasks/hooks/useDocumentPreviewValues'
@@ -11,6 +12,10 @@ import {releasesLocaleNamespace} from '../../../i18n'
 import {type InjectedTableProps} from '../../components/Table/types'
 import {usePublishedDocumentType} from '../hooks/usePublishedDocumentType'
 import {type ScheduledDraftMissingDocument} from '../hooks/useScheduledDraftRowDocument'
+
+const layout = stylex.create({
+  boxLayout: {padding: 4, paddingLeft: 8, paddingRight: 8, flexBasis: '0%', flexGrow: 1},
+})
 
 const PUBLISHED_PERSPECTIVE_STACK: string[] = []
 const PUBLISHED_PERSPECTIVE_SEARCH_PARAMS: [string, string][] = [['perspective', 'published']]
@@ -40,7 +45,7 @@ function PublishedDocumentPreviewLink({
   const params = useMemo(() => ({id: documentId, type: documentType}), [documentId, documentType])
 
   return (
-    <Card
+    <StudioCard
       tone="inherit"
       as={IntentLink}
       intent="edit"
@@ -51,7 +56,7 @@ function PublishedDocumentPreviewLink({
       data-testid="scheduled-draft-published-document-link"
     >
       <SanityDefaultPreview {...(value || {})} isPlaceholder={isLoading} layout="default" />
-    </Card>
+    </StudioCard>
   )
 }
 
@@ -80,7 +85,7 @@ export function ScheduledDraftMissingDocumentPreview({
   const {t} = useTranslation(releasesLocaleNamespace)
 
   return (
-    <Box {...cellProps} flexBasis="0%" flexGrow={1} padding={1} paddingLeft={2} paddingRight={2}>
+    <VStack {...cellProps} xstyle={layout.boxLayout}>
       {missingDocument.reason === 'history-removed' && (
         <PublishedDocumentPreview documentId={getPublishedId(missingDocument.documentId)} />
       )}
@@ -93,6 +98,6 @@ export function ScheduledDraftMissingDocumentPreview({
       {missingDocument.reason === 'no-document' && (
         <MutedPreview title={t('document-preview.no-document')} />
       )}
-    </Box>
+    </VStack>
   )
 }

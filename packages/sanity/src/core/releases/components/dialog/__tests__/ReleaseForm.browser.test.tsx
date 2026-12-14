@@ -1,5 +1,4 @@
 import {type EditableReleaseDocument} from '@sanity/client'
-import {Card} from '@sanity/ui'
 import {format} from 'date-fns/format'
 import {useState} from 'react'
 import {afterEach, beforeEach, describe, expect, it} from 'vitest'
@@ -8,6 +7,7 @@ import {page, userEvent} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {ReleaseForm} from '../ReleaseForm'
 
 const RELEASE_FORM_STORAGE_KEY = 'studio.release-form.recovery'
@@ -38,9 +38,9 @@ function ReleaseFormHarness({initialValue}: {initialValue: EditableReleaseDocume
   const [value, setValue] = useState(initialValue)
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 560}}>
+      <StudioCard padding={4} style={{maxWidth: 560}}>
         <ReleaseForm onChange={setValue} value={value} />
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

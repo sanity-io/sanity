@@ -1,6 +1,6 @@
 import {type DefinedTelemetryLog} from '@sanity/telemetry/react'
-import {type ButtonTone} from '@sanity/ui'
 
+import {type StateTone} from '../../../../../ui-components/_shared/tones'
 import {
   ArchivedRelease,
   DeletedRelease,
@@ -30,7 +30,7 @@ interface DialogActionsMap extends BaseReleaseActionsMap {
     dialogHeaderI18nKey: string
     dialogDescriptionI18nKey: string
     dialogConfirmButtonI18nKey: string
-    confirmButtonTone: ButtonTone
+    confirmButtonTone: StateTone
   }
 }
 

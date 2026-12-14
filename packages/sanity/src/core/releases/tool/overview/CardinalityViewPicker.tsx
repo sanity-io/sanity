@@ -1,9 +1,10 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
 import {type ReleaseDocument} from '@sanity/client'
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {useCallback, useMemo} from 'react'
-import {Text, Flex} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {Menu} from '../../../../ui-components/menu/Menu'
@@ -88,12 +89,12 @@ export const CardinalityViewPicker = ({
   //  If only one is enabled, show the label
   if (pickerView === 'contentReleases' || pickerView === 'singleDocReleases') {
     return (
-      <Flex alignItems="center" gap={2}>
+      <HStack align="center" gap={2}>
         <CalendarIcon />
-        <Text size={1} weight="semibold" as="div" trim={true}>
+        <Text as="div" hasCapsize type="supporting" weight="semibold">
           {pickerView === 'contentReleases' ? t('action.releases') : t('action.drafts')}
         </Text>
-      </Flex>
+      </HStack>
     )
   }
 

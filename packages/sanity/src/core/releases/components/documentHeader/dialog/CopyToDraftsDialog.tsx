@@ -1,5 +1,5 @@
+import {Text} from '@astryxdesign/core/Text'
 import {memo, useCallback, useTransition} from 'react'
-import {Text} from 'ui5'
 
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -44,7 +44,7 @@ export const CopyToDraftsDialog = memo(function CopyToDraftsDialog(props: CopyTo
         },
       }}
     >
-      <Text size={1} as="div" trim={true}>
+      <Text as="div" hasCapsize type="supporting">
         {tReleases('copy-to-draft-dialog.description')}
       </Text>
     </Dialog>

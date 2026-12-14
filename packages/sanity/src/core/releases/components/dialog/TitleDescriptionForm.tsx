@@ -1,8 +1,8 @@
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type EditableReleaseDocument} from '@sanity/client'
-import {getTheme_v2} from '@sanity/ui/theme'
+import * as stylex from '@stylexjs/stylex'
 import {type ChangeEvent, useCallback, useEffect, useRef, useState} from 'react'
-import {css, styled} from 'styled-components'
-import {VStack} from 'ui5'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {getDescriptionText} from '../../../util/getDescriptionText'
@@ -12,76 +12,41 @@ import {useReleaseFormOptimisticUpdating} from '../../hooks/useReleaseFormOptimi
 // sensible size regardless of how long the description is.
 const MAX_DESCRIPTION_HEIGHT = 200
 
-const TitleTextArea = styled.textarea((props) => {
-  const {color, font} = getTheme_v2(props.theme)
-  return css`
-    resize: none;
-    overflow: hidden;
-    appearance: none;
-    background: none;
-    border: 0;
-    padding: 0;
-    border-radius: 0;
-    outline: none;
-    width: 100%;
-    box-sizing: border-box;
-    font-family: ${font.text.family};
-    font-weight: ${font.text.weights.bold};
-    font-size: ${font.text.sizes[4].fontSize}px;
-    line-height: ${font.text.sizes[4].lineHeight}px;
-    min-height: ${font.text.sizes[4].lineHeight}px;
-    margin: 0;
-    position: relative;
-    z-index: 1;
-    display: block;
-    /* NOTE: This is a hack to disable Chrome's autofill styles */
-    &:-webkit-autofill,
-    &:-webkit-autofill:hover,
-    &:-webkit-autofill:focus,
-    &:-webkit-autofill:active {
-      -webkit-text-fill-color: var(--input-fg-color) !important;
-      transition: background-color 5000s;
-      transition-delay: 86400s /* 24h */;
-    }
-
-    color: ${color.input.default.enabled.fg};
-
-    &::placeholder {
-      color: ${color.input.default.enabled.placeholder};
-    }
-  `
-})
-
-const DescriptionTextArea = styled.textarea((props) => {
-  const {color, font} = getTheme_v2(props.theme)
-
-  return css`
-    resize: none;
-    overflow: hidden;
-    appearance: none;
-    background: none;
-    border: 0;
-    padding: 0;
-    border-radius: 0;
-    outline: none;
-    width: 100%;
-    box-sizing: border-box;
-    font-family: ${font.text.family};
-    font-weight: ${font.text.weights.regular};
-    font-size: ${font.text.sizes[2].fontSize}px;
-    height: auto;
-    line-height: ${font.text.sizes[2].lineHeight}px;
-    margin: 0;
-    max-width: 624px;
-    position: relative;
-    z-index: 1;
-    display: block;
-    color: ${color.input.default.enabled.fg};
-
-    &::placeholder {
-      color: ${color.input.default.enabled.placeholder};
-    }
-  `
+const styles = stylex.create({
+  base: {
+    'appearance': 'none',
+    'background': 'none',
+    'border': 0,
+    'borderRadius': 0,
+    'boxSizing': 'border-box',
+    'color': semantic['--sanity-color-input-default-enabled-fg'],
+    'display': 'block',
+    'fontFamily': 'inherit',
+    'margin': 0,
+    'outline': 'none',
+    'overflow': 'hidden',
+    'padding': 0,
+    'position': 'relative',
+    'resize': 'none',
+    'width': '100%',
+    'zIndex': 1,
+    '::placeholder': {
+      color: semantic['--sanity-color-input-default-enabled-placeholder'],
+    },
+  },
+  title: {
+    fontSize: primitives['--sanity-font-text-4-font-size'],
+    fontWeight: primitives['--sanity-font-text-weight-bold'],
+    lineHeight: primitives['--sanity-font-text-4-line-height'],
+    minHeight: primitives['--sanity-font-text-4-line-height'],
+  },
+  description: {
+    fontSize: primitives['--sanity-font-text-2-font-size'],
+    fontWeight: primitives['--sanity-font-text-weight-regular'],
+    height: 'auto',
+    lineHeight: primitives['--sanity-font-text-2-line-height'],
+    maxWidth: 624,
+  },
 })
 
 export const getIsReleaseOpen = (release: EditableReleaseDocument): boolean =>
@@ -176,7 +141,8 @@ export function TitleDescriptionForm({
 
   return (
     <VStack gap={3}>
-      <TitleTextArea
+      <textarea
+        {...stylex.props(styles.base, styles.title)}
         ref={titleRef}
         onChange={handleTitleChange}
         onFocus={createFocusHandler('title')}
@@ -188,7 +154,8 @@ export function TitleDescriptionForm({
         disabled={disabled}
       />
       {shouldShowDescription && (
-        <DescriptionTextArea
+        <textarea
+          {...stylex.props(styles.base, styles.description)}
           ref={descriptionRef}
           autoFocus={!localData.title}
           value={localData.description}

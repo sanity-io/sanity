@@ -1,13 +1,17 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Skeleton} from '@astryxdesign/core/Skeleton'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {PinIcon} from '@sanity/icons/Pin'
 import {PinFilledIcon} from '@sanity/icons/PinFilled'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card, Skeleton} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback} from 'react'
 import {IntentLink} from 'sanity/router'
-import {Text, Box, Flex} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
+import {StudioCard} from '../../../../astryx'
 import {PREVIEW_SIZES} from '../../../../components/previews/constants'
 import {TitleSkeleton} from '../../../../components/previews/general/DetailPreview.styled'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -23,6 +27,13 @@ import {RELEASES_INTENT} from '../../../plugin'
 import {getReleaseIdFromReleaseDocumentId} from '../../../util/getReleaseIdFromReleaseDocumentId'
 import {type VisibleColumn} from '../../components/Table/types'
 import {type TableRelease} from '../ReleasesOverview'
+
+const layout = stylex.create({
+  boxLayout: {paddingBlock: 4, paddingLeft: 12, paddingRight: 8, flexBasis: '0%', flexGrow: 1},
+  boxLayout2: {flexBasis: 'auto', flexGrow: 0, flexShrink: 0},
+  flexBasis0FlexGrow1: {flexBasis: '0%', flexGrow: 1},
+  flex1: {flex: 1},
+})
 
 export const ReleaseNameCell: VisibleColumn<TableRelease>['cell'] = ({
   cellProps,
@@ -52,45 +63,50 @@ export const ReleaseNameCell: VisibleColumn<TableRelease>['cell'] = ({
 
   if (release.isLoading) {
     return (
-      <Box {...cellProps} paddingLeft={3} flexBasis="0%" flexGrow={1} paddingY={1} paddingRight={2}>
-        <Flex alignItems="center" gap={2}>
-          <Skeleton animated radius={1} style={PREVIEW_SIZES.default.media} />
+      <VStack {...cellProps} xstyle={layout.boxLayout}>
+        <HStack align="center" gap={2}>
+          <Skeleton
+            data-ui="Skeleton"
+            height={PREVIEW_SIZES.default.media.height}
+            radius={1}
+            width={PREVIEW_SIZES.default.media.width}
+          />
           <TitleSkeleton />
-        </Flex>
-      </Box>
+        </HStack>
+      </VStack>
     )
   }
 
   const pinButtonIcon = isReleasePinned ? PinFilledIcon : PinIcon
   const releaseTitle = release.metadata.title || tCore('release.placeholder-untitled-release')
   const title = (
-    <Flex alignItems="center" gap={2}>
-      <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
+    <HStack align="center" gap={2}>
+      <div {...stylex.props(layout.boxLayout2)}>
         <ReleaseAvatar release={release} size="small" fontSize={2} />
-      </Box>
-      <Flex flexBasis="0%" flexGrow={1} gap={2} flexDirection="column">
-        <Flex alignItems="center" gap={2}>
+      </div>
+      <VStack gap={2} xstyle={layout.flexBasis0FlexGrow1}>
+        <HStack align="center" gap={2}>
           <ReleaseTitle
             title={release.metadata.title}
             fallback={tCore('release.placeholder-untitled-release')}
-            textProps={{size: 1, weight: 'medium', style: {minWidth: 0}}}
+            textProps={{size: 1, weight: 'medium'}}
           />
-        </Flex>
-      </Flex>
-    </Flex>
+        </HStack>
+      </VStack>
+    </HStack>
   )
 
   return (
-    <Box {...cellProps} paddingLeft={3} flexBasis="0%" flexGrow={1} paddingY={1} paddingRight={2}>
+    <VStack {...cellProps} xstyle={layout.boxLayout}>
       <Tooltip
         disabled={!release.isDeleted}
         content={
-          <Text size={1} as="div" trim={true}>
+          <Text as="div" hasCapsize type="supporting">
             <Translate t={t} i18nKey="deleted-release" values={{title: releaseTitle}} />
           </Text>
         }
       >
-        <Flex alignItems="center" gap={3}>
+        <HStack align="center" gap={3}>
           <Button
             tooltipProps={{
               disabled: isArchived || release.state === 'published',
@@ -113,14 +129,13 @@ export const ReleaseNameCell: VisibleColumn<TableRelease>['cell'] = ({
             aria-live="assertive"
           />
           {release.isDeleted ? (
-            <Card flex={1} padding={2} radius={2} tone="transparent">
+            <StudioCard padding={2} radius={2} tone="transparent" xstyle={layout.flex1}>
               {title}
-            </Card>
+            </StudioCard>
           ) : (
-            <Card
+            <StudioCard
               as={IntentLink}
               data-as="a"
-              flex={1}
               intent={RELEASES_INTENT}
               onClick={() =>
                 telemetry.log(ReleaseDetailLinkClicked, {location: 'releases_overview'})
@@ -129,12 +144,13 @@ export const ReleaseNameCell: VisibleColumn<TableRelease>['cell'] = ({
               params={{id: releaseId}}
               radius={2}
               tone="inherit"
+              xstyle={layout.flex1}
             >
               {title}
-            </Card>
+            </StudioCard>
           )}
-        </Flex>
+        </HStack>
       </Tooltip>
-    </Box>
+    </VStack>
   )
 }

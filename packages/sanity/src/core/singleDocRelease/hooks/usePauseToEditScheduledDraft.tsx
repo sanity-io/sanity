@@ -1,7 +1,7 @@
 import {type ReleaseDocument} from '@sanity/client'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useState} from 'react'
 
+import {useStudioToast} from '../../astryx'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {Translate} from '../../i18n/Translate'
 import {getErrorMessage} from '../../util/getErrorMessage'
@@ -29,7 +29,7 @@ export function usePauseToEditScheduledDraft(
   const {release, documentTitle, onComplete} = options
 
   const {t} = useTranslation()
-  const toast = useToast()
+  const toast = useStudioToast()
   const operations = useScheduleDraftOperations()
   const [isPausing, setIsPausing] = useState(false)
 

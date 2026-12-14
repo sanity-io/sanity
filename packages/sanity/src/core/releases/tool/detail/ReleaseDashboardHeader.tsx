@@ -1,23 +1,33 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ReleaseDocument} from '@sanity/client'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {RestoreIcon} from '@sanity/icons/Restore'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button, // Custom button with a different textWeight, consider adding textWeight to the shared
-} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type Dispatch, type SetStateAction, useCallback} from 'react'
 import {useRouter} from 'sanity/router'
-import {Box, Container, Flex, Icon, Text} from 'ui5'
 
+import {Button} from '../../../../ui-components/button/Button'
 import {DetailBackButton} from '../../../components/detailLayout'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useWorkspace} from '../../../studio/workspace'
 import {releasesLocaleNamespace} from '../../i18n'
+import {containerStyles} from '../components/containerStyles'
 import {GROUP_SEARCH_PARAM_KEY} from '../overview/queryParamUtils'
 import {CopyReleaseActions} from './CopyReleaseActions'
 import {ReleaseActionRail} from './ReleaseActionRail'
 import {type ReleaseInspector} from './ReleaseDetail'
 import {type DocumentInRelease} from './types'
+
+const layout = stylex.create({
+  padding12: {padding: 12},
+  flexBasis0FlexGrow1: {flexBasis: '0%', flexGrow: 1},
+  flexLayout: {flexBasis: 'auto', flexGrow: 0, flexShrink: 0},
+  boxLayout: {paddingBlock: 8, flexBasis: 'auto', flexGrow: 0, flexShrink: 0},
+  padding8: {padding: 8},
+})
 
 export function ReleaseDashboardHeader(props: {
   documents: DocumentInRelease[]
@@ -49,9 +59,9 @@ export function ReleaseDashboardHeader(props: {
   }, [setInspector])
 
   const headerContent = (
-    <Box padding={3}>
-      <Flex alignItems="flex-start">
-        <Flex flexBasis="0%" flexGrow={1} alignItems="center">
+    <div {...stylex.props(layout.padding12)}>
+      <HStack align="start">
+        <HStack align="center" xstyle={layout.flexBasis0FlexGrow1}>
           {variantsEnabled ? (
             // A single back affordance — the release title already headlines the pane below, so
             // the breadcrumb's repeat of it is dropped. Mirrors the Variants detail's back arrow.
@@ -62,34 +72,34 @@ export function ReleaseDashboardHeader(props: {
             />
           ) : (
             <>
-              <Flex flexBasis="auto" flexGrow={0} flexShrink={0}>
+              <HStack xstyle={layout.flexLayout}>
                 <Button
                   mode="bleed"
                   onClick={handleNavigateToReleasesList}
                   text={t('overview.title')}
-                  textWeight="regular"
                   padding={2}
                   data-testid="back-to-releases-button"
                 />
-              </Flex>
-              <Box paddingY={2} flexBasis="auto" flexGrow={0} flexShrink={0}>
-                <Icon size={1} style={{margin: '-0.375rem'}} icon={ChevronRightIcon} />
-              </Box>
-              <Box padding={2} style={{maxWidth: '300px'}}>
+              </HStack>
+              <div {...stylex.props(layout.boxLayout)}>
+                <Icon icon={ChevronRightIcon} size="md" style={{margin: '-0.375rem'}} />
+              </div>
+              <div style={{maxWidth: '300px'}} {...stylex.props(layout.padding8)}>
                 <Text
-                  size={1}
-                  weight="semibold"
-                  truncate={1}
-                  style={release.metadata.title ? undefined : {opacity: 0.5}}
                   as="div"
-                  trim={true}
+                  hasCapsize
+                  type="supporting"
+                  weight="semibold"
+                  maxLines={1}
+                  hasTruncateTooltip={false}
+                  style={release.metadata.title ? undefined : {opacity: 0.5}}
                 >
                   {title}
                 </Text>
-              </Box>
+              </div>
             </>
           )}
-        </Flex>
+        </HStack>
 
         {variantsEnabled ? (
           // The F-pattern action rail: the release's primary action (Run release / Publish /
@@ -98,7 +108,7 @@ export function ReleaseDashboardHeader(props: {
           // sit alongside it here rather than in the table's command lane: the header always renders,
           // so they stay reachable even when the table is loading, errored, or an empty
           // cardinality-one release (where the command lane is not mounted).
-          <Flex flexBasis="auto" flexGrow={0} flexShrink={0} gap={2} alignItems="center">
+          <HStack align="center" gap={2} xstyle={layout.flexLayout}>
             <CopyReleaseActions release={release} />
             <Button
               data-testid="activity-button"
@@ -111,9 +121,9 @@ export function ReleaseDashboardHeader(props: {
               text={t('dashboard.details.activity')}
             />
             <ReleaseActionRail release={release} documents={documents} />
-          </Flex>
+          </HStack>
         ) : (
-          <Flex flexBasis="auto" flexGrow={0} flexShrink={0} gap={2}>
+          <HStack gap={2} xstyle={layout.flexLayout}>
             <CopyReleaseActions release={release} />
             <Button
               icon={RestoreIcon}
@@ -124,10 +134,10 @@ export function ReleaseDashboardHeader(props: {
               gap={2}
               text={t('dashboard.details.activity')}
             />
-          </Flex>
+          </HStack>
         )}
-      </Flex>
-    </Box>
+      </HStack>
+    </div>
   )
 
   // Only the beta layout constrains the header to the width={3} gutter shared with the new
@@ -135,5 +145,9 @@ export function ReleaseDashboardHeader(props: {
   // path, so the header must too — otherwise a centered/constrained header sits over a full-width
   // table, the hybrid layout flagged in review. Production padding is preserved by the inner Box
   // (on main the parent Card supplied padding={3}; the redesign moved it here).
-  return variantsEnabled ? <Container size={3}>{headerContent}</Container> : headerContent
+  return variantsEnabled ? (
+    <VStack xstyle={containerStyles.size3}>{headerContent}</VStack>
+  ) : (
+    headerContent
+  )
 }

@@ -1,11 +1,12 @@
-import {Card, Text} from '@sanity/ui'
-import {VStack} from 'ui5'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {studioDefaultLocaleResources} from '../../../../i18n/bundles/studio'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {
@@ -60,7 +61,7 @@ function OverviewColumns() {
 
   return (
     <TableProvider>
-      <VStack gap={4}>
+      <VStack gap={5}>
         {publishAt && <OverviewCell column={publishAt} release={activeASAPRelease} />}
         {publishAt && <OverviewCell column={publishAt} release={scheduledRelease} />}
         {error && <OverviewCell column={error} release={activeASAPErrorRelease} />}
@@ -68,7 +69,7 @@ function OverviewColumns() {
           <OverviewCell column={documentCount} release={archivedScheduledRelease} />
         )}
         <VStack gap={2}>
-          <Text muted size={1} weight="medium">
+          <Text type="supporting" weight="medium" color="secondary">
             document count
           </Text>
           <ReleaseDocumentsCounter documentCount={4} />
@@ -84,9 +85,9 @@ function OverviewColumnsHarness() {
       i18nBundles={[studioDefaultLocaleResources, releasesUsEnglishLocaleBundle]}
       schemaTypes={[]}
     >
-      <Card padding={4}>
+      <StudioCard padding={4}>
         <OverviewColumns />
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

@@ -1,12 +1,12 @@
+import {Text} from '@astryxdesign/core/Text'
 import {type ReleaseDocument} from '@sanity/client'
 import {CloseCircleIcon} from '@sanity/icons/CloseCircle'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useMemo, useState} from 'react'
-import {Text} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
+import {useStudioToast} from '../../../../astryx'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../../i18n/Translate'
 import {UnscheduledRelease} from '../../../__telemetry__/releases.telemetry'
@@ -25,7 +25,7 @@ export const ReleaseUnscheduleButton = ({
   disabled,
   documents,
 }: ReleaseScheduleButtonProps) => {
-  const toast = useToast()
+  const toast = useStudioToast()
   const {unschedule} = useReleaseOperations()
   const {t} = useTranslation(releasesLocaleNamespace)
   const {t: tCore} = useTranslation()
@@ -44,7 +44,7 @@ export const ReleaseUnscheduleButton = ({
         toast.push({
           status: 'error',
           title: (
-            <Text muted size={1} as="div" trim={true}>
+            <Text as="div" hasCapsize type="supporting" color="secondary">
               <Translate
                 t={t}
                 i18nKey="toast.unschedule.error"
@@ -84,7 +84,7 @@ export const ReleaseUnscheduleButton = ({
           },
         }}
       >
-        <Text muted size={1} as="div" trim={true}>
+        <Text as="div" hasCapsize type="supporting" color="secondary">
           {
             <Translate
               t={t}

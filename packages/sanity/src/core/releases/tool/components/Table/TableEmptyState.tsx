@@ -1,6 +1,12 @@
-import {Card} from '@sanity/ui'
+import {Text} from '@astryxdesign/core/Text'
+import * as stylex from '@stylexjs/stylex'
 import {type ComponentType} from 'react'
-import {Text} from 'ui5'
+
+import {StudioCard} from '../../../../astryx'
+
+const layout = stylex.create({
+  displayflex: {display: 'flex'},
+})
 
 interface TableEmptyStateProps {
   emptyState: string | ComponentType
@@ -27,22 +33,28 @@ const emptyRowStyle = {
 export const TableEmptyState = ({emptyState, colSpan}: TableEmptyStateProps) => {
   if (typeof emptyState === 'string') {
     return (
-      <Card borderBottom display="flex" padding={4} as="tr" style={emptyRowStyle}>
+      <StudioCard
+        padding={4}
+        borderBottom
+        as="tr"
+        style={emptyRowStyle}
+        xstyle={layout.displayflex}
+      >
         <td colSpan={colSpan} style={emptyCellStyle}>
-          <Text muted size={1} as="div" trim={true}>
+          <Text as="div" hasCapsize type="supporting" color="secondary">
             {emptyState}
           </Text>
         </td>
-      </Card>
+      </StudioCard>
     )
   }
 
   const EmptyStateComponent = emptyState
   return (
-    <Card borderBottom display="flex" padding={4} as="tr" style={emptyRowStyle}>
+    <StudioCard padding={4} borderBottom as="tr" style={emptyRowStyle} xstyle={layout.displayflex}>
       <td colSpan={colSpan} style={emptyCellStyle}>
         <EmptyStateComponent />
       </td>
-    </Card>
+    </StudioCard>
   )
 }

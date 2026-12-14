@@ -107,9 +107,6 @@ function ClearIcon() {
  */
 const LABEL_CHARACTER_LIMIT = 32
 
-/** Same cap as `ReleaseTitle`, so a long release name wraps in the tooltip. */
-const FULL_TEXT_TOOLTIP_MAX_WIDTH = '300px'
-
 type GlobalPerspectiveButtonProps = {
   /**
    * Label shown in the chip, cut at `LABEL_CHARACTER_LIMIT`. Its width animates when the label
@@ -215,14 +212,14 @@ export function GlobalPerspectiveButton(props: GlobalPerspectiveButtonProps) {
       >
         <Button
           {...buttonProps}
-          aria-label={showFullText ? uncutText : buttonProps['aria-label']}
           className={clsx(triggerClassName, buttonProps.className)}
           icon={icon}
           iconRight={ChevronDownIcon}
           justify={fullWidth ? 'flex-start' : undefined}
           mode="bleed"
           ref={ref}
-          text={label}
+          // The accessible name is the uncut label, whatever the chip shows
+          text={uncutText}
           tooltipProps={null}
         >
           {fullWidth ? (

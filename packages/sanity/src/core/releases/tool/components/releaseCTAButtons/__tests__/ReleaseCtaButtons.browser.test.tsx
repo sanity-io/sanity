@@ -1,12 +1,12 @@
-import {Card} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
 import {type ReactNode} from 'react'
-import {Flex} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../../astryx'
 import {studioDefaultLocaleResources} from '../../../../../i18n/bundles/studio'
 import {createMockDocument} from '../../../../__fixtures__/documentInRelease.fixture'
 import {activeASAPRelease, scheduledRelease} from '../../../../__fixtures__/release.fixture'
@@ -24,7 +24,7 @@ function CtaHarness({children}: {children: ReactNode}) {
       i18nBundles={[studioDefaultLocaleResources, releasesUsEnglishLocaleBundle]}
       schemaTypes={[]}
     >
-      <Card padding={4}>{children}</Card>
+      <StudioCard padding={4}>{children}</StudioCard>
     </TestWrapper>
   )
 }
@@ -72,10 +72,10 @@ describe('release call-to-action buttons', () => {
     const {settleChromaticEndState} = testHelpers()
     void render(
       <CtaHarness>
-        <Flex gap={3}>
+        <HStack gap={3}>
           <ReleaseScheduleButton documents={[releaseDocument]} release={activeASAPRelease} />
           <ReleaseRevertButton documents={[releaseDocument]} release={activeASAPRelease} />
-        </Flex>
+        </HStack>
       </CtaHarness>,
     )
 

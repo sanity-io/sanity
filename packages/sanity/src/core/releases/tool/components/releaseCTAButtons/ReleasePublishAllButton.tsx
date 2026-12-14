@@ -1,17 +1,19 @@
+import {CheckboxInput} from '@astryxdesign/core/CheckboxInput'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ReleaseDocument} from '@sanity/client'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {PublishIcon} from '@sanity/icons/Publish'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Checkbox} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
-import {type ChangeEvent, useCallback, useEffect, useMemo, useRef, useState} from 'react'
-import {Text, Flex, VStack, Icon} from 'ui5'
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
-import {ToneIcon} from '../../../../../ui-components/toneIcon/ToneIcon'
 import {type TooltipProps} from '../../../../../ui-components/tooltip/Tooltip'
+import {useStudioToast} from '../../../../astryx'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../../i18n/Translate'
 import {usePerspective} from '../../../../perspective/usePerspective'
@@ -42,7 +44,7 @@ export const ReleasePublishAllButton = ({
   onConfirmDialogOpen,
   onConfirmDialogClose,
 }: ReleasePublishAllButtonProps) => {
-  const toast = useToast()
+  const toast = useStudioToast()
   const {publishRelease, discardDrafts} = useReleaseOperations()
   const {checkWithPermissionGuard} = useReleasePermissions()
   const {t} = useTranslation(releasesLocaleNamespace)
@@ -114,7 +116,7 @@ export const ReleasePublishAllButton = ({
           toast.push({
             status: 'warning',
             title: (
-              <Text muted size={1} as="div" trim={true}>
+              <Text as="div" hasCapsize type="supporting" color="secondary">
                 <Translate
                   t={t}
                   i18nKey="toast.publish.update-drafts-error"
@@ -139,7 +141,7 @@ export const ReleasePublishAllButton = ({
       toast.push({
         status: 'error',
         title: (
-          <Text muted size={1} as="div" trim={true}>
+          <Text as="div" hasCapsize type="supporting" color="secondary">
             <Translate
               t={t}
               i18nKey="toast.publish.error"
@@ -194,8 +196,8 @@ export const ReleasePublishAllButton = ({
           },
         }}
       >
-        <VStack gap={4}>
-          <Text muted size={1} as="div" trim={true}>
+        <VStack gap={5}>
+          <Text as="div" hasCapsize type="supporting" color="secondary">
             {
               <Translate
                 t={t}
@@ -210,19 +212,13 @@ export const ReleasePublishAllButton = ({
           </Text>
           {showUpdateDraftsOption && (
             <VStack gap={3}>
-              <Flex alignItems="center" gap={3} as="label">
-                <Checkbox
-                  checked={shouldUpdateDrafts}
-                  onChange={(event: ChangeEvent<HTMLInputElement>) =>
-                    setShouldUpdateDrafts(event.currentTarget.checked)
-                  }
-                  data-testid="update-drafts-checkbox"
-                />
-                <Text size={1} as="div" trim={true}>
-                  {t('publish-dialog.confirm-publish.update-drafts-checkbox')}
-                </Text>
-              </Flex>
-              <Text muted size={1} as="div" trim={true}>
+              <CheckboxInput
+                data-testid="update-drafts-checkbox"
+                label={t('publish-dialog.confirm-publish.update-drafts-checkbox')}
+                onChange={setShouldUpdateDrafts}
+                value={shouldUpdateDrafts}
+              />
+              <Text as="div" hasCapsize type="supporting" color="secondary">
                 {t('publish-dialog.confirm-publish.update-drafts-description', {
                   count: draftDocumentsCount,
                   draftDocumentsLength: draftDocumentsCount,
@@ -271,21 +267,17 @@ export const ReleasePublishAllButton = ({
 
     // TODO: this is a duplicate of logic in ReleaseScheduleButton
     return (
-      <Text muted size={1} as="div" trim={true}>
-        <Flex alignItems="center" gap={3} padding={1}>
-          <Flex style={{marginInline: '-0.375rem'}}>
+      <Text as="div" hasCapsize type="supporting" color="secondary">
+        <HStack align="center" gap={3} padding={1}>
+          <HStack style={{marginInline: '-0.375rem'}}>
             <Icon
-              size={1}
-              icon={
-                <ToneIcon
-                  icon={ErrorOutlineIcon}
-                  tone={isValidatingDocuments ? 'default' : 'critical'}
-                />
-              }
+              color={isValidatingDocuments ? 'secondary' : 'error'}
+              icon={ErrorOutlineIcon}
+              size="md"
             />
-          </Flex>
+          </HStack>
           {tooltipText()}
-        </Flex>
+        </HStack>
       </Text>
     )
   }, [documents.length, hasDocumentValidationErrors, isValidatingDocuments, publishPermission, t])

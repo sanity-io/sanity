@@ -1,5 +1,4 @@
 import {configure} from '@chromatic-com/vitest'
-import {Card} from '@sanity/ui'
 import {type ReactNode} from 'react'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -7,6 +6,7 @@ import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../../astryx'
 import {studioDefaultLocaleResources} from '../../../../../i18n/bundles/studio'
 import {activeCardinalityOneRelease} from '../../../../__fixtures__/release.fixture'
 import {releasesUsEnglishLocaleBundle} from '../../../../i18n'
@@ -21,9 +21,9 @@ function CellsHarness({children}: {children: ReactNode}) {
       i18nBundles={[studioDefaultLocaleResources, releasesUsEnglishLocaleBundle]}
       schemaTypes={[]}
     >
-      <Card padding={4} style={{width: 360}}>
+      <StudioCard padding={4} style={{width: 360}}>
         {children}
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

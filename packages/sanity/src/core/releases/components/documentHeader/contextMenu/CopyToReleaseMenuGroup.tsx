@@ -1,10 +1,10 @@
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ReleaseDocument} from '@sanity/client'
 import {CopyIcon} from '@sanity/icons/Copy'
-import {MenuDivider} from '@sanity/ui/menu'
+import * as stylex from '@stylexjs/stylex'
 import {memo} from 'react'
-import {styled} from 'styled-components'
-import {VStack} from 'ui5'
 
+import {MenuDivider} from '../../../../../ui-components/menu/MenuDivider'
 import {MenuGroup} from '../../../../../ui-components/menuGroup/MenuGroup'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -13,15 +13,14 @@ import {CreateReleaseMenuItem} from '../../CreateReleaseMenuItem'
 import {CopyToDraftsMenuItem} from './CopyToDraftsMenuItem'
 import {VersionContextMenuItem} from './VersionContextMenuItem'
 
-const ReleasesList = styled(VStack)`
-  max-width: 300px;
-  max-height: 200px;
-  overflow-y: auto;
-
-  > * {
-    flex-shrink: 0;
-  }
-`
+const styles = stylex.create({
+  // Each child keeps its height, so the list scrolls instead of squeezing its rows
+  list: {
+    maxHeight: 200,
+    maxWidth: 300,
+    overflowY: 'auto',
+  },
+})
 
 interface CopyToReleaseMenuGroupProps {
   releases: ReleaseDocument[]
@@ -66,7 +65,7 @@ export const CopyToReleaseMenuGroup = memo(function CopyToReleaseMenuGroup(
       data-testid="copy-version-to-release-button-group"
     >
       {(hasCopyToDraftOption || releases.length > 0) && (
-        <ReleasesList key={bundleId} gap={1}>
+        <VStack key={bundleId} gap={1} xstyle={styles.list}>
           {hasCopyToDraftOption && (
             <CopyToDraftsMenuItem
               documentType={documentType}
@@ -84,7 +83,7 @@ export const CopyToReleaseMenuGroup = memo(function CopyToReleaseMenuGroup(
               />
             )
           })}
-        </ReleasesList>
+        </VStack>
       )}
       {isReleasesEnabled && (hasCopyToDraftOption || releases.length > 0) && <MenuDivider />}
       {isReleasesEnabled && <CreateReleaseMenuItem onCreateRelease={onCreateRelease} />}

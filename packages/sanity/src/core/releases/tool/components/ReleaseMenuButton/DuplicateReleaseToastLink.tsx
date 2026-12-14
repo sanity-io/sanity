@@ -1,7 +1,7 @@
+import {Text} from '@astryxdesign/core/Text'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {useCallback} from 'react'
 import {useRouter} from 'sanity/router'
-import {Text} from 'ui5'
 
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {ReleaseDetailLinkClicked} from '../../../__telemetry__/releases.telemetry'
@@ -23,18 +23,14 @@ export const DuplicateReleaseToastLink = ({actionResult}: {actionResult: ActionR
 
   return (
     <Text
-      size={1}
+      as="div"
+      hasCapsize
+      type="supporting"
       weight="medium"
+      style={{cursor: 'pointer', marginBottom: '0.5rem', display: 'flex'}}
       data-as="a"
       onClick={navigateToDuplicateRelease}
-      style={{
-        cursor: 'pointer',
-        marginBottom: '0.5rem',
-        display: 'flex',
-      }}
       data-testid="duplicate-release-success-link"
-      as="div"
-      trim={true}
     >
       {t('toast.duplicate.success-link')}
     </Text>

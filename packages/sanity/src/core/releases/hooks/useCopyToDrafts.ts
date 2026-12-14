@@ -1,8 +1,8 @@
 import {type Action} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useMemo} from 'react'
 
+import {useStudioToast} from '../../astryx'
 import {useClient} from '../../hooks/useClient'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../studioClient'
@@ -40,7 +40,7 @@ export function useCopyToDrafts(options: UseCopyToDraftsOptions): UseCopyToDraft
     options
   const client = useClient(DEFAULT_STUDIO_CLIENT_OPTIONS)
   const variantsClient = useClient(VARIANTS_STUDIO_CLIENT_OPTIONS)
-  const toast = useToast()
+  const toast = useStudioToast()
   const telemetry = useTelemetry()
   const {t} = useTranslation()
 

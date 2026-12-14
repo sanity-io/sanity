@@ -1,5 +1,7 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import * as stylex from '@stylexjs/stylex'
 import {memo} from 'react'
-import {Text, Box, Flex} from 'ui5'
 
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
 import {useSchema} from '../../../../hooks/useSchema'
@@ -8,6 +10,10 @@ import {useWorkspace} from '../../../../studio/workspace'
 import {type CopyToDraftsOptions} from '../../../hooks/useCopyToDrafts'
 import {LATEST} from '../../../util/const'
 import {ReleaseAvatar} from '../../ReleaseAvatar'
+
+const layout = stylex.create({
+  boxLayout: {paddingInline: 8, flexBasis: 'auto', flexGrow: 0, flexShrink: 0},
+})
 
 interface CopyToDraftsMenuItemProps {
   documentType: string
@@ -50,14 +56,14 @@ export const CopyToDraftsMenuItem = memo(function CopyToDraftsMenuItem(
       onClick={() => void onClick({shouldConfirmDraftDiscard: true})}
       data-testid="copy-to-drafts-menu-item"
       renderMenuItem={() => (
-        <Flex gap={3} alignItems="center">
-          <Box flexBasis="auto" flexGrow={0} flexShrink={0} paddingX={2}>
+        <HStack align="center" gap={3}>
+          <div {...stylex.props(layout.boxLayout)}>
             <ReleaseAvatar padding={0} release={LATEST} />
-          </Box>
-          <Text size={1} weight="medium" as="div" trim={true} style={{color: 'inherit'}}>
+          </div>
+          <Text as="div" hasCapsize type="supporting" weight="medium" color="inherit">
             {t('release.chip.draft')}
           </Text>
-        </Flex>
+        </HStack>
       )}
     />
   )

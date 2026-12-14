@@ -1,11 +1,13 @@
-import {Card, type CardProps, rem, useTheme} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import * as stylex from '@stylexjs/stylex'
 import {useVirtualizer, type VirtualItem} from '@tanstack/react-virtual'
 import {isValid} from 'date-fns/isValid'
 import get from 'lodash-es/get.js'
 import {type CSSProperties, type ElementType, Fragment, useMemo} from 'react'
-import {Text, Box, Flex} from 'ui5'
 
 import {TooltipDelayGroupProvider} from '../../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
+import {StudioCard, type StudioCardProps} from '../../../../astryx'
 import {TableEmptyState} from './TableEmptyState'
 import {TableHeader} from './TableHeader'
 import {TableLayout} from './TableLayout'
@@ -18,11 +20,16 @@ import {
   type TableRowActions,
 } from './types'
 
+const layout = stylex.create({
+  flexLayout: {flexBasis: 'auto', flexGrow: 0, flexShrink: 0},
+  displayflex: {display: 'flex'},
+})
+
 type RowDatum<TableData, AdditionalRowTableData> = (AdditionalRowTableData extends undefined
   ? TableData
   : TableData & AdditionalRowTableData) & {isLoading?: boolean}
 
-export type TableRowProps = CardProps<ElementType>
+export type TableRowProps = StudioCardProps<ElementType>
 
 type VirtualDatum = {
   virtualRow: VirtualItem
@@ -47,16 +54,19 @@ export interface TableProps<TableData, AdditionalRowTableData> {
   hideTableInlinePadding?: boolean
 }
 
+/** Holds the height of a header that has no text */
+const NBSP = '\u00a0'
+
 const ITEM_HEIGHT = 59
 const LOADING_ROW_COUNT = 3
 
 function RowActionsHeader({headerProps}: HeaderProps) {
   return (
-    <Flex {...headerProps} paddingY={3} paddingX={3}>
-      <Text muted size={1} weight="medium" as="div" trim={true}>
-        &nbsp;
+    <HStack paddingInline={3} paddingBlock={3} {...headerProps}>
+      <Text as="div" hasCapsize type="supporting" weight="medium" color="secondary">
+        {NBSP}
       </Text>
-    </Flex>
+    </HStack>
   )
 }
 
@@ -69,16 +79,9 @@ function RowActionsCell(props: {
   const {rowActions} = useTableContext()
 
   return (
-    <Flex
-      {...cellProps}
-      alignItems="center"
-      flexBasis="auto"
-      flexGrow={0}
-      flexShrink={0}
-      padding={3}
-    >
-      {(!datum.isLoading && rowActions?.({datum})) || <Box style={{width: '25px'}} />}
-    </Flex>
+    <HStack align="center" padding={3} {...cellProps} xstyle={layout.flexLayout}>
+      {(!datum.isLoading && rowActions?.({datum})) || <div style={{width: '25px'}} />}
+    </HStack>
   )
 }
 
@@ -172,13 +175,13 @@ const TableInner = <TableData, AdditionalRowTableData>({
     const cardKey = loading ? `skeleton-${datum.index}` : String(get(datum, rowId))
 
     return (
-      <Card
+      <StudioCard
+        {...cardRowProps}
+        borderBottom
+        as="tr"
         key={cardKey}
         data-testid={loading ? 'table-row-skeleton' : 'table-row'}
-        borderBottom
-        display="flex"
         data-index={datum.index}
-        as="tr"
         style={{
           height: `${datum.virtualRow.size}px`,
           position: 'absolute',
@@ -191,7 +194,7 @@ const TableInner = <TableData, AdditionalRowTableData>({
           // without dropping the virtualization layout (height/position/transform).
           ...rowPropsStyle,
         }}
-        {...cardRowProps}
+        xstyle={layout.displayflex}
       >
         {amalgamatedColumnDefs.map(({cell: Cell, style, width, id, sorting = false}) => (
           <Fragment key={String(id)}>
@@ -206,7 +209,7 @@ const TableInner = <TableData, AdditionalRowTableData>({
             />
           </Fragment>
         ))}
-      </Card>
+      </StudioCard>
     )
   }
 
@@ -224,12 +227,10 @@ const TableInner = <TableData, AdditionalRowTableData>({
     [amalgamatedColumnDefs],
   )
 
-  const theme = useTheme()
-  const maxInlineSize = (!hideTableInlinePadding && theme.sanity.v2?.container[3]) || 0
-  const paddingInline = rem(theme.sanity.v2?.space[3] ?? 0)
+  const maxInlineSize = hideTableInlinePadding ? '0px' : 'var(--sanity-container-3)'
   const tableInlinePadding = hideTableInlinePadding
     ? '0px'
-    : `max(${paddingInline}, calc((100% - var(--maxInlineSize)) / 2))`
+    : 'max(var(--sanity-space-3), calc((100% - var(--maxInlineSize)) / 2))'
 
   const renderLoadingRows = (
     rowRenderer: (
@@ -289,7 +290,7 @@ const TableInner = <TableData, AdditionalRowTableData>({
             'minWidth': `${tableMinWidth}px`,
             'height': '100%',
             'position': 'relative',
-            '--maxInlineSize': rem(maxInlineSize),
+            '--maxInlineSize': maxInlineSize,
             '--tableInlinePadding': tableInlinePadding,
           } as CSSProperties
         }

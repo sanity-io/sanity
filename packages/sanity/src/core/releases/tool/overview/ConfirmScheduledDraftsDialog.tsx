@@ -1,10 +1,11 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ReleaseDocument, type ScheduleReleaseAction} from '@sanity/client'
-import {useToast} from '@sanity/ui/toast'
 import {isPast} from 'date-fns/isPast'
 import {useCallback, useMemo, useState} from 'react'
-import {Text, VStack} from 'ui5'
 
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
+import {useStudioToast} from '../../../astryx'
 import {useClient} from '../../../hooks/useClient'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {releasesLocaleNamespace} from '../../i18n'
@@ -49,7 +50,7 @@ export function ConfirmScheduledDraftsDialog({
   onClose,
 }: ConfirmScheduledDraftsDialogProps) {
   const {t} = useTranslation(releasesLocaleNamespace)
-  const toast = useToast()
+  const toast = useStudioToast()
   const {scheduleActiveDrafts} = useScheduleActiveDrafts()
   const [isScheduling, setIsScheduling] = useState(false)
 
@@ -95,11 +96,11 @@ export function ConfirmScheduledDraftsDialog({
       }}
     >
       <VStack gap={3}>
-        <Text size={1} muted as="div" trim={true}>
+        <Text as="div" hasCapsize type="supporting" color="secondary">
           {t('confirm-active-scheduled-drafts-dialog.description')}
         </Text>
         {hasPastDates && (
-          <Text size={1} muted as="div" trim={true}>
+          <Text as="div" hasCapsize type="supporting" color="secondary">
             {t('confirm-active-scheduled-drafts-dialog.past-dates-warning')}
           </Text>
         )}

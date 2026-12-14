@@ -1,8 +1,8 @@
 import {type ReleaseState} from '@sanity/client'
-import {Card} from '@sanity/ui'
 import {useMemo} from 'react'
 import {IntentLink} from 'sanity/router'
 
+import {StudioCard} from '../../../astryx'
 import {type PreviewLayoutKey} from '../../../components/previews/types'
 import {type PerspectiveStack} from '../../../perspective/types'
 import {DocumentPreviewPresence} from '../../../presence/DocumentPreviewPresence'
@@ -87,7 +87,7 @@ export function ReleaseDocumentPreview({
   })
 
   return (
-    <Card
+    <StudioCard
       tone="inherit"
       as={IntentLink}
       intent="edit"
@@ -102,6 +102,6 @@ export function ReleaseDocumentPreview({
         isPlaceholder={previewLoading}
         layout={layout}
       />
-    </Card>
+    </StudioCard>
   )
 }

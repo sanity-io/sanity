@@ -1,22 +1,24 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Spinner} from '@astryxdesign/core/Spinner'
 import {TabList} from '@astryxdesign/core/TabList'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ReleaseType} from '@sanity/client'
 import {PublishIcon} from '@sanity/icons/Publish'
-import {Card, useClickOutsideEvent} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {isBefore} from 'date-fns/isBefore'
 import {startOfMinute} from 'date-fns/startOfMinute'
 import {dequal as isEqual} from 'dequal/lite'
 import {useCallback, useMemo, useRef, useState} from 'react'
-import {styled} from 'styled-components'
-import {Spinner, Text, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {Popover} from '../../../../ui-components/popover/Popover'
 import {Tab} from '../../../../ui-components/tab/Tab'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
+import {StudioCard, useClickOutsideEvent, useStudioToast} from '../../../astryx'
 import {MONTH_PICKER_VARIANT} from '../../../components/inputs/DateInputs/calendar/Calendar'
 import {type CalendarLabels} from '../../../components/inputs/DateInputs/calendar/types'
 import {DatePicker} from '../../../components/inputs/DateInputs/DatePicker'
+import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {getCalendarLabels} from '../../../form/inputs/DateInputs/utils'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {CONTENT_RELEASES_TIME_ZONE_SCOPE} from '../../../studio/constants'
@@ -35,6 +37,30 @@ import {
 import {ReleaseTime} from '../components/ReleaseTime'
 import {ReleaseDateInput} from './ReleaseDateInput'
 
+const layout = stylex.create({
+  flexBasis0FlexGrow1: {flexBasis: '0%', flexGrow: 1},
+  margin4: {margin: 4},
+  // The Schedule value reads as plain text (matching the other property values), but stays
+  // clickable to open the picker: a flush, chrome-free button that only underlines on hover. No
+  // pill, and its text sits on the same left edge as every other value.
+  scheduleTrigger: {
+    appearance: 'none',
+    background: 'none',
+    border: 0,
+    color: 'inherit',
+    cursor: 'pointer',
+    display: 'block',
+    font: 'inherit',
+    margin: 0,
+    minWidth: 0,
+    padding: 0,
+    textAlign: 'left',
+    textDecoration: {'default': null, ':hover': 'underline'},
+    width: '100%',
+  },
+  updating: {opacity: 0.5},
+})
+
 // Each tab reports its own click, so the list's change callback has nothing to add
 const NOOP = () => {}
 
@@ -43,27 +69,6 @@ const RELEASE_TYPE_TAB_IDS: Record<ReleaseType, string> = {
   scheduled: 'release-timing-at-time-tab',
   undecided: 'release-timing-undecided-tab',
 }
-
-// The Schedule value reads as plain text (matching the other property values), but stays clickable
-// to open the picker: a flush, chrome-free button that only underlines on hover — no pill, and its
-// text sits on the same left edge as every other value.
-const ScheduleTrigger = styled.button`
-  appearance: none;
-  background: none;
-  border: 0;
-  margin: 0;
-  padding: 0;
-  display: block;
-  width: 100%;
-  min-width: 0;
-  text-align: left;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  &:hover {
-    text-decoration: underline;
-  }
-`
 
 export function ReleaseTypePicker(props: {release: NotArchivedRelease}): React.JSX.Element {
   const {release} = props
@@ -76,7 +81,7 @@ export function ReleaseTypePicker(props: {release: NotArchivedRelease}): React.J
   const {t: tRelease} = useTranslation(releasesLocaleNamespace)
   const {t} = useTranslation()
   const {updateRelease} = useReleaseOperations()
-  const toast = useToast()
+  const toast = useStudioToast()
   const getReleaseTime = useReleaseTime()
 
   const [open, setOpen] = useState(false)
@@ -211,7 +216,7 @@ export function ReleaseTypePicker(props: {release: NotArchivedRelease}): React.J
   const tone = release.state === 'published' ? 'positive' : getReleaseTone(release)
 
   const releaseTypeIcon = useMemo(() => {
-    if (isUpdating) return <Spinner size={1} data-testid="updating-release-spinner" />
+    if (isUpdating) return <Spinner data-testid="updating-release-spinner" size="sm" />
     if (release.state === 'published') return <PublishIcon />
 
     return <ReleaseAvatar release={release} padding={0} />
@@ -219,10 +224,10 @@ export function ReleaseTypePicker(props: {release: NotArchivedRelease}): React.J
 
   const productionLabelContent = useMemo(
     () => (
-      <Flex flexBasis="0%" flexGrow={1} gap={2} alignItems={'center'}>
+      <HStack align="center" gap={2} xstyle={layout.flexBasis0FlexGrow1}>
         {releaseTypeIcon}
         <span data-testid="release-type-label">{publishDateLabel}</span>
-      </Flex>
+      </HStack>
     ),
     [publishDateLabel, releaseTypeIcon],
   )
@@ -255,11 +260,11 @@ export function ReleaseTypePicker(props: {release: NotArchivedRelease}): React.J
       {releaseType === 'scheduled' && (
         <>
           {isIntendedScheduleDateInPast && (
-            <Card margin={1} padding={2} radius={2} shadow={1} tone="critical">
-              <Text size={1} as="div" trim={true} tone="critical">
+            <StudioCard padding={2} radius={2} shadow={1} tone="critical" xstyle={layout.margin4}>
+              <TextWithTone tone="critical" size={1}>
                 {t('release.schedule-dialog.publish-date-in-past-warning')}
-              </Text>
-            </Card>
+              </TextWithTone>
+            </StudioCard>
           )}
           <ReleaseDateInput
             setIsIntendedScheduleDateInPast={setIsIntendedScheduleDateInPast}
@@ -293,14 +298,14 @@ export function ReleaseTypePicker(props: {release: NotArchivedRelease}): React.J
         ref={popoverRef}
       >
         {release.state === 'published' ? (
-          <Card
+          <StudioCard
+            padding={2}
             tone="default"
             data-testid="published-release-type-label"
-            padding={2}
             style={{borderRadius: '999px'}}
           >
             {productionLabelContent}
-          </Card>
+          </StudioCard>
         ) : (
           <Button
             disabled={isReleaseScheduled}
@@ -324,19 +329,17 @@ export function ReleaseTypePicker(props: {release: NotArchivedRelease}): React.J
   }
 
   const valueText = (
-    <Text
-      data-testid="release-type-label"
-      size={1}
-      weight="medium"
-      truncate={1}
-      title={compactLabel}
-      style={{opacity: isUpdating ? 0.5 : 1}}
-      as="div"
-      trim={true}
-      tone={tone === 'default' || tone === 'neutral' || tone === 'primary' ? undefined : tone}
-    >
-      {compactLabel}
-    </Text>
+    <div title={compactLabel} {...stylex.props(isUpdating && layout.updating)}>
+      <TextWithTone
+        data-testid="release-type-label"
+        size={1}
+        weight="medium"
+        truncate={1}
+        tone={tone === 'default' || tone === 'primary' ? 'neutral' : tone}
+      >
+        {compactLabel}
+      </TextWithTone>
+    </div>
   )
 
   return (
@@ -354,27 +357,29 @@ export function ReleaseTypePicker(props: {release: NotArchivedRelease}): React.J
         // When the schedule is locked because the release is scheduled, keep the same explanation the
         // production disabled control shows. Disabled for published releases (no scheduled tooltip).
         <Tooltip content={tRelease('type-picker.tooltip.scheduled')} disabled={!isReleaseScheduled}>
-          <Card
-            tone={tone}
+          <StudioCard
             padding={0}
+            tone={tone}
             style={{background: 'transparent'}}
             data-testid={
               release.state === 'published' ? 'published-release-type-label' : 'release-type-picker'
             }
           >
             {valueText}
-          </Card>
+          </StudioCard>
         </Tooltip>
       ) : (
-        <Card tone={tone} padding={0} style={{background: 'transparent'}}>
-          <ScheduleTrigger
+        <StudioCard padding={0} tone={tone} style={{background: 'transparent'}}>
+          <button
+            {...stylex.props(layout.scheduleTrigger)}
             ref={buttonRef}
             onClick={handleOnPickerClick}
             data-testid="release-type-picker"
+            type="button"
           >
             {valueText}
-          </ScheduleTrigger>
-        </Card>
+          </button>
+        </StudioCard>
       )}
     </Popover>
   )

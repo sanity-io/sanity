@@ -1,5 +1,4 @@
 import {type ReleaseDocument} from '@sanity/client'
-import {useMediaIndex} from '@sanity/ui'
 import {act, render, screen, waitFor, within} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {format} from 'date-fns/format'
@@ -12,6 +11,7 @@ import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 import {getByDataUi} from '../../../../../../test/setup/customQueries'
 import {setupVirtualListEnv} from '../../../../../../test/testUtils/setupVirtualListEnv'
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
+import {useMediaIndex} from '../../../../astryx/hooks/useMediaIndex'
 import {mockUseTimeZone, useTimeZoneMockReturn} from '../../../../hooks/__mocks__/useTimeZone.mock'
 import {
   mockUsePerspective,
@@ -74,7 +74,7 @@ vi.mock('sanity', () => ({
   }),
 }))
 
-vi.mock('@sanity/ui', async (importOriginal: any) => {
+vi.mock('../../../../astryx/hooks/useMediaIndex', async (importOriginal: any) => {
   return {
     ...(await importOriginal()),
     useMediaIndex: vi.fn().mockReturnValue(3),

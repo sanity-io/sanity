@@ -1,7 +1,8 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../../astryx'
 import {
   activeASAPRelease,
   activeScheduledRelease,
@@ -30,10 +31,10 @@ const deleted: TableRelease = {...activeASAPRelease, isDeleted: true}
 export function ReleaseNameCellStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 360}}>
-        <VStack gap={5}>
+      <StudioCard padding={4} style={{maxWidth: 360}}>
+        <VStack gap={8}>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" hasCapsize type="supporting" weight="medium" color="secondary">
               active
             </Text>
             <ReleaseNameCell cellProps={CELL_PROPS} datum={activeASAPRelease} sorting={false} />
@@ -44,13 +45,13 @@ export function ReleaseNameCellStory() {
             />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" hasCapsize type="supporting" weight="medium" color="secondary">
               untitled fallback
             </Text>
             <ReleaseNameCell cellProps={CELL_PROPS} datum={untitled} sorting={false} />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" hasCapsize type="supporting" weight="medium" color="secondary">
               archived / published (pin disabled)
             </Text>
             <ReleaseNameCell
@@ -61,13 +62,13 @@ export function ReleaseNameCellStory() {
             <ReleaseNameCell cellProps={CELL_PROPS} datum={publishedASAPRelease} sorting={false} />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" hasCapsize type="supporting" weight="medium" color="secondary">
               deleted (transparent card)
             </Text>
             <ReleaseNameCell cellProps={CELL_PROPS} datum={deleted} sorting={false} />
           </VStack>
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

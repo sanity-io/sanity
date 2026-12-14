@@ -11,9 +11,8 @@ import {UnpublishVersionDialog} from '../UnpublishVersionDialog'
 
 const {toastPush} = vi.hoisted(() => ({toastPush: vi.fn()}))
 
-vi.mock('@sanity/ui/toast', async (importOriginal) => ({
-  ...(await importOriginal()),
-  useToast: vi.fn(() => ({push: toastPush})),
+vi.mock('../../../../astryx/toast/useStudioToast', () => ({
+  useStudioToast: vi.fn(() => ({push: toastPush})),
 }))
 
 vi.mock('../../../../hooks/useDocumentOperation', () => ({
