@@ -9,6 +9,7 @@ import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 
 import {BREAKPOINTS} from '../../theme/breakpoints.mjs'
+import {buttonStateTextRoles} from '../../theme/contrast.mjs'
 
 const controlsDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -144,13 +145,24 @@ fs.writeFileSync(
 // Button colors: the variables the button's static class reads, per mode, tone and state.
 function buttonStateVars(mode, tone, state) {
   const p = `colors.${mode}.${tone}.${state}`
-  return {
+  const vars = {
     '--card-bg-color': `{${p}.bg}`,
     '--card-fg-color': `{${p}.fg}`,
     '--card-border-color': `{${p}.border}`,
     '--card-muted-fg-color': `{${p}.muted-fg}`,
     '--card-icon-color': `{${p}.icon}`,
   }
+  if (state === 'pressed' || state === 'selected') {
+    // The muted text of a ghost or bleed button, and a link or accent text in it, keep the contrast
+    // on what the state paints: see `theme/contrast.mjs`
+    const roles = buttonStateTextRoles({mode, state, tone})
+    if (roles.fg) vars['--card-fg-color'] = roles.fg
+    if (roles.muted) vars['--card-muted-fg-color'] = roles.muted
+    vars['--card-link-color'] = 'var(--card-fg-color)'
+    vars['--card-link-fg-color'] = 'var(--card-fg-color)'
+    vars['--card-accent-fg-color'] = 'var(--card-fg-color)'
+  }
+  return vars
 }
 
 function buttonColor(mode, tone) {
