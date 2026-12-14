@@ -12,11 +12,12 @@ type IntentButtonProps = IntentLinkProps &
  * @beta
  */
 export function IntentButton(props: IntentButtonProps) {
-  // The disabled state renders a plain anchor, so the IntentLink-only props must not reach the DOM.
+  // The disabled state renders a plain button announced as a disabled link, so the IntentLink-only
+  // props must not reach the DOM.
   const {intent, params, replace, searchParams, ...buttonProps} = props
 
   return buttonProps.disabled ? (
-    <Button {...buttonProps} href="#" role="link" aria-disabled="true" />
+    <Button {...buttonProps} role="link" aria-disabled="true" />
   ) : (
     <EnabledIntentButton
       {...buttonProps}
