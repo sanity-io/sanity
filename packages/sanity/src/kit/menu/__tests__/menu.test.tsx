@@ -257,7 +257,7 @@ describe('MenuDivider', () => {
 })
 
 describe('MenuItem children', () => {
-  it('renders its children in place of the icon and text layout', () => {
+  it('renders its children after the icon and text row', () => {
     render(
       <Menu>
         <MenuItem icon={() => <svg data-testid="own-icon" />} text="Own text">
@@ -266,9 +266,10 @@ describe('MenuItem children', () => {
       </Menu>,
     )
     const item = screen.getByRole('menuitem', {hidden: true})
+    expect(item).toHaveTextContent('Own text')
     expect(item).toHaveTextContent('Custom content')
-    expect(item).not.toHaveTextContent('Own text')
-    expect(screen.queryByTestId('own-icon')).not.toBeInTheDocument()
+    expect(screen.getByTestId('own-icon')).toBeInTheDocument()
+    expect(item.textContent).toBe('Own textCustom content')
   })
 })
 
