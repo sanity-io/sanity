@@ -103,6 +103,11 @@ const wrapperFor = (mode: TasksMode) => {
   }
 }
 
+/** The kit provider renders a wrapper of its own, so the footer is what is inside it */
+function expectNothingRendered(container: HTMLElement) {
+  expect(container.querySelector('[data-ui="KitProvider"]')).toBeEmptyDOMElement()
+}
+
 /** Mounts inside an awaited act, so React resumes the footer once the mode promise has settled */
 async function renderFooter(ui: React.ReactElement, mode: TasksMode = 'default') {
   let result!: ReturnType<typeof render>
@@ -139,7 +144,7 @@ describe('TasksFooterOpenTasks', () => {
   it('renders null if there are no pending tasks', async () => {
     setUpMocks({tasks: []})
     const {container} = await renderFooter(<TasksFooterOpenTasks />)
-    expect(container).toBeEmptyDOMElement()
+    expectNothingRendered(container)
   })
   it('renders the button if it has tasks and an active document', async () => {
     setUpMocks({tasks: [createTaskMock({targetDocumentId: 'doc1'})]})
@@ -172,7 +177,7 @@ describe('TasksFooterOpenTasks', () => {
     await act(async () => {
       vi.advanceTimersByTime(1000)
     })
-    expect(container).toBeEmptyDOMElement()
+    expectNothingRendered(container)
   })
   it('should not render the button if it has tasks and no active document', async () => {
     setUpMocks({tasks: [createTaskMock({targetDocumentId: 'doc1'})]})
@@ -182,7 +187,7 @@ describe('TasksFooterOpenTasks', () => {
     await act(async () => {
       vi.advanceTimersByTime(1000)
     })
-    expect(container).toBeEmptyDOMElement()
+    expectNothingRendered(container)
   })
 
   it('renders button with badge when mediaIndex is less than 3', async () => {
@@ -236,7 +241,7 @@ describe('TasksFooterOpenTasks', () => {
     await act(async () => {
       vi.advanceTimersByTime(1000)
     })
-    expect(container).toBeEmptyDOMElement()
+    expectNothingRendered(container)
   })
 
   it('does not render the button when a version document is active but the task targets the base document', async () => {
@@ -252,7 +257,7 @@ describe('TasksFooterOpenTasks', () => {
     await act(async () => {
       vi.advanceTimersByTime(1000)
     })
-    expect(container).toBeEmptyDOMElement()
+    expectNothingRendered(container)
   })
 
   it('does not render the button when the task targets a different version of the active document', async () => {
@@ -270,6 +275,6 @@ describe('TasksFooterOpenTasks', () => {
     await act(async () => {
       vi.advanceTimersByTime(1000)
     })
-    expect(container).toBeEmptyDOMElement()
+    expectNothingRendered(container)
   })
 })
