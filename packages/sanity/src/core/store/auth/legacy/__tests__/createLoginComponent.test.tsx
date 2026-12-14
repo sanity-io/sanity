@@ -122,6 +122,7 @@ describe('LoginComponent redirectOnSingle', () => {
 
     render(
       <TestProvider>
+        {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
         <LoginComponent projectId="p" basePath="/" />
       </TestProvider>,
     )
@@ -179,6 +180,7 @@ describe('LoginComponent with no providers', () => {
 
     render(
       <TestProvider>
+        {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
         <LoginComponent projectId="p" basePath="/" />
       </TestProvider>,
     )
@@ -217,6 +219,7 @@ describe('LoginComponent with no providers', () => {
 
     render(
       <TestProvider>
+        {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
         <LoginComponent projectId="p" basePath="/" />
       </TestProvider>,
     )
