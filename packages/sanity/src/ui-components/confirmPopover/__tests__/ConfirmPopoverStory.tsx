@@ -1,8 +1,7 @@
-import {Card} from '@sanity/ui'
 import {useState} from 'react'
-import {Flex} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
+import {Card, Flex} from '../../../kit'
 import {Button} from '../../button/Button'
 import {ConfirmPopover, type ConfirmPopoverProps} from '../ConfirmPopover'
 
@@ -34,8 +33,8 @@ function ConfirmPopoverExample(props: {
 
 /**
  * Open confirm popovers in critical and caution tones. Footer buttons inherit
- * card/button tones, so a ui5 migration can change both layout (portal
- * placement, min width) and the confirm treatment without a type error.
+ * card/button tones, so a change can alter both layout (placement, min width)
+ * and the confirm treatment without a type error.
  * `TestWrapper` supplies studio i18n for the cancel/confirm labels.
  */
 export function ConfirmPopoverStory() {

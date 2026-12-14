@@ -4,13 +4,13 @@ import {LinkIcon} from '@sanity/icons/Link'
 import {UnderlineIcon} from '@sanity/icons/Underline'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {expect, userEvent, waitFor, within} from 'storybook/test'
-import {Flex} from 'ui5'
 
+import {Flex} from '../../../kit'
 import {Button} from '../../button/Button'
 import {TooltipDelayGroupProvider} from '../TooltipDelayGroupProvider'
 
 /**
- * The studio's `ui-components` wrapper around the `@sanity/ui`
+ * The studio's `ui-components` wrapper around the kit
  * TooltipDelayGroupProvider, hard-coding the shared studio delay (400ms open).
  * Wrap a cluster of controls (a formatting toolbar, for example) in the
  * provider: the first tooltip still waits the full open delay, but once one is

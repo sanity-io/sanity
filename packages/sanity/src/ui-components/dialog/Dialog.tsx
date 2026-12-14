@@ -1,12 +1,20 @@
-/* oxlint-disable no-restricted-imports */
-import {Button as UIButton, Dialog as UIDialog, type DialogProps as UIDialogProps} from '@sanity/ui'
-import {type ComponentProps, type HTMLProps, type ReactNode, type RefAttributes} from 'react'
+import {type ElementType, type HTMLProps, type ReactNode, type RefAttributes} from 'react'
 import {useTranslation} from 'react-i18next'
-import {Text, Flex, Box, type BoxProps} from 'ui5'
+
+import {
+  Box,
+  type BoxProps,
+  Button as KitButton,
+  type ButtonProps as KitButtonProps,
+  Dialog as KitDialog,
+  type DialogProps as KitDialogProps,
+  Flex,
+  Text,
+} from '../../kit'
 
 /** @internal */
 export type DialogProps = Pick<
-  UIDialogProps,
+  KitDialogProps,
   | '__unstable_autoFocus'
   | '__unstable_hideCloseButton'
   | 'animate'
@@ -30,8 +38,8 @@ export type DialogProps = Pick<
   children?: ReactNode
   zOffset?: number
   footer?: {
-    cancelButton?: Omit<ComponentProps<typeof UIButton>, 'fontSize' | 'padding'>
-    confirmButton?: Omit<ComponentProps<typeof UIButton>, 'fontSize' | 'padding'>
+    cancelButton?: Omit<KitButtonProps<ElementType>, 'fontSize' | 'padding'>
+    confirmButton?: Omit<KitButtonProps<ElementType>, 'fontSize' | 'padding'>
     /**
      * Description to be displayed side by side with the buttons.
      */
@@ -44,7 +52,7 @@ export type DialogProps = Pick<
 }
 
 /**
- * Customized Sanity UI <Dialog> that enforces an opinionated footer layout with a max of two buttons (confirm and cancel).
+ * Customized Studio kit <Dialog> that enforces an opinionated footer layout with a max of two buttons (confirm and cancel).
  *
  * @internal
  */
@@ -63,14 +71,15 @@ export function Dialog({
   const {t} = useTranslation()
 
   return (
-    <UIDialog
+    <KitDialog
       {...props}
       animate={animate}
+      closeButtonLabel={t('announcement.dialog.close-label')}
       zOffset={zOffset}
       ref={ref}
       footer={
         (footer?.confirmButton || footer?.cancelButton) && (
-          <Flex gap={3} justifyContent="flex-end" padding={3} alignItems="center">
+          <Flex gap={3} justifyContent="flex-end" alignItems="center">
             {footer?.description && (
               <Box flexBasis="0%" flexGrow={1} paddingLeft={1}>
                 <Text size={1} muted as="div" trim={true}>
@@ -79,7 +88,7 @@ export function Dialog({
               </Box>
             )}
             {props.onClose && (
-              <UIButton
+              <KitButton
                 mode="bleed"
                 padding={2}
                 text={t('common.dialog.cancel-button.text')}
@@ -90,7 +99,7 @@ export function Dialog({
               />
             )}
             {footer.confirmButton && (
-              <UIButton
+              <KitButton
                 mode="default"
                 padding={2}
                 text={t('common.dialog.confirm-button.text')}
@@ -111,6 +120,6 @@ export function Dialog({
       >
         {children}
       </Box>
-    </UIDialog>
+    </KitDialog>
   )
 }

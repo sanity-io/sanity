@@ -4,7 +4,7 @@ import {ToastProvider} from '@sanity/ui/toast'
 import {createMemoryHistory} from 'history'
 import noop from 'lodash-es/noop.js'
 import {type ComponentType, type PropsWithChildren} from 'react'
-import {AddonDatasetContext, PerspectiveContext} from 'sanity/_singletons'
+import {AddonDatasetContext, PerspectiveContext, UserColorManagerContext} from 'sanity/_singletons'
 import {vi} from 'vitest'
 
 import {ResolvedPanesProvider} from '../../src/_singletons/context/ResolvedPanesContext'
@@ -23,7 +23,12 @@ import {ActiveWorkspaceMatcherProvider} from '../../src/core/studio/activeWorksp
 import {CopyPasteProvider} from '../../src/core/studio/copyPaste/CopyPasteProvider'
 import {type UpsellData, type UpsellDataResult} from '../../src/core/studio/upsell/types'
 import {WorkspaceProvider} from '../../src/core/studio/workspace'
-import {ToastProvider as KitToastProvider} from '../../src/kit/overlays/Toast'
+import {createUserColorManager} from '../../src/core/user-color/manager'
+import {
+  KitRoot,
+  LayerProvider as KitLayerProvider,
+  ToastProvider as KitToastProvider,
+} from '../../src/kit'
 import {route} from '../../src/router/route'
 import {RouterProvider} from '../../src/router/RouterProvider'
 import {type Panes} from '../../src/structure/structureResolvers/useResolvedPanes'
@@ -112,6 +117,9 @@ export async function createTestProvider({
     dataset: workspace.dataset,
   } as WorkspaceSummary
   const history = createMemoryHistory()
+  // Kit tooltips and popovers mount their content while closed, so a presence avatar in one needs
+  // the colour manager before anything is open
+  const userColorManager = createUserColorManager({scheme: 'light'})
   const addonDatasetContextValue = {
     createAddonDataset: async () => Promise.resolve(null),
     isCreatingDataset: false,
@@ -124,42 +132,52 @@ export async function createTestProvider({
     <RouterProvider router={router} state={routerState} onNavigate={noop}>
       {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
       <ThemeProvider theme={studioTheme}>
-        <LocaleProviderBase
-          locales={locales}
-          i18next={i18next}
-          projectId="test"
-          workspaceName="test"
-        >
-          <ResourceCacheProvider>
-            <ToastProvider>
-              <KitToastProvider>
+        <KitRoot style={{display: 'contents'}}>
+          <LocaleProviderBase
+            locales={locales}
+            i18next={i18next}
+            projectId="test"
+            workspaceName="test"
+          >
+            <ResourceCacheProvider>
+              <ToastProvider>
                 <LayerProvider>
-                  <WorkspaceProvider workspace={workspace}>
-                    <ActiveWorkspaceMatcherProvider
-                      activeWorkspace={activeWorkspace}
-                      setActiveWorkspace={noop}
-                      history={history}
-                    >
-                      <ResolvedPanesProvider value={resolvedPanes}>
-                        <CopyPasteProvider>
-                          <ResourceCacheProvider>
-                            <AddonDatasetContext.Provider value={addonDatasetContextValue}>
-                              <PerspectiveContext.Provider value={perspectiveContextValueMock}>
-                                <DocumentLimitUpsellProvider>
-                                  <AssetLimitUpsellProvider>{children}</AssetLimitUpsellProvider>
-                                </DocumentLimitUpsellProvider>
-                              </PerspectiveContext.Provider>
-                            </AddonDatasetContext.Provider>
-                          </ResourceCacheProvider>
-                        </CopyPasteProvider>
-                      </ResolvedPanesProvider>
-                    </ActiveWorkspaceMatcherProvider>
-                  </WorkspaceProvider>
+                  <KitToastProvider>
+                    <KitLayerProvider>
+                      <UserColorManagerContext.Provider value={userColorManager}>
+                        <WorkspaceProvider workspace={workspace}>
+                          <ActiveWorkspaceMatcherProvider
+                            activeWorkspace={activeWorkspace}
+                            setActiveWorkspace={noop}
+                            history={history}
+                          >
+                            <ResolvedPanesProvider value={resolvedPanes}>
+                              <CopyPasteProvider>
+                                <ResourceCacheProvider>
+                                  <AddonDatasetContext.Provider value={addonDatasetContextValue}>
+                                    <PerspectiveContext.Provider
+                                      value={perspectiveContextValueMock}
+                                    >
+                                      <DocumentLimitUpsellProvider>
+                                        <AssetLimitUpsellProvider>
+                                          {children}
+                                        </AssetLimitUpsellProvider>
+                                      </DocumentLimitUpsellProvider>
+                                    </PerspectiveContext.Provider>
+                                  </AddonDatasetContext.Provider>
+                                </ResourceCacheProvider>
+                              </CopyPasteProvider>
+                            </ResolvedPanesProvider>
+                          </ActiveWorkspaceMatcherProvider>
+                        </WorkspaceProvider>
+                      </UserColorManagerContext.Provider>
+                    </KitLayerProvider>
+                  </KitToastProvider>
                 </LayerProvider>
-              </KitToastProvider>
-            </ToastProvider>
-          </ResourceCacheProvider>
-        </LocaleProviderBase>
+              </ToastProvider>
+            </ResourceCacheProvider>
+          </LocaleProviderBase>
+        </KitRoot>
       </ThemeProvider>
     </RouterProvider>
   )

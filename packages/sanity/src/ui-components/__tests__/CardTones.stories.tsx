@@ -1,6 +1,6 @@
-import {Badge, Card, type CardTone} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, Grid, VStack} from 'ui5'
+
+import {Badge, Card, type CardTone, Grid, Text, VStack} from '../../kit'
 
 const TONES: CardTone[] = [
   'default',
@@ -14,10 +14,9 @@ const TONES: CardTone[] = [
 ]
 
 /**
- * Tone sentinel for `@sanity/ui` Card. Cards propagate their tone to all
+ * Tone sentinel for the kit Card. Cards propagate their tone to all
  * nested content through CSS custom properties, so regressions here cascade
- * everywhere — which is why card/tone coverage is prioritized during the ui5
- * migration.
+ * everywhere — which is why card/tone coverage is prioritized.
  */
 const meta = {
   title: 'Sanity UI/Card Tones',

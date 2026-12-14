@@ -674,6 +674,7 @@ export const surfaceTone = stylex.create({
 export const bleedItem = stylex.create({
   default: {
     '--item-icon-color': semantic['--sanity-color-bleed-default-enabled-icon'],
+    '--item-muted-fg-color': semantic['--sanity-color-bleed-default-enabled-muted-fg'],
     'backgroundColor': {
       'default': semantic['--sanity-color-bleed-default-enabled-bg'],
       ':hover': semantic['--sanity-color-bleed-default-hovered-bg'],
@@ -688,6 +689,7 @@ export const bleedItem = stylex.create({
   },
   primary: {
     '--item-icon-color': semantic['--sanity-color-bleed-primary-enabled-icon'],
+    '--item-muted-fg-color': semantic['--sanity-color-bleed-primary-enabled-muted-fg'],
     'backgroundColor': {
       'default': semantic['--sanity-color-bleed-primary-enabled-bg'],
       ':hover': semantic['--sanity-color-bleed-primary-hovered-bg'],
@@ -702,6 +704,7 @@ export const bleedItem = stylex.create({
   },
   positive: {
     '--item-icon-color': semantic['--sanity-color-bleed-positive-enabled-icon'],
+    '--item-muted-fg-color': semantic['--sanity-color-bleed-positive-enabled-muted-fg'],
     'backgroundColor': {
       'default': semantic['--sanity-color-bleed-positive-enabled-bg'],
       ':hover': semantic['--sanity-color-bleed-positive-hovered-bg'],
@@ -716,6 +719,7 @@ export const bleedItem = stylex.create({
   },
   caution: {
     '--item-icon-color': semantic['--sanity-color-bleed-caution-enabled-icon'],
+    '--item-muted-fg-color': semantic['--sanity-color-bleed-caution-enabled-muted-fg'],
     'backgroundColor': {
       'default': semantic['--sanity-color-bleed-caution-enabled-bg'],
       ':hover': semantic['--sanity-color-bleed-caution-hovered-bg'],
@@ -730,6 +734,7 @@ export const bleedItem = stylex.create({
   },
   critical: {
     '--item-icon-color': semantic['--sanity-color-bleed-critical-enabled-icon'],
+    '--item-muted-fg-color': semantic['--sanity-color-bleed-critical-enabled-muted-fg'],
     'backgroundColor': {
       'default': semantic['--sanity-color-bleed-critical-enabled-bg'],
       ':hover': semantic['--sanity-color-bleed-critical-hovered-bg'],
@@ -744,6 +749,7 @@ export const bleedItem = stylex.create({
   },
   suggest: {
     '--item-icon-color': semantic['--sanity-color-bleed-suggest-enabled-icon'],
+    '--item-muted-fg-color': semantic['--sanity-color-bleed-suggest-enabled-muted-fg'],
     'backgroundColor': {
       'default': semantic['--sanity-color-bleed-suggest-enabled-bg'],
       ':hover': semantic['--sanity-color-bleed-suggest-hovered-bg'],
@@ -761,31 +767,37 @@ export const bleedItem = stylex.create({
 export const bleedSelected = stylex.create({
   default: {
     '--item-icon-color': semantic['--sanity-color-bleed-default-selected-icon'],
+    '--item-muted-fg-color': semantic['--sanity-color-bleed-default-selected-muted-fg'],
     'backgroundColor': semantic['--sanity-color-bleed-default-selected-bg'],
     'color': semantic['--sanity-color-bleed-default-selected-fg'],
   },
   primary: {
     '--item-icon-color': semantic['--sanity-color-bleed-primary-selected-icon'],
+    '--item-muted-fg-color': semantic['--sanity-color-bleed-primary-selected-muted-fg'],
     'backgroundColor': semantic['--sanity-color-bleed-primary-selected-bg'],
     'color': semantic['--sanity-color-bleed-primary-selected-fg'],
   },
   positive: {
     '--item-icon-color': semantic['--sanity-color-bleed-positive-selected-icon'],
+    '--item-muted-fg-color': semantic['--sanity-color-bleed-positive-selected-muted-fg'],
     'backgroundColor': semantic['--sanity-color-bleed-positive-selected-bg'],
     'color': semantic['--sanity-color-bleed-positive-selected-fg'],
   },
   caution: {
     '--item-icon-color': semantic['--sanity-color-bleed-caution-selected-icon'],
+    '--item-muted-fg-color': semantic['--sanity-color-bleed-caution-selected-muted-fg'],
     'backgroundColor': semantic['--sanity-color-bleed-caution-selected-bg'],
     'color': semantic['--sanity-color-bleed-caution-selected-fg'],
   },
   critical: {
     '--item-icon-color': semantic['--sanity-color-bleed-critical-selected-icon'],
+    '--item-muted-fg-color': semantic['--sanity-color-bleed-critical-selected-muted-fg'],
     'backgroundColor': semantic['--sanity-color-bleed-critical-selected-bg'],
     'color': semantic['--sanity-color-bleed-critical-selected-fg'],
   },
   suggest: {
     '--item-icon-color': semantic['--sanity-color-bleed-suggest-selected-icon'],
+    '--item-muted-fg-color': semantic['--sanity-color-bleed-suggest-selected-muted-fg'],
     'backgroundColor': semantic['--sanity-color-bleed-suggest-selected-bg'],
     'color': semantic['--sanity-color-bleed-suggest-selected-fg'],
   },
@@ -793,59 +805,116 @@ export const bleedSelected = stylex.create({
 
 export const bleedHighlighted = stylex.create({
   default: {
-    backgroundColor: semantic['--sanity-color-bleed-default-hovered-bg'],
-    color: semantic['--sanity-color-bleed-default-hovered-fg'],
+    '--item-muted-fg-color': semantic['--sanity-color-bleed-default-hovered-muted-fg'],
+    'backgroundColor': semantic['--sanity-color-bleed-default-hovered-bg'],
+    'color': semantic['--sanity-color-bleed-default-hovered-fg'],
   },
   primary: {
-    backgroundColor: semantic['--sanity-color-bleed-primary-hovered-bg'],
-    color: semantic['--sanity-color-bleed-primary-hovered-fg'],
+    '--item-muted-fg-color': semantic['--sanity-color-bleed-primary-hovered-muted-fg'],
+    'backgroundColor': semantic['--sanity-color-bleed-primary-hovered-bg'],
+    'color': semantic['--sanity-color-bleed-primary-hovered-fg'],
   },
   positive: {
-    backgroundColor: semantic['--sanity-color-bleed-positive-hovered-bg'],
-    color: semantic['--sanity-color-bleed-positive-hovered-fg'],
+    '--item-muted-fg-color': semantic['--sanity-color-bleed-positive-hovered-muted-fg'],
+    'backgroundColor': semantic['--sanity-color-bleed-positive-hovered-bg'],
+    'color': semantic['--sanity-color-bleed-positive-hovered-fg'],
   },
   caution: {
-    backgroundColor: semantic['--sanity-color-bleed-caution-hovered-bg'],
-    color: semantic['--sanity-color-bleed-caution-hovered-fg'],
+    '--item-muted-fg-color': semantic['--sanity-color-bleed-caution-hovered-muted-fg'],
+    'backgroundColor': semantic['--sanity-color-bleed-caution-hovered-bg'],
+    'color': semantic['--sanity-color-bleed-caution-hovered-fg'],
   },
   critical: {
-    backgroundColor: semantic['--sanity-color-bleed-critical-hovered-bg'],
-    color: semantic['--sanity-color-bleed-critical-hovered-fg'],
+    '--item-muted-fg-color': semantic['--sanity-color-bleed-critical-hovered-muted-fg'],
+    'backgroundColor': semantic['--sanity-color-bleed-critical-hovered-bg'],
+    'color': semantic['--sanity-color-bleed-critical-hovered-fg'],
   },
   suggest: {
-    backgroundColor: semantic['--sanity-color-bleed-suggest-hovered-bg'],
-    color: semantic['--sanity-color-bleed-suggest-hovered-fg'],
+    '--item-muted-fg-color': semantic['--sanity-color-bleed-suggest-hovered-muted-fg'],
+    'backgroundColor': semantic['--sanity-color-bleed-suggest-hovered-bg'],
+    'color': semantic['--sanity-color-bleed-suggest-hovered-fg'],
+  },
+})
+
+export const bleedMuted = stylex.create({
+  default: {
+    color: {
+      'default': semantic['--sanity-color-bleed-default-enabled-muted-fg'],
+      ':hover': semantic['--sanity-color-bleed-default-hovered-muted-fg'],
+      ':active': semantic['--sanity-color-bleed-default-pressed-muted-fg'],
+    },
+  },
+  primary: {
+    color: {
+      'default': semantic['--sanity-color-bleed-primary-enabled-muted-fg'],
+      ':hover': semantic['--sanity-color-bleed-primary-hovered-muted-fg'],
+      ':active': semantic['--sanity-color-bleed-primary-pressed-muted-fg'],
+    },
+  },
+  positive: {
+    color: {
+      'default': semantic['--sanity-color-bleed-positive-enabled-muted-fg'],
+      ':hover': semantic['--sanity-color-bleed-positive-hovered-muted-fg'],
+      ':active': semantic['--sanity-color-bleed-positive-pressed-muted-fg'],
+    },
+  },
+  caution: {
+    color: {
+      'default': semantic['--sanity-color-bleed-caution-enabled-muted-fg'],
+      ':hover': semantic['--sanity-color-bleed-caution-hovered-muted-fg'],
+      ':active': semantic['--sanity-color-bleed-caution-pressed-muted-fg'],
+    },
+  },
+  critical: {
+    color: {
+      'default': semantic['--sanity-color-bleed-critical-enabled-muted-fg'],
+      ':hover': semantic['--sanity-color-bleed-critical-hovered-muted-fg'],
+      ':active': semantic['--sanity-color-bleed-critical-pressed-muted-fg'],
+    },
+  },
+  suggest: {
+    color: {
+      'default': semantic['--sanity-color-bleed-suggest-enabled-muted-fg'],
+      ':hover': semantic['--sanity-color-bleed-suggest-hovered-muted-fg'],
+      ':active': semantic['--sanity-color-bleed-suggest-pressed-muted-fg'],
+    },
   },
 })
 
 export const bleedDisabled = stylex.create({
   default: {
     '--item-icon-color': semantic['--sanity-color-bleed-default-disabled-icon'],
+    '--item-muted-fg-color': semantic['--sanity-color-bleed-default-disabled-muted-fg'],
     'backgroundColor': 'transparent',
     'color': semantic['--sanity-color-bleed-default-disabled-fg'],
   },
   primary: {
     '--item-icon-color': semantic['--sanity-color-bleed-primary-disabled-icon'],
+    '--item-muted-fg-color': semantic['--sanity-color-bleed-primary-disabled-muted-fg'],
     'backgroundColor': 'transparent',
     'color': semantic['--sanity-color-bleed-primary-disabled-fg'],
   },
   positive: {
     '--item-icon-color': semantic['--sanity-color-bleed-positive-disabled-icon'],
+    '--item-muted-fg-color': semantic['--sanity-color-bleed-positive-disabled-muted-fg'],
     'backgroundColor': 'transparent',
     'color': semantic['--sanity-color-bleed-positive-disabled-fg'],
   },
   caution: {
     '--item-icon-color': semantic['--sanity-color-bleed-caution-disabled-icon'],
+    '--item-muted-fg-color': semantic['--sanity-color-bleed-caution-disabled-muted-fg'],
     'backgroundColor': 'transparent',
     'color': semantic['--sanity-color-bleed-caution-disabled-fg'],
   },
   critical: {
     '--item-icon-color': semantic['--sanity-color-bleed-critical-disabled-icon'],
+    '--item-muted-fg-color': semantic['--sanity-color-bleed-critical-disabled-muted-fg'],
     'backgroundColor': 'transparent',
     'color': semantic['--sanity-color-bleed-critical-disabled-fg'],
   },
   suggest: {
     '--item-icon-color': semantic['--sanity-color-bleed-suggest-disabled-icon'],
+    '--item-muted-fg-color': semantic['--sanity-color-bleed-suggest-disabled-muted-fg'],
     'backgroundColor': 'transparent',
     'color': semantic['--sanity-color-bleed-suggest-disabled-fg'],
   },

@@ -17,27 +17,36 @@ import {buildTheme, type RootTheme} from '@sanity/ui/theme'
 import {ToastProvider} from '@sanity/ui/toast'
 import {type Decorator, type Preview} from '@storybook/react-vite'
 
-import {ToastProvider as KitToastProvider} from '../../../packages/sanity/src/kit/overlays/Toast'
+import {
+  KitRoot,
+  LayerProvider as KitLayerProvider,
+  ToastProvider as KitToastProvider,
+} from '../../../packages/sanity/src/kit'
 
 const studioTheme: RootTheme = buildTheme()
 
 /**
- * Provides the studio theme to every story. Harness stories that render inside
- * the mock studio (`TestWrapper`) nest their own `ThemeProvider` with the same
- * theme, which is a supported no-op. The `Card` gives stories the same themed
+ * Provides the studio theme to every story, with the kit's root and providers
+ * next to it. Harness stories that render inside the mock studio
+ * (`TestWrapper`) nest their own `ThemeProvider` with the same theme, which is
+ * a supported no-op. The `Card` gives stories the same themed
  * canvas background the studio has (and respects the color scheme once dark
  * mode snapshots are enabled).
  */
 const withStudioTheme: Decorator = (Story) => (
   <ThemeProvider theme={studioTheme}>
     <ToastProvider>
-      <KitToastProvider>
-        <LayerProvider>
-          <Card style={{minHeight: '100vh'}} tone="default">
-            <Story />
-          </Card>
-        </LayerProvider>
-      </KitToastProvider>
+      <LayerProvider>
+        <KitRoot style={{display: 'contents'}}>
+          <KitToastProvider>
+            <KitLayerProvider>
+              <Card style={{minHeight: '100vh'}} tone="default">
+                <Story />
+              </Card>
+            </KitLayerProvider>
+          </KitToastProvider>
+        </KitRoot>
+      </LayerProvider>
     </ToastProvider>
   </ThemeProvider>
 )

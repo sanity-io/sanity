@@ -3,6 +3,7 @@ import {MoonIcon} from '@sanity/icons/Moon'
 import {SunIcon} from '@sanity/icons/Sun'
 import {type MessageBusConnection} from '@sanity/sdk/dashboard'
 import {studioTheme, type ThemeColorSchemeKey, ThemeProvider} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {
   type ComponentType,
   type ReactNode,
@@ -21,11 +22,17 @@ import {
   ColorSchemeValueContext,
 } from 'sanity/_singletons'
 
+import {KitRoot} from '../../kit'
 import {type TFunction} from '../i18n/types'
 import {getMessageBusConnection} from '../store/messageBus/getMessageBusConnection'
 import {type StudioThemeColorSchemeKey} from '../theme/types'
 import {ColorSchemeTransitionMarker, startColorSchemeTransition} from './colorSchemeTransition'
 import {setDocumentColorScheme} from './documentColorScheme'
+
+const styles = stylex.create({
+  // The kit root only sets the card variables and the colour scheme, so it takes no part in layout
+  contents: {display: 'contents'},
+})
 
 const LOCAL_STORAGE_KEY = 'sanityStudio:ui:colorScheme'
 const PREFERS_DARK = '(prefers-color-scheme: dark)'
@@ -235,18 +242,24 @@ function ColorSchemeStateProvider({
       startColorSchemeTransition(() => dispatch({type: 'scheme', scheme: toScheme(nextScheme)}))
   }, [hostScheme, isControlled, onSchemeChange])
 
+  const resolvedScheme = resolveScheme(scheme, state.systemScheme)
+
   return (
     <ColorSchemeSetValueContext.Provider value={setScheme}>
       <ColorSchemeValueContext.Provider value={scheme}>
         <ColorSchemeSystemValueContext.Provider value={state.systemScheme}>
           {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
-          <ThemeProvider scheme={resolveScheme(scheme, state.systemScheme)} theme={studioTheme}>
+          <ThemeProvider scheme={resolvedScheme} theme={studioTheme}>
             {/* Note: this is a fallback ThemeProvider that is for any components */}
             {/* that may render before the StudioThemeProvider renders. this is */}
             {/* required because the StudioThemeProvider has a dependence on the */}
             {/* active workspace provided via the ActiveWorkspaceMatcher */}
-            {children}
-            {state.transitioning && <ColorSchemeTransitionMarker />}
+            {/* The document's `color-scheme` is written above by `setDocumentColorScheme`, which */}
+            {/* also holds it during a system scheme crossfade, so the kit root leaves it alone */}
+            <KitRoot scheme={resolvedScheme} syncDocument={false} xstyle={styles.contents}>
+              {children}
+              {state.transitioning && <ColorSchemeTransitionMarker />}
+            </KitRoot>
           </ThemeProvider>
         </ColorSchemeSystemValueContext.Provider>
       </ColorSchemeValueContext.Provider>

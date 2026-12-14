@@ -52,7 +52,8 @@ export interface MenuItemOwnProps extends KitOwnProps, PaddingProps {
   radius?: Responsive<Radius>
   selected?: boolean
   text?: ReactNode
-  tone?: SelectableTone
+  /** v4's `neutral` is `default`. */
+  tone?: SelectableTone | 'neutral'
 }
 
 type OwnKeys = keyof MenuItemOwnProps | 'as' | 'children' | 'onSelect' | 'value'
@@ -98,10 +99,11 @@ export function MenuItem<E extends ElementType = 'button'>(props: MenuItemProps<
     selected,
     style,
     text,
-    tone = 'default',
+    tone: toneProp = 'default',
     xstyle,
     ...rest
   } = props as MenuItemProps<ElementType> & {className?: string; style?: React.CSSProperties}
+  const tone = toneProp === 'neutral' ? 'default' : toneProp
   const items = use(MenuItemsContext)
 
   const itemStyles = stateStyles<{highlighted: boolean; disabled: boolean}>(

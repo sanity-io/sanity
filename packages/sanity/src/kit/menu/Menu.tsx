@@ -28,6 +28,8 @@ export interface MenuProps extends Omit<
   /** Runs when an item is clicked, before the menu closes. */
   onItemClick?: () => void
   padding?: Responsive<number>
+  /** v4's `shouldFocus`: the UI SDK moves focus into the menu itself, so it is ignored. */
+  shouldFocus?: 'first' | 'last' | null
 }
 
 /**
@@ -37,7 +39,17 @@ export interface MenuProps extends Omit<
  * moves focus into the menu and closes it itself.
  */
 export function Menu(props: MenuProps) {
-  const {children, className, gap = 1, onItemClick, padding = 1, style, xstyle, ...rest} = props
+  const {
+    children,
+    className,
+    gap = 1,
+    onItemClick,
+    padding = 1,
+    shouldFocus: _shouldFocus,
+    style,
+    xstyle,
+    ...rest
+  } = props
   const host = use(MenuHostContext)
   const items = useMemo<MenuItemsValue>(() => ({onItemClick}), [onItemClick])
   const popover = host?.popover

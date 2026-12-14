@@ -3,9 +3,9 @@ import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {TabStory} from './TabStory'
 
 /**
- * The studio's `ui-components` wrapper around the `@sanity/ui` Tab. Padding
+ * The studio's `ui-components` wrapper around the kit Tab. Padding
  * and font size are fixed, and `iconRight` is a studio-only extension — both
- * are easy to regress when migrating the Tab primitive to ui5.
+ * are easy to regress.
  */
 const meta = {
   title: 'UI Components/Tab',

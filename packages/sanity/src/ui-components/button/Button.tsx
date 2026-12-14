@@ -1,9 +1,11 @@
-/* oxlint-disable no-restricted-imports */
-
-import {Button as UIButton, type ButtonProps as UIButtonProps} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {type ElementType, type HTMLProps, type RefAttributes} from 'react'
 
+import {
+  Button as KitButton,
+  type ButtonOwnProps,
+  type ButtonProps as KitButtonProps,
+} from '../../kit'
 import {Tooltip, type TooltipProps} from '../tooltip/Tooltip'
 
 const styles = stylex.create({
@@ -13,8 +15,7 @@ const styles = stylex.create({
 })
 
 type BaseButtonProps = Pick<
-  UIButtonProps<ElementType>,
-  | 'as'
+  ButtonOwnProps,
   | 'icon'
   | 'iconRight'
   | 'justify'
@@ -27,6 +28,7 @@ type BaseButtonProps = Pick<
   | 'type'
   | 'width'
 > & {
+  as?: ElementType
   size?: 'default' | 'large'
   radius?: 'full'
 }
@@ -34,12 +36,12 @@ type BaseButtonProps = Pick<
 type ButtonWithText = {
   text: string
   tooltipProps?: TooltipProps | null
-  icon?: UIButtonProps['icon']
+  icon?: ButtonOwnProps['icon']
 }
 
 type IconButton = {
   text?: undefined
-  icon?: UIButtonProps['icon']
+  icon?: ButtonOwnProps['icon']
   /**
    * When using a button with an icon, tooltipProps are required to enforce consistency in UI.
    */
@@ -59,7 +61,7 @@ const DEFAULT_BUTTON_PROPS = {
 }
 
 /**
- * Customized Sanity UI <Button> with pre-defined layout options.
+ * Customized Studio kit <Button> with pre-defined layout options.
  *
  * @internal
  */
@@ -78,8 +80,8 @@ export function Button({
   const sizeProps = size === 'default' ? DEFAULT_BUTTON_PROPS : LARGE_BUTTON_PROPS
 
   const children = (
-    <UIButton
-      {...rest}
+    <KitButton
+      {...(rest as KitButtonProps)}
       {...sizeProps}
       paddingY={paddingY}
       paddingLeft={paddingLeft}
@@ -91,7 +93,7 @@ export function Button({
 
   if (tooltipProps) {
     return (
-      <Tooltip content={tooltipProps?.content} portal {...tooltipProps}>
+      <Tooltip content={tooltipProps?.content} {...tooltipProps}>
         {/* This span is needed to make the tooltip work in disabled buttons */}
         <span {...stylex.props(styles.tooltipButtonWrapper)}>{children}</span>
       </Tooltip>

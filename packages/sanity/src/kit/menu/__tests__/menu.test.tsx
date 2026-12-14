@@ -256,6 +256,22 @@ describe('MenuDivider', () => {
   })
 })
 
+describe('MenuItem children', () => {
+  it('renders its children in place of the icon and text layout', () => {
+    render(
+      <Menu>
+        <MenuItem icon={() => <svg data-testid="own-icon" />} text="Own text">
+          <span>Custom content</span>
+        </MenuItem>
+      </Menu>,
+    )
+    const item = screen.getByRole('menuitem', {hidden: true})
+    expect(item).toHaveTextContent('Custom content')
+    expect(item).not.toHaveTextContent('Own text')
+    expect(screen.queryByTestId('own-icon')).not.toBeInTheDocument()
+  })
+})
+
 describe('Menu on its own', () => {
   it('renders its items open in place', () => {
     render(

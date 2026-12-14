@@ -417,6 +417,7 @@ tonesParts.push(`export const bleedItem = stylex.create({
 ${STATE_TONES.map((tone) =>
   block(tone, [
     ['--item-icon-color', bleedToken(tone, 'enabled', 'icon')],
+    ['--item-muted-fg-color', bleedToken(tone, 'enabled', 'muted-fg')],
     [
       'backgroundColor',
       `{default: ${bleedToken(tone, 'enabled', 'bg')}, ':hover': ${bleedToken(tone, 'hovered', 'bg')}, ':active': ${bleedToken(tone, 'pressed', 'bg')}}`,
@@ -433,6 +434,7 @@ tonesParts.push(`export const bleedSelected = stylex.create({
 ${STATE_TONES.map((tone) =>
   block(tone, [
     ['--item-icon-color', bleedToken(tone, 'selected', 'icon')],
+    ['--item-muted-fg-color', bleedToken(tone, 'selected', 'muted-fg')],
     ['backgroundColor', bleedToken(tone, 'selected', 'bg')],
     ['color', bleedToken(tone, 'selected', 'fg')],
   ]),
@@ -442,8 +444,20 @@ ${STATE_TONES.map((tone) =>
 tonesParts.push(`export const bleedHighlighted = stylex.create({
 ${STATE_TONES.map((tone) =>
   block(tone, [
+    ['--item-muted-fg-color', bleedToken(tone, 'hovered', 'muted-fg')],
     ['backgroundColor', bleedToken(tone, 'hovered', 'bg')],
     ['color', bleedToken(tone, 'hovered', 'fg')],
+  ]),
+).join('\n')}
+})`)
+
+tonesParts.push(`export const bleedMuted = stylex.create({
+${STATE_TONES.map((tone) =>
+  block(tone, [
+    [
+      'color',
+      `{default: ${bleedToken(tone, 'enabled', 'muted-fg')}, ':hover': ${bleedToken(tone, 'hovered', 'muted-fg')}, ':active': ${bleedToken(tone, 'pressed', 'muted-fg')}}`,
+    ],
   ]),
 ).join('\n')}
 })`)
@@ -452,6 +466,7 @@ tonesParts.push(`export const bleedDisabled = stylex.create({
 ${STATE_TONES.map((tone) =>
   block(tone, [
     ['--item-icon-color', bleedToken(tone, 'disabled', 'icon')],
+    ['--item-muted-fg-color', bleedToken(tone, 'disabled', 'muted-fg')],
     ['backgroundColor', q('transparent')],
     ['color', bleedToken(tone, 'disabled', 'fg')],
   ]),

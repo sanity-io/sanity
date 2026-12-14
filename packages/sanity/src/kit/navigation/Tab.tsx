@@ -1,7 +1,14 @@
 import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
 import {TabsTab} from '@ui-sdk/react/tabs'
-import {type ElementType, type HTMLProps, type ReactNode, use, useLayoutEffect} from 'react'
+import {
+  type ElementType,
+  type HTMLProps,
+  type ReactNode,
+  type Ref,
+  use,
+  useLayoutEffect,
+} from 'react'
 
 import {renderIcon, stateStyles} from '../interactive/helpers'
 import {fontSizeStyles, paddingStyles, type Responsive} from '../interactive/responsive'
@@ -9,6 +16,7 @@ import {shared} from '../interactive/styles'
 import {
   bleedDisabledStyle,
   bleedItemStyle,
+  bleedMutedStyle,
   bleedSelectedStyle,
   type SelectableTone,
 } from '../interactive/tone'
@@ -54,9 +62,14 @@ export interface TabProps extends Omit<
   'focused'?: boolean
   'fontSize'?: Responsive<number>
   'icon'?: ElementType | ReactNode
+  /** An icon after the label. */
+  'iconRight'?: ElementType | ReactNode
   'id': string
   'label'?: ReactNode
+  /** Mutes the colours of a tab that isn't selected. */
+  'muted'?: boolean
   'padding'?: Responsive<number>
+  'ref'?: Ref<HTMLButtonElement>
   'selected'?: boolean
   'tone'?: TabTone
 }
@@ -72,8 +85,10 @@ export function Tab(props: TabProps) {
     focused: _focused,
     fontSize = 1,
     icon,
+    iconRight,
     id,
     label,
+    muted,
     onClick,
     padding = 3,
     selected,
@@ -92,6 +107,7 @@ export function Tab(props: TabProps) {
       shared.text,
       shared.focusRing,
       bleedItemStyle(tone),
+      muted && bleedMutedStyle(tone),
       selected && bleedSelectedStyle(tone),
       state.disabled && [styles.disabled, bleedDisabledStyle(tone)],
       paddingStyles(padding),
@@ -116,6 +132,7 @@ export function Tab(props: TabProps) {
     >
       {icon ? <span {...sx(styles.icon)}>{renderIcon(icon)}</span> : null}
       {label}
+      {iconRight ? <span {...sx(styles.icon)}>{renderIcon(iconRight)}</span> : null}
     </TabsTab>
   )
 }

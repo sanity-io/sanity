@@ -1,34 +1,31 @@
-import {type HotkeysProps} from '@sanity/ui'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Tooltip as UITooltip,
-  // oxlint-disable-next-line no-restricted-imports
-  type TooltipProps as UITooltipProps,
-} from '@sanity/ui/tooltip'
 import {type RefAttributes} from 'react'
-import {Text, Flex, Box} from 'ui5'
 
 import {Hotkeys} from '../../core/components/Hotkeys'
+import {
+  Box,
+  Flex,
+  type HotkeysProps,
+  Text,
+  Tooltip as KitTooltip,
+  type TooltipProps as KitTooltipProps,
+} from '../../kit'
 import {TOOLTIP_DELAY_PROPS} from './constants'
 
 /** @internal */
 
-export type TooltipProps = Omit<UITooltipProps, 'arrow' | 'padding' | 'shadow'> & {
+export type TooltipProps = Omit<KitTooltipProps, 'arrow' | 'padding' | 'shadow'> & {
   hotkeys?: HotkeysProps['keys']
 }
 
-const TOOLTIP_SHARED_PROPS: UITooltipProps = {
+const TOOLTIP_SHARED_PROPS: KitTooltipProps = {
   animate: true,
   arrow: false,
-  boundaryElement: null,
   delay: TOOLTIP_DELAY_PROPS,
-  fallbackPlacements: ['bottom-start', 'bottom-end', 'top-start', 'top-end'],
   placement: 'bottom',
-  portal: true,
 }
 
 /**
- * Customized Sanity UI <Tooltip> with limited layout options and support for showing hotkeys.
+ * Customized Studio kit <Tooltip> with limited layout options and support for showing hotkeys.
  *
  * In just about all cases, its strongly recommended that you pass a string to the `content` prop.
  * This helps simplify i18n and encourages short and concise.
@@ -42,7 +39,7 @@ export function Tooltip(props: TooltipProps & RefAttributes<HTMLDivElement>) {
 
   if (typeof content === 'string') {
     return (
-      <UITooltip
+      <KitTooltip
         {...TOOLTIP_SHARED_PROPS}
         content={
           <Flex alignItems="center">
@@ -67,5 +64,5 @@ export function Tooltip(props: TooltipProps & RefAttributes<HTMLDivElement>) {
     )
   }
 
-  return <UITooltip {...TOOLTIP_SHARED_PROPS} content={content} ref={ref} {...rest} />
+  return <KitTooltip {...TOOLTIP_SHARED_PROPS} content={content} ref={ref} {...rest} />
 }

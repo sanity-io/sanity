@@ -1,15 +1,14 @@
-/* oxlint-disable no-restricted-imports */
-import {Popover as UIPopover, type PopoverProps as UIPopoverProps} from '@sanity/ui/popover'
 import {type HTMLProps, type RefAttributes} from 'react'
 
+import {Popover as KitPopover, type PopoverProps as KitPopoverProps} from '../../kit'
+
 /** @internal */
-export type PopoverProps = UIPopoverProps
+export type PopoverProps = KitPopoverProps
 
 /**
- * Customized Sanity UI <Popover> that defaults to `animate=true`
+ * Customized Studio kit <Popover> that defaults to `animate=true`
  *
  * All Popovers in the studio should be animated by default
- * Can be overridden when nesting popovers to prevent AnimatePresence conflicts
  *
  * @internal
  */
@@ -19,5 +18,5 @@ export function Popover(
     RefAttributes<HTMLDivElement>,
 ) {
   const {ref, animate = true, ...restProps} = props
-  return <UIPopover {...restProps} animate={animate} ref={ref} />
+  return <KitPopover {...restProps} animate={animate} ref={ref} />
 }

@@ -1,10 +1,17 @@
 import {LayerProvider, ThemeProvider} from '@sanity/ui'
 import {type RootTheme} from '@sanity/ui/theme'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode} from 'react'
 import {ColorSchemeSetValueContext, ColorSchemeValueContext} from 'sanity/_singletons'
 
+import {KitRoot, LayerProvider as KitLayerProvider} from '../../kit'
 import {getDefaultTheme, type StudioTheme} from '../theme'
 import {useActiveWorkspace} from './activeWorkspaceMatcher/useActiveWorkspace'
+
+const styles = stylex.create({
+  // The kit root only sets the card variables and the colour scheme, so it takes no part in layout
+  contents: {display: 'contents'},
+})
 
 interface StudioThemeProviderProps {
   children: ReactNode
@@ -41,7 +48,11 @@ export function StudioThemeProvider({children}: StudioThemeProviderProps) {
       <ColorSchemeSetValueContext.Provider value={false}>
         <ColorSchemeValueContext.Provider value={scheme}>
           <ThemeProvider scheme={scheme} theme={getThemeValues(theme)}>
-            <LayerProvider>{children}</LayerProvider>
+            <LayerProvider>
+              <KitRoot scheme={scheme} syncDocument={false} xstyle={styles.contents}>
+                <KitLayerProvider>{children}</KitLayerProvider>
+              </KitRoot>
+            </LayerProvider>
           </ThemeProvider>
         </ColorSchemeValueContext.Provider>
       </ColorSchemeSetValueContext.Provider>
@@ -50,7 +61,9 @@ export function StudioThemeProvider({children}: StudioThemeProviderProps) {
 
   return (
     <ThemeProvider theme={getThemeValues(theme)}>
-      <LayerProvider>{children}</LayerProvider>
+      <LayerProvider>
+        <KitLayerProvider>{children}</KitLayerProvider>
+      </LayerProvider>
     </ThemeProvider>
   )
 }

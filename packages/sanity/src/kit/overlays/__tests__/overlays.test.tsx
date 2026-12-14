@@ -54,6 +54,25 @@ describe('Popover', () => {
     expect(screen.getByText('Popover content')).toBeInTheDocument()
   })
 
+  it('keeps the v4 props it has no use for off the DOM', () => {
+    render(
+      <Popover
+        constrainSize
+        content={<p>Popover content</p>}
+        fallbackPlacements={['left', 'bottom']}
+        open
+        portal
+        preventOverflow
+      >
+        <button type="button">Anchor</button>
+      </Popover>,
+    )
+    const popup = screen.getByText('Popover content').closest('[popover]')!
+    for (const name of ['constrainsize', 'fallbackplacements', 'portal', 'preventoverflow']) {
+      expect(popup).not.toHaveAttribute(name)
+    }
+  })
+
   it('renders nothing while disabled', () => {
     render(
       <Popover content={<p>Popover content</p>} disabled open>
@@ -108,6 +127,17 @@ describe('Tooltip', () => {
 
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(tooltip).toHaveAttribute('hidden'))
+  })
+
+  it('takes an open delay without a close delay', async () => {
+    render(
+      <Tooltip content="Delayed" delay={{open: 0}}>
+        <button type="button">Delayed anchor</button>
+      </Tooltip>,
+    )
+    const tooltip = screen.getByText('Delayed').closest('[data-slot="tooltip-content"]')!
+    await userEvent.hover(screen.getByRole('button', {name: /Delayed anchor/}))
+    await waitFor(() => expect(tooltip).not.toHaveAttribute('hidden'))
   })
 
   it('stays closed while disabled or without content', async () => {

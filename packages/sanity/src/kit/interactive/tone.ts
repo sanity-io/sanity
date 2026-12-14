@@ -2,6 +2,7 @@ import {
   bleedDisabled,
   bleedHighlighted,
   bleedItem,
+  bleedMuted,
   bleedSelected,
   surfaceTone,
 } from '../primitives/tones.styles'
@@ -29,6 +30,11 @@ export function surfaceToneStyle(tone: CardTone = 'default') {
  */
 export function bleedItemStyle(tone: SelectableTone = 'default') {
   return bleedItem[tone]
+}
+
+/** The muted text colours of a list item, in its tone. Apply it after `bleedItemStyle`. */
+export function bleedMutedStyle(tone: SelectableTone = 'default') {
+  return bleedMuted[tone]
 }
 
 /** The colours of a list item that is selected or pressed, in its tone. */

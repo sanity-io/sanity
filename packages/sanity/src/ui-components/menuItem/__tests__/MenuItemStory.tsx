@@ -1,19 +1,17 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {PublishIcon} from '@sanity/icons/Publish'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {type ButtonTone, Card, Stack} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
-import {Text} from 'ui5'
 
+import {Card, MenuDivider, Stack, Text} from '../../../kit'
 import {Menu} from '../../menu/Menu'
 import {MenuItem} from '../MenuItem'
 
-const TONES: ButtonTone[] = ['default', 'primary', 'positive', 'caution', 'critical']
+const TONES = ['default', 'primary', 'positive', 'caution', 'critical'] as const
 
 /**
  * Tone, badge, hotkeys, selected, disabled and subtitle variants of the
  * studio MenuItem wrapper. Layout here cascades through every
- * document/array/navbar menu during the ui5 migration.
+ * document/array/navbar menu.
  */
 export function MenuItemStory() {
   return (

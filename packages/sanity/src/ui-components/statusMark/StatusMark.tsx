@@ -1,8 +1,8 @@
-import {type BadgeTone} from '@sanity/ui'
+import {semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
 import {type CSSProperties, type ReactNode, type RefAttributes, type SVGAttributes} from 'react'
 
-import {sx} from '../../kit/sx'
+import {type BadgeTone, sx} from '../../kit'
 import {
   STATUS_MARK_STROKE,
   STATUS_MARKS,
@@ -22,18 +22,15 @@ const styles = stylex.create({
   },
 })
 
-/**
- * A tone's `--foreground-low-emphasized` in `@sanity/ui` 5: its colour on a strong selected
- * background. UI 5 defines it per tone on `.sui-tone-*`; the palette steps it uses are on `:root`.
- */
+/** The icon colour of a tone's strong selected background, from the theme's selectable tokens. */
 const SELECTED_COLORS: Record<BadgeTone, string> = {
-  default: 'light-dark(var(--sui-gray-100), var(--sui-gray-900))',
-  neutral: 'light-dark(var(--sui-gray-100), var(--sui-gray-900))',
-  primary: 'light-dark(var(--sui-blue-100), var(--sui-blue-900))',
-  positive: 'light-dark(var(--sui-green-100), var(--sui-green-900))',
-  caution: 'light-dark(var(--sui-yellow-100), var(--sui-yellow-900))',
-  critical: 'light-dark(var(--sui-red-100), var(--sui-red-900))',
-  suggest: 'light-dark(var(--sui-purple-100), var(--sui-purple-900))',
+  default: semantic['--sanity-color-selectable-default-selected-icon'],
+  neutral: semantic['--sanity-color-selectable-default-selected-icon'],
+  primary: semantic['--sanity-color-selectable-primary-selected-icon'],
+  positive: semantic['--sanity-color-selectable-positive-selected-icon'],
+  caution: semantic['--sanity-color-selectable-caution-selected-icon'],
+  critical: semantic['--sanity-color-selectable-critical-selected-icon'],
+  suggest: semantic['--sanity-color-selectable-suggest-selected-icon'],
 }
 
 /** Strokes stay 1.2px at any size, so lines never thin out on a small mark. */
@@ -97,8 +94,8 @@ export interface StatusMarkProps
   /** Overrides the mark's own tone, as for an archived or paused release. */
   tone?: BadgeTone
   /**
-   * Whether the mark sits on the strong selected blue (blue-600 / blue-400). It then takes its
-   * tone's emphasized foreground.
+   * Whether the mark sits on a tone's strong selected background. It then takes that tone's selected
+   * icon colour.
    */
   selected?: boolean
 }

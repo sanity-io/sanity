@@ -33,6 +33,7 @@ const styles = stylex.create({
   matchWidth: {
     width: 'var(--anchor-width)',
   },
+  overflow: (overflow: string) => ({overflow}),
   dark: {colorScheme: 'dark'},
   light: {colorScheme: 'light'},
   arrow: {
@@ -63,10 +64,13 @@ export interface PopoverProps extends Omit<
   content?: ReactNode
   disabled?: boolean
   fallbackPlacements?: Placement[]
+  /** Popups stay inside the viewport on their own, so a boundary has no effect. */
+  floatingBoundary?: HTMLElement | null
   matchReferenceWidth?: boolean
   modal?: boolean
   onActivate?: (props: {activeElement: HTMLElement | null}) => void
   open?: boolean
+  overflow?: string
   padding?: Responsive<number>
   placement?: Placement
   /** Popups render in place, in the top layer, so there is nothing to portal. */
@@ -74,6 +78,7 @@ export interface PopoverProps extends Omit<
   preventOverflow?: boolean
   radius?: Responsive<Radius>
   /** When set, the popover is positioned against it, and `children` isn't rendered. */
+  referenceBoundary?: HTMLElement | null
   referenceElement?: HTMLElement | null
   ref?: Ref<HTMLDivElement>
   scheme?: 'light' | 'dark'
@@ -90,19 +95,27 @@ export interface PopoverProps extends Omit<
  */
 export function Popover(props: PopoverProps) {
   const {
+    __unstable_margins: _margins,
     animate,
     arrow,
     children,
     className,
+    constrainSize: _constrainSize,
     content,
     disabled,
+    fallbackPlacements: _fallbackPlacements,
+    floatingBoundary: _floatingBoundary,
     matchReferenceWidth,
     modal = false,
     onActivate,
     open = false,
+    overflow,
     padding = 0,
     placement = 'bottom',
+    portal: _portal,
+    preventOverflow: _preventOverflow,
     radius = 3,
+    referenceBoundary: _referenceBoundary,
     referenceElement,
     ref,
     scheme,
@@ -126,6 +139,7 @@ export function Popover(props: PopoverProps) {
     scheme === 'light' && styles.light,
     matchReferenceWidth && styles.matchWidth,
     popupWidthStyles(width ?? 'auto'),
+    overflow !== undefined && styles.overflow(overflow),
     radiusStyles(radius),
     paddingStyles(padding),
     xstyle,
