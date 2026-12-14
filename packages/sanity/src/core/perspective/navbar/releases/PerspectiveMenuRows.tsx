@@ -111,10 +111,11 @@ export function PerspectiveMenuSummaryRow(props: {
       type="button"
     >
       <Flex alignItems="center" gap={2} paddingLeft={3} paddingRight={3} paddingY={3}>
-        {/* The menu items' icon column: 4px after a 25px glyph box pulled in by 0.375rem */}
-        <Box paddingRight={1}>
+        {/* The menu items' icon column, as a fixed 13px box that centres the mark: a ready
+            element (a release's type icon) brings its own margins and would sit off centre */}
+        <MenuMarkSlot>
           <MenuMark color={markColor} hidden={markHidden} mark={mark} />
-        </Box>
+        </MenuMarkSlot>
         {label && (
           <Box flexShrink={0} style={{width: 64}}>
             <Text as="div" size={1} trim style={{color: 'var(--card-muted-fg-color)'}}>
