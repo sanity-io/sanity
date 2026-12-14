@@ -63,6 +63,7 @@ export function SourceMapTab(props: SourceMapTabProps) {
           <Stack gap={3}>
             <Flex>
               <Button
+                padding={2}
                 data-testid="vision-source-map-fetch"
                 disabled={!onFetch || fetching}
                 // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
@@ -93,6 +94,7 @@ export function SourceMapTab(props: SourceMapTabProps) {
             </Text>
             <Flex>
               <Button
+                padding={2}
                 data-testid="vision-source-map-show-option"
                 // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                 level="tertiary"

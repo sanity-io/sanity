@@ -182,6 +182,7 @@ export function VisionMenuItem(props: VisionMenuItemProps) {
       icon={icon}
       iconRight={iconRight}
       onClick={disabled ? undefined : onClick}
+      padding={2}
       role={role}
       text={text}
       tone={tone}

@@ -109,6 +109,7 @@ function DeclaredFunction(props: {
           </Badge>
         ) : (
           <Button
+            padding={2}
             data-testid="vision-function-save"
             // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
             level="secondary"
@@ -140,6 +141,7 @@ function LibraryFunction(props: {
   if (parsed && !declared) {
     action = (
       <Button
+        padding={2}
         data-testid="vision-function-add"
         // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
         level="secondary"
@@ -153,6 +155,7 @@ function LibraryFunction(props: {
   } else if (parsed && declared && !isSameDeclaration(declared.text, saved.declaration)) {
     action = (
       <Button
+        padding={2}
         data-testid="vision-function-replace"
         // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
         level="secondary"

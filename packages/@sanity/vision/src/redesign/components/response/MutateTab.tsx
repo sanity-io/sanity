@@ -219,6 +219,7 @@ function ChangeRow(props: {change: DocumentChange; hiddenPaths: string[][]; expa
         </Box>
         {changed && (
           <Button
+            padding={2}
             aria-controls={diffId}
             aria-expanded={expanded}
             data-testid="vision-mutate-change-toggle"
@@ -239,6 +240,7 @@ function ChangeRow(props: {change: DocumentChange; hiddenPaths: string[][]; expa
                   {t('vision.mutate.changes-failed')}
                 </Text>
                 <Button
+                  padding={2}
                   // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                   level="secondary"
                   onClick={retry}
@@ -443,6 +445,7 @@ export function MutateTab(props: MutateTabProps) {
                   <VisionMenuButton
                     button={
                       <Button
+                        padding={2}
                         data-testid="vision-mutate-add"
                         disabled={!canAdd}
                         iconStart={AddIcon}
@@ -586,6 +589,7 @@ export function MutateTab(props: MutateTabProps) {
           />
           <Flex alignItems="center" flexWrap="wrap" gap={2}>
             <Button
+              padding={2}
               data-testid="vision-mutate-preview"
               disabled={!run || !canRequest || state.pending !== undefined}
               // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
@@ -599,6 +603,7 @@ export function MutateTab(props: MutateTabProps) {
               text={t('vision.mutate.preview')}
             />
             <Button
+              padding={2}
               data-testid="vision-mutate-apply"
               disabled={!canApply}
               loading={state.pending === 'apply'}

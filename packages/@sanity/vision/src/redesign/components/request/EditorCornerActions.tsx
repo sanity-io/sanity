@@ -43,6 +43,7 @@ export function EditorCornerActions(props: EditorCornerActionsProps) {
           placement="bottom"
         >
           <Button
+            padding={2}
             aria-label={formatLabel}
             data-testid={`${testIdPrefix}-format`}
             iconStart={PrettifyIcon}

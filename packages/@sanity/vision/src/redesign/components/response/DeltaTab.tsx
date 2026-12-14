@@ -283,6 +283,7 @@ export function DeltaTab({delta, request}: DeltaTabProps) {
           </Stack>
         </Box>
         <Button
+          padding={2}
           data-testid="vision-delta-load"
           disabled={!client || !state.documentId.trim() || state.loading}
           // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy

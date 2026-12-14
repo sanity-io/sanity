@@ -148,6 +148,7 @@ export function FitDocumentListQuery({
             {status.lastAttempt && (
               <Flex>
                 <Button
+                  padding={2}
                   data-testid="vision-fit-document-list-open-anyway"
                   // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                   level="secondary"

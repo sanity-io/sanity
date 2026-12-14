@@ -407,6 +407,7 @@ function HistoryEntry(props: {
         )}
         {comparable && (
           <Button
+            padding={2}
             aria-controls={changesId}
             aria-expanded={expanded}
             data-testid="vision-history-changes-toggle"
@@ -498,6 +499,7 @@ function HistoryEntry(props: {
                   {t('vision.history.changes-failed')}
                 </Text>
                 <Button
+                  padding={2}
                   // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                   level="secondary"
                   onClick={() => {
@@ -556,6 +558,7 @@ function HistoryEntry(props: {
                             )}
                           </Text>
                           <Button
+                            padding={2}
                             data-testid="vision-history-hidden-toggle"
                             // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                             level="tertiary"

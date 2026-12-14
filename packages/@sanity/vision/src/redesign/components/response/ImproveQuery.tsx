@@ -125,6 +125,7 @@ export function ImproveQuery({
             {status.lastAttempt && (
               <Flex>
                 <Button
+                  padding={2}
                   data-testid="vision-improve-query-open-anyway"
                   // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                   level="secondary"

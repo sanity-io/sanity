@@ -201,6 +201,7 @@ export function GenerateMutationsBar(props: GenerateMutationsBarProps) {
               {lastAttempt && (
                 <Flex>
                   <Button
+                    padding={2}
                     data-testid="vision-mutate-generate-open-anyway"
                     // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                     level="secondary"

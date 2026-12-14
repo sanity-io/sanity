@@ -222,7 +222,9 @@
  * hang into the margin
  */
 .queryEndButton {
-  margin-left: -6px;
+  margin-left: -6px !important;
+  /* The kit's button is an inline box, which the line it sits on would otherwise make taller */
+  vertical-align: top;
 }
 
 /* The result's JSON view fills the result pane, its editor scrolling on its own */
@@ -338,7 +340,7 @@
  * would not allow: it pushes the overflow out past the start, where it cannot be scrolled to.
  */
 .actionRailChips > :first-child {
-  margin-inline-start: auto;
+  margin-inline-start: auto !important;
 }
 
 /* The query editor fills the main area of the request column, and never less than this */
@@ -347,7 +349,7 @@
   display: flex;
   flex-direction: column;
   flex: 1 1 0%;
-  min-height: 120px;
+  min-height: 120px !important;
 }
 
 /*
@@ -569,7 +571,7 @@
 .tab {
   position: relative;
   flex-shrink: 0;
-  min-width: 64px;
+  min-width: 64px !important;
   max-width: 240px;
   padding-right: 6px;
   border-right: 1px solid var(--card-border-color);
@@ -802,15 +804,15 @@
 }
 
 .tooltipTarget {
-  display: inline-flex;
+  display: inline-flex !important;
   align-items: center;
-  width: auto;
+  width: auto !important;
   border-radius: 3px;
-  cursor: default;
+  cursor: default !important;
 }
 
 .tooltipTargetCritical {
-  color: var(--card-badge-critical-fg-color);
+  color: var(--card-badge-critical-fg-color) !important;
 }
 
 /* Every text of a `StableLabel` shares one cell, so the widest sets the width */
@@ -839,18 +841,16 @@
 }
 
 /*
- * The menu's inset is the tight one Vision uses, and its items sit flush, as in the rest of the
- * redesign: the divider keeps the space between groups. A menu taller than the viewport scrolls
- * inside its popup.
+ * The menu's items sit flush, as in the rest of the redesign: the divider keeps the space between
+ * groups. The kit's own rules are one class and an id's worth of specificity, so these win with
+ * `!important`.
  */
 .visionMenuPopover {
-  max-height: calc(100dvh - 24px);
-  min-width: 168px;
-  overflow-y: auto;
+  min-width: 168px !important;
 }
 
 .visionMenuDivider {
-  margin-block: 4px;
+  margin-block: 4px !important;
 }
 
 /* The reason a CSV file cannot be built, under the label of its disabled item. The label is one

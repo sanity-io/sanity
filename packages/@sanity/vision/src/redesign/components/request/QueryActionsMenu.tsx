@@ -109,6 +109,7 @@ export function QueryActionsMenu(props: QueryActionsMenuProps) {
           footer={
             <Flex gap={2} justifyContent="flex-end" padding={3}>
               <Button
+                padding={2}
                 // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                 level="tertiary"
                 onClick={shareTab.cancelShare}

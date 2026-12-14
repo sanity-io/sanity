@@ -156,6 +156,7 @@ function Explanation({explanation, improve}: ExplanationProps) {
           <Stack gap={3}>
             <Flex>
               <Button
+                padding={2}
                 aria-controls={detailsId}
                 aria-expanded={detailsOpen}
                 data-testid="vision-explanation-details-toggle"
@@ -282,6 +283,7 @@ export function ExplainTab(props: ExplainTabProps) {
             </AgentActionsTooltip>
           )}
           <Button
+            padding={2}
             data-testid="vision-explain-plan-button"
             disabled={!canExplain || plan.status === 'loading'}
             // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy

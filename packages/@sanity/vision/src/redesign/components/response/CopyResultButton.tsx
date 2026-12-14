@@ -62,6 +62,7 @@ export function CopyResultButton({
     />
   ) : (
     <Button
+      padding={2}
       data-copied={copiedAt !== null}
       data-testid={testId}
       disabled={disabled}

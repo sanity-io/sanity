@@ -204,6 +204,7 @@ export function ApiVersionField({
             </VisuallyHidden>
           )}
           <Autocomplete
+            clearButton
             customValidity={isValid ? undefined : t('settings.error.invalid-api-version')}
             data-testid={`${id}-select`}
             disabled={locked}

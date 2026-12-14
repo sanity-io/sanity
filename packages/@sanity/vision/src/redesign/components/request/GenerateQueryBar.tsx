@@ -190,6 +190,7 @@ export function GenerateQueryBar(props: GenerateQueryBarProps) {
                   </Code>
                   <Flex>
                     <Button
+                      padding={2}
                       data-testid={`vision-${mode}-open-anyway`}
                       // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                       level="secondary"

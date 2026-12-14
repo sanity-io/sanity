@@ -626,6 +626,7 @@ function ListInput(props: {
       )}
       <Flex>
         <Button
+          padding={2}
           data-testid={`vision-params-form-${param.name}-add`}
           disabled={disabled || truncated}
           iconStart={AddIcon}
@@ -867,6 +868,7 @@ function ParamField(props: {
               </Box>
               {suggestion !== undefined && (
                 <Button
+                  padding={2}
                   data-testid={`vision-params-form-${param.name}-lint-fix`}
                   disabled={disabled}
                   // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
@@ -1010,6 +1012,7 @@ export function ParamsForm({
               )}
               <Box flexGrow={1} />
               <Button
+                padding={2}
                 data-testid="vision-params-form-remove-all"
                 // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                 level="tertiary"
@@ -1028,6 +1031,7 @@ export function ParamsForm({
                   </Text>
                 </Box>
                 <Button
+                  padding={2}
                   // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                   level="tertiary"
                   onClick={() => setValue(name, undefined)}

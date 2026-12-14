@@ -246,6 +246,7 @@ export function ExportQueryDialog({request, resolved, onClose}: ExportQueryDialo
             </Stack>
             <Box flexShrink={0}>
               <Button
+                padding={2}
                 className={overlays.copyButton}
                 data-copied={copied ? 'true' : undefined}
                 data-testid="vision-export-query-copy"

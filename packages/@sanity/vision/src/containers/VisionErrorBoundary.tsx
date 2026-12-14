@@ -72,6 +72,7 @@ export class VisionErrorBoundary extends Component<
           <VStack gap={4}>
             <div>
               <Button
+                padding={2}
                 onClick={withCacheClear ? this.handleRetryWithCacheClear : this.handleRetryRender}
                 text={withCacheClear ? 'Clear cache and retry' : 'Retry'}
               />

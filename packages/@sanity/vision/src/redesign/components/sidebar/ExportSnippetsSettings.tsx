@@ -111,6 +111,7 @@ export function ExportSnippetsSettings() {
         </Stack>
         <Flex>
           <Button
+            padding={2}
             data-testid="vision-settings-export-snippets-reset"
             disabled={isDefault}
             iconStart={RestoreIcon}

@@ -89,6 +89,7 @@ export function ExportCodeDialog({
               </Card>
               <Flex justifyContent="flex-end">
                 <Button
+                  padding={2}
                   iconStart={CopyIcon}
                   // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                   level="secondary"

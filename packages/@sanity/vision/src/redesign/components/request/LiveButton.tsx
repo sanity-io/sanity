@@ -45,6 +45,7 @@ export function LiveButton({active, supported, canFetch, connected, onToggle}: L
         sync tags the button is only marked disabled: it keeps its tooltip, which says why
       */}
       <Button
+        padding={2}
         aria-disabled={unavailable || undefined}
         className={styles.unavailableButton}
         data-live-status={live ? (connected ? 'connected' : 'connecting') : undefined}

@@ -55,6 +55,7 @@ export function ResultViewMenu<View extends string>({
     <VisionMenuButton
       button={
         <Button
+          padding={2}
           aria-label={buttonLabel ?? t('vision.result.view.button', {view: active.label})}
           data-testid={`${testId}-button`}
           iconEnd={ChevronDownIcon}
