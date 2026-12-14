@@ -2,7 +2,7 @@ import {render, screen, waitFor} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {describe, expect, test, vi} from 'vitest'
 
-import {Tooltip, TooltipDelayGroupProvider} from '..'
+import {Tooltip, TooltipDelayGroupProvider, TooltipGroup} from '..'
 import {LayerProvider} from '../../layer'
 
 describe('Tooltip', () => {
@@ -133,6 +133,29 @@ describe('TooltipDelayGroupProvider', () => {
     )
     await user.hover(screen.getByRole('button', {name: 'reference'}))
     // The tooltip's own delay of 0 does not apply inside the group
+    await new Promise((resolve) => setTimeout(resolve, 100))
+    expect(screen.queryByTestId('tip')).toBeNull()
+    expect(await screen.findByTestId('tip', {}, {timeout: 2000})).toBeTruthy()
+  })
+})
+
+describe('TooltipGroup', () => {
+  test('renders the element of `as`, keeps its props, and groups the tooltips inside it', async () => {
+    const user = userEvent.setup()
+    render(
+      <TooltipGroup as="section" className="group" data-testid="group">
+        <Tooltip content="Tip" data-testid="tip" delay={0}>
+          <button type="button">reference</button>
+        </Tooltip>
+      </TooltipGroup>,
+    )
+    const group = screen.getByTestId('group')
+    expect(group.tagName).toBe('SECTION')
+    expect(group.dataset.ui).toBe('TooltipGroup')
+    expect(group.classList.contains('group')).toBe(true)
+
+    // The group's delay of 500ms replaces the tooltip's own
+    await user.hover(screen.getByRole('button', {name: 'reference'}))
     await new Promise((resolve) => setTimeout(resolve, 100))
     expect(screen.queryByTestId('tip')).toBeNull()
     expect(await screen.findByTestId('tip', {}, {timeout: 2000})).toBeTruthy()

@@ -70,8 +70,6 @@ describe('overlay stacking', () => {
     expect(popoverHit?.closest('[data-testid="popover"]')).not.toBeNull()
     // A tooltip takes no pointer events, so only its z-index says where it stacks
     expect(zIndexOf('tooltip')).toBeGreaterThan(dialogZ)
-
-    await page.screenshot({path: 'dialog-popover-tooltip-light.png'})
   })
 
   it('stacks a popover opened in a popover above the first one', async () => {
@@ -114,7 +112,6 @@ describe('overlay stacking', () => {
 
     const hit = topElementAt(centerOf('inner-content'))
     expect(hit?.closest('[data-testid="inner"]')).not.toBeNull()
-    await page.screenshot({path: 'popover-in-popover-light.png'})
   })
 
   it('shows tooltips of a delay group without a delay once one has opened', async () => {

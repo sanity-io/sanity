@@ -278,8 +278,8 @@ export function Popover(
 
   return (
     <>
-      {popover}
       {referenceElement ? children : child}
+      {popover}
     </>
   )
 }
