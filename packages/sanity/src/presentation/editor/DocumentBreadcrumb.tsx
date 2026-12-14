@@ -3,7 +3,6 @@ import {type ComponentProps} from 'react'
 import {usePerspective} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {StateLink} from 'sanity/router'
-import {Box, Flex, PressArea} from 'ui5'
 
 import {
   BreadcrumbItemContent,
@@ -13,7 +12,12 @@ import {breadcrumbStyles} from '../../core/form/components/breadcrumbs/DialogBre
 import {pressAreaMarker} from '../../core/form/components/breadcrumbs/DialogBreadcrumbs.stylex'
 import {getDefaultVariant} from '../../core/perspective/getDefaultVariant'
 import {useDocumentPreviewValues} from '../../core/tasks/hooks/useDocumentPreviewValues'
+import {Box, Flex, PressArea} from '../../kit'
 import {presentationLocaleNamespace} from '../i18n'
+
+const styles = stylex.create({
+  row: {minWidth: 0, width: '100%', flexWrap: 'nowrap'},
+})
 
 function useCrumbTitle(documentId: string, documentType: string): string | undefined {
   const {t} = useTranslation(presentationLocaleNamespace)
@@ -39,7 +43,7 @@ function MainDocumentCrumb(props: {
 
   return (
     <>
-      <Box className={stylex.props(breadcrumbStyles.item).className} minWidth="0">
+      <Box xstyle={breadcrumbStyles.item} minWidth="0">
         <PressArea
           className={stylex.props(pressAreaMarker).className}
           as={StateLink}
@@ -75,11 +79,7 @@ export function DocumentBreadcrumb(props: {
   const documentTitle = useCrumbTitle(documentId, documentType)
 
   return (
-    <Flex
-      alignItems="center"
-      data-testid="presentation-document-breadcrumb"
-      style={{minWidth: 0, width: '100%', flexWrap: 'nowrap'}}
-    >
+    <Flex alignItems="center" data-testid="presentation-document-breadcrumb" xstyle={styles.row}>
       {mainDocument && (
         <MainDocumentCrumb
           documentId={mainDocument.id}
@@ -88,7 +88,7 @@ export function DocumentBreadcrumb(props: {
         />
       )}
       <Box
-        className={stylex.props(breadcrumbStyles.item).className}
+        xstyle={breadcrumbStyles.item}
         minWidth="0"
         aria-current="location"
         data-testid="presentation-document-breadcrumb-current"

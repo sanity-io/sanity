@@ -11,8 +11,6 @@ import {
   urlSearchParamVercelSetBypassCookie,
   type VercelSetBypassCookieValue,
 } from '@sanity/preview-url-secret/constants'
-import {Card, usePrefersReducedMotion} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {useSelector} from '@xstate/react'
 import {AnimatePresence, motion, MotionConfig} from 'motion/react'
 import {
@@ -30,9 +28,19 @@ import {
 } from 'react'
 import {useCurrentUser} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Spinner, Code, Text, Flex, VStack, Eyebrow} from 'ui5'
 
 import {STUDIO_RESIZE_TRANSITION_TYPE} from '../../core/viewTransitions/transitionTypes'
+import {
+  Card,
+  Code,
+  Eyebrow,
+  Flex,
+  Spinner,
+  Text,
+  usePrefersReducedMotion,
+  useToast,
+  VStack,
+} from '../../kit'
 import {Button} from '../../ui-components/button/Button'
 import {TooltipDelayGroupProvider} from '../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import {ErrorCard} from '../components/ErrorCard'
@@ -499,11 +507,7 @@ export const Preview = memo(function PreviewComponent(
                         flexDirection="column"
                         gap={4}
                       >
-                        <Spinner
-                          style={{
-                            color: 'var(--sui-foreground-low)',
-                          }}
-                        />
+                        <Spinner muted />
                         <Text
                           muted
                           size={1}
@@ -548,11 +552,7 @@ export const Preview = memo(function PreviewComponent(
                     flexDirection="column"
                     gap={4}
                   >
-                    <Spinner
-                      style={{
-                        color: 'var(--sui-foreground-low)',
-                      }}
-                    />
+                    <Spinner muted />
                     <Text muted size={1} as="div" trim={true}>
                       {t('preview-frame.status', {context: 'loading'})}
                     </Text>

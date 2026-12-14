@@ -1,10 +1,9 @@
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ErrorInfo, useCallback, useEffect, useMemo, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {styled} from 'styled-components'
-import {Code, Flex, VStack, Eyebrow} from 'ui5'
 
 import {getPublishedId} from '../../core/util/draftUtils'
+import {Card, Code, Eyebrow, Flex, VStack} from '../../kit'
 import {PaneLayout} from '../../structure/components/pane/PaneLayout'
 import {ORDER_BY_IDS_PARAM_FIELD} from '../../structure/panes/documentList/orderByIdsParam'
 import {PaneContainer as StructureDocumentListPane} from '../../structure/panes/documentList/PaneContainer'
@@ -22,20 +21,15 @@ import {
 } from '../types'
 import {usePresentationTool} from '../usePresentationTool'
 
-const RootLayout = styled(PaneLayout)`
-  height: 100%;
-`
-
-const Root = styled(Flex)`
-  & > div {
-    min-width: none !important;
-    max-width: none !important;
-  }
-`
-
-const WrappedCode = styled(Code)`
-  white-space: pre-wrap;
-`
+const styles = stylex.create({
+  rootLayout: {height: '100%'},
+  // The structure pane sets its own width limits inline, so the pane has to be released from
+  // them with `!important`. A condition key on the Flex's own property reaches that child.
+  root: {
+    maxWidth: {'default': null, ':is(*) > div': 'none !important'},
+  },
+  wrappedCode: {whiteSpace: 'pre-wrap'},
+})
 
 /**
  * Visual page order seeds the list; `refs` then appends any documents visual
@@ -165,9 +159,9 @@ export function DocumentListPane(props: {
               <Eyebrow muted size={0} tone="critical" as="div" trim>
                 {t('presentation-error.label')}
               </Eyebrow>
-              <WrappedCode size={1} trim>
+              <Code xstyle={styles.wrappedCode} size={1} trim>
                 {errorParams.error.message}
-              </WrappedCode>
+              </Code>
             </VStack>
           </Card>
         )}
@@ -177,7 +171,7 @@ export function DocumentListPane(props: {
 
   return (
     <ErrorBoundary onCatch={setErrorParams}>
-      <RootLayout>
+      <PaneLayout xstyle={styles.rootLayout}>
         <StructureToolProvider>
           <PresentationPaneRouterProvider
             onEditReference={onEditReference}
@@ -186,7 +180,7 @@ export function DocumentListPane(props: {
             searchParams={searchParams}
             refs={refs}
           >
-            <Root flexDirection="column" flexBasis="0%" flexGrow={1}>
+            <Flex xstyle={styles.root} flexDirection="column" flexBasis="0%" flexGrow={1}>
               <StructureDocumentListPane
                 index={0}
                 itemId="$root"
@@ -194,10 +188,10 @@ export function DocumentListPane(props: {
                 // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals
                 paneKey="$root"
               />
-            </Root>
+            </Flex>
           </PresentationPaneRouterProvider>
         </StructureToolProvider>
-      </RootLayout>
+      </PaneLayout>
     </ErrorBoundary>
   )
 }

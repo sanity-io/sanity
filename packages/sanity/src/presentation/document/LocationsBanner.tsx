@@ -3,14 +3,14 @@ import {DesktopIcon} from '@sanity/icons/Desktop'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ComponentType, type ReactNode, useCallback, use, useState} from 'react'
 import {type ObjectSchemaType} from 'sanity'
 import {PresentationContext} from 'sanity/_singletons'
 import {useTranslation} from 'sanity/i18n'
 import {useIntentLink} from 'sanity/router'
-import {Spinner, Text, Flex, Box, Icon} from 'ui5'
 
+import {Box, Card, Flex, Icon, Spinner, Text} from '../../kit'
 import {usePaneRouter} from '../../structure/components/paneRouter/usePaneRouter'
 import {DEFAULT_TOOL_NAME, DEFAULT_TOOL_TITLE} from '../constants'
 import {presentationLocaleNamespace} from '../i18n'
@@ -23,6 +23,19 @@ import {
 } from '../types'
 import {useDocumentLocations} from '../useDocumentLocations'
 import {useCurrentPresentationToolName} from './useCurrentPresentationToolName'
+
+const styles = stylex.create({
+  bleed: {margin: -1},
+  icon: {margin: '-0.375rem'},
+  chevron: {
+    margin: '-0.375rem',
+    transform: 'rotate(0)',
+    transitionProperty: 'transform',
+    transitionDuration: '100ms',
+    transitionTimingFunction: 'ease-in-out',
+  },
+  chevronExpanded: {transform: 'rotate(90deg)'},
+})
 
 const TONE_ICONS: Record<'positive' | 'caution' | 'critical', ComponentType> = {
   positive: InfoOutlineIcon,
@@ -70,12 +83,12 @@ export function LocationsBanner(props: {
   if (!resolvers || status === 'empty') return null
   return (
     <Card padding={1} radius={2} border tone={tone}>
-      <div style={{margin: -1}}>
+      <div {...stylex.props(styles.bleed)}>
         {!locations && (
           <Flex alignItems="flex-start" gap={3} padding={3}>
             {tone && ToneIcon && (
               <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
-                <Icon size={1} muted icon={ToneIcon} tone={tone} style={{margin: '-0.375rem'}} />
+                <Icon size={1} muted icon={ToneIcon} tone={tone} xstyle={styles.icon} />
               </Box>
             )}
             <Box flexBasis="0%" flexGrow={1}>
@@ -100,22 +113,13 @@ export function LocationsBanner(props: {
                   {isResolving ? (
                     <Spinner size={1} />
                   ) : locationsCount === 0 ? (
-                    <Icon
-                      size={1}
-                      icon={InfoOutlineIcon}
-                      tone={tone}
-                      style={{margin: '-0.375rem'}}
-                    />
+                    <Icon size={1} icon={InfoOutlineIcon} tone={tone} xstyle={styles.icon} />
                   ) : (
                     <Icon
                       size={1}
                       icon={ChevronRightIcon}
                       tone={tone}
-                      style={{
-                        transform: `rotate(${expanded ? '90deg' : 0})`,
-                        transition: 'transform 100ms ease-in-out',
-                        margin: '-0.375rem',
-                      }}
+                      xstyle={[styles.chevron, expanded && styles.chevronExpanded]}
                     />
                   )}
                 </Box>
@@ -204,7 +208,7 @@ function LocationItem(props: {
     >
       <Flex gap={3}>
         <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
-          <Icon size={1} icon={IconComponent} tone={tone} style={{margin: '-0.375rem'}} />
+          <Icon size={1} icon={IconComponent} tone={tone} xstyle={styles.icon} />
         </Box>
         <Flex flexBasis="0%" flexGrow={1} gap={2} flexDirection="column">
           <Text size={1} weight="medium" as="div" trim={true} tone={tone}>

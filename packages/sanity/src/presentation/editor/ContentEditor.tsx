@@ -1,15 +1,15 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
 import {Translate, useTranslation} from 'sanity/i18n'
 import {StateLink} from 'sanity/router'
-import {Text, Flex, Box, Icon} from 'ui5'
 
 import {PreviewCard} from '../../core/components/previewCard/PreviewCard'
 import {useSchema} from '../../core/hooks/useSchema'
 import {SanityDefaultPreview} from '../../core/preview/components/SanityDefaultPreview'
 import {getPreviewValueWithFallback} from '../../core/preview/utils/getPreviewValueWithFallback'
 import {getPublishedId} from '../../core/util/draftUtils'
+import {Box, Card, Flex, Icon, Text} from '../../kit'
 import {presentationLocaleNamespace} from '../i18n'
 import {
   type MainDocumentState,
@@ -22,6 +22,10 @@ import {DocumentBreadcrumb} from './DocumentBreadcrumb'
 import {DocumentListPane} from './DocumentListPane'
 import {DocumentPanel} from './DocumentPanel'
 import usePreviewState from './usePreviewState'
+
+const styles = stylex.create({
+  icon: {margin: '-0.375rem'},
+})
 
 export function ContentEditor(props: {
   documentId?: string
@@ -150,7 +154,7 @@ export function ContentEditor(props: {
                     size={1}
                     icon={WarningOutlineIcon}
                     tone={mainDocumentState.document ? undefined : 'caution'}
-                    style={{margin: '-0.375rem'}}
+                    xstyle={styles.icon}
                   />
                 </Box>
                 <Box flexBasis="0%" flexGrow={1}>
