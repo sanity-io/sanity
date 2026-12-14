@@ -145,6 +145,13 @@ that package; never import `sanity` source paths from another package.
   Fonts: `var(--sui-sans)`, `var(--sui-mono)`.
 - Selected/hover states of custom rows: `var(--sanity-color-selectable-<tone>-<state>-<bg|fg|…>)`.
 
+## e2e specs (coordinator rule)
+
+- Don't edit `e2e/` specs. The one allowed change is the shared toast filter (`.filter({visible: true})`).
+  Fix a failing spec in product code, or report it as a failure.
+- If a spec fails only because it queries v4-only markup (`[data-ui="…"]`, `data-tone`, v4 class names),
+  list it in your report: the base fixes those selectors for every arm. Revert any other spec edit.
+
 ## Shared datasets (test studio, e2e)
 
 - Create test documents as **drafts** with ids you choose and record (`drafts.ui-eval-ui5.<slice>.<name>`), and
