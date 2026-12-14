@@ -22,15 +22,13 @@ const styles = stylex.create({
 
 /**
  * Hosts the third-party JSON inspector. Its class names are styled by `JSON_INSPECTOR_CSS`, from
- * the custom properties set here. The rules go in one hoisted `<style>` element, as StyleX can only
- * style the elements that apply its own classes.
+ * the custom properties set here. The rules go in a `<style>` element, as StyleX can only style the
+ * elements that apply its own classes.
  */
 export function JSONInspectorWrapper(props: {children: ReactNode}) {
   return (
     <div data-ui="JSONInspectorWrapper" {...stylex.props(styles.wrapper)}>
-      <style href="sanity-json-inspector" precedence="medium">
-        {JSON_INSPECTOR_CSS}
-      </style>
+      <style>{JSON_INSPECTOR_CSS}</style>
       {props.children}
     </div>
   )
