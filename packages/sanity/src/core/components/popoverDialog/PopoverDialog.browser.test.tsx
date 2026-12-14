@@ -4,28 +4,33 @@ import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../test/browser/testHelpers'
-import {KitRoot} from '../../../kit'
+import {KitRoot, PortalProvider} from '../../../kit'
 import {getOffsetsTo} from '../../changeIndicators/helpers/getOffsetsTo'
 import {PopoverDialog} from './PopoverDialog'
 
+// The portal element of a pane, which the popover renders into, as in the studio
 function Harness(props: {children?: ReactNode}) {
   const [referenceElement, setReferenceElement] = useState<HTMLButtonElement | null>(null)
+  const [portalElement, setPortalElement] = useState<HTMLDivElement | null>(null)
 
   return (
     <KitRoot>
-      <button ref={setReferenceElement} type="button">
-        Open
-      </button>
-      {referenceElement && (
-        <PopoverDialog
-          header="Edit item"
-          onClose={() => undefined}
-          referenceElement={referenceElement}
-          width={1}
-        >
-          {props.children ?? <div>popover body</div>}
-        </PopoverDialog>
-      )}
+      <PortalProvider element={portalElement}>
+        <button ref={setReferenceElement} type="button">
+          Open
+        </button>
+        {referenceElement && portalElement && (
+          <PopoverDialog
+            header="Edit item"
+            onClose={() => undefined}
+            referenceElement={referenceElement}
+            width={1}
+          >
+            {props.children ?? <div>popover body</div>}
+          </PopoverDialog>
+        )}
+        <div data-portal ref={setPortalElement} />
+      </PortalProvider>
     </KitRoot>
   )
 }
@@ -62,9 +67,8 @@ describe('PopoverDialog', () => {
 
     // The dialog's `TrapFocus autoFocus` never moves focus in this harness:
     // react-focus-lock only activates when the current `activeElement` passes
-    // the `whiteList`, and without a `PortalProvider` that is `<body>` checked
-    // against the default `<div data-portal>`, so the Close button and its
-    // focus tooltip stay closed. Pin that end state rather than rely on it —
+    // the `whiteList`, and that is `<body>` checked against the portal element
+    // (`<div data-portal>`), so the Close button and its focus tooltip stay closed. Pin that end state rather than rely on it —
     // the helper fails if any tooltip shows within the tooltip open delay.
     await settleChromaticEndState()
     expect(document.activeElement).toBe(document.body)
