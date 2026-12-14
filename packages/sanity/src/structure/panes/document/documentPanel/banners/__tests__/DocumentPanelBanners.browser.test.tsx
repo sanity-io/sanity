@@ -34,7 +34,7 @@ import {type VersionInfoDocumentStub} from '../../../../../../core/releases/stor
 import {useActiveReleases} from '../../../../../../core/releases/store/useActiveReleases'
 import {useArchivedReleases} from '../../../../../../core/releases/store/useArchivedReleases'
 import {useDocumentStore} from '../../../../../../core/store/datastores'
-import {Card} from '../../../../../../kit'
+import {Card, ToastProvider} from '../../../../../../kit'
 import {type PaneRouterContextValue} from '../../../../../components/paneRouter/types'
 import {type Panes} from '../../../../../structureResolvers/useResolvedPanes'
 import {type PaneNode} from '../../../../../types'
@@ -305,7 +305,9 @@ function BannerHarness(props: BannerHarnessProps) {
         <PaneRouterContext value={{...paneRouter, ...router}}>
           <ResolvedPanesContext value={panes ?? null}>
             <DocumentPaneInfoContext value={value}>
-              <DocumentPaneContext value={value}>{children}</DocumentPaneContext>
+              <DocumentPaneContext value={value}>
+                <ToastProvider>{children}</ToastProvider>
+              </DocumentPaneContext>
             </DocumentPaneInfoContext>
           </ResolvedPanesContext>
         </PaneRouterContext>
