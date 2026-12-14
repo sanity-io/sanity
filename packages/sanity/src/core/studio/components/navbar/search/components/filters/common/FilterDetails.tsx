@@ -28,11 +28,12 @@ const styles = stylex.create({
   chevron: {
     verticalAlign: 'middle',
   },
+  // The icon is taller than the line of text it sits next to, and must not grow the row
   icon: {
+    alignItems: 'center',
+    display: 'flex',
     flexShrink: 0,
-  },
-  title: {
-    color: 'var(--card-fg-color)',
+    height: '10px',
   },
 })
 
@@ -76,10 +77,10 @@ export function FilterDetails({filter}: FilterDetailsProps) {
       )}
 
       <HStack align="start" gap={3}>
-        <HStack xstyle={styles.icon}>
+        <div {...stylex.props(styles.icon)}>
           <FilterIcon filter={filter} />
-        </HStack>
-        <Text as="div" hasCapsize type="label" xstyle={styles.title}>
+        </div>
+        <Text as="div" color="inherit" hasCapsize type="label">
           <FilterTitle filter={filter} />
         </Text>
       </HStack>

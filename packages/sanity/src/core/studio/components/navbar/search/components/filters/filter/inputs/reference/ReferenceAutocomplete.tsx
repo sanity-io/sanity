@@ -3,7 +3,7 @@ import {Text} from '@astryxdesign/core/Text'
 import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type ReferenceValue, type SchemaType} from '@sanity/types'
 import * as stylex from '@stylexjs/stylex'
-import {useCallback, useId, useMemo, useState, type Ref, type RefAttributes} from 'react'
+import {useCallback, useEffect, useId, useMemo, useState, type Ref, type RefAttributes} from 'react'
 
 import {Popover} from '../../../../../../../../../../ui-components/popover/Popover'
 import {useElementSize} from '../../../../../../../../../astryx'
@@ -18,7 +18,6 @@ import {Translate} from '../../../../../../../../../i18n/Translate'
 import {type SearchHit} from '../../../../../../../../../search/common/types'
 import {getPublishedId} from '../../../../../../../../../util/draftUtils'
 import {POPOVER_RADIUS} from '../../../../../constants'
-import {useSearchState} from '../../../../../contexts/search/useSearchState'
 import {useSearch} from '../../../../../hooks/useSearch'
 import {getDocumentTypesTruncated} from '../../../../../utils/documentTypesTruncated'
 import {SearchResultItem} from '../../../../searchResults/item/SearchResultItem'
@@ -40,6 +39,30 @@ interface ReferenceAutocompleteProps {
   value?: ReferenceValue | null
 }
 
+const POPOVER_MARGIN = 16 // px
+
+/**
+ * The room between an element and the bottom of the viewport. A popover that grows beyond it
+ * would be flipped over the element, so the results scroll inside the room there is.
+ */
+function useSpaceBelow(element: HTMLElement | null): number | undefined {
+  const [space, setSpace] = useState<number>()
+
+  useEffect(() => {
+    if (!element) return undefined
+    const measure = () => setSpace(window.innerHeight - element.getBoundingClientRect().bottom)
+    measure()
+    window.addEventListener('resize', measure)
+    window.addEventListener('scroll', measure, true)
+    return () => {
+      window.removeEventListener('resize', measure)
+      window.removeEventListener('scroll', measure, true)
+    }
+  }, [element])
+
+  return element ? space : undefined
+}
+
 const NO_FILTER = () => true
 
 export function ReferenceAutocomplete({
@@ -51,16 +74,17 @@ export function ReferenceAutocomplete({
   const [referenceElement, setReferenceElement] = useState<HTMLDivElement | null>(null)
   // The popover is as wide as the field it belongs to, not only no wider than it
   const referenceWidth = useElementSize(referenceElement)?.border.width
+  const spaceBelow = useSpaceBelow(referenceElement)
   const popoverStyle = useMemo(
-    () => (referenceWidth === undefined ? undefined : {width: referenceWidth}),
-    [referenceWidth],
+    () => ({
+      maxHeight: spaceBelow === undefined ? undefined : spaceBelow - POPOVER_MARGIN,
+      width: referenceWidth,
+    }),
+    [referenceWidth, spaceBelow],
   )
 
   const schema = useSchema()
 
-  const {
-    state: {fullscreen},
-  } = useSearchState()
   const {t} = useTranslation()
 
   const autocompleteId = useId()
