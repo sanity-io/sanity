@@ -1,7 +1,15 @@
 import {primitives, semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
 import {Popover as UiPopover, PopoverArrow, PopoverContent} from '@ui-sdk/react/popover'
-import {cloneElement, type HTMLProps, type ReactNode, type Ref, useMemo, useState} from 'react'
+import {
+  cloneElement,
+  type HTMLProps,
+  type ReactNode,
+  type Ref,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react'
 
 import {mergeRefs} from '../interactive/helpers'
 import {parsePlacement, type Placement} from '../interactive/placement'
@@ -27,9 +35,29 @@ const styles = stylex.create({
   contents: {
     display: 'contents',
   },
+  // The popup is a flex column that clips, so the wrapper is the one element that scrolls, as in v4.
+  frame: {
+    display: 'flex',
+    flexDirection: 'column',
+    overflow: 'clip',
+  },
+  wrapper: {
+    boxSizing: 'border-box',
+    display: 'flex',
+    flexBasis: 'auto',
+    flexDirection: 'column',
+    flexGrow: 1,
+    flexShrink: 1,
+    minHeight: 0,
+  },
   matchWidth: {
     width: 'var(--anchor-width)',
   },
+  overflowAuto: {overflow: 'auto'},
+  overflowHidden: {overflow: 'hidden'},
+  overflowVisible: {overflow: 'visible'},
+  overflowClip: {overflow: 'clip'},
+  overflowScroll: {overflow: 'scroll'},
   overflow: (overflow: string) => ({overflow}),
   dark: {colorScheme: 'dark'},
   light: {colorScheme: 'light'},
@@ -40,6 +68,60 @@ const styles = stylex.create({
     width: primitives['--sanity-space-2'],
   },
 })
+
+const DEFAULT_COLLISION_PADDING = 8
+
+/** The `overflow` of the wrapper: a static style for the usual values, so no inline variable. */
+function overflowStyle(overflow: string = 'auto'): StyleXArg {
+  switch (overflow) {
+    case 'auto':
+      return styles.overflowAuto
+    case 'hidden':
+      return styles.overflowHidden
+    case 'visible':
+      return styles.overflowVisible
+    case 'clip':
+      return styles.overflowClip
+    case 'scroll':
+      return styles.overflowScroll
+    default:
+      return styles.overflow(overflow)
+  }
+}
+
+/**
+ * The room to keep from the top and bottom of the window so the popup stays inside `boundary`
+ * (the UI SDK only keeps a popup inside the window, with one padding for every edge). The padding
+ * is the larger of the boundary's top and bottom insets, so the horizontal edges are kept at least
+ * that far too, which is harmless for a pane-sized boundary.
+ */
+function useBoundaryPadding(boundary: HTMLElement | null | undefined, open: boolean): number {
+  const [measured, setMeasured] = useState(DEFAULT_COLLISION_PADDING)
+
+  useEffect(() => {
+    if (!boundary || !open) return undefined
+    const measure = () => {
+      const rect = boundary.getBoundingClientRect()
+      if (rect.width === 0 && rect.height === 0) {
+        setMeasured(DEFAULT_COLLISION_PADDING)
+        return
+      }
+      const inset = Math.max(rect.top, window.innerHeight - rect.bottom)
+      const capped = Math.min(Math.ceil(inset), Math.floor(window.innerHeight / 3))
+      setMeasured(Math.max(DEFAULT_COLLISION_PADDING, capped))
+    }
+    // Observing reports the boundary's size once straight away, which is the first measurement
+    const observer = new ResizeObserver(measure)
+    observer.observe(boundary)
+    window.addEventListener('resize', measure)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', measure)
+    }
+  }, [boundary, open])
+
+  return boundary && open ? measured : DEFAULT_COLLISION_PADDING
+}
 
 /** @public */
 export type PopoverWidth = number | 'auto'
@@ -60,8 +142,12 @@ export interface PopoverProps extends Omit<
   constrainSize?: boolean
   content?: ReactNode
   disabled?: boolean
+  /** The UI SDK only flips to the opposite side, so a list of fallbacks has no effect. */
   fallbackPlacements?: Placement[]
-  /** Popups stay inside the viewport on their own, so a boundary has no effect. */
+  /**
+   * Keeps the popup clear of the window edges the boundary leaves out, above and below it (a pane's
+   * sticky header and footer). The sides are not constrained.
+   */
   floatingBoundary?: HTMLElement | null
   matchReferenceWidth?: boolean
   modal?: boolean
@@ -74,14 +160,17 @@ export interface PopoverProps extends Omit<
   portal?: boolean | string
   preventOverflow?: boolean
   radius?: Responsive<Radius>
-  /** When set, the popover is positioned against it, and `children` isn't rendered. */
+  /** Has no effect: the popup is not hidden when its reference scrolls out of the boundary. */
   referenceBoundary?: HTMLElement | null
+  /** When set, the popover is positioned against it, and `children` isn't rendered. */
   referenceElement?: HTMLElement | null
   ref?: Ref<HTMLDivElement>
   scheme?: 'light' | 'dark'
   shadow?: number
   tone?: CardTone
   width?: PopoverWidth | PopoverWidth[]
+  /** StyleX styles for the element that holds `content` and scrolls (`data-ui="Popover__wrapper"`). */
+  wrapperXstyle?: stylex.StyleXStyles
   zOffset?: number | number[]
 }
 
@@ -102,7 +191,7 @@ export function Popover(props: PopoverProps) {
     content,
     disabled,
     fallbackPlacements: _fallbackPlacements,
-    floatingBoundary: _floatingBoundary,
+    floatingBoundary,
     matchReferenceWidth,
     modal = false,
     onActivate,
@@ -121,12 +210,15 @@ export function Popover(props: PopoverProps) {
     style,
     tone = 'default',
     width,
+    wrapperXstyle,
     xstyle,
     zOffset,
     ...rest
   } = props
   const {align, side} = parsePlacement(placement)
   const container = usePopupContainer(portal)
+  const isOpen = open && !disabled
+  const collisionPadding = useBoundaryPadding(floatingBoundary, isOpen)
   const surface: StyleXArg[] = [
     shared.popupSurface,
     shared.surfaceVars,
@@ -134,14 +226,19 @@ export function Popover(props: PopoverProps) {
     layoutStyles({shadow}),
     animate && shared.popupMotion,
     styles.content,
+    styles.frame,
     scheme === 'dark' && styles.dark,
     scheme === 'light' && styles.light,
     matchReferenceWidth && styles.matchWidth,
     popupWidthStyles(width ?? 'auto'),
-    overflow !== undefined && styles.overflow(overflow),
     radiusStyles(radius),
-    paddingStyles(padding),
     xstyle,
+  ]
+  const wrapper: StyleXArg[] = [
+    styles.wrapper,
+    overflowStyle(overflow),
+    paddingStyles(padding),
+    wrapperXstyle,
   ]
 
   const childRef = children ? (children.props as {ref?: Ref<HTMLElement>}).ref : undefined
@@ -156,21 +253,24 @@ export function Popover(props: PopoverProps) {
   return (
     <>
       {anchoredChild}
-      <UiPopover dismissible={false} modal={modal} open={disabled ? false : open}>
+      <UiPopover dismissible={false} modal={modal} open={isOpen}>
         <PopoverContent
+          data-ui="Popover"
           {...rest}
           {...sx(surface, className, style)}
           align={align}
           anchor={referenceElement ?? childElement}
+          collisionPadding={collisionPadding}
           container={container}
-          data-ui="Popover"
           initialFocus="none"
           ref={ref}
           side={side}
           sideOffset={4}
         >
           <Layer xstyle={styles.contents} onActivate={onActivate} zOffset={zOffset}>
-            {content}
+            <div {...sx(wrapper)} data-ui="Popover__wrapper">
+              {content}
+            </div>
           </Layer>
           {arrow ? <PopoverArrow {...sx(styles.arrow)} /> : null}
         </PopoverContent>

@@ -479,7 +479,10 @@ export function PaneItemVersionsFlyout(props: {
       )}
       {open && row && (
         // The kit's popovers render in place, which would put the flyout's DOM inside the list the
-        // row is in, where the list's own key handling would see the flyout's arrow keys
+        // row is in, where the list's own key handling would see the flyout's arrow keys. The
+        // popover's `portal` only moves its DOM node into a portal provider's element, so with no
+        // provider (a standalone list) this `Portal` is what moves it to `document.body`. Needed
+        // in both cases: `PaneItemVersionsFlyout.browser.test.tsx` fails without it.
         <Portal>
           <Popover
             arrow={false}
@@ -496,10 +499,9 @@ export function PaneItemVersionsFlyout(props: {
                 <RenderList actions={actions} renderList={renderList} />
               </div>
             }
-            // Beside the row only, never over the rows above or below it. `flip` checks the cross
-            // axis too, so near the bottom of the screen it rejects every side placement and would
-            // take a top or bottom one if it were listed. With only sides to pick from it keeps
-            // one, and `shift` slides the flyout up to stay on screen.
+            // Beside the row only, never over the rows above or below it. The UI SDK flips a
+            // `right` popup only to `left`, and shifts it along the row to stay on screen, so this
+            // lateral-only list is what it does anyway (`Popover.browser.test.tsx` pins it).
             fallbackPlacements={['right-end', 'left-start', 'left-end']}
             open
             padding={0}

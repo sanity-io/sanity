@@ -1,5 +1,6 @@
 import {CloseIcon} from '@sanity/icons/Close'
 import {Layer, type ResponsiveWidthProps, type Theme, usePortal} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type Dispatch, type ReactNode, type SetStateAction, useCallback} from 'react'
 import TrapFocus, {type ReactFocusLockProps} from 'react-focus-lock'
 import {css, styled} from 'styled-components'
@@ -9,19 +10,16 @@ import {Button} from '../../../ui-components/button/Button'
 import {Popover, type PopoverProps} from '../../../ui-components/popover/Popover'
 import {PopoverContainer} from './PopoverContainer'
 
-const StyledPopover = styled(Popover)(() => {
-  return css`
-    /* Make the popover scrollable if it overflows the viewport.
-     * Reserve space for the scrollbar so content that grows past the viewport
-     * (e.g. when switching tabs) doesn't cause a horizontal layout shift.
-     * position:relative makes the wrapper an offsetParent so change-connector
-     * geometry subtracts its scrollTop. */
-    [data-ui='Popover__wrapper'] {
-      overflow: auto;
-      position: relative;
-      scrollbar-gutter: stable;
-    }
-  `
+const styles = stylex.create({
+  // The popover's content scroller. It is the offsetParent of everything in the dialog, so
+  // change-connector geometry subtracts its scrollTop, and the sticky header sticks to it. The
+  // scrollbar gutter is reserved so content that grows past the viewport (e.g. when switching tabs)
+  // doesn't shift horizontally.
+  scroller: {
+    overflow: 'auto',
+    position: 'relative',
+    scrollbarGutter: 'stable',
+  },
 })
 
 // This layer is sticky so that the header is always visible when scrolling
@@ -109,12 +107,13 @@ export function PopoverDialog(props: PopoverDialogProps) {
   //  - clickOutside needs to work through portals. So if you have an array inside here that opens its items in a dialog/portal,
   //    any clicks inside such dialogs or portals should not cause _this_ popover to close
   return (
-    <StyledPopover
+    <Popover
       portal
       constrainSize
       content={content}
       open
       referenceElement={referenceElement}
+      wrapperXstyle={styles.scroller}
     />
   )
 }

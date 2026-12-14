@@ -193,7 +193,6 @@ export function EventsTimelineMenu({event, events, mode, placement}: TimelineMen
   return (
     <PortalProvider __unstable_elements={portalElements}>
       <Popover
-        className={stylex.props(styles.root).className}
         data-testid="timeline-menu"
         constrainSize
         content={open && content}
@@ -203,6 +202,7 @@ export function EventsTimelineMenu({event, events, mode, placement}: TimelineMen
         matchReferenceWidth
         portal
         ref={setPopoverRef}
+        xstyle={styles.root}
       >
         <Flex>
           <Button
