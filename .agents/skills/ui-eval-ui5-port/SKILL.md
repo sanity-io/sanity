@@ -114,6 +114,14 @@ that package; never import `sanity` source paths from another package.
 | `ThemeProvider`, `studioTheme`, `buildTheme`, `useTheme`, `useTheme_v2`, `getTheme_v2`, `useRootTheme`, `ThemeColorProvider`, `rgba` | **Delete.** v5 has no theming API. In tests, drop the `ThemeProvider` wrapper. In styles, read CSS custom properties (below). Studio theme types live in `core/theme` (phase A). |
 | `@sanity/ui/theme` types (`RootTheme`, `ThemeColorSchemeKey`, …)                                                                     | `core/theme/types` local types (phase A)                                                                                                                                         |
 
+## v5 DOM facts that break tests and layouts (from phase B)
+
+- `Box tone="x"` renders a `sui-tone-x` **class**, not `data-tone`: assert on the class.
+- v5 `Box` accepts `hidden` but doesn't honour it: use `display="none"`.
+- A v4 `Card` with `onClick`/`role="button"` is interactive: use `SelectableCard`, not `Box`.
+- The studio `Popover`/`Tooltip` wrappers unmount their content while closed: tests open them first.
+- The v5 Toaster's live region repeats toast text: use `getAllByText(...)[0]` or scope the query.
+
 ## Colours, spacing and type in `.css.ts`
 
 - **Specificity against ui5.** ui5 layers only its reset; its component CSS is unlayered, so a
