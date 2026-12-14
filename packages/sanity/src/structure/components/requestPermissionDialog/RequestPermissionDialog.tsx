@@ -124,8 +124,6 @@ export function RequestPermissionDialog({
 
   return (
     <Dialog
-      position="fixed"
-      zOffset={zOffset.fullscreen}
       width={1}
       id={dialogId}
       header={t('request-permission-dialog.header.text')}
