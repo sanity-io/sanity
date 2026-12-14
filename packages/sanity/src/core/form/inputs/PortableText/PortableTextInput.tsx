@@ -65,8 +65,14 @@ import {
 import {usePatches} from './usePatches'
 
 const styles = stylex.create({
+  root: {
+    minHeight: 0,
+    minWidth: 0,
+  },
   invalidValue: {
     marginBottom: primitives['--sanity-space-2'],
+    minHeight: 0,
+    minWidth: 0,
   },
 })
 
@@ -424,7 +430,7 @@ export function PortableTextInput(props: PortableTextInputProps): ReactNode {
   }, [diffRangeDecorations, displayInlineChanges, presenceCursorDecorations, rangeDecorationsProp])
 
   return (
-    <div>
+    <div {...stylex.props(styles.root)}>
       {!ignoreValidationError && respondToInvalidContent}
       {(!invalidValue || ignoreValidationError) && (
         <PortableTextMemberSchemaTypesProvider schemaType={schemaType}>
