@@ -13,6 +13,7 @@ import {
   DiffViewExited,
 } from '../__telemetry__/diffView.telemetry'
 import {useCompareVersionsDocuments} from '../hooks/useCompareVersionsDocuments'
+import {useDiffViewOwnership, useIsDiffViewOwner} from '../hooks/useDiffViewOwnership'
 import {type NavigateDiffView, useDiffViewRouter} from '../hooks/useDiffViewRouter'
 import {
   type DiffViewStateErrorWithInput,
@@ -60,7 +61,8 @@ function DiffViewDocumentLayoutProvider(props: DocumentLayoutProps) {
   const toast = useToast()
   const {t} = useTranslation(diffViewLocaleNamespace)
   const {log} = useTelemetry()
-  const {isActive} = useDiffViewState({
+  const isOwnerOf = useDiffViewOwnership(documentId)
+  const {isActive, documents} = useDiffViewState({
     onParamsError: (errors) => {
       toast.push({
         id: 'diffViewParamsParsingError',
@@ -71,6 +73,7 @@ function DiffViewDocumentLayoutProvider(props: DocumentLayoutProps) {
     },
     onActiveChanged: (previousState, state) => {
       if (selectActiveTransition(previousState, state) === 'entered') {
+        if (!isOwnerOf(state.documents?.previous.id)) return
         log(DiffViewEntered, {
           documentVariantTypes: documentIdsToVariantTypes([
             state.documents?.previous.id,
@@ -82,7 +85,8 @@ function DiffViewDocumentLayoutProvider(props: DocumentLayoutProps) {
 
       if (
         selectActiveTransition(previousState, state) === 'exited' &&
-        typeof previousState !== 'undefined'
+        typeof previousState !== 'undefined' &&
+        isOwnerOf(previousState.documents?.previous.id)
       ) {
         log(DiffViewExited, {
           documentVariantTypes: documentIdsToVariantTypes([
@@ -93,7 +97,7 @@ function DiffViewDocumentLayoutProvider(props: DocumentLayoutProps) {
       }
     },
     onTargetDocumentsChanged: (previousState, state) => {
-      if (typeof previousState === 'undefined') {
+      if (typeof previousState === 'undefined' || !isOwnerOf(state.documents?.previous.id)) {
         return
       }
 
@@ -110,12 +114,13 @@ function DiffViewDocumentLayoutProvider(props: DocumentLayoutProps) {
     },
   })
 
+  const isOwner = useIsDiffViewOwner(isOwnerOf, documents?.previous.id)
   const value = useDiffViewContextValue({documentId, documentType})
 
   return (
     <>
       <DiffViewContext value={value}>{renderDefault(props)}</DiffViewContext>
-      {isActive && <DiffView documentId={documentId} />}
+      {isActive && isOwner && <DiffView documentId={documentId} />}
     </>
   )
 }

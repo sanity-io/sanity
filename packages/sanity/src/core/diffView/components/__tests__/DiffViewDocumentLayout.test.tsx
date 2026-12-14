@@ -19,7 +19,9 @@ import {type DiffViewContextValue} from '../../types/diffViewContext'
 import DiffViewDocumentLayout from '../DiffViewDocumentLayout'
 
 vi.mock('../DiffView', () => ({
-  DiffView: () => <div data-testid="diff-view-dialog" />,
+  DiffView: ({documentId}: {documentId: string}) => (
+    <div data-testid="diff-view-dialog">{documentId}</div>
+  ),
 }))
 
 vi.mock('../../hooks/useCompareVersionsDocuments', () => ({
@@ -133,6 +135,33 @@ describe('DiffViewDocumentLayout', () => {
 
     expect(screen.getAllByTestId('diff-view-dialog')).toHaveLength(1)
     expect(screen.getByTestId('document')).toBeInTheDocument()
+  })
+
+  test.each([
+    ['the layout of the compared document', 'author,drafts.doc-2', 'doc-2'],
+    ['the first layout when no compared document is on screen', 'author,doc-3', 'doc-1'],
+  ])('opens one dialog with several documents on screen, from %s', async (_, previous, owner) => {
+    await renderLayout({
+      searchParams: [
+        ['diffView', 'version'],
+        ['previousDocument', previous],
+        ['nextDocument', 'author,versions.r1.doc-2'],
+      ],
+      children: (
+        <>
+          <Layout />
+          <DiffViewDocumentLayout
+            documentId="doc-2"
+            documentType="author"
+            renderDefault={renderDefault}
+          />
+        </>
+      ),
+    })
+
+    expect(screen.getAllByTestId('diff-view-dialog').map((dialog) => dialog.textContent)).toEqual([
+      owner,
+    ])
   })
 
   test('renders only the document when the diff view is disabled', async () => {
