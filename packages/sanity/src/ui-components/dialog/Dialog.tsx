@@ -14,7 +14,7 @@ import {
 } from 'react'
 import {useTranslation} from 'react-i18next'
 
-import {useGlobalKeyDown, useIsTopLayer} from '../_shared/overlayEvents'
+import {useIsTopLayer} from '../_shared/overlayEvents'
 import {Button, type LooseButtonProps} from '../button/Button'
 
 const styles = stylex.create({
@@ -123,17 +123,15 @@ export function Dialog({
   width,
   __unstable_hideCloseButton,
   className,
+  'data-testid': testId,
   onDragEnter,
   onDrop,
 }: DialogProps &
-  Pick<HTMLProps<HTMLDivElement>, 'className' | 'onDragEnter' | 'onDrop'> &
-  RefAttributes<HTMLDivElement>) {
+  Pick<HTMLProps<HTMLDivElement>, 'className' | 'onDragEnter' | 'onDrop'> & {
+    'data-testid'?: string
+  } & RefAttributes<HTMLDivElement>) {
   const {t} = useTranslation()
   const isTopLayer = useIsTopLayer()
-
-  useGlobalKeyDown((event) => {
-    if (event.key === 'Escape' && isTopLayer) onClose?.()
-  })
 
   const activate = useEffectEvent(() => onActivate?.())
   useEffect(() => {
@@ -149,6 +147,7 @@ export function Dialog({
   return (
     <AstryxDialog
       className={className}
+      data-testid={testId}
       id={id}
       isOpen
       onClick={handleClick}
@@ -158,7 +157,9 @@ export function Dialog({
         if (!isOpen) onClose?.()
       }}
       padding={0}
-      purpose="required"
+      // `form` keeps the `dialog` role (`required` makes it an `alertdialog`) and lets Astryx's layer
+      // stack own Escape, while the backdrop click stays with `onClickOutside`.
+      purpose="form"
       ref={ref as Ref<HTMLDialogElement> | undefined}
       width={toDialogWidth(width)}
     >
