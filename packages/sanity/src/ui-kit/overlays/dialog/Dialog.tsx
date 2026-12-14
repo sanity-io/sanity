@@ -30,6 +30,7 @@ import {focusFirstDescendant, focusLastDescendant} from '../../utils/focus'
 import {mergeRefs} from '../../utils/mergeRefs'
 import {containerWidthToPx} from '../containerSizes'
 import {surface} from '../popup.css'
+import {suppressTooltipsOnFocusFor} from '../tooltip/focusSuppression'
 import {
   card as cardClass,
   cardColumn,
@@ -195,6 +196,9 @@ function DialogLayer(props: DialogProps & Omit<HTMLProps<HTMLDivElement>, 'as' |
     if (isTargetWithinScope(boundaryElement, portalElement, target)) onClickOutside()
   })
 
+  // The focus the dialog moves back on close is the user's: it may open the opener's tooltip
+  useEffect(() => () => suppressTooltipsOnFocusFor(0), [])
+
   useEffect(() => {
     const handler = (event: MouseEvent) => handleOutsideMouseDown(event)
     document.addEventListener('mousedown', handler)
@@ -276,7 +280,14 @@ function DialogLayer(props: DialogProps & Omit<HTMLProps<HTMLDivElement>, 'as' |
               className,
             )}
             id={id}
-            initialFocus={autoFocus}
+            initialFocus={
+              autoFocus
+                ? () => {
+                    suppressTooltipsOnFocusFor()
+                    return true
+                  }
+                : false
+            }
             onFocus={handleFocus}
             ref={setRoot}
             style={{...rootProps.style, ...style, zIndex}}

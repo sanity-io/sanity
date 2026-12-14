@@ -166,8 +166,11 @@ that a component renders in a test without a `LocaleProvider`.
 - **Icons** in a control's text take `--card-icon-color`, as v4's `Text` does, so bleed and ghost
   button icons are lighter than their label. An `Icon` is `display: block` with a rule as specific
   as the `&&` of a call site's mark (`:not([hidden])`), which is how `ui5`'s icon wins over it.
-- **Tooltip.** It opens on hover and when the user tabs or arrows to its reference. Focus a script
-  sets (a dialog focusing its first button) never opens it: `overlays/tooltip/useKeyboardFocusOnly.ts`.
+- **Tooltip.** It opens on hover and on focus, as `@sanity/ui`'s does, except for the focus a
+  dialog moves into itself on open (its first button, often the close button):
+  `overlays/tooltip/focusSuppression.ts`. Base UI would open a tooltip for that focus, which matches
+  `:focus-visible` while no pointer was used. `element.focus()` still opens a tooltip, as the
+  call sites' tests expect.
 - **Neutral tone.** A neutral `Card` is the theme's `transparent` surface and a solid neutral
   `Button` a gray from it. v4's neutral badge and menu row are the default ones, and so are the
   kit's. v4's dark neutral card is `surface.default.muted-bg` (#191a24); the theme's `transparent`

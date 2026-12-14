@@ -17,27 +17,14 @@ function Reference() {
   )
 }
 
-describe('a tooltip opens on hover and keyboard focus only', () => {
-  it('stays closed when a script focuses the reference', async () => {
-    await render(
-      <div data-scheme="light">
-        <Reference />
-      </div>,
-    )
-    page.getByTestId('reference').element().focus()
-    expect(document.activeElement).toBe(page.getByTestId('reference').element())
-    // Base UI opens a focus tooltip right away (the delay is 0): give it a frame to do so
-    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)))
-    expect(shownElement(TOOLTIP)).toBeNull()
-  })
-
+describe('a tooltip does not open for the focus a dialog moves', () => {
   it('stays closed for the button a dialog focuses on open', async () => {
     await render(
       <div data-scheme="light">
-        <Dialog header="Dialog" id="dialog" onClose={() => {}} width={1}>
+        <Dialog header="Dialog" id="dialog" width={1}>
           <div style={{padding: 20}}>
             <Tooltip content="Tip" data-testid="tooltip" portal>
-              <button autoFocus data-testid="autofocused" type="button">
+              <button data-testid="first-button" type="button">
                 First
               </button>
             </Tooltip>
@@ -45,7 +32,9 @@ describe('a tooltip opens on hover and keyboard focus only', () => {
         </Dialog>
       </div>,
     )
-    await expect.poll(() => document.activeElement?.getAttribute('data-testid')).not.toBeNull()
+    await expect
+      .poll(() => document.activeElement?.getAttribute('data-testid'))
+      .toBe('first-button')
     await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)))
     expect(shownElement(TOOLTIP)).toBeNull()
   })
