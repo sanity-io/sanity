@@ -149,11 +149,16 @@ export function Tooltip(props: TooltipProps & RefAttributes<HTMLDivElement>) {
     }
   }, [group, visible])
 
+  // The trigger can also anchor a popover or menu: add to its anchor names, and put back what was
+  // there on close
   useLayoutEffect(() => {
     if (!visible) return undefined
-    trigger.style.setProperty('anchor-name', anchorName)
+    const previous = trigger.style.getPropertyValue('anchor-name')
+    const names = previous && previous !== 'none' ? `${previous}, ${anchorName}` : anchorName
+    trigger.style.setProperty('anchor-name', names)
     return () => {
-      trigger.style.removeProperty('anchor-name')
+      if (previous) trigger.style.setProperty('anchor-name', previous)
+      else trigger.style.removeProperty('anchor-name')
     }
   }, [anchorName, trigger, visible])
 
