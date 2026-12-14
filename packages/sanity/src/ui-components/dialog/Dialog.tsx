@@ -29,6 +29,7 @@ import {usePortal} from '../portal/usePortal'
 import {type ContainerWidth, toDialogSize} from './containerWidth'
 import {
   closeButton,
+  dialogCardMarker,
   dialog,
   dialogContent,
   dialogFooter,
@@ -300,6 +301,9 @@ export function Dialog({
             onClick={onClose}
           />
         )}
+        {/* The dialog's own box, for selectors written against v4's `DialogCard` (the native
+            dialog's `data-ui` is ui5's). Fills the dialog, invisible and click-through. */}
+        <div aria-hidden="true" className={dialogCardMarker} data-ui="DialogCard" />
         <UIDialog.Content className={dialogContent} ref={bodyRefs}>
           {bodyHeaderNode && (
             <Box id={headerId} paddingX={4} paddingBottom={2}>

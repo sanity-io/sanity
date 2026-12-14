@@ -50,3 +50,10 @@ export const portalTarget = css({
   height: 0,
   flexShrink: 0,
 })
+
+/** Covers the dialog's box without taking part in layout or pointer events (see `Dialog.tsx`). */
+export const dialogCardMarker = css({
+  position: 'absolute',
+  inset: '0',
+  pointerEvents: 'none',
+})

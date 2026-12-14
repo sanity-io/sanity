@@ -104,6 +104,7 @@ export function SelectableCard({
         tone !== 'inherit' && toneClassName(tone === 'neutral' ? 'default' : tone),
         className,
       )}
+      data-as={typeof as === 'string' ? as : as ? undefined : 'button'}
       data-display={display}
       data-focus-ring={__unstable_focusRing ? '' : undefined}
       data-muted={muted ? '' : undefined}
