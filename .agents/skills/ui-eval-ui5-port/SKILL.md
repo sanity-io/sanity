@@ -37,6 +37,12 @@ the Studio looking and behaving the same, themed by the shared Sanity theme.
 - Keep `.lazy.ts` entrypoints and the login-page static graph rules from AGENTS.md.
 - Icons: keep the existing `@sanity/icons` imports as they are.
 - Don't edit `.oxlintrc.json`, `ui-eval-base` files outside your slice, versions or CODEOWNERS.
+  **One approved exception:** if a `@sanity/ui` 5 prop that v4 didn't have (for example `level`,
+  `density`, `flexDirection`, `justifyContent`) trips `@sanity/i18n/no-attribute-string-literals`,
+  add that prop name to the rule's `ignores.attributes` list in `.oxlintrc.json` and nothing else.
+  No per-line disables, no constants to dodge the rule. List every name you add in your report.
+- `core/studio/transitional/V4ThemeBridge.tsx` keeps the v4 theme, layer and toast contexts alive
+  for components that aren't ported yet. Never import it in new code; phase D deletes it.
 
 ## Mapping table: v4 → v5 / local
 
