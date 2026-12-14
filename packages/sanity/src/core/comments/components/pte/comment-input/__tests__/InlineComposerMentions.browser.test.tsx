@@ -37,12 +37,24 @@ const MENTION_DATA: UserListWithPermissionsHookValue = {
   error: null,
 }
 
+const TWO_MENTIONS: UserListWithPermissionsHookValue = {
+  ...MENTION_DATA,
+  data: [
+    ...MENTION_DATA.data!,
+    {id: 'other', displayName: 'Other Person', email: 'other@test.com', granted: true},
+  ],
+}
+
 /**
  * Stands in for a `oneLine` Portable Text field: the commented text sits in a
  * field root that is a single line tall, and that root is the boundary element
  * the composer inherits.
  */
-function InlineComposerHarness() {
+function InlineComposerHarness({
+  mentionOptions = MENTION_DATA,
+}: {
+  mentionOptions?: UserListWithPermissionsHookValue
+}) {
   const [value, setValue] = useState<PortableTextBlock[] | null>(null)
   const [fieldElement, setFieldElement] = useState<HTMLDivElement | null>(null)
   const [referenceElement, setReferenceElement] = useState<HTMLSpanElement | null>(null)
@@ -60,7 +72,7 @@ function InlineComposerHarness() {
         {referenceElement && !closed ? (
           <InlineCommentInputPopover
             currentUser={currentUser}
-            mentionOptions={MENTION_DATA}
+            mentionOptions={mentionOptions}
             onChange={setValue}
             onClickOutside={() => setClosed(true)}
             onDiscardConfirm={noop}
@@ -95,6 +107,32 @@ describe('Inline comment composer', () => {
     expect(rect.width).toBeGreaterThan(0)
     expect(rect.height).toBeGreaterThan(0)
     await settleChromaticEndState()
+  })
+
+  it('paints the row the keyboard has moved to, with the pointer elsewhere', async () => {
+    void render(<InlineComposerHarness mentionOptions={TWO_MENTIONS} />)
+
+    await expect.element(page.getByTestId('comment-input-editable')).toBeVisible()
+    await userEvent.keyboard('@')
+    await userEvent.hover(page.getByTestId('outside-area'))
+
+    const $mentionsMenu = page.getByTestId('comments-mentions-menu')
+    await expect.element($mentionsMenu).toBeVisible()
+    const rows = () => Array.from($mentionsMenu.element().querySelectorAll('button'))
+    await expect.poll(() => rows().length).toBe(2)
+    const background = (row: HTMLElement) => getComputedStyle(row).backgroundColor
+    const isTransparent = (color: string) => color === 'rgba(0, 0, 0, 0)' || color === 'transparent'
+
+    await expect.poll(() => rows()[0].hasAttribute('data-hovered')).toBe(true)
+    await expect.poll(() => isTransparent(background(rows()[0]))).toBe(false)
+    const highlighted = background(rows()[0])
+    expect(background(rows()[1])).not.toBe(highlighted)
+
+    await userEvent.keyboard('{ArrowDown}')
+
+    await expect.poll(() => rows()[1].hasAttribute('data-hovered')).toBe(true)
+    await expect.poll(() => background(rows()[1])).toBe(highlighted)
+    expect(background(rows()[0])).not.toBe(highlighted)
   })
 
   it('does not treat picking a mention as a click outside the composer', async () => {
