@@ -111,6 +111,74 @@ describe('TabList and Tab', () => {
   })
 })
 
+describe('TabList selection', () => {
+  function Wrapped(props: {children: React.ReactNode}) {
+    return <>{props.children}</>
+  }
+
+  it('finds a selected Tab inside a Fragment or another component', () => {
+    render(
+      <TabList aria-label="Wrapped">
+        <>
+          <Tab aria-controls="a" id="a" label="A" />
+          <Tab aria-controls="b" id="b" label="B" selected />
+        </>
+        <Wrapped>
+          <Tab aria-controls="c" id="c" label="C" />
+        </Wrapped>
+      </TabList>,
+    )
+    expect(screen.getAllByRole('tab').map((tab) => tab.getAttribute('aria-selected'))).toEqual([
+      'false',
+      'true',
+      'false',
+    ])
+  })
+
+  it('follows the selection as a wrapped Tab moves it', async () => {
+    function Moves() {
+      const [selected, setSelected] = useState('a')
+      return (
+        <TabList aria-label="Moves">
+          {['a', 'b'].map((id) => (
+            <Wrapped key={id}>
+              <Tab
+                aria-controls={id}
+                id={id}
+                label={id.toUpperCase()}
+                onClick={() => setSelected(id)}
+                selected={selected === id}
+              />
+            </Wrapped>
+          ))}
+        </TabList>
+      )
+    }
+    render(<Moves />)
+    expect(screen.getByRole('tab', {name: 'A'})).toHaveAttribute('aria-selected', 'true')
+
+    await userEvent.click(screen.getByRole('tab', {name: 'B'}))
+
+    expect(screen.getByRole('tab', {name: 'B'})).toHaveAttribute('aria-selected', 'true')
+    expect(screen.getByRole('tab', {name: 'A'})).toHaveAttribute('aria-selected', 'false')
+  })
+
+  it('selects nothing again when the selected Tab goes away', () => {
+    const {rerender} = render(
+      <TabList aria-label="Gone">
+        <Tab aria-controls="a" id="a" label="A" selected />
+        <Tab aria-controls="b" id="b" label="B" />
+      </TabList>,
+    )
+    rerender(
+      <TabList aria-label="Gone">
+        <Tab aria-controls="b" id="b" label="B" />
+      </TabList>,
+    )
+    expect(screen.getByRole('tab', {name: 'B'})).toHaveAttribute('aria-selected', 'false')
+  })
+})
+
 describe('TabPanel', () => {
   it('is a tabpanel paired to its tab by id, hidden with the hidden prop', () => {
     render(<Example />)
