@@ -1,12 +1,10 @@
-import {Card} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {isHotkey} from 'is-hotkey-esm'
 import {type ComponentProps, type ReactNode, useCallback, useEffect, useState} from 'react'
 import FocusLock from 'react-focus-lock'
-import {Flex} from 'ui5'
 
-import {useGlobalKeyDown, useLayer} from '../../../../../../../../ui-kit'
-import {POPOVER_INPUT_PADDING, POPOVER_RADIUS, POPOVER_VERTICAL_MARGIN} from '../../../constants'
+import {Card, Flex, useGlobalKeyDown, useKitTheme, useLayer} from '../../../../../../../../ui-kit'
+import {POPOVER_RADIUS, POPOVER_VERTICAL_MARGIN} from '../../../constants'
 import {hiddenOverlay} from './FilterPopoverWrapper.css'
 
 interface FilterPopoverWrapperProps {
@@ -30,6 +28,7 @@ export function FilterPopoverWrapper({
   onClose,
 }: FilterPopoverWrapperProps) {
   const {isTopLayer} = useLayer()
+  const {space} = useKitTheme()
 
   const handleGlobalKeyDown = useCallback(
     (event: KeyboardEvent) => {
@@ -53,7 +52,7 @@ export function FilterPopoverWrapper({
           overflow="hidden"
           radius={POPOVER_RADIUS}
           style={{
-            maxHeight: `min(calc(100vh - ${popoverOffset}px - ${POPOVER_VERTICAL_MARGIN}px - ${POPOVER_INPUT_PADDING}px), ${MAX_HEIGHT}px`,
+            maxHeight: `min(calc(100vh - ${popoverOffset}px - ${POPOVER_VERTICAL_MARGIN}px - ${space[4]}px), ${MAX_HEIGHT}px`,
             zIndex: 1,
           }}
         >

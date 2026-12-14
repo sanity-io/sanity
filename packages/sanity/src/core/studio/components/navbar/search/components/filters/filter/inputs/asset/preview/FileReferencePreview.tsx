@@ -1,9 +1,8 @@
 import {BinaryDocumentIcon} from '@sanity/icons/BinaryDocument'
 import {type FileAsset, type ReferenceValue} from '@sanity/types'
-import {Card, TextSkeleton} from '@sanity/ui'
 import {useCallback} from 'react'
-import {Text, Flex, Icon} from 'ui5'
 
+import {Card, Flex, Icon, Text, TextSkeleton} from '../../../../../../../../../../../ui-kit'
 import {formatBytes} from '../../../../../../../../../../form/inputs/common/helper'
 import {observeFileAsset} from '../../../../../../../../../../form/studio/inputs/client-adapters/assets'
 import {WithReferencedAsset} from '../../../../../../../../../../form/utils/WithReferencedAsset'

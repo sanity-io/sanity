@@ -1,6 +1,6 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
-import {Box, Flex, Icon, type PaddingProps, VStack} from 'ui5'
 
+import {Box, Flex, Icon, type PaddingProps, VStack} from '../../../../../../../../ui-kit'
 import {TextWithTone} from '../../../../../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../../../../../i18n/hooks/useTranslation'
 

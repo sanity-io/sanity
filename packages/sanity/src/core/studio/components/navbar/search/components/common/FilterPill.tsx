@@ -1,5 +1,4 @@
-import {Card} from '@sanity/ui'
-
+import {Card} from '../../../../../../../ui-kit'
 import {type SearchFilter} from '../../types'
 import {FilterLabel} from './FilterLabel'
 import {filterPillCard} from './FilterPill.css'

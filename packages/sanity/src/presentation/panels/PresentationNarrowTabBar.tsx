@@ -1,9 +1,8 @@
-import {Card, TabList} from '@sanity/ui'
 import {type FunctionComponent, useMemo} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Flex} from 'ui5'
 
 import {Tab} from '../../ui-components/tab/Tab'
+import {Card, Flex, TabList} from '../../ui-kit'
 import {presentationLocaleNamespace} from '../i18n'
 import {getPresentationPanelHtmlId, type PresentationLayoutTab} from './presentationLayoutTab'
 

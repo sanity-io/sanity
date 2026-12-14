@@ -14,7 +14,6 @@ import {
   urlSearchParamVercelProtectionBypass,
   urlSearchParamVercelSetBypassCookie,
 } from '@sanity/preview-url-secret/constants'
-import {BoundaryElementProvider, useMediaIndex} from '@sanity/ui'
 import {useActorRef, useSelector} from '@xstate/react'
 import {
   lazy,
@@ -28,11 +27,11 @@ import {
 } from 'react'
 import {type SanityDocument, type Tool, useDataset, useProjectId, useWorkspace} from 'sanity'
 import {type RouterContextValue, useRouter} from 'sanity/router'
-import {Flex} from 'ui5'
 
 import {COMMENTS_INSPECTOR_NAME} from '../core/comments/constants'
 import {type CommentIntentGetter} from '../core/comments/types'
 import {useUnique} from '../core/util/useUnique'
+import {BoundaryElementProvider, Flex, useMediaIndex} from '../ui-kit'
 import {DEFAULT_TOOL_NAME, EDIT_INTENT_MODE, NARROW_MEDIA_INDEX} from './constants'
 import PostMessageFeatures from './features/PostMessageFeatures'
 import {presentationMachine} from './machines/presentation-machine'

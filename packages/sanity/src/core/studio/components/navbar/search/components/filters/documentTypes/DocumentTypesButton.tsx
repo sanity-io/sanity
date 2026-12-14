@@ -1,10 +1,9 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {type Placement} from '@sanity/ui'
 import {useCallback, useMemo, useRef, useState} from 'react'
 
 import {Button} from '../../../../../../../../ui-components/button/Button'
 import {Popover} from '../../../../../../../../ui-components/popover/Popover'
-import {useClickOutsideEvent} from '../../../../../../../../ui-kit'
+import {type Placement, useClickOutsideEvent} from '../../../../../../../../ui-kit'
 import {useTranslation} from '../../../../../../../i18n/hooks/useTranslation'
 import {POPOVER_RADIUS, POPOVER_VERTICAL_MARGIN} from '../../../constants'
 import {useSearchState} from '../../../contexts/search/useSearchState'

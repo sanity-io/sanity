@@ -1,7 +1,6 @@
-import {Card} from '@sanity/ui'
 import {memo} from 'react'
-import {Text, Box} from 'ui5'
 
+import {Box, Card, Text} from '../../../../../../../../../ui-kit'
 import {type FilterMenuItemHeader} from '../../../../types'
 
 interface MenuItemHeaderFields {
