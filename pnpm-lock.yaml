@@ -1541,6 +1541,9 @@ importers:
       '@repo/css-modules-kit':
         specifier: workspace:*
         version: link:../css-modules-kit
+      '@repo/stylex':
+        specifier: workspace:*
+        version: link:../stylex
       '@repo/test-config':
         specifier: workspace:*
         version: link:../test-config

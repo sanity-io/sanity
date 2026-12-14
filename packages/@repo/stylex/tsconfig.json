@@ -6,7 +6,6 @@
     "rootDir": ".",
     "module": "esnext",
     "noEmit": true,
-    "allowImportingTsExtensions": true,
     "skipLibCheck": true
   }
 }

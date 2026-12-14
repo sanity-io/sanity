@@ -4,6 +4,7 @@ import {fileURLToPath} from 'node:url'
 import {pandacss} from '@pandacss/vite'
 import {viteBuildTarget} from '@repo/browser-targets'
 import {viteCssModules} from '@repo/css-modules-kit'
+import {sanityStylexBuild} from '@repo/stylex/vite'
 import {MADE_WITH_PANDA_SYMBOL} from '@sanity/pandacss-tsdown-plugin'
 import {removeCascadeLayers} from '@sanity/pandacss-tsdown-plugin/vite'
 import viteReact from '@vitejs/plugin-react'
@@ -108,6 +109,9 @@ export function createDefaultConfig({
             pandacss({transform: true}),
             removeCascadeLayers(['reset', 'base', 'tokens', 'recipes', 'utilities']),
             pandaCssImportPlugin(),
+            // Studio UI stack eval (Astryx arm): the studio-own StyleX styles, compiled into the
+            // same CSS asset
+            ...sanityStylexBuild(),
           ]
         : []),
       cleanupCssOutputPlugin(),

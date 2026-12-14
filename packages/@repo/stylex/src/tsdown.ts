@@ -1,7 +1,8 @@
+import {RE_NOT_COMPILED, RE_SOURCE, sharedStylexOptions} from '@repo/stylex/options'
 import {unpluginFactory} from '@stylexjs/unplugin'
 import {type TsdownPlugin} from 'tsdown'
 
-import {RE_NOT_COMPILED, RE_SOURCE, sharedStylexOptions} from './options.ts'
+const RE_BARE_CSS_IMPORT = /^import\s*(["'])([^"']+\.css)\1;?[ \t]*\n?/gm
 
 interface RawStylexPlugin {
   buildStart: () => void
@@ -16,6 +17,14 @@ interface RawStylexPlugin {
 export interface StylexTsdownOptions {
   /** The stylesheet the compiled rules are appended to. It is emitted when no other plugin did. */
   fileName?: string
+  /**
+   * Bare CSS imports (`import 'pkg/file.css'`) of packages that ship no Node condition for their
+   * stylesheets. They are removed from the emitted chunks and become `@import` rules at the top of
+   * the stylesheet instead, which has a Node shim, so `require('sanity')` keeps working in Node.
+   */
+  hoistCssImports?: RegExp
+  /** Statements written before the hoisted `@import` rules, such as an `@layer` order. */
+  cssPrelude?: string
 }
 
 /**
@@ -28,7 +37,12 @@ export interface StylexTsdownOptions {
  * List this plugin after the Panda CSS plugin: it appends in `generateBundle`, after Panda has
  * emitted the stylesheet.
  */
-export function stylexTsdown({fileName = 'bundle.css'}: StylexTsdownOptions = {}): TsdownPlugin {
+export function stylexTsdown({
+  fileName = 'bundle.css',
+  hoistCssImports,
+  cssPrelude,
+}: StylexTsdownOptions = {}): TsdownPlugin {
+  const hoisted = new Set<string>()
   const raw = unpluginFactory(
     {...sharedStylexOptions, dev: false, runtimeInjection: false},
     {framework: 'rolldown'},
@@ -38,6 +52,27 @@ export function stylexTsdown({fileName = 'bundle.css'}: StylexTsdownOptions = {}
     name: 'repo:stylex',
     buildStart() {
       raw.buildStart()
+      hoisted.clear()
+    },
+    renderChunk(code, chunk, _outputOptions, meta) {
+      if (!hoistCssImports || chunk.fileName.endsWith('.d.ts')) return null
+      const magicString = meta.magicString
+      let changed = false
+      for (const match of code.matchAll(RE_BARE_CSS_IMPORT)) {
+        const specifier = match[2]
+        if (!hoistCssImports.test(specifier)) continue
+        hoisted.add(specifier)
+        magicString?.remove(match.index, match.index + match[0].length)
+        changed = true
+      }
+      if (!changed) return null
+      return (
+        magicString ?? {
+          code: code.replace(RE_BARE_CSS_IMPORT, (line, _q, specifier) =>
+            hoistCssImports.test(specifier) ? '' : line,
+          ),
+        }
+      )
     },
     transform: {
       filter: {id: {include: RE_SOURCE, exclude: RE_NOT_COMPILED}},
@@ -53,15 +88,24 @@ export function stylexTsdown({fileName = 'bundle.css'}: StylexTsdownOptions = {}
         )
         if (!hasCode) return
         const css = raw.__stylexCollectCss()
-        if (!css) return
+        const imports = [...hoisted].map((specifier) => `@import ${JSON.stringify(specifier)};`)
+        if (!css && imports.length === 0) return
         const asset = bundle[fileName]
+        const current =
+          asset?.type === 'asset'
+            ? typeof asset.source === 'string'
+              ? asset.source
+              : new TextDecoder().decode(asset.source)
+            : ''
+        // `@import` rules must precede every other rule in the stylesheet
+        const source = [imports.length > 0 && cssPrelude, ...imports, current, css]
+          .filter(Boolean)
+          .join('\n')
         if (asset?.type === 'asset') {
-          const current =
-            typeof asset.source === 'string' ? asset.source : new TextDecoder().decode(asset.source)
-          asset.source = `${current}\n${css}`
+          asset.source = source
           return
         }
-        this.emitFile({type: 'asset', fileName, source: css})
+        this.emitFile({type: 'asset', fileName, source})
       },
     },
   }

@@ -5,6 +5,7 @@
   "description": "Studio UI stack eval (Astryx arm): StyleX for the sanity package build and the apps that build it from source",
   "type": "module",
   "exports": {
+    "./options": "./src/options.ts",
     "./tsdown": "./src/tsdown.ts",
     "./vite": "./src/vite.ts"
   },

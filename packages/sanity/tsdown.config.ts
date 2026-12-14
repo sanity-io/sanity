@@ -83,7 +83,12 @@ export default {
     // `generate:v7-deprecations`, which also explains why they are not in the source barrels.
     deprecatedExports(new URL('./src/_exports/v7Deprecations.json', import.meta.url).pathname),
     // Studio UI stack eval (Astryx arm): compiles the studio-own StyleX styles into `bundle.css`,
-    // after the Panda CSS plugin in `config.plugins` has emitted it
-    stylexTsdown(),
+    // after the Panda CSS plugin in `config.plugins` has emitted it, and moves the Astryx and
+    // fontsource stylesheet imports there too: neither package has a Node condition for its CSS
+    stylexTsdown({
+      hoistCssImports: /^(@astryxdesign\/core|@fontsource(-variable)?)\//,
+      // Astryx's layer order, declared before any of its stylesheets in whatever order they land
+      cssPrelude: '@layer reset, astryx-base, astryx-theme;',
+    }),
   ],
 }
