@@ -13,7 +13,9 @@ export const ViewContentReleasesMenuItem: ComponentType<{
   text?: string
   /** Trailing icon, such as the arrow that says the link leaves the menu for another page. */
   iconRight?: ComponentProps<typeof MenuItem>['iconRight']
-}> = ({iconRight, text}) => {
+  /** Replaces the calendar, such as with an empty icon when a heading names the dimension. */
+  icon?: ComponentProps<typeof MenuItem>['icon']
+}> = ({icon, iconRight, text}) => {
   const {t} = useTranslation()
   const telemetry = useTelemetry()
 
@@ -32,7 +34,7 @@ export const ViewContentReleasesMenuItem: ComponentType<{
       as="a"
       href={href}
       onClick={onClick}
-      icon={CalendarIcon}
+      icon={icon ?? CalendarIcon}
       iconRight={iconRight}
       text={text ?? t('release.menu.view-releases')}
       data-testid="view-content-releases-menu-item"

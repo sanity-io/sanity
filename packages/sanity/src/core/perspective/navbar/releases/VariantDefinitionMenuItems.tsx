@@ -55,7 +55,11 @@ export function NewVariantDefinitionMenuItem(props: {onCreate: () => void}) {
  * @internal
  */
 export function ViewVariantDefinitionsMenuItem(
-  props: {text?: string; iconRight?: ComponentProps<typeof MenuItem>['iconRight']} = {},
+  props: {
+    text?: string
+    icon?: ComponentProps<typeof MenuItem>['icon']
+    iconRight?: ComponentProps<typeof MenuItem>['iconRight']
+  } = {},
 ) {
   const {t} = useTranslation()
   const {href, onClick} = useIntentLink({intent: VARIANTS_INTENT})
@@ -65,7 +69,7 @@ export function ViewVariantDefinitionsMenuItem(
       as="a"
       data-testid="view-variant-definitions-menu-item"
       href={href}
-      icon={<VariantMark size="row" />}
+      icon={props.icon ?? <VariantMark size="row" />}
       iconRight={props.iconRight}
       onClick={onClick}
       text={props.text ?? t('navbar.variant.menu.view-variant-definitions')}

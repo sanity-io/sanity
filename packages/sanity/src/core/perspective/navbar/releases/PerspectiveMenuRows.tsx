@@ -25,6 +25,17 @@ export function MenuMarkSlot(props: {children: ReactNode}): JSX.Element {
   )
 }
 
+/**
+ * An empty icon the size of the menu's icons. Links in the menu's groups take it in place of an
+ * icon, so their titles stay in the title column while the heading alone carries the dimension's
+ * icon.
+ *
+ * @internal
+ */
+export function BlankMenuIcon(): JSX.Element {
+  return <svg aria-hidden height="1em" viewBox="0 0 25 25" width="1em" />
+}
+
 export const MENU_ICON_STYLE = {
   marginInline: '-0.375rem',
   marginBlock: '-0.5rem',

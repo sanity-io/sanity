@@ -1,6 +1,7 @@
 import {ArrowTopRightIcon} from '@sanity/icons/ArrowTopRight'
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
+import {CircleIcon} from '@sanity/icons/Circle'
 import {SearchIcon} from '@sanity/icons/Search'
 // oxlint-disable-next-line no-restricted-imports -- the chevron trigger needs the hit-area style only @sanity/ui Button accepts
 import {Button, TextInput} from '@sanity/ui'
@@ -35,6 +36,7 @@ import {MenuSectionDivider} from '../MenuSectionDivider'
 import {usePerspectiveDetailLinkTrigger} from '../PerspectiveDetailLink'
 import {useStableMenuWidth} from '../useStableMenuWidth'
 import {
+  BlankMenuIcon,
   PerspectiveMenuGroupHeading,
   PerspectiveMenuSummaryRow,
   PerspectiveMenuViewHeader,
@@ -277,7 +279,13 @@ export function ReleasesMenu({
   // Each dimension keeps one mark on its row and on its full list's back row, so the two read as
   // one place: the variant mark, and the calendar the release links in the footer use
   const variantMark = <VariantMark size="row" />
-  const releaseMark = CalendarIcon
+  // A picked release shows its own type icon, as a picked variant shows its rhombus; with none
+  // picked, an empty ring says nothing is applied
+  const releaseMark = isReleaseDocument(selectedPerspective) ? (
+    <ReleaseAvatarIcon release={selectedPerspective} size="small" />
+  ) : (
+    CircleIcon
+  )
   // With variants, the first view shows Published and Drafts and puts the releases behind their
   // row; a search lists every match
   const listSection: 'all' | 'system' | 'releases' = !variantsEnabled
@@ -418,7 +426,11 @@ export function ReleasesMenu({
                         testId="perspective-menu-variant-row"
                         value={variantTitle ?? t('navbar.variant.default')}
                       />
-                      <ViewVariantDefinitionsMenuItem iconRight={ArrowTopRightIcon} />
+                      <ViewVariantDefinitionsMenuItem
+                        icon={BlankMenuIcon}
+                        iconRight={ArrowTopRightIcon}
+                        text={t('navbar.variant.menu.view-all-variant-definitions')}
+                      />
                       <NewVariantDefinitionMenuItem onCreate={handleCreateVariantDefinition} />
                     </VStack>
                   </Box>
@@ -433,18 +445,19 @@ export function ReleasesMenu({
                         />
                         <PerspectiveMenuSummaryRow
                           mark={releaseMark}
-                          markHidden={!selectedReleaseTitle}
                           onOpen={() => openView('release')}
                           testId="perspective-menu-release-row"
                           value={selectedReleaseTitle ?? t('release.navbar.no-release')}
                         />
                         <ViewContentReleasesMenuItem
+                          icon={BlankMenuIcon}
                           iconRight={ArrowTopRightIcon}
-                          text={t('release.menu.view-releases-short')}
+                          text={t('release.menu.view-all-releases')}
                         />
                         <ScheduledDraftsMenuItem
+                          icon={BlankMenuIcon}
                           iconRight={ArrowTopRightIcon}
-                          text={t('release.menu.view-scheduled-drafts-short')}
+                          text={t('release.menu.view-all-scheduled-drafts')}
                         />
                         <CreateReleaseMenuItem onCreateRelease={handleOpenBundleDialog} />
                       </VStack>
