@@ -447,7 +447,9 @@ test.describe('Variants editing', () => {
     await expect(getInventoryVersion(page, 'Draft', variant.title)).toHaveAttribute('data-current')
 
     await page.getByTestId('action-publish').click()
-    await expect(page.getByText('Version was published')).toBeVisible()
+    await expect(
+      page.getByRole('region', {name: 'Notifications'}).getByText('Version was published'),
+    ).toBeVisible()
 
     // The variant is published, and its draft is gone: the form shows the published variant, and
     // the inventory holds a placeholder for the draft the first edit will create
