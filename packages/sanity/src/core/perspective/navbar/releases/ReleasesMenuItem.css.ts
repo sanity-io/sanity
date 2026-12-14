@@ -2,11 +2,10 @@ import {css} from '#styled-system/css'
 
 /**
  * The visibility toggle inside a menu row: it paints the row, not its own button colours. The kit
- * button sets its `--card-*` variables for the hovered, pressed and selected states with up to five
- * pseudo-class selectors, so the six classes here (0,6,0) win in every state.
+ * button's states are a single class, so the doubled class here wins in every state.
  */
 export const toggleLayerButton = css({
-  '&&&&&&': {
+  '&&': {
     '--card-fg-color': 'inherit',
     '--card-icon-color': 'inherit',
     'backgroundColor': 'inherit',
