@@ -23,6 +23,7 @@ import {useTranslation} from '../../core/i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../core/i18n/localeNamespaces'
 import {Button} from '../controls/button/Button'
 import {renderIcon} from '../controls/internal/renderIcon'
+import {popupPortal} from '../layer/Portal.css'
 import {menuItem, menuItemEllipsis, menuItemText} from '../menu/MenuItem.css'
 import {PopupLayer, usePopoverParts} from '../menu/MenuPopover'
 import {selectableTone} from '../menu/selectableTone.css'
@@ -428,7 +429,7 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
     )
   } else if (content && !popoverParts.disabled) {
     results = (
-      <Combobox.Portal container={popoverParts.portalContainer}>
+      <Combobox.Portal className={popupPortal} container={popoverParts.portalContainer}>
         <PopupLayer zOffset={popoverParts.zOffset}>
           {(zIndex) => (
             <Combobox.Positioner

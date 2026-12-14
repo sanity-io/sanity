@@ -6,12 +6,13 @@ import {TrashIcon} from '@sanity/icons/Trash'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {expect, userEvent, waitFor, within} from 'storybook/test'
 
+import {Button} from '../../controls/button/Button'
+import {withKitScheme} from '../../theme/__tests__/KitStory'
 import {Menu, type MenuProps} from '../Menu'
 import {MenuButton} from '../MenuButton'
 import {MenuDivider} from '../MenuDivider'
 import {MenuGroup} from '../MenuGroup'
 import {MenuItem} from '../MenuItem'
-import {StoryButton, withScheme} from './storyHelpers'
 
 function ActionsMenu(props: MenuProps) {
   return (
@@ -45,7 +46,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const InPlace: Story = {
-  decorators: [withScheme('light')],
+  decorators: [withKitScheme('light')],
   render: () => (
     <div style={{width: 260}}>
       <ActionsMenu />
@@ -54,14 +55,14 @@ export const InPlace: Story = {
 }
 
 export const InPlaceDark: Story = {
-  decorators: [withScheme('dark')],
+  decorators: [withKitScheme('dark')],
   render: InPlace.render,
 }
 
 function Trigger() {
   return (
     <MenuButton
-      button={<StoryButton>Document actions</StoryButton>}
+      button={<Button mode="ghost" text="Document actions" />}
       id="document-actions"
       menu={<ActionsMenu />}
       popover={{placement: 'bottom-start'}}
@@ -76,19 +77,19 @@ async function openMenu(canvasElement: HTMLElement) {
 }
 
 export const Open: Story = {
-  decorators: [withScheme('light')],
+  decorators: [withKitScheme('light')],
   render: () => <Trigger />,
   play: async ({canvasElement}) => openMenu(canvasElement),
 }
 
 export const OpenDark: Story = {
-  decorators: [withScheme('dark')],
+  decorators: [withKitScheme('dark')],
   render: () => <Trigger />,
   play: async ({canvasElement}) => openMenu(canvasElement),
 }
 
 export const OpenWithSubmenu: Story = {
-  decorators: [withScheme('light')],
+  decorators: [withKitScheme('light')],
   render: () => <Trigger />,
   play: async ({canvasElement}) => {
     await openMenu(canvasElement)
@@ -102,16 +103,16 @@ export const OpenWithSubmenu: Story = {
 }
 
 export const OpenWithSubmenuDark: Story = {
-  decorators: [withScheme('dark')],
+  decorators: [withKitScheme('dark')],
   render: OpenWithSubmenu.render,
   play: OpenWithSubmenu.play,
 }
 
 export const IconButtonTrigger: Story = {
-  decorators: [withScheme('light')],
+  decorators: [withKitScheme('light')],
   render: () => (
     <MenuButton
-      button={<StoryButton aria-label="More">More</StoryButton>}
+      button={<Button aria-label="More" mode="ghost" text="More" />}
       id="more"
       menu={
         <Menu>

@@ -6,6 +6,7 @@ import {useBoundaryElement} from '../layer/BoundaryElementProvider'
 import {LAYER_Z_OFFSET} from '../layer/constants'
 import {LayerProvider} from '../layer/LayerProvider'
 import {usePortal} from '../layer/Portal'
+import {popupPortal} from '../layer/Portal.css'
 import {useLayer} from '../layer/useLayer'
 import {menuPopup, menuPositioner} from './MenuPopover.css'
 import {surfaceTone} from './surfaceTone.css'
@@ -193,7 +194,7 @@ export function MenuPopover(props: {
 
   return (
     <BasePopover.Root open={open} modal={false} onOpenChange={keepOpenState}>
-      <BasePopover.Portal container={parts.portalContainer}>
+      <BasePopover.Portal className={popupPortal} container={parts.portalContainer}>
         <PopupLayer zOffset={parts.zOffset}>
           {(zIndex) => (
             <BasePopover.Positioner

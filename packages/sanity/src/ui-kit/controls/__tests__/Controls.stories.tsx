@@ -3,6 +3,7 @@ import {SearchIcon} from '@sanity/icons/Search'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {type ReactNode} from 'react'
 
+import {KitSchemes} from '../../theme/__tests__/KitStory'
 import {
   Button,
   type ButtonMode,
@@ -16,27 +17,17 @@ import {
   TextArea,
   TextInput,
 } from '../index'
-import {field, heading, row, rowLabel, scheme, schemes, section} from './Controls.stories.css'
+import {field, heading, row, rowLabel, scheme, section} from './Controls.stories.css'
 
 const MODES: ButtonMode[] = ['default', 'ghost', 'bleed']
 const TONES: ButtonTone[] = ['default', 'primary', 'positive', 'caution', 'critical', 'suggest']
 
-/** Renders its children on the canvas of the light and of the dark color scheme */
+/** Renders its children under a `KitProvider` of the light and of the dark color scheme */
 function BothSchemes(props: {children: ReactNode}) {
   return (
-    <div className={schemes}>
-      {(['light', 'dark'] as const).map((name) => (
-        <div
-          key={name}
-          className={scheme}
-          data-scheme={name}
-          data-testid={`scheme-${name}`}
-          style={{colorScheme: name}}
-        >
-          {props.children}
-        </div>
-      ))}
-    </div>
+    <KitSchemes>
+      <div className={scheme}>{props.children}</div>
+    </KitSchemes>
   )
 }
 

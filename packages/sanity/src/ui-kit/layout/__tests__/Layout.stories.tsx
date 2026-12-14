@@ -1,5 +1,3 @@
-import '@repo/eval-sanity-theme/css/fonts.css'
-
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {type ReactNode} from 'react'
 
@@ -12,12 +10,11 @@ import {
   Grid,
   HStack,
   Inline,
-  KitProvider,
-  type KitScheme,
   type KitTone,
   Stack,
   VStack,
 } from '../../index'
+import {KitSchemes} from '../../theme/__tests__/KitStory'
 import {caption, cell, label} from './Layout.stories.css'
 
 const TONES: KitTone[] = [
@@ -30,7 +27,6 @@ const TONES: KitTone[] = [
   'caution',
   'critical',
 ]
-const SCHEMES: KitScheme[] = ['light', 'dark']
 
 /**
  * The layout primitives of the Studio UI kit (arm 3, Panda CSS on Base UI) and the `Card`, which
@@ -50,26 +46,11 @@ function Cell({children}: {children?: ReactNode}) {
   return <div className={cell}>{children}</div>
 }
 
-/** One scheme of a story: a Card that paints the surface the scheme gives its children */
-function Scheme({scheme, children}: {scheme: KitScheme; children: ReactNode}) {
-  return (
-    <KitProvider scheme={scheme}>
-      <Card data-testid={`scheme-${scheme}`} flex={1} padding={4}>
-        <Stack gap={5}>{children}</Stack>
-      </Card>
-    </KitProvider>
-  )
-}
-
 function BothSchemes({children}: {children: ReactNode}) {
   return (
-    <Flex>
-      {SCHEMES.map((scheme) => (
-        <Scheme key={scheme} scheme={scheme}>
-          {children}
-        </Scheme>
-      ))}
-    </Flex>
+    <KitSchemes>
+      <Stack gap={5}>{children}</Stack>
+    </KitSchemes>
   )
 }
 

@@ -1,27 +1,13 @@
 import {css} from '#styled-system/css'
 
-/**
- * The canvas of a color scheme in the controls stories. Sets the root `--card-*` variables the
- * kit's `KitProvider` sets in the studio, from the default surface of the theme.
- */
+/** The column of a story on its surface: the surface itself comes from `KitProvider` and `Card` */
 export const scheme = css({
-  '--card-bg-color': '{colors.surface.default.bg}',
-  '--card-border-color': '{colors.surface.default.border}',
-  '--card-fg-color': '{colors.surface.default.fg}',
-  '--card-icon-color': '{colors.surface.default.icon}',
-  '--card-muted-fg-color': '{colors.surface.default.muted-fg}',
-  'backgroundColor': '{colors.surface.default.bg}',
-  'color': '{colors.surface.default.fg}',
-  'display': 'flex',
-  'flex': 1,
-  'flexDirection': 'column',
-  'fontFamily': '{fonts.sans}',
-  'gap': '{spacing.5}',
-  'minWidth': 0,
-  'padding': '{spacing.5}',
+  display: 'flex',
+  flex: 1,
+  flexDirection: 'column',
+  gap: '{spacing.5}',
+  minWidth: 0,
 })
-
-export const schemes = css({display: 'flex', flexWrap: 'wrap'})
 
 export const section = css({display: 'flex', flexDirection: 'column', gap: '{spacing.3}'})
 

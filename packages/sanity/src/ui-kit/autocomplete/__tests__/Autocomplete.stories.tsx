@@ -2,7 +2,7 @@ import {SearchIcon} from '@sanity/icons/Search'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {expect, userEvent, waitFor, within} from 'storybook/test'
 
-import {withScheme} from '../../menu/__tests__/storyHelpers'
+import {withKitScheme} from '../../theme/__tests__/KitStory'
 import {Autocomplete} from '../Autocomplete'
 
 const OPTIONS = [
@@ -39,27 +39,27 @@ async function type(canvasElement: HTMLElement, text: string) {
   await waitFor(() => expect(within(document.body).getByRole('listbox')).toBeInTheDocument())
 }
 
-export const Closed: Story = {decorators: [withScheme('light')]}
+export const Closed: Story = {decorators: [withKitScheme('light')]}
 
-export const ClosedDark: Story = {decorators: [withScheme('dark')]}
+export const ClosedDark: Story = {decorators: [withKitScheme('dark')]}
 
 export const WithValue: Story = {
-  decorators: [withScheme('light')],
+  decorators: [withKitScheme('light')],
   args: {value: 'cherry', openButton: true},
 }
 
 export const Open: Story = {
-  decorators: [withScheme('light')],
+  decorators: [withKitScheme('light')],
   play: async ({canvasElement}) => type(canvasElement, 'a'),
 }
 
 export const OpenDark: Story = {
-  decorators: [withScheme('dark')],
+  decorators: [withKitScheme('dark')],
   play: async ({canvasElement}) => type(canvasElement, 'a'),
 }
 
 export const OpenWithHighlight: Story = {
-  decorators: [withScheme('light')],
+  decorators: [withKitScheme('light')],
   play: async ({canvasElement}) => {
     await type(canvasElement, 'b')
     await userEvent.keyboard('{ArrowDown}')
@@ -67,16 +67,16 @@ export const OpenWithHighlight: Story = {
 }
 
 export const Loading: Story = {
-  decorators: [withScheme('light')],
+  decorators: [withKitScheme('light')],
   args: {loading: true},
 }
 
 export const Invalid: Story = {
-  decorators: [withScheme('light')],
+  decorators: [withKitScheme('light')],
   args: {customValidity: 'Not a fruit', value: 'apple'},
 }
 
 export const Disabled: Story = {
-  decorators: [withScheme('dark')],
+  decorators: [withKitScheme('dark')],
   args: {disabled: true, value: 'apple'},
 }

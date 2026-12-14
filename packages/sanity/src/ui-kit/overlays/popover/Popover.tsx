@@ -14,6 +14,7 @@ import {LAYER_Z_OFFSET} from '../../layer/constants'
 import {type LayerProps} from '../../layer/Layer'
 import {LayerProvider} from '../../layer/LayerProvider'
 import {usePortalContainer} from '../../layer/Portal'
+import {popupPortal} from '../../layer/Portal.css'
 import {useLayer} from '../../layer/useLayer'
 import {overflowDefs, paddingDefs, shapeDefs, sizeDefs, resolveProps} from '../../props'
 import {containerWidthToPx} from '../containerSizes'
@@ -223,7 +224,7 @@ export function Popover(
         details.allowPropagation()
       }}
     >
-      <PopoverPrimitive.Portal container={container ?? undefined}>
+      <PopoverPrimitive.Portal className={popupPortal} container={container ?? undefined}>
         <LayerProvider zOffset={zOffset}>
           {modal ? <ModalOverlay /> : null}
           <PopoverLayer
