@@ -1,9 +1,7 @@
-/* oxlint-disable no-restricted-imports */
 import {
   TooltipDelayGroupProvider as UITooltipDelayGroupProvider,
   type TooltipDelayGroupProviderProps as UITooltipDelayGroupProviderProps,
-} from '@sanity/ui/tooltip'
-
+} from '../../ui-kit'
 import {TOOLTIP_DELAY_PROPS} from '../tooltip/constants'
 
 /** @internal */

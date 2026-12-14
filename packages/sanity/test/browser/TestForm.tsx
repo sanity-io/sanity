@@ -5,7 +5,6 @@ import {
   type ValidationContext,
   type ValidationMarker,
 } from '@sanity/types'
-import {BoundaryElementProvider} from '@sanity/ui'
 import {useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState} from 'react'
 import {
   type DocumentFieldAction,
@@ -16,8 +15,6 @@ import {
   useWorkspace,
   type Workspace,
 } from 'sanity'
-import {css, styled} from 'styled-components'
-import {Box} from 'ui5'
 
 import {ScrollContainer} from '../../src/core/components/scroll/scrollContainer'
 import {VirtualizerScrollInstanceProvider} from '../../src/core/form/inputs/arrays/ArrayOfObjectsInput/List/VirtualizerScrollInstanceProvider'
@@ -33,6 +30,7 @@ import {useGlobalCopyPasteElementHandler} from '../../src/core/hooks/useGlobalCo
 import {useCopyPaste} from '../../src/core/studio/copyPaste/CopyPasteProvider'
 import {EMPTY_ARRAY} from '../../src/core/util/empty'
 import {validateDocument} from '../../src/core/validation'
+import {BoundaryElementProvider, Box} from '../../src/ui-kit'
 import {createMockSanityClient} from './createMockSanityClient'
 import {setValidationPending} from './validationPending'
 
@@ -56,19 +54,14 @@ interface TestFormProps {
   readOnly?: boolean
 }
 
-const Scroller = styled(ScrollContainer)<{$disabled: boolean}>(({$disabled}) => {
-  if ($disabled) {
-    return {height: '100%'}
-  }
-
-  return css`
-    height: 100%;
-    overflow: auto;
-    position: relative;
-    scroll-behavior: smooth;
-    outline: none;
-  `
-})
+// Not a `.css.ts` rule: the Panda project only scans `src/`
+const SCROLLER_STYLE = {
+  height: '100%',
+  overflow: 'auto',
+  position: 'relative',
+  scrollBehavior: 'smooth',
+  outline: 'none',
+} as const
 
 export function TestForm(props: TestFormProps) {
   const {
@@ -366,15 +359,15 @@ export function TestForm(props: TestFormProps) {
           containerElement={formContainerElement}
         >
           <PresenceProvider presence={presenceFromProps}>
-            <Scroller
-              $disabled={false}
+            <ScrollContainer
               data-testid="document-panel-scroller"
               ref={setDocumentScrollElement}
+              style={SCROLLER_STYLE}
             >
               <Box ref={formContainerElement}>
                 <FormBuilder {...formBuilderProps} />
               </Box>
-            </Scroller>
+            </ScrollContainer>
           </PresenceProvider>
         </VirtualizerScrollInstanceProvider>
       </BoundaryElementProvider>

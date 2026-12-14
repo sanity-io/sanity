@@ -1,7 +1,6 @@
-import {Card, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text} from 'ui5'
 
+import {Card, Stack, Text} from '../../../ui-kit'
 import {ErrorBoundary} from '../ErrorBoundary'
 
 function ThrowingField(): never {

@@ -1,10 +1,9 @@
 import {ClockIcon} from '@sanity/icons/Clock'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Badge, Card} from '@sanity/ui'
 import {useCallback, useEffect, useState} from 'react'
-import {Text, Flex} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
+import {Badge, Card, Flex, Text} from '../../../ui-kit'
 import {isDev} from '../../environment'
 import {useConditionalToast} from '../../hooks/useConditionalToast'
 import {useDateTimeFormat} from '../../hooks/useDateTimeFormat'

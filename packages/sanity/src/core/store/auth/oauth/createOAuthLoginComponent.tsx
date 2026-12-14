@@ -1,10 +1,9 @@
-import {Card, Stack, Text} from '@sanity/ui'
 import {useCallback, useEffect, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {type Observable, of} from 'rxjs'
-import {Heading} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {Card, Heading, Stack, Text} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type LoginComponentProps} from '../types'
 
@@ -78,10 +77,12 @@ export function createOAuthLoginComponent({
         {startError && (
           <Card data-testid="oauth-login-error" padding={3} radius={2} tone="critical">
             <Stack gap={2}>
-              <Text size={1} weight="medium">
+              <Text as="div" trim size={1} weight="medium">
                 {t('login.oauth.sign-in-failed')}
               </Text>
-              <Text size={1}>{startError.message}</Text>
+              <Text as="div" trim size={1}>
+                {startError.message}
+              </Text>
             </Stack>
           </Card>
         )}
@@ -89,21 +90,23 @@ export function createOAuthLoginComponent({
           <Card data-testid="oauth-login-error" padding={3} radius={2} tone="critical">
             <Stack gap={3}>
               <Stack gap={2}>
-                <Text size={1} weight="medium">
+                <Text as="div" trim size={1} weight="medium">
                   {t('login.oauth.authorization-failed')}
                 </Text>
                 {callbackError.error === 'invalid_target' ? (
                   // In place of the server's description, which on purpose does not say why it
                   // refused the project, and calls the project a "resource".
-                  <Text data-testid="oauth-login-error-hint" size={1}>
+                  <Text as="div" trim data-testid="oauth-login-error-hint" size={1}>
                     {t('login.oauth.invalid-target-hint')}
                   </Text>
                 ) : (
-                  <Text size={1}>{callbackError.description ?? callbackError.error}</Text>
+                  <Text as="div" trim size={1}>
+                    {callbackError.description ?? callbackError.error}
+                  </Text>
                 )}
               </Stack>
               {(callbackError.description || callbackError.error === 'invalid_target') && (
-                <Text muted size={0}>
+                <Text as="div" trim muted size={0}>
                   {t('login.oauth.error-code', {code: callbackError.error})}
                 </Text>
               )}

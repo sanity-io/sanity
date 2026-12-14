@@ -1,12 +1,13 @@
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
+import {LayerProvider as LegacyLayerProvider, ThemeProvider} from '@sanity/ui'
 import {buildTheme} from '@sanity/ui/theme'
-import {ToastProvider} from '@sanity/ui/toast'
+import {ToastProvider as LegacyToastProvider} from '@sanity/ui/toast'
 import noop from 'lodash-es/noop.js'
 import {expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../test/browser/testHelpers'
+import {KitProvider, LayerProvider, ToastProvider} from '../../../../ui-kit'
 import {FallbackErrorScreen} from '../FallbackErrorScreen'
 
 const theme = buildTheme()
@@ -25,14 +26,21 @@ function fixtureError(message: string, extra?: Record<string, unknown>): Error {
 // Storybook/Chromatic build is a production build and never shows them.
 function FallbackErrorScreenHarness({error}: {error: Error}) {
   return (
+    // `ErrorActions` still renders `@sanity/ui` v4 components, which read the v4 theme
     <ThemeProvider theme={theme}>
-      <ToastProvider>
-        <LayerProvider>
-          <div style={{height: 900}}>
-            <FallbackErrorScreen error={error} eventId="evt_fixture_01" onReset={noop} />
-          </div>
-        </LayerProvider>
-      </ToastProvider>
+      <KitProvider>
+        <LegacyToastProvider>
+          <ToastProvider>
+            <LegacyLayerProvider>
+              <LayerProvider>
+                <div style={{height: 900}}>
+                  <FallbackErrorScreen error={error} eventId="evt_fixture_01" onReset={noop} />
+                </div>
+              </LayerProvider>
+            </LegacyLayerProvider>
+          </ToastProvider>
+        </LegacyToastProvider>
+      </KitProvider>
     </ThemeProvider>
   )
 }

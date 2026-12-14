@@ -1,6 +1,6 @@
-/* oxlint-disable no-restricted-imports */
-import {Menu as UIMenu} from '@sanity/ui/menu'
 import {type ComponentProps, type RefAttributes} from 'react'
+
+import {Menu as UIMenu} from '../../ui-kit'
 
 /** @internal */
 export type MenuProps = ComponentProps<typeof UIMenu> & RefAttributes<HTMLDivElement>

@@ -1,8 +1,8 @@
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {expect, waitFor, within} from 'storybook/test'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
+import {Text, VStack} from '../../../ui-kit'
 import {Dialog} from '../Dialog'
 
 /**

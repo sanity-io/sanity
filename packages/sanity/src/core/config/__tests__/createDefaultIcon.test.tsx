@@ -1,14 +1,11 @@
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import {describe, expect, it} from 'vitest'
 
+import {KitProvider} from '../../../ui-kit'
 import {createDefaultIcon} from '../createDefaultIcon'
 
 function renderIcon(title: string, subtitle = '') {
-  return render(
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    <ThemeProvider theme={studioTheme}>{createDefaultIcon(title, subtitle)}</ThemeProvider>,
-  )
+  return render(<KitProvider>{createDefaultIcon(title, subtitle)}</KitProvider>)
 }
 
 describe('createDefaultIcon', () => {

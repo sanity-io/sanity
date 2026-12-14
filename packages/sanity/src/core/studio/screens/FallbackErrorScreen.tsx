@@ -1,7 +1,5 @@
 /* oxlint-disable i18next/no-literal-string */
-import {Card} from '@sanity/ui'
-import {Heading, Code, Text, Container, VStack, Flex} from 'ui5'
-
+import {Card, Code, Container, Flex, Heading, Text, VStack} from '../../../ui-kit'
 import {ErrorActions} from '../../components/errorActions/ErrorActions'
 import {isDev, isProd} from '../../environment'
 import {isClientRequestError} from '../requestErrors/classify'

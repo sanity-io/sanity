@@ -1,7 +1,6 @@
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, Flex, Icon, VStack} from 'ui5'
 
+import {Card, Flex, Icon, Text, VStack} from '../../../ui-kit'
 import {ProgressIcon} from '../ProgressIcon'
 
 /**

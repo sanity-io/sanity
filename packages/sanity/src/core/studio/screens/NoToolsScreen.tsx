@@ -1,7 +1,7 @@
 /* oxlint-disable i18next/no-literal-string */
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
-import {Text, Container, Flex, Box, Icon, Link} from 'ui5'
+
+import {Box, Card, Container, Flex, Icon, Link, Text} from '../../../ui-kit'
 
 export function NoToolsScreen() {
   return (

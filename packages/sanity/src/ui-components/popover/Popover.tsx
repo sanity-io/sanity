@@ -1,6 +1,6 @@
-/* oxlint-disable no-restricted-imports */
-import {Popover as UIPopover, type PopoverProps as UIPopoverProps} from '@sanity/ui/popover'
 import {type HTMLProps, type RefAttributes} from 'react'
+
+import {Popover as UIPopover, type PopoverProps as UIPopoverProps} from '../../ui-kit'
 
 /** @internal */
 export type PopoverProps = UIPopoverProps

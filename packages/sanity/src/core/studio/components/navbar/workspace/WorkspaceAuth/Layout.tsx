@@ -1,8 +1,17 @@
 import {SanityLogo} from '@sanity/logos'
-import {Card, usePrefersDark} from '@sanity/ui'
 import {Fragment, type ReactNode} from 'react'
-import {Heading, Text, Box, Flex, VStack, Icon, Link} from 'ui5'
 
+import {
+  Box,
+  Card,
+  Flex,
+  Heading,
+  Icon,
+  Link,
+  Text,
+  usePrefersDark,
+  VStack,
+} from '../../../../../../ui-kit'
 import {footerLink} from './Layout.css'
 
 const LINKS = [

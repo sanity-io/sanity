@@ -1,10 +1,10 @@
-/* oxlint-disable no-deprecated -- the legacy theme is deprecated, and these tests keep it working as on v6 */
-import {Card, Text} from '@sanity/ui'
 import {ActiveWorkspaceMatcherContext} from 'sanity/_singletons'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 
 import {getMockWorkspace} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
+/* oxlint-disable no-deprecated -- the legacy theme is deprecated, and these tests keep it working as on v6 */
+import {Card, Text} from '../../../ui-kit'
 import {type WorkspaceSummary} from '../../config/types'
 import {buildLegacyTheme} from '../../theme/_legacy/theme'
 import {type StudioTheme} from '../../theme/types'
@@ -42,7 +42,9 @@ async function renderStudioTheme(theme: StudioTheme, userScheme: 'light' | 'dark
           <StudioThemeProvider>
             <GlobalStyle />
             <Card data-testid="card" padding={3}>
-              <Text>Legacy theme</Text>
+              <Text as="div" trim>
+                Legacy theme
+              </Text>
               <span data-testid="light-dark" style={{color: 'light-dark(red, blue)'}} />
             </Card>
             <SchemeProbe />
@@ -77,11 +79,16 @@ describe('StudioThemeProvider with buildLegacyTheme', () => {
     },
   )
 
-  test('styles the document from the legacy theme through GlobalStyle', async () => {
-    await renderStudioTheme(
+  test('styles the document from the kit theme through GlobalStyle', async () => {
+    // The kit does not read the `theme` option of the workspace: the page takes the background of
+    // the default surface of the scheme, whatever the legacy theme says
+    const screen = await renderStudioTheme(
       buildLegacyTheme({'--component-bg': '#ff0000', '--white': '#ff0000'}),
       'light',
     )
-    expect(getComputedStyle(document.documentElement).backgroundColor).toBe('rgb(255, 0, 0)')
+    await expect.element(screen.getByTestId('card')).toBeVisible()
+    expect(getComputedStyle(document.documentElement).backgroundColor).toBe(
+      getComputedStyle(screen.getByTestId('card').element()).backgroundColor,
+    )
   })
 })

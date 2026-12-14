@@ -1,7 +1,6 @@
-import {Card, Text} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {VStack} from 'ui5'
 
+import {Card, Text, VStack} from '../../../../../ui-kit'
 import ToastDescription from '../ToastDescription'
 
 /**
@@ -23,7 +22,7 @@ export const States: Story = {
     <Card padding={4} style={{maxWidth: 420}}>
       <VStack gap={5}>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium">
+          <Text as="div" trim muted size={1} weight="medium">
             title and body
           </Text>
           <Card border padding={3} radius={3}>
@@ -34,7 +33,7 @@ export const States: Story = {
           </Card>
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium">
+          <Text as="div" trim muted size={1} weight="medium">
             title only
           </Text>
           <Card border padding={3} radius={3}>

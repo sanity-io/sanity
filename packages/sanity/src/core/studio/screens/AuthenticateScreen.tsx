@@ -1,6 +1,4 @@
-import {Card} from '@sanity/ui'
-import {Flex} from 'ui5'
-
+import {Card, Flex} from '../../../ui-kit'
 import {WorkspaceAuth} from '../components/navbar/workspace/WorkspaceAuth/WorkspaceAuth'
 import {LoggedOutToast} from './LoggedOutToast'
 

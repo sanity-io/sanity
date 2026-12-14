@@ -1,6 +1,6 @@
-/* oxlint-disable no-restricted-imports */
-import {Tab as UITab, type TabProps as UITabProps} from '@sanity/ui'
 import {type HTMLProps, type RefAttributes} from 'react'
+
+import {Tab as UITab, type TabProps as UITabProps} from '../../ui-kit'
 
 /**
  * @internal

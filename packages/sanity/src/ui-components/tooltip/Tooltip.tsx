@@ -1,14 +1,14 @@
-import {type HotkeysProps} from '@sanity/ui'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Tooltip as UITooltip,
-  // oxlint-disable-next-line no-restricted-imports
-  type TooltipProps as UITooltipProps,
-} from '@sanity/ui/tooltip'
 import {type RefAttributes} from 'react'
-import {Text, Flex, Box} from 'ui5'
 
 import {Hotkeys} from '../../core/components/Hotkeys'
+import {
+  Box,
+  Flex,
+  type HotkeysProps,
+  Text,
+  Tooltip as UITooltip,
+  type TooltipProps as UITooltipProps,
+} from '../../ui-kit'
 import {TOOLTIP_DELAY_PROPS} from './constants'
 
 /** @internal */

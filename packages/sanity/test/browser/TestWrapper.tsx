@@ -1,8 +1,11 @@
 import {type SanityClient} from '@sanity/client'
 import {ResourceProvider} from '@sanity/sdk-react'
-import {Card, LayerProvider, ThemeProvider} from '@sanity/ui'
+import {
+  LayerProvider as LegacyLayerProvider,
+  ThemeProvider as LegacyThemeProvider,
+} from '@sanity/ui'
 import {buildTheme, type RootTheme} from '@sanity/ui/theme'
-import {ToastProvider} from '@sanity/ui/toast'
+import {ToastProvider as LegacyToastProvider} from '@sanity/ui/toast'
 import {clsx} from 'clsx'
 import memoize from 'lodash-es/memoize.js'
 import noop from 'lodash-es/noop.js'
@@ -32,6 +35,7 @@ import {PaneContent} from '../../src/structure/components/pane/PaneContent'
 import {PaneLayout} from '../../src/structure/components/pane/PaneLayout'
 import {structureUsEnglishLocaleBundle} from '../../src/structure/i18n'
 import {changeConnectorRoot} from '../../src/structure/panes/document/document-layout/DocumentLayout.css'
+import {Card, KitProvider, LayerProvider, ToastProvider} from '../../src/ui-kit'
 import {createMockSanityClient} from '../../test/mocks/mockSanityClient'
 import {getMockWorkspace} from '../../test/testUtils/getMockWorkspaceFromConfig'
 
@@ -141,50 +145,56 @@ const TestWrapperContents = (
 
   return (
     <RouterProvider router={router} state={{}} onNavigate={noop}>
-      <ThemeProvider theme={studioThemeConfig}>
-        <ToastProvider>
-          <LayerProvider>
-            <WorkspaceProvider workspace={mockWorkspace}>
-              {/* The App SDK instance WorkspaceLoader mounts for the Studio's primary workspace */}
-              <ResourceProvider
-                projectId={mockWorkspace.projectId}
-                dataset={mockWorkspace.dataset}
-                requestTagPrefix="studio"
-                fallback={null}
-              >
-                <ResourceCacheProvider>
-                  <AssetLimitUpsellProvider>
-                    <CopyPasteProvider>
-                      <ColorSchemeProvider>
-                        <UserColorManagerProvider>
-                          <StyledChangeConnectorRoot
-                            isReviewChangesOpen={false}
-                            onOpenReviewChanges={noop}
-                            onSetFocus={noop}
-                          >
-                            <PerspectiveProvider
-                              selectedPerspectiveName={undefined}
-                              excludedPerspectives={EMPTY_ARRAY}
-                            >
-                              <PaneLayout height="fill">
-                                <Pane id="test-pane">
-                                  <PaneContent>
-                                    <Card padding={3}>{children}</Card>
-                                  </PaneContent>
-                                </Pane>
-                              </PaneLayout>
-                            </PerspectiveProvider>
-                          </StyledChangeConnectorRoot>
-                        </UserColorManagerProvider>
-                      </ColorSchemeProvider>
-                    </CopyPasteProvider>
-                  </AssetLimitUpsellProvider>
-                </ResourceCacheProvider>
-              </ResourceProvider>
-            </WorkspaceProvider>
-          </LayerProvider>
-        </ToastProvider>
-      </ThemeProvider>
+      <LegacyThemeProvider theme={studioThemeConfig}>
+        <KitProvider>
+          <LegacyToastProvider>
+            <ToastProvider>
+              <LegacyLayerProvider>
+                <LayerProvider>
+                  <WorkspaceProvider workspace={mockWorkspace}>
+                    {/* The App SDK instance WorkspaceLoader mounts for the Studio's primary workspace */}
+                    <ResourceProvider
+                      projectId={mockWorkspace.projectId}
+                      dataset={mockWorkspace.dataset}
+                      requestTagPrefix="studio"
+                      fallback={null}
+                    >
+                      <ResourceCacheProvider>
+                        <AssetLimitUpsellProvider>
+                          <CopyPasteProvider>
+                            <ColorSchemeProvider>
+                              <UserColorManagerProvider>
+                                <StyledChangeConnectorRoot
+                                  isReviewChangesOpen={false}
+                                  onOpenReviewChanges={noop}
+                                  onSetFocus={noop}
+                                >
+                                  <PerspectiveProvider
+                                    selectedPerspectiveName={undefined}
+                                    excludedPerspectives={EMPTY_ARRAY}
+                                  >
+                                    <PaneLayout height="fill">
+                                      <Pane id="test-pane">
+                                        <PaneContent>
+                                          <Card padding={3}>{children}</Card>
+                                        </PaneContent>
+                                      </Pane>
+                                    </PaneLayout>
+                                  </PerspectiveProvider>
+                                </StyledChangeConnectorRoot>
+                              </UserColorManagerProvider>
+                            </ColorSchemeProvider>
+                          </CopyPasteProvider>
+                        </AssetLimitUpsellProvider>
+                      </ResourceCacheProvider>
+                    </ResourceProvider>
+                  </WorkspaceProvider>
+                </LayerProvider>
+              </LegacyLayerProvider>
+            </ToastProvider>
+          </LegacyToastProvider>
+        </KitProvider>
+      </LegacyThemeProvider>
     </RouterProvider>
   )
 }

@@ -1,6 +1,6 @@
-import {Badge, Card, type CardTone} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, Grid, VStack} from 'ui5'
+
+import {Badge, Card, type CardTone, Grid, Text, VStack} from '../../ui-kit'
 
 const TONES: CardTone[] = [
   'default',

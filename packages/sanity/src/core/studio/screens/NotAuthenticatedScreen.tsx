@@ -1,11 +1,10 @@
 import {getProviderTitle} from '@sanity/access-ui'
-/* oxlint-disable i18next/no-literal-string */
-import {Card} from '@sanity/ui'
 import {useCallback} from 'react'
 import {useObservable} from 'react-rx'
-import {Text, VStack} from 'ui5'
 
 import {Dialog} from '../../../ui-components/dialog/Dialog'
+/* oxlint-disable i18next/no-literal-string */
+import {Card, Text, VStack} from '../../../ui-kit'
 import {useActiveWorkspace} from '../activeWorkspaceMatcher/useActiveWorkspace'
 
 export function NotAuthenticatedScreen() {
