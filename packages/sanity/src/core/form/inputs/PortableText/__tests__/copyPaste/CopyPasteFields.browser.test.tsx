@@ -158,6 +158,13 @@ async function activateFieldActionFromKeyboard(
   await expect.element($trigger).toHaveFocus()
   await userEvent.keyboard('{Enter}')
 
+  // A menu moves the focus to its first item in the frames after it opens (`useMenuController`, as
+  // in v4). Focusing an item before that is done loses the focus to the first item, so Enter would
+  // run "Copy field" again instead of the item asked for
+  await expect
+    .poll(() => window.document.activeElement?.getAttribute('role'), {timeout: 5000})
+    .toBe('menuitem')
+
   const visibleFieldActionItem = (name: 'Copy field' | 'Paste field') =>
     Array.from(window.document.querySelectorAll('[role="menuitem"]')).find(
       (el): el is HTMLElement =>
