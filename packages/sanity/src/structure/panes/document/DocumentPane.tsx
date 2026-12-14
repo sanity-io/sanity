@@ -34,10 +34,6 @@ type DocumentPaneOptions = DocumentPaneNode['options']
  * @internal
  */
 export const DocumentPane = memo(function DocumentPane(props: DocumentPaneProviderProps) {
-  return <DocumentPaneInner {...props} />
-})
-
-function DocumentPaneInner(props: DocumentPaneProviderProps) {
   const {pane, paneKey} = props
   const {resolveNewDocumentOptions} = useWorkspace().document
   const {selectedPerspectiveName, selectedVariantNames} = usePerspective()
@@ -193,7 +189,7 @@ function DocumentPaneInner(props: DocumentPaneProviderProps) {
       </ReferenceInputOptionsProvider>
     </DocumentPaneProviderWrapper>
   )
-}
+})
 
 function mergeDocumentType(
   props: DocumentPaneProviderProps,
