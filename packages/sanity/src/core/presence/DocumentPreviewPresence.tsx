@@ -1,7 +1,7 @@
-import {AvatarStack} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
+import {AvatarGroup, AvatarGroupOverflow} from '@astryxdesign/core/AvatarGroup'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
-import {css, styled} from 'styled-components'
 
 import {Tooltip, type TooltipProps} from '../../ui-components/tooltip/Tooltip'
 import {UserAvatar} from '../components/userAvatar/UserAvatar'
@@ -39,13 +39,14 @@ const VARIANTS_PRESENCE_MENU_POPOVER_PROPS: TooltipProps = {
   portal: true,
 }
 
-const AvatarStackBox = styled.div((props) => {
-  const {space} = getTheme_v2(props.theme)
-
-  return css`
-    margin: ${0 - space[1]}px;
-  `
+const styles = stylex.create({
+  avatarStackBox: {
+    margin: `calc(${primitives['--sanity-space-1']} * -1)`,
+  },
 })
+
+/** Past this many avatars the stack shows the last avatar and a counter of the others. */
+const MAX_AVATARS = 2
 
 /**
  * @hidden
@@ -95,17 +96,22 @@ export function DocumentPreviewPresence(props: DocumentPreviewPresenceProps) {
     return undefined
   }, [releases, t, uniquePresence])
 
+  const visiblePresence =
+    uniquePresence.length > MAX_AVATARS ? uniquePresence.slice(-1) : uniquePresence
+  const hiddenCount = uniquePresence.length - visiblePresence.length
+
   const avatars = (
-    <AvatarStackBox>
-      <AvatarStack maxLength={2} aria-label={tooltipContent} size={0}>
-        {uniquePresence.map((item) => (
+    <div {...stylex.props(styles.avatarStackBox)} aria-label={tooltipContent}>
+      <AvatarGroup size={20}>
+        {visiblePresence.map((item) => (
           // With Variants on, the tooltip and the stack's `aria-label` name everyone, so each avatar
           // leaves out the browser's own name tooltip, which would show as a third layer over the
           // row. With Variants off each avatar keeps it, as on main.
           <UserAvatar hideTitle={isVariantsEnabled} key={item.user.id} size={0} user={item.user} />
         ))}
-      </AvatarStack>
-    </AvatarStackBox>
+        {hiddenCount > 0 ? <AvatarGroupOverflow count={hiddenCount} /> : null}
+      </AvatarGroup>
+    </div>
   )
 
   if (!tooltip) {

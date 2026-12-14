@@ -175,15 +175,15 @@ describe('PreviewPopover', () => {
     expect(Math.abs(popover.right - anchor.right)).toBeLessThan(2)
   })
 
-  it('opens beside the anchor, outside the scroll container, and lets the pointer through', async () => {
+  it('opens beside the anchor, in the top layer above the scroll container, and lets the pointer through', async () => {
     void renderAnchoredRow('beside')
 
     const {popover, anchor, element} = await openVersionsPopover()
-    const container = page.getByTestId(LIST_TEST_ID).element()
 
     expect(popover.left).toBeGreaterThanOrEqual(anchor.right)
     expect(Math.abs(popover.top - anchor.top)).toBeLessThan(2)
-    expect(container.contains(element)).toBe(false)
+    // The top layer keeps the scroll container from clipping the popover
+    expect(element.closest(':popover-open')).not.toBeNull()
     expect(getComputedStyle(element).pointerEvents).toBe('none')
   })
 

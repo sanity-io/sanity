@@ -1,9 +1,9 @@
 import {type InitialValueResolverContext, type SanityDocumentLike} from '@sanity/types'
-import {useToast} from '@sanity/ui/toast'
 import {useMemo} from 'react'
 import {useSyncObservable} from 'react-rx'
 import {map, startWith, tap} from 'rxjs/operators'
 
+import {useStudioToast} from '../../astryx/toast/useStudioToast'
 import {useDataset} from '../../hooks/useDataset'
 import {useProjectId} from '../../hooks/useProjectId'
 import {useSchema} from '../../hooks/useSchema'
@@ -33,7 +33,7 @@ export function useInitialValue(props: {
   const documentStore = useDocumentStore()
   const context = useInitialValueResolverContext()
   const errorHandler = useStudioErrorHandler()
-  const toast = useToast()
+  const toast = useStudioToast()
   const {t} = useTranslation()
 
   const defaultValue: SanityDocumentLike = useMemo(

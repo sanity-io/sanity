@@ -26,6 +26,7 @@ vi.mock('../../../hooks/useClient')
 vi.mock('../../../form/inputs/files/ImageInput/useImageUrl')
 vi.mock('@sanity/image-url')
 
+// The video thumbnail still draws with `@sanity/ui`, which needs its theme
 const theme = buildTheme()
 
 const playbackInfo = {

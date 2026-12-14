@@ -476,16 +476,17 @@ describe('OAuth login component', () => {
         <LoginComponent projectId={PROJECT_ID} redirectPath="/" />
       </TestProvider>,
     )
-    const button = screen.getByRole<HTMLButtonElement>('button', {name: 'Sign in with Sanity'})
+    const button = screen.getByRole('button', {name: 'Sign in with Sanity'})
     await userEvent.click(button)
     await waitFor(() => expect(navigate).toHaveBeenCalledTimes(1))
-    expect(button.disabled).toBe(true)
+    // Astryx keeps a busy button focusable and marks it with `aria-disabled`
+    expect(button).toHaveAttribute('aria-disabled', 'true')
 
     act(() => {
       window.dispatchEvent(new PageTransitionEvent('pageshow', {persisted: true}))
     })
 
-    await waitFor(() => expect(button.disabled).toBe(false))
+    await waitFor(() => expect(button).not.toHaveAttribute('aria-disabled', 'true'))
     await userEvent.click(button)
     await waitFor(() => expect(navigate).toHaveBeenCalledTimes(2))
   })

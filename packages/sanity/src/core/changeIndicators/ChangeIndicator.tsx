@@ -1,5 +1,5 @@
+import {Text} from '@astryxdesign/core/Text'
 import {type Path} from '@sanity/types'
-import {useLayer} from '@sanity/ui'
 import * as PathUtils from '@sanity/util/paths'
 import {pathToString} from '@sanity/validation/_internal'
 import {
@@ -13,8 +13,8 @@ import {
   useState,
 } from 'react'
 import {ReviewChangesContext} from 'sanity/_singletons'
-import {Text} from 'ui5'
 
+import {useLayer} from '../astryx'
 import {EMPTY_ARRAY} from '../util/empty'
 import {DEBUG} from './constants'
 import {ElementWithChangeBar} from './ElementWithChangeBar'
@@ -89,7 +89,7 @@ const ChangeBarWrapper = memo(function ChangeBarWrapper(
         isInteractive={isInteractive}
       >
         {DEBUG && (
-          <Text size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" type="supporting" weight="medium" hasCapsize>
             {pathToString(path)}
           </Text>
         )}

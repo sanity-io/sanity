@@ -1,16 +1,38 @@
-import {AvatarCounter, type AvatarPosition} from '@sanity/ui'
+import {AvatarGroup, AvatarGroupOverflow} from '@astryxdesign/core/AvatarGroup'
+import * as stylex from '@stylexjs/stylex'
 import sortBy from 'lodash-es/sortBy.js'
 import uniqBy from 'lodash-es/uniqBy.js'
 import {memo, useCallback, use, useId, useMemo, useState} from 'react'
 import {FormFieldPresenceContext} from 'sanity/_singletons'
 
-import {UserAvatar} from '../components/userAvatar/UserAvatar'
+import {type AvatarPosition, UserAvatar} from '../components/userAvatar/UserAvatar'
 import {AVATAR_DISTANCE, AVATAR_SIZE, DEFAULT_MAX_AVATARS_FIELDS} from './constants'
-import {FlexWrapper, InnerBox} from './FieldPresence.styled'
 import {usePresenceReporter} from './overlay/tracker'
 import {PresenceTooltip} from './PresenceTooltip'
 import {type FormNodePresence} from './types'
 import {splitRight} from './utils'
+
+const styles = stylex.create({
+  wrapper: {
+    display: 'flex',
+  },
+  spacer: {
+    flex: 1,
+    minWidth: 0,
+  },
+  innerBox: {
+    display: 'flex',
+    flexDirection: 'row-reverse',
+    minWidth: 23,
+    verticalAlign: 'top',
+  },
+  avatar: {
+    position: 'absolute',
+    transitionProperty: 'transform',
+    transitionDuration: '200ms',
+    transitionTimingFunction: 'cubic-bezier(0.85, 0, 0.15, 1)',
+  },
+})
 
 /** @internal */
 export interface FieldPresenceInnerProps {
@@ -48,27 +70,30 @@ export const FieldPresenceInner = memo(function FieldPresenceInner({
     hidden.length >= 2
       ? {
           key: 'counter',
-          element: <AvatarCounter count={hidden.length} />,
+          element: (
+            <AvatarGroup size={24}>
+              <AvatarGroupOverflow count={hidden.length} data-testid="avatar-counter">
+                {hidden.length}
+              </AvatarGroupOverflow>
+            </AvatarGroup>
+          ),
         }
       : null,
   ].filter(Boolean)
 
   return (
-    <FlexWrapper>
-      <div />
+    <div {...stylex.props(styles.wrapper)}>
+      <div {...stylex.props(styles.spacer)} />
 
-      <InnerBox flexDirection="row-reverse">
+      <div {...stylex.props(styles.innerBox)} style={{height: AVATAR_SIZE}}>
         {avatars.map(
           (av, i) =>
             av && (
               <div
                 key={av.key}
+                {...stylex.props(styles.avatar)}
                 style={{
-                  position: 'absolute',
                   transform: `translate3d(${-i * (AVATAR_SIZE + AVATAR_DISTANCE)}px, 0px, 0px)`,
-                  transitionProperty: 'transform',
-                  transitionDuration: '200ms',
-                  transitionTimingFunction: 'cubic-bezier(0.85, 0, 0.15, 1)',
                   zIndex: 100 - i,
                 }}
               >
@@ -76,8 +101,8 @@ export const FieldPresenceInner = memo(function FieldPresenceInner({
               </div>
             ),
         )}
-      </InnerBox>
-    </FlexWrapper>
+      </div>
+    </div>
   )
 })
 
@@ -112,7 +137,11 @@ export function FieldPresence(props: FieldPresenceProps) {
 
   return (
     <PresenceTooltip items={uniquePresence}>
-      <FlexWrapper ref={setElement} style={{minHeight: AVATAR_SIZE, minWidth: AVATAR_SIZE}} />
+      <div
+        ref={setElement}
+        {...stylex.props(styles.wrapper)}
+        style={{minHeight: AVATAR_SIZE, minWidth: AVATAR_SIZE}}
+      />
     </PresenceTooltip>
   )
 }
