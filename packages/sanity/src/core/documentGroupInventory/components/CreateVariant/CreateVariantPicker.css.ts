@@ -102,6 +102,8 @@ export const createVariantPickerMutedGlyph = css(glyphBox, {
  */
 export const createVariantPickerMenu = css({
   '&&&': {
+    // The inline width is the select's border box, so the menu's padding goes inside it
+    boxSizing: 'border-box',
     maxWidth: 'calc(100vw - 2 * var(--sui-space-3))',
     display: 'flex',
     flexDirection: 'column',
