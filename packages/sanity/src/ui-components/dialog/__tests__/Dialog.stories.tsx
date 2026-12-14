@@ -6,7 +6,7 @@ import {TestWrapper} from '../../../../test/browser/TestWrapper'
 import {Dialog} from '../Dialog'
 
 /**
- * The studio's `ui-components` wrapper around the `@sanity/ui` Dialog.
+ * The studio's `ui-components` dialog, on the native modal `<dialog>`.
  * Rendered inside `TestWrapper` because the footer's default button labels
  * resolve through the studio i18n instance the mock workspace registers.
  */

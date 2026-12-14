@@ -6,36 +6,24 @@ import {DocumentIcon} from '@sanity/icons/Document'
 import {EditIcon} from '@sanity/icons/Edit'
 import {PublishIcon} from '@sanity/icons/Publish'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {type ButtonTone, Card} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {expect, userEvent, waitFor, within} from 'storybook/test'
-import {Text, Flex} from 'ui5'
+import {Box, Text, Flex} from 'ui5'
 
 import {Button} from '../../button/Button'
 import {Menu} from '../../menu/Menu'
+import {MenuDivider} from '../../menu/MenuDivider'
 import {MenuButton} from '../../menuButton/MenuButton'
 import {MenuItem} from '../../menuItem/MenuItem'
+import {type ButtonTone} from '../../tones/tones'
 import {MenuGroup, type MenuGroupProps} from '../MenuGroup'
 
 const TONES: ButtonTone[] = ['default', 'primary', 'positive', 'caution', 'critical']
 
-// @sanity/ui MenuGroup ships no default flyout placement, so an unconfigured
-// submenu inherits Popover's `placement="bottom"` and opens directly below its
-// own trigger, occluding the items underneath. Studio call sites (e.g.
-// UploadDropDownMenu, FieldActionMenuNode) pass a right-first placement whose
-// fallbacks lead with `left-start`, so a starved edge flips to the other side
-// instead of stacking below.
-//
-// `animate: true` works around an @sanity/ui 4.0.6 issue: a non-animated
-// nested popover inherits the animated outer menu popover's motion variants
-// (the studio MenuButton forces `animate`), mounts on the "hidden" variant
-// (opacity 0) and never receives the "visible" transition, leaving the flyout
-// permanently invisible. Animating the submenu gives it its own transition.
+// A submenu opens to the right of its trigger; the browser flips it to the
+// left when it would leave the viewport.
 const SUBMENU_POPOVER: MenuGroupProps['popover'] = {
-  animate: true,
   placement: 'right-start',
-  fallbackPlacements: ['left-start', 'bottom', 'top'],
 }
 
 /**
@@ -60,8 +48,8 @@ type Story = StoryObj<typeof meta>
 export const AllVariants: Story = {
   args: {text: 'Menu group'},
   render: () => (
-    <Card padding={4}>
-      <Card padding={1} radius={2} shadow={2} style={{maxWidth: 280}}>
+    <Box tone="default" padding={4}>
+      <Box tone="default" padding={1} radius={2} shadow={2} style={{maxWidth: 280}}>
         <Menu>
           {TONES.map((tone) => (
             <MenuGroup key={tone} icon={AddIcon} popover={SUBMENU_POPOVER} text={tone} tone={tone}>
@@ -78,11 +66,11 @@ export const AllVariants: Story = {
             <MenuItem icon={TrashIcon} text="Child" />
           </MenuGroup>
         </Menu>
-      </Card>
+      </Box>
       <Text muted size={1} style={{marginTop: 16}} as="div" trim={true}>
         closed groups — tones and disabled
       </Text>
-    </Card>
+    </Box>
   ),
 }
 

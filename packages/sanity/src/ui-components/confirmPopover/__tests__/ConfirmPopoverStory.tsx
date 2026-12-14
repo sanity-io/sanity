@@ -1,6 +1,5 @@
-import {Card} from '@sanity/ui'
 import {useState} from 'react'
-import {Flex} from 'ui5'
+import {Box, Flex} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
 import {Button} from '../../button/Button'
@@ -17,7 +16,7 @@ function ConfirmPopoverExample(props: {
   const [referenceElement, setReferenceElement] = useState<HTMLElement | null>(null)
 
   return (
-    <Card padding={5} style={{minHeight: 240, minWidth: 380}}>
+    <Box tone="default" padding={5} style={{minHeight: 240, minWidth: 380}}>
       <Button ref={setReferenceElement} text={props.buttonText} tone={props.buttonTone} />
       <ConfirmPopover
         message={props.message}
@@ -28,7 +27,7 @@ function ConfirmPopoverExample(props: {
         referenceElement={referenceElement}
         tone={props.tone}
       />
-    </Card>
+    </Box>
   )
 }
 
