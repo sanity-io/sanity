@@ -41,7 +41,10 @@ export interface TooltipProps extends Omit<LayerProps, 'as'> {
   fallbackPlacements?: Placement[]
   padding?: number | number[]
   placement?: Placement
-  /** Whether or not to render the tooltip in a portal element. */
+  /**
+   * The name of the portal element to render in. A tooltip is always rendered in a portal, in the
+   * default portal element unless a name is given.
+   */
   portal?: boolean | string
   radius?: number | number[]
   scheme?: 'light' | 'dark'
@@ -101,7 +104,7 @@ export function Tooltip(
   const boundaryElement = boundaryElementProp ?? boundaryElementFromContext
   const container = usePortalContainer(portal)
   const {element: reference, child} = useReferenceChild(children)
-  const toneClass = usePopupToneClass('inherit', reference, scheme)
+  const toneClass = usePopupToneClass('inherit', reference)
 
   if (!child) return <></>
 

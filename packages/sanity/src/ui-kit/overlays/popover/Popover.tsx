@@ -101,7 +101,10 @@ export interface PopoverProps extends Omit<LayerProps, 'as'> {
    * and then shifts along the alignment axis.
    */
   placementStrategy?: 'flip' | 'autoPlacement'
-  /** Whether or not to render the popover in a portal element. */
+  /**
+   * The name of the portal element to render in. A popover is always rendered in a portal, in the
+   * default portal element unless a name is given.
+   */
   portal?: boolean | string
   preventOverflow?: boolean
   radius?: Radius | Radius[]
@@ -188,7 +191,7 @@ export function Popover(
 
   const {side, align} = splitPlacement(placement)
   const avoidCollisions = constrainSize || preventOverflow
-  const toneClass = usePopupToneClass(tone, anchor, scheme)
+  const toneClass = usePopupToneClass(tone, anchor)
 
   const {className: popupSizeClass, style: popupSizeStyle} = resolvePropClasses(
     {width: matchReferenceWidth ? undefined : containerWidthToPx(toArray(width), null)},

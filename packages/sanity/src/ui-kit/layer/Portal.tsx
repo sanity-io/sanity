@@ -80,14 +80,14 @@ export function resolvePortalElement(
 }
 
 /**
- * The element a popup of the kit renders into for its `portal` prop (`true`, or the name of a
- * portal element), or `null` when the popup renders in place.
+ * The element a popup of the kit renders into: the portal element of the closest `PortalProvider`
+ * (or `document.body`), or the one named by `portal`. Every popup is portalled: `portal={false}`
+ * of `@sanity/ui`, which rendered a popup in place, renders it in the default element too.
  *
  * @internal
  */
-export function usePortalContainer(portalProp: boolean | string | undefined): HTMLElement | null {
+export function usePortalContainer(portalProp?: boolean | string): HTMLElement | null {
   const portal = usePortal()
-  if (!portalProp) return null
   return resolvePortalElement(portal, typeof portalProp === 'string' ? portalProp : undefined)
 }
 

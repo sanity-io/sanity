@@ -8,7 +8,7 @@ import {
   use,
   useEffect,
   useEffectEvent,
-  useImperativeHandle,
+  useMemo,
   useRef,
 } from 'react'
 import {KitDialogContext} from 'sanity/_singletons'
@@ -22,6 +22,7 @@ import {useLayer} from '../../layer/useLayer'
 import {useLayerActivation} from '../../layer/useLayerActivation'
 import {paddingDefs, positionDefs, shapeDefs, sizeDefs} from '../../props'
 import {containerWidthToPx} from '../containerSizes'
+import {mergeRefs} from '../mergeRefs'
 import {surface} from '../popup.css'
 import {resolvePropClasses} from '../resolvePropClasses'
 import {tone} from '../tone.css'
@@ -164,8 +165,13 @@ function DialogLayer(props: DialogProps & Omit<HTMLProps<HTMLDivElement>, 'as' |
   const rootRef = useRef<HTMLDivElement | null>(null)
   const cardRef = useRef<HTMLDivElement | null>(null)
   const contentRef = useRef<HTMLDivElement | null>(null)
-  useImperativeHandle(ref, () => rootRef.current as HTMLDivElement)
-  useImperativeHandle(forwardedContentRef, () => contentRef.current as HTMLDivElement)
+  // The elements mount a render after the dialog does (Base UI portals in an effect), so a handle
+  // that reads `rootRef.current` once would see `null`
+  const setRoot = useMemo(() => mergeRefs(rootRef, ref), [ref])
+  const setContent = useMemo(
+    () => mergeRefs(contentRef, forwardedContentRef),
+    [forwardedContentRef],
+  )
 
   const handleFocus = useLayerActivation({elementRef: rootRef, onActivate, onFocus})
 
@@ -243,7 +249,7 @@ function DialogLayer(props: DialogProps & Omit<HTMLProps<HTMLDivElement>, 'as' |
           id={id}
           initialFocus={autoFocus}
           onFocus={handleFocus}
-          ref={rootRef}
+          ref={setRoot}
           style={{...rootProps.style, ...style, zIndex}}
         >
           <div
@@ -292,7 +298,7 @@ function DialogLayer(props: DialogProps & Omit<HTMLProps<HTMLDivElement>, 'as' |
                 <div
                   className={contentClass}
                   data-ui="DialogContent"
-                  ref={contentRef}
+                  ref={setContent}
                   tabIndex={-1}
                 >
                   {children}
