@@ -2,7 +2,7 @@ import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import * as stylex from '@stylexjs/stylex'
 import {Fragment, useMemo} from 'react'
 
-import {Box, Flex, Icon, MenuDivider, Text} from '../../../../kit'
+import {Box, Flex, Icon, Text} from '../../../../kit'
 import {TASK_STATUS} from '../../constants/TaskStatus'
 import {type TaskDocument, type TaskStatus} from '../../types'
 import {EmptyStatusListState, EmptyTasksListState} from './EmptyStates'
@@ -19,6 +19,18 @@ const styles = stylex.create({
   summary: {
     'listStyle': 'none',
     '::-webkit-details-marker': {display: 'none'},
+  },
+  // The list grows to fill the sidebar but never below its content, so the sidebar scrolls it. The
+  // kit's boxes have no minimum height, where v4's `min-height: auto` kept a flex item from shrinking
+  // below its content.
+  list: {
+    minHeight: 'auto',
+  },
+  divider: {
+    backgroundColor: 'var(--card-hairline-soft-color)',
+    borderWidth: 0,
+    height: 1,
+    margin: 0,
   },
   summaryIcon: {
     transition: 'transform 0.2s',
@@ -70,7 +82,7 @@ function TaskList(props: TaskListProps) {
                   status={task.status}
                 />
 
-                {showDivider && <MenuDivider />}
+                {showDivider && <hr data-ui="MenuDivider" {...stylex.props(styles.divider)} />}
               </Fragment>
             )
           })
@@ -109,7 +121,7 @@ export function TasksList(props: TasksListProps) {
   const hasClosedTasks = tasksByStatus.closed?.length > 0
 
   return (
-    <Flex gap={4} flexBasis="0%" flexGrow={1} flexDirection="column">
+    <Flex gap={4} flexBasis="0%" flexGrow={1} flexDirection="column" xstyle={styles.list}>
       {!hasOpenTasks && !hasClosedTasks ? (
         <EmptyTasksListState />
       ) : (

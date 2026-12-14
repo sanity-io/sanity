@@ -23,6 +23,7 @@ import {
   TextArea,
   TextInput,
   Tooltip,
+  VirtualList,
 } from '..'
 
 const overrides = stylex.create({
@@ -178,5 +179,31 @@ describe('kit', () => {
 
     await page.getByRole('button', {exact: true, name: 'Dialog'}).click()
     await expect.element(page.getByRole('dialog')).toBeVisible()
+  })
+})
+
+describe('VirtualList', () => {
+  const items = Array.from({length: 200}, (_, index) => `Row ${index}`)
+
+  function Scroller() {
+    return (
+      <div data-testid="scroller" style={{height: 200, overflowY: 'scroll'}}>
+        <VirtualList items={items} renderItem={(item) => <div style={{height: 20}}>{item}</div>} />
+      </div>
+    )
+  }
+
+  test('renders only the rows in view, as tall as the whole list, and follows the scroll', async () => {
+    void render(<Scroller />)
+
+    await expect.element(page.getByText('Row 0', {exact: true})).toBeVisible()
+    const scroller = document.querySelector<HTMLElement>('[data-testid="scroller"]')!
+    expect(document.querySelectorAll('[data-ui="VirtualList"] > div > div').length).toBeLessThan(30)
+    expect(scroller.scrollHeight).toBe(200 * 20)
+    expect(document.body).not.toHaveTextContent('Row 150')
+
+    scroller.scrollTop = 150 * 20
+    await expect.element(page.getByText('Row 150', {exact: true})).toBeVisible()
+    expect(document.body).not.toHaveTextContent('Row 0 ')
   })
 })
