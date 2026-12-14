@@ -1,7 +1,7 @@
 import stylex from '@stylexjs/unplugin/vite'
 import {type Plugin} from 'vite'
 
-import {STYLEX_OPTIONS} from './options'
+import {STYLEX_OPTIONS} from './options.ts'
 
 /** The entry `sanity dev` and `sanity build` write for a studio. */
 const RE_STUDIO_RUNTIME_ENTRY = /[\\/]\.sanity[\\/]runtime[\\/]app\.js$/
