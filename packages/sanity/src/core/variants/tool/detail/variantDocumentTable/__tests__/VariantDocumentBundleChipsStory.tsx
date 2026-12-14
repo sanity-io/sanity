@@ -1,7 +1,7 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {toneClassName} from '../../../../../../ui-components/tones/tones'
 import {activeASAPRelease} from '../../../../../releases/__fixtures__/release.fixture'
 import {type VariantDocumentVersion} from '../../types'
 import {VariantDocumentBundleChips} from '../VariantDocumentBundleChips'
@@ -37,7 +37,7 @@ const RELEASES_BY_ID = new Map([[activeASAPRelease._id, activeASAPRelease]])
 export function VariantDocumentBundleChipsStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 360}}>
+      <Box className={toneClassName()} padding={4} style={{maxWidth: 360}}>
         <VStack gap={5}>
           <VStack gap={2}>
             <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -67,7 +67,7 @@ export function VariantDocumentBundleChipsStory() {
             />
           </VStack>
         </VStack>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

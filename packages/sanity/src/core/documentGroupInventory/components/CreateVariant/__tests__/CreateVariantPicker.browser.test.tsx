@@ -1,6 +1,5 @@
 import {configure} from '@chromatic-com/vitest'
 import {DocumentIcon} from '@sanity/icons/Document'
-import {BoundaryElementProvider} from '@sanity/ui'
 import {useState} from 'react'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -8,6 +7,7 @@ import {page, userEvent} from 'vitest/browser'
 
 import {expectStable} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {BoundaryElementProvider} from '../../../../../ui-components/boundaryElement/BoundaryElementProvider'
 import {CreateVariantPicker, TrimmedGlyph} from '../CreateVariantPicker'
 
 // The open menu is a measurement, not a visual state worth archiving.

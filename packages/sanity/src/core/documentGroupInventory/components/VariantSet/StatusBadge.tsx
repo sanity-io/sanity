@@ -1,17 +1,24 @@
-import {Badge} from '@sanity/ui'
-import {getTheme_v2 as getThemeV2} from '@sanity/ui/theme'
-import {styled} from 'styled-components'
+import {clsx} from 'clsx'
+import {type ComponentProps} from 'react'
+import {Badge} from 'ui5'
 
-export const StatusBadge = styled(Badge)(({theme}) => {
-  const {space} = getThemeV2(theme)
+import {badgeToneProps, type BadgeTone} from '../../../../ui-components/tones/tones'
+import {statusBadge} from './StatusBadge.css'
 
-  return `
-  span {
-  display: flex;
-  align-items: center;
-  gap: ${space[2]}px;
-  word-break: keep-all;
-  white-space: noWrap;
-  }
-`
-})
+type StatusBadgeProps = Omit<ComponentProps<typeof Badge<'span'>>, 'tone' | 'text' | 'children'> & {
+  tone?: BadgeTone
+  children: string
+}
+
+export function StatusBadge({tone, children, className, ...props}: StatusBadgeProps) {
+  const toneProps = badgeToneProps(tone)
+  return (
+    <Badge
+      {...props}
+      {...toneProps}
+      density="compact"
+      className={clsx(statusBadge, toneProps.className, className)}
+      text={children}
+    />
+  )
+}

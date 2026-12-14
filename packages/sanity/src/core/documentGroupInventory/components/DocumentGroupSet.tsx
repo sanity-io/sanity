@@ -1,4 +1,3 @@
-import {type BadgeTone} from '@sanity/ui'
 import {
   type ComponentType,
   type CSSProperties,
@@ -10,6 +9,7 @@ import {
 import {Flex, Text} from 'ui5'
 
 import {type StatusMarkName} from '../../../ui-components/statusMark/statusMarkGeometry'
+import {type BadgeTone} from '../../../ui-components/tones/tones'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../i18n/localeNamespaces'
 import {isReleaseDocument} from '../../releases/store/types'
@@ -91,7 +91,6 @@ export const DocumentGroupSet: ComponentType<{
       data-ghost-set={nothingToSelect ? '' : undefined}
     >
       <VariantSetHeader
-        as="header"
         data-collapsed={expanded ? undefined : ''}
         data-open-inside={!expanded && containsOpen ? '' : undefined}
         data-pending={nothingToSelect ? '' : undefined}

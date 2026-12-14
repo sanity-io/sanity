@@ -1,10 +1,10 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
 import {useCallback, useMemo, type RefAttributes} from 'react'
 import {IntentLink} from 'sanity/router'
 import {Flex, Box} from 'ui5'
 
+import {PreviewCard} from '../../../../components/previewCard/PreviewCard'
 import {type PreviewLayoutKey} from '../../../../components/previews/types'
 import {DocumentPreviewPresence} from '../../../../presence/DocumentPreviewPresence'
 import {SanityDefaultPreview} from '../../../../preview/components/SanityDefaultPreview'
@@ -165,7 +165,7 @@ export function VariantDocumentPreview({
   return (
     <Flex alignItems="center" gap={2}>
       <PrimaryBundleIcon releasesById={releasesById} row={row} />
-      <Card
+      <PreviewCard
         tone="inherit"
         as={VariantDocumentPreviewLink}
         publishedId={publishedId}
@@ -175,7 +175,7 @@ export function VariantDocumentPreview({
         radius={2}
         data-as="a"
         flex={1}
-        style={{minWidth: 0}}
+        minWidth="0"
       >
         <SanityDefaultPreview
           {...(resolvedPreview || {})}
@@ -183,7 +183,7 @@ export function VariantDocumentPreview({
           isPlaceholder={previewLoading}
           layout={layout}
         />
-      </Card>
+      </PreviewCard>
     </Flex>
   )
 }

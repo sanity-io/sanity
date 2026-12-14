@@ -167,13 +167,13 @@ export function DocumentGroupEntry({
             // One group, in a fixed order: Editing, Served, then the rest.
             <div className="version-badges" data-testid="version-badges">
               {isSelected && (
-                <StatusBadge radius={2} tone="primary" data-badge="editing">
+                <StatusBadge tone="primary" data-badge="editing">
                   {t('document-group-inventory.viewing-item-label')}
                 </StatusBadge>
               )}
               {showServed && (
                 <Tooltip content={t('document-group.version.served.tooltip')}>
-                  <StatusBadge radius={2} tone={servedTone} data-badge="served">
+                  <StatusBadge tone={servedTone} data-badge="served">
                     {servedStatus === 'primary'
                       ? t('document-group.version.served')
                       : t('document-group.version.served-instead')}

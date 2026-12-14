@@ -1,7 +1,7 @@
-import {TabList} from '@sanity/ui'
 import {Flex} from 'ui5'
 
 import {Tab} from '../../../../ui-components/tab/Tab'
+import {TabList} from '../../../../ui-components/tabList/TabList'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {variantsLocaleNamespace} from '../../i18n'
 import {type ReleaseLaneKind, RELEASE_LANE_ALL, type ReleaseLaneSegment} from './releaseLane'

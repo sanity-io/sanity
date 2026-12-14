@@ -1,9 +1,9 @@
-import {Card} from '@sanity/ui'
 import {type ReactNode, useState} from 'react'
 import {of} from 'rxjs'
-import {Flex} from 'ui5'
+import {Box, Flex} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {toneClassName} from '../../../../../../ui-components/tones/tones'
 import {useClient} from '../../../../../hooks/useClient'
 import {LocaleProvider} from '../../../../../i18n/components/LocaleProvider'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
@@ -161,7 +161,7 @@ function ColumnDefsTable() {
   )
 
   return (
-    <Card border radius={2} style={{width: 920}}>
+    <Box className={toneClassName()} border radius={2} style={{width: 920}}>
       <Flex>
         {columns.map((column) => (
           <Flex key={String(column.id)} style={{width: column.width ?? undefined, ...column.style}}>
@@ -184,7 +184,7 @@ function ColumnDefsTable() {
           ))}
         </Flex>
       ))}
-    </Card>
+    </Box>
   )
 }
 

@@ -4,7 +4,6 @@ import {DocumentsIcon} from '@sanity/icons/Documents'
 import {UnknownIcon} from '@sanity/icons/Unknown'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {getPublishedId} from '@sanity/id-utils'
-import {Card} from '@sanity/ui'
 import {useSelector} from '@xstate/react'
 import {type ComponentType, type ReactNode, useCallback, useMemo} from 'react'
 import {Text, VStack, Box, Flex, Icon} from 'ui5'
@@ -13,6 +12,7 @@ import {type ActorRefFromLogic} from 'xstate'
 import {Button} from '../../../ui-components/button/Button'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {useToast} from '../../../ui-components/toast/useToast'
+import {toneClassName} from '../../../ui-components/tones/tones'
 import {useSchema} from '../../hooks/useSchema'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../i18n/localeNamespaces'
@@ -29,13 +29,13 @@ import {
   type DocumentGroupInventoryReferencePreviewLinkProps,
 } from '../types'
 import {
-  ChevronWrapper,
-  CrossDatasetReferencesDetails,
-  CrossDatasetReferencesSummary,
-  DocumentIdFlex,
-  OtherReferenceCount,
-  Table,
-} from './ConfirmDeleteDialog.styles'
+  chevronWrapper,
+  crossDatasetReferencesDetails,
+  crossDatasetReferencesSummary,
+  documentIdFlex,
+  referencesTable,
+} from './ConfirmDeleteDialog.css'
+import {OtherReferenceCount} from './OtherReferenceCount'
 
 const EMPTY_INTERNAL_REFERENCES: InternalReferences = {totalCount: 0, references: []}
 const EMPTY_CROSS_DATASET_REFERENCES: CrossDatasetReferences = {totalCount: 0, references: []}
@@ -131,16 +131,16 @@ export const ConfirmDeleteDialog: ComponentType<Props> = ({
     >
       <VStack gap={4}>
         {error ? (
-          <Card tone="critical" padding={3}>
+          <Box className={toneClassName('critical')} padding={3}>
             <Text size={1} as="div" trim={true} tone="critical">
               {t('document-group.delete.error.message')}
             </Text>
-          </Card>
+          </Box>
         ) : null}
         <VersionsPreviewList documentType={documentType} documentVersions={[...variantIds]} />
         {warnIncomingReferences && (
           <>
-            <Card padding={3} radius={2} tone="caution" flex="none">
+            <Box className={toneClassName('caution')} flexShrink={0} padding={3} radius={2}>
               <Flex>
                 <Icon
                   icon={WarningOutlineIcon}
@@ -161,7 +161,7 @@ export const ConfirmDeleteDialog: ComponentType<Props> = ({
                   </Text>
                 </Box>
               </Flex>
-            </Card>
+            </Box>
             <References
               documentId={documentId}
               documentTitle={documentTitle}
@@ -256,7 +256,15 @@ const References: ComponentType<ReferencesProps> = ({
           />
         </Text>
       </Box>
-      <Card radius={2} shadow={1} flex="auto" padding={1}>
+      <Box
+        className={toneClassName()}
+        flexBasis="auto"
+        flexGrow={1}
+        flexShrink={1}
+        padding={1}
+        radius={2}
+        shadow={1}
+      >
         <Flex flexDirection="column">
           {internalReferences.totalCount > 0 && (
             <VStack as="ul" gap={2} data-testid="internal-references">
@@ -273,7 +281,8 @@ const References: ComponentType<ReferencesProps> = ({
             </VStack>
           )}
           {crossDatasetReferences.totalCount > 0 && (
-            <CrossDatasetReferencesDetails
+            <details
+              className={crossDatasetReferencesDetails}
               data-testid="cross-dataset-references"
               style={{
                 // only add the border if needed
@@ -283,13 +292,13 @@ const References: ComponentType<ReferencesProps> = ({
                     : undefined,
               }}
             >
-              <CrossDatasetReferencesSummary>
-                <Card
-                  as="a"
+              <summary className={crossDatasetReferencesSummary}>
+                <Box
+                  className={toneClassName()}
                   marginTop={internalReferences.totalCount > 0 ? 2 : 0}
+                  paddingY={1}
                   radius={2}
                   shadow={1}
-                  paddingY={1}
                 >
                   <Flex alignItems="center" gap={3} paddingX={3} paddingY={1}>
                     <Icon icon={DocumentsIcon} size={1} />
@@ -313,14 +322,14 @@ const References: ComponentType<ReferencesProps> = ({
                         {datasetSubtitle}
                       </Text>
                     </VStack>
-                    <ChevronWrapper>
+                    <div className={chevronWrapper} data-chevron-wrapper="">
                       <Icon icon={ChevronDownIcon} size={1} muted />
-                    </ChevronWrapper>
+                    </div>
                   </Flex>
-                </Card>
-              </CrossDatasetReferencesSummary>
+                </Box>
+              </summary>
               <Box overflow="auto" paddingTop={2}>
-                <Table>
+                <table className={referencesTable}>
                   <thead>
                     <tr>
                       <th>
@@ -365,7 +374,12 @@ const References: ComponentType<ReferencesProps> = ({
                             </Text>
                           </td>
                           <td>
-                            <DocumentIdFlex alignItems="center" gap={2} justifyContent="flex-end">
+                            <Flex
+                              alignItems="center"
+                              className={documentIdFlex}
+                              gap={2}
+                              justifyContent="flex-end"
+                            >
                               <Text truncate={1} size={1} as="div" trim={true}>
                                 {referenceId || 'unavailable'}
                               </Text>
@@ -390,18 +404,18 @@ const References: ComponentType<ReferencesProps> = ({
                                   }}
                                 />
                               )}
-                            </DocumentIdFlex>
+                            </Flex>
                           </td>
                         </tr>
                       ))}
                   </tbody>
-                </Table>
+                </table>
                 <OtherReferenceCount {...crossDatasetReferences} />
               </Box>
-            </CrossDatasetReferencesDetails>
+            </details>
           )}
         </Flex>
-      </Card>
+      </Box>
     </>
   )
 }

@@ -1,8 +1,8 @@
-import {Card} from '@sanity/ui'
-import {Text, Flex, VStack} from 'ui5'
+import {Box, Flex, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {Button} from '../../../../../ui-components/button/Button'
+import {toneClassName} from '../../../../../ui-components/tones/tones'
 import {variantsUsEnglishLocaleBundle} from '../../../i18n'
 import {VariantsEmptyState} from '../VariantsEmptyState'
 
@@ -17,7 +17,7 @@ import {VariantsEmptyState} from '../VariantsEmptyState'
 export function VariantsEmptyStateStory() {
   return (
     <TestWrapper i18nBundles={[variantsUsEnglishLocaleBundle]} schemaTypes={[]}>
-      <Card padding={4}>
+      <Box className={toneClassName()} padding={4}>
         <VStack gap={5}>
           <VStack gap={2}>
             <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -36,7 +36,7 @@ export function VariantsEmptyStateStory() {
             </Flex>
           </VStack>
         </VStack>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

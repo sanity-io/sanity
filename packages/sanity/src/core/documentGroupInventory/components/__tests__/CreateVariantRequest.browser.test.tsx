@@ -1,9 +1,9 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {defineField, defineType} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {useSelector} from '@xstate/react'
 import {BehaviorSubject} from 'rxjs'
 import {PerspectiveContext} from 'sanity/_singletons'
+import {Box} from 'ui5'
 import {afterEach, describe, expect, it, type Mock, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
@@ -11,6 +11,7 @@ import {type ActorRefFromLogic, createActor, fromObservable, fromPromise, setup}
 
 import {testHelpers} from '../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {toneClassName} from '../../../../ui-components/tones/tones'
 import {type PerspectiveContextValue, type TargetPerspective} from '../../../perspective/types'
 import {
   activeASAPRelease,
@@ -156,7 +157,12 @@ function RequestHarness(props: {
   return (
     <TestWrapper schemaTypes={SCHEMA_TYPES}>
       <PerspectiveContext.Provider value={PERSPECTIVE}>
-        <Card border radius={3} style={{display: 'flex', width: 360, height: 480}}>
+        <Box
+          className={toneClassName()}
+          border
+          radius={3}
+          style={{display: 'flex', width: 360, height: 480}}
+        >
           <Container>
             {isOpen ? (
               <CreateVariant
@@ -170,7 +176,7 @@ function RequestHarness(props: {
             )}
             <Body />
           </Container>
-        </Card>
+        </Box>
       </PerspectiveContext.Provider>
     </TestWrapper>
   )

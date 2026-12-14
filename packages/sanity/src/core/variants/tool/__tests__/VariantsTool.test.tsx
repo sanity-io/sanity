@@ -1,4 +1,4 @@
-import {render, screen, waitFor} from '@testing-library/react'
+import {render, screen, waitFor, within} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {act, type HTMLProps} from 'react'
 import {VariantsModePromiseContext} from 'sanity/_singletons'
@@ -253,7 +253,9 @@ describe('VariantsTool', () => {
 
       await user.click(screen.getByRole('button', {name: 'New variant definition'}))
 
-      expect(await screen.findByText('Unable to perform this action')).toBeInTheDocument()
+      // The toaster's live region repeats the toast text, so read it from the visible toaster
+      const toaster = await screen.findByRole('region', {name: 'Notifications'})
+      expect(await within(toaster).findByText('Unable to perform this action')).toBeInTheDocument()
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     })
   })

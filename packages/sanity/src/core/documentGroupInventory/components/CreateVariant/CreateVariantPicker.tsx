@@ -1,7 +1,5 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-// oxlint-disable-next-line no-restricted-imports -- the select is a ghost Button holding its own layout (glyph, value, chevron); Studio's Button only takes text and icons
-import {Button as UIButton, Label, TextInput} from '@sanity/ui'
 import {
   type ComponentProps,
   type ComponentType,
@@ -16,8 +14,9 @@ import {
   useState,
 } from 'react'
 import {CreateVariantInfoTooltipContext} from 'sanity/_singletons'
-import {Box, Flex, Text} from 'ui5'
+import {Box, Button as UIButton, Eyebrow, Flex, Text} from 'ui5'
 
+import {Button} from '../../../../ui-components/button/Button'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuDivider} from '../../../../ui-components/menu/MenuDivider'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
@@ -26,6 +25,7 @@ import {useFocusSearchOnOpen} from '../../../../ui-components/menuButton/useFocu
 import {useMenuOverflow} from '../../../../ui-components/menuButton/useMenuOverflow'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {Popover} from '../../../../ui-components/popover/Popover'
+import {TextInput} from '../../../../ui-components/textInput/TextInput'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../../i18n/localeNamespaces'
@@ -37,6 +37,7 @@ import {
   createVariantPickerInfoButton,
   createVariantPickerMenu,
   createVariantPickerMutedGlyph,
+  createVariantPickerSectionLabel,
   createVariantPickerSelect,
   createVariantPickerTitleRow,
 } from './CreateVariantPicker.css'
@@ -258,12 +259,10 @@ export const CreateVariantPicker: ComponentType<{
                 (option) => option.disabled === true && !option.subtitle,
               )
             }
-            mode="ghost"
-            padding={3}
-            radius={2}
+            level="secondary"
             title={value?.text}
           >
-            <Flex alignItems="center" gap={2} minWidth="0">
+            <Flex alignItems="center" flexGrow={1} gap={2} minWidth="0">
               {glyph && (
                 <span
                   className={empty ? createVariantPickerMutedGlyph : createVariantPickerGlyph}
@@ -293,6 +292,7 @@ export const CreateVariantPicker: ComponentType<{
           <FilterMenu
             className={createVariantPickerMenu}
             data-testid={testId}
+            gap={0}
             padding={1}
             style={{
               minWidth: `min(${MIN_MENU_WIDTH}, calc(100vw - 2 * var(--sui-space-3)))`,
@@ -307,7 +307,6 @@ export const CreateVariantPicker: ComponentType<{
                   filterPlaceholder ?? t('document-group.create-variant.filter-placeholder')
                 }
                 ref={focusSearchField}
-                fontSize={1}
                 onChange={(event) => {
                   setFilterQuery(event.currentTarget.value)
                   scrollListToTop()
@@ -315,7 +314,6 @@ export const CreateVariantPicker: ComponentType<{
                 placeholder={
                   filterPlaceholder ?? t('document-group.create-variant.filter-placeholder')
                 }
-                radius={2}
                 value={filterQuery}
               />
             </Box>
@@ -350,9 +348,14 @@ export const CreateVariantPicker: ComponentType<{
                             paddingTop={index === 0 ? 2 : 3}
                             paddingBottom={2}
                           >
-                            <Label muted size={1} style={{textTransform: 'uppercase'}}>
+                            <Eyebrow
+                              as="div"
+                              className={createVariantPickerSectionLabel}
+                              muted
+                              size={1}
+                            >
                               {section.label}
-                            </Label>
+                            </Eyebrow>
                           </Box>,
                         ]
                       : []),
@@ -426,13 +429,13 @@ function InfoButton({info, testId}: {info: {text: string; label: string}; testId
         placement="top"
         fallbackPlacements={['bottom']}
       >
-        <UIButton
+        <Button
           aria-label={info.label}
           className={createVariantPickerInfoButton}
           data-testid={testId}
-          fontSize={1}
           icon={InfoOutlineIcon}
           mode="bleed"
+          tooltipProps={null}
           onBlur={() => {
             focused.current = false
             report()
@@ -449,8 +452,6 @@ function InfoButton({info, testId}: {info: {text: string; label: string}; testId
             hovered.current = false
             report()
           }}
-          padding={1}
-          radius={2}
         />
       </Tooltip>
     </span>

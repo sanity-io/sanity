@@ -1,7 +1,5 @@
 import {LockIcon} from '@sanity/icons/Lock'
-import {Checkbox} from '@sanity/ui'
-import {type MouseEvent} from 'react'
-import {Icon} from 'ui5'
+import {Checkbox, Icon} from 'ui5'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 
@@ -70,24 +68,16 @@ export function VariantCheckbox({
         checked={checked}
         indeterminate={indeterminate}
         tabIndex={tabbable ? undefined : -1}
-        readOnly={locked}
-        onChange={(event) =>
+        disabled={locked}
+        onChange={(event) => {
           onChange(event.currentTarget.checked, {
             // A checkbox's change comes from a click, keyboard or pointer, which carries the modifier
             shiftKey: 'shiftKey' in event.nativeEvent && event.nativeEvent.shiftKey === true,
           })
-        }
+        }}
       />
     </span>
   )
-}
-
-function preventDefault(event: MouseEvent<HTMLInputElement>) {
-  event.preventDefault()
-}
-
-function noop() {
-  // A blocked checkbox never changes
 }
 
 /** Trimmed like the navbar menu's lock, so it takes the checkbox's place without growing the row. */

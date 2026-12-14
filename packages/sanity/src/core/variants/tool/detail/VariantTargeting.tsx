@@ -1,11 +1,13 @@
-import {Card} from '@sanity/ui'
+import {clsx} from 'clsx'
 import {Fragment, type ReactNode} from 'react'
 import {Box, Flex, Icon, Text, VStack} from 'ui5'
 
+import {toneClassName} from '../../../../ui-components/tones/tones'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
 import {variantsLocaleNamespace} from '../../i18n'
 import {getVariantConditionIcon} from './variantConditionIcons'
+import {conditionIcon, conditionList, targeting} from './VariantTargeting.css'
 
 /**
  * One targeting condition of a variant definition: the dimension it targets and the value it
@@ -41,13 +43,12 @@ export function VariantTargeting({
   const {t} = useTranslation(variantsLocaleNamespace)
 
   return (
-    <Card
+    <Box
       border
+      className={clsx(targeting, toneClassName())}
       data-testid="variant-detail-targeting"
       padding={4}
       radius={3}
-      style={{maxWidth: 640}}
-      tone="default"
     >
       <VStack gap={4}>
         <Text as="h2" size={1} weight="semibold">
@@ -58,7 +59,7 @@ export function VariantTargeting({
             {t('overview.table.no-conditions')}
           </Text>
         ) : (
-          <VStack as="ul" gap={3} style={{listStyle: 'none', margin: 0, padding: 0}}>
+          <VStack as="ul" className={conditionList} gap={3}>
             {conditions.map(({name, value, trailing}, index) => {
               const DimensionIcon = getVariantConditionIcon(name)
               return (
@@ -77,7 +78,7 @@ export function VariantTargeting({
                     data-testid={`variant-targeting-condition-${name}`}
                     gap={3}
                   >
-                    <Flex flexShrink={0} justifyContent="center" style={{width: 20}}>
+                    <Flex className={conditionIcon} flexShrink={0} justifyContent="center">
                       <Icon icon={DimensionIcon} size={1} muted />
                     </Flex>
                     <Text size={1} as="div" trim={true}>
@@ -106,7 +107,7 @@ export function VariantTargeting({
           )}
         </VStack>
       </VStack>
-    </Card>
+    </Box>
   )
 }
 

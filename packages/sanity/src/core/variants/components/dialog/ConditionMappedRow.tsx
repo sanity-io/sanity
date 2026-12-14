@@ -1,7 +1,6 @@
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Stack} from '@sanity/ui'
 import {useId} from 'react'
-import {Flex, Box, Text} from 'ui5'
+import {Flex, Box, Text, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
@@ -55,7 +54,7 @@ export function ConditionMappedRow(props: ConditionMappedRowProps): React.JSX.El
   const mappedError = keyError || valueError
 
   return (
-    <Stack gap={2}>
+    <VStack gap={2}>
       <Flex alignItems="center" gap={2}>
         <Box flexBasis="0%" flexGrow={1}>
           <ConditionMenuButton
@@ -111,6 +110,6 @@ export function ConditionMappedRow(props: ConditionMappedRowProps): React.JSX.El
           {mappedError}
         </TextWithTone>
       ) : null}
-    </Stack>
+    </VStack>
   )
 }

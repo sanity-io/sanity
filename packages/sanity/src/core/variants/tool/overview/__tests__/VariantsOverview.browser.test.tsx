@@ -128,7 +128,8 @@ describe('VariantsOverview', () => {
 
     await userEvent.keyboard('{Escape}')
 
-    await expect.element(search).not.toBeVisible()
+    // The popover unmounts its content while closed
+    await expect.element(search).not.toBeInTheDocument()
     await expect.element(trigger).toHaveFocus()
     await expect.element(trigger).toHaveAttribute('aria-expanded', 'false')
 

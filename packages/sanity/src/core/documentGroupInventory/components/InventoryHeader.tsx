@@ -66,16 +66,8 @@ export function InventoryHeader({
         {/* Sizes the row: one of each kind of button below, never seen or reached */}
         <div className="toolbar-sizer" aria-hidden="true" inert>
           <Button text={SIZER_TEXT} />
-          <Ui5Button
-            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-            level="tertiary"
-            text={SIZER_TEXT}
-          />
-          <Ui5Button
-            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-            level="secondary"
-            text={SIZER_TEXT}
-          />
+          <Ui5Button level="tertiary" text={SIZER_TEXT} />
+          <Ui5Button level="secondary" text={SIZER_TEXT} />
         </div>
         {selectedCount === 0 ? (
           <div className="atom">
@@ -95,14 +87,12 @@ export function InventoryHeader({
           // filled critical button belongs to the confirmation dialog, the step that deletes.
           <div className="atom">
             <Ui5Button
-              // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
               level="tertiary"
               text={t('document-group.clear-selection')}
               onClick={() => selectionRef.send({type: 'selection.clear'})}
             />
             {canRequestDeletion && (
               <Ui5Button
-                // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                 level="secondary"
                 tone="critical"
                 text={t('document-group.delete.confirm-button.text')}

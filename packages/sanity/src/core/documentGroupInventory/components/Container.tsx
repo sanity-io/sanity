@@ -1,16 +1,12 @@
-import {styled} from 'styled-components'
+import {clsx} from 'clsx'
+import {type ComponentProps} from 'react'
 
-import {inventoryContainerName} from './CreateVariant/CreateVariant.css'
+import {container} from './Container.css'
 
 /**
  * A flex column that fills its host and lets `Body` scroll. The host must be a flex column with
  * a bounded block size (a height, or a max-height).
  */
-export const Container = styled.div`
-  container-name: ${inventoryContainerName};
-  container-type: inline-size;
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  min-block-size: 0;
-`
+export function Container({className, ...props}: ComponentProps<'div'>) {
+  return <div {...props} className={clsx(container, className)} />
+}
