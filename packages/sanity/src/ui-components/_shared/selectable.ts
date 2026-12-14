@@ -12,17 +12,17 @@ const styles = stylex.create({
    * custom properties it reads, so one set of rules serves every kind, tone and state.
    */
   root: {
-    'backgroundColor': {
+    backgroundColor: {
       'default': 'var(--_sel-bg)',
       ':hover': 'var(--_sel-hovered-bg)',
       ':active': 'var(--_sel-pressed-bg)',
     },
-    'color': {
+    color: {
       'default': 'var(--_sel-fg)',
       ':hover': 'var(--_sel-hovered-fg)',
       ':active': 'var(--_sel-pressed-fg)',
     },
-    'borderColor': {
+    borderColor: {
       'default': 'var(--_sel-border)',
       ':hover': 'var(--_sel-hovered-border)',
       ':active': 'var(--_sel-pressed-border)',
@@ -47,7 +47,12 @@ export interface SelectableState {
 export function selectableVars(
   kind: SelectableKind,
   tone: StateTone,
-  {selected = false, pressed: isPressed = false, disabled = false, transparent = false}: SelectableState = {},
+  {
+    selected = false,
+    pressed: isPressed = false,
+    disabled = false,
+    transparent = false,
+  }: SelectableState = {},
 ): CSSProperties {
   const base = `--sanity-color-${kind}-${themeTone(tone)}`
   const resting = disabled ? 'disabled' : selected ? 'selected' : isPressed ? 'pressed' : 'enabled'

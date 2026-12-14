@@ -20,26 +20,26 @@ import {Tooltip, type TooltipProps} from '../tooltip/Tooltip'
 
 const styles = stylex.create({
   row: {
-    'appearance': 'none',
-    'boxSizing': 'border-box',
-    'display': 'flex',
-    'alignItems': 'center',
-    'width': '100%',
-    'margin': 0,
-    'borderWidth': 0,
-    'borderRadius': primitives['--sanity-radius-2'],
-    'cursor': 'pointer',
-    'font': 'inherit',
-    'outline': 'none',
-    'textAlign': 'start',
-    'textDecoration': 'none',
-    'backgroundColor': {
+    appearance: 'none',
+    boxSizing: 'border-box',
+    display: 'flex',
+    alignItems: 'center',
+    width: '100%',
+    margin: 0,
+    borderWidth: 0,
+    borderRadius: primitives['--sanity-radius-2'],
+    cursor: 'pointer',
+    font: 'inherit',
+    outline: 'none',
+    textAlign: 'start',
+    textDecoration: 'none',
+    backgroundColor: {
       'default': 'var(--_sel-bg)',
       ':hover': 'var(--_sel-hovered-bg)',
       ':focus': 'var(--_sel-hovered-bg)',
       ':active': 'var(--_sel-pressed-bg)',
     },
-    'color': {
+    color: {
       'default': 'var(--_sel-fg)',
       ':hover': 'var(--_sel-hovered-fg)',
       ':focus': 'var(--_sel-hovered-fg)',
@@ -218,7 +218,13 @@ export function MenuItem<E extends ElementType = 'button'>({
           <div
             {...stylex.props(styles.texts, __unstable_subtitle ? styles.textsWithSubtitle : null)}
           >
-            <Text color="inherit" hasTruncateTooltip={false} maxLines={1} type="label" weight="medium">
+            <Text
+              color="inherit"
+              hasTruncateTooltip={false}
+              maxLines={1}
+              type="label"
+              weight="medium"
+            >
               {text}
             </Text>
             {__unstable_subtitle && (
@@ -281,7 +287,8 @@ export function MenuItem<E extends ElementType = 'button'>({
 
   const rowPadding: CSSProperties = {
     paddingBlock: padding !== undefined ? spacePx(padding) : preview ? spacePx(1) : spacePx(3),
-    paddingInlineStart: padding !== undefined ? spacePx(padding) : preview ? spacePx(1) : spacePx(3),
+    paddingInlineStart:
+      padding !== undefined ? spacePx(padding) : preview ? spacePx(1) : spacePx(3),
     paddingInlineEnd: paddingRight !== undefined ? spacePx(paddingRight) : spacePx(3),
   }
 

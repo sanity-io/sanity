@@ -1,6 +1,6 @@
 import {Text} from '@astryxdesign/core/Text'
-import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import * as stylex from '@stylexjs/stylex'
 import {
   type ComponentProps,
@@ -23,27 +23,27 @@ const CLOSE_DELAY_MS = 150
 
 const styles = stylex.create({
   row: {
-    'appearance': 'none',
-    'boxSizing': 'border-box',
-    'display': 'flex',
-    'alignItems': 'center',
-    'width': '100%',
-    'margin': 0,
-    'padding': primitives['--sanity-space-3'],
-    'borderWidth': 0,
-    'borderRadius': primitives['--sanity-radius-2'],
-    'cursor': 'pointer',
-    'font': 'inherit',
-    'outline': 'none',
-    'textAlign': 'start',
-    'gap': primitives['--sanity-space-2'],
-    'backgroundColor': {
+    appearance: 'none',
+    boxSizing: 'border-box',
+    display: 'flex',
+    alignItems: 'center',
+    width: '100%',
+    margin: 0,
+    padding: primitives['--sanity-space-3'],
+    borderWidth: 0,
+    borderRadius: primitives['--sanity-radius-2'],
+    cursor: 'pointer',
+    font: 'inherit',
+    outline: 'none',
+    textAlign: 'start',
+    gap: primitives['--sanity-space-2'],
+    backgroundColor: {
       'default': 'var(--_sel-bg)',
       ':hover': 'var(--_sel-hovered-bg)',
       ':focus': 'var(--_sel-hovered-bg)',
       ':active': 'var(--_sel-pressed-bg)',
     },
-    'color': {
+    color: {
       'default': 'var(--_sel-fg)',
       ':hover': 'var(--_sel-hovered-fg)',
       ':focus': 'var(--_sel-hovered-fg)',
@@ -180,7 +180,13 @@ export const MenuGroup = (
       >
         {icon ? <span {...stylex.props(styles.icon)}>{renderIcon(icon, {size: 'md'})}</span> : null}
         <span {...stylex.props(styles.text)}>
-          <Text color="inherit" hasTruncateTooltip={false} maxLines={1} type="label" weight="medium">
+          <Text
+            color="inherit"
+            hasTruncateTooltip={false}
+            maxLines={1}
+            type="label"
+            weight="medium"
+          >
             {text}
           </Text>
         </span>

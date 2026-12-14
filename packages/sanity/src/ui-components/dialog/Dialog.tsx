@@ -166,7 +166,8 @@ export function Dialog({
         />
       ) : null}
       <div
-        {...stylex.props(styles.body, padding && styles.padded)}
+        {...stylex.props(styles.body, padding ? styles.padded : null)}
+        data-ui="DialogContent"
         ref={contentRef}
         style={{
           height: bodyHeight,

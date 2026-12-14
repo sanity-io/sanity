@@ -111,7 +111,11 @@ export function Popover(
   const [childElement, setChildElement] = useState<HTMLElement | null>(null)
   const {placement, alignment} = toAstryxPlacement(placementProp)
 
-  const {render: renderPopover, show: showPopover, hide: hidePopover} = usePopover({
+  const {
+    render: renderPopover,
+    show: showPopover,
+    hide: hidePopover,
+  } = usePopover({
     anchorRef,
     hasAutoFocus: false,
     hasCloseButton: false,

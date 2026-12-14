@@ -1,17 +1,17 @@
+import {HStack} from '@astryxdesign/core/HStack'
 import {BoldIcon} from '@sanity/icons/Bold'
 import {ItalicIcon} from '@sanity/icons/Italic'
 import {LinkIcon} from '@sanity/icons/Link'
 import {UnderlineIcon} from '@sanity/icons/Underline'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {expect, userEvent, waitFor, within} from 'storybook/test'
-import {Flex} from 'ui5'
 
 import {Button} from '../../button/Button'
 import {TooltipDelayGroupProvider} from '../TooltipDelayGroupProvider'
 
 /**
- * The studio's `ui-components` wrapper around the `@sanity/ui`
- * TooltipDelayGroupProvider, hard-coding the shared studio delay (400ms open).
+ * The studio's `ui-components` tooltip delay group, hard-coding the shared studio delay (400ms
+ * open).
  * Wrap a cluster of controls (a formatting toolbar, for example) in the
  * provider: the first tooltip still waits the full open delay, but once one is
  * showing, moving between siblings reveals their tooltips instantly instead of
@@ -36,9 +36,9 @@ const tools = [
 
 export const Grouped: Story = {
   render: () => (
-    <Flex alignItems="center" justifyContent="center" style={{minHeight: 160}}>
+    <HStack align="center" justify="center" style={{minHeight: 160}}>
       <TooltipDelayGroupProvider>
-        <Flex gap={1}>
+        <HStack gap={1}>
           {tools.map(({icon, label}) => (
             <Button
               key={label}
@@ -48,9 +48,9 @@ export const Grouped: Story = {
               tooltipProps={{content: label}}
             />
           ))}
-        </Flex>
+        </HStack>
       </TooltipDelayGroupProvider>
-    </Flex>
+    </HStack>
   ),
   play: async ({canvasElement}) => {
     const canvas = within(canvasElement)

@@ -1,11 +1,6 @@
 import {HStack} from '@astryxdesign/core/HStack'
 import {Tooltip as AstryxTooltip} from '@astryxdesign/core/Tooltip'
-import {
-  type CSSProperties,
-  type HTMLAttributes,
-  type ReactNode,
-  type RefAttributes,
-} from 'react'
+import {type CSSProperties, type HTMLAttributes, type ReactNode, type RefAttributes} from 'react'
 
 import {Hotkeys} from '../../core/components/Hotkeys'
 import {type Delay, type Placement, resolveDelay, toAstryxPlacement} from '../_shared/placement'
@@ -63,7 +58,8 @@ export function Tooltip(
   const {placement, alignment} = toAstryxPlacement(placementProp)
   const {open, close} = resolveDelay(delay)
 
-  const hasContent = content !== undefined && content !== null && content !== false && content !== ''
+  const hasContent =
+    content !== undefined && content !== null && content !== false && content !== ''
 
   const tooltipContent =
     typeof content === 'string' && hotkeys ? (

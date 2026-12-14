@@ -176,7 +176,9 @@ export function Button({
       ref={ref}
       size={size === 'large' ? 'lg' : 'md'}
       style={{
-        ...(themed ? selectableVars(mode === 'default' ? 'solid' : mode, tone, {selected, disabled}) : null),
+        ...(themed
+          ? selectableVars(mode === 'default' ? 'solid' : mode, tone, {selected, disabled})
+          : null),
         ...style,
       }}
       variant={variant}

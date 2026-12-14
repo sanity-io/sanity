@@ -44,9 +44,9 @@ export function Tab({
   id,
   label = '',
   onClick,
-  focused: _focused,
-  selected: _selected,
-  tone: _tone,
+  'focused': _focused,
+  'selected': _selected,
+  'tone': _tone,
   ...props
 }: TabProps &
   Omit<HTMLProps<HTMLButtonElement>, 'as' | 'size' | 'label' | 'id'> &

@@ -11,7 +11,13 @@ import {
   useRef,
 } from 'react'
 
-import {isEditable, isDisabledRow, MENU_ROW_SELECTOR, MENU_SELECTOR, menuRows} from '../_shared/menuDom'
+import {
+  isEditable,
+  isDisabledRow,
+  MENU_ROW_SELECTOR,
+  MENU_SELECTOR,
+  menuRows,
+} from '../_shared/menuDom'
 import {useClickOutsideEvent} from '../_shared/overlayEvents'
 import {spacePx} from '../_shared/space'
 

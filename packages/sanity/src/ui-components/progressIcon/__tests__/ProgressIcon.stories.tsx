@@ -1,7 +1,8 @@
-import {Card} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, Flex, Icon, VStack} from 'ui5'
 
+import {Caption, Surface} from '../../__tests__/storyLayout'
 import {ProgressIcon} from '../ProgressIcon'
 
 /**
@@ -9,7 +10,7 @@ import {ProgressIcon} from '../ProgressIcon'
  * says exactly how much is done, not just that something is happening. The
  * pie-style fill sweeps clockwise from 12 o'clock as `progress` goes from `0`
  * to `1` (a fraction, not a percentage). Sized at `1em` and drawn in
- * `currentColor`, it scales and tints with the enclosing `Text` — the studio
+ * `currentColor`, it scales and tints with the enclosing text — the studio
  * uses it in `ValidationProgressIndicator` to show validation completing
  * across a release.
  */
@@ -26,6 +27,22 @@ const FRACTIONS = [0, 0.25, 0.5, 0.75, 1]
 const SIZES = [0, 1, 2, 3, 4] as const
 const MARGINS = ['-0.3125rem', '-0.375rem', '-0.4375rem', '-0.5rem', '-0.5625rem'] as const
 
+/** The icon at the size of a text size step, trimmed to its drawing as the call sites do. */
+function SizedProgressIcon(props: {progress: number; size: (typeof SIZES)[number]}) {
+  return (
+    <span
+      style={{
+        color: 'var(--sanity-color-surface-default-icon)',
+        display: 'inline-flex',
+        fontSize: `var(--sanity-font-text-${props.size}-font-size)`,
+        margin: MARGINS[props.size],
+      }}
+    >
+      <ProgressIcon progress={props.progress} />
+    </span>
+  )
+}
+
 /**
  * The sweep from empty to full, the text-size ladder, and the in-context
  * treatment from its call site. Note the known limitation at exactly
@@ -35,52 +52,40 @@ const MARGINS = ['-0.3125rem', '-0.375rem', '-0.4375rem', '-0.5rem', '-0.5625rem
  */
 export const AllVariants: Story = {
   render: () => (
-    <Flex gap={5} padding={4} flexDirection="column">
-      <Flex alignItems="center" gap={4}>
+    <VStack gap={8} padding={5}>
+      <HStack align="center" gap={5}>
         {FRACTIONS.map((progress) => (
-          <VStack gap={2} key={progress} style={{textAlign: 'center', alignItems: 'center'}}>
-            <Icon
-              size={4}
-              muted
-              icon={<ProgressIcon progress={progress} />}
-              style={{margin: MARGINS[4]}}
-            />
-            <Text muted size={1} as="div" trim={true}>
-              {progress}
-            </Text>
+          <VStack align="center" gap={2} key={progress}>
+            <SizedProgressIcon progress={progress} size={4} />
+            <Caption>{progress}</Caption>
           </VStack>
         ))}
-      </Flex>
-      <Flex alignItems="center" gap={4}>
+      </HStack>
+      <HStack align="center" gap={5}>
         {SIZES.map((size) => (
-          <VStack gap={2} key={size} style={{textAlign: 'center', alignItems: 'center'}}>
-            <Icon
-              size={size}
-              muted
-              icon={<ProgressIcon progress={0.66} />}
-              style={{margin: MARGINS[size]}}
-            />
-            <Text muted size={1} as="div" trim={true}>
-              size {size}
-            </Text>
+          <VStack align="center" gap={2} key={size}>
+            <SizedProgressIcon progress={0.66} size={size} />
+            <Caption>size {size}</Caption>
           </VStack>
         ))}
-      </Flex>
-      <Flex>
-        <Card padding={2} radius="full" tone="primary">
-          <Flex alignItems="center" gap={2}>
-            <Icon
-              size={1}
-              muted
-              icon={<ProgressIcon progress={0.4} />}
-              style={{color: 'var(--card-icon-color)', margin: MARGINS[1]}}
-            />
-            <Text size={1} as="div" trim={true} style={{color: 'var(--card-fg-color)'}}>
-              Validating 4 / 10
-            </Text>
-          </Flex>
-        </Card>
-      </Flex>
-    </Flex>
+      </HStack>
+      <HStack>
+        <Surface padding={2} style={{borderRadius: 9999}} tone="primary">
+          <HStack align="center" gap={2}>
+            <span
+              style={{
+                color: 'var(--sanity-color-surface-primary-icon)',
+                display: 'inline-flex',
+                fontSize: 'var(--sanity-font-text-1-font-size)',
+                margin: MARGINS[1],
+              }}
+            >
+              <ProgressIcon progress={0.4} />
+            </span>
+            <span style={{fontSize: 'var(--sanity-font-text-1-font-size)'}}>Validating 4 / 10</span>
+          </HStack>
+        </Surface>
+      </HStack>
+    </VStack>
   ),
 }
