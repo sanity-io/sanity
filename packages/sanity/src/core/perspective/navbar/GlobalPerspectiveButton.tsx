@@ -81,16 +81,6 @@ const styles = stylex.create({
     flex: 1,
     minWidth: 0,
   },
-  // The label takes the rest of the row and may shrink below its text, so a long label truncates
-  // with an ellipsis and the caret stays at the far edge
-  fullWidthLabel: {
-    flex: 1,
-    minWidth: 0,
-    overflow: 'hidden',
-    textAlign: 'start',
-    textOverflow: 'ellipsis',
-    whiteSpace: 'nowrap',
-  },
   tooltipContent: {
     maxWidth: '300px',
   },
@@ -222,11 +212,9 @@ export function GlobalPerspectiveButton(props: GlobalPerspectiveButtonProps) {
           text={uncutText}
           tooltipProps={null}
         >
-          {fullWidth ? (
-            <span {...stylex.props(styles.fullWidthLabel)}>{text}</span>
-          ) : (
-            <AnimatedTextWidth text={label}>{label}</AnimatedTextWidth>
-          )}
+          {/* The button truncates its own label with an ellipsis, so a full-width chip needs no
+              wrapper: it would hold the label at its measured width and clip it. */}
+          {fullWidth ? text : <AnimatedTextWidth text={label}>{label}</AnimatedTextWidth>}
         </Button>
       </Tooltip>
 

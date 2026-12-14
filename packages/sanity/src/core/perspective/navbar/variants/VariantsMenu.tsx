@@ -375,26 +375,24 @@ export function VariantsMenu({
                 </VStack>
               </VStack>
             )}
-            {!isFiltering && (
-              <div {...stylex.props(styles.footer)}>
-                <MenuSectionDivider placement="start" />
-                <VStack gap={1}>
-                  <MenuItem
-                    as="a"
-                    data-testid="view-all"
-                    href={viewAllHref}
-                    icon={<VariantMark size="row" />}
-                    onClick={handleViewAll}
-                    text={t('navbar.variant.menu.view-all')}
-                  />
-                  {allowCreate && (
-                    <Suspense fallback={null}>
-                      <NewVariantMenuItem onCreate={handleNewAudience} />
-                    </Suspense>
-                  )}
-                </VStack>
-              </div>
-            )}
+            <div hidden={isFiltering} {...stylex.props(styles.footer)}>
+              <MenuSectionDivider placement="start" />
+              <VStack gap={1}>
+                <MenuItem
+                  as="a"
+                  data-testid="view-all"
+                  href={viewAllHref}
+                  icon={<VariantMark size="row" />}
+                  onClick={handleViewAll}
+                  text={t('navbar.variant.menu.view-all')}
+                />
+                {allowCreate && (
+                  <Suspense fallback={null}>
+                    <NewVariantMenuItem onCreate={handleNewAudience} />
+                  </Suspense>
+                )}
+              </VStack>
+            </div>
           </Menu>
         }
         popover={{

@@ -45,8 +45,10 @@ const styles = stylex.create({
   critical: {
     color: `var(--release-avatar-color, ${semantic['--sanity-color-badge-critical-icon']})`,
   },
-  trim: {margin: '-0.375rem'},
-  trimLarge: {margin: '-0.4375rem'},
+  // A block, so that the glyph has no line box of its own to leave a gap under it. The negative
+  // margins trim the glyph's box to its visible size.
+  trim: {display: 'block', margin: '-0.375rem'},
+  trimLarge: {display: 'block', margin: '-0.4375rem'},
   box: {
     borderRadius: 3,
     display: 'flex',
