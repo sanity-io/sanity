@@ -19,7 +19,7 @@ import {Button} from '../../../../ui-components/button/Button'
  */
 export function MenuMarkSlot(props: {children: ReactNode}): JSX.Element {
   return (
-    <Flex flexShrink={0} justifyContent="center" style={{width: 17}}>
+    <Flex flexShrink={0} justifyContent="center" style={{width: 14}}>
       {props.children}
     </Flex>
   )
