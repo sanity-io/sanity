@@ -1,8 +1,7 @@
 import {BinaryDocumentIcon} from '@sanity/icons/BinaryDocument'
 import {UploadIcon} from '@sanity/icons/Upload'
-import {Card} from '@sanity/ui'
-import {Text, VStack, Flex, Icon} from 'ui5'
 
+import {Card, Flex, Icon, Text, VStack} from '../../../kit'
 import {Button} from '../../../ui-components/button/Button'
 import {FileInputButton} from '../../form/inputs/files/common/FileInputButton/FileInputButton'
 import {fileTarget} from '../../form/inputs/files/common/fileTarget/fileTarget'

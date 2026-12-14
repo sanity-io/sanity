@@ -1,5 +1,4 @@
-import {Flex} from 'ui5'
-
+import {Flex} from '../../../kit'
 import {ReleaseAvatar} from '../../releases/components/ReleaseAvatar'
 import {type VersionInfoDocumentStub} from '../../releases/store/types'
 import {useActiveReleases} from '../../releases/store/useActiveReleases'

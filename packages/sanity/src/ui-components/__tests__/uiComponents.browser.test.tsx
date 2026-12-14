@@ -135,6 +135,8 @@ describe('ui-components on the kit', () => {
       </TestWrapper>,
     )
 
+    // The first render of a file waits for the studio's i18n, so the gallery can mount a moment later
+    await expect.element(page.getByRole('button', {exact: true, name: 'Publish'})).toBeVisible()
     const publish = page.getByRole('button', {exact: true, name: 'Publish'}).element()
     expect(getComputedStyle(publish).backgroundColor).toBe('rgb(255, 65, 0)')
     expect(getComputedStyle(publish).color).toBe('rgb(11, 11, 11)')

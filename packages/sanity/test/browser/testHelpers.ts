@@ -869,7 +869,8 @@ export function testHelpers() {
      * Wait for focused node to have specific text content
      */
     waitForFocusedNodeText: async (text: string) => {
-      const maxWait = 5000
+      // As long as `expect.poll`'s timeout: the first test of a file also loads the editor's chunks
+      const maxWait = 10_000
       const interval = 50
       let elapsed = 0
 
