@@ -1,7 +1,15 @@
 import {type SanityDocument, type Schema, type ValidationMarker} from '@sanity/types'
 import type * as Validation from '@sanity/validation/_internal'
 import {type ValidationScheduling} from '@sanity/validation/_internal'
-import {BehaviorSubject, filter, firstValueFrom, Observable, of, type Subscription} from 'rxjs'
+import {
+  BehaviorSubject,
+  filter,
+  firstValueFrom,
+  Observable,
+  of,
+  Subject,
+  type Subscription,
+} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {getFallbackLocaleSource} from '../i18n/fallback'
@@ -334,5 +342,489 @@ describe('validateDocumentWithReferences reference existence', () => {
         version: AVAILABILITY_READABLE,
       }),
     ).resolves.toBe(false)
+  })
+
+  it('does not resubscribe to unchanged references when other fields change, and diffs added/removed references', async () => {
+    const runs = installRuns()
+    const subscribed = new Map<string, number>()
+    const unsubscribed = new Map<string, number>()
+
+    const observeDocumentPairAvailability = vi.fn((id: string) => {
+      subscribed.set(id, (subscribed.get(id) ?? 0) + 1)
+      return new Observable<{published: DocumentAvailability; draft: DocumentAvailability}>(
+        (subscriber) => {
+          subscriber.next({published: AVAILABILITY_READABLE, draft: AVAILABILITY_NOT_FOUND})
+          return () => {
+            unsubscribed.set(id, (unsubscribed.get(id) ?? 0) + 1)
+          }
+        },
+      )
+    })
+
+    const document$ = new BehaviorSubject<SanityDocument>({
+      ...movie('rev-1', 'Title 1'),
+      actors: [
+        {_key: 'a', _type: 'reference', _ref: 'actor-1'},
+        {_key: 'b', _type: 'reference', _ref: 'actor-2'},
+      ],
+    })
+
+    const subscription = validateDocumentWithReferences(
+      {
+        getClient: () => {
+          throw new Error('reference validation should not fetch')
+        },
+        observeDocumentPairAvailability,
+        schema: {} as Schema,
+        i18n: getFallbackLocaleSource(),
+      },
+      document$,
+    ).subscribe()
+
+    try {
+      expect(subscribed.get('actor-1')).toBe(1)
+      expect(subscribed.get('actor-2')).toBe(1)
+
+      // Editing a non-reference field must not resubscribe to existing references
+      document$.next({
+        ...movie('rev-2', 'Title 2'),
+        actors: [
+          {_key: 'a', _type: 'reference', _ref: 'actor-1'},
+          {_key: 'b', _type: 'reference', _ref: 'actor-2'},
+        ],
+      })
+
+      expect(subscribed.get('actor-1')).toBe(1)
+      expect(subscribed.get('actor-2')).toBe(1)
+      expect(unsubscribed.size).toBe(0)
+
+      // Removing actor-2 and adding actor-3 unsubscribes actor-2 and subscribes only actor-3
+      document$.next({
+        ...movie('rev-3', 'Title 3'),
+        actors: [
+          {_key: 'a', _type: 'reference', _ref: 'actor-1'},
+          {_key: 'c', _type: 'reference', _ref: 'actor-3'},
+        ],
+      })
+
+      expect(subscribed.get('actor-1')).toBe(1)
+      expect(subscribed.get('actor-2')).toBe(1)
+      expect(subscribed.get('actor-3')).toBe(1)
+      expect(unsubscribed.get('actor-2')).toBe(1)
+      expect(unsubscribed.get('actor-1')).toBeUndefined()
+      expect(runs.length).toBeGreaterThanOrEqual(0)
+    } finally {
+      subscription.unsubscribe()
+    }
+
+    expect(unsubscribed.get('actor-1')).toBe(1)
+    expect(unsubscribed.get('actor-3')).toBe(1)
+  })
+
+  it('revalidates when a referenced document availability changes after initial load', async () => {
+    vi.useFakeTimers()
+    try {
+      const runs = installRuns()
+      const availability$ = new BehaviorSubject<{
+        published: DocumentAvailability
+        draft: DocumentAvailability
+      }>({
+        published: AVAILABILITY_NOT_FOUND,
+        draft: AVAILABILITY_NOT_FOUND,
+      })
+
+      const subscription = validateDocumentWithReferences(
+        {
+          getClient: () => {
+            throw new Error('reference validation should not fetch')
+          },
+          observeDocumentPairAvailability: () => availability$,
+          schema: {} as Schema,
+          i18n: getFallbackLocaleSource(),
+        },
+        of({
+          ...movie('rev-1', 'Title'),
+          actor: {_type: 'reference', _ref: 'actor-1'},
+        }),
+      ).subscribe()
+
+      try {
+        await flushScheduled()
+        expect(runs).toHaveLength(1)
+        runs[0].finish([])
+        await flushScheduled()
+
+        // Same availability value does not trigger revalidation
+        availability$.next({published: AVAILABILITY_NOT_FOUND, draft: AVAILABILITY_NOT_FOUND})
+        await flushScheduled()
+        expect(runs).toHaveLength(1)
+
+        // Publishing the referenced document triggers revalidation
+        availability$.next({published: AVAILABILITY_READABLE, draft: AVAILABILITY_NOT_FOUND})
+        await flushScheduled()
+        expect(runs).toHaveLength(2)
+      } finally {
+        subscription.unsubscribe()
+      }
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('rejects pending lookups and errors validation when availability fails', async () => {
+    const calls: GetDocumentExists[] = []
+    evaluateDocumentObservable.mockImplementation(
+      (options: {getDocumentExists: GetDocumentExists}) => {
+        calls.push(options.getDocumentExists)
+        return of({markers: []})
+      },
+    )
+
+    let emitError: (err: Error) => void = () => {}
+    const observeDocumentPairAvailability = vi.fn(
+      () =>
+        new Observable<never>((subscriber) => {
+          emitError = (err) => subscriber.error(err)
+        }),
+    )
+
+    const errors: unknown[] = []
+    const subscription = validateDocumentWithReferences(
+      {
+        getClient: () => {
+          throw new Error('reference validation should not fetch')
+        },
+        observeDocumentPairAvailability,
+        schema: {} as Schema,
+        i18n: getFallbackLocaleSource(),
+      },
+      of({
+        ...movie('rev-1', 'Title 1'),
+        actor: {_type: 'reference', _ref: 'actor-1'},
+      }),
+    ).subscribe({error: (err) => errors.push(err)})
+
+    try {
+      await vi.waitFor(() => expect(calls.length).toBeGreaterThan(0))
+      const pendingLookup = calls[0]({id: 'actor-1'})
+      emitError(new Error('availability failed'))
+      await expect(pendingLookup).rejects.toThrow('availability failed')
+      expect(errors).toHaveLength(1)
+      expect(observeDocumentPairAvailability).toHaveBeenCalledTimes(1)
+    } finally {
+      subscription.unsubscribe()
+    }
+  })
+
+  it('settles late lookups for removed references without opening a new availability request', async () => {
+    const calls: GetDocumentExists[] = []
+    evaluateDocumentObservable.mockImplementation(
+      (options: {getDocumentExists: GetDocumentExists}) => {
+        calls.push(options.getDocumentExists)
+        return of({markers: []})
+      },
+    )
+
+    const observeDocumentPairAvailability = vi.fn(() => new Observable<never>())
+    const document$ = new BehaviorSubject<SanityDocument>({
+      ...movie('rev-1', 'Title 1'),
+      actor: {_type: 'reference', _ref: 'actor-1'},
+    })
+
+    const subscription = validateDocumentWithReferences(
+      {
+        getClient: () => {
+          throw new Error('reference validation should not fetch')
+        },
+        observeDocumentPairAvailability,
+        schema: {} as Schema,
+        i18n: getFallbackLocaleSource(),
+      },
+      document$,
+    ).subscribe()
+
+    try {
+      await vi.waitFor(() => expect(calls.length).toBeGreaterThan(0))
+      expect(observeDocumentPairAvailability).toHaveBeenCalledTimes(1)
+
+      document$.next({...movie('rev-2', 'Title 2')})
+      await expect(calls[0]({id: 'actor-1'})).resolves.toBe(true)
+      expect(observeDocumentPairAvailability).toHaveBeenCalledTimes(1)
+    } finally {
+      subscription.unsubscribe()
+    }
+  })
+
+  it('settles pending lookups as existing when a removed reference stream errors', async () => {
+    const calls: GetDocumentExists[] = []
+    evaluateDocumentObservable.mockImplementation(
+      (options: {getDocumentExists: GetDocumentExists}) => {
+        calls.push(options.getDocumentExists)
+        return of({markers: []})
+      },
+    )
+
+    const stream = new Subject<{published: DocumentAvailability; draft: DocumentAvailability}>()
+    const document$ = new BehaviorSubject<SanityDocument>({
+      ...movie('rev-1', 'Title 1'),
+      actor: {_type: 'reference', _ref: 'actor-1'},
+    })
+
+    const subscription = validateDocumentWithReferences(
+      {
+        getClient: () => {
+          throw new Error('reference validation should not fetch')
+        },
+        observeDocumentPairAvailability: () => stream,
+        schema: {} as Schema,
+        i18n: getFallbackLocaleSource(),
+      },
+      document$,
+    ).subscribe()
+
+    try {
+      await vi.waitFor(() => expect(calls.length).toBeGreaterThan(0))
+      const pendingLookup = calls[0]({id: 'actor-1'})
+
+      document$.next({...movie('rev-2', 'Title 2')})
+      stream.error(new Error('removed ref failed'))
+      await expect(pendingLookup).resolves.toBe(true)
+    } finally {
+      subscription.unsubscribe()
+    }
+  })
+
+  it('reads the version entry for pending lookups when a release document references a version id', async () => {
+    const calls: GetDocumentExists[] = []
+    evaluateDocumentObservable.mockImplementation(
+      (options: {getDocumentExists: GetDocumentExists}) => {
+        calls.push(options.getDocumentExists)
+        return of({markers: []})
+      },
+    )
+
+    const stream = new Subject<{
+      published: DocumentAvailability
+      draft: DocumentAvailability
+      version: DocumentAvailability
+    }>()
+
+    const subscription = validateDocumentWithReferences(
+      {
+        getClient: () => {
+          throw new Error('reference validation should not fetch')
+        },
+        observeDocumentPairAvailability: () => stream,
+        schema: {} as Schema,
+        i18n: getFallbackLocaleSource(),
+      },
+      of({
+        ...movie('rev-1', 'Title 1'),
+        _id: 'versions.release.movie',
+        actor: {_type: 'reference', _ref: 'versions.release.actor-1'},
+      }),
+    ).subscribe()
+
+    try {
+      await vi.waitFor(() => expect(calls.length).toBeGreaterThan(0))
+      const pendingLookup = calls[0]({id: 'versions.release.actor-1'})
+
+      stream.next({
+        published: AVAILABILITY_NOT_FOUND,
+        draft: AVAILABILITY_NOT_FOUND,
+        version: AVAILABILITY_READABLE,
+      })
+      await expect(pendingLookup).resolves.toBe(true)
+    } finally {
+      subscription.unsubscribe()
+    }
+  })
+
+  it('ignores late emissions from a reference stream that was removed while a lookup was pending', async () => {
+    const calls: GetDocumentExists[] = []
+    evaluateDocumentObservable.mockImplementation(
+      (options: {getDocumentExists: GetDocumentExists}) => {
+        calls.push(options.getDocumentExists)
+        return of({markers: []})
+      },
+    )
+
+    const streams: Subject<{published: DocumentAvailability; draft: DocumentAvailability}>[] = []
+    const observeDocumentPairAvailability = vi.fn(() => {
+      const stream = new Subject<{published: DocumentAvailability; draft: DocumentAvailability}>()
+      streams.push(stream)
+      return stream
+    })
+
+    const document$ = new BehaviorSubject<SanityDocument>({
+      ...movie('rev-1', 'Title 1'),
+      actor: {_type: 'reference', _ref: 'actor-1'},
+    })
+
+    const subscription = validateDocumentWithReferences(
+      {
+        getClient: () => {
+          throw new Error('reference validation should not fetch')
+        },
+        observeDocumentPairAvailability,
+        schema: {} as Schema,
+        i18n: getFallbackLocaleSource(),
+      },
+      document$,
+    ).subscribe()
+
+    try {
+      await vi.waitFor(() => expect(calls.length).toBeGreaterThan(0))
+      const pendingLookup = calls[0]({id: 'actor-1'})
+
+      document$.next({...movie('rev-2', 'Title 2')})
+      document$.next({...movie('rev-3', 'Title 3'), actor: {_type: 'reference', _ref: 'actor-1'}})
+      expect(streams).toHaveLength(2)
+
+      streams[1].next({published: AVAILABILITY_NOT_FOUND, draft: AVAILABILITY_NOT_FOUND})
+      streams[0].next({published: AVAILABILITY_READABLE, draft: AVAILABILITY_NOT_FOUND})
+
+      await expect(calls[calls.length - 1]({id: 'actor-1'})).resolves.toBe(false)
+      await expect(pendingLookup).resolves.toBe(true)
+    } finally {
+      subscription.unsubscribe()
+    }
+  })
+
+  it('re-subscribes per release and resolves draft _ref IDs cleanly', async () => {
+    const calls: GetDocumentExists[] = []
+    evaluateDocumentObservable.mockImplementation(
+      (options: {getDocumentExists: GetDocumentExists}) => {
+        calls.push(options.getDocumentExists)
+        return of({markers: []})
+      },
+    )
+
+    const observeDocumentPairAvailability = vi.fn((_id: string, options?: {version?: string}) =>
+      of({
+        published: AVAILABILITY_NOT_FOUND,
+        draft: AVAILABILITY_NOT_FOUND,
+        version: options?.version === 'releaseB' ? AVAILABILITY_READABLE : AVAILABILITY_NOT_FOUND,
+      }),
+    )
+
+    const document$ = new BehaviorSubject<SanityDocument>({
+      ...movie('rev-1', 'Title 1'),
+      _id: 'versions.releaseA.movie',
+      actor: {_type: 'reference', _ref: 'drafts.actor-1'},
+    })
+
+    const subscription = validateDocumentWithReferences(
+      {
+        getClient: () => {
+          throw new Error('reference validation should not fetch')
+        },
+        observeDocumentPairAvailability,
+        schema: {} as Schema,
+        i18n: getFallbackLocaleSource(),
+      },
+      document$,
+    ).subscribe()
+
+    try {
+      await vi.waitFor(() => expect(calls.length).toBeGreaterThan(0))
+      await expect(calls[0]({id: 'drafts.actor-1'})).resolves.toBe(false)
+
+      document$.next({
+        ...movie('rev-2', 'Title 2'),
+        _id: 'versions.releaseB.movie',
+        actor: {_type: 'reference', _ref: 'drafts.actor-1'},
+      })
+      await vi.waitFor(() => expect(calls.length).toBeGreaterThan(1))
+      await expect(calls[1]({id: 'drafts.actor-1'})).resolves.toBe(true)
+    } finally {
+      subscription.unsubscribe()
+    }
+  })
+
+  it('keeps shared release cache entries when one of two references to the same document is removed', async () => {
+    vi.useFakeTimers()
+    try {
+      const runs = installRuns()
+      const streams = new Map<
+        string,
+        Subject<{
+          published: DocumentAvailability
+          draft: DocumentAvailability
+          version: DocumentAvailability
+        }>
+      >()
+      const observeDocumentPairAvailability = vi.fn((id: string) => {
+        const stream = new Subject<{
+          published: DocumentAvailability
+          draft: DocumentAvailability
+          version: DocumentAvailability
+        }>()
+        streams.set(id, stream)
+        return stream
+      })
+
+      const document$ = new BehaviorSubject<SanityDocument>({
+        ...movie('rev-1', 'Title 1'),
+        _id: 'versions.release.movie',
+        actors: [
+          {_key: 'a', _type: 'reference', _ref: 'actor-1'},
+          {_key: 'b', _type: 'reference', _ref: 'drafts.actor-1'},
+        ],
+      })
+
+      const subscription = validateDocumentWithReferences(
+        {
+          getClient: () => {
+            throw new Error('reference validation should not fetch')
+          },
+          observeDocumentPairAvailability,
+          schema: {} as Schema,
+          i18n: getFallbackLocaleSource(),
+        },
+        document$,
+      ).subscribe()
+
+      try {
+        await flushScheduled()
+        runs[0].finish([])
+        await flushScheduled()
+
+        streams.get('actor-1')!.next({
+          published: AVAILABILITY_NOT_FOUND,
+          draft: AVAILABILITY_NOT_FOUND,
+          version: AVAILABILITY_NOT_FOUND,
+        })
+        streams.get('drafts.actor-1')!.next({
+          published: AVAILABILITY_NOT_FOUND,
+          draft: AVAILABILITY_NOT_FOUND,
+          version: AVAILABILITY_NOT_FOUND,
+        })
+
+        // Remove drafts.actor-1 while actor-1 remains
+        document$.next({
+          ...movie('rev-2', 'Title 2'),
+          _id: 'versions.release.movie',
+          actors: [{_key: 'a', _type: 'reference', _ref: 'actor-1'}],
+        })
+        await flushScheduled()
+        runs[1].finish([])
+        await flushScheduled()
+        expect(runs).toHaveLength(2)
+
+        // Updating the shared release version on actor-1 must still trigger revalidation
+        streams.get('actor-1')!.next({
+          published: AVAILABILITY_NOT_FOUND,
+          draft: AVAILABILITY_NOT_FOUND,
+          version: AVAILABILITY_READABLE,
+        })
+        await flushScheduled()
+        expect(runs).toHaveLength(3)
+      } finally {
+        subscription.unsubscribe()
+      }
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })
