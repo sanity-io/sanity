@@ -1,6 +1,6 @@
-import {Card} from '@sanity/ui'
 import {type ComponentType} from 'react'
-import {Text} from 'ui5'
+
+import {Card, Text} from '../../../../../ui-kit'
 
 interface TableEmptyStateProps {
   emptyState: string | ComponentType

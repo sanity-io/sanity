@@ -1,6 +1,6 @@
 import {type ReactNode} from 'react'
-import {Box, Flex, Text} from 'ui5'
 
+import {Box, Flex, Text} from '../../../../ui-kit'
 import {audienceMarkSlot, audienceTrailingSlot} from './VariantsMenu.css'
 
 /**

@@ -1,10 +1,9 @@
 import {type ReleaseDocument, type ScheduleReleaseAction} from '@sanity/client'
-import {useToast} from '@sanity/ui/toast'
 import {isPast} from 'date-fns/isPast'
 import {useCallback, useMemo, useState} from 'react'
-import {Text, VStack} from 'ui5'
 
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
+import {Text, useToast, VStack} from '../../../../ui-kit'
 import {useClient} from '../../../hooks/useClient'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {releasesLocaleNamespace} from '../../i18n'

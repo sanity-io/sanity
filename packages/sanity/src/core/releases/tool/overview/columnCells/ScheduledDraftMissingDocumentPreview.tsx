@@ -1,8 +1,7 @@
-import {Card} from '@sanity/ui'
 import {useMemo} from 'react'
 import {IntentLink} from 'sanity/router'
-import {Box} from 'ui5'
 
+import {Box, Card} from '../../../../../ui-kit'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {SanityDefaultPreview} from '../../../../preview/components/SanityDefaultPreview'
 import {useDocumentPreviewValues} from '../../../../tasks/hooks/useDocumentPreviewValues'

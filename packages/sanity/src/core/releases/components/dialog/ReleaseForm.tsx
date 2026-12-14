@@ -1,11 +1,6 @@
 import {type EditableReleaseDocument, type ReleaseType} from '@sanity/client'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {
-  // oxlint-disable-next-line no-restricted-imports -- fine-grained control needed
-  Button,
-  TabPanel,
-} from '@sanity/ui'
 import {addHours} from 'date-fns/addHours'
 import {startOfHour} from 'date-fns/startOfHour'
 import {
@@ -17,12 +12,11 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Text, Flex, VStack, Icon} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
-import {MenuItem} from '../../../../ui-kit'
+import {Button, Flex, Icon, MenuItem, TabPanel, Text, VStack} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {CONTENT_RELEASES_TIME_ZONE_SCOPE} from '../../../studio/constants'
 import {hasStoredReleaseData, useReleaseFormStorage} from '../../hooks/useReleaseFormStorage'

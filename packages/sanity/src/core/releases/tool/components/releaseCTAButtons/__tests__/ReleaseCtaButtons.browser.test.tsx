@@ -1,12 +1,11 @@
-import {Card} from '@sanity/ui'
 import {type ReactNode} from 'react'
-import {Flex} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {Card, Flex} from '../../../../../../ui-kit'
 import {studioDefaultLocaleResources} from '../../../../../i18n/bundles/studio'
 import {createMockDocument} from '../../../../__fixtures__/documentInRelease.fixture'
 import {activeASAPRelease, scheduledRelease} from '../../../../__fixtures__/release.fixture'

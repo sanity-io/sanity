@@ -1,18 +1,24 @@
 import {type ReleaseType} from '@sanity/client'
 import {PublishIcon} from '@sanity/icons/Publish'
-import {Card, TabList, useClickOutsideEvent} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {isBefore} from 'date-fns/isBefore'
 import {startOfMinute} from 'date-fns/startOfMinute'
 import {dequal as isEqual} from 'dequal/lite'
 import {useCallback, useMemo, useRef, useState} from 'react'
-import {styled} from 'styled-components'
-import {Spinner, Text, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {Popover} from '../../../../ui-components/popover/Popover'
 import {Tab} from '../../../../ui-components/tab/Tab'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
+import {
+  Card,
+  Flex,
+  Spinner,
+  TabList,
+  Text,
+  useClickOutsideEvent,
+  useToast,
+  VStack,
+} from '../../../../ui-kit'
 import {MONTH_PICKER_VARIANT} from '../../../components/inputs/DateInputs/calendar/Calendar'
 import {type CalendarLabels} from '../../../components/inputs/DateInputs/calendar/types'
 import {DatePicker} from '../../../components/inputs/DateInputs/DatePicker'
@@ -33,27 +39,7 @@ import {
 } from '../../util/util'
 import {ReleaseTime} from '../components/ReleaseTime'
 import {ReleaseDateInput} from './ReleaseDateInput'
-
-// The Schedule value reads as plain text (matching the other property values), but stays clickable
-// to open the picker: a flush, chrome-free button that only underlines on hover — no pill, and its
-// text sits on the same left edge as every other value.
-const ScheduleTrigger = styled.button`
-  appearance: none;
-  background: none;
-  border: 0;
-  margin: 0;
-  padding: 0;
-  display: block;
-  width: 100%;
-  min-width: 0;
-  text-align: left;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  &:hover {
-    text-decoration: underline;
-  }
-`
+import {scheduleTrigger} from './ReleaseTypePicker.css'
 
 export function ReleaseTypePicker(props: {release: NotArchivedRelease}): React.JSX.Element {
   const {release} = props
@@ -357,13 +343,14 @@ export function ReleaseTypePicker(props: {release: NotArchivedRelease}): React.J
         </Tooltip>
       ) : (
         <Card tone={tone} padding={0} style={{background: 'transparent'}}>
-          <ScheduleTrigger
+          <button
+            className={scheduleTrigger}
             ref={buttonRef}
             onClick={handleOnPickerClick}
             data-testid="release-type-picker"
           >
             {valueText}
-          </ScheduleTrigger>
+          </button>
         </Card>
       )}
     </Popover>

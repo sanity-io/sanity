@@ -1,7 +1,6 @@
 import {type ReleaseDocument} from '@sanity/client'
-import {Card} from '@sanity/ui'
-import {Flex} from 'ui5'
 
+import {Card, Flex} from '../../../../ui-kit'
 import {ReleaseMenuButton} from '../components/ReleaseMenuButton/ReleaseMenuButton'
 import {type ReleaseEvent} from './events/types'
 import {ReleaseActionButton} from './ReleaseActionButton'

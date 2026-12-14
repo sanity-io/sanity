@@ -1,8 +1,8 @@
 import {useTelemetry} from '@sanity/telemetry/react'
 import {useCallback} from 'react'
 import {useRouter} from 'sanity/router'
-import {Text} from 'ui5'
 
+import {Text} from '../../../../../ui-kit'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {ReleaseDetailLinkClicked} from '../../../__telemetry__/releases.telemetry'
 import {releasesLocaleNamespace} from '../../../i18n'

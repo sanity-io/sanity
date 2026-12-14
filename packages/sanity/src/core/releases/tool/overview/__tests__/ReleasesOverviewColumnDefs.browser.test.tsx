@@ -1,11 +1,10 @@
-import {Card, Text} from '@sanity/ui'
-import {VStack} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Card, Text, VStack} from '../../../../../ui-kit'
 import {studioDefaultLocaleResources} from '../../../../i18n/bundles/studio'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {
@@ -68,7 +67,7 @@ function OverviewColumns() {
           <OverviewCell column={documentCount} release={archivedScheduledRelease} />
         )}
         <VStack gap={2}>
-          <Text muted size={1} weight="medium">
+          <Text muted size={1} weight="medium" as="div" trim>
             document count
           </Text>
           <ReleaseDocumentsCounter documentCount={4} />

@@ -1,7 +1,6 @@
-import {useToast} from '@sanity/ui/toast'
 import {useEffect, useEffectEvent} from 'react'
-import {Text} from 'ui5'
 
+import {Text, useToast} from '../../ui-kit'
 import {useTranslation} from '../i18n/hooks/useTranslation'
 import {type IgnoredPerspectiveReason} from './resolveStickyPerspectiveName'
 import {useSetPerspective} from './useSetPerspective'

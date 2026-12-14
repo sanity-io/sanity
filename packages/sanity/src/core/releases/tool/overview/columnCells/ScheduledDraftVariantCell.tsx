@@ -1,6 +1,4 @@
-import {Skeleton} from '@sanity/ui'
-import {Box, Flex} from 'ui5'
-
+import {Box, Flex, Skeleton} from '../../../../../ui-kit'
 import {useScheduledDraftDocument} from '../../../../singleDocRelease/hooks/useScheduledDraftDocument'
 import {getDocumentVersionVariantId} from '../../../../util/getDocumentVersionVariant'
 import {type SystemVariant} from '../../../../variants/types'

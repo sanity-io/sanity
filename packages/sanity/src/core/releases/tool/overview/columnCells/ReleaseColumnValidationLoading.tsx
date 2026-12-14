@@ -1,5 +1,4 @@
-import {Spinner} from 'ui5'
-
+import {Spinner} from '../../../../../ui-kit'
 import {getReleaseIdFromReleaseDocumentId} from '../../../util/getReleaseIdFromReleaseDocumentId'
 import {useReleaseDocuments} from '../../detail/useReleaseDocuments'
 import {ValidationProgressIndicator} from '../../detail/ValidationProgressIndicator'
@@ -12,7 +11,7 @@ export function ReleaseColumnValidationLoading({releaseId}: {releaseId: string})
     <Spinner
       size={1}
       style={{
-        color: 'var(--sui-foreground-low)',
+        color: 'var(--card-muted-fg-color)',
       }}
     />
   ) : (

@@ -1,9 +1,8 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
-import {Card, Skeleton} from '@sanity/ui'
-import {Text, Box, Flex, Icon} from 'ui5'
 
 import {ToneIcon} from '../../../../../ui-components/toneIcon/ToneIcon'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
+import {Box, Card, Flex, Icon, Skeleton, Text} from '../../../../../ui-kit'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {getDocumentVersionVariantId} from '../../../../util/getDocumentVersionVariant'
 import {getVariantId} from '../../../../variants/tool/util'

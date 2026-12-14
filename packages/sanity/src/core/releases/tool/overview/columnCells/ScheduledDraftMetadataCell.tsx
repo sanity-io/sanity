@@ -1,8 +1,7 @@
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {Skeleton, useTheme_v2} from '@sanity/ui'
-import {Flex, Icon, VStack} from 'ui5'
 
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
+import {Flex, Icon, Skeleton, useKitTheme, VStack} from '../../../../../ui-kit'
 import {AvatarSkeleton, UserAvatar} from '../../../../components/userAvatar/UserAvatar'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {getPublishedId} from '../../../../util/draftUtils'
@@ -17,7 +16,7 @@ import {type TableRelease} from '../ReleasesOverview'
 /** Takes the place of the creator's avatar, which is unknown once history has been removed. */
 function HistoryRemovedIcon({documentId}: {documentId: string}) {
   const {t} = useTranslation(releasesLocaleNamespace)
-  const avatarSize = useTheme_v2().avatar.sizes[1]?.size
+  const avatarSize = useKitTheme().avatar.sizes[1]
   const {documentType: publishedDocumentType} = usePublishedDocumentType(getPublishedId(documentId))
 
   return (
