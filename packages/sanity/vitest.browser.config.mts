@@ -148,9 +148,6 @@ export default defineConfig({
     conditions: ['monorepo', ...defaultClientConditions],
     dedupe: ['react', 'react-dom', 'sanity', 'styled-components'],
   },
-  // The StyleX runtime injector that `runtimeInjection` compiles into every styled module is found
-  // only when the first such module loads, and its pre-bundling then reloads every test page
-  optimizeDeps: {include: ['@stylexjs/stylex/lib/stylex-inject']},
   test: {
     name: 'sanity-browser',
     include: ['./src/**/*.browser.test.{ts,tsx}'],
