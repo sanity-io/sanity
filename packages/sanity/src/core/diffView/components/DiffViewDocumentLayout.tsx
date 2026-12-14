@@ -61,7 +61,7 @@ function DiffViewDocumentLayoutProvider(props: DocumentLayoutProps) {
   const toast = useToast()
   const {t} = useTranslation(diffViewLocaleNamespace)
   const {log} = useTelemetry()
-  const isOwnerOf = useDiffViewOwnership(documentId)
+  const {isOwnerOf, isTelemetryOwner} = useDiffViewOwnership(documentId)
   const {isActive, documents} = useDiffViewState({
     onParamsError: (errors) => {
       toast.push({
@@ -73,7 +73,7 @@ function DiffViewDocumentLayoutProvider(props: DocumentLayoutProps) {
     },
     onActiveChanged: (previousState, state) => {
       if (selectActiveTransition(previousState, state) === 'entered') {
-        if (!isOwnerOf(state.documents?.previous.id)) return
+        if (!isTelemetryOwner()) return
         log(DiffViewEntered, {
           documentVariantTypes: documentIdsToVariantTypes([
             state.documents?.previous.id,
@@ -86,7 +86,7 @@ function DiffViewDocumentLayoutProvider(props: DocumentLayoutProps) {
       if (
         selectActiveTransition(previousState, state) === 'exited' &&
         typeof previousState !== 'undefined' &&
-        isOwnerOf(previousState.documents?.previous.id)
+        isTelemetryOwner()
       ) {
         log(DiffViewExited, {
           documentVariantTypes: documentIdsToVariantTypes([
@@ -97,7 +97,7 @@ function DiffViewDocumentLayoutProvider(props: DocumentLayoutProps) {
       }
     },
     onTargetDocumentsChanged: (previousState, state) => {
-      if (typeof previousState === 'undefined' || !isOwnerOf(state.documents?.previous.id)) {
+      if (typeof previousState === 'undefined' || !isTelemetryOwner()) {
         return
       }
 

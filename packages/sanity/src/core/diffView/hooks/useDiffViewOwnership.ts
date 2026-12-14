@@ -44,15 +44,19 @@ function isOwner(claim: Claim, previousDocumentId: string | undefined): boolean 
 }
 
 /**
- * Registers this document's diff view layout, and returns whether it owns a comparison, given its
- * previous document. The answer comes from the layouts mounted when it is called, so effects can
- * call it in the commit that mounts the layout. Render with `useIsDiffViewOwner` instead.
+ * Registers this document's diff view layout. `isOwnerOf` returns whether it owns a comparison,
+ * given its previous document. `isTelemetryOwner` returns whether it logs the diff view's
+ * telemetry: the first layout mounted does, and it stays the logger while it is mounted, so a
+ * compared document that mounts later takes over the dialog without the entry being logged again.
+ * Both answer from the layouts mounted when they are called, so effects can call them in the
+ * commit that mounts the layout. Render with `useIsDiffViewOwner` instead.
  *
  * @internal
  */
-export function useDiffViewOwnership(
-  documentId: string,
-): (previousDocumentId: string | undefined) => boolean {
+export function useDiffViewOwnership(documentId: string): {
+  isOwnerOf: (previousDocumentId: string | undefined) => boolean
+  isTelemetryOwner: () => boolean
+} {
   const claim = useMemo<Claim>(() => ({documentId}), [documentId])
 
   useLayoutEffect(() => {
@@ -64,7 +68,13 @@ export function useDiffViewOwnership(
     }
   }, [claim])
 
-  return useCallback((previousDocumentId) => isOwner(claim, previousDocumentId), [claim])
+  return useMemo(
+    () => ({
+      isOwnerOf: (previousDocumentId: string | undefined) => isOwner(claim, previousDocumentId),
+      isTelemetryOwner: () => claims.values().next().value === claim,
+    }),
+    [claim],
+  )
 }
 
 /**

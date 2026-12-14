@@ -12,6 +12,7 @@ import {beforeEach, describe, expect, test, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {type SingleWorkspace} from '../../../config/types'
+import {DiffViewEntered} from '../../__telemetry__/diffView.telemetry'
 import {useCompareVersionsDocuments} from '../../hooks/useCompareVersionsDocuments'
 import {useDiffView} from '../../hooks/useDiffView'
 import {diffViewUsEnglishLocaleBundle} from '../../i18n'
@@ -22,6 +23,13 @@ vi.mock('../DiffView', () => ({
   DiffView: ({documentId}: {documentId: string}) => (
     <div data-testid="diff-view-dialog">{documentId}</div>
   ),
+}))
+
+const telemetryLog = vi.hoisted(() => vi.fn())
+
+vi.mock('@sanity/telemetry/react', async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  useTelemetry: () => ({log: telemetryLog}),
 }))
 
 vi.mock('../../hooks/useCompareVersionsDocuments', () => ({
@@ -90,14 +98,15 @@ async function renderLayout({
     </TestProvider>
   )
 
-  render(children, {wrapper})
+  const {rerender} = render(children, {wrapper})
 
-  return {onNavigate}
+  return {onNavigate, rerender}
 }
 
 describe('DiffViewDocumentLayout', () => {
   beforeEach(() => {
     captured.diffView = null
+    telemetryLog.mockClear()
     vi.mocked(useCompareVersionsDocuments).mockReturnValue({
       previousId: 'doc-1',
       nextId: 'drafts.doc-1',
@@ -162,6 +171,32 @@ describe('DiffViewDocumentLayout', () => {
     expect(screen.getAllByTestId('diff-view-dialog').map((dialog) => dialog.textContent)).toEqual([
       owner,
     ])
+  })
+
+  test('logs the entry once when the compared document mounts after another one', async () => {
+    const searchParams: SearchParam[] = [
+      ['diffView', 'version'],
+      ['previousDocument', 'author,drafts.doc-2'],
+      ['nextDocument', 'author,versions.r1.doc-2'],
+    ]
+    const {rerender} = await renderLayout({searchParams})
+    expect(screen.getByTestId('diff-view-dialog')).toHaveTextContent('doc-1')
+
+    rerender(
+      <>
+        <Layout />
+        <DiffViewDocumentLayout
+          documentId="doc-2"
+          documentType="author"
+          renderDefault={renderDefault}
+        />
+      </>,
+    )
+
+    expect(screen.getAllByTestId('diff-view-dialog').map((dialog) => dialog.textContent)).toEqual([
+      'doc-2',
+    ])
+    expect(telemetryLog.mock.calls.filter(([event]) => event === DiffViewEntered)).toHaveLength(1)
   })
 
   test('renders only the document when the diff view is disabled', async () => {
