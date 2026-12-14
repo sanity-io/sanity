@@ -13,10 +13,10 @@ import {
 import {Radio, Select, Text, Box, Flex, type TextProps} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
+import {useCustomValidity} from '../../../ui-components/hooks/useCustomValidity'
 import {type CardTone, toneProps} from '../../../ui-components/tones/tones'
 import {ChangeIndicator} from '../../changeIndicators/ChangeIndicator'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
-import {useCustomValidity} from '../hooks/useCustomValidity'
 import {set, unset} from '../patch/patch'
 import {PatchEvent} from '../patch/PatchEvent'
 import {type StringInputProps} from '../types/inputProps'
@@ -144,7 +144,7 @@ function ValidatedSelect({
   customValidity?: string
   readOnly?: boolean
 }) {
-  const selectRef = useCustomValidity(ref, customValidity)
+  const selectRef = useCustomValidity(customValidity, ref)
 
   return (
     <Select
@@ -241,7 +241,7 @@ function RadioSelectItem(
     onChange(item)
   }, [item, onChange])
   const checked = value === item
-  const radioRef = useCustomValidity(ref, customValidity)
+  const radioRef = useCustomValidity(customValidity, ref)
   return (
     <Flex as="label" alignItems="center">
       <Radio
