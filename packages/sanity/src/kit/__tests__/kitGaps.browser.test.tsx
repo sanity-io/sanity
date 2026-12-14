@@ -451,9 +451,16 @@ describe('toasts', () => {
       </KitRoot>,
     )
     await userEvent.click(page.getByRole('button', {name: 'Push'}))
-    const title = page.getByText('Saved', {exact: true})
-    await expect.element(title).toBeVisible()
-    const rect = title.element().getBoundingClientRect()
+    // UI SDK also copies the title into its announcer, clipped to a pixel; measure the toast's own
+    const toastTitle = () =>
+      Array.from(document.querySelectorAll<HTMLElement>('body *')).find(
+        (element) =>
+          element.textContent === 'Saved' &&
+          element.childElementCount === 0 &&
+          element.getBoundingClientRect().width > 1,
+      )
+    await expect.poll(() => toastTitle() !== undefined).toBe(true)
+    const rect = toastTitle()!.getBoundingClientRect()
     expect(rect.left).toBeGreaterThan(window.innerWidth / 2)
     expect(rect.bottom).toBeGreaterThan(window.innerHeight / 2)
   })
