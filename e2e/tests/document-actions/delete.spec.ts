@@ -1,6 +1,7 @@
 import {expect} from '@playwright/test'
 
 import {expectCreatedStatus, expectPublishedStatus} from '../../helpers/documentStatusAssertions'
+import {expectToastText} from '../../helpers/toast'
 import {test} from '../../studio-test'
 
 const name = 'Test Name'
@@ -17,9 +18,7 @@ test(`unpublished documents can be deleted`, async ({page, createDraftDocument})
   await page.getByTestId('action-Delete').click()
   await page.getByTestId('confirm-button').click()
 
-  await expect(
-    page.getByText('The document was successfully deleted').filter({visible: true}),
-  ).toBeVisible()
+  await expectToastText(page, 'The document was successfully deleted')
 })
 
 test(`published documents can be deleted`, async ({page, createDraftDocument}) => {
@@ -39,9 +38,7 @@ test(`published documents can be deleted`, async ({page, createDraftDocument}) =
   await page.getByTestId('action-Delete').click()
   await page.getByTestId('confirm-button').click()
 
-  await expect(
-    page.getByText('The document was successfully deleted').filter({visible: true}),
-  ).toBeVisible()
+  await expectToastText(page, 'The document was successfully deleted')
 })
 
 test(`deleted document shows the right name from last revision`, async ({
@@ -72,9 +69,7 @@ test(`deleted document shows the right name from last revision`, async ({
   await page.getByTestId('confirm-button').click()
 
   // Wait for deletion to complete
-  await expect(
-    page.getByText('The document was successfully deleted').filter({visible: true}),
-  ).toBeVisible()
+  await expectToastText(page, 'The document was successfully deleted')
 
   // Navigate back to the original document URL once it's deleted since it navigates back to the initial structure
   await page.goto(documentUrl)

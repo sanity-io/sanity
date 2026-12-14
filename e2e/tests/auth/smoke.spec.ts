@@ -21,9 +21,7 @@ test.describe('Auth smoke test', () => {
 
     await page.goto(`${BASE_URL}/cookie`)
 
-    await expect(
-      page.locator('[data-ui="Heading"]:has-text("Choose login provider")'),
-    ).toBeVisible()
+    await expect(page.getByRole('heading', {name: 'Choose login provider'})).toBeVisible()
   })
 
   test('single tab logout shows login screen', async ({context}) => {
@@ -37,8 +35,6 @@ test.describe('Auth smoke test', () => {
     await page.locator('[id="user-menu"]').click()
     await page.getByText('Sign out').click()
 
-    await expect(
-      page.locator('[data-ui="Heading"]:has-text("Choose login provider")'),
-    ).toBeVisible()
+    await expect(page.getByRole('heading', {name: 'Choose login provider'})).toBeVisible()
   })
 })

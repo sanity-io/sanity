@@ -49,13 +49,9 @@ test.describe('Dual auth (cookie path): cross-tab sync', () => {
     await page1.locator('[id="user-menu"]').click()
     await page1.getByText('Sign out').click()
 
-    await expect(
-      page1.locator('[data-ui="Heading"]:has-text("Choose login provider")'),
-    ).toBeVisible()
+    await expect(page1.getByRole('heading', {name: 'Choose login provider'})).toBeVisible()
 
-    await expect(
-      page2.locator('[data-ui="Heading"]:has-text("Choose login provider")'),
-    ).toBeVisible()
+    await expect(page2.getByRole('heading', {name: 'Choose login provider'})).toBeVisible()
   })
 
   test('login after logout syncs across tabs via BroadcastChannel', async ({context}) => {
@@ -76,12 +72,8 @@ test.describe('Dual auth (cookie path): cross-tab sync', () => {
     await page2.locator('[id="user-menu"]').click()
     await page2.getByText('Sign out').click()
 
-    await expect(
-      page2.locator('[data-ui="Heading"]:has-text("Choose login provider")'),
-    ).toBeVisible()
-    await expect(
-      page1.locator('[data-ui="Heading"]:has-text("Choose login provider")'),
-    ).toBeVisible()
+    await expect(page2.getByRole('heading', {name: 'Choose login provider'})).toBeVisible()
+    await expect(page1.getByRole('heading', {name: 'Choose login provider'})).toBeVisible()
 
     // Simulate login by navigating back (cookie auth flow)
     page1Auth.logIn()
@@ -102,9 +94,7 @@ test.describe('Dual auth (cookie path): cross-tab sync', () => {
     await page.locator('[id="user-menu"]').click()
     await page.getByText('Sign out').click()
 
-    await expect(
-      page.locator('[data-ui="Heading"]:has-text("Choose login provider")'),
-    ).toBeVisible()
+    await expect(page.getByRole('heading', {name: 'Choose login provider'})).toBeVisible()
   })
 })
 
@@ -138,13 +128,9 @@ test.describe('Dual auth (token fallback): cross-tab sync', () => {
     await page1.locator('[id="user-menu"]').click()
     await page1.getByText('Sign out').click()
 
-    await expect(
-      page1.locator('[data-ui="Heading"]:has-text("Choose login provider")'),
-    ).toBeVisible()
+    await expect(page1.getByRole('heading', {name: 'Choose login provider'})).toBeVisible()
 
-    await expect(
-      page2.locator('[data-ui="Heading"]:has-text("Choose login provider")'),
-    ).toBeVisible()
+    await expect(page2.getByRole('heading', {name: 'Choose login provider'})).toBeVisible()
   })
 
   test('login after logout syncs across tabs via BroadcastChannel', async ({context}) => {
@@ -167,12 +153,8 @@ test.describe('Dual auth (token fallback): cross-tab sync', () => {
     await page2.locator('[id="user-menu"]').click()
     await page2.getByText('Sign out').click()
 
-    await expect(
-      page2.locator('[data-ui="Heading"]:has-text("Choose login provider")'),
-    ).toBeVisible()
-    await expect(
-      page1.locator('[data-ui="Heading"]:has-text("Choose login provider")'),
-    ).toBeVisible()
+    await expect(page2.getByRole('heading', {name: 'Choose login provider'})).toBeVisible()
+    await expect(page1.getByRole('heading', {name: 'Choose login provider'})).toBeVisible()
 
     // Simulate login via token exchange: navigate with #sid=<session-id>.
     // The auth store exchanges the SID for a token via GET /auth/fetch?sid=...,
@@ -197,8 +179,6 @@ test.describe('Dual auth (token fallback): cross-tab sync', () => {
     await page.locator('[id="user-menu"]').click()
     await page.getByText('Sign out').click()
 
-    await expect(
-      page.locator('[data-ui="Heading"]:has-text("Choose login provider")'),
-    ).toBeVisible()
+    await expect(page.getByRole('heading', {name: 'Choose login provider'})).toBeVisible()
   })
 })
