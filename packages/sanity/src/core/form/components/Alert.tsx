@@ -1,9 +1,8 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
 import {Children, type ComponentProps, type ReactNode} from 'react'
-import {Text, Flex, Box, VStack, type TextProps, Icon, type IconProps} from 'ui5'
 
+import {Box, Card, Flex, Icon, type IconProps, Text, type TextProps, VStack} from '../../../ui-kit'
 import {suffixBox} from './Alert.css'
 
 interface AlertProps extends Omit<ComponentProps<typeof Card>, 'title'> {

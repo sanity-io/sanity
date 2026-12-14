@@ -1,12 +1,11 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {DocumentIcon} from '@sanity/icons/Document'
 import {SearchIcon} from '@sanity/icons/Search'
-import {Badge, Box, Card, Flex, Stack, TextInput} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {type ReactNode, useMemo, useState} from 'react'
 import {expect, userEvent, waitFor, within} from 'storybook/test'
-import {Icon, Text} from 'ui5'
 
+import {Badge, Box, Card, Flex, Icon, Stack, Text, TextInput} from '../../../../ui-kit'
 import {CommandList} from '../CommandList'
 import {type CommandListItemContext} from '../types'
 

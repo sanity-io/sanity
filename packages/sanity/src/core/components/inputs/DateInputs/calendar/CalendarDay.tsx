@@ -1,7 +1,7 @@
-import {Card} from '@sanity/ui'
 import {isPast} from 'date-fns/isPast'
 import {useCallback} from 'react'
-import {Text} from 'ui5'
+
+import {Card, Text} from '../../../../../ui-kit'
 
 interface CalendarDayProps {
   date: Date

@@ -1,6 +1,5 @@
 import {ResetIcon} from '@sanity/icons/Reset'
 import {isTitledListValue, type TitledListValue} from '@sanity/types'
-import {Card, type CardTone, Radio, Select} from '@sanity/ui'
 import capitalize from 'lodash-es/capitalize.js'
 import {
   type ChangeEvent,
@@ -10,9 +9,9 @@ import {
   useMemo,
   type RefAttributes,
 } from 'react'
-import {Text, Box, Flex, type TextProps} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
+import {Box, Card, type CardTone, Flex, Radio, Select, Text, type TextProps} from '../../../ui-kit'
 import {ChangeIndicator} from '../../changeIndicators/ChangeIndicator'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {set, unset} from '../patch/patch'

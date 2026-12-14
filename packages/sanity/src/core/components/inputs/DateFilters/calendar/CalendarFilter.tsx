@@ -14,10 +14,10 @@ import {
   useState,
   type RefAttributes,
 } from 'react'
-import {Text, Flex, Box} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {TooltipDelayGroupProvider} from '../../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
+import {Box, Flex, Text} from '../../../../../ui-kit'
 import {type TimeZoneScope, useTimeZone} from '../../../../hooks/useTimeZone'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {ARROW_KEYS, DEFAULT_MONTH_NAMES} from '../../DateInputs/calendar/constants'

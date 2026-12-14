@@ -1,9 +1,9 @@
 import {AnimatePresence, motion} from 'motion/react'
 import {type ComponentType, type ReactNode, use} from 'react'
 import {BaseVariantComparisonContext} from 'sanity/_singletons'
-import {Flex, Text} from 'ui5'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
+import {Flex, Text} from '../../../ui-kit'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {usePerspective} from '../../perspective/usePerspective'
 import {ReleaseAvatarIcon} from '../../releases/components/ReleaseAvatar'

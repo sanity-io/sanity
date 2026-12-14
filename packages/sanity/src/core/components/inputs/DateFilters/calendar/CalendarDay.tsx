@@ -1,8 +1,8 @@
 import {CloseIcon} from '@sanity/icons/Close'
-import {Card, type CardTone} from '@sanity/ui'
 import {isWeekend} from 'date-fns/isWeekend'
 import {useCallback} from 'react'
-import {Flex, Icon, Text} from 'ui5'
+
+import {Card, type CardTone, Flex, Icon, Text} from '../../../../../ui-kit'
 
 export interface CalendarDayProps {
   date: Date // clock time

@@ -1,3 +1,8 @@
+import {render, waitFor} from '@testing-library/react'
+import {type ReactNode, useLayoutEffect, useMemo, useState} from 'react'
+import {beforeEach, describe, expect, test, vi} from 'vitest'
+
+import {createTestProvider} from '../../../../test/testUtils/TestProvider'
 /**
  * Dialogs render their content into the hosting pane's portal — outside the pane's DOM
  * subtree — and shadow the ambient `BoundaryElementProvider` with their own scroll box (#12721).
@@ -8,12 +13,7 @@
  * #14661 / #14726 happened, so these tests mount the real wrappers under a pane-shaped surface
  * and let them portal for real.
  */
-import {BoundaryElementProvider, PortalProvider} from '@sanity/ui'
-import {render, waitFor} from '@testing-library/react'
-import {type ReactNode, useLayoutEffect, useMemo, useState} from 'react'
-import {beforeEach, describe, expect, test, vi} from 'vitest'
-
-import {createTestProvider} from '../../../../test/testUtils/TestProvider'
+import {BoundaryElementProvider, PortalProvider} from '../../../ui-kit'
 import {PortalBoundaryProvider} from '../../components/portalBoundary/PortalBoundaryProvider'
 import {usePortalBoundary} from '../../components/portalBoundary/usePortalBoundary'
 import {useReferenceAutocompletePopoverBoundary} from '../hooks/useReferenceAutocompletePopoverBoundary'

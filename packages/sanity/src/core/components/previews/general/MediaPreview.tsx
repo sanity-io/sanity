@@ -1,8 +1,8 @@
 import {useMemo} from 'react'
-import {Text, Box} from 'ui5'
 import {getDevicePixelRatio} from 'use-device-pixel-ratio'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
+import {Box, Text} from '../../../../ui-kit'
 import {CircularProgress} from '../../progress/CircularProgress'
 import {Media} from '../_common/Media'
 import {PREVIEW_SIZES} from '../constants'

@@ -1,13 +1,10 @@
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, render, screen} from '@testing-library/react'
 import {type ComponentType, lazy, Suspense} from 'react'
 import {describe, expect, test} from 'vitest'
 
+import {KitProvider} from '../../../../ui-kit'
 import {CollapseMenu} from '../CollapseMenu'
 import {CollapseMenuButton} from '../CollapseMenuButton'
-
-const theme = buildTheme()
 
 function createLazyIcon() {
   let resolve!: (module: {default: ComponentType}) => void
@@ -29,7 +26,7 @@ describe('CollapseMenu', () => {
     // oxlint-disable-next-line testing-library/no-unnecessary-act -- the icon suspends during mount, and React only resumes work that suspended inside an awaited async `act`
     await act(async () => {
       render(
-        <ThemeProvider theme={theme}>
+        <KitProvider>
           <Suspense fallback={<div data-testid="fallback" />}>
             <CollapseMenu data-testid="collapse-menu">
               <CollapseMenuButton
@@ -41,7 +38,7 @@ describe('CollapseMenu', () => {
               />
             </CollapseMenu>
           </Suspense>
-        </ThemeProvider>,
+        </KitProvider>,
       )
     })
 

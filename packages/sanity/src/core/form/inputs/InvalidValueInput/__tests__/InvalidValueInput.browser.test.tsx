@@ -1,13 +1,12 @@
 import {defineField, defineType} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
-import {Text, VStack} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Card, Text, VStack} from '../../../../../ui-kit'
 import {InvalidValueInput} from '../InvalidValueInput'
 import {UntypedValueInput} from '../UntypedValueInput'
 

@@ -253,8 +253,8 @@ describe('UserAvatar', () => {
         </>,
       )
 
-      const [legacy, small, medium] = [...container.querySelectorAll(SKELETON)].map(
-        (skeleton) => getComputedStyle(skeleton).width,
+      const [legacy, small, medium] = [...container.querySelectorAll(SKELETON)].map((skeleton) =>
+        skeleton.getAttribute('data-avatar-size'),
       )
       expect(legacy).toBe(small)
       expect(legacy).not.toBe(medium)

@@ -1,8 +1,8 @@
 import {type Path, type DeprecatedProperty, type FormNodeValidation} from '@sanity/types'
 import {type HTMLProps, memo, type ReactNode, use} from 'react'
 import {BaseVariantComparisonContext} from 'sanity/_singletons'
-import {Box, VStack} from 'ui5'
 
+import {Box, VStack} from '../../../../ui-kit'
 import {type DocumentFieldActionNode} from '../../../config/document/fieldActions/types'
 import {type FormNodePresence} from '../../../presence/types'
 import {useFieldActions} from '../../field/actions/useFieldActions'
