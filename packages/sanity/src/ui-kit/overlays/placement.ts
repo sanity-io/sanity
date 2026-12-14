@@ -1,0 +1,77 @@
+/**
+ * Placement of a floating element relative to its reference, as in `@sanity/ui` v4.
+ *
+ * @public
+ */
+export type Placement =
+  | 'top'
+  | 'top-start'
+  | 'top-end'
+  | 'right'
+  | 'right-start'
+  | 'right-end'
+  | 'bottom'
+  | 'bottom-start'
+  | 'bottom-end'
+  | 'left'
+  | 'left-start'
+  | 'left-end'
+
+/** Base UI's default boundary: the ancestors that clip the popup. */
+export const CLIPPING_ANCESTORS = 'clipping-ancestors'
+
+type Side = 'top' | 'right' | 'bottom' | 'left'
+type Align = 'start' | 'center' | 'end'
+
+/** @internal */
+export function splitPlacement(placement: Placement): {side: Side; align: Align} {
+  const [side, align] = placement.split('-') as [Side, Align | undefined]
+  return {side, align: align ?? 'center'}
+}
+
+function isVertical(side: Side): boolean {
+  return side === 'top' || side === 'bottom'
+}
+
+/**
+ * Base UI positions a popup with `side`, `align` and a collision strategy rather than with a list
+ * of fallback placements, so the list is reduced to the one thing it can express: whether the
+ * popup may fall back to the other axis, and which side of it comes first.
+ */
+function getFallbackAxisSide(
+  placement: Placement,
+  fallbackPlacements: Placement[] | undefined,
+): 'start' | 'end' | 'none' {
+  const {side} = splitPlacement(placement)
+  if (!fallbackPlacements) return 'start'
+  for (const fallback of fallbackPlacements) {
+    const fallbackSide = splitPlacement(fallback).side
+    if (isVertical(fallbackSide) !== isVertical(side)) {
+      return fallbackSide === 'top' || fallbackSide === 'left' ? 'start' : 'end'
+    }
+  }
+  return 'none'
+}
+
+/**
+ * The `collisionAvoidance` of a Base UI positioner: flip to the opposite side when the popup does
+ * not fit, shift along the alignment axis to keep it on screen.
+ *
+ * @internal
+ */
+export function getCollisionAvoidance(options: {
+  placement: Placement
+  fallbackPlacements?: Placement[]
+  /** `false` keeps the popup on its side and aligned, wherever it ends up */
+  avoidCollisions: boolean
+}) {
+  const {avoidCollisions, fallbackPlacements, placement} = options
+  if (!avoidCollisions) {
+    return {side: 'none', align: 'none', fallbackAxisSide: 'none'} as const
+  }
+  return {
+    side: 'flip',
+    align: 'shift',
+    fallbackAxisSide: getFallbackAxisSide(placement, fallbackPlacements),
+  } as const
+}

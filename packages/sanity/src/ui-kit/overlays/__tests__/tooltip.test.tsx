@@ -1,0 +1,163 @@
+import {render, screen, waitFor} from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import {describe, expect, test, vi} from 'vitest'
+
+import {Tooltip, TooltipDelayGroupProvider, TooltipGroup} from '..'
+import {LayerProvider} from '../../layer'
+
+describe('Tooltip', () => {
+  test('opens on hover and closes when the pointer leaves', async () => {
+    const user = userEvent.setup()
+    render(
+      <Tooltip content="Tip" data-testid="tip">
+        <button type="button">reference</button>
+      </Tooltip>,
+    )
+    expect(screen.queryByTestId('tip')).toBeNull()
+
+    await user.hover(screen.getByRole('button', {name: 'reference'}))
+    expect((await screen.findByTestId('tip')).textContent).toBe('Tip')
+
+    await user.unhover(screen.getByRole('button', {name: 'reference'}))
+    await waitFor(() => expect(screen.queryByTestId('tip')).toBeNull())
+  })
+
+  test('opens on keyboard focus', async () => {
+    const user = userEvent.setup()
+    render(
+      <Tooltip content="Tip" data-testid="tip">
+        <button type="button">reference</button>
+      </Tooltip>,
+    )
+    await user.tab()
+    expect(await screen.findByTestId('tip')).toBeTruthy()
+  })
+
+  test('closes on a click of its reference, and passes the click on', async () => {
+    const user = userEvent.setup()
+    const onClick = vi.fn()
+    render(
+      <Tooltip content="Tip" data-testid="tip">
+        <button onClick={onClick} type="button">
+          reference
+        </button>
+      </Tooltip>,
+    )
+    await user.hover(screen.getByRole('button', {name: 'reference'}))
+    await screen.findByTestId('tip')
+
+    await user.click(screen.getByRole('button', {name: 'reference'}))
+    expect(onClick).toHaveBeenCalledTimes(1)
+    await waitFor(() => expect(screen.queryByTestId('tip')).toBeNull())
+  })
+
+  test('closes on Escape and lets the key reach the window', async () => {
+    const onKeyDown = vi.fn()
+    window.addEventListener('keydown', onKeyDown)
+    const user = userEvent.setup()
+    render(
+      <Tooltip content="Tip" data-testid="tip">
+        <button type="button">reference</button>
+      </Tooltip>,
+    )
+    await user.hover(screen.getByRole('button', {name: 'reference'}))
+    await screen.findByTestId('tip')
+
+    await user.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByTestId('tip')).toBeNull())
+    expect(onKeyDown).toHaveBeenCalledWith(expect.objectContaining({key: 'Escape'}))
+    window.removeEventListener('keydown', onKeyDown)
+  })
+
+  test('never opens without content, or while disabled', async () => {
+    const user = userEvent.setup()
+    render(
+      <>
+        <Tooltip content="" data-testid="empty">
+          <button type="button">no content</button>
+        </Tooltip>
+        <Tooltip content="Tip" data-testid="disabled" disabled>
+          <button type="button">disabled</button>
+        </Tooltip>
+      </>,
+    )
+    await user.hover(screen.getByRole('button', {name: 'no content'}))
+    await user.hover(screen.getByRole('button', {name: 'disabled'}))
+    await new Promise((resolve) => setTimeout(resolve, 50))
+    expect(screen.queryByTestId('empty')).toBeNull()
+    expect(screen.queryByTestId('disabled')).toBeNull()
+  })
+
+  test('waits for its open delay', async () => {
+    const user = userEvent.setup()
+    render(
+      <Tooltip content="Tip" data-testid="tip" delay={{open: 300, close: 0}}>
+        <button type="button">reference</button>
+      </Tooltip>,
+    )
+    await user.hover(screen.getByRole('button', {name: 'reference'}))
+    await new Promise((resolve) => setTimeout(resolve, 100))
+    expect(screen.queryByTestId('tip')).toBeNull()
+    expect(await screen.findByTestId('tip', {}, {timeout: 2000})).toBeTruthy()
+  })
+
+  test('renders only its child without one', () => {
+    const {container} = render(<Tooltip content="Tip" />)
+    expect(container.innerHTML).toBe('')
+  })
+
+  test('adds 200 to the z-index of the layer it opens in', async () => {
+    const user = userEvent.setup()
+    render(
+      <LayerProvider zOffset={10}>
+        <Tooltip content="Tip" data-testid="tip">
+          <button type="button">reference</button>
+        </Tooltip>
+      </LayerProvider>,
+    )
+    await user.hover(screen.getByRole('button', {name: 'reference'}))
+    const tip = await screen.findByTestId('tip')
+    expect(tip.closest<HTMLElement>('[data-ui="Tooltip"]')?.style.zIndex).toBe('210')
+  })
+})
+
+describe('TooltipDelayGroupProvider', () => {
+  test('opens a tooltip after the delay of the group', async () => {
+    const user = userEvent.setup()
+    render(
+      <TooltipDelayGroupProvider delay={{open: 300, close: 0}}>
+        <Tooltip content="Tip" data-testid="tip" delay={0}>
+          <button type="button">reference</button>
+        </Tooltip>
+      </TooltipDelayGroupProvider>,
+    )
+    await user.hover(screen.getByRole('button', {name: 'reference'}))
+    // The tooltip's own delay of 0 does not apply inside the group
+    await new Promise((resolve) => setTimeout(resolve, 100))
+    expect(screen.queryByTestId('tip')).toBeNull()
+    expect(await screen.findByTestId('tip', {}, {timeout: 2000})).toBeTruthy()
+  })
+})
+
+describe('TooltipGroup', () => {
+  test('renders the element of `as`, keeps its props, and groups the tooltips inside it', async () => {
+    const user = userEvent.setup()
+    render(
+      <TooltipGroup as="section" className="group" data-testid="group">
+        <Tooltip content="Tip" data-testid="tip" delay={0}>
+          <button type="button">reference</button>
+        </Tooltip>
+      </TooltipGroup>,
+    )
+    const group = screen.getByTestId('group')
+    expect(group.tagName).toBe('SECTION')
+    expect(group.dataset.ui).toBe('TooltipGroup')
+    expect(group.classList.contains('group')).toBe(true)
+
+    // The group's delay of 500ms replaces the tooltip's own
+    await user.hover(screen.getByRole('button', {name: 'reference'}))
+    await new Promise((resolve) => setTimeout(resolve, 100))
+    expect(screen.queryByTestId('tip')).toBeNull()
+    expect(await screen.findByTestId('tip', {}, {timeout: 2000})).toBeTruthy()
+  })
+})
