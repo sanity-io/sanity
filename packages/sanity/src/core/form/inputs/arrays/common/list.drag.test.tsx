@@ -1,7 +1,7 @@
 import {render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {useState} from 'react'
-import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
+import {afterEach, beforeAll, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {KitProvider} from '../../../../../ui-kit'
 import {DragHandle} from './DragHandle'
@@ -20,11 +20,6 @@ function mockRowRects() {
   return vi
     .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
     .mockImplementation(function getBoundingClientRect(this: HTMLElement) {
-      // The tooltip of a drag handle renders in a portal, outside the list: it keeps the layout
-      // jsdom gives it, as a mock that places it over the list would send its positioning in loops
-      if (!this.closest('[data-testid="sortable-root"]')) {
-        return new DOMRect()
-      }
       const row = this.closest<HTMLElement>('[data-index]')
       // Anything outside a row (the list itself) spans all rows, so drags can stay inside it
       const top = row ? Number(row.dataset.index) * (ROW_HEIGHT + ROW_GAP) : 0
@@ -57,17 +52,15 @@ function SortableRows(props: {
       <button type="button" onClick={() => setHandleGeneration((current) => current + 1)}>
         remount handles
       </button>
-      <div data-testid="sortable-root">
-        <List axis="y" items={ITEMS} sortable onItemMove={onItemMove}>
-          {ITEMS.map((id, index) => (
-            <Item key={id} id={id} sortable data-index={index}>
-              <div data-testid={`handle-${id}`}>
-                <DragHandle key={handleGeneration} readOnly={readOnly} />
-              </div>
-            </Item>
-          ))}
-        </List>
-      </div>
+      <List axis="y" items={ITEMS} sortable onItemMove={onItemMove}>
+        {ITEMS.map((id, index) => (
+          <Item key={id} id={id} sortable data-index={index}>
+            <div data-testid={`handle-${id}`}>
+              <DragHandle key={handleGeneration} readOnly={readOnly} />
+            </div>
+          </Item>
+        ))}
+      </List>
     </KitProvider>
   )
 }
@@ -87,6 +80,12 @@ async function dragDownOneRow(handle: HTMLElement) {
 }
 
 describe('sortable list drag and drop', () => {
+  // The drag handle's tooltip loads lazily, and the handle remounts when it has loaded. Without this,
+  // that remount lands while the keyboard drag starts and the activator ref keeps updating state
+  beforeAll(async () => {
+    await import('../../../../../ui-components/tooltip/Tooltip.lazy')
+  })
+
   let rectSpy: ReturnType<typeof mockRowRects>
 
   beforeEach(() => {
