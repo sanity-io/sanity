@@ -1,9 +1,7 @@
 import {type ReleaseDocument, type ReleaseType} from '@sanity/client'
-import {Card} from '@sanity/ui'
 import {type JSX, type RefObject, useMemo} from 'react'
-import {styled} from 'styled-components'
-import {Spinner, Flex, VStack} from 'ui5'
 
+import {Card, Flex, Spinner, VStack} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {CreateReleaseMenuItem} from '../../../releases/components/CreateReleaseMenuItem'
 import {useActiveReleases} from '../../../releases/store/useActiveReleases'
@@ -16,6 +14,7 @@ import {type ReleasesNavMenuItemPropsGetter} from '../../types'
 import {FilterNoMatches} from '../FilterNoMatches'
 import {MenuSectionDivider} from '../MenuSectionDivider'
 import {AgentBundleMenuItem} from './AgentBundleMenuItem'
+import {stickyBottomCard, stickyTopCard} from './ReleasesList.css'
 import {getRangePosition, ReleasesMenuItem, type LayerRange} from './ReleasesMenuItem'
 import {ReleaseTypeMenuSection} from './ReleaseTypeMenuSection'
 import {ScheduledDraftsMenuItem} from './ScheduledDraftsMenuItem'
@@ -23,20 +22,6 @@ import {type ScrollElement} from './useScrollIndicatorVisibility'
 import {ViewContentReleasesMenuItem} from './ViewContentReleasesMenuItem'
 
 const orderedReleaseTypes: ReleaseType[] = ['asap', 'scheduled', 'undecided']
-
-const StickyCard = styled(Card)`
-  position: sticky;
-  z-index: 2;
-  background: var(--card-bg-color);
-`
-
-const StickyTopCard = styled(StickyCard)`
-  top: 0;
-`
-
-const StickyBottomCard = styled(StickyCard)`
-  bottom: 0;
-`
 
 function matchesPerspectiveFilter(label: string, normalizedQuery: string): boolean {
   return label.toLowerCase().includes(normalizedQuery)
@@ -192,7 +177,8 @@ export function ReleasesList({
     // menu's bottom edge
     <Card radius={3} paddingBottom={variantsEnabled && !showBottom ? 1 : 0}>
       {showTop && (
-        <StickyTopCard
+        <Card
+          className={stickyTopCard}
           data-menu-pinned="top"
           borderBottom={!variantsEnabled}
           padding={variantsEnabled ? undefined : 1}
@@ -218,7 +204,7 @@ export function ReleasesList({
             )}
           </VStack>
           {hasScrollingGroups && <MenuSectionDivider placement="end" />}
-        </StickyTopCard>
+        </Card>
       )}
       {showAgentBundle && agentBundles[0] && (
         <Card
@@ -255,7 +241,8 @@ export function ReleasesList({
       )}
       {!isFiltering && (
         // 8px below the last row: the menu's bottom inset
-        <StickyBottomCard
+        <Card
+          className={stickyBottomCard}
           data-menu-pinned="bottom"
           borderTop={!variantsEnabled}
           paddingX={2}
@@ -276,7 +263,7 @@ export function ReleasesList({
               </>
             )}
           </VStack>
-        </StickyBottomCard>
+        </Card>
       )}
     </Card>
   )

@@ -1,9 +1,8 @@
 import {SparkleIcon} from '@sanity/icons/Sparkle'
 import {memo, useCallback} from 'react'
-import {Text, Box, Flex, Icon} from 'ui5'
 
 import {MenuLeadingColumn} from '../../../../ui-components/menuLeadingColumn/MenuLeadingColumn'
-import {MenuItem} from '../../../../ui-kit'
+import {Box, Flex, Icon, MenuItem, Text} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type AgentBundle} from '../../../store/agent/createAgentBundlesStore'
 import {usePerspective} from '../../usePerspective'

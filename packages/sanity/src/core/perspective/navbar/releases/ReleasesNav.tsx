@@ -1,7 +1,6 @@
-import {Card} from '@sanity/ui'
 import {type ComponentType} from 'react'
-import {styled} from 'styled-components'
 
+import {Card} from '../../../../ui-kit'
 import {useReleasesToolAvailable} from '../../../schedules/hooks/useReleasesToolAvailable'
 import {useWorkspace} from '../../../studio/workspace'
 import {ReleasesToolLink} from '../../ReleasesToolLink'
@@ -9,24 +8,7 @@ import {type ReleasesNavMenuItemPropsGetter} from '../../types'
 import {usePerspective} from '../../usePerspective'
 import {CurrentGlobalPerspectiveLabel} from '../currentGlobalPerspectiveLabel'
 import {ReleasesMenu} from './ReleasesMenu'
-
-const ReleasesNavContainer = styled(Card)`
-  position: relative;
-  display: flex;
-  &:not([hidden]) {
-    display: flex;
-  }
-  align-items: center;
-  gap: 2px;
-  padding: 2px;
-  margin: -4px 0;
-
-  a:hover,
-  button:hover {
-    position: relative;
-    z-index: 2;
-  }
-`
+import {releasesNavContainer} from './ReleasesNav.css'
 
 interface Props {
   /** Stretches the variants chip to its parent's width. The classic pill keeps its own width. */
@@ -75,10 +57,18 @@ export const ReleasesNav: ComponentType<Props> = ({
   if (variantsEnabled) return menu
 
   return (
-    <ReleasesNavContainer border data-ui="ReleasesNav" flex="none" radius="full" tone="inherit">
+    <Card
+      border
+      className={releasesNavContainer}
+      data-ui="ReleasesNav"
+      display="flex"
+      flex="none"
+      radius="full"
+      tone="inherit"
+    >
       {withReleasesToolButton && releasesToolAvailable && <ReleasesToolLink />}
       <CurrentGlobalPerspectiveLabel selectedPerspective={selectedPerspective} />
       {menu}
-    </ReleasesNavContainer>
+    </Card>
   )
 }

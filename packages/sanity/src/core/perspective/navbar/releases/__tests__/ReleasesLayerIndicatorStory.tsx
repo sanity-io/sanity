@@ -1,8 +1,6 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
-
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
+import {Card, Text, VStack} from '../../../../../ui-kit'
 import {ReleasesMenuItemIndicator, ReleasesMenuLabelIndicator} from '../ReleasesLayerIndicator'
 
 /**
