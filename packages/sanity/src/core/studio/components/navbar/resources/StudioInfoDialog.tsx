@@ -4,15 +4,24 @@ import {LaunchIcon} from '@sanity/icons/Launch'
 import {RefreshIcon} from '@sanity/icons/Refresh'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {SanityMonogram} from '@sanity/logos'
-import {Badge, Card, Inline} from '@sanity/ui'
 import {useEffect, useId} from 'react'
 import semver, {type SemVer} from 'semver'
-import {styled} from 'styled-components'
-import {Spinner, Text, Flex, Grid, VStack, Icon, Link} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
+import {
+  Badge,
+  Card,
+  Flex,
+  Grid,
+  Icon,
+  Inline,
+  Link,
+  Spinner,
+  Text,
+  VStack,
+} from '../../../../../ui-kit'
 import {TextWithTone} from '../../../../components/textWithTone/TextWithTone'
 import {isProd} from '../../../../environment'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -21,18 +30,11 @@ import {useEnvAwareSanityWebsiteUrl} from '../../../hooks/useEnvAwareSanityWebsi
 import {usePackageVersionStatus} from '../../../packageVersionStatus/usePackageVersionStatus'
 import {reloadStudio} from '../../../reloadStudio'
 import {useWorkspace} from '../../../workspace'
+import {monogramContainer, truncateBadge} from './StudioInfoDialog.css'
 
 interface StudioInfoDialogProps {
   onClose: () => void
 }
-
-const MonogramContainer = styled(Card).attrs({
-  overflow: 'hidden',
-  radius: 4,
-})`
-  height: ${75}px;
-  width: ${75}px;
-`
 
 function getVersionType(ver: SemVer): 'development' | 'prerelease' | 'default' {
   if (ver.prerelease.length === 0) {
@@ -43,17 +45,6 @@ function getVersionType(ver: SemVer): 'development' | 'prerelease' | 'default' {
   }
   return 'prerelease'
 }
-
-const TruncateBadge = styled(Badge)`
-  display: block;
-
-  span {
-    display: block;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: clip;
-  }
-`
 
 const HEX_ONLY = /^[0-9a-fA-F]+$/i
 function resolveGithubURLFromVersion(ver: SemVer) {
@@ -211,9 +202,9 @@ export function StudioInfoDialog(props: StudioInfoDialogProps) {
 
       <Flex gap={3} paddingY={3} flexDirection="column">
         <Flex alignItems="center" justifyContent="center" paddingY={4}>
-          <MonogramContainer>
+          <Card className={monogramContainer} overflow="hidden" radius={4}>
             <SanityMonogram height={75} width={75} />
-          </MonogramContainer>
+          </Card>
         </Flex>
         <Grid gridTemplateColumns="repeat(2, minmax(0, 1fr))" gap={2}>
           <Flex justifyContent="flex-end" alignItems="center">
@@ -243,9 +234,9 @@ export function StudioInfoDialog(props: StudioInfoDialogProps) {
             }
           >
             <Flex gap={2} alignItems="center" paddingRight={2}>
-              <TruncateBadge tone={versionBadgeTone}>
+              <Badge className={truncateBadge} tone={versionBadgeTone}>
                 {currentVersion ? ensureVersionPrefix(currentVersion.version) : 'unknown'}
-              </TruncateBadge>
+              </Badge>
               {githubUrl && (
                 <Button
                   as="a"

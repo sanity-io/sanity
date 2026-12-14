@@ -1,7 +1,9 @@
 import {css} from '#styled-system/css'
 
 export const menu = css({
-  maxWidth: '260px',
+  '&&': {
+    maxWidth: '260px',
+  },
 })
 
 export const footerStack = css({

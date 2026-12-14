@@ -1,9 +1,9 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {SearchIcon} from '@sanity/icons/Search'
 import {isDeprecatedSchemaType} from '@sanity/types'
-import {Card, TextInput, type TextInputProps, useClickOutsideEvent} from '@sanity/ui'
 import {
   type ChangeEvent,
+  type CSSProperties,
   type KeyboardEvent,
   lazy,
   Suspense,
@@ -13,10 +13,20 @@ import {
   useState,
 } from 'react'
 import ReactFocusLock from 'react-focus-lock'
-import {Text, Flex, VStack} from 'ui5'
 
 import {Button, type ButtonProps} from '../../../../../ui-components/button/Button'
+import {Dialog} from '../../../../../ui-components/dialog/Dialog'
+import {Popover} from '../../../../../ui-components/popover/Popover'
 import {Tooltip, type TooltipProps} from '../../../../../ui-components/tooltip/Tooltip'
+import {
+  Card,
+  Flex,
+  Text,
+  TextInput,
+  type TextInputProps,
+  useClickOutsideEvent,
+  VStack,
+} from '../../../../../ui-kit'
 import {InsufficientPermissionsMessage} from '../../../../components/InsufficientPermissionsMessage'
 import {useSchema} from '../../../../hooks/useSchema'
 import {useGetI18nText} from '../../../../i18n/hooks/useGetI18nText'
@@ -25,13 +35,13 @@ import {useCurrentUser} from '../../../../store/user/hooks'
 import {useColorSchemeValue} from '../../../colorScheme'
 import {filterOptions} from './filter'
 import {
-  DialogHeaderCard,
-  PopoverHeaderCard,
-  PopoverListFlex,
-  RootFlex,
-  StyledDialog,
-  StyledPopover,
-} from './NewDocumentButton.style'
+  dialog,
+  headerCard,
+  itemHeightVar,
+  maxItemsVar,
+  popover,
+  popoverList,
+} from './NewDocumentButton.css'
 import {type NewDocumentListProps} from './NewDocumentList'
 import {INLINE_PREVIEW_HEIGHT} from './NewDocumentListOption'
 import {type ModalType, type NewDocumentOption} from './types'
@@ -224,7 +234,8 @@ export function NewDocumentButton(props: NewDocumentButtonProps) {
         </Tooltip>
 
         {open && (
-          <StyledDialog
+          <Dialog
+            className={dialog}
             header={title}
             id="create-new-document-dialog"
             onClickOutside={handleClose}
@@ -233,21 +244,21 @@ export function NewDocumentButton(props: NewDocumentButtonProps) {
             scheme={scheme}
             width={1}
           >
-            <RootFlex flexDirection="column" flexBasis="0%" flexGrow={1} height="100%">
-              <DialogHeaderCard padding={2} borderBottom>
+            <Flex flexDirection="column" flexBasis="0%" flexGrow={1} height="100%">
+              <Card className={headerCard} padding={2} borderBottom>
                 <TextInput
                   data-testid="new-document-button-search-input"
                   {...sharedTextInputProps}
                 />
-              </DialogHeaderCard>
+              </Card>
 
               <Flex flexDirection="column" overflow="hidden">
                 <Suspense fallback={null}>
                   <NewDocumentList {...sharedListProps} />
                 </Suspense>
               </Flex>
-            </RootFlex>
-          </StyledDialog>
+            </Flex>
+          </Dialog>
         )}
       </>
     )
@@ -255,7 +266,8 @@ export function NewDocumentButton(props: NewDocumentButtonProps) {
 
   // Popover
   return (
-    <StyledPopover
+    <Popover
+      className={popover}
       constrainSize
       onKeyDown={handlePopoverKeyDown}
       open={open}
@@ -265,35 +277,40 @@ export function NewDocumentButton(props: NewDocumentButtonProps) {
       ref={popoverRef}
       scheme={scheme}
       content={
-        <RootFlex
+        <Flex
+          as={ReactFocusLock}
           flexDirection="column"
           flexBasis="0%"
           flexGrow={1}
-          forwardedAs={ReactFocusLock}
           height="100%"
           returnFocus
         >
-          <PopoverHeaderCard sizing="border">
+          <Card className={headerCard} sizing="border">
             <VStack>
               <Card borderBottom padding={1}>
                 <TextInput {...sharedTextInputProps} fontSize={1} radius={1} />
               </Card>
             </VStack>
-          </PopoverHeaderCard>
+          </Card>
 
-          <PopoverListFlex
-            $itemHeight={INLINE_PREVIEW_HEIGHT}
-            $maxDisplayedItems={MAX_DISPLAYED_ITEMS}
+          <Flex
+            className={popoverList}
             flexDirection="column"
             overflow="hidden"
+            style={
+              {
+                [itemHeightVar]: `${INLINE_PREVIEW_HEIGHT}px`,
+                [maxItemsVar]: MAX_DISPLAYED_ITEMS,
+              } as CSSProperties
+            }
           >
             {open && (
               <Suspense fallback={null}>
                 <NewDocumentList {...sharedListProps} />
               </Suspense>
             )}
-          </PopoverListFlex>
-        </RootFlex>
+          </Flex>
+        </Flex>
       }
     >
       <div>
@@ -308,6 +325,6 @@ export function NewDocumentButton(props: NewDocumentButtonProps) {
           </div>
         </Tooltip>
       </div>
-    </StyledPopover>
+    </Popover>
   )
 }
