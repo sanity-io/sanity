@@ -1,7 +1,8 @@
 import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
 import {type ReactNode} from 'react'
-import {Box, Flex, Text} from 'ui5'
+
+import {Box, Flex, Text} from '../../../../kit'
 
 const styles = stylex.create({
   /**

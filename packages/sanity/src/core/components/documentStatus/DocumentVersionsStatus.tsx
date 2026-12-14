@@ -1,8 +1,7 @@
-import {Card} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
-import {Text, Flex, Box, VStack} from 'ui5'
 
+import {Box, Card, Flex, Text, VStack} from '../../../kit'
 import {useDocumentVersionTitle} from '../../hooks/useDocumentVersionTitle'
 import {useRelativeTime} from '../../hooks/useRelativeTime'
 import {useSchema} from '../../hooks/useSchema'
@@ -114,9 +113,9 @@ function VersionStatus({version}: DocumentVersionStatusItem) {
   })
 
   return (
-    <Box className={stylex.props(styles.versionStatusItem).className}>
+    <Box xstyle={styles.versionStatusItem}>
       <Flex gap={2} justifyContent="space-between" paddingY={2}>
-        <VStack className={stylex.props(styles.titleStack).className} gap={2}>
+        <VStack xstyle={styles.titleStack} gap={2}>
           <Text
             size={1}
             title={isTruncated ? fullTitle : undefined}
@@ -126,13 +125,7 @@ function VersionStatus({version}: DocumentVersionStatusItem) {
           >
             {title}
           </Text>
-          <Text
-            className={stylex.props(styles.updatedAtText).className}
-            muted
-            size={1}
-            as="div"
-            trim={true}
-          >
+          <Text xstyle={styles.updatedAtText} muted size={1} as="div" trim={true}>
             {timestampLabel}
           </Text>
         </VStack>

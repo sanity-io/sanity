@@ -1,9 +1,8 @@
 import {SparkleIcon} from '@sanity/icons/Sparkle'
 import * as stylex from '@stylexjs/stylex'
 import {memo, useCallback} from 'react'
-import {Text, Box, Flex, Icon} from 'ui5'
 
-import {MenuItem} from '../../../../kit'
+import {Box, Flex, Icon, MenuItem, Text} from '../../../../kit'
 import {MenuLeadingColumn} from '../../../../ui-components/menuLeadingColumn/MenuLeadingColumn'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type AgentBundle} from '../../../store/agent/createAgentBundlesStore'
@@ -17,12 +16,12 @@ const styles = stylex.create({
    * like the release rows' icons do instead of staying accent-on-accent.
    */
   agentBundleIcon: {
-    '--sui-icon-color': {
+    color: {
       'default': 'var(--card-badge-suggest-icon-color)',
       ':is([data-ui="MenuItem"]:hover *, [data-ui="MenuItem"][data-hovered] *, [data-ui="MenuItem"]:is([data-selected], [data-highlighted]) *, [data-ui="MenuItem"][data-pressed] *)':
         'var(--card-icon-color)',
     },
-    'margin': -6,
+    margin: -6,
   },
 })
 
@@ -56,20 +55,12 @@ export const AgentBundleMenuItem = memo(function AgentBundleMenuItem({
         {variantsEnabled ? (
           <Box flexBasis="auto" flexGrow={0} flexShrink={0} style={{padding: '2px 2px 0'}}>
             <MenuLeadingColumn>
-              <Icon
-                size={1}
-                className={stylex.props(styles.agentBundleIcon).className}
-                icon={SparkleIcon}
-              />
+              <Icon size={1} xstyle={styles.agentBundleIcon} icon={SparkleIcon} />
             </MenuLeadingColumn>
           </Box>
         ) : (
           <Box flexBasis="auto" flexGrow={0} flexShrink={0} paddingX={3} paddingY={2}>
-            <Icon
-              size={1}
-              className={stylex.props(styles.agentBundleIcon).className}
-              icon={SparkleIcon}
-            />
+            <Icon size={1} xstyle={styles.agentBundleIcon} icon={SparkleIcon} />
           </Box>
         )}
         <Flex

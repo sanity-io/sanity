@@ -1,8 +1,7 @@
 import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
-import {Layer} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
-import {Spinner, Text} from 'ui5'
 
+import {Layer, Spinner, Text} from '../../../kit'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 
 // Duration to wait before initial spinner appears
@@ -123,13 +122,9 @@ export function LoadingBlock({fill, showText, title}: LoadingTestProps) {
       )}
       data-testid="loading-block"
     >
-      {/* The fade runs on a wrapper: the ui5 Spinner's own `animation` is its rotation */}
+      {/* The fade runs on a wrapper: the Spinner's own `animation` is its rotation */}
       <span {...stylex.props(styles.spinner)}>
-        <Spinner
-          style={{
-            color: 'var(--sui-foreground-low)',
-          }}
-        />
+        <Spinner muted />
       </span>
       {showText && <LoadingText title={title} />}
     </Root>
@@ -140,7 +135,7 @@ function LoadingText({title}: {title?: string | null}) {
   const {t} = useTranslation()
 
   return (
-    <Text className={stylex.props(styles.text).className} muted size={1} as="div" trim={true}>
+    <Text xstyle={styles.text} muted size={1} as="div" trim={true}>
       {title || t('common.loading')}
     </Text>
   )

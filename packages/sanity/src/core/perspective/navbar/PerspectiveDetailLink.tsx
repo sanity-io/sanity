@@ -1,7 +1,7 @@
+import {semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {ArrowTopRightIcon} from '@sanity/icons/ArrowTopRight'
 import {type DefinedTelemetryLog} from '@sanity/telemetry'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {useTheme_v2} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {
   type CSSProperties,
@@ -13,8 +13,8 @@ import {
   useState,
 } from 'react'
 import {type IntentParameters, useIntentLink} from 'sanity/router'
-import {Box, Flex, IconButton, type PaddingProps} from 'ui5'
 
+import {Box, Flex, IconButton, useTheme_v2, type FlexProps} from '../../../kit'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 
 /**
@@ -50,40 +50,62 @@ const styles = stylex.create({
   /**
    * Only the link takes the pointer, so the container's padding still belongs to the menu item.
    *
-   * A ui5 tertiary button paints `--backdrop` at rest, which only a ui5 surface defines. These
-   * menus are `@sanity/ui` v4, so the variable resolves to an unrelated colour further up the
-   * page. Instead the button draws its own box from its text colour: a 1px border and a faint
-   * fill, so it reads as a separate button on the row rather than part of the row's own click
-   * target. Both mix `currentColor`, so the box follows the arrow onto every row state (hovered,
-   * selected) in light and dark mode, and ui5's hover still blends its grey into the fill.
+   * The button draws its own box from its text colour: a 1px border and a faint fill, so it
+   * reads as a separate button on the row rather than part of the row's own click target. Both
+   * mix `currentColor`, so the box follows the arrow onto every row state (hovered, selected) in
+   * light and dark mode, and the hover fill is a little stronger.
    *
    * While the menu marks the row's item selected, the arrow takes the item's text colour,
-   * `--detail-link-selected-fg`, at rest and on hover: ui5's hover would otherwise mix its own
-   * foreground back in. A `@sanity/ui` menu marks its active item selected (the one under the
-   * pointer or keyboard focus), not only the selected perspective, so this follows the attribute.
+   * `--detail-link-selected-fg`, at rest and on hover. A menu marks its active item selected (the
+   * one under the pointer or keyboard focus), not only the selected perspective, so this follows
+   * the attribute. The focus ring takes it too: the default ring is the accent colour, the colour
+   * of the selected row's fill, so it would vanish there. The row's text colour stays at 3:1 or
+   * more against that fill.
    */
   detailLink: {
-    '--background-color': 'color-mix(in srgb, currentColor 8%, transparent)',
-    '--border-color': 'color-mix(in srgb, currentColor 30%, transparent)',
     'pointerEvents': 'auto',
-    '--foreground-color': {
-      default: null,
+    '--card-fg-color': {
+      'default': semantic['--sanity-color-bleed-default-enabled-fg'],
       [ROW_ITEM_SELECTED]: 'var(--detail-link-selected-fg)',
+      ':hover': {
+        default: semantic['--sanity-color-bleed-default-hovered-fg'],
+        [ROW_ITEM_SELECTED]: 'var(--detail-link-selected-fg)',
+      },
+      ':active': {
+        default: semantic['--sanity-color-bleed-default-pressed-fg'],
+        [ROW_ITEM_SELECTED]: 'var(--detail-link-selected-fg)',
+      },
     },
-    'color': {
-      default: null,
-      [ROW_ITEM_SELECTED]: {'default': null, ':hover': 'var(--detail-link-selected-fg)'},
+    '--card-icon-color': {
+      'default': semantic['--sanity-color-bleed-default-enabled-icon'],
+      [ROW_ITEM_SELECTED]: 'var(--detail-link-selected-fg)',
+      ':hover': {
+        default: semantic['--sanity-color-bleed-default-hovered-icon'],
+        [ROW_ITEM_SELECTED]: 'var(--detail-link-selected-fg)',
+      },
+      ':active': {
+        default: semantic['--sanity-color-bleed-default-pressed-icon'],
+        [ROW_ITEM_SELECTED]: 'var(--detail-link-selected-fg)',
+      },
     },
-    // The default focus ring is the accent colour, the colour of the selected row's fill, so it
-    // vanishes there. The row's text colour stays at 3:1 or more against that fill.
-    'outlineColor': {
-      default: null,
-      [ROW_ITEM_SELECTED]: {'default': null, ':focus-visible': 'var(--detail-link-selected-fg)'},
+    'backgroundColor': {
+      'default': 'color-mix(in srgb, currentColor 8%, transparent)',
+      ':hover': 'color-mix(in srgb, currentColor 16%, transparent)',
+      ':active': 'color-mix(in srgb, currentColor 22%, transparent)',
+    },
+    'boxShadow': {
+      'default': 'inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent)',
+      ':focus-visible': {
+        default:
+          'inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent), 0 0 0 1px var(--card-bg-color), 0 0 0 3px var(--card-focus-ring-color)',
+        [ROW_ITEM_SELECTED]:
+          'inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent), 0 0 0 1px var(--card-bg-color), 0 0 0 3px var(--detail-link-selected-fg)',
+      },
     },
   },
   /**
-   * Reserves the link's width only; the container places the link vertically. 25px is a ui5
-   * `IconButton` at regular density (a 17px icon box and 4px padding on each side);
+   * Reserves the link's width only; the container places the link vertically. 25px is an
+   * `IconButton` with `padding={1}` (a 17px icon box and 4px padding on each side);
    * `PerspectiveDetailLink.browser.test.tsx` checks the two stay equal.
    */
   detailLinkSpace: {
@@ -96,7 +118,18 @@ const styles = stylex.create({
  * The arrow is the icon for opening content in another view; tertiary is the quiet level for a
  * secondary action in a row. `detailLinkSpace` reserves this button's width.
  */
-const LINK_BUTTON_PROPS = {density: 'regular', icon: ArrowTopRightIcon, level: 'tertiary'} as const
+const LINK_BUTTON_PROPS = {icon: ArrowTopRightIcon, level: 'tertiary', padding: 1} as const
+
+type PaddingProps = Pick<
+  FlexProps,
+  | 'padding'
+  | 'paddingX'
+  | 'paddingY'
+  | 'paddingTop'
+  | 'paddingRight'
+  | 'paddingBottom'
+  | 'paddingLeft'
+>
 
 /**
  * Wires a perspective menu item to the detail link next to it.
@@ -224,18 +257,12 @@ export function PerspectiveDetailLink(
 
   return (
     // Centred on the row, like the menu item's own right icon
-    <Flex
-      alignItems="center"
-      className={stylex.props(styles.detailLinkContainer).className}
-      style={style}
-      {...paddingProps}
-    >
+    <Flex alignItems="center" xstyle={styles.detailLinkContainer} style={style} {...paddingProps}>
       <Tooltip portal content={tooltip} placement="bottom">
         <IconButton
           {...LINK_BUTTON_PROPS}
           aria-label={ariaLabel}
           as="a"
-          className={stylex.props(styles.detailLink).className}
           data-testid={testId}
           href={href}
           onClick={onClick}
@@ -247,6 +274,7 @@ export function PerspectiveDetailLink(
           // arrow-key handling still skips it, since it is not one of the menu's registered items
           role="menuitem"
           style={linkStyle}
+          xstyle={styles.detailLink}
           // Menu items leave the tab order to the menu; the right arrow key reaches the link
           tabIndex={-1}
         />
@@ -271,7 +299,7 @@ export function renderWithDetailLinkSpace(menuItemContent: ReactNode) {
         {menuItemContent}
       </Box>
       <Box
-        className={stylex.props(styles.detailLinkSpace).className}
+        xstyle={styles.detailLinkSpace}
         data-testid="perspective-detail-link-space"
         flexShrink={0}
       />

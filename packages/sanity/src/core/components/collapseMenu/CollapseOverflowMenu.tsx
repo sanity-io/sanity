@@ -1,6 +1,6 @@
-import {MenuDivider} from '@sanity/ui/menu'
 import {Fragment, type RefAttributes} from 'react'
 
+import {MenuDivider} from '../../../kit'
 import {Menu} from '../../../ui-components/menu/Menu'
 import {MenuButton, type MenuButtonProps} from '../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../ui-components/menuItem/MenuItem'

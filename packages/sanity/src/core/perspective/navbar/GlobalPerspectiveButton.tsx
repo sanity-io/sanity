@@ -1,9 +1,14 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import * as stylex from '@stylexjs/stylex'
 import {type MouseEvent, useCallback} from 'react'
-import {Text, VStack} from 'ui5'
 
-import {Button as KitButton, Card, type ButtonProps as KitButtonProps} from '../../../kit'
+import {
+  Button as KitButton,
+  Card,
+  Text,
+  VStack,
+  type ButtonProps as KitButtonProps,
+} from '../../../kit'
 import {Button} from '../../../ui-components/button/Button'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
@@ -223,14 +228,13 @@ export function GlobalPerspectiveButton(props: GlobalPerspectiveButtonProps) {
           <div aria-hidden {...stylex.props(styles.divider)} />
           <Button
             aria-label={clearLabel}
-            className={stylex.props(styles.clear).className}
-
             data-testid="global-perspective-button-clear"
             icon={ClearPerspectiveIcon}
             mode="bleed"
             onClick={handleClear}
             onMouseDown={handleClearMouseDown}
             tooltipProps={{content: clearLabel}}
+            xstyle={styles.clear}
           />
         </>
       ) : null}

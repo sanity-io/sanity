@@ -1,12 +1,9 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {SearchIcon} from '@sanity/icons/Search'
-// oxlint-disable-next-line no-restricted-imports -- the chevron trigger needs the hit-area style only @sanity/ui Button accepts
-import {Button, TextInput} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {type ChangeEvent, lazy, Suspense, useCallback, useState} from 'react'
-import {styled} from 'styled-components'
-import {Box} from 'ui5'
 
+import {Box, Button, TextInput} from '../../../../kit'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowStyles} from '../../../../ui-components/menuButton/menuOverflow.styles'
@@ -17,7 +14,6 @@ import {ReleaseDetailLinkClicked} from '../../../releases/__telemetry__/releases
 import {ReleaseAvatarIcon} from '../../../releases/components/ReleaseAvatar'
 import {useReleasesUpsell} from '../../../releases/contexts/upsell/useReleasesUpsell'
 import {isReleaseDocument} from '../../../releases/store/types'
-import {oversizedButtonStyle} from '../../styles'
 import {type ReleasesNavMenuItemPropsGetter} from '../../types'
 import {useGetDefaultPerspective} from '../../useGetDefaultPerspective'
 import {useSetPerspective} from '../../useSetPerspective'
@@ -47,17 +43,28 @@ const styles = stylex.create({
    * column of each row, and section labels start where release titles start.
    */
   variantsLayout: {
+    '--perspective-menu-viewport-inset': '12px',
+    'minWidth': 'min(280px, calc(100vw - (var(--perspective-menu-viewport-inset) * 2)))',
+    'maxWidth': 'min(360px, calc(100vw - (var(--perspective-menu-viewport-inset) * 2)))',
     '--releases-indicator-left': '16px',
     '--releases-label-indent': '33px',
   },
   menuItemIcon: {
     display: 'inline',
   },
+  /** Extends the clickable area of the chevron trigger without changing its visual size. */
+  oversizedButton: {
+    'position': 'relative',
+    'cursor': 'default',
+    '::before': {
+      content: '""',
+      position: 'absolute',
+      display: 'block',
+      inset: -4,
+      borderRadius: 9999,
+    },
+  },
 })
-
-const OversizedButton = styled(Button)`
-  ${oversizedButtonStyle}
-`
 
 // Opened from the menu, so the dialog (form, date handling) is fetched on first use rather
 // than with the navbar. Opening the menu starts the fetch, so the chunk is normally there by
@@ -227,13 +234,14 @@ export function ReleasesMenu({
           variantsEnabled ? (
             <ReleasesMenuChip fullWidth={fullWidth} />
           ) : (
-            <OversizedButton
+            <Button
               aria-label={t('release.navbar.open-releases')}
               data-testid="global-perspective-menu-button"
               iconRight={ChevronDownIcon}
               mode="bleed"
               padding={2}
               radius="full"
+              xstyle={styles.oversizedButton}
             />
           )
         }
@@ -243,10 +251,6 @@ export function ReleasesMenu({
         ref={triggerRef}
         menu={
           <Menu
-            className={
-              stylex.props(styles.globalPerspectiveMenu, variantsEnabled && styles.variantsLayout)
-                .className
-            }
             data-testid="release-menu"
             ref={menuRef}
             gap={0}
@@ -288,6 +292,7 @@ export function ReleasesMenu({
             }
             padding={0}
             style={menuStyle}
+            xstyle={variantsEnabled ? styles.variantsLayout : styles.globalPerspectiveMenu}
           >
             <ReleasesList
               areReleasesEnabled={areReleasesEnabled}

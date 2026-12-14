@@ -3,14 +3,10 @@ import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {EyeClosedIcon} from '@sanity/icons/EyeClosed'
 import {EyeOpenIcon} from '@sanity/icons/EyeOpen'
 import {LockIcon} from '@sanity/icons/Lock'
-// oxlint-disable-next-line no-restricted-imports -- custom use for Button not supported by ui-components
-import {Button} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {type MouseEvent, useCallback, useMemo, type RefAttributes} from 'react'
-import {css, styled} from 'styled-components'
-import {Text, Box, Flex, Icon} from 'ui5'
 
-import {Icon as KitIcon, MenuItem} from '../../../../kit'
+import {Box, Button, Flex, Icon, MenuItem, Text} from '../../../../kit'
 import {MenuLeadingColumn} from '../../../../ui-components/menuLeadingColumn/MenuLeadingColumn'
 import {ToneIcon} from '../../../../ui-components/toneIcon/ToneIcon'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
@@ -35,6 +31,12 @@ import {
 } from '../PerspectiveDetailLink'
 import {ReleasesMenuItemIndicator} from './ReleasesLayerIndicator'
 
+/** A row under the pointer, or kept highlighted while its detail link is hovered. */
+const HOVERED_ITEM = ':is([data-ui="MenuItem"]:hover *, [data-ui="MenuItem"][data-hovered] *)'
+
+/** A row the menu marks selected: the selected release, or the row under the keyboard or pointer. */
+const SELECTED_ITEM = ':is([data-ui="MenuItem"]:is([data-selected], [data-highlighted]) *)'
+
 const styles = stylex.create({
   /**
    * The lock of a scheduled release in the variants beta's menu. At rest it is muted; on the
@@ -44,9 +46,43 @@ const styles = stylex.create({
   lockIcon: {
     color: {
       // A later style replaces the whole `color` of the muted one, so it repeats the muted colour
-      'default': 'var(--card-muted-fg-color)',
-      ':is([data-ui="MenuItem"]:is([data-selected], [data-highlighted]) *)': 'var(--card-fg-color)',
+      default: 'var(--card-muted-fg-color)',
+      [SELECTED_ITEM]: 'var(--card-fg-color)',
     },
+  },
+  /** Sits over the release's line indicator, so the icon has its own background. */
+  iconWrapper: {
+    position: 'relative',
+    zIndex: 1,
+    borderRadius: '50%',
+  },
+  iconWrapperExcluded: {
+    opacity: 0,
+  },
+  /** The avatar's svg needs the card background to visually sit on top of the line indicator. */
+  avatarIcon: {
+    backgroundColor: 'var(--card-bg-color)',
+  },
+  /**
+   * In the variants beta's menu, on the selected fill (the selected release, or the row under the
+   * pointer or keyboard focus) the release icon takes the row's text colour, like the row's other
+   * icons. The avatar sets its colour inline on the svg, so only `!important` beats it.
+   */
+  avatarIconOnSelected: {
+    '--card-icon-color': {default: null, [SELECTED_ITEM]: 'var(--card-fg-color) !important'},
+    '--icon-color': {default: null, [SELECTED_ITEM]: 'var(--card-fg-color) !important'},
+  },
+  /** The toggle takes the row's colours, so it reads as part of the row in every state. */
+  toggleLayer: {
+    '--card-fg-color': 'inherit',
+    '--card-icon-color': 'inherit',
+    'backgroundColor': 'inherit',
+  },
+  toggleLayerAtRest: {
+    opacity: {default: 0, [HOVERED_ITEM]: 1},
+  },
+  toggleLayerShown: {
+    opacity: 1,
   },
 })
 
@@ -59,54 +95,7 @@ export interface LayerRange {
   }
 }
 
-const ToggleLayerButton = styled(Button)<{$visible: boolean}>(
-  ({$visible}) => css`
-    --card-fg-color: inherit;
-    --card-icon-color: inherit;
-
-    background-color: inherit;
-    opacity: ${$visible ? 0 : 1};
-
-    @media (hover: hover) {
-      &:not([data-disabled='true']):hover {
-        --card-fg-color: inherit;
-        --card-icon-color: inherit;
-      }
-    }
-
-    [data-ui='MenuItem']:hover &,
-    [data-ui='MenuItem'][data-hovered] & {
-      opacity: 1;
-    }
-  `,
-)
-
 type rangePosition = 'first' | 'within' | 'last' | undefined
-const IconWrapperBox = styled(Box)<{$isExcluded: boolean; $variantsLayout: boolean}>(
-  ({$isExcluded, $variantsLayout}) => css`
-    position: relative;
-    z-index: 1;
-    border-radius: 50%;
-    /* background-color: var(--card-background-color);  */
-    opacity: ${$isExcluded ? 0 : 1};
-    // The icon needs a white background to visually sit on top of the line indicator
-    & svg {
-      background-color: var(--card-bg-color);
-    }
-    /* In the variants beta's menu, on the selected fill (the selected release, or the row under
-       the pointer or keyboard focus) the release icon takes the row's text colour, like the row's
-       other icons. The avatar sets its colour inline on the svg, so only !important beats it. */
-    ${
-      $variantsLayout &&
-      css`
-        [data-ui='MenuItem']:is([data-selected], [data-highlighted]) & svg {
-          --card-icon-color: var(--card-fg-color) !important;
-          --icon-color: var(--card-fg-color) !important;
-        }
-      `
-    }
-  `,
-)
 
 export function getRangePosition(range: LayerRange, index: number): rangePosition {
   const {lastIndex} = range
@@ -167,7 +156,7 @@ export function ReleasesMenuItem(
   const {t} = useTranslation()
 
   const handleToggleReleaseVisibility = useCallback(
-    (event: MouseEvent<HTMLDivElement>) => {
+    (event: MouseEvent<HTMLElement>) => {
       event.stopPropagation()
       toggleExcludedPerspective(releaseId)
     },
@@ -191,9 +180,8 @@ export function ReleasesMenuItem(
   const menuItemContent = (
     <Flex alignItems="flex-start" gap={1}>
       {variantsEnabled ? (
-        <IconWrapperBox
-          $isExcluded={isReleasePerspectiveExcluded}
-          $variantsLayout
+        <Box
+          xstyle={[styles.iconWrapper, isReleasePerspectiveExcluded && styles.iconWrapperExcluded]}
           flexBasis="auto"
           flexGrow={0}
           flexShrink={0}
@@ -205,13 +193,16 @@ export function ReleasesMenuItem(
           style={{padding: '2px 2px 0'}}
         >
           <MenuLeadingColumn>
-            <ReleaseAvatarIcon size="small" release={release} />
+            <ReleaseAvatarIcon
+              size="small"
+              release={release}
+              className={stylex.props(styles.avatarIcon, styles.avatarIconOnSelected).className}
+            />
           </MenuLeadingColumn>
-        </IconWrapperBox>
+        </Box>
       ) : (
-        <IconWrapperBox
-          $isExcluded={isReleasePerspectiveExcluded}
-          $variantsLayout={false}
+        <Box
+          xstyle={[styles.iconWrapper, isReleasePerspectiveExcluded && styles.iconWrapperExcluded]}
           flexBasis="auto"
           flexGrow={0}
           flexShrink={0}
@@ -219,8 +210,13 @@ export function ReleasesMenuItem(
           paddingX={3}
           paddingY={2}
         >
-          <ReleaseAvatarIcon size="small" release={release} fontSize={2} />
-        </IconWrapperBox>
+          <ReleaseAvatarIcon
+            size="small"
+            release={release}
+            fontSize={2}
+            className={stylex.props(styles.avatarIcon).className}
+          />
+        </Box>
       )}
       <Flex
         flexBasis="0%"
@@ -285,20 +281,23 @@ export function ReleasesMenuItem(
       >
         {canReleaseBeExcluded && (
           <Tooltip portal content={t('release.layer.hide')} placement="bottom">
-            <ToggleLayerButton
-              $visible={!isReleasePerspectiveExcluded}
-              forwardedAs="div"
+            <Button
+              as="div"
               icon={isReleasePerspectiveExcluded ? EyeClosedIcon : EyeOpenIcon}
               mode="bleed"
               onClick={handleToggleReleaseVisibility}
               padding={2}
               data-testid="release-toggle-visibility"
+              xstyle={[
+                styles.toggleLayer,
+                isReleasePerspectiveExcluded ? styles.toggleLayerShown : styles.toggleLayerAtRest,
+              ]}
             />
           </Tooltip>
         )}
         {isReleaseDocument(release) && isReleaseScheduledOrScheduling(release) && (
           <Box padding={2}>
-            <KitIcon
+            <Icon
               size={1}
               muted
               xstyle={variantsEnabled ? styles.lockIcon : undefined}

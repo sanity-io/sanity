@@ -1,12 +1,12 @@
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {type ReleaseDocument} from '@sanity/client'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {DocumentsIcon} from '@sanity/icons/Documents'
 import {LockIcon} from '@sanity/icons/Lock'
-import {AvatarCounter, AvatarStack, Card} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, useMemo, useState} from 'react'
-import {Flex, Icon, Text} from 'ui5'
 
+import {AvatarCounter, AvatarStack, Card, Flex, Icon, Text} from '../../../kit'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {useCompactTimeAgo} from '../../hooks/useRelativeTime'
 import {useSchema} from '../../hooks/useSchema'
@@ -24,7 +24,6 @@ import {readVersionType} from '../../util/versionsUtils'
 import {VariantMark} from '../../variants/components/VariantMark'
 import {getVersionFilterLabel} from '../../variants/plugin/components/getVersionFilterLabel'
 import {getVariantId} from '../../variants/tool/util'
-import {PreviewCard} from '../previewCard/PreviewCard'
 import {UserAvatar} from '../userAvatar/UserAvatar'
 import {
   type AudienceLine,
@@ -91,6 +90,48 @@ const styles = stylex.create({
   audienceSeparator: {
     whiteSpace: 'pre',
   },
+
+  row: {
+    display: 'block',
+    width: '100%',
+    textAlign: 'left',
+    cursor: 'pointer',
+  },
+
+  // The open version's row: the strong selected blue (blue-600 / blue-400), and its title white / black.
+  rowViewed: {
+    backgroundColor: `light-dark(${primitives['--sanity-palette-blue-600']}, ${primitives['--sanity-palette-blue-400']})`,
+    color: `light-dark(${primitives['--sanity-palette-white']}, ${primitives['--sanity-palette-black']})`,
+  },
+
+  // The row of the variant picked in the studio, on a document that is not open: the inventory's
+  // checked-row tint, the pale selected blue (blue-50 / blue-950). Quieter than the open version's
+  // blue, since nothing is open there yet; picking the row opens it in that variant.
+  rowPicked: {
+    backgroundColor: `light-dark(${primitives['--sanity-palette-blue-50']}, ${primitives['--sanity-palette-blue-950']})`,
+  },
+
+  // A hovered or focused row: gray-50 in light, and gray-900 in dark, the step above the panel's
+  // own background.
+  rowHover: {
+    backgroundColor: `light-dark(${primitives['--sanity-palette-gray-50']}, ${primitives['--sanity-palette-gray-900']})`,
+  },
+
+  // Keyboard focus, on any row: the 1px focus ring the form fields and buttons draw, with a 1px gap
+  // like a button's focus ring, so it shows on the blue of the open version too.
+  rowFocused: {
+    outline: '1px solid var(--card-focus-ring-color)',
+    outlineOffset: 1,
+  },
+
+  inheritColor: {color: 'inherit'},
+
+  // The open version's subtitle: the low-emphasis selected foreground step of the blue (blue-100 / blue-900).
+  subtitleViewed: {
+    color: `light-dark(${primitives['--sanity-palette-blue-100']}, ${primitives['--sanity-palette-blue-900']})`,
+  },
+
+  subtitleMuted: {color: 'var(--card-muted-fg-color)'},
 })
 
 type RowPresence = Omit<DocumentPresence, 'path'>
@@ -154,38 +195,8 @@ function PresenceAvatars({people}: {people: RowPresence[]}) {
   )
 }
 
-/**
- * The flyout's colours: the ones the document list and the version inventory use. Grey is for
- * moving through the rows (hover and keyboard focus), the strong blue is for the version that is
- * open, and the open version stays blue when it is hovered or focused. UI 5 declares these
- * variables on `:root`; where a token is only defined per tone (`.sui-tone-*`), the value is the
- * palette steps that token resolves to, as in the inventory. The selected blue names the blue
- * primitives directly: UI 5 moved its `--active-*` tokens from blue to grey in 5.0.0-alpha.24, and
- * Studio keeps the blue, at the steps those tokens used up to alpha.23.
- */
-const COLORS = {
-  /** The open version's row: the strong selected blue (blue-600 / blue-400). */
-  viewedBackground: 'light-dark(var(--sui-blue-600), var(--sui-blue-400))',
-  /** Its title: white / black on that blue. */
-  viewedTitle: 'light-dark(var(--sui-white), var(--sui-black))',
-  /** Its subtitle: the low-emphasis selected foreground step of the blue (blue-100 / blue-900). */
-  viewedSubtitle: 'light-dark(var(--sui-blue-100), var(--sui-blue-900))',
-  /** Its variant diamond: the suggest tone's `--sui-foreground-low-emphasized` (purple-100 / purple-900). */
-  viewedMark: 'light-dark(var(--sui-purple-100), var(--sui-purple-900))',
-  /**
-   * The row of the variant picked in the studio, on a document that is not open: the inventory's
-   * checked-row tint, the pale selected blue (blue-50 / blue-950). Quieter than the open version's
-   * blue, since nothing is open there yet; picking the row opens it in that variant.
-   */
-  pickedBackground: 'light-dark(var(--sui-blue-50), var(--sui-blue-950))',
-  /**
-   * A hovered or focused row: `--sui-background-low` (gray-50) in light. In dark that token is gray-950,
-   * the panel's own background, so dark takes the next step, gray-900.
-   */
-  hoverBackground: 'light-dark(var(--sui-gray-50), var(--sui-gray-900))',
-  /** Keyboard focus, on any row: the 1px focus ring the form fields and buttons draw. */
-  focusOutline: '1px solid var(--card-focus-ring-color)',
-} as const
+/** The variant diamond on the open version's row: the suggest tone's low emphasis (purple-100 / purple-900). */
+const VIEWED_MARK_COLOR = `light-dark(${primitives['--sanity-palette-purple-100']}, ${primitives['--sanity-palette-purple-900']})`
 
 function FlyoutRow(props: {
   testId: string
@@ -221,13 +232,9 @@ function FlyoutRow(props: {
   // blue, and focus also draws the focus outline, so it shows on the blue row too.
   const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
-  let backgroundColor: string | undefined
-  if (viewed) backgroundColor = COLORS.viewedBackground
-  else if (picked) backgroundColor = COLORS.pickedBackground
-  else if (hovered || focused) backgroundColor = COLORS.hoverBackground
 
   return (
-    <PreviewCard
+    <Card
       aria-current={viewed || picked ? 'true' : undefined}
       as="button"
       data-testid={props.testId}
@@ -245,20 +252,16 @@ function FlyoutRow(props: {
       radius={2}
       role="menuitem"
       sizing="border"
-      style={{
-        display: 'block',
-        width: '100%',
-        textAlign: 'left',
-        cursor: 'pointer',
-        backgroundColor,
-        color: viewed ? COLORS.viewedTitle : undefined,
-        outline: focused ? COLORS.focusOutline : undefined,
-        // A 1px gap, like a button's focus ring, so it shows on the blue of the open version too
-        outlineOffset: focused ? 1 : undefined,
-      }}
       tabIndex={-1}
       tone="inherit"
       type="button"
+      xstyle={[
+        styles.row,
+        viewed && styles.rowViewed,
+        picked && styles.rowPicked,
+        !viewed && !picked && (hovered || focused) && styles.rowHover,
+        focused && styles.rowFocused,
+      ]}
     >
       {/* The same box as a document list row (`DefaultPreview`): 8px padding, a 33px media slot, a title and a muted subtitle 8px apart, both trimmed. */}
       <Flex alignItems="center" padding={2} paddingLeft={props.renderMedia ? 2 : 3}>
@@ -282,7 +285,7 @@ function FlyoutRow(props: {
                 as="div"
                 muted
                 size={1}
-                style={{color: viewed ? COLORS.viewedSubtitle : 'var(--card-muted-fg-color)'}}
+                xstyle={viewed ? styles.subtitleViewed : styles.subtitleMuted}
                 trim
                 truncate={typeof props.subtitle === 'string' ? 1 : undefined}
               >
@@ -317,7 +320,7 @@ function FlyoutRow(props: {
           </Flex>
         </Flex>
       </Flex>
-    </PreviewCard>
+    </Card>
   )
 }
 
@@ -455,14 +458,14 @@ function AudienceRow({
               size="row"
               style={{
                 marginInline: '-0.375rem',
-                ...(isViewed ? {color: COLORS.viewedMark} : undefined),
+                ...(isViewed ? {color: VIEWED_MARK_COLOR} : undefined),
               }}
             />
           ) : null}
         </span>
       )}
       title={
-        <Text as="div" size={1} style={{color: 'inherit'}} trim truncate={1} weight="medium">
+        <Text as="div" size={1} xstyle={styles.inheritColor} trim truncate={1} weight="medium">
           {name}
         </Text>
       }
@@ -555,7 +558,7 @@ function VersionRow({
         </span>
       )}
       title={
-        <Text as="div" size={1} style={{color: 'inherit'}} trim truncate={1} weight="medium">
+        <Text as="div" size={1} xstyle={styles.inheritColor} trim truncate={1} weight="medium">
           {name}
         </Text>
       }
@@ -735,7 +738,14 @@ export function DocumentVersionsFlyoutList(props: {
           testId="document-versions-flyout-inventory"
           title={
             <Flex alignItems="center" gap={2} justifyContent="space-between">
-              <Text as="div" size={1} style={{color: 'inherit'}} trim truncate={1} weight="medium">
+              <Text
+                as="div"
+                size={1}
+                xstyle={styles.inheritColor}
+                trim
+                truncate={1}
+                weight="medium"
+              >
                 {footerTitle}
               </Text>
               {hiddenCount > 0 ? (

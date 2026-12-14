@@ -49,8 +49,11 @@ export function useFocusSearchOnOpen(): (element: HTMLInputElement | null) => ((
     focusAfterMenuSettles()
 
     let forwarding = false
+    // The keys go to the menu, not the field: a text field keeps keys such as Home for its caret,
+    // so the menu would never see the one that resets its active row
     const forward = (key: string) => {
-      element.dispatchEvent(new KeyboardEvent('keydown', {key, bubbles: true, cancelable: true}))
+      const target = element.closest('[data-ui="Menu"]') ?? element
+      target.dispatchEvent(new KeyboardEvent('keydown', {key, bubbles: true, cancelable: true}))
     }
     const handleKeyDown = (event: KeyboardEvent) => {
       if (forwarding || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
