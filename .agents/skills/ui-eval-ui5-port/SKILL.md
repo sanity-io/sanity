@@ -154,10 +154,12 @@ that package; never import `sanity` source paths from another package.
 
 ## e2e specs (coordinator rule)
 
-- Don't edit `e2e/` specs. The one allowed change is the shared toast filter (`.filter({visible: true})`).
+- Don't edit `e2e/` specs. Toast-text assertions use the base's `expectToastText` (`e2e/helpers/toast.ts`).
   Fix a failing spec in product code, or report it as a failure.
 - If a spec fails only because it queries v4-only markup (`[data-ui="…"]`, `data-tone`, v4 class names),
-  list it in your report: the base fixes those selectors for every arm. Revert any other spec edit.
+  list it in your report. The base keeps six such selectors with no stack-neutral replacement (listed in
+  the eval's shared notes); this arm emits the ones it can from product code (`data-ui="DialogCard"`,
+  `data-as`, `data-selected`, `data-ui="Avatar"`). Revert any other spec edit.
 
 ## Shared datasets (test studio, e2e)
 
