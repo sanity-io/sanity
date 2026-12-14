@@ -2,7 +2,7 @@ import {Card} from '@sanity/ui'
 import {getTheme_v2 as getThemeV2} from '@sanity/ui/theme'
 import {styled} from 'styled-components'
 
-import {inventoryContainerName} from '../CreateVariant/CreateVariant.css'
+import {inventoryContainerName} from '../CreateVariant/inventoryContainerName'
 import {SELECTION} from './selectionTokens'
 
 /**

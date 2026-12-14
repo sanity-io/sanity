@@ -1,13 +1,23 @@
 import {type DeprecatedProperty, type FormNodeValidation} from '@sanity/types'
 import {Badge} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {memo, type ReactNode} from 'react'
 import {Text, Box, Flex, VStack, type TextProps} from 'ui5'
 
 import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {createDescriptionId} from '../../members/common/createDescriptionId'
-import {labelSuffix} from './FormFieldHeaderText.css'
 import {FormFieldValidationStatus} from './FormFieldValidationStatus'
+
+const styles = stylex.create({
+  // Prevent the block size of appended elements (such as the deprecated field badge) affecting
+  // the intrinsic block size of the label, while still allowing the inline size (width) to
+  // expand naturally to fit its content.
+  labelSuffix: {
+    height: 0,
+    overflow: 'visible',
+  },
+})
 
 /** @internal */
 export interface FormFieldHeaderTextProps {
@@ -80,7 +90,7 @@ export const FormFieldHeaderText = memo(function FormFieldHeaderText(
         )}
 
         {(deprecated || hasValidations) && (
-          <Flex alignItems="center" className={labelSuffix}>
+          <Flex alignItems="center" className={stylex.props(styles.labelSuffix).className}>
             {deprecated && (
               <Box marginLeft={2}>
                 <Badge data-testid={`deprecated-badge-${title}`} tone="caution">

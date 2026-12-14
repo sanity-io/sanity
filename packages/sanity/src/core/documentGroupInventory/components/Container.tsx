@@ -1,6 +1,6 @@
 import {styled} from 'styled-components'
 
-import {inventoryContainerName} from './CreateVariant/CreateVariant.css'
+import {inventoryContainerName} from './CreateVariant/inventoryContainerName'
 
 /**
  * A flex column that fills its host and lets `Body` scroll. The host must be a flex column with

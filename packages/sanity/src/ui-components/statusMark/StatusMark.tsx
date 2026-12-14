@@ -1,8 +1,8 @@
 import {type BadgeTone} from '@sanity/ui'
-import {clsx} from 'clsx'
+import * as stylex from '@stylexjs/stylex'
 import {type CSSProperties, type ReactNode, type RefAttributes, type SVGAttributes} from 'react'
 
-import {statusMark} from './StatusMark.css'
+import {sx} from '../../kit/sx'
 import {
   STATUS_MARK_STROKE,
   STATUS_MARKS,
@@ -10,6 +10,17 @@ import {
   type StatusMarkSize,
   statusMarkGeometry,
 } from './statusMarkGeometry'
+
+const styles = stylex.create({
+  // A status mark is its own box: the svg's width and height are the mark's box in whole pixels.
+  // It does not shrink in a flex row, and paints outside its box where a stroke's anti-aliasing
+  // needs to.
+  statusMark: {
+    display: 'block',
+    flexShrink: 0,
+    overflow: 'visible',
+  },
+})
 
 /**
  * A tone's `--foreground-low-emphasized` in `@sanity/ui` 5: its colour on a strong selected
@@ -116,7 +127,6 @@ export function StatusMark(props: StatusMarkProps) {
       fill="none"
       {...rest}
       ref={ref}
-      className={clsx(statusMark, className)}
       data-ui="StatusMark"
       data-mark={mark}
       data-size={size}
@@ -124,7 +134,7 @@ export function StatusMark(props: StatusMarkProps) {
       width={box}
       height={box}
       viewBox={viewBox}
-      style={{color, ...style} as CSSProperties}
+      {...sx(styles.statusMark, className, {color, ...style} as CSSProperties)}
     >
       {DRAWINGS[mark]}
     </svg>

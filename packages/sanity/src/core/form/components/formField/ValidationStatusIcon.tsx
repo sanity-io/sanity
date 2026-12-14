@@ -1,17 +1,32 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
+import * as stylex from '@stylexjs/stylex'
 import {Icon, type IconProps} from 'ui5'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
-import {errorIcon, infoIcon, warningIcon} from './ValidationStatusIcon.css'
+
+const styles = stylex.create({
+  errorIcon: {
+    '--card-icon-color': 'var(--card-badge-critical-icon-color)',
+    '--sui-icon-color': 'var(--card-badge-critical-icon-color)',
+  },
+  warningIcon: {
+    '--card-icon-color': 'var(--card-badge-caution-icon-color)',
+    '--sui-icon-color': 'var(--card-badge-caution-icon-color)',
+  },
+  infoIcon: {
+    '--card-icon-color': 'var(--card-badge-primary-icon-color)',
+    '--sui-icon-color': 'var(--card-badge-primary-icon-color)',
+  },
+})
 
 function ValidationErrorIcon(props: Omit<IconProps, 'icon'>) {
   const {t} = useTranslation()
   return (
     <Icon
       icon={ErrorOutlineIcon}
-      className={errorIcon}
+      className={stylex.props(styles.errorIcon).className}
       data-testid="input-validation-icon-error"
       aria-label={t('form.validation.has-error-aria-label')}
       aria-hidden
@@ -26,7 +41,7 @@ function ValidationWarningIcon(props: Omit<IconProps, 'icon'>) {
   return (
     <Icon
       icon={WarningOutlineIcon}
-      className={warningIcon}
+      className={stylex.props(styles.warningIcon).className}
       data-testid="input-validation-icon-warning"
       aria-label={t('form.validation.has-warning-aria-label')}
       aria-hidden
@@ -41,7 +56,7 @@ function ValidationInfoIcon(props: Omit<IconProps, 'icon'>) {
   return (
     <Icon
       icon={InfoOutlineIcon}
-      className={infoIcon}
+      className={stylex.props(styles.infoIcon).className}
       data-testid="input-validation-icon-info"
       aria-label={t('form.validation.has-info-aria-label')}
       aria-hidden

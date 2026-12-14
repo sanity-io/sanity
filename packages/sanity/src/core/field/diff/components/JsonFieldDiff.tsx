@@ -1,4 +1,5 @@
 import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type CSSProperties} from 'react'
 import {Code, Text, Flex, VStack} from 'ui5'
 
@@ -8,7 +9,17 @@ import {useChangeVerb} from '../hooks/useChangeVerb'
 import {DiffCard} from './DiffCard'
 import {DiffTooltip} from './DiffTooltip'
 import {FromToArrow} from './FromToArrow'
-import {codeWrapper} from './JsonFieldDiff.css'
+
+const styles = stylex.create({
+  // Horizontal scroll only. Avoid `overflow-x: auto` on `pre`: CSS pairs it with
+  // `overflow-y: auto`, which spuriously shows a vertical scrollbar in flex layouts.
+  codeWrapper: {
+    maxWidth: '100%',
+    minWidth: 0,
+    overflowX: 'auto',
+    overflowY: 'hidden',
+  },
+})
 
 const cardStyles: CSSProperties = {
   flex: 1,
@@ -31,7 +42,7 @@ export const JsonFieldDiff: DiffComponent = ({diff}) => {
 
   const from = diff.fromValue !== undefined && diff.fromValue !== null && (
     <DiffCard as="del" diff={diff} style={cardStyles}>
-      <div className={codeWrapper}>
+      <div {...stylex.props(styles.codeWrapper)}>
         <Code language="json" size={1} trim>
           {jsonify(diff.fromValue)}
         </Code>
@@ -41,7 +52,7 @@ export const JsonFieldDiff: DiffComponent = ({diff}) => {
 
   const to = diff.toValue !== undefined && diff.toValue !== null && (
     <DiffCard as="ins" diff={diff} style={cardStyles}>
-      <div className={codeWrapper}>
+      <div {...stylex.props(styles.codeWrapper)}>
         <Code language="json" size={1} trim>
           {jsonify(diff.toValue)}
         </Code>

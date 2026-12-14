@@ -1,10 +1,17 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {Children, type ComponentProps, type ReactNode} from 'react'
 import {Text, Flex, Box, VStack, type TextProps, Icon, type IconProps} from 'ui5'
 
-import {suffixBox} from './Alert.css'
+const styles = stylex.create({
+  suffixBox: {
+    borderTopWidth: 1,
+    borderTopStyle: 'solid',
+    borderTopColor: 'var(--card-border-color)',
+  },
+})
 
 interface AlertProps extends Omit<ComponentProps<typeof Card>, 'title'> {
   title: ReactNode
@@ -56,7 +63,7 @@ export function Alert(props: AlertProps) {
         </Box>
       </Flex>
 
-      {suffix && <Box className={suffixBox}>{suffix}</Box>}
+      {suffix && <Box className={stylex.props(styles.suffixBox).className}>{suffix}</Box>}
     </Card>
   )
 }

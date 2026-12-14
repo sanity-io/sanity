@@ -1,4 +1,5 @@
 import {Card, type CardTone, Checkbox, Switch} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {Flex, Box} from 'ui5'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
@@ -8,7 +9,12 @@ import {FormFieldHeaderText} from '../components/formField/FormFieldHeaderText'
 import {FormFieldStatus} from '../components/formField/FormFieldStatus'
 import {useFieldActions} from '../field/actions/useFieldActions'
 import {type BooleanInputProps} from '../types/inputProps'
-import {centerAlignedBox} from './BooleanInput.css'
+
+const styles = stylex.create({
+  centerAlignedBox: {
+    alignSelf: 'center',
+  },
+})
 
 /**
  * @hidden
@@ -80,7 +86,7 @@ export function BooleanInput(props: BooleanInputProps) {
             }
           />
         </Box>
-        <Box className={centerAlignedBox} paddingX={3} paddingY={1}>
+        <Box className={stylex.props(styles.centerAlignedBox).className} paddingX={3} paddingY={1}>
           <FormFieldStatus maxAvatars={1} position="top">
             {/*<FieldPresence maxAvatars={1} presence={presence} />*/}
           </FormFieldStatus>

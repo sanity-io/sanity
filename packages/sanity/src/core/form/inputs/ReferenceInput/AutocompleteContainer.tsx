@@ -1,8 +1,16 @@
 import {useElementSize} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, type Ref, useCallback, useState} from 'react'
 import {Grid} from 'ui5'
 
-import {root} from './AutocompleteContainer.css'
+const styles = stylex.create({
+  narrow: {
+    gridTemplateColumns: 'minmax(0px, 1fr)',
+  },
+  wide: {
+    gridTemplateColumns: '1fr min-content',
+  },
+})
 
 export function AutocompleteContainer(props: {children: ReactNode; ref?: Ref<HTMLDivElement>}) {
   const {children, ref: forwardedRef} = props
@@ -22,7 +30,11 @@ export function AutocompleteContainer(props: {children: ReactNode; ref?: Ref<HTM
   const narrow = (inputWrapperSize?.border.width || 480) < 480
 
   return (
-    <Grid ref={handleNewRef} gap={1} className={narrow ? root.narrow : root.wide}>
+    <Grid
+      ref={handleNewRef}
+      gap={1}
+      className={stylex.props(narrow ? styles.narrow : styles.wide).className}
+    >
       {children}
     </Grid>
   )

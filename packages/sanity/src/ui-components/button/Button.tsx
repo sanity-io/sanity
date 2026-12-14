@@ -1,10 +1,16 @@
 /* oxlint-disable no-restricted-imports */
 
 import {Button as UIButton, type ButtonProps as UIButtonProps} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ElementType, type HTMLProps, type RefAttributes} from 'react'
 
 import {Tooltip, type TooltipProps} from '../tooltip/Tooltip'
-import {tooltipButtonWrapper} from './Button.css'
+
+const styles = stylex.create({
+  tooltipButtonWrapper: {
+    display: 'inline-flex',
+  },
+})
 
 type BaseButtonProps = Pick<
   UIButtonProps<ElementType>,
@@ -87,7 +93,7 @@ export function Button({
     return (
       <Tooltip content={tooltipProps?.content} portal {...tooltipProps}>
         {/* This span is needed to make the tooltip work in disabled buttons */}
-        <span className={tooltipButtonWrapper}>{children}</span>
+        <span {...stylex.props(styles.tooltipButtonWrapper)}>{children}</span>
       </Tooltip>
     )
   }
