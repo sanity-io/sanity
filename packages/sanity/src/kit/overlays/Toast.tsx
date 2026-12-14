@@ -131,7 +131,7 @@ const DEFAULT_DURATION = 4000
 
 /**
  * Same `useToast().push()` as v4. The provider creates a UI SDK toaster and renders its region in
- * the top layer, bottom centre.
+ * the top layer, bottom right as in v4.
  */
 export function ToastProvider(props: ToastProviderProps) {
   const {children, closeLabel, gap, padding, paddingX, paddingY} = props
@@ -166,7 +166,7 @@ export function ToastProvider(props: ToastProviderProps) {
       {children}
       <ToastRegion
         {...sx([styles.region, layoutStyles({gap, padding, paddingX, paddingY})])}
-        align="center"
+        align="end"
         side="bottom"
         toaster={toaster}
       >

@@ -21,6 +21,8 @@ import {
   TabList,
   Text,
   TextInput,
+  ToastProvider,
+  useToast,
 } from '..'
 
 // The numbers below were measured on `@sanity/ui` 4.4.16 (v4) in the same browser, with the
@@ -431,5 +433,28 @@ describe('an avatar stack is laid out as in v4', () => {
     // v4, size 2: 33px avatars, 8px closer
     expect(rect(second, sized).x - rect(first, sized).x).toBe(25)
     expect(rect(counter, sized).x - rect(second, sized).x).toBe(25)
+  })
+})
+
+describe('toasts', () => {
+  function PushToast() {
+    const toast = useToast()
+    return <Button text="Push" onClick={() => toast.push({title: 'Saved', status: 'success'})} />
+  }
+
+  test('show at the bottom right of the viewport, as in v4', async () => {
+    void render(
+      <KitRoot syncDocument={false}>
+        <ToastProvider>
+          <PushToast />
+        </ToastProvider>
+      </KitRoot>,
+    )
+    await userEvent.click(page.getByRole('button', {name: 'Push'}))
+    const title = page.getByText('Saved', {exact: true})
+    await expect.element(title).toBeVisible()
+    const rect = title.element().getBoundingClientRect()
+    expect(rect.left).toBeGreaterThan(window.innerWidth / 2)
+    expect(rect.bottom).toBeGreaterThan(window.innerHeight / 2)
   })
 })
