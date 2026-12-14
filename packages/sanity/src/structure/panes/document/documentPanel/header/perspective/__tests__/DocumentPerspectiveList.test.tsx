@@ -1,7 +1,6 @@
 import {render, screen} from '@testing-library/react'
 import {type HTMLProps} from 'react'
 import {type ReleaseDocument, type ReleaseId, usePerspective} from 'sanity'
-import {SingleDocReleaseContext} from 'sanity/_singletons'
 import {type IntentLinkProps} from 'sanity/router'
 import {
   beforeEach,
@@ -124,8 +123,8 @@ const mockCurrent: ReleaseDocument = {
   state: 'scheduled',
 }
 
-const getTestProvider = async ({liveEdit}: {liveEdit?: boolean} = {}) => {
-  const BaseWrapper = await createTestProvider({
+const getTestProvider = ({liveEdit}: {liveEdit?: boolean} = {}) =>
+  createTestProvider({
     config: {
       schema: {
         types: [
@@ -139,18 +138,6 @@ const getTestProvider = async ({liveEdit}: {liveEdit?: boolean} = {}) => {
       },
     },
   })
-
-  // Wrap with SingleDocReleaseContext.Provider
-  return function Wrapper({children}: {children: React.ReactNode}) {
-    return (
-      <BaseWrapper>
-        <SingleDocReleaseContext.Provider value={{onSetScheduledDraftPerspective: vi.fn()}}>
-          {children}
-        </SingleDocReleaseContext.Provider>
-      </BaseWrapper>
-    )
-  }
-}
 
 // @ts-expect-error -- pre-existing, fix later
 const usePerspectiveMockValue: Mocked<ReturnType<typeof usePerspective>> = {

@@ -349,6 +349,7 @@ export {getSearchableTypes} from '../../core/search/common/getSearchableTypes'
 export {defineSearchMachine} from '../../core/search/searchMachine'
 export {useSearchMachine} from '../../core/search/useSearchMachine'
 export {
+  // oxlint-disable-next-line typescript/no-deprecated -- kept exported to avoid a breaking change; remove in the next major
   SingleDocReleaseProvider,
   useSingleDocRelease,
 } from '../../core/singleDocRelease/context/SingleDocReleaseProvider'
