@@ -31,7 +31,7 @@ export const titleInput = css({
   // NOTE: This is a hack to disable Chrome’s autofill styles
   '&:-webkit-autofill, &:-webkit-autofill:hover, &:-webkit-autofill:focus, &:-webkit-autofill:active':
     {
-      WebkitTextFillColor: 'var(--input-fg-color) !important',
+      WebkitTextFillColor: 'var(--input-fg-color)',
       transition: 'background-color 5000s',
       transitionDelay: '86400s', // 24h
     },
