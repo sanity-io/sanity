@@ -89,6 +89,12 @@ export function extractSchema(
    */
   const hoistedRefMap = new Map<string, string>()
 
+  /**
+   * Names of the document types whose fields are being converted right now. A document type that
+   * shows up again while it is on this stack embeds itself, and is referenced instead of expanded.
+   */
+  const documentsBeingExpanded = new Set<string>()
+
   // `repeated` maps ObjectField instances → hoisted type names. When the same inline type (e.g., `blocksTest`)
   // is used in multiple documents, Sanity's compiled schema reuses the same ObjectField object reference. This
   // allows us to detect repetition via object identity, not structural comparison.
@@ -174,7 +180,7 @@ export function extractSchema(
 
     if (typeName === 'document' && isObjectType(schemaType)) {
       const defaultAttributes = documentDefaultFields(schemaType.name)
-      const object = createObject(schemaType)
+      const object = expandDocument(schemaType.name, () => createObject(schemaType))
 
       return {
         name: schemaType.name,
@@ -215,6 +221,15 @@ export function extractSchema(
     }
   }
 
+  function expandDocument(name: string, expand: () => ObjectTypeNode): ObjectTypeNode {
+    documentsBeingExpanded.add(name)
+    try {
+      return expand()
+    } finally {
+      documentsBeingExpanded.delete(name)
+    }
+  }
+
   function convertSchemaType(schemaType: SanitySchemaType): TypeNode {
     // if we have already seen the base type, we can just reference it
     if (inlineFields.has(schemaType.type!)) {
@@ -226,13 +241,15 @@ export function extractSchema(
 
       /**
        * If the referenced type is a type that is not a top level document type, we reference
-       * it with an inline type. If it's a document type we let it flow through through to be
-       * embedded in the output. Less optimal output, but one that is supported by the groq-js
-       * and codegen tooling.
+       * it with an inline type. If it's a document type we embed it in the output, unless it is
+       * already being embedded, in which case we reference it. Less optimal output, but one that
+       * is supported by the groq-js and codegen tooling.
        */
-      if (!isDocType) {
+      if (!isDocType || documentsBeingExpanded.has(schemaType.type.name)) {
         return {type: 'inline', name: schemaType.type?.name} satisfies InlineTypeNode
       }
+
+      return expandDocument(schemaType.type.name, () => createObject(schemaType))
     }
 
     if (isStringType(schemaType)) {

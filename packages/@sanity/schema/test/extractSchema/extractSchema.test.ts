@@ -1304,3 +1304,53 @@ test('reference regression: references pointing to hoisted type', () => {
   assert(postType.attributes.authorRef.value.type === 'inline') // this is a workaround for TS
   expect(postType.attributes.authorRef.value.name).toEqual('author.reference')
 })
+
+describe('document types that embed themselves', () => {
+  const menuItem = defineType({
+    name: 'menuItem',
+    type: 'document',
+    fields: [
+      defineField({name: 'title', type: 'string'}),
+      defineField({
+        name: 'children',
+        type: 'array',
+        of: [defineArrayMember({type: 'menuItem', name: 'menuItem'})],
+      }),
+    ],
+  })
+
+  const selfReference = {
+    type: 'object',
+    attributes: {_key: {type: 'objectAttribute', value: {type: 'string'}}},
+    rest: {type: 'inline', name: 'menuItem'},
+  }
+
+  test('references the document inline where it embeds itself', () => {
+    const extracted = extractSchema(createSchema({name: 'test', types: [menuItem]}, true))
+
+    const document = extracted.find((type) => type.name === 'menuItem')
+    assert(document?.type === 'document')
+    expect(document.attributes.children.value).toEqual({type: 'array', of: selfReference})
+  })
+
+  test('references the document inline when another document embeds it', () => {
+    const menu = defineType({
+      name: 'menu',
+      type: 'document',
+      fields: [
+        defineField({
+          name: 'items',
+          type: 'array',
+          of: [defineArrayMember({type: 'menuItem', name: 'menuItem'})],
+        }),
+      ],
+    })
+    const extracted = extractSchema(createSchema({name: 'test', types: [menu, menuItem]}, true))
+
+    const document = extracted.find((type) => type.name === 'menu')
+    assert(document?.type === 'document')
+    const items = document.attributes.items.value
+    assert(items.type === 'array' && items.of.type === 'object')
+    expect(items.of.attributes.children.value).toEqual({type: 'array', of: selfReference})
+  })
+})
