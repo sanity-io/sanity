@@ -122,9 +122,12 @@ export function FilterButton({filter, initialOpen}: FilterButtonProps) {
     <Popover
       __unstable_margins={[POPOVER_VERTICAL_MARGIN, 0, 0, 0]}
       content={
-        <FilterPopoverWrapper anchorElement={buttonElement} onClose={handleClose}>
-          <FilterPopoverContent filter={filter} />
-        </FilterPopoverWrapper>
+        // A closed popover stays mounted, and its focus lock would keep the focus from the search
+        open ? (
+          <FilterPopoverWrapper anchorElement={buttonElement} onClose={handleClose}>
+            <FilterPopoverContent filter={filter} />
+          </FilterPopoverWrapper>
+        ) : null
       }
       constrainSize
       open={open}

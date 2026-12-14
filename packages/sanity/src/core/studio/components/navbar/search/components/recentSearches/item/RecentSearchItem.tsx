@@ -1,7 +1,7 @@
 import {HStack} from '@astryxdesign/core/HStack'
 import {Icon} from '@astryxdesign/core/Icon'
 import {Text} from '@astryxdesign/core/Text'
-import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ClockIcon} from '@sanity/icons/Clock'
 import {CloseIcon} from '@sanity/icons/Close'
 import {useTelemetry} from '@sanity/telemetry/react'
@@ -32,6 +32,11 @@ const DEFAULT_COMBINED_TYPE_COUNT = 40
 
 const styles = stylex.create({
   root: {
+    // The row the command list has made its active one looks as if the pointer were over it
+    backgroundColor: {
+      'default': `var(--card-bg-color, ${semantic['--sanity-color-surface-default-bg']})`,
+      ':is([data-hovered])': semantic['--sanity-color-selectable-default-hovered-bg'],
+    },
     cursor: 'default',
     width: '100%',
   },
@@ -55,6 +60,7 @@ const styles = stylex.create({
   },
   content: {
     alignItems: 'stretch',
+    display: 'flex',
     flexBasis: '0%',
     flexGrow: 1,
     flexWrap: 'wrap',

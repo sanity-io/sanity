@@ -29,9 +29,12 @@ export function AddFilterButton() {
     <Popover
       __unstable_margins={[POPOVER_VERTICAL_MARGIN, 0, 0, 0]}
       content={
-        <FilterPopoverWrapper anchorElement={buttonElement} onClose={handleClose}>
-          <AddFilterPopoverContent onClose={handleClose} />
-        </FilterPopoverWrapper>
+        // A closed popover stays mounted, and its focus lock would keep the focus from the search
+        open ? (
+          <FilterPopoverWrapper anchorElement={buttonElement} onClose={handleClose}>
+            <AddFilterPopoverContent onClose={handleClose} />
+          </FilterPopoverWrapper>
+        ) : null
       }
       open={open}
       placement="bottom-start"

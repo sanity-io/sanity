@@ -1,5 +1,7 @@
+import {semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type StackablePerspective} from '@sanity/client'
 import {type SanityDocumentLike} from '@sanity/types'
+import * as stylex from '@stylexjs/stylex'
 import {type MouseEvent, useCallback, useMemo} from 'react'
 import {useSyncObservable} from 'react-rx'
 import {of} from 'rxjs'
@@ -17,6 +19,16 @@ import {useDocumentPresence} from '../../../../../../../store/presence/useDocume
 import {getPublishedId} from '../../../../../../../util/draftUtils'
 import {useSearchState} from '../../../contexts/search/useSearchState'
 import {SearchResultItemPreview} from './SearchResultItemPreview'
+
+const styles = stylex.create({
+  card: {
+    // The row the command list has made its active one looks as if the pointer were over it
+    backgroundColor: {
+      'default': `var(--card-bg-color, ${semantic['--sanity-color-surface-default-bg']})`,
+      ':is([data-hovered])': semantic['--sanity-color-selectable-default-hovered-bg'],
+    },
+  },
+})
 
 export type ItemSelectHandler = (item: Pick<SanityDocumentLike, '_id' | '_type' | 'title'>) => void
 
@@ -136,6 +148,7 @@ export function SearchResultItem({
         radius={2}
         selected={selected}
         tabIndex={-1}
+        xstyle={styles.card}
         style={{
           pointerEvents: disabledAction ? 'none' : undefined,
           opacity: disabledAction ? 0.5 : 1,
