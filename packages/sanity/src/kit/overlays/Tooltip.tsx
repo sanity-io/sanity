@@ -11,6 +11,7 @@ import {
   createContext,
   type HTMLProps,
   type ReactNode,
+  type Ref,
   use,
 } from 'react'
 
@@ -72,6 +73,7 @@ export interface TooltipProps extends Omit<
   /** Popups render in place, in the top layer, so there is nothing to portal. */
   portal?: boolean | string
   radius?: number | number[]
+  ref?: Ref<HTMLDivElement>
   scheme?: 'light' | 'dark'
   shadow?: number | number[]
   zOffset?: number | number[]

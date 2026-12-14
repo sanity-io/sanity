@@ -1,11 +1,11 @@
-import {Badge, type BadgeTone, Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, Flex, VStack} from 'ui5'
+
+import {Badge, type BadgeTone, Card, Flex, Text, VStack} from '../../kit'
 
 const TONES: BadgeTone[] = ['default', 'primary', 'positive', 'caution', 'critical']
 
 /**
- * Tone sentinel for `@sanity/ui` Badge. Badges are nested inside cards, menus
+ * Tone sentinel for the kit Badge. Badges are nested inside cards, menus
  * and banners throughout the studio; explicit tones here catch token/radius
  * regressions the Card story's inherited (untinted) Badge would miss.
  */

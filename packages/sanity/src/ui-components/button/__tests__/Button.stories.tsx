@@ -1,19 +1,17 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {PublishIcon} from '@sanity/icons/Publish'
-import {type ButtonTone, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, Flex, Grid} from 'ui5'
 
+import {type ButtonTone, Flex, Grid, Stack, Text} from '../../../kit'
 import {Button} from '../Button'
 
-// Card and tone-related coverage is prioritized while migrating from
-// styled-components to Panda CSS and from @sanity/ui to ui5, since tone
-// changes cascade through every component.
+// Card and tone-related coverage is prioritized, since tone changes cascade
+// through every component.
 const TONES: ButtonTone[] = ['default', 'primary', 'positive', 'caution', 'critical']
 const MODES = ['default', 'ghost', 'bleed'] as const
 
 /**
- * The studio's `ui-components` wrapper around the `@sanity/ui` Button.
+ * The studio's `ui-components` wrapper around the kit Button.
  */
 const meta = {
   title: 'UI Components/Button',
@@ -32,7 +30,7 @@ export const Default: Story = {
 
 /**
  * Every tone and mode combination, plus disabled and loading states, in one
- * snapshot. This is the tone-cascade sentinel for the ui5 migration.
+ * snapshot. This is the tone-cascade sentinel.
  */
 export const AllVariants: Story = {
   args: {text: 'Button'},

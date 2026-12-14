@@ -101,6 +101,7 @@ export function MenuItem(props: MenuItemProps) {
     <UiMenuItem
       {...rest}
       {...itemStyles}
+      data-selected={selected || undefined}
       data-ui="MenuItem"
       disabled={disabled}
       onClick={(event) => {

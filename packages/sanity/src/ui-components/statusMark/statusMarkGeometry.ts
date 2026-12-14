@@ -1,4 +1,4 @@
-import {type BadgeTone} from '@sanity/ui'
+import {type BadgeTone} from '../../kit'
 
 /**
  * Every status mark: what a version is (Published, Draft, a release type, an agent bundle, a

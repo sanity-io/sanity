@@ -1,12 +1,44 @@
 import {
-  // oxlint-disable-next-line no-restricted-imports
-  ErrorBoundary as UIErrorBoundary,
-  type ErrorBoundaryProps as UIErrorBoundaryProps,
-} from '@sanity/ui'
-import {useCallback, use} from 'react'
+  Component,
+  type ErrorInfo,
+  type PropsWithChildren,
+  type ReactNode,
+  use,
+  useCallback,
+} from 'react'
 import {WorkspaceContext} from 'sanity/_singletons'
 
-export type ErrorBoundaryProps = UIErrorBoundaryProps
+import {Code} from '../../kit'
+
+export type ErrorBoundaryProps = PropsWithChildren<{
+  onCatch: (params: {error: Error; info: ErrorInfo}) => void
+}>
+
+interface BaseErrorBoundaryState {
+  error: Error | null
+}
+
+/**
+ * Catches render errors in its children, reports them through `onCatch` and renders the error
+ * message in their place. There is no reset: remount it (change its `key`) to try again.
+ */
+class BaseErrorBoundary extends Component<ErrorBoundaryProps, BaseErrorBoundaryState> {
+  state: BaseErrorBoundaryState = {error: null}
+
+  static getDerivedStateFromError(error: Error): BaseErrorBoundaryState {
+    return {error}
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    this.props.onCatch({error, info})
+  }
+
+  render(): ReactNode {
+    const {error} = this.state
+    if (error) return <Code>{error.message}</Code>
+    return this.props.children
+  }
+}
 
 /**
  * ErrorBoundary component that catches errors and uses onUncaughtError config property
@@ -37,5 +69,5 @@ export function ErrorBoundary({onCatch, ...rest}: ErrorBoundaryProps): React.JSX
     [workspace, onCatch],
   )
 
-  return <UIErrorBoundary {...rest} onCatch={handleCatch} />
+  return <BaseErrorBoundary {...rest} onCatch={handleCatch} />
 }

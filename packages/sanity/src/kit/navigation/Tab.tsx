@@ -1,7 +1,7 @@
 import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
 import {TabsTab} from '@ui-sdk/react/tabs'
-import {type ElementType, type HTMLProps, type ReactNode} from 'react'
+import {type ElementType, type HTMLProps, type ReactNode, type Ref} from 'react'
 
 import {renderIcon, stateStyles} from '../interactive/helpers'
 import {fontSizeStyles, paddingStyles, type Responsive} from '../interactive/responsive'
@@ -61,6 +61,7 @@ export interface TabProps extends Omit<
   /** Mutes the colours of a tab that isn't selected. */
   'muted'?: boolean
   'padding'?: Responsive<number>
+  'ref'?: Ref<HTMLButtonElement>
   'selected'?: boolean
   'tone'?: TabTone
 }

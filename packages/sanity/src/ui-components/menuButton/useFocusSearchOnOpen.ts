@@ -23,8 +23,8 @@ function canFocusSearchField(): boolean {
  * with keys: Home, then ArrowDown once per row before the target. The menu updates its index
  * synchronously, so the sequence lands on the target, and the menu then focuses it.
  *
- * `@sanity/ui` keeps a menu mounted, hidden with `display: none`, after its first open, so the ref
- * callback does not run again when the menu reopens. An `IntersectionObserver` covers that: each
+ * A menu that stays mounted, hidden with `display: none`, after its first open does not run the ref
+ * callback again when it reopens. An `IntersectionObserver` covers that: each
  * time the hidden field becomes visible again, it takes the focus the same way. A field that is
  * mounted while the menu is still closed cannot take the focus, because it is not rendered.
  */

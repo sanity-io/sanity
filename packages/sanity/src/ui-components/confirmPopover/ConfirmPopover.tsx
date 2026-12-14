@@ -1,9 +1,32 @@
-/* oxlint-disable no-restricted-imports, @sanity/i18n/no-i18next-import */
-import {Button as UIButton, useClickOutsideEvent, useGlobalKeyDown, useLayer} from '@sanity/ui'
-import {Popover as UIPopover, type PopoverProps as UIPopoverProps} from '@sanity/ui/popover'
+/* oxlint-disable @sanity/i18n/no-i18next-import */
+import * as stylex from '@stylexjs/stylex'
 import {type ComponentType, type ReactNode, useCallback, useRef} from 'react'
 import {useTranslation} from 'react-i18next'
-import {Text, Flex, Grid, Box} from 'ui5'
+
+import {
+  Box,
+  Button as KitButton,
+  Flex,
+  Grid,
+  Popover as KitPopover,
+  type PopoverProps as KitPopoverProps,
+  Text,
+  useClickOutsideEvent,
+  useGlobalKeyDown,
+  useLayer,
+} from '../../kit'
+
+const styles = stylex.create({
+  content: {
+    minWidth: 280,
+    maxWidth: 350,
+  },
+  footer: {
+    borderTopColor: 'var(--card-border-color)',
+    borderTopStyle: 'solid',
+    borderTopWidth: 1,
+  },
+})
 
 export interface ConfirmPopoverProps {
   cancelButtonIcon?: ReactNode | ComponentType
@@ -16,8 +39,8 @@ export interface ConfirmPopoverProps {
   open: boolean
   referenceElement: HTMLElement | null
   tone?: 'default' | 'primary' | 'positive' | 'caution' | 'critical' | 'neutral' | 'suggest'
-  placement?: UIPopoverProps['placement']
-  fallbackPlacements?: UIPopoverProps['fallbackPlacements']
+  placement?: KitPopoverProps['placement']
+  fallbackPlacements?: KitPopoverProps['fallbackPlacements']
 }
 
 /**
@@ -43,7 +66,7 @@ export function ConfirmPopover({
   if (!open) return null
 
   return (
-    <UIPopover
+    <KitPopover
       content={
         <ConfirmPopoverContent
           cancelButtonIcon={cancelButtonIcon}
@@ -60,7 +83,6 @@ export function ConfirmPopover({
       fallbackPlacements={fallbackPlacements}
       open
       placement={placement}
-      portal
       preventOverflow
       referenceElement={referenceElement}
     />
@@ -92,15 +114,15 @@ function ConfirmPopoverContent({
   useClickOutsideEvent(isTopLayer && onCancel, () => [ref.current])
 
   return (
-    <Flex flexDirection="column" ref={ref} style={{minWidth: 280, maxWidth: 350}}>
+    <Flex flexDirection="column" ref={ref} xstyle={styles.content}>
       <Box flexBasis="0%" flexGrow={1} overflow="auto" padding={4}>
         <Text size={1} as="div" trim={true}>
           {message}
         </Text>
       </Box>
-      <Box paddingX={4} paddingY={3} style={{borderTop: '1px solid var(--card-border-color)'}}>
+      <Box paddingX={4} paddingY={3} xstyle={styles.footer}>
         <Grid gridTemplateColumns="repeat(2, minmax(0, 1fr))" gap={2}>
-          <UIButton
+          <KitButton
             data-testid="confirm-popover-cancel-button"
             icon={cancelButtonIcon}
             onClick={onCancel}
@@ -108,7 +130,7 @@ function ConfirmPopoverContent({
             padding={2}
             text={cancelButtonText || t('common.dialog.cancel-button.text')}
           />
-          <UIButton
+          <KitButton
             data-testid="confirm-popover-confirm-button"
             icon={confirmButtonIcon}
             onClick={onConfirm}

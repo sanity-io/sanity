@@ -1,7 +1,8 @@
-import {type ThemeColorStateToneKey} from '@sanity/ui/theme'
 import {type CSSProperties} from 'react'
 
-type Tone = ThemeColorStateToneKey
+import {type ButtonTone} from '../../kit'
+
+type Tone = Exclude<ButtonTone, 'neutral'>
 
 export const ToneIcon = ({
   tone,
@@ -17,8 +18,8 @@ export const ToneIcon = ({
       style={
         {
           '--card-icon-color': `var(--card-badge-${tone}-icon-color)`,
-          '--sui-icon-color': `var(--card-badge-${tone}-icon-color)`,
-        } as CSSProperties & {'--sui-icon-color': string}
+          'color': `var(--card-badge-${tone}-icon-color)`,
+        } as CSSProperties
       }
     />
   )

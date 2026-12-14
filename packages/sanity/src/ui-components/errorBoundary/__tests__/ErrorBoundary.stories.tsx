@@ -1,7 +1,6 @@
-import {Card, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text} from 'ui5'
 
+import {Card, Stack, Text} from '../../../kit'
 import {ErrorBoundary} from '../ErrorBoundary'
 
 function ThrowingField(): never {
@@ -9,10 +8,10 @@ function ThrowingField(): never {
 }
 
 /**
- * The studio's `ui-components` wrapper around the `@sanity/ui` ErrorBoundary.
+ * The studio's `ui-components` ErrorBoundary.
  * It routes caught render errors to the workspace `onUncaughtError` config (via
  * the workspace context, when one is present) and forwards to the `onCatch` prop.
- * On a caught error the underlying boundary swaps its children for a raw
+ * On a caught error the boundary swaps its children for a raw
  * `<Code>` dump of the error message. There is no reset API — once caught,
  * recovery requires remounting the boundary (e.g. bumping a React `key`).
  */

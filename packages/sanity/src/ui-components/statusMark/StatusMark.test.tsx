@@ -1,3 +1,4 @@
+import {semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {render} from '@testing-library/react'
 import {describe, expect, it} from 'vitest'
 
@@ -33,10 +34,10 @@ describe('StatusMark', () => {
     expect(svg().style.color).toBe('var(--card-badge-default-icon-color)')
   })
 
-  it("takes its tone's UI 5 emphasized foreground on a selected background", () => {
+  it("takes its tone's selected icon colour on a selected background", () => {
     const {container} = render(<StatusMark mark="published" selected />)
     const svg = container.querySelector('svg')!
-    expect(svg.style.color).toBe('light-dark(var(--sui-green-100), var(--sui-green-900))')
+    expect(svg.style.color).toBe(semantic['--sanity-color-selectable-positive-selected-icon'])
     expect(svg).toHaveAttribute('data-selected', 'true')
   })
 
