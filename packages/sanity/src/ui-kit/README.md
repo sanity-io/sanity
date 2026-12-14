@@ -95,7 +95,21 @@ About 140 existing `.css.ts` files read v4's card variables (`--card-bg-color`,
 `Card` re-sets them for its `tone`, from the theme's `colors.surface.<tone>.*`, `colors.badge.*`
 and palette tokens. These names are literal (not Panda tokens), so they survive `hash: true`.
 Interactive Cards and Buttons switch their own `bg`/`fg`/`border` on hover, pressed, selected and
-disabled from `colors.selectable.*` / `colors.solid|ghost|bleed.*`.
+disabled from `colors.selectable.*` / `colors.solid|ghost|bleed.*`. A Card is interactive when its
+effective `data-as` is `button` or `a`: a pane row that passes a link component as `as` also passes
+`data-as="a"`, and gets the same colours and focus ring as a native anchor. The pressed and
+selected states also set `--card-link-color`, `--card-link-fg-color`, `--card-accent-fg-color` and
+the muted colour to what reads on the painted background (`theme/contrast.mjs` picks theme tokens
+for 4.5:1; `theme/__tests__/stateContrast.test.ts` checks every tone in both schemes). A Card that
+has the scheme and tone of the Card above, and is not below an interactive one, declares nothing
+again; `data-scheme` is only rendered on a Card that flips the scheme.
+
+A popup that renders in a portal (`Popover`, `Tooltip`, `Dialog`, `Menu`, `Autocomplete`, `Toast`)
+carries a theme boundary of its own, `usePortalTheme()` in `theme/portalTheme.tsx`: `data-scheme`,
+`data-tone` and the whole contract above (the tone's variables, the scheme's focus ring, shadows,
+badges and avatars, `color-scheme`), resolved from the `scheme` and `tone` props or from the
+`Card` or `KitProvider` the popup is declared in. `portal={false}` renders a popup in place instead
+of in a portal.
 
 `--sui-*` variables (from `ui5/styles.css`) are not provided: port them to tokens.
 
@@ -108,6 +122,11 @@ the element from `usePortal()` (`PortalProvider`), falling back to `document.bod
 `LayerProvider` of their own (`zOffset` 400 for a popover or a menu, 600 for a dialog, 200 for a
 tooltip). So a menu in a dialog stacks above the dialog, a submenu above its menu, and Escape
 and outside presses only reach the layer that is on top (`isTopLayer`).
+
+A `Popover` keeps its content mounted once it has been opened, as `@sanity/ui` does, and its
+layer is inactive while it is closed (`LayerProvider active`), so it takes no part in Escape and
+outside press handling. It hides while its reference is out of `referenceBoundary` and reports the
+placement it ended up in as `data-placement`.
 
 Popups that do not trap focus (popover, menu, autocomplete) are anchored to a plain element, with no
 Base UI trigger. The focus guards Base UI renders for them would leave dead Tab stops, so
@@ -125,10 +144,20 @@ that a component renders in a test without a `LocaleProvider`.
 
 Responsive layout props compile to static classes, the same model as `ui5`:
 
-- `scripts/generateUiKitProps.mjs` writes `props/{space,layout,shape,free}.css.ts`: an array per
-  prop with one record of class names per breakpoint (index 0 = base, then 360, 600, 900, 1200,
-  1800 px), keyed by value. Free-valued props (`flexBasis`, `width`, `gridTemplateColumns`, …) get
-  one class per breakpoint reading `--kit-<prop>[-bpN]`, which the component sets inline.
+- `scripts/generateUiKitProps.mjs` writes `props/{space,layout,shape,free,spaceTokens}`: an array
+  per prop with one record of class names per breakpoint, keyed by value, for the props with a few
+  values (`display`, `overflow`, `radius`, …). Free-valued props (`flexBasis`, `width`,
+  `gridTemplateColumns`, …) and the space props (`padding*`, `margin*`, `gap`, `inset`, `top`, …)
+  get one class per breakpoint reading `--kit-<prop>[-bpN]`, which the component sets inline: the
+  space props set the CSS variable of the space step (`spaceTokens.ts`, read from
+  `styled-system/tokens`, so run `panda codegen` first), `calc(-1 * var(…))` for a negative one.
+  **A class and its custom property go together**: an element that has a space class has to have
+  the `style` that `resolveProps` returns (`props/__tests__/spaceInline.test.tsx` checks it).
+- The breakpoints are the theme's `media` plus the base value, 7 entries: `theme/breakpoints.mjs`
+  (read from the theme) for every generator, `kitScales.media` for `resolveProps()` and
+  `useMediaIndex()`.
+- A component sets `display` only through this engine (`Box` `block`, `Flex` `flex`, …), never in
+  its own `.css.ts` too: the element gets one display class, and `hidden` still hides it.
 - `props/defs.ts` groups them (`boxDefs`, `paddingDefs`, `gapDefs`, `flexParentDefs`,
   `gridParentDefs`, `shapeDefs`, …) and exports the prop types.
 - `resolveProps(props, defs)` in `props/resolve.ts` returns `{className, style, rest}`.
