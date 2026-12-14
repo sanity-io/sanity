@@ -172,15 +172,21 @@ export function Popover(
   const show = useEffectEvent(() => showPopover({skipAutoFocus: true}))
   const hide = useEffectEvent(() => hidePopover())
 
+  // Closed content goes hidden only after `hidePopover()` ran: hiding it first would move the focus
+  // out of the popover before the popover could hand it back to the element it came from
+  const isShown = open && !disabled
+  const [isContentActive, setIsContentActive] = useState(isShown)
+
   useLayoutEffect(() => {
     const standIn =
       referenceElement && isVirtualElement(referenceElement)
         ? createStandIn(referenceElement)
         : null
     anchorRef.current = standIn ?? referenceElement ?? childElement
-    const isShown = open && !disabled
     if (isShown) show()
     else hide()
+    // oxlint-disable-next-line react/set-state-in-effect -- follows the native popover, which must hide before its content does
+    setIsContentActive(isShown)
 
     // A virtual element's rectangle moves with scrolling and editing, and nothing tells the
     // stand-in: it follows the rectangle every frame while the popover is open
@@ -196,7 +202,7 @@ export function Popover(
       cancelAnimationFrame(frame)
       standIn?.remove()
     }
-  }, [childElement, disabled, open, referenceElement])
+  }, [childElement, isShown, referenceElement])
 
   const surfaceTone = tone && tone !== 'default' ? themeTone(tone as StateTone) : undefined
   const surface: CSSProperties | undefined =
@@ -227,7 +233,7 @@ export function Popover(
     >
       {/* Closed content stays mounted with its state but runs no effects, as v4's popovers did:
           effects inside a closed menu (permission checks, subscriptions) wait until it opens */}
-      <Activity mode={open && !disabled ? 'visible' : 'hidden'}>{content}</Activity>
+      <Activity mode={isShown || isContentActive ? 'visible' : 'hidden'}>{content}</Activity>
     </div>
   )
 
