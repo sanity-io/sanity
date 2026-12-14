@@ -131,7 +131,7 @@ export function PresenceMenu() {
             <VStack gap={1} xstyle={[layoutStyles.shrinkable, styles.footer]}>
               <MenuDivider />
 
-              <MenuItem
+              <MenuItem<'a'>
                 as="a"
                 href={`${envAwareWebsiteUrl}/manage/project/${projectId}/members?invite=true`}
                 icon={AddUserIcon}

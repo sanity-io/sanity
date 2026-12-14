@@ -2,9 +2,9 @@ import {HStack} from '@astryxdesign/core/HStack'
 import {Skeleton} from '@astryxdesign/core/Skeleton'
 import {Text} from '@astryxdesign/core/Text'
 import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {AddUserIcon} from '@sanity/icons/AddUser'
 import {CogIcon} from '@sanity/icons/Cog'
-import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
 import {Suspense, use} from 'react'
 import {type ObservablePromise} from 'react-rx'
@@ -84,7 +84,7 @@ export function ManageMenu({
             target="_blank"
             icon={AddUserIcon}
             text={t('user-menu.action.invite-members')}
-            />
+          />
         )}
       </HStack>
     </VStack>

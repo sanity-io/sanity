@@ -1,9 +1,10 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {EarthGlobeIcon} from '@sanity/icons/EarthGlobe'
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, VStack} from 'ui5'
 
+import {StudioCard} from '../../../../../astryx'
 import {WorkspacePreview} from '../WorkspacePreview'
 
 /**
@@ -27,16 +28,16 @@ type Story = StoryObj<typeof meta>
 export const States: Story = {
   args: {title: 'Production'},
   render: () => (
-    <Card padding={4} style={{maxWidth: 360}}>
-      <VStack gap={5}>
+    <StudioCard padding={4} style={{maxWidth: 360}}>
+      <VStack gap={8}>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="secondary" hasCapsize type="label">
             login header (icon, title, subtitle)
           </Text>
           <WorkspacePreview icon={EarthGlobeIcon} title="Production" subtitle="blog" />
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="secondary" hasCapsize type="label">
             auth card, logged in (chevron)
           </Text>
           <WorkspacePreview
@@ -48,7 +49,7 @@ export const States: Story = {
           />
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="secondary" hasCapsize type="label">
             auth card, signed out (label + chevron)
           </Text>
           <WorkspacePreview
@@ -59,6 +60,6 @@ export const States: Story = {
           />
         </VStack>
       </VStack>
-    </Card>
+    </StudioCard>
   ),
 }

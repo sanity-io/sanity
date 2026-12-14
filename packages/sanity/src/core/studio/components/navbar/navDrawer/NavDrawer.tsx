@@ -213,10 +213,7 @@ export const NavDrawer = memo(function NavDrawer(props: NavDrawerProps) {
                       xstyle={[layoutStyles.shrinkable, styles.userRow]}
                     >
                       <CapabilityGate capability="globalUserMenu">
-                        <HStack
-                          align="center"
-                          xstyle={[layoutStyles.shrinkable, styles.userRow]}
-                        >
+                        <HStack align="center" xstyle={[layoutStyles.shrinkable, styles.userRow]}>
                           <UserAvatar size={1} user="me" />
                           <div
                             title={currentUser?.name || currentUser?.email}

@@ -1,11 +1,11 @@
 import {HStack} from '@astryxdesign/core/HStack'
-import {Icon} from '@astryxdesign/core/Icon'
+import {Icon, type IconProps} from '@astryxdesign/core/Icon'
 import {Text} from '@astryxdesign/core/Text'
 import {VStack} from '@astryxdesign/core/VStack'
-import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import * as stylex from '@stylexjs/stylex'
-import {type ComponentType, type ElementType, isValidElement, type ReactNode, useMemo} from 'react'
+import {type ComponentType, isValidElement, type ReactNode, useMemo} from 'react'
 import {isValidElementType} from 'react-is'
 
 import {layoutStyles} from '../layoutStyles'
@@ -83,7 +83,7 @@ const createIcon = (iconSource: ComponentType | ReactNode) => {
 
 export interface WorkspacePreviewProps {
   icon?: ComponentType | ReactNode
-  iconRight?: ElementType
+  iconRight?: IconProps['icon']
   selected?: boolean
   state?: WorkspaceLoginStatus
   subtitle?: string

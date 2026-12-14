@@ -1,33 +1,34 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {EarthGlobeIcon} from '@sanity/icons/EarthGlobe'
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, Box, VStack} from 'ui5'
 
+import {StudioCard} from '../../../../../../astryx'
 import {WorkspacePreview} from '../../WorkspacePreview'
 import {Layout} from '../Layout'
 
 const BODY = (
-  <Card padding={4}>
-    <Text size={1} as="div" trim={true}>
+  <StudioCard padding={4}>
+    <Text as="div" color="primary" hasCapsize type="supporting">
       Sign in to continue
     </Text>
-  </Card>
+  </StudioCard>
 )
 
 const FOOTER = (
-  <Card padding={3} tone="transparent">
-    <Text muted size={1} as="div" trim={true}>
+  <StudioCard padding={3} tone="transparent">
+    <Text as="div" hasCapsize type="supporting">
       Choose another workspace
     </Text>
-  </Card>
+  </StudioCard>
 )
 
 // The login screen (WorkspaceAuth) passes the workspace preview as a node
 // header; this is the `typeof header === 'object'` Box branch.
 const NODE_HEADER = (
-  <Box padding={3}>
+  <VStack padding={3}>
     <WorkspacePreview icon={EarthGlobeIcon} title="Production" subtitle="blog" />
-  </Box>
+  </VStack>
 )
 
 /**
@@ -49,16 +50,16 @@ type Story = StoryObj<typeof meta>
 export const States: Story = {
   args: {header: 'Production', children: BODY},
   render: () => (
-    <Card padding={4} style={{maxWidth: 420}}>
-      <VStack gap={5}>
+    <StudioCard padding={4} style={{maxWidth: 420}}>
+      <VStack gap={8}>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="secondary" hasCapsize type="label">
             string header
           </Text>
           <Layout header="Production">{BODY}</Layout>
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="secondary" hasCapsize type="label">
             string header and footer (workspace chooser)
           </Text>
           <Layout footer={FOOTER} header="Staging">
@@ -66,12 +67,12 @@ export const States: Story = {
           </Layout>
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="secondary" hasCapsize type="label">
             node header (login screen)
           </Text>
           <Layout header={NODE_HEADER}>{BODY}</Layout>
         </VStack>
       </VStack>
-    </Card>
+    </StudioCard>
   ),
 }

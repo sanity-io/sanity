@@ -1,5 +1,3 @@
-import {Card} from '@sanity/ui'
-import {Menu} from '@sanity/ui/menu'
 import noop from 'lodash-es/noop.js'
 import {type ObservablePromise} from 'react-rx'
 import {WorkspacesContext} from 'sanity/_singletons'
@@ -10,6 +8,8 @@ import {page, userEvent} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {Menu} from '../../../../../../ui-components/menu/Menu'
+import {StudioCard} from '../../../../../astryx'
 import {createWorkspaceSummaries} from '../../__tests__/workspaceSummaryFixtures'
 import {type ResourcesResponse} from '../helper-functions/types'
 import {ResourcesMenuItems} from '../ResourcesMenuItems'
@@ -73,7 +73,7 @@ function ResourcesMenuItemsHarness(props: {latestTaggedVersion?: SemVer}) {
   return (
     <TestWrapper schemaTypes={[]}>
       <WorkspacesContext.Provider value={WORKSPACES}>
-        <Card style={{maxWidth: 320}}>
+        <StudioCard style={{maxWidth: 320}}>
           <Menu>
             <ResourcesMenuItems
               currentVersion={new SemVer('5.0.0')}
@@ -82,7 +82,7 @@ function ResourcesMenuItemsHarness(props: {latestTaggedVersion?: SemVer}) {
               resourcesPromise={RESOURCES_PROMISE}
             />
           </Menu>
-        </Card>
+        </StudioCard>
       </WorkspacesContext.Provider>
     </TestWrapper>
   )

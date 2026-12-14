@@ -1,11 +1,13 @@
+import {Grid} from '@astryxdesign/core/Grid'
+import {HStack} from '@astryxdesign/core/HStack'
 import {AddIcon} from '@sanity/icons/Add'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {HelpCircleIcon} from '@sanity/icons/HelpCircle'
 import {SearchIcon} from '@sanity/icons/Search'
 import {UsersIcon} from '@sanity/icons/Users'
+import * as stylex from '@stylexjs/stylex'
 import noop from 'lodash-es/noop.js'
 import {RouterProvider} from 'sanity/router'
-import {Flex, Grid} from 'ui5'
 import {beforeEach, describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
@@ -15,7 +17,8 @@ import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {Button} from '../../../../ui-components/button/Button'
 import {type Tool} from '../../../config/types'
 import {createRouter} from '../../router/router'
-import {navbar, navGrid, navTools} from './StudioNavbar.css'
+import {layoutStyles} from './layoutStyles'
+import {navbarStyles} from './navbarStyles'
 import {ToolCollapseMenu} from './tools/ToolCollapseMenu'
 
 function NoopTool() {
@@ -58,17 +61,27 @@ const RELEASE_BUTTON_STYLE = {width: 80} as const
  * `StudioNavbar`'s frame: its container, grid and tools column classes around
  * the real `ToolCollapseMenu`, with stand-ins for the side clusters (home /
  * workspace / new document / search on the left; presence / help / releases
- * on the right) that are ui5 `Flex` rows like the real ones — and so carry
- * ui5's `min-width: 0`, which is what let the columns collapse.
+ * on the right) that are `HStack` rows like the real ones — and so carry
+ * `min-width: 0`, which is what let the columns collapse.
  */
 function NavbarFrame(props: {tools?: Tool[]; width: number}) {
   const {tools = TOOLS, width} = props
   return (
     <TestWrapper schemaTypes={[]}>
       <RouterProvider router={router} state={{tool: 'structure'}} onNavigate={noop}>
-        <div className={navbar} style={{width}}>
-          <Grid className={navGrid} data-testid="nav-grid" gap={1}>
-            <Flex alignItems="center" data-testid="nav-left" gap={2} justifyContent="flex-start">
+        <div {...stylex.props(navbarStyles.container)} style={{width}}>
+          <Grid
+            data-testid="nav-grid"
+            gap={1}
+            xstyle={[layoutStyles.shrinkable, navbarStyles.grid]}
+          >
+            <HStack
+              align="center"
+              data-testid="nav-left"
+              gap={2}
+              justify="start"
+              xstyle={layoutStyles.shrinkable}
+            >
               <Button
                 iconRight={ChevronDownIcon}
                 mode="bleed"
@@ -77,15 +90,21 @@ function NavbarFrame(props: {tools?: Tool[]; width: number}) {
               />
               <Button icon={AddIcon} mode="bleed" tooltipProps={null} />
               <Button icon={SearchIcon} mode="bleed" tooltipProps={null} />
-            </Flex>
-            <Flex alignItems="center" className={navTools} justifyContent="center">
+            </HStack>
+            <HStack align="center" justify="center" xstyle={navbarStyles.tools}>
               <ToolCollapseMenu activeToolName="structure" tools={tools} />
-            </Flex>
-            <Flex alignItems="center" data-testid="nav-right" gap={1} justifyContent="flex-end">
+            </HStack>
+            <HStack
+              align="center"
+              data-testid="nav-right"
+              gap={1}
+              justify="end"
+              xstyle={layoutStyles.shrinkable}
+            >
               <Button icon={UsersIcon} mode="bleed" tooltipProps={null} />
               <Button icon={HelpCircleIcon} mode="bleed" tooltipProps={null} />
               <Button mode="bleed" style={RELEASE_BUTTON_STYLE} text="Drafts" />
-            </Flex>
+            </HStack>
           </Grid>
         </div>
       </RouterProvider>

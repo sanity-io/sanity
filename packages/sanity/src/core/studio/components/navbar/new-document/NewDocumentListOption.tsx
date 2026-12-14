@@ -4,13 +4,7 @@ import {Text} from '@astryxdesign/core/Text'
 import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type CurrentUser} from '@sanity/types'
 import * as stylex from '@stylexjs/stylex'
-import {
-  type ComponentType,
-  isValidElement,
-  type MouseEvent,
-  useCallback,
-  useMemo,
-} from 'react'
+import {type ComponentType, isValidElement, type MouseEvent, useCallback, useMemo} from 'react'
 import {useIntentLink} from 'sanity/router'
 
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
@@ -93,12 +87,7 @@ export function NewDocumentListOption(props: NewDocumentListOptionProps) {
             size={preview === 'inline' ? 'md' : 'lg'}
           />
         ))}
-      <Text
-        as="div"
-        color="inherit"
-        hasCapsize
-        type={preview === 'inline' ? 'supporting' : 'body'}
-      >
+      <Text as="div" color="inherit" hasCapsize type={preview === 'inline' ? 'supporting' : 'body'}>
         {title}
       </Text>
     </HStack>

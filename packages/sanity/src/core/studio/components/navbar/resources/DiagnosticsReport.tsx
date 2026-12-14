@@ -132,7 +132,7 @@ export function DiagnosticsReport({
   runAgainLabel = 'Run again',
 }: DiagnosticsReportProps) {
   const [useUtc, setUseUtc] = useState(true)
-  const {browser, network, schema, studio, styles, user} = diagnostics
+  const {browser, network, schema, studio, styles: styleDiagnostics, user} = diagnostics
 
   const roles = user.roles.map((role) => role.title || role.name).join(', ')
   const localStorageResult = browser.localStorage
@@ -257,8 +257,8 @@ export function DiagnosticsReport({
 
         <NetworkReport diagnostics={diagnostics} useUtc={useUtc} />
 
-        {styles && styles.styledComponents.length > 0 ? (
-          <StyledComponentsReport sheets={styles.styledComponents} />
+        {styleDiagnostics && styleDiagnostics.styledComponents.length > 0 ? (
+          <StyledComponentsReport sheets={styleDiagnostics.styledComponents} />
         ) : null}
       </Grid>
 
@@ -580,9 +580,7 @@ function Metric({align, label, value}: MetricProps & {align: TextAlign}) {
 }
 
 function StatusBadge({status}: {status: DiagnosticStatus}) {
-  return (
-    <Badge label={DIAGNOSTIC_STATUS_LABELS[status]} variant={getStatusVariant(status)} />
-  )
+  return <Badge label={DIAGNOSTIC_STATUS_LABELS[status]} variant={getStatusVariant(status)} />
 }
 
 function getStatusVariant(status: DiagnosticStatus): BadgeVariant {

@@ -1,11 +1,12 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {DashboardIcon} from '@sanity/icons/Dashboard'
 import {EyeOpenIcon} from '@sanity/icons/EyeOpen'
 import {MasterDetailIcon} from '@sanity/icons/MasterDetail'
-import {Card} from '@sanity/ui'
 import {RouterProvider} from 'sanity/router'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../../astryx'
 import {type Tool} from '../../../../../config/types'
 import {ColorSchemeProvider} from '../../../../colorScheme'
 import {createRouter} from '../../../../router/router'
@@ -43,24 +44,24 @@ export function NavDrawerMenusStory() {
     <TestWrapper schemaTypes={[]}>
       <RouterProvider router={router} state={{}} onNavigate={NOOP}>
         <ColorSchemeProvider scheme="system">
-          <Card padding={4} style={{maxWidth: 280}}>
-            <VStack gap={5}>
+          <StudioCard padding={4} style={{maxWidth: 280}}>
+            <VStack gap={8}>
               <VStack gap={2}>
-                <Text muted size={1} weight="medium" as="div" trim={true}>
+                <Text as="div" color="secondary" hasCapsize type="label">
                   tool menu (structure active)
                 </Text>
-                <Card padding={2}>
+                <StudioCard padding={2}>
                   <ToolVerticalMenu activeToolName="structure" isVisible tools={TOOLS} />
-                </Card>
+                </StudioCard>
               </VStack>
               <VStack gap={2}>
-                <Text muted size={1} weight="medium" as="div" trim={true}>
+                <Text as="div" color="secondary" hasCapsize type="label">
                   appearance menu (system selected)
                 </Text>
                 <AppearanceMenu setScheme={NOOP} />
               </VStack>
             </VStack>
-          </Card>
+          </StudioCard>
         </ColorSchemeProvider>
       </RouterProvider>
     </TestWrapper>

@@ -1,9 +1,10 @@
-import {Card} from '@sanity/ui'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import noop from 'lodash-es/noop.js'
 import {ActiveWorkspaceMatcherContext} from 'sanity/_singletons'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../../astryx'
 import {createWorkspaceSummaries} from '../../__tests__/workspaceSummaryFixtures'
 import {HomeButton} from '../HomeButton'
 
@@ -23,14 +24,14 @@ export function HomeButtonStory() {
   return (
     <TestWrapper schemaTypes={[]}>
       <ActiveWorkspaceMatcherContext.Provider value={ACTIVE_WORKSPACE_MATCHER}>
-        <Card padding={4} style={{maxWidth: 240}}>
+        <StudioCard padding={4} style={{maxWidth: 240}}>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label">
               navbar home mark
             </Text>
             <HomeButton />
           </VStack>
-        </Card>
+        </StudioCard>
       </ActiveWorkspaceMatcherContext.Provider>
     </TestWrapper>
   )

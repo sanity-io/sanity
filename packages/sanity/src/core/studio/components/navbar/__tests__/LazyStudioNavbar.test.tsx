@@ -1,5 +1,3 @@
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {render, screen} from '@testing-library/react'
 import {type ReactNode, Suspense} from 'react'
 import {describe, expect, it, vi} from 'vitest'
@@ -17,14 +15,8 @@ const studioNavbarModule = vi.hoisted(() => {
 
 vi.mock('../StudioNavbar.lazy', () => studioNavbarModule.promise)
 
-const theme = buildTheme()
-
 function wrapper({children}: {children: ReactNode}) {
-  return (
-    <ThemeProvider theme={theme}>
-      <Suspense fallback={<div data-testid="ancestor-fallback" />}>{children}</Suspense>
-    </ThemeProvider>
-  )
+  return <Suspense fallback={<div data-testid="ancestor-fallback" />}>{children}</Suspense>
 }
 
 describe('LazyStudioNavbar', () => {

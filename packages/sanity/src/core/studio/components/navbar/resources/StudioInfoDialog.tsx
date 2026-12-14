@@ -78,7 +78,6 @@ function getVersionType(ver: SemVer): 'development' | 'prerelease' | 'default' {
   return 'prerelease'
 }
 
-
 const HEX_ONLY = /^[0-9a-fA-F]+$/i
 function resolveGithubURLFromVersion(ver: SemVer) {
   const preids = ver.prerelease
@@ -335,7 +334,9 @@ export function StudioInfoDialog(props: StudioInfoDialogProps) {
               <HStack align="center" gap={2} justify="start" xstyle={layoutStyles.shrinkable}>
                 <Badge
                   label={
-                    latestTaggedVersion ? ensureVersionPrefix(latestTaggedVersion.version) : 'unknown'
+                    latestTaggedVersion
+                      ? ensureVersionPrefix(latestTaggedVersion.version)
+                      : 'unknown'
                   }
                   variant="info"
                 />

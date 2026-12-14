@@ -31,7 +31,7 @@ export const navbarStyles = stylex.create({
   grid: {
     // The side clusters take their content width and the tools take whatever is left.
     gridTemplateColumns: {
-      'default': 'auto minmax(0, 1fr) auto',
+      default: 'auto minmax(0, 1fr) auto',
       // A wide navbar (1800px was the viewport breakpoint, media[4], this rule used before it
       // queried the container) centers the tools on the navbar: the side columns flex equally
       // around a content-sized tools column. A bare `1fr` is `minmax(auto, 1fr)`, and that `auto`

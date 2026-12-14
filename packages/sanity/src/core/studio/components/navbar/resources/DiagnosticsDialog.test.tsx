@@ -1,5 +1,3 @@
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {render, screen, waitFor} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {type ReactNode, StrictMode} from 'react'
@@ -90,11 +88,7 @@ describe('DiagnosticsDialog', () => {
     mocks.gatherStudioDiagnostics.mockResolvedValue({})
     const userInteraction = userEvent.setup()
 
-    render(
-      <ThemeProvider theme={buildTheme()}>
-        <DiagnosticsDialog onClose={vi.fn()} />
-      </ThemeProvider>,
-    )
+    render(<DiagnosticsDialog onClose={vi.fn()} />)
 
     await userInteraction.click(await screen.findByRole('button', {name: 'Download schema'}))
     expect(screen.getByText(/Only share it with Sanity support/)).toBeInTheDocument()
@@ -114,11 +108,7 @@ describe('DiagnosticsDialog', () => {
     })
     const userInteraction = userEvent.setup()
 
-    render(
-      <ThemeProvider theme={buildTheme()}>
-        <DiagnosticsDialog onClose={vi.fn()} />
-      </ThemeProvider>,
-    )
+    render(<DiagnosticsDialog onClose={vi.fn()} />)
 
     await userInteraction.click(await screen.findByRole('button', {name: 'Download schema'}))
     await userInteraction.click(screen.getByRole('button', {name: 'Download'}))
@@ -134,9 +124,7 @@ describe('DiagnosticsDialog', () => {
   it('starts one diagnostics pass when mounted in Strict Mode', async () => {
     render(
       <StrictMode>
-        <ThemeProvider theme={buildTheme()}>
-          <DiagnosticsDialog onClose={vi.fn()} />
-        </ThemeProvider>
+        <DiagnosticsDialog onClose={vi.fn()} />
       </StrictMode>,
     )
 

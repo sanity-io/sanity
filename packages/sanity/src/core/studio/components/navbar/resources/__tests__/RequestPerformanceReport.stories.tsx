@@ -1,6 +1,6 @@
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 
+import {StudioCard} from '../../../../../astryx'
 import {
   type RequestPerformanceEntry,
   type RequestPerformanceSnapshot,
@@ -78,8 +78,8 @@ type Story = StoryObj<typeof meta>
 export const WithRequests: Story = {
   args: {history: HISTORY},
   render: (args) => (
-    <Card padding={4} style={{maxWidth: 840}}>
+    <StudioCard padding={4} style={{maxWidth: 840}}>
       <RequestPerformanceReport {...args} />
-    </Card>
+    </StudioCard>
   ),
 }

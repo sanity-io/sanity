@@ -1,6 +1,6 @@
+import {VStack} from '@astryxdesign/core/VStack'
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {LeaveIcon} from '@sanity/icons/Leave'
-import {VStack} from '@astryxdesign/core/VStack'
 import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo} from 'react'
 

@@ -1,9 +1,10 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {DocumentIcon} from '@sanity/icons/Document'
-import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../../astryx'
 import {NewDocumentListOption} from '../NewDocumentListOption'
 import {type NewDocumentOption} from '../types'
 
@@ -36,10 +37,10 @@ const DISABLED_OPTION: NewDocumentOption = {
 export function NewDocumentListOptionStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 360}}>
-        <VStack gap={5}>
+      <StudioCard padding={4} style={{maxWidth: 360}}>
+        <VStack gap={8}>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label">
               default permitted
             </Text>
             <NewDocumentListOption
@@ -50,7 +51,7 @@ export function NewDocumentListOptionStory() {
             />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label">
               inline permitted
             </Text>
             <NewDocumentListOption
@@ -61,7 +62,7 @@ export function NewDocumentListOptionStory() {
             />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label">
               inline disabled
             </Text>
             <NewDocumentListOption
@@ -72,7 +73,7 @@ export function NewDocumentListOptionStory() {
             />
           </VStack>
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

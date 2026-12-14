@@ -1,6 +1,5 @@
-import {Card} from '@sanity/ui'
-
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../../astryx'
 import {DiagnosticsReport} from '../DiagnosticsReport'
 import {DIAGNOSTICS_FIXTURE} from './diagnosticsFixture'
 
@@ -11,13 +10,13 @@ import {DIAGNOSTICS_FIXTURE} from './diagnosticsFixture'
 export function DiagnosticsReportStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4}>
+      <StudioCard padding={4}>
         <DiagnosticsReport
           diagnostics={DIAGNOSTICS_FIXTURE}
           onDownloadSchema={() => undefined}
           onRunAgain={() => undefined}
         />
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

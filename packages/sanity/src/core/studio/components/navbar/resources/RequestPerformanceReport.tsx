@@ -590,7 +590,11 @@ function PointTooltip({point, useUtc}: {point: ChartPoint; useUtc: boolean}) {
     entry.status === 'success' ? 'Success' : entry.status === 'error' ? 'Error' : 'Aborted'
 
   return (
-    <div role="tooltip" style={getTooltipPosition(x, y)} {...stylex.props(styles.tooltipPositioner)}>
+    <div
+      role="tooltip"
+      style={getTooltipPosition(x, y)}
+      {...stylex.props(styles.tooltipPositioner)}
+    >
       <StudioCard border padding={3} radius={2} shadow={2}>
         <VStack gap={3} xstyle={layoutStyles.shrinkable}>
           <HStack align="center" gap={2} xstyle={layoutStyles.shrinkable}>
@@ -619,14 +623,7 @@ function TooltipDetail({label, value}: {label: string; value: string}) {
       <Text as="div" hasCapsize type="supporting">
         {label}
       </Text>
-      <Text
-        as="div"
-        color="primary"
-        hasCapsize
-        hasTabularNumbers
-        justify="end"
-        type="supporting"
-      >
+      <Text as="div" color="primary" hasCapsize hasTabularNumbers justify="end" type="supporting">
         {value}
       </Text>
     </HStack>

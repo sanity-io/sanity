@@ -94,19 +94,19 @@ function HelpSections({
 
   const fallbackLinks = (
     <>
-      <MenuItem
+      <MenuItem<'a'>
         as="a"
         text={t('help-resources.action.join-our-community')}
         href="https://www.sanity.io/exchange/community"
         target="_blank"
       />
-      <MenuItem
+      <MenuItem<'a'>
         as="a"
         text={t('help-resources.action.help-and-support')}
         href="https://www.sanity.io/contact/support"
         target="_blank"
       />
-      <MenuItem
+      <MenuItem<'a'>
         as="a"
         text={t('help-resources.action.contact-sales')}
         href="https://www.sanity.io/contact/sales?ref=studio"
@@ -263,7 +263,7 @@ function SubSection({subSection}: {subSection: Section}) {
           case 'externalLink':
             if (!item.url) return null
             return (
-              <MenuItem
+              <MenuItem<'a'>
                 key={item._key}
                 as="a"
                 tone="default"
