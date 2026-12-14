@@ -1,7 +1,6 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
-import {Card} from '@sanity/ui'
 import {Component, type ReactNode} from 'react'
-import {Text, Box, Flex, Icon} from 'ui5'
+import {Box, Flex, Icon, Text} from 'ui5'
 
 import {isDev} from '../../../environment'
 import {type TFunction} from '../../../i18n/types'
@@ -39,7 +38,7 @@ export class DiffErrorBoundary extends Component<DiffErrorBoundaryProps, DiffErr
     }
 
     return (
-      <Card padding={3} radius={2} tone="critical">
+      <Box padding={3} radius={2} tone="critical">
         <Flex>
           <Icon icon={ErrorOutlineIcon} size={1} tone="critical" />
 
@@ -57,7 +56,7 @@ export class DiffErrorBoundary extends Component<DiffErrorBoundaryProps, DiffErr
             )}
           </Box>
         </Flex>
-      </Card>
+      </Box>
     )
   }
 }

@@ -1,10 +1,11 @@
 import {type Path, type SchemaType} from '@sanity/types'
-import {type CSSProperties} from 'react'
+import {clsx} from 'clsx'
 
 import {type FieldPreviewComponent} from '../../preview/types'
 import {type Diff} from '../../types'
 import {useChangeVerb} from '../hooks/useChangeVerb'
 import {DiffCard} from './DiffCard'
+import {fromToCard} from './DiffFromTo.css'
 import {DiffTooltip} from './DiffTooltip'
 import {FromTo} from './FromTo'
 
@@ -17,13 +18,6 @@ export interface DiffFromToProps {
   path?: Path | string
   previewComponent: FieldPreviewComponent
   schemaType: SchemaType
-}
-
-const cardStyles: CSSProperties = {
-  flex: 1,
-  minWidth: 0,
-  display: 'block',
-  whiteSpace: 'break-spaces',
 }
 
 /** @internal */
@@ -42,20 +36,20 @@ export function DiffFromTo(props: DiffFromToProps) {
 
   if (action === 'unchanged') {
     return (
-      <DiffCard className={cardClassName} style={cardStyles}>
+      <DiffCard className={clsx(fromToCard, cardClassName)}>
         <PreviewComponent schemaType={schemaType} value={diff.toValue} />
       </DiffCard>
     )
   }
 
   const from = diff.fromValue !== undefined && diff.fromValue !== null && (
-    <DiffCard as="del" className={cardClassName} diff={diff} path={path} style={cardStyles}>
+    <DiffCard as="del" className={clsx(fromToCard, cardClassName)} diff={diff} path={path}>
       <PreviewComponent schemaType={schemaType} value={diff.fromValue} />
     </DiffCard>
   )
 
   const to = diff.toValue !== undefined && diff.toValue !== null && (
-    <DiffCard as="ins" className={cardClassName} diff={diff} path={path} style={cardStyles}>
+    <DiffCard as="ins" className={clsx(fromToCard, cardClassName)} diff={diff} path={path}>
       <PreviewComponent schemaType={schemaType} value={diff.toValue} />
     </DiffCard>
   )

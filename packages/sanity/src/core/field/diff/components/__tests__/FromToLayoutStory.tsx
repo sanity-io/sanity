@@ -1,11 +1,10 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {FromTo} from '../FromTo'
 
 function DiffSide({label, detail}: {label: string; detail?: string}) {
   return (
-    <Card border padding={3} radius={2}>
+    <Box tone="default" border padding={3} radius={2}>
       <VStack gap={2}>
         <Text size={1} weight="medium" as="div" trim={true}>
           {label}
@@ -16,7 +15,7 @@ function DiffSide({label, detail}: {label: string; detail?: string}) {
           </Text>
         )}
       </VStack>
-    </Card>
+    </Box>
   )
 }
 
@@ -34,7 +33,7 @@ const SHORT_TO = <DiffSide label="Current file" />
  */
 export function FromToLayoutStory() {
   return (
-    <Card padding={4} style={{maxWidth: 560}}>
+    <Box tone="default" padding={4} maxWidth="560px">
       <VStack gap={5}>
         <VStack gap={2}>
           <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -67,6 +66,6 @@ export function FromToLayoutStory() {
           <FromTo to={<DiffSide label="Added" />} />
         </VStack>
       </VStack>
-    </Card>
+    </Box>
   )
 }

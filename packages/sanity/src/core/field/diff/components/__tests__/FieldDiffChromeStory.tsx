@@ -1,6 +1,5 @@
 import {DocumentIcon} from '@sanity/icons/Document'
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -42,7 +41,7 @@ function DiffErrorBoundaryExample() {
 export function FieldDiffChromeStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 480}}>
+      <Box tone="default" padding={4} maxWidth="480px">
         <VStack gap={5}>
           <VStack gap={2}>
             <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -89,7 +88,7 @@ export function FieldDiffChromeStory() {
             <DiffErrorBoundaryExample />
           </VStack>
         </VStack>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

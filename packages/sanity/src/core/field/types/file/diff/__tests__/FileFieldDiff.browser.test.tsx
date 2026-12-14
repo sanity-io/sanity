@@ -1,10 +1,10 @@
 import {diffInput, wrap} from '@sanity/diff'
 import {type ObjectSchemaType} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {createMemoryHistory} from 'history'
 import noop from 'lodash-es/noop.js'
 import {useMemo} from 'react'
 import {DocumentChangeContext} from 'sanity/_singletons'
+import {Box} from 'ui5'
 import {describe, expect, it, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
@@ -95,9 +95,9 @@ function FileFieldDiffHarness() {
 
   return (
     <DocumentChangeContext.Provider value={documentChange}>
-      <Card padding={4} style={{maxWidth: 480}}>
+      <Box tone="default" padding={4} maxWidth="480px">
         <FileFieldDiff diff={diff} schemaType={schemaType} />
-      </Card>
+      </Box>
     </DocumentChangeContext.Provider>
   )
 }

@@ -1,5 +1,5 @@
 import {diffInput, wrap} from '@sanity/diff'
-import {Card, Text} from '@sanity/ui'
+import {Box, Text} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
@@ -25,13 +25,13 @@ function DiffTooltipHarness() {
   return (
     <TestWrapper schemaTypes={[]}>
       <LocaleProvider>
-        <Card padding={4} style={{maxWidth: 480}}>
+        <Box tone="default" padding={4} maxWidth="480px">
           <DiffTooltip diff={STRING_DIFF}>
-            <Card border data-testid="diff-tooltip-trigger" padding={3} radius={2}>
+            <Box tone="default" border data-testid="diff-tooltip-trigger" padding={3} radius={2}>
               <Text size={1}>Hover me</Text>
-            </Card>
+            </Box>
           </DiffTooltip>
-        </Card>
+        </Box>
       </LocaleProvider>
     </TestWrapper>
   )

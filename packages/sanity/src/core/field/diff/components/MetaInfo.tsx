@@ -1,6 +1,7 @@
 import {type ComponentType, type ReactNode} from 'react'
-import {styled} from 'styled-components'
-import {Text, Box, Flex, Icon, type IconProps} from 'ui5'
+import {Box, Flex, Icon, type IconProps, Text} from 'ui5'
+
+import {inheritColor} from './MetaInfo.css'
 
 /** @internal */
 export interface MetaInfoProps {
@@ -11,10 +12,6 @@ export interface MetaInfoProps {
   markRemoved?: boolean
 }
 
-const MetaText = styled(Text)`
-  color: inherit;
-`
-
 /** @internal */
 export function MetaInfo(props: MetaInfoProps) {
   const {title, action, icon: IconComponent, children, markRemoved} = props
@@ -23,26 +20,27 @@ export function MetaInfo(props: MetaInfoProps) {
     <Flex padding={2} alignItems="center">
       {IconComponent && (
         <Box padding={2} as={markRemoved ? 'del' : 'div'}>
-          <Icon icon={IconComponent as IconProps['icon']} size={4} style={{color: 'inherit'}} />
+          <Icon className={inheritColor} icon={IconComponent as IconProps['icon']} size={4} />
         </Box>
       )}
 
       <Flex gap={2} paddingLeft={2} flexDirection="column">
-        <MetaText
+        <Text
+          className={inheritColor}
           size={1}
           weight="medium"
-          forwardedAs={markRemoved ? 'del' : 'h3'}
+          as={markRemoved ? 'del' : 'h3'}
           truncate={1}
           trim={true}
         >
           {title}
-        </MetaText>
+        </Text>
 
         {action && <div>{action}</div>}
 
-        <MetaText size={0} truncate={1} forwardedAs="div" trim={true}>
+        <Text className={inheritColor} size={0} truncate={1} as="div" trim={true}>
           {children}
-        </MetaText>
+        </Text>
       </Flex>
     </Flex>
   )

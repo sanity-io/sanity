@@ -1,14 +1,14 @@
 import {type Path, type PortableTextTextBlock} from '@sanity/types'
-import {Card} from '@sanity/ui'
-import {type MouseEvent, useCallback, use} from 'react'
+import {type CSSProperties, type MouseEvent, useCallback, use} from 'react'
 import {DiffContext, ReviewChangesContext} from 'sanity/_singletons'
-import {Text, VStack, Box} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {useDiffAnnotationColor} from '../../../../diff/annotations/hooks'
 import {DiffTooltip} from '../../../../diff/components/DiffTooltip'
 import {isHeader} from '../helpers'
 import {type PortableTextDiff} from '../types'
+import {restyledBlock, restyledContent} from './Block.css'
 import {Blockquote} from './Blockquote'
 import {Header} from './Header'
 import {Paragraph} from './Paragraph'
@@ -57,14 +57,17 @@ export function Block(props: {
   ) {
     fromStyle = diff?.origin?.fromValue?.style
 
-    const style = color ? {background: color.background, color: color.text} : {}
+    const style = color
+      ? ({'--annotation-bg': color.background, '--annotation-fg': color.text} as CSSProperties)
+      : undefined
 
     returned = (
-      <Card
+      <Box
+        tone="default"
+        className={restyledBlock}
         padding={3}
         border
         radius={2}
-        style={{borderStyle: 'dotted'}}
         diff-block-action={diff.action}
         data-block-note={`changed_from_style_${fromStyle || 'undefined'}`}
       >
@@ -77,9 +80,11 @@ export function Block(props: {
               {t('changes.portable-text.block-style-changed', {fromStyle, toStyle: block.style})}
             </Text>
           </DiffTooltip>
-          <Box style={style}>{returned}</Box>
+          <Box className={restyledContent} style={style}>
+            {returned}
+          </Box>
         </VStack>
-      </Card>
+      </Box>
     )
   }
 

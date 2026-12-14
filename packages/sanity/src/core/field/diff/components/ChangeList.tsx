@@ -2,10 +2,9 @@ import {type SanityDocument} from '@sanity/client'
 import {RevertIcon} from '@sanity/icons/Revert'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {type ObjectSchemaType} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {startTransition, useCallback, use, useMemo, useState} from 'react'
 import {DiffContext} from 'sanity/_singletons'
-import {VStack} from 'ui5'
+import {Box, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {useDocumentOperation} from '../../../hooks/useDocumentOperation'
@@ -129,7 +128,7 @@ export function ChangeList({diff, fields, schemaType}: ChangeListProps): React.J
   const showFooter = isRoot && changes.length > 1
 
   return (
-    <Card>
+    <Box tone="default">
       <VStack gap={5}>
         <VStack as={ChangeListWrapper} gap={5}>
           {changes.map((change) => (
@@ -173,7 +172,7 @@ export function ChangeList({diff, fields, schemaType}: ChangeListProps): React.J
         changeCount={changes.length}
         referenceElement={buttonElement}
       />
-    </Card>
+    </Box>
   )
 }
 

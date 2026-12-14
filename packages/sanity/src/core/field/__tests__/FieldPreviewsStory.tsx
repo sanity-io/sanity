@@ -1,5 +1,4 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {NumberPreview} from '../types/number/preview/NumberPreview'
 import {SlugPreview} from '../types/slug/preview/SlugPreview'
@@ -15,7 +14,7 @@ const UNUSED_SCHEMA_TYPE = {name: 'unknown'} as never
  */
 export function FieldPreviewsStory() {
   return (
-    <Card padding={4} style={{maxWidth: 420}}>
+    <Box tone="default" padding={4} maxWidth="420px">
       <VStack gap={5}>
         <VStack gap={2}>
           <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -43,6 +42,6 @@ export function FieldPreviewsStory() {
           />
         </VStack>
       </VStack>
-    </Card>
+    </Box>
   )
 }

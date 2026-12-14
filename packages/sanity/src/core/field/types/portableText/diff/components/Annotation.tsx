@@ -1,8 +1,10 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {isKeySegment, type ObjectSchemaType, type Path, type PortableTextChild} from '@sanity/types'
-import {useClickOutsideEvent} from '@sanity/ui'
 import {toString} from '@sanity/util/paths'
+import {clsx} from 'clsx'
 import {
+  type ComponentProps,
+  type CSSProperties,
   type MouseEvent,
   type ReactNode,
   useCallback,
@@ -13,17 +15,19 @@ import {
   useState,
 } from 'react'
 import {DiffContext, ReviewChangesContext} from 'sanity/_singletons'
-import {styled} from 'styled-components'
-import {Text, Flex, Icon} from 'ui5'
+import {Flex, Icon, Text} from 'ui5'
 
+import {useClickOutsideEvent} from '../../../../../../ui-components/hooks/useClickOutsideEvent'
 import {Popover} from '../../../../../../ui-components/popover/Popover'
 import {useChangeIndicatorsReportedValues} from '../../../../../changeIndicators/tracker'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {useDiffAnnotationColor} from '../../../../diff/annotations/hooks'
 import {ChangeList} from '../../../../diff/components/ChangeList'
 import {DiffTooltip} from '../../../../diff/components/DiffTooltip'
+import {inheritColor} from '../../../../diff/components/MetaInfo.css'
 import {type ObjectDiff} from '../../../../types'
 import {isEmptyObject} from '../helpers'
+import {annotationWrapper} from './Annotation.css'
 import {InlineBox, PopoverContainer, PreviewContainer} from './styledComponents'
 
 interface AnnotationProps {
@@ -34,30 +38,11 @@ interface AnnotationProps {
   children: ReactNode
 }
 
-const AnnotationWrapper = styled.div`
-  text-decoration: none;
-  display: inline;
-  position: relative;
-  border: 0;
-  padding: 0;
-  border-bottom: 2px dotted currentColor;
-  box-shadow: inset 0 0 0 1px var(--card-border-color);
-  white-space: nowrap;
-  align-items: center;
-  background-color: color(var(--card-fg-color) a(10%));
+function AnnotationWrapper(props: ComponentProps<'div'>) {
+  const {className, ...rest} = props
 
-  &[data-changed] {
-    cursor: pointer;
-  }
-
-  &[data-removed] {
-    text-decoration: line-through;
-  }
-
-  &:hover ${PreviewContainer} {
-    opacity: 1;
-  }
-`
+  return <div {...rest} className={clsx(annotationWrapper, className)} />
+}
 
 export function Annotation({
   children,
@@ -113,7 +98,10 @@ function AnnnotationWithDiff({
   const {t} = useTranslation()
   const color = useDiffAnnotationColor(diff, [])
   const style = useMemo(
-    () => (color ? {background: color.background, color: color.text} : {}),
+    () =>
+      color
+        ? ({'--annotation-bg': color.background, '--annotation-fg': color.text} as CSSProperties)
+        : undefined,
     [color],
   )
   const isRemoved = diff.action === 'removed'
@@ -199,10 +187,10 @@ function AnnnotationWithDiff({
             annotations={annotations}
             description={t('changes.portable-text.annotation', {context: diff.action})}
           >
-            <InlineBox style={{display: 'inline-flex'}}>
+            <InlineBox inlineFlex>
               <span>{children}</span>
               <Flex alignItems="center" paddingX={1}>
-                <Icon icon={ChevronDownIcon} size={0} style={{color: 'inherit'}} />
+                <Icon className={inheritColor} icon={ChevronDownIcon} size={0} />
               </Flex>
             </InlineBox>
           </DiffTooltip>

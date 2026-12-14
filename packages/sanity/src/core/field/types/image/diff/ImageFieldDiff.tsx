@@ -1,7 +1,7 @@
 import {type Image} from '@sanity/types'
-import {Card} from '@sanity/ui'
-import {Text, Box} from 'ui5'
+import {Box, Text} from 'ui5'
 
+import {toneProps} from '../../../../../ui-components/tones/tones'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {type TFunction} from '../../../../i18n/types'
 import {getAnnotationAtPath} from '../../../diff/annotations/helpers'
@@ -11,14 +11,11 @@ import {DiffTooltip} from '../../../diff/components/DiffTooltip'
 import {FromTo} from '../../../diff/components/FromTo'
 import {useDocumentChange} from '../../../diff/hooks/useDocumentChange'
 import {type DiffComponent, type ObjectDiff} from '../../../types'
+import {diffCardFill} from './ImageFieldDiff.css'
 import {ImagePreview, NoImagePreview} from './ImagePreview'
 
 const IMAGE_META_FIELDS = ['crop', 'hotspot']
 const BASE_IMAGE_FIELDS = ['asset', 'media', ...IMAGE_META_FIELDS]
-
-const CARD_STYLES = {
-  flex: 1,
-}
 
 export const ImageFieldDiff: DiffComponent<ObjectDiff<Image>> = ({diff, schemaType}) => {
   const {t} = useTranslation()
@@ -55,7 +52,7 @@ export const ImageFieldDiff: DiffComponent<ObjectDiff<Image>> = ({diff, schemaTy
 
   const from =
     fromValue && fromRef ? (
-      <DiffCard annotation={assetAnnotation} style={CARD_STYLES}>
+      <DiffCard annotation={assetAnnotation} className={diffCardFill}>
         <ImagePreview
           is="from"
           id={fromRef}
@@ -71,7 +68,7 @@ export const ImageFieldDiff: DiffComponent<ObjectDiff<Image>> = ({diff, schemaTy
 
   const to =
     toValue && toRef ? (
-      <DiffCard annotation={assetAnnotation} style={CARD_STYLES}>
+      <DiffCard annotation={assetAnnotation} className={diffCardFill}>
         <ImagePreview
           is="to"
           id={toRef}
@@ -86,17 +83,17 @@ export const ImageFieldDiff: DiffComponent<ObjectDiff<Image>> = ({diff, schemaTy
 
   if (!from && !to) {
     return (
-      <Card padding={4} radius={2} tone="transparent">
+      <Box {...toneProps('transparent')} padding={4} radius={2}>
         <Text muted size={1} align="center" as="div" trim={true}>
           {t('changes.image.no-asset-set')}
         </Text>
-      </Card>
+      </Box>
     )
   }
 
   if (!isChanged) {
     return toRef ? (
-      <DiffCard annotation={assetAnnotation} style={CARD_STYLES}>
+      <DiffCard annotation={assetAnnotation} className={diffCardFill}>
         <ImagePreview id={toRef} is="to" diff={diff} />
       </DiffCard>
     ) : null
