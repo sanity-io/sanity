@@ -1,6 +1,6 @@
 import {HStack} from '@astryxdesign/core/HStack'
 import {VStack} from '@astryxdesign/core/VStack'
-import {type ReactNode} from 'react'
+import {type ReactNode, useState} from 'react'
 
 import {layoutStyles} from '../../ui/layout'
 import {VisionSwitch} from '../../ui/VisionSwitch'
@@ -33,6 +33,9 @@ export function SwitchField(props: SwitchFieldProps) {
   const {checked, onChange, title, description, info, infoLabel, infoDocsUrl} = props
   const {testId, disabled, children} = props
   const singleLine = !description && !children
+  // The title and description label the switch, so a click on them toggles it, as the `<label>`
+  // row of v4 did
+  const [inputId, setInputId] = useState<string>()
   return (
     <HStack gap={2}>
       {/* A flex container drops the line box an inline switch would sit on, which would leave
@@ -43,15 +46,18 @@ export function SwitchField(props: SwitchFieldProps) {
           isLabelHidden
           label={typeof title === 'string' ? title : (infoLabel ?? '')}
           onChange={onChange}
+          onInputId={setInputId}
           testId={testId}
           value={checked}
         />
       </HStack>
       <VStack gap={2}>
         <HStack align="center" gap={1}>
-          <VisionText size={1} weight="medium" as="div">
-            {title}
-          </VisionText>
+          <label htmlFor={inputId}>
+            <VisionText size={1} weight="medium" as="div">
+              {title}
+            </VisionText>
+          </label>
           {info && (
             // The help button fills its container, so unwrapped it would take half the row and
             // wrap the title
@@ -66,9 +72,11 @@ export function SwitchField(props: SwitchFieldProps) {
           )}
         </HStack>
         {description && (
-          <VisionText muted size={1} as="div">
-            {description}
-          </VisionText>
+          <label htmlFor={inputId}>
+            <VisionText muted size={1} as="div">
+              {description}
+            </VisionText>
+          </label>
         )}
         {children}
       </VStack>

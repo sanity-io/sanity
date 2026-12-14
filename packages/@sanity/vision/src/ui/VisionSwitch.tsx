@@ -8,13 +8,19 @@ import {useCallback} from 'react'
  */
 export function VisionSwitch({
   testId,
+  onInputId,
   ...props
-}: Omit<SwitchProps, 'data-testid'> & {testId?: string}) {
-  const setTestId = useCallback(
+}: Omit<SwitchProps, 'data-testid'> & {
+  testId?: string
+  /** Called with the id of the checkbox, for a `<label htmlFor>` outside the switch. */
+  onInputId?: (id: string | undefined) => void
+}) {
+  const setInput = useCallback(
     (input: HTMLInputElement | null) => {
       if (input && testId) input.dataset.testid = testId
+      onInputId?.(input?.id || undefined)
     },
-    [testId],
+    [onInputId, testId],
   )
-  return <Switch {...props} ref={setTestId} />
+  return <Switch {...props} ref={setInput} />
 }

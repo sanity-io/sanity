@@ -495,6 +495,8 @@ export function externalizeFontsPlugin(): Plugin {
     apply: 'build',
     enforce: 'post',
     generateBundle(_options, bundle) {
+      // Two stylesheets can carry the same font, and a file name can be emitted only once
+      const emitted = new Set<string>()
       for (const [fileName, entry] of Object.entries(bundle)) {
         if (
           entry.type !== 'asset' ||
@@ -507,6 +509,8 @@ export function externalizeFontsPlugin(): Plugin {
         if (fonts.length === 0 && css === entry.source) continue
         entry.source = css
         for (const font of fonts) {
+          if (emitted.has(font.fileName) || font.fileName in bundle) continue
+          emitted.add(font.fileName)
           this.emitFile({type: 'asset', fileName: font.fileName, source: font.source})
         }
       }
