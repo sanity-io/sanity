@@ -286,12 +286,21 @@ function getPointerPark(): HTMLElement {
   const existing = window.document.querySelector<HTMLElement>(
     `[data-testid="${POINTER_PARK_TESTID}"]`,
   )
-  if (existing) return existing
+  // A modal dialog makes everything outside it inert, so the park cannot take the pointer unless
+  // it is inside the dialog
+  const modal = [...window.document.querySelectorAll('dialog')].findLast(
+    (dialog) => dialog.open && dialog.matches(':modal'),
+  )
+  const host = modal ?? window.document.body
+  if (existing) {
+    if (existing.parentElement !== host) host.appendChild(existing)
+    return existing
+  }
   const park = window.document.createElement('div')
   park.setAttribute('data-testid', POINTER_PARK_TESTID)
   park.setAttribute('aria-hidden', 'true')
   park.style.cssText = 'position:fixed;right:8px;bottom:8px;width:4px;height:4px;z-index:2147483647'
-  window.document.body.appendChild(park)
+  host.appendChild(park)
   return park
 }
 
@@ -318,7 +327,11 @@ export function removePointerPark(): void {
 /** Elements matching `:hover` other than the root, body and the pointer park. */
 function hoveredOutside(park: HTMLElement): Element[] {
   return Array.from(window.document.querySelectorAll(':hover')).filter(
-    (el) => el !== window.document.documentElement && el !== window.document.body && el !== park,
+    (el) =>
+      el !== window.document.documentElement &&
+      el !== window.document.body &&
+      // The park's own ancestors are hovered with it, such as the modal dialog that holds it
+      !el.contains(park),
   )
 }
 

@@ -1,7 +1,9 @@
+import {clsx} from 'clsx'
 import {type ComponentProps, type ElementType, type ReactNode} from 'react'
 import {MenuContentContext} from 'sanity/_singletons'
 import {Icon, type IconProps, Menu as UIMenu} from 'ui5'
 
+import {menuContent} from '../menu/Menu.css'
 import {handleMenuNavigationKeys} from '../menu/menuNavigation'
 import {type PopoverProps} from '../popover/Popover'
 import {toneClassName, type CardTone} from '../tones/tones'
@@ -48,7 +50,7 @@ export const MenuGroup = (
       </UIMenu.Trigger>
       <UIMenu.Content
         aria-label={text ?? ''}
-        className={toneClassName('default')}
+        className={clsx(menuContent, toneClassName('default'))}
         onKeyDownCapture={handleMenuNavigationKeys}
         placement={popover?.placement}
         portal={false}

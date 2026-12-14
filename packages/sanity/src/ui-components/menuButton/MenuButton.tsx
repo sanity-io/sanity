@@ -19,6 +19,7 @@ import {MenuContentContext} from 'sanity/_singletons'
 import {Menu as UIMenu} from 'ui5'
 
 import {composeRefs} from '../hooks/composeRefs'
+import {menuContent} from '../menu/Menu.css'
 import {eligibleMenuRows, handleMenuNavigationKeys} from '../menu/menuNavigation'
 import {type PopoverProps} from '../popover/Popover'
 import {constrainedSize, matchesReferenceWidth} from '../popover/Popover.css'
@@ -222,6 +223,7 @@ export function MenuButton(props: MenuButtonProps & RefAttributes<HTMLButtonElem
       <UIMenu.Content
         aria-labelledby={id}
         className={clsx(
+          menuContent,
           popover?.tone ? toneClassName(popover.tone) : toneClassName('default'),
           popover?.constrainSize && constrainedSize,
           popover?.matchReferenceWidth && matchesReferenceWidth,

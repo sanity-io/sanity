@@ -141,11 +141,15 @@ describe('PendingDraftEntry', () => {
     await expect.poll(tooltipShown).toBe(true)
     await userEvent.unhover(page.getByTestId('pending-draft-row'))
 
+    // A script focus shows a focus ring (and a tooltip) after a key press, as when tabbing
+
+    await userEvent.keyboard('{Shift}')
+
     page.getByRole('button', {name: 'de-DE'}).element().focus()
     await expect.poll(tooltipShown).toBe(true)
     await expect
       .element(page.getByRole('button', {name: 'de-DE'}))
-      .toHaveAccessibleDescription('Not created yet. Edit the form to create this draft')
+      .toHaveAccessibleDescription(/Not created yet\. Edit the form to create this draft/)
   })
 
   it('leaves the diamond off with Content Variants off', async () => {

@@ -156,6 +156,10 @@ describe('Create variant form: info buttons', () => {
       await expect.element(button).toBeVisible()
       await expect.element(button).toHaveAttribute('data-testid', `${field.testId}-info`)
 
+      // A script focus shows a focus ring (and a tooltip) after a key press, as when tabbing
+
+      await userEvent.keyboard('{Shift}')
+
       button.element().focus()
       await expect.poll(() => openTooltipTexts()).toEqual([field.text])
       const tooltip = page.elementLocator(openTooltips()[0])
@@ -170,7 +174,7 @@ describe('Create variant form: info buttons', () => {
       expect(buttonBox.bottom).toBeLessThanOrEqual(select.top)
 
       button.element().blur()
-      await expect.element(tooltip).not.toBeVisible()
+      await expect.poll(() => openTooltips().length).toBe(0)
     },
   )
 
@@ -178,6 +182,8 @@ describe('Create variant form: info buttons', () => {
     const creationRef = createVariantCreationRef()
     await open(creationRef)
     const button = page.getByRole('button', {name: 'About Add to', exact: true})
+    // A script focus shows a focus ring (and a tooltip) after a key press, as when tabbing
+    await userEvent.keyboard('{Shift}')
     button.element().focus()
     await expect.poll(() => openTooltipTexts()).toEqual([FIELDS[1].text])
 
@@ -195,6 +201,8 @@ describe('Create variant form: info buttons', () => {
     const creationRef = createVariantCreationRef()
     await open(creationRef)
     // The focus is on a select, not on the info button
+    // A script focus shows a focus ring (and a tooltip) after a key press, as when tabbing
+    await userEvent.keyboard('{Shift}')
     page.getByTestId('create-variant-target-menu-button').element().focus()
     await userEvent.hover(page.getByRole('button', {name: 'About Start from', exact: true}))
     await expect.poll(() => openTooltipTexts()).toEqual([FIELDS[2].text])
@@ -211,6 +219,8 @@ describe('Create variant form: info buttons', () => {
   it('keeps a focused tooltip open to Escape when another info button is hovered and left', async () => {
     const creationRef = createVariantCreationRef()
     await open(creationRef)
+    // A script focus shows a focus ring (and a tooltip) after a key press, as when tabbing
+    await userEvent.keyboard('{Shift}')
     page.getByRole('button', {name: 'About Add to', exact: true}).element().focus()
     await expect.poll(() => openTooltipTexts()).toEqual([FIELDS[1].text])
     await userEvent.hover(page.getByRole('button', {name: 'About Start from', exact: true}))

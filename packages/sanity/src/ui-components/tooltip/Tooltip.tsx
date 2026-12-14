@@ -121,6 +121,8 @@ export function Tooltip(props: TooltipProps & RefAttributes<HTMLDivElement>) {
   const {element: portalElement} = usePortal()
   /** The trigger element the pointer or keyboard focus is on, until it leaves or is pressed. */
   const [engaged, setEngaged] = useState<HTMLElement | null>(null)
+  /** The element inside the trigger that took the focus: the one the description belongs to. */
+  const [focusedControl, setFocusedControl] = useState<Element | null>(null)
   const [open, setOpen] = useState(false)
   const canOpen = Boolean(content) && !disabled
   const trigger = canOpen ? engaged : null
@@ -156,10 +158,16 @@ export function Tooltip(props: TooltipProps & RefAttributes<HTMLDivElement>) {
   }, [anchorName, trigger, visible])
 
   // The description belongs to the control that has the focus. Where the trigger is a wrapper
-  // around it (the span of a `Button` with a tooltip), the control gets the id as well.
+  // around it (the span of a `Button` with a tooltip, a row with a button in it), the control gets
+  // the id as well.
   useLayoutEffect(() => {
-    if (!visible || trigger.matches(FOCUSABLE_CONTROL)) return undefined
-    const control = trigger.querySelector(FOCUSABLE_CONTROL)
+    if (!visible) return undefined
+    const control =
+      focusedControl && focusedControl !== trigger && trigger.contains(focusedControl)
+        ? focusedControl
+        : trigger.matches(FOCUSABLE_CONTROL)
+          ? null
+          : trigger.querySelector(FOCUSABLE_CONTROL)
     if (!control) return undefined
     const before = control.getAttribute('aria-describedby')
     control.setAttribute('aria-describedby', mergeIds(before, id) ?? id)
@@ -170,7 +178,7 @@ export function Tooltip(props: TooltipProps & RefAttributes<HTMLDivElement>) {
       if (ids.length > 0) control.setAttribute('aria-describedby', ids.join(' '))
       else control.removeAttribute('aria-describedby')
     }
-  }, [id, trigger, visible])
+  }, [focusedControl, id, trigger, visible])
 
   const tooltipRef = useMemo(
     () =>
@@ -186,6 +194,7 @@ export function Tooltip(props: TooltipProps & RefAttributes<HTMLDivElement>) {
 
   const disengage = () => {
     setEngaged(null)
+    setFocusedControl(null)
     setOpen(false)
   }
 
@@ -205,7 +214,9 @@ export function Tooltip(props: TooltipProps & RefAttributes<HTMLDivElement>) {
     // for a disabled control), and it is the one that is `:focus-visible`
     'onFocus': chain((event: FocusEvent<HTMLElement>) => {
       const focused = event.target instanceof Element ? event.target : event.currentTarget
-      if (focused.matches(':focus-visible')) setEngaged(event.currentTarget)
+      if (!focused.matches(':focus-visible')) return
+      setEngaged(event.currentTarget)
+      setFocusedControl(focused)
     }, childProps.onFocus),
     'onBlur': chain(disengage, childProps.onBlur),
   }
