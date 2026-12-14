@@ -192,9 +192,11 @@ describe('StudioCard tone', () => {
       </>,
     )
 
-    const classes = (id: string) => screen.getByTestId(id).className.split(' ').length
-    expect(classes('button')).toBeGreaterThan(classes('plain'))
-    expect(classes('selected')).toBeGreaterThan(classes('plain'))
+    // The selectable colours replace the plain card's colour declarations, so the class lists
+    // differ without necessarily growing
+    const classes = (id: string) => screen.getByTestId(id).className.split(' ').toSorted()
+    expect(classes('button')).not.toEqual(classes('plain'))
+    expect(classes('selected')).not.toEqual(classes('plain'))
   })
 })
 
@@ -285,16 +287,15 @@ describe('StudioCard borders', () => {
   })
 
   test('a side can be switched off again after border', () => {
-    function countStyles(props: Record<string, boolean>) {
+    function classList(props: Record<string, boolean>) {
       const {unmount} = render(<StudioCard data-testid="card" {...props} />)
-      const count = screen.getByTestId('card').className.split(' ').length
+      const classes = screen.getByTestId('card').className.split(' ').toSorted()
       unmount()
-      return count
+      return classes
     }
 
-    expect(countStyles({border: true, borderTop: false})).toBeGreaterThan(
-      countStyles({border: true}),
-    )
+    // The off style replaces the top width of `border`, so the list changes without growing
+    expect(classList({border: true, borderTop: false})).not.toEqual(classList({border: true}))
   })
 
   test('single borders add one side each', () => {

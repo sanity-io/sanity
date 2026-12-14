@@ -175,13 +175,14 @@ export function ReleaseForm(props: {
   )
 
   const menuButtonId = useId()
+  const menuLabelId = useId()
   const [menuButton, setMenuButton] = useState<HTMLElement | null>(null)
 
   return (
     <VStack gap={5}>
       <VStack gap={4}>
         <HStack gap={2} align="center">
-          <label htmlFor={menuButtonId}>
+          <label htmlFor={menuButtonId} id={menuLabelId}>
             <Text as="div" hasCapsize>
               {t('release.dialog.tooltip.title')}
             </Text>
@@ -210,6 +211,8 @@ export function ReleaseForm(props: {
             ref={setMenuButton}
             button={
               <Button
+                // The button names itself from its text; the label is its name, as it was
+                aria-labelledby={menuLabelId}
                 className={stylex.props(styles.trigger).className}
                 mode="ghost"
                 text={t(`release.type.${releaseType}`)}

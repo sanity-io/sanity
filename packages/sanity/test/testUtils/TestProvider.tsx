@@ -12,6 +12,7 @@ import {vi} from 'vitest'
 
 import {ResolvedPanesProvider} from '../../src/_singletons/context/ResolvedPanesContext'
 import {LayerProvider as StudioLayerProvider} from '../../src/core/astryx/layer/LayerProvider'
+import StudioToastHost from '../../src/core/astryx/toast/StudioToastHost'
 import {type SingleWorkspace, type WorkspaceSummary} from '../../src/core/config/types'
 import type * as UpsellDataModule from '../../src/core/hooks/useUpsellData'
 import {studioDefaultLocaleResources} from '../../src/core/i18n/bundles/studio'
@@ -129,6 +130,7 @@ export async function createTestProvider({
       <ThemeProvider theme={studioTheme}>
         <Theme theme={sanityTheme} mode="light">
           <AstryxLayerProvider>
+            <StudioToastHost />
             <LocaleProviderBase
               locales={locales}
               i18next={i18next}

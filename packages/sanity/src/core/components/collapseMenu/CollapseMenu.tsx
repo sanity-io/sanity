@@ -45,13 +45,18 @@ const styles = stylex.create({
   outer: {
     boxSizing: 'border-box',
     margin: -FOCUS_RING_PADDING,
-    overflow: 'hidden',
+    // `clip`, not `hidden`: a `hidden` box can still be scrolled by focus, which would slide an
+    // option that does not fit into view and flip what the rows measure
+    overflow: 'clip',
+    // A clipping box that is not a scroll container still sizes to its content in a flex row
+    minWidth: 0,
     padding: FOCUS_RING_PADDING,
   },
   root: {
     borderRadius: 'inherit',
     flexBasis: '0%',
     flexGrow: 1,
+    minWidth: 0,
     position: 'relative',
   },
   row: {

@@ -19,6 +19,7 @@ import {ColorSchemeProvider} from 'sanity/_dangerously_use_private_internals_tha
 import {type LocaleResourceBundle} from 'sanity/i18n'
 
 import {ChangeConnectorRoot} from '../../src/core/changeIndicators/overlay/ChangeConnectorRoot'
+import {LocaleProvider} from '../../src/core/i18n/components/LocaleProvider'
 import {AssetLimitUpsellProvider} from '../../src/core/limits/context/assets/AssetLimitUpsellProvider'
 import {PerspectiveProvider} from '../../src/core/perspective/PerspectiveProvider'
 import {ResourceCacheProvider} from '../../src/core/store/ResourceCacheProvider'
@@ -149,40 +150,43 @@ const TestWrapperContents = (
             <ToastProvider>
               <LayerProvider>
                 <WorkspaceProvider workspace={mockWorkspace}>
-                  {/* The App SDK instance WorkspaceLoader mounts for the Studio's primary workspace */}
-                  <ResourceProvider
-                    projectId={mockWorkspace.projectId}
-                    dataset={mockWorkspace.dataset}
-                    requestTagPrefix="studio"
-                    fallback={null}
-                  >
-                    <ResourceCacheProvider>
-                      <AssetLimitUpsellProvider>
-                        <CopyPasteProvider>
-                          <UserColorManagerProvider>
-                            <StyledChangeConnectorRoot
-                              isReviewChangesOpen={false}
-                              onOpenReviewChanges={noop}
-                              onSetFocus={noop}
-                            >
-                              <PerspectiveProvider
-                                selectedPerspectiveName={undefined}
-                                excludedPerspectives={EMPTY_ARRAY}
+                  {/* The workspace locale, which also hands Astryx the studio's wording for its own strings (a dialog's close button) */}
+                  <LocaleProvider>
+                    {/* The App SDK instance WorkspaceLoader mounts for the Studio's primary workspace */}
+                    <ResourceProvider
+                      projectId={mockWorkspace.projectId}
+                      dataset={mockWorkspace.dataset}
+                      requestTagPrefix="studio"
+                      fallback={null}
+                    >
+                      <ResourceCacheProvider>
+                        <AssetLimitUpsellProvider>
+                          <CopyPasteProvider>
+                            <UserColorManagerProvider>
+                              <StyledChangeConnectorRoot
+                                isReviewChangesOpen={false}
+                                onOpenReviewChanges={noop}
+                                onSetFocus={noop}
                               >
-                                <PaneLayout height="fill">
-                                  <Pane id="test-pane">
-                                    <PaneContent>
-                                      <Card padding={3}>{children}</Card>
-                                    </PaneContent>
-                                  </Pane>
-                                </PaneLayout>
-                              </PerspectiveProvider>
-                            </StyledChangeConnectorRoot>
-                          </UserColorManagerProvider>
-                        </CopyPasteProvider>
-                      </AssetLimitUpsellProvider>
-                    </ResourceCacheProvider>
-                  </ResourceProvider>
+                                <PerspectiveProvider
+                                  selectedPerspectiveName={undefined}
+                                  excludedPerspectives={EMPTY_ARRAY}
+                                >
+                                  <PaneLayout height="fill">
+                                    <Pane id="test-pane">
+                                      <PaneContent>
+                                        <Card padding={3}>{children}</Card>
+                                      </PaneContent>
+                                    </Pane>
+                                  </PaneLayout>
+                                </PerspectiveProvider>
+                              </StyledChangeConnectorRoot>
+                            </UserColorManagerProvider>
+                          </CopyPasteProvider>
+                        </AssetLimitUpsellProvider>
+                      </ResourceCacheProvider>
+                    </ResourceProvider>
+                  </LocaleProvider>
                 </WorkspaceProvider>
               </LayerProvider>
             </ToastProvider>
