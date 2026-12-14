@@ -1,9 +1,14 @@
-/* oxlint-disable no-restricted-imports, @sanity/i18n/no-i18next-import */
-import {Button as UIButton, useClickOutsideEvent, useGlobalKeyDown, useLayer} from '@sanity/ui'
-import {Popover as UIPopover, type PopoverProps as UIPopoverProps} from '@sanity/ui/popover'
+/* oxlint-disable @sanity/i18n/no-i18next-import */
 import {type ComponentType, type ReactNode, useCallback, useRef} from 'react'
 import {useTranslation} from 'react-i18next'
 import {Text, Flex, Grid, Box} from 'ui5'
+
+import {Button} from '../button/Button'
+import {useClickOutsideEvent} from '../hooks/useClickOutsideEvent'
+import {useGlobalKeyDown} from '../hooks/useGlobalKeyDown'
+import {useLayer} from '../layer/useLayer'
+import {Popover, type PopoverProps} from '../popover/Popover'
+import {confirmPopoverContent, confirmPopoverFooter} from './ConfirmPopover.css'
 
 export interface ConfirmPopoverProps {
   cancelButtonIcon?: ReactNode | ComponentType
@@ -16,8 +21,8 @@ export interface ConfirmPopoverProps {
   open: boolean
   referenceElement: HTMLElement | null
   tone?: 'default' | 'primary' | 'positive' | 'caution' | 'critical' | 'neutral' | 'suggest'
-  placement?: UIPopoverProps['placement']
-  fallbackPlacements?: UIPopoverProps['fallbackPlacements']
+  placement?: PopoverProps['placement']
+  fallbackPlacements?: PopoverProps['fallbackPlacements']
 }
 
 /**
@@ -43,7 +48,7 @@ export function ConfirmPopover({
   if (!open) return null
 
   return (
-    <UIPopover
+    <Popover
       content={
         <ConfirmPopoverContent
           cancelButtonIcon={cancelButtonIcon}
@@ -60,8 +65,6 @@ export function ConfirmPopover({
       fallbackPlacements={fallbackPlacements}
       open
       placement={placement}
-      portal
-      preventOverflow
       referenceElement={referenceElement}
     />
   )
@@ -92,27 +95,25 @@ function ConfirmPopoverContent({
   useClickOutsideEvent(isTopLayer && onCancel, () => [ref.current])
 
   return (
-    <Flex flexDirection="column" ref={ref} style={{minWidth: 280, maxWidth: 350}}>
+    <Flex className={confirmPopoverContent} flexDirection="column" ref={ref}>
       <Box flexBasis="0%" flexGrow={1} overflow="auto" padding={4}>
         <Text size={1} as="div" trim={true}>
           {message}
         </Text>
       </Box>
-      <Box paddingX={4} paddingY={3} style={{borderTop: '1px solid var(--card-border-color)'}}>
+      <Box className={confirmPopoverFooter} paddingX={4} paddingY={3}>
         <Grid gridTemplateColumns="repeat(2, minmax(0, 1fr))" gap={2}>
-          <UIButton
+          <Button
             data-testid="confirm-popover-cancel-button"
             icon={cancelButtonIcon}
             onClick={onCancel}
             mode="ghost"
-            padding={2}
             text={cancelButtonText || t('common.dialog.cancel-button.text')}
           />
-          <UIButton
+          <Button
             data-testid="confirm-popover-confirm-button"
             icon={confirmButtonIcon}
             onClick={onConfirm}
-            padding={2}
             text={confirmButtonText || t('common.dialog.confirm-button.text')}
             tone={tone}
           />
