@@ -532,7 +532,8 @@ describe('ReleasesNav', () => {
           .closest<HTMLElement>('[role="menuitem"]')!
 
         const indicatorIcon = within(activeReleaseMenuItem).getByTestId('release-indicator-icon')
-        expect(indicatorIcon).toHaveStyle({opacity: '0'})
+        // The icon is hidden by its StyleX class, which jsdom has no stylesheet for
+        expect(indicatorIcon).toHaveAttribute('data-excluded')
       })
 
       describe('filtering', () => {

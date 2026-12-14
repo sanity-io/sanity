@@ -200,6 +200,7 @@ export function ReleasesMenuItem(
     <Flex alignItems="flex-start" gap={1}>
       {variantsEnabled ? (
         <Box
+          data-excluded={isReleasePerspectiveExcluded ? '' : undefined}
           xstyle={[styles.iconWrapper, isReleasePerspectiveExcluded && styles.iconWrapperExcluded]}
           flexBasis="auto"
           flexGrow={0}
@@ -221,6 +222,7 @@ export function ReleasesMenuItem(
         </Box>
       ) : (
         <Box
+          data-excluded={isReleasePerspectiveExcluded ? '' : undefined}
           xstyle={[styles.iconWrapper, isReleasePerspectiveExcluded && styles.iconWrapperExcluded]}
           flexBasis="auto"
           flexGrow={0}
