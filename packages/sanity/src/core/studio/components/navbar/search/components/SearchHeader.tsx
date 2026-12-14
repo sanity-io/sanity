@@ -2,11 +2,17 @@ import {ArrowLeftIcon} from '@sanity/icons/ArrowLeft'
 import {ControlsIcon} from '@sanity/icons/Controls'
 import {SearchIcon} from '@sanity/icons/Search'
 import {SpinnerIcon} from '@sanity/icons/Spinner'
-import {Card} from '@sanity/ui'
-import {type ChangeEvent, useCallback, useEffect, useRef, type RefAttributes} from 'react'
-import {keyframes, styled} from 'styled-components'
-import {Flex, Box} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
+import {
+  type ChangeEvent,
+  type ComponentProps,
+  useCallback,
+  useEffect,
+  useRef,
+  type RefAttributes,
+} from 'react'
 
+import {Box, Card, Flex, sx} from '../../../../../../kit'
 import {Button} from '../../../../../../ui-components/button/Button'
 import {StatusButton} from '../../../../../components/StatusButton'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
@@ -14,25 +20,29 @@ import {useSearchState} from '../contexts/search/useSearchState'
 import {hasSearchableTerms} from '../utils/hasSearchableTerms'
 import {CustomTextInput} from './common/CustomTextInput'
 
-const rotate = keyframes`
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-`
+const rotate = stylex.keyframes({
+  from: {transform: 'rotate(0deg)'},
+  to: {transform: 'rotate(360deg)'},
+})
 
-const AnimatedSpinnerIcon = styled(SpinnerIcon)`
-  animation: ${rotate} 500ms linear infinite;
-  height: round(1em, 2px);
-  width: round(1em, 2px);
-`
+const styles = stylex.create({
+  spinner: {
+    animationDuration: '500ms',
+    animationIterationCount: 'infinite',
+    animationName: rotate,
+    animationTimingFunction: 'linear',
+    height: 'round(1em, 2px)',
+    width: 'round(1em, 2px)',
+  },
+  filterToggle: {
+    lineHeight: 0,
+    position: 'relative',
+  },
+})
 
-const FilterDiv = styled.div`
-  line-height: 0;
-  position: relative;
-`
+function AnimatedSpinnerIcon({className, style, ...rest}: ComponentProps<typeof SpinnerIcon>) {
+  return <SpinnerIcon {...rest} {...sx(styles.spinner, className, style)} />
+}
 
 interface SearchHeaderProps {
   ariaInputLabel?: string
@@ -121,8 +131,8 @@ export function SearchHeader({
         <Box flexBasis="0%" flexGrow={1}>
           <CustomTextInput
             __unstable_disableFocusRing
-            $background={fullscreen}
-            $smallClearButton={fullscreen}
+            background={fullscreen}
+            smallClearButton={fullscreen}
             aria-label={ariaLabel}
             autoComplete="off"
             border={false}
@@ -141,7 +151,7 @@ export function SearchHeader({
 
         {/* Filter toggle */}
         {fullscreen && (
-          <FilterDiv>
+          <div {...stylex.props(styles.filterToggle)}>
             <StatusButton
               aria-expanded={filtersVisible}
               aria-label={t('search.action.toggle-filters-aria-label', {
@@ -159,7 +169,7 @@ export function SearchHeader({
                 }),
               }}
             />
-          </FilterDiv>
+          </div>
         )}
       </Flex>
     </Card>

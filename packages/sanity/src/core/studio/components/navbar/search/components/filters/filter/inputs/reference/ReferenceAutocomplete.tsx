@@ -1,16 +1,19 @@
 import {type ReferenceValue, type SchemaType} from '@sanity/types'
-import {Autocomplete} from '@sanity/ui/autocomplete'
 import * as stylex from '@stylexjs/stylex'
-import {useCallback, useId, useMemo, useRef, useState, type Ref, type RefAttributes} from 'react'
-import {Text, Flex, Box} from 'ui5'
+import {useCallback, useId, useMemo, useState, type RefAttributes} from 'react'
 
-import {Popover} from '../../../../../../../../../../ui-components/popover/Popover'
+import {
+  Autocomplete,
+  type AutocompletePopupProps,
+  Box,
+  Flex,
+  Text,
+} from '../../../../../../../../../../kit'
 import {useSchema} from '../../../../../../../../../hooks/useSchema'
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../../../../../../../i18n/Translate'
 import {type SearchHit} from '../../../../../../../../../search/common/types'
 import {getPublishedId} from '../../../../../../../../../util/draftUtils'
-import {POPOVER_RADIUS} from '../../../../../constants'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'
 import {useSearch} from '../../../../../hooks/useSearch'
 import {getDocumentTypesTruncated} from '../../../../../utils/documentTypesTruncated'
@@ -23,13 +26,6 @@ const styles = stylex.create({
 })
 
 type AutocompleteSearchHit = {value: string} & SearchHit
-
-interface PopoverContentProps {
-  content: React.JSX.Element | null
-  hidden: boolean
-  onMouseEnter: () => void
-  onMouseLeave: () => void
-}
 
 interface ReferenceAutocompleteProps {
   onSelect?: (reference: ReferenceValue | null) => void
@@ -45,7 +41,7 @@ export function ReferenceAutocomplete({
   types = [],
   value,
 }: ReferenceAutocompleteProps & RefAttributes<HTMLInputElement>) {
-  const autocompletePopoverReferenceElementRef = useRef<HTMLDivElement | null>(null)
+  const [popupAnchor, setPopupAnchor] = useState<HTMLDivElement | null>(null)
 
   const schema = useSchema()
 
@@ -149,55 +145,30 @@ export function ReferenceAutocomplete({
     )
   }, [])
 
-  const renderPopover = useCallback(
-    (props: PopoverContentProps, contentRef: Ref<HTMLDivElement>) => {
-      const {content, hidden, onMouseEnter, onMouseLeave} = props
-      const hasResults = hits && hits.length > 0
+  const renderPopup = useCallback(
+    ({hasOptions, list, loading}: AutocompletePopupProps<AutocompleteSearchHit>) => {
+      if (loading) return null
+      if (hasOptions) return list
+      if (!searchState.terms.query) return null
       return (
-        <Popover
-          constrainSize
-          content={
-            <div ref={contentRef}>
-              {hasResults
-                ? content
-                : searchState.terms.query && (
-                    <Box padding={4}>
-                      <Flex alignItems="center" height="100%" justifyContent="center">
-                        <Text
-                          align="center"
-                          className={stylex.props(styles.styledText).className}
-                          muted
-                          as="div"
-                          trim={true}
-                        >
-                          <Translate
-                            t={t}
-                            i18nKey="new-document.no-results"
-                            values={{searchQuery: searchState.terms.query}}
-                          />
-                        </Text>
-                      </Flex>
-                    </Box>
-                  )}
-            </div>
-          }
-          fallbackPlacements={['bottom', 'bottom-end']}
-          matchReferenceWidth
-          onMouseEnter={onMouseEnter}
-          onMouseLeave={onMouseLeave}
-          open={!searchState.loading && !hidden}
-          overflow="auto"
-          placement="bottom-start"
-          radius={POPOVER_RADIUS}
-          referenceElement={autocompletePopoverReferenceElementRef.current}
-        />
+        <Box padding={4}>
+          <Flex alignItems="center" height="100%" justifyContent="center">
+            <Text align="center" muted as="div" trim={true} xstyle={styles.styledText}>
+              <Translate
+                t={t}
+                i18nKey="new-document.no-results"
+                values={{searchQuery: searchState.terms.query}}
+              />
+            </Text>
+          </Flex>
+        </Box>
       )
     },
-    [hits, searchState.loading, searchState.terms.query, t],
+    [searchState.terms.query, t],
   )
 
   return (
-    <div ref={autocompletePopoverReferenceElementRef}>
+    <div ref={setPopupAnchor}>
       <Autocomplete
         aria-label={placeholderText}
         filterOption={NO_FILTER}
@@ -209,10 +180,11 @@ export function ReferenceAutocomplete({
         onQueryChange={handleQueryChange}
         onSelect={handleSelect}
         placeholder={placeholderText}
+        popupAnchor={popupAnchor}
         radius={2}
         ref={ref}
         renderOption={renderOption}
-        renderPopover={renderPopover}
+        renderPopup={renderPopup}
         value={value?._ref}
       />
     </div>

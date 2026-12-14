@@ -1,10 +1,7 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
-
 import {TestWrapper} from '../../../../../../../../test/browser/TestWrapper'
+import {Card, Text, VStack} from '../../../../../../../kit'
 import {SearchProvider} from '../../contexts/search/SearchProvider'
 import {CustomTextInput} from '../common/CustomTextInput'
-import {CustomTextInputBox} from '../common/CustomTextInputBox'
 import {DateIncludeTimeFooter} from '../filters/filter/inputs/date/dateIncludeTimeFooter/DateIncludeTimeFooter'
 import {Instructions} from '../Instructions'
 import {NoResults} from '../NoResults'
@@ -72,20 +69,18 @@ export function SearchChromeStory() {
             <Text muted size={1} weight="medium" as="div" trim={true}>
               text input fullscreen host
             </Text>
-            <CustomTextInputBox $background $smallClearButton>
-              <CustomTextInput
-                $background
-                $smallClearButton
-                border={false}
-                clearButton
-                fontSize={2}
-                onChange={NOOP}
-                onClear={NOOP}
-                placeholder="Search"
-                radius={2}
-                value="Acme"
-              />
-            </CustomTextInputBox>
+            <CustomTextInput
+              background
+              smallClearButton
+              border={false}
+              clearButton
+              fontSize={2}
+              onChange={NOOP}
+              onClear={NOOP}
+              placeholder="Search"
+              radius={2}
+              value="Acme"
+            />
           </VStack>
           <VStack gap={2}>
             <Text muted size={1} weight="medium" as="div" trim={true}>

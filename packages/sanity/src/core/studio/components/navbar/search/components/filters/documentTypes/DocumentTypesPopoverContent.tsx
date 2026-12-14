@@ -1,9 +1,9 @@
 import {type Schema, type SchemaType} from '@sanity/types'
-import {MenuDivider} from '@sanity/ui/menu'
+import * as stylex from '@stylexjs/stylex'
 import partition from 'lodash-es/partition.js'
 import {type ChangeEvent, useCallback, useMemo, useRef, useState} from 'react'
-import {Text, Box, Flex, VStack} from 'ui5'
 
+import {Box, Flex, Text, VStack} from '../../../../../../../../kit'
 import {Button} from '../../../../../../../../ui-components/button/Button'
 import {CommandList} from '../../../../../../../components/commandList/CommandList'
 import {
@@ -19,7 +19,15 @@ import {getSelectableOmnisearchTypes} from '../../../utils/selectors'
 import {FilterPopoverContentHeader} from '../common/FilterPopoverContentHeader'
 import {DocumentTypeFilterItem} from './items/DocumentTypeFilterItem'
 
-const POPOVER_STYLES = {width: '250px'}
+const styles = stylex.create({
+  container: {width: 250},
+  divider: {
+    backgroundColor: 'var(--card-hairline-soft-color)',
+    height: 1,
+    marginBlock: 0,
+    width: '100%',
+  },
+})
 
 export function DocumentTypesPopoverContent() {
   const [inputElement, setInputElement] = useState<HTMLInputElement | null>(null)
@@ -82,7 +90,7 @@ export function DocumentTypesPopoverContent() {
     if (item.type === 'divider') {
       return (
         <Box paddingY={1}>
-          <MenuDivider />
+          <div role="separator" {...stylex.props(styles.divider)} />
         </Box>
       )
     }
@@ -118,7 +126,7 @@ export function DocumentTypesPopoverContent() {
   )
 
   return (
-    <Flex flexDirection="column" style={POPOVER_STYLES}>
+    <Flex flexDirection="column" xstyle={styles.container}>
       {/* Search header */}
       <FilterPopoverContentHeader
         ariaInputLabel={t('search.action.filter-by-document-type-aria-label')}

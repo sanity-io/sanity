@@ -1,9 +1,8 @@
 import {type StackablePerspective} from '@sanity/client'
-import {Card} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {type MouseEvent, useCallback, useDeferredValue} from 'react'
-import {Flex} from 'ui5'
 
+import {Card, Flex} from '../../../../../../../kit'
 import {CommandList} from '../../../../../../components/commandList/CommandList'
 import {type CommandListRenderItemCallback} from '../../../../../../components/commandList/types'
 import {useTranslation} from '../../../../../../i18n/hooks/useTranslation'
@@ -119,14 +118,12 @@ export function SearchResults({
           {/* Results */}
           <Flex
             aria-busy={result.loading || isPending}
-            className={
-              stylex.props(
-                styles.searchResultsInnerFlex,
-                result.loading && cursor === null && styles.loadingFirstPage,
-              ).className
-            }
             flexBasis="0%"
             flexGrow={1}
+            xstyle={[
+              styles.searchResultsInnerFlex,
+              result.loading && cursor === null && styles.loadingFirstPage,
+            ]}
           >
             {hasError ? (
               <SearchError />

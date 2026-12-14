@@ -1,10 +1,9 @@
 import {type SchemaType} from '@sanity/types'
-import {Badge} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
 import {useObservable} from 'react-rx'
-import {styled} from 'styled-components'
-import {Flex, Box} from 'ui5'
 
+import {Badge, Box, Flex} from '../../../../../../../../kit'
 import {DocumentVersionsMarks} from '../../../../../../../components/documentStatus/DocumentVersionsMarks'
 import {DocumentVersionsStatus} from '../../../../../../../components/documentStatus/DocumentVersionsStatus'
 import {DocumentVersionsStatusIndicator} from '../../../../../../../components/documentStatusIndicator/DocumentVersionsStatusIndicator'
@@ -44,17 +43,19 @@ const INITIAL_PREVIEW_STATE = {
   original: null,
 }
 
-/**
- * Temporary workaround: force all nested boxes on iOS to use `background-attachment: scroll`
- * to allow <Skeleton> components to render correctly within virtual lists.
- */
-const SearchResultItemPreviewBox = styled(Box)`
-  @supports (-webkit-overflow-scrolling: touch) {
-    * [data-ui='Box'] {
-      background-attachment: scroll;
-    }
-  }
-`
+const styles = stylex.create({
+  // Temporary workaround: force all nested boxes on iOS to use `background-attachment: scroll`
+  // to allow <Skeleton> components to render correctly within virtual lists.
+  previewBox: {
+    backgroundAttachment: {
+      'default': null,
+      '@supports (-webkit-overflow-scrolling: touch)': {
+        'default': null,
+        ':is(*) [data-ui="Box"]': 'scroll',
+      },
+    },
+  },
+})
 
 /**
  * @internal
@@ -114,7 +115,7 @@ export function SearchResultItemPreview({
   const tooltip = quiet ? undefined : <DocumentVersionsStatus documentGroupId={documentId} />
 
   return (
-    <SearchResultItemPreviewBox>
+    <Box xstyle={styles.previewBox}>
       <SanityDefaultPreview
         {...getPreviewValueWithFallback({snapshot, original, fallback: documentStub})}
         isPlaceholder={isLoading ?? true}
@@ -123,6 +124,6 @@ export function SearchResultItemPreview({
         status={status}
         tooltip={tooltip}
       />
-    </SearchResultItemPreviewBox>
+    </Box>
   )
 }

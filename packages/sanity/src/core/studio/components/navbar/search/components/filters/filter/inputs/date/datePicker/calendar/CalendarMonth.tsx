@@ -1,6 +1,6 @@
 import * as stylex from '@stylexjs/stylex'
-import {Text, Grid, Box} from 'ui5'
 
+import {Box, Grid, Text} from '../../../../../../../../../../../../kit'
 import {useTranslation} from '../../../../../../../../../../../i18n/hooks/useTranslation'
 import {CalendarDay} from './CalendarDay'
 import {SHORT_WEEK_DAY_KEYS} from './constants'
@@ -35,7 +35,7 @@ export function CalendarMonth({hidden, onSelect}: CalendarMonthProps) {
 
   return (
     <Box aria-hidden={hidden || false} data-ui="CalendarMonth">
-      <Grid className={stylex.props(styles.customGrid).className} rowGap={1}>
+      <Grid rowGap={1} xstyle={styles.customGrid}>
         {WEEK_DAY_NAME_KEYS[firstWeekDay].map((weekdayDay) => (
           <Box key={weekdayDay} paddingBottom={3} paddingTop={2}>
             <Text align="center" size={1} weight="medium" as="div" trim={true}>

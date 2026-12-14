@@ -1,4 +1,3 @@
-import {Card} from '@sanity/ui'
 import {CalendarContext} from 'sanity/_singletons'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -9,6 +8,7 @@ import {
   testHelpers,
 } from '../../../../../../../../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../../../../../../../../test/browser/TestWrapper'
+import {Card} from '../../../../../../../../../../../../../kit'
 import {LocaleProvider} from '../../../../../../../../../../../../i18n/components/LocaleProvider'
 import {CalendarDay} from '../CalendarDay'
 import {CalendarHeader} from '../CalendarHeader'

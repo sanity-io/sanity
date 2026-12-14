@@ -3,12 +3,11 @@ import {ImageIcon} from '@sanity/icons/Image'
 import {SearchIcon} from '@sanity/icons/Search'
 import {UndoIcon} from '@sanity/icons/Undo'
 import {type AssetFromSource, type AssetSource, type ReferenceValue} from '@sanity/types'
-import {Portal} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import get from 'lodash-es/get.js'
 import {useCallback, useEffect, useId, useMemo, useState} from 'react'
-import {Box, Flex, VStack} from 'ui5'
 
+import {Box, Flex, Portal, VStack} from '../../../../../../../../../../kit'
 import {Button} from '../../../../../../../../../../ui-components/button/Button'
 import {Menu} from '../../../../../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../../../../../ui-components/menuButton/MenuButton'
@@ -121,7 +120,7 @@ export function SearchFilterAssetInput(type?: AssetType) {
     const accept = get(type, 'options.accept', type === 'image' ? 'image/*' : '')
 
     return (
-      <Box className={stylex.props(styles.containerBox).className}>
+      <Box xstyle={styles.containerBox}>
         <VStack gap={3}>
           {/* Asset source component */}
           {selectedAssetSource && AssetSourceComponent && (

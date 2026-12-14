@@ -1,8 +1,7 @@
 import {type SchemaType} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {useMemo} from 'react'
-import {Text} from 'ui5'
 
+import {Card, Text} from '../../../../../../../kit'
 import {useTranslation} from '../../../../../../i18n/hooks/useTranslation'
 import {documentTypesTruncated} from '../../utils/documentTypesTruncated'
 
@@ -19,7 +18,7 @@ export function DocumentTypesPill({availableCharacters, types}: TypePillsProps) 
   )
 
   return (
-    <Card border padding={2} radius={2}>
+    <Card border padding={2} radius={2} tone="default">
       <Text muted size={1} as="div" trim={true}>
         {title}
       </Text>

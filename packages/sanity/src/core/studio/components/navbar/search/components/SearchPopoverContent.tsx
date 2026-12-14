@@ -1,19 +1,15 @@
 import {type StackablePerspective} from '@sanity/client'
-import {Card, Portal} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {motion, type Transition, type Variants} from 'motion/react'
 import {type RefObject, useState} from 'react'
 import FocusLock from 'react-focus-lock'
-import {styled} from 'styled-components'
 
+import {Card, Portal} from '../../../../../../kit'
 import {supportsTouch} from '../../../../../util/supportsTouch'
-import {
-  POPOVER_INPUT_PADDING,
-  POPOVER_MAX_HEIGHT,
-  POPOVER_MAX_WIDTH,
-  POPOVER_RADIUS,
-} from '../constants'
+import {POPOVER_RADIUS} from '../constants'
 import {useSearchState} from '../contexts/search/useSearchState'
 import {hasSearchableTerms} from '../utils/hasSearchableTerms'
+import {PortalRoot} from './common/PortalRoot'
 import {Filters} from './filters/Filters'
 import {RecentSearches} from './recentSearches/RecentSearches'
 import {SearchHeader} from './SearchHeader'
@@ -46,29 +42,30 @@ const OVERLAY_VARIANTS: Variants = {
   closed: {opacity: 0},
 }
 
-const Y_POSITION = 12 // vh
+const MotionCard = motion.create(Card)
 
-const MotionOverlay = styled(motion.create(Card))`
-  background-color: var(--card-backdrop-color);
-  bottom: 0;
-  left: 0;
-  position: absolute;
-  right: 0;
-  top: 0;
-`
-
-const SearchMotionCard = styled(motion.create(Card))`
-  display: flex !important;
-  flex-direction: column;
-  left: 50%;
-  max-height: min(
-    calc(100vh - ${Y_POSITION}vh - ${POPOVER_INPUT_PADDING}px),
-    ${POPOVER_MAX_HEIGHT}px
-  );
-  position: absolute;
-  top: ${Y_POSITION}vh;
-  width: min(calc(100vw - ${POPOVER_INPUT_PADDING * 2}px), ${POPOVER_MAX_WIDTH}px);
-`
+// The values mirror `POPOVER_INPUT_PADDING` (16px), `POPOVER_MAX_HEIGHT` (735px) and
+// `POPOVER_MAX_WIDTH` (800px) in `constants.ts`, and a `top` of 12vh, because `stylex.create()`
+// only takes static values.
+const styles = stylex.create({
+  overlay: {
+    backgroundColor: 'var(--card-backdrop-color)',
+    bottom: 0,
+    left: 0,
+    position: 'absolute',
+    right: 0,
+    top: 0,
+  },
+  card: {
+    display: 'flex',
+    flexDirection: 'column',
+    left: '50%',
+    maxHeight: 'min(calc(100vh - 12vh - 16px), 735px)',
+    position: 'absolute',
+    top: '12vh',
+    width: 'min(calc(100vw - 32px), 800px)',
+  },
+})
 
 /**
  * The open search popover: the search field, the filters and the results or recent searches.
@@ -94,47 +91,51 @@ export default function SearchPopoverContent({
 
   return (
     <Portal>
-      <FocusLock autoFocus={!supportsTouch} disabled={disableFocusLock} returnFocus>
-        <MotionOverlay
-          animate="open"
-          exit="closed"
-          initial="closed"
-          style={{zIndex}}
-          transition={ANIMATION_TRANSITION}
-          variants={OVERLAY_VARIANTS}
-        />
+      <PortalRoot>
+        <FocusLock autoFocus={!supportsTouch} disabled={disableFocusLock} returnFocus>
+          <MotionCard
+            animate="open"
+            exit="closed"
+            initial="closed"
+            style={{zIndex}}
+            transition={ANIMATION_TRANSITION}
+            variants={OVERLAY_VARIANTS}
+            xstyle={styles.overlay}
+          />
 
-        <SearchMotionCard
-          animate="open"
-          exit="closed"
-          initial="closed"
-          overflow="hidden"
-          radius={POPOVER_RADIUS}
-          ref={popoverRef}
-          shadow={2}
-          style={{zIndex}}
-          transition={ANIMATION_TRANSITION}
-          variants={CARD_VARIANTS}
-        >
-          <SearchHeader onClose={onClose} ref={setInputElement} />
-          {filtersVisible && (
-            <Card borderTop flex="none">
-              <Filters />
-            </Card>
-          )}
-          {hasValidTerms ? (
-            <SearchResults
-              inputElement={inputElement}
-              onItemSelect={onItemSelect}
-              disableIntentLink={disableIntentLink}
-              previewPerspective={previewPerspective}
-              previewVariant={previewVariant}
-            />
-          ) : (
-            <RecentSearches inputElement={inputElement} />
-          )}
-        </SearchMotionCard>
-      </FocusLock>
+          <MotionCard
+            animate="open"
+            exit="closed"
+            initial="closed"
+            overflow="hidden"
+            radius={POPOVER_RADIUS}
+            ref={popoverRef}
+            shadow={2}
+            style={{zIndex}}
+            transition={ANIMATION_TRANSITION}
+            variants={CARD_VARIANTS}
+            xstyle={styles.card}
+          >
+            <SearchHeader onClose={onClose} ref={setInputElement} />
+            {filtersVisible && (
+              <Card borderTop flex="none">
+                <Filters />
+              </Card>
+            )}
+            {hasValidTerms ? (
+              <SearchResults
+                inputElement={inputElement}
+                onItemSelect={onItemSelect}
+                disableIntentLink={disableIntentLink}
+                previewPerspective={previewPerspective}
+                previewVariant={previewVariant}
+              />
+            ) : (
+              <RecentSearches inputElement={inputElement} />
+            )}
+          </MotionCard>
+        </FocusLock>
+      </PortalRoot>
     </Portal>
   )
 }

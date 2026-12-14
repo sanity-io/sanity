@@ -1,8 +1,7 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {Inline} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
 import {useCallback, useId} from 'react'
 
+import {Inline, MenuDivider} from '../../../../../../../../kit'
 import {Button} from '../../../../../../../../ui-components/button/Button'
 import {Menu} from '../../../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../../../ui-components/menuButton/MenuButton'

@@ -4,10 +4,10 @@ import {
   type ReferenceValue,
   type SchemaType,
 } from '@sanity/types'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo} from 'react'
-import {Box, VStack} from 'ui5'
 
+import {Box, Card, VStack} from '../../../../../../../../../../kit'
 import {Button} from '../../../../../../../../../../ui-components/button/Button'
 import {useSchema} from '../../../../../../../../../hooks/useSchema'
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
@@ -16,6 +16,10 @@ import {type OperatorInputComponentProps} from '../../../../../definitions/opera
 import {getSchemaField} from '../../../../../utils/getSchemaField'
 import {SearchResultItem} from '../../../../searchResults/item/SearchResultItem'
 import {ReferenceAutocomplete} from './ReferenceAutocomplete'
+
+const styles = stylex.create({
+  container: {width: 'min(calc(100vw - 40px), 420px)'},
+})
 
 export function SearchFilterReferenceInput({
   fieldDefinition,
@@ -70,7 +74,7 @@ export function SearchFilterReferenceInput({
   }, [onClose])
 
   return (
-    <Box style={{width: 'min(calc(100vw - 40px), 420px)'}}>
+    <Box xstyle={styles.container}>
       {value?._ref && value?._type ? (
         <VStack gap={3}>
           <Card padding={1} radius={1} shadow={1}>

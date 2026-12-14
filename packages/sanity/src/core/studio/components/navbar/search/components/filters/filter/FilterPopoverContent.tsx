@@ -1,6 +1,6 @@
 import * as stylex from '@stylexjs/stylex'
-import {Flex} from 'ui5'
 
+import {Flex} from '../../../../../../../../kit'
 import {type SearchFilter} from '../../../types'
 import {FilterForm} from './FilterForm'
 
@@ -19,7 +19,7 @@ interface FilterPopoverContentProps {
 
 export function FilterPopoverContent({filter}: FilterPopoverContentProps) {
   return (
-    <Flex className={stylex.props(styles.containerFlex).className} flexDirection="column">
+    <Flex flexDirection="column" xstyle={styles.containerFlex}>
       <FilterForm filter={filter} />
     </Flex>
   )
