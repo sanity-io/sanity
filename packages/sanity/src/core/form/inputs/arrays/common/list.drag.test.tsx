@@ -1,7 +1,7 @@
 import {render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {useState} from 'react'
-import {afterEach, beforeAll, beforeEach, describe, expect, it, vi} from 'vitest'
+import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {KitProvider} from '../../../../../ui-kit'
 import {DragHandle} from './DragHandle'
@@ -80,12 +80,6 @@ async function dragDownOneRow(handle: HTMLElement) {
 }
 
 describe('sortable list drag and drop', () => {
-  // The drag handle's tooltip loads lazily, and the handle remounts when it has loaded. Without this,
-  // that remount lands while the keyboard drag starts and the activator ref keeps updating state
-  beforeAll(async () => {
-    await import('../../../../../ui-components/tooltip/Tooltip.lazy')
-  })
-
   let rectSpy: ReturnType<typeof mockRowRects>
 
   beforeEach(() => {

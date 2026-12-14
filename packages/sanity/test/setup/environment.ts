@@ -12,13 +12,19 @@ import '@testing-library/jest-dom/vitest'
 import '@repo/test-config/vitest/failOnReactDomPropWarnings'
 
 import {cleanup} from '@testing-library/react'
-import {afterEach, beforeEach, expect, vi} from 'vitest'
+import {afterEach, beforeAll, beforeEach, expect, vi} from 'vitest'
 
+import {preloadLazyTooltip} from '../../src/ui-components/tooltip/LazyTooltip'
 import {toMatchEmissions} from '../matchers/toMatchEmissions'
 
 expect.extend({
   toMatchEmissions,
 })
+
+// The studio preloads the lazy tooltip once a user is signed in (`preloadStudioShell`), which is
+// the state the tests render. Without it, a button whose tooltip arrives mid-test remounts, and a
+// click that lands at that moment is lost.
+beforeAll(() => preloadLazyTooltip())
 
 afterEach(async () => {
   cleanup()
