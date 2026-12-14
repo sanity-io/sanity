@@ -1,13 +1,21 @@
-import {type ColorTints} from '@sanity/color'
-import {getTheme_v2} from '@sanity/ui/theme'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {AnimatePresence, motion, type Transition, type Variants} from 'motion/react'
-import {useCallback, useEffect, useId, useMemo, useReducer, useState} from 'react'
-import {css, styled} from 'styled-components'
-import {Text, Box} from 'ui5'
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useReducer,
+  useState,
+  type CSSProperties,
+} from 'react'
 
 import {usePresenceReporter} from '../../../../presence/overlay/tracker'
 import {type FieldPresenceData, type FormNodePresence} from '../../../../presence/types'
 import {useUserColor} from '../../../../user-color/hooks'
+import {useIsDarkScheme} from '../hooks/useIsDarkScheme'
 
 const DOT_SIZE = 6
 
@@ -35,75 +43,60 @@ const CONTENT_TEXT_TRANSITION: Transition = {
   delay: 0.15,
 }
 
-const CursorLine = styled.span<{$tints: ColorTints}>(({theme, $tints}) => {
-  const isDark = getTheme_v2(theme)?.color._dark
-  const bg = $tints[isDark ? 400 : 500].hex
-  const fg = $tints[isDark ? 900 : 50].hex
-
-  return css`
-    --presence-cursor-bg: ${bg};
-    --presence-cursor-fg: ${fg};
-
-    border-left: 1px solid transparent;
-    border-color: var(--presence-cursor-bg);
-    margin-left: -1px;
-    position: relative;
-    word-break: normal;
-    white-space: normal;
-    mix-blend-mode: unset;
-    pointer-events: none;
-  `
+const styles = stylex.create({
+  cursorLine: {
+    borderLeft: '1px solid var(--presence-cursor-bg)',
+    marginLeft: '-1px',
+    mixBlendMode: 'unset',
+    pointerEvents: 'none',
+    position: 'relative',
+    whiteSpace: 'normal',
+    wordBreak: 'normal',
+  },
+  cursorDot: {
+    'backgroundColor': 'var(--presence-cursor-bg)',
+    'borderRadius': '50%',
+    'height': `${DOT_SIZE}px`,
+    'left': '-0.5px',
+    'mixBlendMode': 'unset',
+    'pointerEvents': 'all',
+    'position': 'absolute',
+    'top': `-${DOT_SIZE - 1}px`,
+    'transform': 'translateX(-50%)',
+    'width': `${DOT_SIZE}px`,
+    'zIndex': 0,
+    // Increase the hit area of the cursor dot
+    '::before': {
+      content: '""',
+      height: `${DOT_SIZE * 3}px`,
+      left: '50%',
+      opacity: 0.5,
+      position: 'absolute',
+      top: `-${DOT_SIZE / 2}px`,
+      transform: 'translateX(-50%)',
+      width: `${DOT_SIZE * 2}px`,
+    },
+  },
+  userBox: {
+    backgroundColor: 'var(--presence-cursor-bg)',
+    borderRadius: primitives['--sanity-radius-4'],
+    boxSizing: 'border-box',
+    flex: 1,
+    left: `-${DOT_SIZE * 0.75}px`,
+    mixBlendMode: 'unset',
+    padding: '3px 6px',
+    position: 'absolute',
+    top: `-${DOT_SIZE * 1.5}px`,
+    transformOrigin: 'left',
+    userSelect: 'none',
+    whiteSpace: 'nowrap',
+    zIndex: 1,
+  },
+  userText: {
+    color: 'var(--presence-cursor-fg)',
+    mixBlendMode: 'unset',
+  },
 })
-
-const CursorDot = styled.div`
-  background-color: var(--presence-cursor-bg);
-  border-radius: 50%;
-  width: ${DOT_SIZE}px;
-  height: ${DOT_SIZE}px;
-  position: absolute;
-  top: -${DOT_SIZE - 1}px;
-  left: -0.5px;
-  transform: translateX(-50%);
-  mix-blend-mode: unset;
-  z-index: 0;
-  pointer-events: all;
-
-  // Increase the hit area of the cursor dot
-  &:before {
-    content: '';
-    position: absolute;
-    top: -${DOT_SIZE / 2}px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: ${DOT_SIZE * 2}px;
-    height: ${DOT_SIZE * 3}px;
-    opacity: 0.5;
-  }
-`
-
-const UserBox = styled(motion.create(Box))(({theme}) => {
-  const radius = getTheme_v2(theme)?.radius[4]
-
-  return css`
-    position: absolute;
-    top: -${DOT_SIZE * 1.5}px;
-    left: -${DOT_SIZE * 0.75}px;
-    transform-origin: left;
-    white-space: nowrap;
-    padding: 3px 6px;
-    box-sizing: border-box;
-    border-radius: ${radius}px;
-    background-color: var(--presence-cursor-bg);
-    z-index: 1;
-    mix-blend-mode: unset;
-    user-select: none;
-  `
-})
-
-const UserText = styled(motion.create(Text))`
-  color: var(--presence-cursor-fg);
-  mix-blend-mode: unset;
-`
 
 interface UserPresenceCursorProps {
   children?: React.ReactNode
@@ -129,6 +122,11 @@ export function UserPresenceCursor(props: UserPresenceCursorProps): React.JSX.El
   const {children, presence} = props
   const {user} = presence
   const {tints} = useUserColor(user.id)
+  const isDark = useIsDarkScheme()
+  const cursorVars = {
+    '--presence-cursor-bg': tints[isDark ? 400 : 500].hex,
+    '--presence-cursor-fg': tints[isDark ? 900 : 50].hex,
+  } as CSSProperties
   const [hovered, setHovered] = useState<boolean>(false)
   const [element, setElement] = useState<HTMLSpanElement | null>(null)
   const scrollParent = useMemo(() => getScrollParent(element), [element])
@@ -169,8 +167,9 @@ export function UserPresenceCursor(props: UserPresenceCursorProps): React.JSX.El
 
   return (
     <>
-      <CursorLine
-        $tints={tints}
+      <span
+        {...stylex.props(styles.cursorLine)}
+        style={cursorVars}
         contentEditable={false}
         data-testid={testId}
         onMouseEnter={handleMouseEnter}
@@ -179,33 +178,32 @@ export function UserPresenceCursor(props: UserPresenceCursorProps): React.JSX.El
       >
         <AnimatePresence>
           {hovered && (
-            <UserBox
+            <motion.div
+              {...stylex.props(styles.userBox)}
               animate="animate"
               exit="exit"
-              flex={1}
               initial="initial"
               transition={CONTENT_BOX_TRANSITION}
               variants={CONTENT_BOX_VARIANTS}
             >
-              <UserText
+              <motion.div
+                {...stylex.props(styles.userText)}
                 animate="animate"
                 exit="exit"
                 initial="initial"
-                size={0}
                 transition={CONTENT_TEXT_TRANSITION}
                 variants={CONTENT_TEXT_VARIANTS}
-                weight="medium"
-                forwardedAs="div"
-                trim={true}
               >
-                {user.displayName}
-              </UserText>
-            </UserBox>
+                <Text as="div" color="inherit" hasCapsize size="xsm" weight="medium">
+                  {user.displayName}
+                </Text>
+              </motion.div>
+            </motion.div>
           )}
         </AnimatePresence>
 
-        <CursorDot />
-      </CursorLine>
+        <div {...stylex.props(styles.cursorDot)} />
+      </span>
       {children}
     </>
   )

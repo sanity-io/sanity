@@ -1,5 +1,6 @@
 import {PortableTextEditor, usePortableTextEditor} from '@portabletext/editor'
 import {type PortableTextBlock} from '@sanity/types'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
 
 import {type PatchEvent} from '../../patch/PatchEvent'
@@ -7,10 +8,16 @@ import {
   type RenderBlockActionsCallback,
   type RenderBlockActionsProps,
 } from '../../types/_transitional'
-import {root} from './BlockActions.css'
 import {createInsertCallback} from './callbacks/insertCallback'
 import {createSetCallback} from './callbacks/setCallback'
 import {createUnsetCallback} from './callbacks/unsetCallback'
+
+const styles = stylex.create({
+  root: {
+    display: 'flex',
+    pointerEvents: 'all',
+  },
+})
 
 interface BlockActionsProps {
   block: PortableTextBlock
@@ -44,7 +51,7 @@ export function BlockActions(props: BlockActionsProps) {
   if (!blockActions) return null
 
   return (
-    <div className={root} contentEditable={false}>
+    <div {...stylex.props(styles.root)} contentEditable={false}>
       {blockActions}
     </div>
   )

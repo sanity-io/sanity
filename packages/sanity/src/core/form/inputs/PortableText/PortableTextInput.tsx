@@ -13,12 +13,13 @@ import {
 import {EventListenerPlugin} from '@portabletext/editor/plugins'
 import {getSpan} from '@portabletext/editor/traversal'
 import {sanitySchemaToPortableTextSchema} from '@portabletext/sanity-bridge'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {type Path, type PortableTextBlock} from '@sanity/types'
-import {useToast} from '@sanity/ui/toast'
 import {randomKey} from '@sanity/util/content'
 import {fromString, startsWith} from '@sanity/util/paths'
 import {pathToString} from '@sanity/validation/_internal'
+import * as stylex from '@stylexjs/stylex'
 import {
   type ReactNode,
   startTransition,
@@ -31,8 +32,8 @@ import {
   type RefAttributes,
   useEffectEvent,
 } from 'react'
-import {Box} from 'ui5'
 
+import {useStudioToast} from '../../../astryx'
 import {usePerspective} from '../../../perspective/usePerspective'
 import {EMPTY_ARRAY} from '../../../util/empty'
 import {
@@ -62,6 +63,12 @@ import {
   usePresenceCursorDecorations,
 } from './presence-cursors/usePresenceCursorDecorations'
 import {usePatches} from './usePatches'
+
+const styles = stylex.create({
+  invalidValue: {
+    marginBottom: primitives['--sanity-space-2'],
+  },
+})
 
 function keyGenerator() {
   return randomKey(12)
@@ -251,7 +258,7 @@ export function PortableTextInput(props: PortableTextInputProps): ReactNode {
   // oxlint-disable-next-line react/exhaustive-effect-dependencies, react/set-state-in-effect -- keeps the fullscreen state in step with the divergence navigator, which lives outside this input
   useEffect(() => controlImplicitExpandedState(), [focusedDivergence])
 
-  const toast = useToast()
+  const toast = useStudioToast()
 
   const handleToggleFullscreen = useCallback(() => {
     const next = !isFullscreen
@@ -369,14 +376,14 @@ export function PortableTextInput(props: PortableTextInputProps): ReactNode {
   const respondToInvalidContent = useMemo(() => {
     if (invalidValue && invalidValue.resolution) {
       return (
-        <Box marginBottom={2}>
+        <div {...stylex.props(styles.invalidValue)}>
           <RespondToInvalidContent
             onChange={handleEditorChange}
             onIgnore={handleIgnoreInvalidValue}
             resolution={invalidValue.resolution}
             readOnly={readOnly}
           />
-        </Box>
+        </div>
       )
     }
     return null
@@ -417,7 +424,7 @@ export function PortableTextInput(props: PortableTextInputProps): ReactNode {
   }, [diffRangeDecorations, displayInlineChanges, presenceCursorDecorations, rangeDecorationsProp])
 
   return (
-    <Box>
+    <div>
       {!ignoreValidationError && respondToInvalidContent}
       {(!invalidValue || ignoreValidationError) && (
         <PortableTextMemberSchemaTypesProvider schemaType={schemaType}>
@@ -464,7 +471,7 @@ export function PortableTextInput(props: PortableTextInputProps): ReactNode {
           </PortableTextMarkersProvider>
         </PortableTextMemberSchemaTypesProvider>
       )}
-    </Box>
+    </div>
   )
 }
 
