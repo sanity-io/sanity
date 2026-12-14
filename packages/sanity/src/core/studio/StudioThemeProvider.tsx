@@ -3,13 +3,16 @@ import {Theme} from '@astryxdesign/core/theme'
 import {sanityTheme} from '@repo/eval-sanity-theme/astryx/sanity.theme.ts'
 import {LayerProvider, ThemeProvider} from '@sanity/ui'
 import {type RootTheme} from '@sanity/ui/theme'
-import {type ReactNode} from 'react'
+import {lazy, type ReactNode, Suspense} from 'react'
 import {ColorSchemeSetValueContext, ColorSchemeValueContext} from 'sanity/_singletons'
 
 import {LayerProvider as StudioLayerProvider} from '../astryx/layer/LayerProvider'
 import {getDefaultTheme, type StudioTheme} from '../theme'
 import {useActiveWorkspace} from './activeWorkspaceMatcher/useActiveWorkspace'
 import {useColorSchemeValue} from './colorScheme'
+
+// Imported lazily: it pulls in the Astryx toast implementation, which the login screen never needs
+const StudioToastHost = lazy(() => import('../astryx/toast/StudioToastHost'))
 
 /**
  * Where toasts sit, as `ToastProvider paddingY={7}` placed them in v4: 84px clear of the bottom
@@ -89,7 +92,12 @@ export function StudioAstryxRoot({children}: {children: ReactNode}) {
   return (
     <Theme theme={sanityTheme} mode={scheme}>
       {/* Astryx's overlay root: toasts get their viewport here instead of a fallback one */}
-      <AstryxLayerProvider toast={STUDIO_TOAST_CONFIG}>{children}</AstryxLayerProvider>
+      <AstryxLayerProvider toast={STUDIO_TOAST_CONFIG}>
+        {children}
+        <Suspense fallback={null}>
+          <StudioToastHost />
+        </Suspense>
+      </AstryxLayerProvider>
     </Theme>
   )
 }

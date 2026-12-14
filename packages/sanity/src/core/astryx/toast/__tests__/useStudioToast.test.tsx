@@ -1,7 +1,19 @@
-import {act, render, renderHook, screen} from '@testing-library/react'
+import {act, render, renderHook, screen, waitFor} from '@testing-library/react'
+import {type ReactNode} from 'react'
 import {describe, expect, test, vi} from 'vitest'
 
+import StudioToastHost from '../StudioToastHost'
 import {useStudioToast} from '../useStudioToast'
+
+/** What `StudioAstryxRoot` mounts next to the studio: the host that draws the toasts. */
+function withHost({children}: {children: ReactNode}) {
+  return (
+    <>
+      {children}
+      <StudioToastHost />
+    </>
+  )
+}
 
 /** The text inside the visible toasts, leaving out the screen reader announcement of the same text. */
 function inToasts(text: string) {
@@ -10,7 +22,7 @@ function inToasts(text: string) {
 
 describe('useStudioToast', () => {
   test('returns the same object on every render, so it can sit in dependency arrays', () => {
-    const {result, rerender} = renderHook(() => useStudioToast())
+    const {result, rerender} = renderHook(() => useStudioToast(), {wrapper: withHost})
     const first = result.current
 
     rerender()
@@ -20,7 +32,7 @@ describe('useStudioToast', () => {
   })
 
   test('push returns the given id, or a generated one', () => {
-    const {result} = renderHook(() => useStudioToast())
+    const {result} = renderHook(() => useStudioToast(), {wrapper: withHost})
     let given = ''
     let generated = ''
     let another = ''
@@ -38,7 +50,7 @@ describe('useStudioToast', () => {
 
   test('shows the title and description of the toast', async () => {
     vi.useFakeTimers()
-    const {result} = renderHook(() => useStudioToast())
+    const {result} = renderHook(() => useStudioToast(), {wrapper: withHost})
 
     await act(async () => {
       result.current.push({
@@ -56,7 +68,7 @@ describe('useStudioToast', () => {
   })
 
   test('a push with the id of a visible toast updates it in place', async () => {
-    const {result} = renderHook(() => useStudioToast())
+    const {result} = renderHook(() => useStudioToast(), {wrapper: withHost})
 
     await act(async () => {
       result.current.push({id: 'progress', title: 'Uploading', duration: Infinity})
@@ -72,7 +84,7 @@ describe('useStudioToast', () => {
   })
 
   test('a duration of 0.01 removes the toast with that id', async () => {
-    const {result} = renderHook(() => useStudioToast())
+    const {result} = renderHook(() => useStudioToast(), {wrapper: withHost})
 
     await act(async () => {
       result.current.push({id: 'going', title: 'Going away', duration: Infinity})
@@ -98,7 +110,7 @@ describe('useStudioToast', () => {
   })
 
   test('a duration of 0.01 for a toast that is not shown does nothing', () => {
-    const {result} = renderHook(() => useStudioToast())
+    const {result} = renderHook(() => useStudioToast(), {wrapper: withHost})
 
     expect(() =>
       act(() => void result.current.push({id: 'never-shown', duration: 0.01})),
@@ -119,12 +131,26 @@ describe('useStudioToast', () => {
         </button>
       )
     }
-    render(<PushOnClick />)
+    render(<PushOnClick />, {wrapper: withHost})
 
     await act(async () => {
       screen.getByText('fail').click()
     })
 
     expect(inToasts('Something failed')).toHaveLength(1)
+  })
+
+  test('a toast pushed before the host has loaded shows once it has', async () => {
+    const {result} = renderHook(() => useStudioToast())
+    let id = ''
+    act(() => {
+      id = result.current.push({id: 'early', title: 'Pushed early', duration: Infinity})
+    })
+    expect(id).toBe('early')
+    expect(inToasts('Pushed early')).toHaveLength(0)
+
+    render(<StudioToastHost />)
+
+    await waitFor(() => expect(inToasts('Pushed early')).toHaveLength(1))
   })
 })
