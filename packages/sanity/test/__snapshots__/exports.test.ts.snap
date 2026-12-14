@@ -808,6 +808,7 @@ exports[`exports snapshot 1`] = `
     "ConfigErrorContext": "object",
     "CopyPasteContext": "object",
     "CreateVariantInfoTooltipContext": "object",
+    "DialogOpenContext": "object",
     "DialogStackContext": "object",
     "DiffContext": "object",
     "DocumentActionsStateContext": "object",

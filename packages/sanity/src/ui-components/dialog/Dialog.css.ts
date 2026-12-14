@@ -11,6 +11,9 @@ export const dialog = css({
   'overflow': 'hidden',
   'backgroundColor': 'var(--card-bg-color)',
   'color': 'var(--card-fg-color)',
+  // A nested dialog renders inside the DOM of the dialog it opened from, which may be hidden with
+  // `pointer-events: none`; the top layer shows it, but the property would still be inherited
+  'pointerEvents': 'auto',
   // The header row: the title, and the close button
   '& > :first-child': {
     paddingBlock: 'var(--sui-space-2)',

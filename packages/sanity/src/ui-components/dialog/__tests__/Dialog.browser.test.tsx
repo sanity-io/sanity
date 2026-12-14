@@ -43,9 +43,9 @@ describe('Dialog', () => {
       </Dialog>,
     )
 
+    await expect.element(page.getByRole('dialog', {name: 'Unpublish document'})).toBeVisible()
     const dialog = document.querySelector<HTMLDialogElement>('dialog')!
     expect(dialog.matches(':modal')).toBe(true)
-    await expect.element(page.getByRole('dialog', {name: 'Unpublish document'})).toBeVisible()
     await expect.element(page.getByLabelText('Reason')).toHaveFocus()
 
     await userEvent.click(page.getByRole('button', {name: 'Close'}))
@@ -53,6 +53,23 @@ describe('Dialog', () => {
     // The owner decides: a dialog that stays mounted stays open
     await new Promise((resolve) => setTimeout(resolve, 100))
     expect(dialog.open).toBe(true)
+  })
+
+  it('keeps a nested dialog above its parent when both open in the same commit', async () => {
+    await renderDialog(
+      <Dialog header="Outer" id="outer" onClose={() => undefined} width={2}>
+        <input aria-label="Outer field" />
+        <Dialog header="Inner" id="inner" onClose={() => undefined} width={0}>
+          <input aria-label="Inner field" />
+        </Dialog>
+      </Dialog>,
+    )
+
+    await expect.element(page.getByLabelText('Inner field')).toHaveFocus()
+    const inner = document.getElementById('inner')!
+    const rect = inner.getBoundingClientRect()
+    const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)
+    expect(inner.contains(hit)).toBe(true)
   })
 
   it('has no close button without onClose, and none with __unstable_hideCloseButton', async () => {

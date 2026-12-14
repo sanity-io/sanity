@@ -86,9 +86,10 @@ function DialogBreadcrumbsHarness() {
 function visibleDialogs(): HTMLElement[] {
   return Array.from(
     document.querySelectorAll<HTMLElement>('[data-testid="nested-object-dialog"]'),
-  ).filter((dialog) =>
-    // Dialogs behind the open one stay mounted with a transparent card.
-    dialog.querySelector('[data-ui="DialogCard"]')?.checkVisibility({opacityProperty: true}),
+  ).filter(
+    // Dialogs behind the open one stay mounted, transparent. A nested dialog sits in the DOM of
+    // the one it opened from and the top layer paints it, so only its own opacity counts.
+    (dialog) => dialog.matches(':modal') && getComputedStyle(dialog).opacity !== '0',
   )
 }
 
