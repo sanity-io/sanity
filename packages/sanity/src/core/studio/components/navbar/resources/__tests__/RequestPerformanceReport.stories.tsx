@@ -1,5 +1,5 @@
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
+import {Box} from 'ui5'
 
 import {
   type RequestPerformanceEntry,
@@ -78,8 +78,8 @@ type Story = StoryObj<typeof meta>
 export const WithRequests: Story = {
   args: {history: HISTORY},
   render: (args) => (
-    <Card padding={4} style={{maxWidth: 840}}>
+    <Box maxWidth="840px" padding={4} tone="default">
       <RequestPerformanceReport {...args} />
-    </Card>
+    </Box>
   ),
 }

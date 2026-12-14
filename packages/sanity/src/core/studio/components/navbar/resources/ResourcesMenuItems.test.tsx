@@ -7,7 +7,6 @@ import {describe, expect, it, vi} from 'vitest'
 
 import {LayerProvider} from '../../../../../ui-components/layer/LayerProvider'
 import {Menu} from '../../../../../ui-components/menu/Menu'
-import {V4ThemeBridge} from '../../../transitional/V4ThemeBridge'
 import {type ResourcesResponse} from './helper-functions/types'
 import {ResourcesMenuItems} from './ResourcesMenuItems'
 
@@ -30,11 +29,9 @@ vi.mock('../../../../store/datastores', () => ({
 }))
 
 const wrapper = ({children}: {children: ReactNode}) => (
-  <V4ThemeBridge scheme="light">
-    <LayerProvider>
-      <Menu>{children}</Menu>
-    </LayerProvider>
-  </V4ThemeBridge>
+  <LayerProvider>
+    <Menu>{children}</Menu>
+  </LayerProvider>
 )
 
 const response: ResourcesResponse = {

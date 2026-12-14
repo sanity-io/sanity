@@ -1,14 +1,28 @@
 /* oxlint-disable i18next/no-literal-string, @sanity/i18n/no-attribute-string-literals, @sanity/i18n/no-attribute-template-literals -- Diagnostics uses fixed English terminology so support and users see the same technical labels. */
-import {Card} from '@sanity/ui'
-import {memo, type PointerEvent as ReactPointerEvent, useCallback, useMemo, useState} from 'react'
-import {styled} from 'styled-components'
-import {Heading, Text, Flex, VStack} from 'ui5'
+import {
+  type CSSProperties,
+  memo,
+  type PointerEvent as ReactPointerEvent,
+  useCallback,
+  useMemo,
+  useState,
+} from 'react'
+import {Box, Heading, Text, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {
   type RequestPerformanceEntry,
   type RequestPerformanceSnapshot,
 } from '../../../diagnostics/requestPerformance'
+import {
+  chart as chartClassName,
+  chartContainer,
+  pointTooltipPositioner,
+  seriesButton,
+  seriesMarker,
+  summaryTable,
+  tooltipDetailValue,
+} from './RequestPerformanceReport.css'
 
 const CHART_WIDTH = 800
 const CHART_HEIGHT = 240
@@ -39,86 +53,6 @@ const FALLBACK_STYLES: SeriesStyle[] = [
   {color: 'var(--card-badge-suggest-dot-color)', marker: 'cross'},
   {color: 'var(--card-badge-primary-dot-color)', marker: 'diamond'},
 ]
-
-const ChartContainer = styled.div`
-  position: relative;
-`
-
-const PointTooltipPositioner = styled.div<{$x: number; $y: number}>`
-  left: ${({$x}) => `${($x / CHART_WIDTH) * 100}%`};
-  pointer-events: none;
-  position: absolute;
-  top: ${({$y}) => `${($y / CHART_HEIGHT) * 100}%`};
-  transform: ${({$x, $y}) => {
-    const translateX = $x < 170 ? '0' : $x > CHART_WIDTH - 170 ? '-100%' : '-50%'
-    const translateY = $y < 92 ? '12px' : 'calc(-100% - 10px)'
-    return `translate(${translateX}, ${translateY})`
-  }};
-  width: 220px;
-  z-index: 1;
-`
-
-const SummaryTable = styled.table`
-  border-collapse: collapse;
-  table-layout: fixed;
-  width: 100%;
-
-  th,
-  td {
-    padding: 4px 8px;
-  }
-
-  th:first-child,
-  td:first-child {
-    padding-left: 0;
-    text-align: left;
-    width: 36%;
-  }
-
-  th:not(:first-child),
-  td:not(:first-child) {
-    font-variant-numeric: tabular-nums;
-    text-align: right;
-  }
-
-  th:last-child,
-  td:last-child {
-    padding-right: 0;
-  }
-
-  tbody tr {
-    transition: opacity 120ms ease-out;
-  }
-
-  tbody tr[data-muted='true'] {
-    opacity: 0.4;
-  }
-`
-
-const SeriesButton = styled.button`
-  align-items: center;
-  background: none;
-  border: 0;
-  color: inherit;
-  cursor: pointer;
-  display: flex;
-  font: inherit;
-  gap: 8px;
-  margin: -4px;
-  padding: 4px;
-
-  &:focus-visible {
-    border-radius: 3px;
-    outline: 2px solid var(--card-focus-ring-color);
-    outline-offset: 1px;
-  }
-`
-
-const SeriesMarker = styled.svg`
-  flex: none;
-  height: 12px;
-  width: 12px;
-`
 
 interface BucketSummary {
   bucket: string
@@ -248,7 +182,7 @@ export function RequestPerformanceReport({
         </Text>
       </Flex>
 
-      <Card border data-testid="diagnostics-request-history" padding={4} radius={2}>
+      <Box border data-testid="diagnostics-request-history" padding={4} radius={2} tone="default">
         {reportEntries.length === 0 ? (
           <Text muted size={1} as="div" trim={true}>
             {excludedEntryCount > 0
@@ -283,7 +217,7 @@ export function RequestPerformanceReport({
                   ? 'Selected range summary'
                   : 'Full session summary (estimated percentiles)'}
               </Text>
-              <SummaryTable>
+              <table className={summaryTable}>
                 <thead>
                   <tr>
                     <th scope="col">
@@ -319,20 +253,21 @@ export function RequestPerformanceReport({
                     return (
                       <tr data-muted={muted} key={summary.bucket}>
                         <td>
-                          <SeriesButton
+                          <button
+                            className={seriesButton}
                             aria-pressed={selectedBucket === summary.bucket}
                             onClick={() => handleBucketClick(summary.bucket)}
                             type="button"
                           >
-                            <SeriesMarker aria-hidden="true" viewBox="-6 -6 12 12">
+                            <svg aria-hidden="true" className={seriesMarker} viewBox="-6 -6 12 12">
                               <g fill={summary.style.color} stroke="none">
                                 <PointMarker shape={summary.style.marker} />
                               </g>
-                            </SeriesMarker>
+                            </svg>
                             <Text as="span" size={1} weight="semibold" trim={true}>
                               {summary.bucket}
                             </Text>
-                          </SeriesButton>
+                          </button>
                         </td>
                         <td>
                           <Text size={1} as="div" trim={true}>
@@ -358,7 +293,7 @@ export function RequestPerformanceReport({
                     )
                   })}
                 </tbody>
-              </SummaryTable>
+              </table>
             </VStack>
 
             {abortedCount > 0 ? (
@@ -376,7 +311,7 @@ export function RequestPerformanceReport({
             ) : null}
           </VStack>
         )}
-      </Card>
+      </Box>
     </VStack>
   )
 }
@@ -487,23 +422,17 @@ function InteractiveChart({
   const handlePointerCancel = useCallback(() => setDragSelection(undefined), [])
 
   return (
-    <ChartContainer>
+    <div className={chartContainer}>
       <svg
         aria-label={ariaLabel}
+        className={chartClassName}
+        data-dragging={dragSelection ? '' : undefined}
         data-duration-scale="linear"
         onPointerCancel={handlePointerCancel}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         role="img"
-        style={{
-          cursor: dragSelection ? 'grabbing' : 'crosshair',
-          display: 'block',
-          height: 'auto',
-          touchAction: 'none',
-          userSelect: 'none',
-          width: '100%',
-        }}
         viewBox="0 0 800 240"
       >
         <ChartGrid maxDurationMs={chart.maxDurationMs} />
@@ -535,7 +464,7 @@ function InteractiveChart({
       </svg>
 
       {visibleHoveredPoint ? <PointTooltip point={visibleHoveredPoint} useUtc={useUtc} /> : null}
-    </ChartContainer>
+    </div>
   )
 }
 
@@ -545,15 +474,26 @@ function PointTooltip({point, useUtc}: {point: ChartPoint; useUtc: boolean}) {
     entry.status === 'success' ? 'Success' : entry.status === 'error' ? 'Error' : 'Aborted'
 
   return (
-    <PointTooltipPositioner $x={x} $y={y} role="tooltip">
-      <Card border padding={3} radius={2} shadow={2}>
+    <div
+      className={pointTooltipPositioner}
+      role="tooltip"
+      style={
+        {
+          '--tooltip-x': `${(x / CHART_WIDTH) * 100}%`,
+          '--tooltip-y': `${(y / CHART_HEIGHT) * 100}%`,
+          '--tooltip-translate-x': x < 170 ? '0' : x > CHART_WIDTH - 170 ? '-100%' : '-50%',
+          '--tooltip-translate-y': y < 92 ? '12px' : 'calc(-100% - 10px)',
+        } as CSSProperties
+      }
+    >
+      <Box border padding={3} radius={2} shadow={2} tone="default">
         <VStack gap={3}>
           <Flex alignItems="center" gap={2}>
-            <SeriesMarker aria-hidden="true" viewBox="-6 -6 12 12">
+            <svg aria-hidden="true" className={seriesMarker} viewBox="-6 -6 12 12">
               <g fill={style.color} stroke="none">
                 <PointMarker shape={style.marker} />
               </g>
-            </SeriesMarker>
+            </svg>
             <Text size={1} weight="semibold" as="div" trim={true}>
               {entry.bucket}
             </Text>
@@ -563,8 +503,8 @@ function PointTooltip({point, useUtc}: {point: ChartPoint; useUtc: boolean}) {
           <TooltipDetail label="API version" value={entry.apiVersion} />
           <TooltipDetail label="Status" value={status} />
         </VStack>
-      </Card>
-    </PointTooltipPositioner>
+      </Box>
+    </div>
   )
 }
 
@@ -574,12 +514,7 @@ function TooltipDetail({label, value}: {label: string; value: string}) {
       <Text muted size={1} as="div" trim={true}>
         {label}
       </Text>
-      <Text
-        size={1}
-        style={{fontVariantNumeric: 'tabular-nums', textAlign: 'right'}}
-        as="div"
-        trim={true}
-      >
+      <Text className={tooltipDetailValue} size={1} as="div" trim={true}>
         {value}
       </Text>
     </Flex>

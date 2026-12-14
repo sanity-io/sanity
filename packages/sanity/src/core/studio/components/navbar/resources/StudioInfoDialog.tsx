@@ -4,14 +4,13 @@ import {LaunchIcon} from '@sanity/icons/Launch'
 import {RefreshIcon} from '@sanity/icons/Refresh'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {SanityMonogram} from '@sanity/logos'
-import {Badge, Card, Inline} from '@sanity/ui'
 import {useEffect, useId} from 'react'
 import semver, {type SemVer} from 'semver'
-import {styled} from 'styled-components'
-import {Spinner, Text, Flex, Grid, VStack, Icon, Link} from 'ui5'
+import {Badge, Box, Spinner, Text, Flex, Grid, VStack, Icon, Link} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
+import {badgeToneProps, toneProps} from '../../../../../ui-components/tones/tones'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {TextWithTone} from '../../../../components/textWithTone/TextWithTone'
 import {isProd} from '../../../../environment'
@@ -21,18 +20,11 @@ import {useEnvAwareSanityWebsiteUrl} from '../../../hooks/useEnvAwareSanityWebsi
 import {usePackageVersionStatus} from '../../../packageVersionStatus/usePackageVersionStatus'
 import {reloadStudio} from '../../../reloadStudio'
 import {useWorkspace} from '../../../workspace'
+import {checkingSpinner, truncateBadge} from './StudioInfoDialog.css'
 
 interface StudioInfoDialogProps {
   onClose: () => void
 }
-
-const MonogramContainer = styled(Card).attrs({
-  overflow: 'hidden',
-  radius: 4,
-})`
-  height: ${75}px;
-  width: ${75}px;
-`
 
 function getVersionType(ver: SemVer): 'development' | 'prerelease' | 'default' {
   if (ver.prerelease.length === 0) {
@@ -43,17 +35,6 @@ function getVersionType(ver: SemVer): 'development' | 'prerelease' | 'default' {
   }
   return 'prerelease'
 }
-
-const TruncateBadge = styled(Badge)`
-  display: block;
-
-  span {
-    display: block;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: clip;
-  }
-`
 
 const HEX_ONLY = /^[0-9a-fA-F]+$/i
 function resolveGithubURLFromVersion(ver: SemVer) {
@@ -120,7 +101,7 @@ export function StudioInfoDialog(props: StudioInfoDialogProps) {
 
   const importMapWarning =
     importMapInfo?.valid && !importMapInfo.appId ? (
-      <Card padding={4} tone="caution">
+      <Box padding={4} tone="caution">
         <Flex alignItems="flex-start" gap={3}>
           <Icon tone="caution" size={1} icon={WarningOutlineIcon} style={{margin: '-0.375rem'}} />
           <VStack gap={4}>
@@ -142,11 +123,11 @@ export function StudioInfoDialog(props: StudioInfoDialogProps) {
           </VStack>
         </Flex>
         <VStack gap={2} />
-      </Card>
+      </Box>
     ) : null
 
   const deprecationWarning = versionDeprecation ? (
-    <Card padding={4} tone="caution" data-testid="studio-version-deprecation-warning">
+    <Box padding={4} tone="caution" data-testid="studio-version-deprecation-warning">
       <Flex alignItems="flex-start" gap={3}>
         <Icon tone="caution" size={1} icon={WarningOutlineIcon} style={{margin: '-0.375rem'}} />
         <VStack gap={4}>
@@ -184,7 +165,7 @@ export function StudioInfoDialog(props: StudioInfoDialogProps) {
           )}
         </VStack>
       </Flex>
-    </Card>
+    </Box>
   ) : null
 
   const currentVersionDeprecated =
@@ -204,16 +185,16 @@ export function StudioInfoDialog(props: StudioInfoDialogProps) {
   return (
     <Dialog width={0} onClickOutside={onClose} id={dialogId} padding={false}>
       {versionCheckStatus?.checking ? (
-        <Flex margin={2} padding={2} style={{position: 'absolute', right: 0}}>
+        <Flex className={checkingSpinner} margin={2} padding={2}>
           <Spinner size={0} />
         </Flex>
       ) : null}
 
       <Flex gap={3} paddingY={3} flexDirection="column">
         <Flex alignItems="center" justifyContent="center" paddingY={4}>
-          <MonogramContainer>
+          <Box height="75px" overflow="hidden" radius={4} tone="default" width="75px">
             <SanityMonogram height={75} width={75} />
-          </MonogramContainer>
+          </Box>
         </Flex>
         <Grid gridTemplateColumns="repeat(2, minmax(0, 1fr))" gap={2}>
           <Flex justifyContent="flex-end" alignItems="center">
@@ -224,28 +205,31 @@ export function StudioInfoDialog(props: StudioInfoDialogProps) {
           <Tooltip
             placement="bottom"
             content={
-              <Card>
-                <Inline gap={1}>
-                  <Badge tone={versionBadgeTone}>
-                    {ensureVersionPrefix(currentVersion.version)}
-                  </Badge>
-                  <Badge>
-                    {currentVersionDeprecated
+              <Flex alignItems="center" flexWrap="wrap" gap={1}>
+                <Badge
+                  {...badgeToneProps(versionBadgeTone)}
+                  text={ensureVersionPrefix(currentVersion.version)}
+                />
+                <Badge
+                  text={
+                    currentVersionDeprecated
                       ? t('about-dialog.version-info.tooltip.deprecated')
                       : currentVersionType === 'development'
                         ? t('about-dialog.version-info.tooltip.development')
                         : currentVersionType === 'prerelease'
                           ? t('about-dialog.version-info.tooltip.prerelease')
-                          : t('about-dialog.version-info.tooltip.up-to-date')}
-                  </Badge>
-                </Inline>
-              </Card>
+                          : t('about-dialog.version-info.tooltip.up-to-date')
+                  }
+                />
+              </Flex>
             }
           >
             <Flex gap={2} alignItems="center" paddingRight={2}>
-              <TruncateBadge tone={versionBadgeTone}>
-                {currentVersion ? ensureVersionPrefix(currentVersion.version) : 'unknown'}
-              </TruncateBadge>
+              <Badge
+                {...badgeToneProps(versionBadgeTone)}
+                className={truncateBadge}
+                text={currentVersion ? ensureVersionPrefix(currentVersion.version) : 'unknown'}
+              />
               {githubUrl && (
                 <Button
                   as="a"
@@ -270,9 +254,10 @@ export function StudioInfoDialog(props: StudioInfoDialogProps) {
                 </Text>
               </Flex>
               <Flex justifyContent="flex-start" alignItems="center" gap={2}>
-                <Badge tone={autoUpdatingVersionDeprecated ? 'caution' : 'primary'}>
-                  {autoUpdatingVersion && ensureVersionPrefix(autoUpdatingVersion?.version)}
-                </Badge>
+                <Badge
+                  {...badgeToneProps(autoUpdatingVersionDeprecated ? 'caution' : 'primary')}
+                  text={autoUpdatingVersion && ensureVersionPrefix(autoUpdatingVersion?.version)}
+                />
                 <Button
                   onClick={reloadStudio}
                   mode="bleed"
@@ -302,11 +287,14 @@ export function StudioInfoDialog(props: StudioInfoDialogProps) {
                 </Text>
               </Flex>
               <Flex justifyContent="flex-start" alignItems="center" gap={2}>
-                <Badge tone="primary">
-                  {latestTaggedVersion
-                    ? ensureVersionPrefix(latestTaggedVersion.version)
-                    : 'unknown'}
-                </Badge>
+                <Badge
+                  {...badgeToneProps('primary')}
+                  text={
+                    latestTaggedVersion
+                      ? ensureVersionPrefix(latestTaggedVersion.version)
+                      : 'unknown'
+                  }
+                />
 
                 {
                   // this row only renders when a reload won't deliver the latest version, so
@@ -330,7 +318,7 @@ export function StudioInfoDialog(props: StudioInfoDialogProps) {
         </Grid>
         <Flex gap={2} paddingY={3} flexDirection="column">
           {isAutoUpdating ? (
-            <Card tone="transparent" padding={2} radius={3} marginX={2}>
+            <Box {...toneProps('transparent')} marginX={2} padding={2} radius={3}>
               <Flex alignItems="center" justifyContent="space-evenly" gap={2}>
                 <Text size={1} muted as="div" trim={true}>
                   {t('about-dialog.version-info.auto-updates.enabled')}
@@ -345,11 +333,11 @@ export function StudioInfoDialog(props: StudioInfoDialogProps) {
                   icon={CogIcon}
                 />
               </Flex>
-            </Card>
+            </Box>
           ) : isProd ? (
             // note: in dev we currently can't tell if auto updates is enabled or not,
             // so instead of showing misleading info, we just don't show anything
-            <Card tone="transparent" padding={2} radius={3} marginX={2}>
+            <Box {...toneProps('transparent')} marginX={2} padding={2} radius={3}>
               <Flex alignItems="center" justifyContent="space-evenly" gap={2}>
                 <Text size={1} muted as="div" trim={true}>
                   {t('about-dialog.version-info.auto-updates.disabled')}
@@ -364,7 +352,7 @@ export function StudioInfoDialog(props: StudioInfoDialogProps) {
                   iconRight={LaunchIcon}
                 />
               </Flex>
-            </Card>
+            </Box>
           ) : null}
           {deprecationWarning}
           {importMapWarning}

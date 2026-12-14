@@ -1,14 +1,25 @@
 /* oxlint-disable i18next/no-literal-string, @sanity/i18n/no-attribute-string-literals -- Diagnostics uses fixed English terminology so support and users see the same technical labels. */
 import {DownloadIcon} from '@sanity/icons/Download'
-import {Badge, type BadgeTone, Box, Card, Switch} from '@sanity/ui'
 import {type ReactNode, useState} from 'react'
-import {Heading, Text, Flex, Grid, type GapProps, type TextProps, VStack} from 'ui5'
+import {
+  Badge,
+  Box,
+  Heading,
+  Text,
+  Flex,
+  Grid,
+  type GapProps,
+  Switch,
+  type TextProps,
+  VStack,
+} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {type BadgeTone, badgeToneProps, toneProps} from '../../../../../ui-components/tones/tones'
 import {LISTENER_WARNING_THRESHOLD} from '../../../../network/listenerCountWarning'
 import {type StudioDiagnostics} from '../../../diagnostics/gatherStudioDiagnostics'
 import {type StyleSheetDiagnostic} from '../../../diagnostics/getStylesDiagnostics'
-import {codeValue} from './DiagnosticsReport.css'
+import {codeValue, detailValue} from './DiagnosticsReport.css'
 import {RequestPerformanceReport} from './RequestPerformanceReport'
 
 type DiagnosticStatus = StudioDiagnostics['network']['protocol']['status']
@@ -61,9 +72,9 @@ export function DiagnosticsReport({
 
   return (
     <VStack gap={5}>
-      <Card padding={3} radius={2} tone="transparent">
+      <Box {...toneProps('transparent')} padding={3} radius={2}>
         <Flex alignItems="stretch" flexDirection={['column', 'row']} gap={5}>
-          <Box flex={1}>
+          <Box flexBasis="0%" flexGrow={1} flexShrink={1}>
             <MetricGrid
               metrics={[
                 {
@@ -107,7 +118,7 @@ export function DiagnosticsReport({
             </VStack>
           </Flex>
         </Flex>
-      </Card>
+      </Box>
 
       <Grid
         gap={3}
@@ -202,15 +213,27 @@ export function DiagnosticsReport({
               'repeat(2, minmax(0, 1fr))',
             ]}
           >
-            <Card border data-testid="diagnostics-listen-connection" padding={4} radius={2}>
+            <Box
+              border
+              data-testid="diagnostics-listen-connection"
+              padding={4}
+              radius={2}
+              tone="default"
+            >
               <ListenReport result={network.listen.first} title="First connection" />
-            </Card>
-            <Card border data-testid="diagnostics-listen-connection" padding={4} radius={2}>
+            </Box>
+            <Box
+              border
+              data-testid="diagnostics-listen-connection"
+              padding={4}
+              radius={2}
+              tone="default"
+            >
               <ListenReport
                 result={network.listen.secondWhileFirstOpen}
                 title="Second connection while first is open"
               />
-            </Card>
+            </Box>
           </Grid>
         </VStack>
 
@@ -220,7 +243,7 @@ export function DiagnosticsReport({
           </Heading>
           <VStack gap={2}>
             {network.requests.map((request) => (
-              <Card border key={request.path} padding={3} radius={2}>
+              <Box border key={request.path} padding={3} radius={2} tone="default">
                 <Flex
                   alignItems={['flex-start', 'center']}
                   flexDirection={['column', 'row']}
@@ -244,7 +267,7 @@ export function DiagnosticsReport({
                     <StatusBadge status={request.status} />
                   </Flex>
                 </Flex>
-              </Card>
+              </Box>
             ))}
           </VStack>
         </VStack>
@@ -265,7 +288,7 @@ function ReportSection({
   title: string
 }) {
   return (
-    <Card border data-testid={testId} padding={4} radius={2}>
+    <Box border data-testid={testId} padding={4} radius={2} tone="default">
       <VStack gap={4}>
         <Flex position="relative">
           <Heading as="h2" size={1} trim>
@@ -279,7 +302,7 @@ function ReportSection({
         </Flex>
         <VStack gap={3}>{children}</VStack>
       </VStack>
-    </Card>
+    </Box>
   )
 }
 
@@ -300,12 +323,12 @@ function DetailRow({
 
   return (
     <Flex alignItems="flex-start" gap={3} justifyContent="space-between">
-      <Box flex={wideLabel ? 3 : 1}>
+      <Box flexBasis="0%" flexGrow={wideLabel ? 3 : 1} flexShrink={1}>
         <Text muted size={1} as="div" trim={true}>
           {label}
         </Text>
       </Box>
-      <Box flex={2} style={{minWidth: 0, textAlign: 'right'}}>
+      <Box className={detailValue} flexBasis="0%" flexGrow={2} flexShrink={1}>
         <Text
           size={1}
           truncate={truncate ? 1 : undefined}
@@ -344,9 +367,7 @@ function StyledComponentsReport({sheets}: {sheets: StyleSheetDiagnostic[]}) {
           multipleRuntimes ? (
             <Flex alignItems="center" gap={2} justifyContent="flex-end">
               {sheets.length}
-              <Badge fontSize={0} tone="caution">
-                Expected 1
-              </Badge>
+              <Badge {...badgeToneProps('caution')} density="compact" text="Expected 1" />
             </Flex>
           ) : (
             sheets.length
@@ -507,9 +528,11 @@ function Metric({align, label, value}: MetricProps & {align: TextProps['align']}
 
 function StatusBadge({status}: {status: DiagnosticStatus}) {
   return (
-    <Badge fontSize={0} tone={getStatusTone(status)}>
-      {DIAGNOSTIC_STATUS_LABELS[status]}
-    </Badge>
+    <Badge
+      {...badgeToneProps(getStatusTone(status))}
+      density="compact"
+      text={DIAGNOSTIC_STATUS_LABELS[status]}
+    />
   )
 }
 

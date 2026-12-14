@@ -1,15 +1,15 @@
-import {Card} from '@sanity/ui'
-import {Menu} from '@sanity/ui/menu'
 import noop from 'lodash-es/noop.js'
 import {type ObservablePromise} from 'react-rx'
 import {WorkspacesContext} from 'sanity/_singletons'
 import {SemVer} from 'semver'
+import {Box} from 'ui5'
 import {afterEach, beforeEach, describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {Menu} from '../../../../../../ui-components/menu/Menu'
 import {createWorkspaceSummaries} from '../../__tests__/workspaceSummaryFixtures'
 import {type ResourcesResponse} from '../helper-functions/types'
 import {ResourcesMenuItems} from '../ResourcesMenuItems'
@@ -73,7 +73,7 @@ function ResourcesMenuItemsHarness(props: {latestTaggedVersion?: SemVer}) {
   return (
     <TestWrapper schemaTypes={[]}>
       <WorkspacesContext.Provider value={WORKSPACES}>
-        <Card style={{maxWidth: 320}}>
+        <Box maxWidth="320px" tone="default">
           <Menu>
             <ResourcesMenuItems
               currentVersion={new SemVer('5.0.0')}
@@ -82,7 +82,7 @@ function ResourcesMenuItemsHarness(props: {latestTaggedVersion?: SemVer}) {
               resourcesPromise={RESOURCES_PROMISE}
             />
           </Menu>
-        </Card>
+        </Box>
       </WorkspacesContext.Provider>
     </TestWrapper>
   )
