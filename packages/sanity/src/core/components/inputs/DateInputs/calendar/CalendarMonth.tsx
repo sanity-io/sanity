@@ -1,10 +1,23 @@
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {isSameDay} from 'date-fns/isSameDay'
 import {isSameMonth} from 'date-fns/isSameMonth'
-import {Text, Grid, Box} from 'ui5'
 
 import {useCurrentLocale} from '../../../../i18n/hooks/useLocale'
 import {CalendarDay} from './CalendarDay'
 import {useWeeksOfMonth} from './utils'
+
+const styles = stylex.create({
+  grid: {
+    display: 'grid',
+    gap: primitives['--sanity-space-1'],
+    gridTemplateColumns: 'repeat(7, minmax(44px, 46px))',
+  },
+  weekday: {
+    paddingBlock: primitives['--sanity-space-2'],
+  },
+})
 
 interface CalendarMonthProps {
   date: Date
@@ -37,14 +50,14 @@ export function CalendarMonth(props: CalendarMonthProps) {
   }
 
   return (
-    <Box aria-hidden={props.hidden || false} data-ui="CalendarMonth">
-      <Grid gap={1} style={{gridTemplateColumns: 'repeat(7, minmax(44px, 46px))'}}>
+    <div aria-hidden={props.hidden || false} data-ui="CalendarMonth">
+      <div {...stylex.props(styles.grid)}>
         {weekDayNames.map((weekday) => (
-          <Box key={weekday} paddingY={2}>
-            <Text size={1} weight="medium" style={{textAlign: 'center'}} as="div" trim={true}>
+          <div key={weekday} {...stylex.props(styles.weekday)}>
+            <Text as="div" color="inherit" hasCapsize justify="center" type="label">
               {weekday}
             </Text>
-          </Box>
+          </div>
         ))}
 
         {useWeeksOfMonth(props.date).map((week, weekIdx) =>
@@ -68,7 +81,7 @@ export function CalendarMonth(props: CalendarMonthProps) {
             )
           }),
         )}
-      </Grid>
-    </Box>
+      </div>
+    </div>
   )
 }

@@ -1,9 +1,12 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
 import {TZDate} from '@date-fns/tz'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ChevronLeftIcon} from '@sanity/icons/ChevronLeft'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {EarthGlobeIcon} from '@sanity/icons/EarthGlobe'
-import {Select} from '@sanity/ui'
 import {format} from '@sanity/util/legacyDateFormat'
+import * as stylex from '@stylexjs/stylex'
 import {addDays} from 'date-fns/addDays'
 import {addMonths} from 'date-fns/addMonths'
 import {isValid} from 'date-fns/isValid'
@@ -25,12 +28,12 @@ import {
   useState,
   type RefAttributes,
 } from 'react'
-import {Text, Flex, Grid, Box, type PaddingProps} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {TooltipDelayGroupProvider} from '../../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import useDialogTimeZone from '../../../../hooks/useDialogTimeZone'
 import {type TimeZoneScope, useTimeZone} from '../../../../hooks/useTimeZone'
+import {StudioSelect} from '../../StudioSelect'
 import {TimeInput} from '../TimeInput'
 import {CalendarMonth} from './CalendarMonth'
 import {ARROW_KEYS, DEFAULT_TIME_PRESETS} from './constants'
@@ -54,7 +57,8 @@ export type CalendarProps = Omit<ComponentProps<'div'>, 'onSelect'> & {
   onSelect: (date: Date) => void
   labels: CalendarLabels
   monthPickerVariant?: (typeof MONTH_PICKER_VARIANT)[keyof typeof MONTH_PICKER_VARIANT]
-  padding?: PaddingProps['padding']
+  /** A theme space index. */
+  padding?: number
   showTimeZone?: boolean
   isPastDisabled?: boolean
   timeZoneScope: TimeZoneScope
@@ -75,6 +79,45 @@ const PRESERVE_FOCUS_ELEMENT = (
     tabIndex={-1}
   />
 )
+
+const styles = stylex.create({
+  carouselHeader: {
+    borderBottom: '1px solid var(--card-border-color)',
+    minHeight: 55,
+    position: 'sticky',
+    top: 0,
+  },
+  grow: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  grid: {
+    marginBlock: primitives['--sanity-space-2'],
+    overflow: 'hidden',
+  },
+  dayPresets: {
+    display: 'grid',
+    gap: primitives['--sanity-space-1'],
+    gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+  },
+  yearSelect: {
+    marginLeft: primitives['--sanity-space-2'],
+  },
+  timeSection: {
+    borderTop: '1px solid var(--card-border-color)',
+    padding: primitives['--sanity-space-2'],
+  },
+  timePresets: {
+    marginTop: 5,
+  },
+  boxPadding: (index: number) => ({padding: `var(--sanity-space-${index})`}),
+  timeInputGap: {
+    marginLeft: primitives['--sanity-space-2'],
+  },
+  yearInput: {
+    width: 48,
+  },
+})
 
 // This buttons use a specific styling, given they are intended to be aligned with the select elements.
 const CALENDAR_ICON_BUTTON_PROPS = {
@@ -270,27 +313,18 @@ export function Calendar(props: CalendarProps & RefAttributes<HTMLDivElement>) {
   const monthPicker = useMemo(() => {
     if (monthPickerVariant === 'carousel') {
       return (
-        <Flex
-          alignItems="center"
-          paddingLeft={4}
-          style={{
-            borderBottom: '1px solid var(--card-border-color)',
-            minHeight: `55px`,
-            position: 'sticky',
-            top: 0,
-          }}
-        >
-          <Flex alignItems="center" flexBasis="0%" flexGrow={1} justifyContent="space-between">
-            <Flex alignItems="center" flexBasis="0%" flexGrow={1}>
+        <HStack align="center" paddingInlineStart={5} xstyle={styles.carouselHeader}>
+          <HStack align="center" justify="between" xstyle={styles.grow}>
+            <HStack align="center" xstyle={styles.grow}>
               {/* oxlint-disable react/purity -- the header falls back to the current month when nothing is focused */}
-              <Text weight="medium" size={1} as="div" trim={true}>
+              <Text as="div" color="inherit" hasCapsize type="label">
                 {labels.monthNames[(focusedDate || new Date())?.getMonth()]}{' '}
                 {(focusedDate || new Date())?.getFullYear()}
               </Text>
               {/* oxlint-enable react/purity */}
-            </Flex>
+            </HStack>
 
-            <Flex paddingRight={3} gap={2}>
+            <HStack gap={2} paddingInlineEnd={3}>
               <TooltipDelayGroupProvider>
                 <Button
                   icon={ChevronLeftIcon}
@@ -307,22 +341,22 @@ export function Calendar(props: CalendarProps & RefAttributes<HTMLDivElement>) {
                   tooltipProps={{content: 'Next month'}}
                 />
               </TooltipDelayGroupProvider>
-            </Flex>
-          </Flex>
-        </Flex>
+            </HStack>
+          </HStack>
+        </HStack>
       )
     }
 
     return (
-      <Flex>
-        <Box flexBasis="0%" flexGrow={1}>
+      <HStack>
+        <div {...stylex.props(styles.grow)}>
           <CalendarMonthSelect
             onChange={handleFocusedMonthChange}
             monthNames={labels.monthNames}
             value={displayMonth}
           />
-        </Box>
-        <Box marginLeft={2}>
+        </div>
+        <div {...stylex.props(styles.yearSelect)}>
           <CalendarYearSelect
             moveFocusedDate={moveFocusedDate}
             labels={{
@@ -332,8 +366,8 @@ export function Calendar(props: CalendarProps & RefAttributes<HTMLDivElement>) {
             onChange={setFocusedDateYear}
             value={displayYear}
           />
-        </Box>
-      </Flex>
+        </div>
+      </HStack>
     )
   }, [
     focusedDate,
@@ -355,31 +389,26 @@ export function Calendar(props: CalendarProps & RefAttributes<HTMLDivElement>) {
   }, [onSelect])
 
   return (
-    <Box data-testid="calendar" data-ui="Calendar" {...restProps} ref={ref}>
+    <div data-testid="calendar" data-ui="Calendar" {...restProps} ref={ref}>
       {/* Select date */}
-      <Box padding={padding}>
+      <div {...stylex.props(styles.boxPadding(padding))}>
         {/* Day presets */}
         {features.dayPresets && (
-          <Grid
-            gridTemplateColumns="repeat(3, minmax(0, 1fr))"
-            data-ui="CalendaryDayPresets"
-            gap={1}
-          >
+          <div data-ui="CalendaryDayPresets" {...stylex.props(styles.dayPresets)}>
             <Button text={labels.goToYesterday} mode="bleed" onClick={handleYesterdayClick} />
             <Button text={labels.goToToday} mode="bleed" onClick={handleTodayClick} />
             <Button text={labels.goToTomorrow} mode="bleed" onClick={handleTomorrowClick} />
-          </Grid>
+          </div>
         )}
 
         {/* Select month and year */}
         {monthPicker}
 
         {/* Selected month (grid of days) */}
-        <Box
+        <div
+          {...stylex.props(styles.grid)}
           data-calendar-grid
           onKeyDown={handleKeyDown}
-          marginY={2}
-          overflow="hidden"
           tabIndex={0}
         >
           <CalendarMonth
@@ -391,15 +420,15 @@ export function Calendar(props: CalendarProps & RefAttributes<HTMLDivElement>) {
             isPastDisabled={isPastDisabled}
           />
           {PRESERVE_FOCUS_ELEMENT}
-        </Box>
-      </Box>
+        </div>
+      </div>
 
-      <Box padding={2} style={{borderTop: '1px solid var(--card-border-color)'}}>
-        <Flex alignItems="center" justifyContent="space-between">
+      <div {...stylex.props(styles.timeSection)}>
+        <HStack align="center" justify="between">
           {/* Select time */}
           {selectTime && (
             <>
-              <Flex alignItems="center">
+              <HStack align="center">
                 <TimeInput
                   aria-label={labels.selectTime}
                   value={timeValue}
@@ -412,10 +441,10 @@ export function Calendar(props: CalendarProps & RefAttributes<HTMLDivElement>) {
                    */
                   step={timeStep * 60}
                 />
-                <Box marginLeft={2}>
+                <div {...stylex.props(styles.timeInputGap)}>
                   <Button text={labels.setToCurrentTime} mode="bleed" onClick={handleNowClick} />
-                </Box>
-              </Flex>
+                </div>
+              </HStack>
 
               {showTimeZone && (
                 <Button
@@ -428,12 +457,7 @@ export function Calendar(props: CalendarProps & RefAttributes<HTMLDivElement>) {
               )}
 
               {features.timePresets && (
-                <Flex
-                  flexDirection="row"
-                  justifyContent="center"
-                  alignItems="center"
-                  style={{marginTop: 5}}
-                >
+                <HStack align="center" justify="center" xstyle={styles.timePresets}>
                   {DEFAULT_TIME_PRESETS.map(([hours, minutes]) => {
                     const text = formatTime(hours, minutes)
                     return (
@@ -447,14 +471,14 @@ export function Calendar(props: CalendarProps & RefAttributes<HTMLDivElement>) {
                       />
                     )
                   })}
-                </Flex>
+                </HStack>
               )}
             </>
           )}
           {showTimeZone && !onTimeZoneOpen && DialogTimeZone && <DialogTimeZone {...dialogProps} />}
-        </Flex>
-      </Box>
-    </Box>
+        </HStack>
+      </div>
+    </div>
   )
 }
 
@@ -483,18 +507,18 @@ function CalendarMonthSelect(props: {
   const {onChange, value, monthNames} = props
 
   return (
-    <Flex flexBasis="0%" flexGrow={1} gap={1}>
-      <Box flexBasis="0%" flexGrow={1}>
-        <Select fontSize={1} radius={2} value={value} onChange={onChange} padding={2}>
+    <HStack gap={1} xstyle={styles.grow}>
+      <div {...stylex.props(styles.grow)}>
+        <StudioSelect fontSize={1} radius={2} value={value} onChange={onChange} padding={2}>
           {monthNames.map((monthName, i) => (
             // oxlint-disable-next-line no-array-index-key
             <option key={i} value={i}>
               {monthName}
             </option>
           ))}
-        </Select>
-      </Box>
-    </Flex>
+        </StudioSelect>
+      </div>
+    </HStack>
   )
 }
 
@@ -511,7 +535,7 @@ function CalendarYearSelect(props: {
   const handleNextYearClick = useCallback(() => moveFocusedDate(12), [moveFocusedDate])
 
   return (
-    <Flex gap={1}>
+    <HStack gap={1}>
       <Button
         aria-label={labels.goToPreviousYear}
         onClick={handlePrevYearClick}
@@ -520,7 +544,7 @@ function CalendarYearSelect(props: {
         tooltipProps={{content: 'Previous year'}}
         {...CALENDAR_ICON_BUTTON_PROPS}
       />
-      <YearInput value={value} onChange={onChange} radius={0} style={{width: 48}} />
+      <YearInput value={value} onChange={onChange} radius={0} {...stylex.props(styles.yearInput)} />
       <Button
         aria-label={labels.goToNextYear}
         onClick={handleNextYearClick}
@@ -529,6 +553,6 @@ function CalendarYearSelect(props: {
         tooltipProps={{content: 'Next year'}}
         {...CALENDAR_ICON_BUTTON_PROPS}
       />
-    </Flex>
+    </HStack>
   )
 }

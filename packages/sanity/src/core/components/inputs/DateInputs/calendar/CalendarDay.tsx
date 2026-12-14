@@ -1,7 +1,15 @@
-import {Card} from '@sanity/ui'
+import {Text} from '@astryxdesign/core/Text'
+import * as stylex from '@stylexjs/stylex'
 import {isPast} from 'date-fns/isPast'
 import {useCallback} from 'react'
-import {Text} from 'ui5'
+
+import {StudioCard} from '../../../../astryx'
+
+const styles = stylex.create({
+  muted: {
+    color: 'var(--card-muted-fg-color)',
+  },
+})
 
 interface CalendarDayProps {
   date: Date
@@ -22,11 +30,11 @@ export function CalendarDay(props: CalendarDayProps) {
 
   return (
     <div aria-selected={selected} data-ui="CalendarDay">
-      <Card
+      <StudioCard
         aria-label={date.toDateString()}
         aria-pressed={selected}
         as="button"
-        __unstable_focusRing
+        focusRing
         data-weekday
         data-focused={focused ? 'true' : ''}
         role="button"
@@ -40,19 +48,17 @@ export function CalendarDay(props: CalendarDayProps) {
         data-testid={`calendar-day-${date.toDateString().replaceAll(' ', '-')}`}
       >
         <Text
-          muted={!selected && !isCurrentMonth}
-          size={1}
-          style={{
-            textAlign: 'center',
-            color: `var(--card${!selected && !isCurrentMonth ? '-muted' : ''}-fg-color)`,
-          }}
-          weight={isCurrentMonth ? 'medium' : 'regular'}
           as="div"
-          trim={true}
+          color="inherit"
+          hasCapsize
+          justify="center"
+          type="supporting"
+          weight={isCurrentMonth ? 'medium' : 'normal'}
+          xstyle={!selected && !isCurrentMonth ? styles.muted : undefined}
         >
           {date.getDate()}
         </Text>
-      </Card>
+      </StudioCard>
     </div>
   )
 }

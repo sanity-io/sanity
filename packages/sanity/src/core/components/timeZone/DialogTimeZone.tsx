@@ -1,10 +1,20 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Link} from '@astryxdesign/core/Link'
+import {Text} from '@astryxdesign/core/Text'
+import {
+  type BaseTypeaheadHandle,
+  type SearchableItem,
+  type SearchSource,
+  Typeahead,
+} from '@astryxdesign/core/Typeahead'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {SearchIcon} from '@sanity/icons/Search'
-import {Card, Inline, type Theme} from '@sanity/ui'
-import {Autocomplete} from '@sanity/ui/autocomplete'
-import {useCallback, useMemo, useState} from 'react'
-import {css, styled} from 'styled-components'
-import {Text, Flex, VStack, Link} from 'ui5'
+import {SelectIcon} from '@sanity/icons/Select'
+import * as stylex from '@stylexjs/stylex'
+import {useCallback, useMemo, useRef, useState} from 'react'
 
+import {Button} from '../../../ui-components/button/Button'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {type TimeZoneScope, type TimeZoneScopeType, useTimeZone} from '../../hooks/useTimeZone'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
@@ -15,30 +25,49 @@ export interface DialogTimeZoneProps {
   timeZoneScope: TimeZoneScope
 }
 
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const TimeZoneCitySpan = styled.span(({theme}: {theme: Theme}) => {
-  return css`
-    color: ${theme.sanity.color.base.fg /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-    font-weight: 500;
-    margin-left: 1em;
-  `
+const styles = stylex.create({
+  content: {
+    padding: primitives['--sanity-space-4'],
+  },
+  grow: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  option: {
+    display: 'block',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
+    width: '100%',
+  },
+  city: {
+    color: 'var(--card-fg-color)',
+    fontWeight: 500,
+    marginLeft: '1em',
+  },
+  offset: {
+    color: 'var(--card-muted-fg-color)',
+    fontWeight: 500,
+  },
+  alternativeName: {
+    color: 'var(--card-muted-fg-color)',
+    float: 'right',
+  },
+  link: {
+    cursor: 'pointer',
+  },
 })
 
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const TimeZoneOffsetSpan = styled.span(({theme}: {theme: Theme}) => {
-  return css`
-    color: ${theme.sanity.color.muted.default.enabled.fg /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-    font-weight: 500;
-  `
-})
+type TimeZoneItem = SearchableItem<NormalizedTimeZone>
 
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const TimeZoneAlternativeNameSpan = styled.span(({theme}: {theme: Theme}) => {
-  return css`
-    color: ${theme.sanity.color.input.default.readOnly.fg /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-    float: right;
-  `
-})
+function toItem(timeZone: NormalizedTimeZone): TimeZoneItem {
+  return {
+    id: timeZone.value,
+    label: `${timeZone.alternativeName} (${timeZone.namePretty})`,
+    auxiliaryData: timeZone,
+  }
+}
 
 const DialogTimeZone = (props: DialogTimeZoneProps) => {
   const {onClose, timeZoneScope} = props
@@ -57,27 +86,31 @@ const DialogTimeZone = (props: DialogTimeZoneProps) => {
     [t],
   )
 
+  const handleRef = useRef<BaseTypeaheadHandle | null>(null)
+
+  const searchSource = useMemo<SearchSource<TimeZoneItem>>(
+    () => ({
+      bootstrap: () => allTimeZones.map(toItem),
+      search: (query) =>
+        allTimeZones
+          .filter((option) => {
+            if (query === '') return true
+            const searchText = `${option.city} (GMT${option.offset}) ${option.alternativeName}`
+            return searchText.toLowerCase().includes(query.toLowerCase())
+          })
+          .map(toItem),
+    }),
+    [allTimeZones],
+  )
+
   const handleTimeZoneChange = useCallback(
-    (value: string) => {
-      if (!value) {
-        setSelectedTz(undefined)
-        return
-      }
-      setShowAllOptions(false)
-      setSelectedTz(getTimeZone(value))
+    (item: TimeZoneItem | null) => {
+      setSelectedTz(item ? getTimeZone(item.id) : undefined)
     },
     [getTimeZone],
   )
 
-  const handleQueryChange = useCallback((newQuery: string | null) => {
-    if (newQuery) {
-      setShowAllOptions(false)
-    }
-  }, [])
-
-  const handleAutocompleteOpenButtonClick = useCallback(() => {
-    setShowAllOptions(true)
-  }, [])
+  const handleOpenButtonClick = useCallback(() => handleRef.current?.open(), [])
 
   const handleTimeZoneSelectLocal = useCallback(
     () => setSelectedTz(getLocalTimeZone()),
@@ -96,37 +129,24 @@ const DialogTimeZone = (props: DialogTimeZoneProps) => {
     return selectedTz?.name === getLocalTimeZone().name
   }, [getLocalTimeZone, selectedTz?.name])
 
-  const renderOption = useCallback((option: NormalizedTimeZone) => {
-    return (
-      <Card as="button" padding={3}>
-        <Text size={1} truncate={1} as="div" trim={true}>
-          <TimeZoneCitySpan>{option.city}</TimeZoneCitySpan>
-          <TimeZoneOffsetSpan>
-            {' '}
-            ({'GMT'}
-            {option.offset})
-          </TimeZoneOffsetSpan>
+  const selectedItem = useMemo(() => (selectedTz ? toItem(selectedTz) : null), [selectedTz])
 
-          <TimeZoneAlternativeNameSpan>{option.alternativeName}</TimeZoneAlternativeNameSpan>
-        </Text>
-      </Card>
+  const renderOption = useCallback((item: TimeZoneItem) => {
+    const option = item.auxiliaryData
+    if (!option) return null
+    return (
+      <span {...stylex.props(styles.option)}>
+        <span {...stylex.props(styles.city)}>{option.city}</span>
+        <span {...stylex.props(styles.offset)}>
+          {' '}
+          ({'GMT'}
+          {option.offset})
+        </span>
+
+        <span {...stylex.props(styles.alternativeName)}>{option.alternativeName}</span>
+      </span>
     )
   }, [])
-  const renderValue = useCallback((_value: string, option?: NormalizedTimeZone) => {
-    if (!option) return ''
-    return `${option.alternativeName} (${option.namePretty})`
-  }, [])
-
-  const filterOption = useCallback(
-    (filterQuery: string, option: NormalizedTimeZone) => {
-      // Always show all options if dropdown button was clicked
-      // Otherwise use standard filtering
-      if (showAllOptions || filterQuery === '') return true
-      const searchText = `${option.city} (GMT${option.offset}) ${option.alternativeName}`
-      return searchText.toLowerCase().includes(filterQuery.toLowerCase())
-    },
-    [showAllOptions],
-  )
 
   return (
     <Dialog
@@ -143,63 +163,59 @@ const DialogTimeZone = (props: DialogTimeZoneProps) => {
       onClose={onClose}
       width={1}
     >
-      <Flex padding={4} gap={5} flexDirection="column">
-        <Text size={1} as="div" trim={true}>
+      <VStack gap={8} xstyle={styles.content}>
+        <Text as="div" color="inherit" hasCapsize type="supporting">
           {timeZoneScopeTypeToLabel[timeZoneScope.type]}
         </Text>
         <VStack gap={3}>
-          <Flex alignItems="center" justifyContent="space-between">
-            <Inline gap={2}>
-              <Text size={1} weight="semibold" as="div" trim={true}>
+          <HStack align="center" justify="between">
+            <HStack gap={2} wrap="wrap">
+              <Text as="div" color="inherit" hasCapsize type="supporting" weight="semibold">
                 {t('time-zone.time-zone')}
               </Text>
               {isLocalTzSelected && (
-                <Text muted size={1} as="div" trim={true}>
+                <Text as="div" color="secondary" hasCapsize type="supporting">
                   {t('time-zone.local-time')}
                 </Text>
               )}
-            </Inline>
+            </HStack>
             {!isLocalTzSelected && (
-              <Text size={1} weight="medium" as="div" trim={true}>
-                <Link
-                  onClick={handleTimeZoneSelectLocal}
-                  style={{cursor: 'pointer', color: 'var(--card-link-color)'}}
-                  underlined={false}
-                >
-                  {t('time-zone.action.select-local-time-zone')}
-                </Link>
-              </Text>
+              <Link
+                color="accent"
+                onClick={handleTimeZoneSelectLocal}
+                type="supporting"
+                weight="medium"
+                xstyle={styles.link}
+              >
+                {t('time-zone.action.select-local-time-zone')}
+              </Link>
             )}
-          </Flex>
+          </HStack>
 
-          <Autocomplete
-            fontSize={2}
-            icon={SearchIcon}
-            id="timezone"
-            onChange={handleTimeZoneChange}
-            onQueryChange={handleQueryChange}
-            openButton={{onClick: handleAutocompleteOpenButtonClick}}
-            options={allTimeZones}
-            padding={4}
-            filterOption={filterOption}
-            placeholder={t('time-zone.action.search-for-timezone-placeholder')}
-            popover={{
-              // Dialog is portaled to the document root, so its Autocomplete
-              // popover should be bounded by document.body rather than any
-              // panel-scoped scroll container. Set both boundaries to match the
-              // pre-v4 `boundaryElement` behavior.
-              floatingBoundary: document.body,
-              referenceBoundary: document.body,
-              constrainSize: true,
-              placement: 'bottom-start',
-            }}
-            renderOption={renderOption}
-            renderValue={renderValue}
-            tabIndex={-1}
-            value={selectedTz?.value}
-          />
+          <HStack align="end" gap={1}>
+            <div {...stylex.props(styles.grow)}>
+              <Typeahead
+                handleRef={handleRef}
+                id="timezone"
+                isLabelHidden
+                label={t('time-zone.time-zone')}
+                onChange={handleTimeZoneChange}
+                placeholder={t('time-zone.action.search-for-timezone-placeholder')}
+                renderItem={renderOption}
+                searchSource={searchSource}
+                startIcon={SearchIcon}
+                value={selectedItem}
+              />
+            </div>
+            <Button
+              icon={SelectIcon}
+              mode="bleed"
+              onClick={handleOpenButtonClick}
+              tooltipProps={{content: 'Open'}}
+            />
+          </HStack>
         </VStack>
-      </Flex>
+      </VStack>
     </Dialog>
   )
 }
