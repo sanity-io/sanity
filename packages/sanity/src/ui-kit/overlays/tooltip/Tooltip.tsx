@@ -32,6 +32,7 @@ import {arrowStyle, PopupArrowGraphic} from '../PopupArrow'
 import {useOverlayVisibility} from '../useOverlayVisibility'
 import {useReferenceChild} from '../useReference'
 import {positioner as positionerClass, popup as popupClass} from './Tooltip.css'
+import {useKeyboardFocusOnly} from './useKeyboardFocusOnly'
 
 /**
  * The delay before a tooltip opens or closes, in milliseconds: one number for both, or one for
@@ -123,6 +124,7 @@ export function Tooltip(
   const portalTheme = usePortalTheme('inherit', scheme)
   const [open, setOpen] = useState(false)
   const visibility = useOverlayVisibility(open)
+  const handleFocus = useKeyboardFocusOnly()
 
   if (!child) return <></>
 
@@ -148,6 +150,7 @@ export function Tooltip(
       <TooltipPrimitive.Trigger
         closeDelay={inGroup ? undefined : closeDelay}
         delay={inGroup ? undefined : openDelay}
+        onFocus={handleFocus}
         render={child}
       />
       {disabled || (portal === false && !container) ? null : (
