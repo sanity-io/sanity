@@ -1,9 +1,8 @@
 import {studioPath} from '@sanity/client/csm'
-import {Card} from '@sanity/ui'
 import {type ErrorInfo, Suspense, useCallback, useEffect, useMemo, useState} from 'react'
 import {type Path} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Code, VStack, Eyebrow} from 'ui5'
+import {Box, Code, Eyebrow, VStack} from 'ui5'
 
 import {LoadingBlock} from '../../core/components/loadingBlock/LoadingBlock'
 import {decodeJsonParams} from '../../router/utils/jsonParamsEncoding'
@@ -88,10 +87,16 @@ export function DocumentPane(props: {
 
   if (errorParams) {
     return (
-      <ErrorCard flex={1} message={t('document-pane.error.text')} onRetry={handleRetry}>
+      <ErrorCard
+        flexBasis="0%"
+        flexGrow={1}
+        flexShrink={1}
+        message={t('document-pane.error.text')}
+        onRetry={handleRetry}
+      >
         {devMode && (
           // show runtime error message in dev mode
-          <Card overflow="auto" padding={3} radius={2} tone="critical">
+          <Box overflow="auto" padding={3} radius={2} tone="critical">
             <VStack gap={3}>
               <Eyebrow muted size={0} tone="critical" as="div" trim>
                 {t('presentation-error.label')}
@@ -100,7 +105,7 @@ export function DocumentPane(props: {
                 {errorParams.error.message}
               </Code>
             </VStack>
-          </Card>
+          </Box>
         )}
       </ErrorCard>
     )

@@ -1,5 +1,5 @@
 import {type PayloadOf, type ReplyOf, type ValueOf} from '@sanity/sdk/dashboard'
-import {act, renderHook, screen, waitFor} from '@testing-library/react'
+import {act, renderHook, screen, waitFor, within} from '@testing-library/react'
 import {type ComponentType, type ReactNode} from 'react'
 import {beforeAll, expect, it} from 'vitest'
 
@@ -106,7 +106,9 @@ it.each([
 
   act(() => result.current.openCanvas('doc/canvas-1'))
 
-  expect(await screen.findByText('Failed to open Canvas')).toBeInTheDocument()
+  // ui5's Toaster repeats the toast text in a live region, so scope the query to the toaster itself
+  const toaster = await screen.findByRole('region', {name: 'Notifications'})
+  expect(await within(toaster).findByText('Failed to open Canvas')).toBeInTheDocument()
 })
 
 it.each([

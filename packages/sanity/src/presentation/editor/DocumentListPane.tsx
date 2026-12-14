@@ -1,8 +1,6 @@
-import {Card} from '@sanity/ui'
 import {type ErrorInfo, useCallback, useEffect, useMemo, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {styled} from 'styled-components'
-import {Code, Flex, VStack, Eyebrow} from 'ui5'
+import {Box, Code, Eyebrow, Flex, VStack} from 'ui5'
 
 import {getPublishedId} from '../../core/util/draftUtils'
 import {PaneLayout} from '../../structure/components/pane/PaneLayout'
@@ -21,21 +19,8 @@ import {
   type StructureDocumentPaneParams,
 } from '../types'
 import {usePresentationTool} from '../usePresentationTool'
-
-const RootLayout = styled(PaneLayout)`
-  height: 100%;
-`
-
-const Root = styled(Flex)`
-  & > div {
-    min-width: none !important;
-    max-width: none !important;
-  }
-`
-
-const WrappedCode = styled(Code)`
-  white-space: pre-wrap;
-`
+import {rootLayout, root} from './DocumentListPane.css'
+import {wrappedCode} from './DocumentPane.css'
 
 /**
  * Visual page order seeds the list; `refs` then appends any documents visual
@@ -157,19 +142,25 @@ export function DocumentListPane(props: {
 
   if (errorParams) {
     return (
-      <ErrorCard flex={1} message={t('document-list-pane.error.text')} onRetry={handleRetry}>
+      <ErrorCard
+        flexBasis="0%"
+        flexGrow={1}
+        flexShrink={1}
+        message={t('document-list-pane.error.text')}
+        onRetry={handleRetry}
+      >
         {devMode && (
           // show runtime error message in dev mode
-          <Card overflow="auto" padding={3} radius={2} tone="critical">
+          <Box overflow="auto" padding={3} radius={2} tone="critical">
             <VStack gap={3}>
               <Eyebrow muted size={0} tone="critical" as="div" trim>
                 {t('presentation-error.label')}
               </Eyebrow>
-              <WrappedCode size={1} trim>
+              <Code className={wrappedCode} size={1} trim>
                 {errorParams.error.message}
-              </WrappedCode>
+              </Code>
             </VStack>
-          </Card>
+          </Box>
         )}
       </ErrorCard>
     )
@@ -177,7 +168,7 @@ export function DocumentListPane(props: {
 
   return (
     <ErrorBoundary onCatch={setErrorParams}>
-      <RootLayout>
+      <PaneLayout className={rootLayout}>
         <StructureToolProvider>
           <PresentationPaneRouterProvider
             onEditReference={onEditReference}
@@ -186,7 +177,7 @@ export function DocumentListPane(props: {
             searchParams={searchParams}
             refs={refs}
           >
-            <Root flexDirection="column" flexBasis="0%" flexGrow={1}>
+            <Flex className={root} flexDirection="column" flexBasis="0%" flexGrow={1}>
               <StructureDocumentListPane
                 index={0}
                 itemId="$root"
@@ -194,10 +185,10 @@ export function DocumentListPane(props: {
                 // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals
                 paneKey="$root"
               />
-            </Root>
+            </Flex>
           </PresentationPaneRouterProvider>
         </StructureToolProvider>
-      </RootLayout>
+      </PaneLayout>
     </ErrorBoundary>
   )
 }

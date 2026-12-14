@@ -1,7 +1,6 @@
 import {type Role} from '@sanity/types'
-import {Card, Stack} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
-import {Text} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
 import {LocaleProvider} from '../../../core/i18n/components/LocaleProvider'
@@ -24,26 +23,26 @@ export function MissingPreviewAccessCardStory() {
   return (
     <TestWrapper i18nBundles={[presentationUsEnglishLocaleBundle]} schemaTypes={[]}>
       <LocaleProvider>
-        <Card padding={4}>
-          <Stack gap={5}>
-            <Stack gap={2}>
+        <Box tone="default" padding={4}>
+          <VStack gap={5}>
+            <VStack gap={2}>
               <Text muted size={1} weight="medium" as="div" trim={true}>
                 named roles
               </Text>
               <div style={FRAME_STYLE}>
                 <MissingPreviewAccessCard onContinueAnyway={noop} roles={[VIEWER, CUSTOM_ROLE]} />
               </div>
-            </Stack>
-            <Stack gap={2}>
+            </VStack>
+            <VStack gap={2}>
               <Text muted size={1} weight="medium" as="div" trim={true}>
                 no roles
               </Text>
               <div style={FRAME_STYLE}>
                 <MissingPreviewAccessCard onContinueAnyway={noop} roles={undefined} />
               </div>
-            </Stack>
-          </Stack>
-        </Card>
+            </VStack>
+          </VStack>
+        </Box>
       </LocaleProvider>
     </TestWrapper>
   )

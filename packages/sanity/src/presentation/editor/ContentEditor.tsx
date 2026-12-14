@@ -1,5 +1,4 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
 import {useMemo} from 'react'
 import {Translate, useTranslation} from 'sanity/i18n'
 import {StateLink} from 'sanity/router'
@@ -78,11 +77,11 @@ export function ContentEditor(props: {
         })}
         schemaType={schemaType}
         status={
-          <Card padding={1} radius={2} shadow={1}>
+          <Box tone="default" padding={1} radius={2} shadow={1}>
             <Text muted size={0} weight="medium" as="div" trim={true}>
               {t('main-document.label')}
             </Text>
-          </Card>
+          </Box>
         }
       />
     )
@@ -96,7 +95,6 @@ export function ContentEditor(props: {
       data-as="a"
       data-testid="presentation-main-document-link"
       radius={2}
-      sizing="border"
       tone="inherit"
     >
       {preview}
@@ -110,7 +108,7 @@ export function ContentEditor(props: {
 
     return (
       <Flex flexDirection="column" flexBasis="0%" flexGrow={1} height="100%">
-        <Card padding={3} borderBottom>
+        <Box tone="default" padding={3} borderBottom>
           <DocumentBreadcrumb
             documentId={documentId}
             documentType={documentType}
@@ -120,7 +118,7 @@ export function ContentEditor(props: {
                 : undefined
             }
           />
-        </Card>
+        </Box>
         <Flex flexDirection="column" flexBasis="0%" flexGrow={1} minHeight="0">
           <DocumentPanel
             documentId={documentId}
@@ -139,11 +137,11 @@ export function ContentEditor(props: {
   return (
     <Flex flexDirection="column" flexBasis="0%" flexGrow={1} height="100%">
       {mainDocumentState && (
-        <Card padding={3} tone={mainDocumentState.document ? 'inherit' : 'caution'}>
+        <Box padding={3} tone={mainDocumentState.document ? undefined : 'caution'}>
           {mainDocumentState.document ? (
             mainDocumentLink
           ) : (
-            <Card padding={2} radius={2} tone="inherit">
+            <Box padding={2} radius={2}>
               <Flex gap={3}>
                 <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
                   <Icon
@@ -169,9 +167,9 @@ export function ContentEditor(props: {
                   </Text>
                 </Box>
               </Flex>
-            </Card>
+            </Box>
           )}
-        </Card>
+        </Box>
       )}
 
       <DocumentListPane

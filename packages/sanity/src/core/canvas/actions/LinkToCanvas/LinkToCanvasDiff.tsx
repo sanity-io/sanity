@@ -2,10 +2,7 @@ import {ArrowRightIcon} from '@sanity/icons/ArrowRight'
 import {ComposeSparklesIcon} from '@sanity/icons/ComposeSparkles'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {type SanityDocument} from '@sanity/types'
-import {type BadgeTone, Card} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
 import {motion} from 'motion/react'
-import {css, styled} from 'styled-components'
 import {Text, VStack, Box, Flex, Icon} from 'ui5'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -13,13 +10,7 @@ import {ReleaseAvatarIcon} from '../../../releases/components/ReleaseAvatar'
 import {getDocumentVariantType} from '../../../util/getDocumentVariantType'
 import {canvasLocaleNamespace} from '../../i18n'
 import {DocumentDiff} from './DocumentDiff/DocumentDiff'
-
-const ChipCard = styled(Card)<{tone: BadgeTone}>((props) => {
-  const {color} = getTheme_v2(props.theme)
-  return css`
-    --card-fg-color: ${color.button.ghost[props.tone].enabled.fg};
-  `
-})
+import {chipTone} from './LinkToCanvasDiff.css'
 
 const VersionChip = ({id, showSparkles}: {id: string; showSparkles?: boolean}) => {
   const documentVariantType = getDocumentVariantType(id)
@@ -27,8 +18,8 @@ const VersionChip = ({id, showSparkles}: {id: string; showSparkles?: boolean}) =
   const badgeTone = documentVariantType === 'published' ? 'positive' : 'caution'
 
   return (
-    <ChipCard tone={badgeTone} padding={2} paddingRight={3} radius={'full'}>
-      <Flex gap={2} alignItems="center">
+    <Box tone="default" padding={2} paddingRight={3} radius="full">
+      <Flex className={chipTone[badgeTone]} gap={2} alignItems="center">
         {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
         <ReleaseAvatarIcon tone={documentVariantType === 'published' ? 'positive' : 'caution'} />
         <Text size={1} weight="medium" as="div" trim={true} tone={badgeTone}>
@@ -43,7 +34,7 @@ const VersionChip = ({id, showSparkles}: {id: string; showSparkles?: boolean}) =
           />
         )}
       </Flex>
-    </ChipCard>
+    </Box>
   )
 }
 
@@ -63,7 +54,7 @@ export function LinkToCanvasDiff({
       exit={{opacity: 0}}
       transition={{duration: 0.3}}
     >
-      <Card tone="critical" padding={2} radius={3}>
+      <Box tone="critical" padding={2} radius={3}>
         <Flex gap={2} alignItems="flex-start">
           <Box padding={1}>
             <Icon
@@ -86,8 +77,8 @@ export function LinkToCanvasDiff({
             </Box>
           </VStack>
         </Flex>
-      </Card>
-      <Card radius={3} border marginTop={3}>
+      </Box>
+      <Box radius={3} border marginTop={3}>
         <Box padding={3}>
           <Flex gap={2} alignItems="center">
             <VersionChip id={originalDocument?._id || ''} />
@@ -95,13 +86,13 @@ export function LinkToCanvasDiff({
             <VersionChip id={mappedDocument?._id || ''} showSparkles />
           </Flex>
         </Box>
-        <Card borderBottom />
+        <Box borderBottom />
         {originalDocument && mappedDocument && (
           <Box padding={3}>
             <DocumentDiff baseDocument={originalDocument} document={mappedDocument} />
           </Box>
         )}
-      </Card>
+      </Box>
     </motion.div>
   )
 }

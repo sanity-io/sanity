@@ -1,8 +1,7 @@
 import {EnvelopeIcon} from '@sanity/icons/Envelope'
 import {MobileDeviceIcon} from '@sanity/icons/MobileDevice'
 import {isObjectSchemaType} from '@sanity/types'
-import {Card, Stack} from '@sanity/ui'
-import {Text} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
 import {useSchema} from '../../../core/hooks/useSchema'
@@ -53,9 +52,9 @@ function Banners() {
   if (!isObjectSchemaType(schemaType)) return null
 
   return (
-    <Stack gap={5}>
+    <VStack gap={5}>
       {STATES.map(({label, state, showPresentationTitle}) => (
-        <Stack key={label} gap={2}>
+        <VStack key={label} gap={2}>
           <Text muted size={1} weight="medium" as="div" trim={true}>
             {label}
           </Text>
@@ -67,9 +66,9 @@ function Banners() {
             showPresentationTitle={showPresentationTitle ?? false}
             version={undefined}
           />
-        </Stack>
+        </VStack>
       ))}
-    </Stack>
+    </VStack>
   )
 }
 
@@ -86,9 +85,9 @@ export function LocationsBannerStory() {
       i18nBundles={[presentationUsEnglishLocaleBundle]}
       schemaTypes={[{name: 'page', type: 'document', fields: [{name: 'title', type: 'string'}]}]}
     >
-      <Card padding={4} style={{maxWidth: 560}}>
+      <Box tone="default" padding={4} style={{maxWidth: 560}}>
         <Banners />
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

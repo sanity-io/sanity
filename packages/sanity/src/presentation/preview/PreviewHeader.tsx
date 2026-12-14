@@ -3,20 +3,23 @@ import {MobileDeviceIcon} from '@sanity/icons/MobileDevice'
 import {PanelLeftIcon} from '@sanity/icons/PanelLeft'
 import {PanelRightIcon} from '@sanity/icons/PanelRight'
 import {RefreshIcon} from '@sanity/icons/Refresh'
-import {Card, Hotkeys, Switch} from '@sanity/ui'
 import {useSelector} from '@xstate/react'
+import {clsx} from 'clsx'
 import {type RefObject, useCallback, useMemo, ViewTransition} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box} from 'ui5'
+import {Box, Flex, Switch, Text} from 'ui5'
 
+import {Hotkeys} from '../../core/components/Hotkeys'
 import {studioViewTransitionClass} from '../../core/viewTransitions/transitionTypes'
 import {Button} from '../../ui-components/button/Button'
+import {toneProps} from '../../ui-components/tones/tones'
 import {Tooltip} from '../../ui-components/tooltip/Tooltip'
 import {presentationLocaleNamespace} from '../i18n'
 import {type HeaderOptions} from '../types'
 import {IFRAME_VIEWPORT_TRANSITION} from './IFrame'
 import {OpenPreviewButton} from './OpenPreviewButton'
 import {type PreviewProps} from './Preview'
+import {overlayToggle} from './PreviewHeader.css'
 import {PreviewLocationInput} from './PreviewLocationInput'
 import {resolvePreviewLocationRoute} from './resolvePreviewLocationRoute'
 import {SharePreviewMenu} from './SharePreviewMenu'
@@ -149,22 +152,17 @@ const PreviewHeaderDefault = (props: Omit<PreviewHeaderProps, 'renderDefault'>) 
         placement="bottom"
         portal
       >
-        <Card
+        <Box
           as="label"
-          flex="none"
+          flexGrow={0}
+          flexShrink={0}
           padding={3}
           marginX={1}
-          style={{
-            lineHeight: 0,
-            borderRadius: 999,
-            userSelect: 'none',
-          }}
-          tone={overlaysEnabled ? 'transparent' : undefined}
+          className={clsx(overlayToggle, overlaysEnabled && toneProps('transparent').className)}
         >
           <Flex alignItems="center" gap={3}>
             <div style={{margin: -4}}>
               <Switch
-                indeterminate={!isLoaded}
                 checked={overlaysEnabled}
                 onChange={toggleOverlay}
                 disabled={isLoading || overlaysConnection !== 'connected'}
@@ -176,7 +174,7 @@ const PreviewHeaderDefault = (props: Omit<PreviewHeaderProps, 'renderDefault'>) 
               </Text>
             </Box>
           </Flex>
-        </Card>
+        </Box>
       </Tooltip>
 
       <Box flexBasis="0%" flexGrow={1}>
@@ -311,10 +309,10 @@ export function PreviewHeader(
   )
 
   return (
-    <Card flex="none" padding={2} borderBottom style={{position: 'relative'}}>
+    <Box tone="default" flexShrink={0} padding={2} borderBottom position="relative">
       <Flex alignItems="center" style={{minHeight: 0}}>
         {header}
       </Flex>
-    </Card>
+    </Box>
   )
 }

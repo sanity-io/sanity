@@ -1,5 +1,4 @@
 import {type SanityDocument} from '@sanity/client'
-import {Card} from '@sanity/ui'
 import {AnimatePresence, motion} from 'motion/react'
 import {useId} from 'react'
 import {Text, VStack, Box} from 'ui5'
@@ -86,11 +85,11 @@ export const UnlinkFromCanvasDialog = ({
               initial={{opacity: 0, scale: 0.9}}
               animate={{opacity: 1, scale: 1}}
             >
-              <Card tone="critical" padding={2} radius={3}>
+              <Box tone="critical" padding={2} radius={3}>
                 <Text size={1} weight="medium" as="div" trim={true} tone="critical">
                   {error || t('dialog.unlink-from-canvas.error')}
                 </Text>
-              </Card>
+              </Box>
             </motion.div>
           )}
         </AnimatePresence>

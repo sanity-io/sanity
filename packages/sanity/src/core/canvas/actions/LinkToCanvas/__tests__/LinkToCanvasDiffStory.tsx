@@ -1,6 +1,5 @@
 import {type SanityDocument} from '@sanity/types'
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {LinkToCanvasDiff} from '../LinkToCanvasDiff'
@@ -22,14 +21,14 @@ const DRAFT: SanityDocument = {
 export function LinkToCanvasDiffStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 480}}>
+      <Box tone="default" padding={4} style={{maxWidth: 480}}>
         <VStack gap={2}>
           <Text muted size={1} weight="medium" as="div" trim={true}>
             draft to published chips
           </Text>
           <LinkToCanvasDiff originalDocument={DRAFT} mappedDocument={undefined} />
         </VStack>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

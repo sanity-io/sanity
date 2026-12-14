@@ -1,11 +1,13 @@
 import {type Path} from '@sanity/types'
-import {type LayerContextValue, Card} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
-import {css, styled} from 'styled-components'
+import {clsx} from 'clsx'
+import {type CSSProperties, type ComponentProps} from 'react'
+import {type LayerContextValue} from 'sanity/_singletons'
+import {Box} from 'ui5'
 
 import {pathToAnchorIdent} from '../../form/utils/pathToAnchorIdent'
+import {divergenceOverlay} from './DivergenceOverlay.css'
 
-interface Props {
+type Props = Omit<ComponentProps<typeof Box>, 'as'> & {
   $path: Path
   $layer: LayerContextValue
 }
@@ -13,20 +15,19 @@ interface Props {
 /**
  * @internal
  */
-export const DivergenceOverlay = styled(Card)<Props>(({$path, $layer, ...props}) => {
-  const theme = getTheme_v2(props.theme)
-
-  return css`
-    inline-size: 100%;
-    margin-block-start: ${theme.space[3]}px;
-
-    @supports (position-anchor: --anchor) {
-      position: fixed;
-      position-anchor: ${pathToAnchorIdent('input', $path)};
-      position-area: block-end span-all;
-      position-try-fallbacks: flip-block;
-      inline-size: calc(anchor-size(inline) + ${theme.space[5]}px);
-      z-index: ${$layer.zIndex};
-    }
-  `
-})
+export function DivergenceOverlay({$path, $layer, className, style, ...props}: Props) {
+  return (
+    <Box
+      tone="default"
+      {...props}
+      className={clsx(divergenceOverlay, className)}
+      style={
+        {
+          '--divergence-anchor': pathToAnchorIdent('input', $path),
+          '--divergence-z-index': $layer.zIndex,
+          ...style,
+        } as CSSProperties
+      }
+    />
+  )
+}

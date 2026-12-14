@@ -1,9 +1,9 @@
-import {Card, TabList} from '@sanity/ui'
 import {type FunctionComponent, useMemo} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Flex} from 'ui5'
+import {Box, Flex} from 'ui5'
 
 import {Tab} from '../../ui-components/tab/Tab'
+import {TabList} from '../../ui-components/tabList/TabList'
 import {presentationLocaleNamespace} from '../i18n'
 import {getPresentationPanelHtmlId, type PresentationLayoutTab} from './presentationLayoutTab'
 
@@ -38,7 +38,7 @@ export const PresentationNarrowTabBar: FunctionComponent<PresentationNarrowTabBa
     }, [documentPanelOpen, navigatorEnabled, t])
 
     return (
-      <Card borderBottom paddingX={2} paddingY={1}>
+      <Box tone="default" borderBottom paddingX={2} paddingY={1}>
         {/* Center the tab group within the bar rather than letting it sit against the left edge. */}
         <Flex justifyContent="center">
           <TabList gap={1}>
@@ -54,6 +54,6 @@ export const PresentationNarrowTabBar: FunctionComponent<PresentationNarrowTabBa
             ))}
           </TabList>
         </Flex>
-      </Card>
+      </Box>
     )
   }

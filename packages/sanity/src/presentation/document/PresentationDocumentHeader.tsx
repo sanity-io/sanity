@@ -1,28 +1,11 @@
-import {rem} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
 import {type ReactNode, use} from 'react'
 import {type ObjectSchemaType, type PublishedId} from 'sanity'
 import {PresentationDocumentContext} from 'sanity/_singletons'
-import {css, styled} from 'styled-components'
 
 import {FormRow} from '../../core/form/components/layout/FormRow'
 import {type PresentationPluginOptions} from '../types'
 import {LocationsBanner} from './LocationsBanner'
-
-const LocationStack = styled.div((props) => {
-  const theme = getTheme_v2(props.theme)
-  return css`
-    display: flex;
-    flex-direction: column;
-    gap: ${rem(theme.space[2])};
-    min-height: ${rem(42)};
-    margin-bottom: ${rem(theme.space[5])};
-
-    &:empty {
-      display: none;
-    }
-  `
-})
+import {locationStack} from './PresentationDocumentHeader.css'
 
 export function PresentationDocumentHeader(props: {
   documentId: PublishedId
@@ -44,7 +27,7 @@ export function PresentationDocumentHeader(props: {
 
   return (
     <FormRow>
-      <LocationStack>
+      <div className={locationStack}>
         {contextOptions.map((_options, idx) => (
           <LocationsBanner
             // oxlint-disable-next-line no-array-index-key
@@ -57,7 +40,7 @@ export function PresentationDocumentHeader(props: {
             version={version}
           />
         ))}
-      </LocationStack>
+      </div>
     </FormRow>
   )
 }
