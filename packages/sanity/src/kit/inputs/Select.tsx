@@ -26,7 +26,13 @@ import {
   useState,
 } from 'react'
 
-import {emitChange, mergeRefs, stateStyles, useCustomValidity} from '../interactive/helpers'
+import {
+  emitChange,
+  mergeRefs,
+  stateStyles,
+  useCustomValidity,
+  useReadOnlyFormInput,
+} from '../interactive/helpers'
 import {
   fontSizeStyles,
   gapStyles,
@@ -307,6 +313,7 @@ export function Select(props: SelectProps) {
   const currentValue = current?.value ?? null
 
   useCustomValidity(() => nativeRef.current, customValidity)
+  useReadOnlyFormInput(() => nativeRef.current, readOnly)
   const nativeCallbackRef = useMemo(
     () => (node: HTMLSelectElement | null) => {
       nativeRef.current = node
