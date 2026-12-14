@@ -1,31 +1,45 @@
-import {Card} from '@sanity/ui'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode} from 'react'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {commentsUsEnglishLocaleBundle} from '../../../i18n'
+import {textStyles} from '../../textStyles'
 import {CommentsListStatus} from '../CommentsListStatus'
+
+const styles = stylex.create({
+  frame: {
+    display: 'flex',
+    flexDirection: 'column',
+    minHeight: '160px',
+  },
+  root: {
+    maxWidth: '360px',
+  },
+})
 
 function StatusFrame({children}: {children: ReactNode}) {
   return (
-    <Card border radius={2} style={{display: 'flex', flexDirection: 'column', minHeight: 160}}>
+    <StudioCard border radius={2} xstyle={styles.frame}>
       {children}
-    </Card>
+    </StudioCard>
   )
 }
 
 /**
- * Chromatic sentinel for ui5 Flex alignment and padding on comments empty
+ * Chromatic sentinel for Flex alignment and padding on comments empty
  * and error states (the Flex migration). Loading uses a spinner and is
  * omitted. Shared with the co-located Storybook CSF file.
  */
 export function CommentsListStatusStory() {
   return (
     <TestWrapper i18nBundles={[commentsUsEnglishLocaleBundle]} schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 360}}>
-        <VStack gap={5}>
+      <StudioCard padding={4} xstyle={styles.root}>
+        <VStack gap={8}>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="inherit" hasCapsize type="label" xstyle={textStyles.muted}>
               error
             </Text>
             <StatusFrame>
@@ -38,7 +52,7 @@ export function CommentsListStatusStory() {
             </StatusFrame>
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="inherit" hasCapsize type="label" xstyle={textStyles.muted}>
               empty open
             </Text>
             <StatusFrame>
@@ -46,7 +60,7 @@ export function CommentsListStatusStory() {
             </StatusFrame>
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="inherit" hasCapsize type="label" xstyle={textStyles.muted}>
               empty resolved
             </Text>
             <StatusFrame>
@@ -54,7 +68,7 @@ export function CommentsListStatusStory() {
             </StatusFrame>
           </VStack>
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

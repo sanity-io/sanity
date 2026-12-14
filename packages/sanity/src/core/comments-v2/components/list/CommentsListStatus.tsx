@@ -1,10 +1,29 @@
-import {Text, Container, Flex, VStack} from 'ui5'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type TFunction} from '../../../i18n/types'
 import {commentsLocaleNamespace} from '../../i18n'
 import {type CommentStatus} from '../../types'
+import {textStyles} from '../textStyles'
+
+const styles = stylex.create({
+  root: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  container: {
+    boxSizing: 'border-box',
+    marginInline: 'auto',
+    maxWidth: primitives['--sanity-container-0'],
+    padding: primitives['--sanity-space-4'],
+    width: '100%',
+  },
+})
 
 interface EmptyStateMessage {
   title: string
@@ -38,13 +57,13 @@ export function CommentsListStatus(props: CommentsListStatusProps) {
 
   if (error) {
     return (
-      <Flex alignItems="center" justifyContent="center" flexBasis="0%" flexGrow={1} padding={4}>
-        <Flex alignItems="center">
-          <Text size={1} muted as="div" trim={true}>
+      <HStack align="center" justify="center" padding={5} xstyle={styles.root}>
+        <HStack align="center">
+          <Text as="div" color="inherit" hasCapsize type="supporting" xstyle={textStyles.muted}>
             {t('list-status.error')}
           </Text>
-        </Flex>
-      </Flex>
+        </HStack>
+      </HStack>
     )
   }
 
@@ -54,19 +73,33 @@ export function CommentsListStatus(props: CommentsListStatusProps) {
 
   if (hasNoComments) {
     return (
-      <Flex alignItems="center" justifyContent="center" flexBasis="0%" flexGrow={1}>
-        <Container size={0} padding={4}>
+      <HStack align="center" justify="center" xstyle={styles.root}>
+        <div {...stylex.props(styles.container)}>
           <VStack gap={3}>
-            <Text align="center" size={1} muted weight="medium" as="div" trim={true}>
+            <Text
+              as="div"
+              color="inherit"
+              hasCapsize
+              justify="center"
+              type="label"
+              xstyle={textStyles.muted}
+            >
               {emptyStateMessages[status].title}
             </Text>
 
-            <Text align="center" size={1} muted as="div" trim={true}>
+            <Text
+              as="div"
+              color="inherit"
+              hasCapsize
+              justify="center"
+              type="supporting"
+              xstyle={textStyles.muted}
+            >
               {emptyStateMessages[status].message}
             </Text>
           </VStack>
-        </Container>
-      </Flex>
+        </div>
+      </HStack>
     )
   }
 

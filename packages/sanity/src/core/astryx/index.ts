@@ -1,5 +1,5 @@
 export {BoundaryElementProvider} from './layer/BoundaryElementProvider'
-export {focusFirstDescendant} from './hooks/focus'
+export {focusFirstDescendant, focusLastDescendant} from './hooks/focus'
 export {Layer} from './layer/Layer'
 export {LayerProvider} from './layer/LayerProvider'
 export {Portal} from './layer/Portal'

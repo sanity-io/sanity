@@ -1,6 +1,7 @@
+import {Text} from '@astryxdesign/core/Text'
 import {configure} from '@chromatic-com/vitest'
 import {type CurrentUser} from '@sanity/types'
-import {Card, Text} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import noop from 'lodash-es/noop.js'
 import {describe, expect, it, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -8,14 +9,25 @@ import {page, userEvent} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {COMMENT_REACTION_OPTIONS} from '../../../constants'
 import {commentsUsEnglishLocaleBundle} from '../../../i18n'
 import {type CommentReactionItem, type CommentReactionOption} from '../../../types'
+import {textStyles} from '../../textStyles'
 import {CommentReactionsBar} from '../CommentReactionsBar'
 import {CommentReactionsMenu} from '../CommentReactionsMenu'
 import {CommentReactionsUsersTooltip} from '../CommentReactionsUsersTooltip'
 
 const SCHEMA_TYPES: [] = []
+
+const styles = stylex.create({
+  frame: {
+    maxWidth: '320px',
+  },
+  menuFrame: {
+    maxWidth: '240px',
+  },
+})
 
 // `sanityUserId` matches the mock workspace's current user (`doug`), whose
 // display name the user store resolves without a request. Any other user id is
@@ -45,7 +57,7 @@ function ReactionsBarHarness({
 }) {
   return (
     <TestWrapper i18nBundles={[commentsUsEnglishLocaleBundle]} schemaTypes={SCHEMA_TYPES}>
-      <Card padding={4} style={{maxWidth: 320}}>
+      <StudioCard padding={4} xstyle={styles.frame}>
         <CommentReactionsBar
           currentUser={currentUser}
           mode="default"
@@ -53,7 +65,7 @@ function ReactionsBarHarness({
           reactions={REACTIONS}
           readOnly={readOnly}
         />
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }
@@ -62,16 +74,16 @@ function ReactionsBarHarness({
 function ReactionsPartsHarness() {
   return (
     <TestWrapper i18nBundles={[commentsUsEnglishLocaleBundle]} schemaTypes={SCHEMA_TYPES}>
-      <Card padding={4} style={{maxWidth: 320}}>
-        <Text muted size={1} weight="medium">
+      <StudioCard padding={4} xstyle={styles.frame}>
+        <Text as="div" color="inherit" hasCapsize type="label" xstyle={textStyles.muted}>
           emoji menu
         </Text>
-        <Card padding={1} radius={3} border style={{maxWidth: 240}}>
+        <StudioCard padding={1} radius={3} border xstyle={styles.menuFrame}>
           <CommentReactionsMenu onSelect={noop} options={COMMENT_REACTION_OPTIONS} />
-        </Card>
-      </Card>
-      <Card padding={4} style={{maxWidth: 320}}>
-        <Text muted size={1} weight="medium">
+        </StudioCard>
+      </StudioCard>
+      <StudioCard padding={4} xstyle={styles.frame}>
+        <Text as="div" color="inherit" hasCapsize type="label" xstyle={textStyles.muted}>
           users tooltip
         </Text>
         <CommentReactionsUsersTooltip
@@ -83,7 +95,7 @@ function ReactionsPartsHarness() {
             who reacted
           </button>
         </CommentReactionsUsersTooltip>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

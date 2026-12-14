@@ -1,18 +1,18 @@
+import {HStack} from '@astryxdesign/core/HStack'
 import {CheckmarkCircleIcon} from '@sanity/icons/CheckmarkCircle'
 import {EditIcon} from '@sanity/icons/Edit'
 import {LinkIcon} from '@sanity/icons/Link'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {UndoIcon} from '@sanity/icons/Undo'
-import {Card} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
-import {styled} from 'styled-components'
-import {Flex} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {Menu} from '../../../../ui-components/menu/Menu'
+import {MenuDivider} from '../../../../ui-components/menu/MenuDivider'
 import {MenuButton, type MenuButtonProps} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {TooltipDelayGroupProvider} from '../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
+import {StudioCard} from '../../../astryx'
 import {ContextMenuButton} from '../../../components/contextMenuButton/ContextMenuButton'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type TFunction} from '../../../i18n/types'
@@ -44,11 +44,14 @@ const POPOVER_PROPS: MenuButtonProps['popover'] = {
   placement: 'bottom-end',
 }
 
-const FloatingCard = styled(Card)`
-  &:empty {
-    display: none;
-  }
-`
+const styles = stylex.create({
+  floatingCard: {
+    display: {
+      'default': 'flex',
+      ':empty': 'none',
+    },
+  },
+})
 
 interface CommentsListItemContextMenuProps {
   canDelete: boolean | undefined
@@ -90,8 +93,8 @@ export function CommentsListItemContextMenu(props: CommentsListItemContextMenuPr
   const hasContextMenuOptions = Boolean(canDelete || canEdit || onCopyLink)
   return (
     <TooltipDelayGroupProvider>
-      <Flex>
-        <FloatingCard display="flex" shadow={2} padding={1} radius={2} sizing="border">
+      <HStack>
+        <StudioCard padding={1} radius={2} shadow={2} xstyle={styles.floatingCard}>
           {onReactionSelect && (
             <CommentReactionsMenuButton
               mode={mode}
@@ -171,8 +174,8 @@ export function CommentsListItemContextMenu(props: CommentsListItemContextMenuPr
               popover={POPOVER_PROPS}
             />
           )}
-        </FloatingCard>
-      </Flex>
+        </StudioCard>
+      </HStack>
     </TooltipDelayGroupProvider>
   )
 }

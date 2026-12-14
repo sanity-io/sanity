@@ -1,3 +1,4 @@
+import {VStack} from '@astryxdesign/core/VStack'
 import {
   type Editor,
   type EditorEmittedEvent,
@@ -10,7 +11,6 @@ import {getValue} from '@portabletext/editor/selectors'
 import {OneLinePlugin} from '@portabletext/plugin-one-line'
 import {sanitySchemaToPortableTextSchema} from '@portabletext/sanity-bridge'
 import {type CurrentUser, type PortableTextBlock} from '@sanity/types'
-import {type AvatarSize, focusFirstDescendant, focusLastDescendant} from '@sanity/ui'
 import {
   type FocusEvent,
   type FormEvent,
@@ -24,8 +24,9 @@ import {
   useState,
   type RefAttributes,
 } from 'react'
-import {VStack} from 'ui5'
 
+import {focusFirstDescendant, focusLastDescendant} from '../../../../astryx'
+import {type AvatarSize} from '../../../../components/userAvatar/UserAvatar'
 import {type UserListWithPermissionsHookValue} from '../../../../hooks/useUserListWithPermissions'
 import {NormalBlock} from '../blocks/NormalBlock'
 import {editorSchemaType} from '../config'

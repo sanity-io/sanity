@@ -1,45 +1,45 @@
-import {Card} from '@sanity/ui'
-import {styled} from 'styled-components'
-import {Text, Flex, Icon} from 'ui5'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 
+import {StudioCard} from '../../../astryx'
 import {CircleSmallIcon} from '../../../components/temporary-icons/CircleSmall'
 import {RingIcon} from '../../../components/temporary-icons/Ring'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {commentsLocaleNamespace} from '../../i18n'
+import {textStyles} from '../textStyles'
 
 export type CommentOrigin = 'draft' | 'published'
 
-/**
- * Centers draft/published status glyphs beside the origin label. Draft and published slots set
- * `--sui-icon-color` on the svg (ui5 `Icon` shadows an ancestor value) and `--card-icon-color` on the
- * root, same tokens as `DocumentVersionsStatusIndicator`. Glyphs use ui5 `Icon size={2}`, not v4
- * `Text` descendant icon sizing.
- */
-const IconSlotRoot = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 11px;
-  height: 11px;
-
-  & svg {
-    flex-shrink: 0;
-  }
-
-  &[data-status='published'] {
-    --card-icon-color: var(--card-badge-positive-dot-color);
-  }
-  &[data-status='published'] svg {
-    --sui-icon-color: var(--card-badge-positive-dot-color);
-  }
-  &[data-status='draft'] {
-    --card-icon-color: var(--card-badge-caution-dot-color);
-  }
-  &[data-status='draft'] svg {
-    --sui-icon-color: var(--card-badge-caution-dot-color);
-  }
-`
+// Centers draft/published status glyphs beside the origin label. Draft and published slots take the
+// dot colour of the matching badge tone, same tokens as `DocumentVersionsStatusIndicator`.
+const styles = stylex.create({
+  root: {
+    marginBottom: 8,
+  },
+  label: {
+    paddingInlineEnd: 4,
+  },
+  iconSlot: {
+    alignItems: 'center',
+    display: 'flex',
+    flexShrink: 0,
+    height: '11px',
+    justifyContent: 'center',
+    width: '11px',
+  },
+  icon: {
+    flexShrink: 0,
+  },
+  published: {
+    color: semantic['--sanity-color-badge-positive-dot'],
+  },
+  draft: {
+    color: semantic['--sanity-color-badge-caution-dot'],
+  },
+})
 
 function getOriginI18nKey(origin: CommentOrigin) {
   switch (origin) {
@@ -57,18 +57,33 @@ export function CommentOriginBadge({origin}: {origin: CommentOrigin}) {
   const {t} = useTranslation(commentsLocaleNamespace)
 
   return (
-    <Flex marginBottom={2}>
-      <Card border padding={1} radius={3}>
-        <Flex alignItems="center" gap={1} paddingRight={1}>
-          <IconSlotRoot data-status={origin}>
-            <Icon icon={origin === 'draft' ? RingIcon : CircleSmallIcon} size={2} />
-          </IconSlotRoot>
+    <HStack xstyle={styles.root}>
+      <StudioCard border padding={1} radius={3}>
+        <HStack align="center" gap={1} xstyle={styles.label}>
+          <div
+            {...stylex.props(styles.iconSlot, origin === 'draft' ? styles.draft : styles.published)}
+            data-status={origin}
+          >
+            <Icon
+              color="inherit"
+              icon={origin === 'draft' ? RingIcon : CircleSmallIcon}
+              size="md"
+              xstyle={styles.icon}
+            />
+          </div>
 
-          <Text size={0} muted weight="medium" as="div" trim={true}>
+          <Text
+            as="div"
+            color="inherit"
+            hasCapsize
+            size="xsm"
+            weight="medium"
+            xstyle={textStyles.muted}
+          >
             {t(getOriginI18nKey(origin))}
           </Text>
-        </Flex>
-      </Card>
-    </Flex>
+        </HStack>
+      </StudioCard>
+    </HStack>
   )
 }

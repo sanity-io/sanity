@@ -1,7 +1,19 @@
+import {Text} from '@astryxdesign/core/Text'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode} from 'react'
-import {Text} from 'ui5'
 
-import {normalText} from './NormalBlock.css'
+const styles = stylex.create({
+  root: {
+    display: {
+      'default': null,
+      ':empty': 'none',
+    },
+    marginTop: {
+      'default': 0,
+      ':not(:first-child)': '1em',
+    },
+  },
+})
 
 interface NormalBlockProps {
   children: ReactNode
@@ -11,7 +23,15 @@ export function NormalBlock(props: NormalBlockProps): React.JSX.Element {
   const {children} = props
 
   return (
-    <Text className={normalText} size={1} as="div" trim={true}>
+    <Text
+      as="div"
+      color="inherit"
+      display="block"
+      hasCapsize
+      type="supporting"
+      wordBreak="break-word"
+      xstyle={styles.root}
+    >
       {children}
     </Text>
   )

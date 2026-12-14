@@ -1,12 +1,15 @@
-import {hues} from '@sanity/color'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Skeleton} from '@astryxdesign/core/Skeleton'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type CurrentUser} from '@sanity/types'
-import {type AvatarSize, Card, TextSkeleton, useClickOutsideEvent} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {IntentLink} from 'sanity/router'
-import {css, styled} from 'styled-components'
-import {Text, Box, Flex, VStack} from 'ui5'
 
+import {StudioCard, useClickOutsideEvent} from '../../../astryx'
+import {type AvatarSize} from '../../../components/userAvatar/UserAvatar'
 import {useDidUpdate} from '../../../form/hooks/useDidUpdate'
 import {useDateTimeFormat} from '../../../hooks/useDateTimeFormat'
 import {type RelativeTimeOptions, useRelativeTime} from '../../../hooks/useRelativeTime'
@@ -28,11 +31,12 @@ import {
   type CommentUpdatePayload,
 } from '../../types'
 import {CommentsAvatar} from '../avatars/CommentsAvatar'
-import {SpacerAvatar} from '../avatars/SpacerAvatar'
+import {getAvatarPx, SpacerAvatar} from '../avatars/SpacerAvatar'
 import {FLEX_GAP} from '../constants'
 import {CommentInput, type CommentInputHandle} from '../pte/comment-input/CommentInput'
 import {CommentMessageSerializer} from '../pte/CommentMessageSerializer'
 import {CommentReactionsBar} from '../reactions/CommentReactionsBar'
+import {textStyles} from '../textStyles'
 import {type CommentOrigin, CommentOriginBadge} from './CommentOriginBadge'
 import {CommentsListItemContextMenu} from './CommentsListItemContextMenu'
 import {CommentsListItemReferencedValue} from './CommentsListItemReferencedValue'
@@ -54,104 +58,106 @@ function CommentIntentLink({
   )
 }
 
-const ContextMenuBox = styled(Box)``
-
-const SKELETON_INLINE_STYLE: React.CSSProperties = {width: '50%'}
-
 const EMPTY_ARRAY: [] = []
 
-const TimeText = styled(Text)(({theme}) => {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const isDark = theme.sanity.color.dark
-  const fg = hues.gray[isDark ? 200 : 800].hex
+// `@sanity/color`'s gray 800 in the light scheme and gray 200 in the dark one
+const MUTED_TEXT_COLOR = 'light-dark(#252837, #e3e4e8)'
 
-  return css`
-    min-width: max-content;
-    --card-fg-color: ${fg};
-    color: var(--card-fg-color);
-  `
-})
-
-const HeaderFlex = styled(Flex)<{$size: AvatarSize}>((props) => {
-  const theme = getTheme_v2(props.theme)
-
-  return css`
-    min-height: ${theme.avatar.sizes[props.$size]?.size}px;
-  `
-})
-
-const IntentText = styled(Text)(({theme}) => {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const isDark = theme.sanity.color.dark
-  const fg = hues.gray[isDark ? 200 : 800].hex
-
-  return css`
-    --card-fg-color: ${fg};
-    color: var(--card-fg-color);
-  `
-})
-
-const InnerStack = styled(VStack)`
-  transition: opacity 200ms ease;
-
-  &[data-muted='true'] {
-    transition: unset;
-    opacity: 0.5;
-  }
-`
-
-const ErrorFlex = styled(Flex)<{$size: AvatarSize}>((props) => {
-  const theme = getTheme_v2(props.theme)
-
-  return css`
-    min-height: ${theme.avatar.sizes[props.$size]?.size}px;
-  `
-})
-
-const RetryCardButton = styled(Card)`
-  /* Add not on hover */
-  &:not(:hover) {
-    background-color: transparent;
-  }
-`
-
-const RootStack = styled(VStack)(({theme}) => {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {space} = theme.sanity
-
-  return css`
-    position: relative;
-
-    /* Only show the floating layer on hover when hover is supported.
-    Else, the layer is always visible. */
-    @media (hover: hover) {
-      ${ContextMenuBox} {
-        opacity: 0;
-        position: absolute;
-        right: 0;
-        top: 0;
-        transform: translate(${space[1]}px, -${space[1]}px);
-      }
-
-      ${ContextMenuBox} {
-        &:focus-within {
-          opacity: 1;
-        }
-      }
-
-      &:hover {
-        ${ContextMenuBox} {
-          opacity: 1;
-        }
-      }
-    }
-
-    &[data-menu-open='true'] {
-      ${ContextMenuBox} {
-        opacity: 1;
-      }
-    }
-  `
+const styles = stylex.create({
+  // The floating layer with the context menu shows on hover when hover is supported. Else, the
+  // layer is always visible
+  contextMenu: {
+    opacity: {
+      'default': 1,
+      '@media (hover: hover)': {
+        'default': 0,
+        ':focus-within': 1,
+        [stylex.when.ancestor(':hover')]: 1,
+      },
+    },
+    position: {
+      'default': null,
+      '@media (hover: hover)': 'absolute',
+    },
+    right: {
+      'default': null,
+      '@media (hover: hover)': 0,
+    },
+    top: {
+      'default': null,
+      '@media (hover: hover)': 0,
+    },
+    transform: {
+      'default': null,
+      '@media (hover: hover)': `translate(${primitives['--sanity-space-1']}, calc(-1 * ${primitives['--sanity-space-1']}))`,
+    },
+  },
+  contextMenuShown: {
+    opacity: 1,
+  },
+  root: {
+    position: 'relative',
+  },
+  inner: {
+    opacity: 1,
+    transition: 'opacity 200ms ease',
+  },
+  innerMuted: {
+    opacity: 0.5,
+    transition: 'unset',
+  },
+  header: (minHeight: number) => ({
+    flexBasis: '0%',
+    flexGrow: 1,
+    minHeight: `${minHeight}px`,
+  }),
+  headerBody: {
+    minWidth: 0,
+  },
+  headerRow: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  nameBox: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  time: {
+    color: MUTED_TEXT_COLOR,
+    minWidth: 'max-content',
+  },
+  intent: {
+    color: MUTED_TEXT_COLOR,
+  },
+  intentBox: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  grow: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  error: (minHeight: number) => ({
+    minHeight: `${minHeight}px`,
+  }),
+  retryCard: {
+    backgroundColor: {
+      'default': 'transparent',
+      ':hover': 'var(--card-bg-color)',
+    },
+    display: 'flex',
+  },
+  hidden: {
+    display: 'none',
+  },
+  referencedValue: {
+    marginBottom: primitives['--sanity-space-3'],
+  },
+  reactions: {
+    marginTop: primitives['--sanity-space-2'],
+  },
 })
 
 interface CommentsListItemLayoutProps {
@@ -175,6 +181,8 @@ interface CommentsListItemLayoutProps {
   onReactionSelect?: (id: string, reaction: CommentReactionOption) => void
   onStatusChange?: (id: string, status: CommentStatus) => void
   readOnly?: boolean
+  /** Shows the thread's context menu even though the pointer is not over the comment. */
+  showParentMenu?: boolean
   withAvatar?: boolean
 }
 
@@ -217,6 +225,7 @@ export function CommentsListItemLayout(props: CommentsListItemLayoutProps) {
     onReactionSelect,
     onStatusChange,
     readOnly,
+    showParentMenu,
     withAvatar = true,
   } = props
   const {_createdAt, message, _id, lastEditedAt} = comment
@@ -251,10 +260,7 @@ export function CommentsListItemLayout(props: CommentsListItemLayoutProps) {
   const createdDate = _createdAt ? new Date(_createdAt) : new Date()
   const editedDate = lastEditedAt ? new Date(lastEditedAt) : null
   const createdTimeAgo = useRelativeTime(createdDate, RELATIVE_TIME_OPTIONS)
-  const dateTimeFormat = useDateTimeFormat({
-    dateStyle: 'full',
-    timeStyle: 'medium',
-  })
+  const dateTimeFormat = useDateTimeFormat({dateStyle: 'full', timeStyle: 'medium'})
   const formattedCreatedAt = dateTimeFormat.format(createdDate)
   const formattedLastEditAt = editedDate ? dateTimeFormat.format(editedDate) : null
   const displayError = hasError || isRetrying
@@ -365,74 +371,89 @@ export function CommentsListItemLayout(props: CommentsListItemLayoutProps) {
     : t('reactions.user-list.unknown-user-fallback-name')
 
   const name = authorName ? (
-    <Text size={1} weight="medium" truncate={1} title={authorName} as="div" trim={true}>
+    <Text
+      {...{title: authorName}}
+      as="div"
+      color="inherit"
+      hasCapsize
+      hasTruncateTooltip={false}
+      maxLines={1}
+      type="label"
+    >
       {authorName}
     </Text>
   ) : (
-    <TextSkeleton size={1} style={SKELETON_INLINE_STYLE} />
+    <Skeleton height={primitives['--sanity-font-text-1-line-height']} radius={1} width="50%" />
   )
 
+  const avatarPx = getAvatarPx(avatarSize)
+
   return (
-    <RootStack
+    <VStack
       data-menu-open={menuOpen ? 'true' : 'false'}
       data-testid="comments-list-item-layout"
+      gap={5}
       onKeyDown={handleRootKeyDown}
       ref={rootElementRef}
-      gap={4}
+      xstyle={[stylex.defaultMarker(), styles.root]}
     >
-      <InnerStack gap={1} data-muted={displayError}>
+      <VStack
+        gap={1}
+        data-muted={displayError}
+        xstyle={[styles.inner, displayError && styles.innerMuted]}
+      >
         {foreignOrigin && <CommentOriginBadge origin={foreignOrigin} />}
 
-        <HeaderFlex
-          alignItems="center"
-          gap={FLEX_GAP}
-          flexBasis="0%"
-          flexGrow={1}
-          $size={avatarSize}
-        >
+        <HStack align="center" gap={FLEX_GAP} xstyle={styles.header(avatarPx)}>
           {withAvatar && <CommentsAvatar user={user} size={avatarSize} />}
 
-          <Flex flexDirection="column" gap={2} paddingY={intent ? 2 : 0}>
-            <Flex
-              alignItems="center"
-              paddingBottom={comment.context?.intent ? 0 : 1}
-              flexBasis="0%"
-              flexGrow={1}
+          <VStack gap={2} paddingBlock={intent ? 2 : 0} xstyle={styles.headerBody}>
+            <HStack
+              align="center"
+              paddingBlockEnd={comment.context?.intent ? 0 : 1}
+              xstyle={styles.headerRow}
             >
-              <Flex alignItems="flex-end" gap={2}>
-                <Box flexBasis="0%" flexGrow={1}>
-                  {name}
-                </Box>
+              <HStack align="end" gap={2} xstyle={styles.headerRow}>
+                <div {...stylex.props(styles.nameBox)}>{name}</div>
 
                 {!displayError && (
-                  <Flex alignItems="center" gap={1}>
-                    <TimeText muted size={0} forwardedAs="div" trim={true}>
+                  <HStack align="center" gap={1}>
+                    <Text as="div" color="inherit" hasCapsize size="xsm" xstyle={styles.time}>
                       <time dateTime={createdDate.toISOString()} title={formattedCreatedAt}>
                         {createdTimeAgo}
                       </time>
-                    </TimeText>
+                    </Text>
 
                     {formattedLastEditAt && editedDate && (
-                      <TimeText
-                        muted
-                        size={0}
-                        title={formattedLastEditAt}
-                        forwardedAs="div"
-                        trim={true}
+                      <Text
+                        {...{title: formattedLastEditAt}}
+                        as="div"
+                        color="inherit"
+                        hasCapsize
+                        size="xsm"
+                        xstyle={styles.time}
                       >
                         <time dateTime={editedDate.toISOString()} title={formattedLastEditAt}>
                           ({t('list-item.layout-edited')})
                         </time>
-                      </TimeText>
+                      </Text>
                     )}
-                  </Flex>
+                  </HStack>
                 )}
-              </Flex>
-            </Flex>
+              </HStack>
+            </HStack>
 
             {intent && (
-              <Box flexBasis="0%" flexGrow={1}>
-                <IntentText muted size={0} truncate={1} forwardedAs="div" trim={true}>
+              <div {...stylex.props(styles.intentBox)}>
+                <Text
+                  as="div"
+                  color="inherit"
+                  hasCapsize
+                  hasTruncateTooltip={false}
+                  maxLines={1}
+                  size="xsm"
+                  xstyle={styles.intent}
+                >
                   <Translate
                     t={t}
                     i18nKey="list-item.layout-context"
@@ -440,13 +461,20 @@ export function CommentsListItemLayout(props: CommentsListItemLayoutProps) {
                     components={{IntentLink: CommentIntentLink}}
                     componentProps={{intent}}
                   />
-                </IntentText>
-              </Box>
+                </Text>
+              </div>
             )}
-          </Flex>
+          </VStack>
 
           {!isEditing && !displayError && (
-            <ContextMenuBox data-root-menu={isParent ? 'true' : 'false'} onClick={stopPropagation}>
+            <div
+              {...stylex.props(
+                styles.contextMenu,
+                (menuOpen || (isParent && showParentMenu)) && styles.contextMenuShown,
+              )}
+              data-root-menu={isParent ? 'true' : 'false'}
+              onClick={stopPropagation}
+            >
               <CommentsListItemContextMenu
                 canDelete={canDelete}
                 canEdit={canEdit}
@@ -462,9 +490,9 @@ export function CommentsListItemLayout(props: CommentsListItemLayoutProps) {
                 readOnly={readOnly}
                 status={comment.status}
               />
-            </ContextMenuBox>
+            </div>
           )}
-        </HeaderFlex>
+        </HStack>
 
         {/*
          * Only inline comments carry a content snapshot, so its presence is the gate.
@@ -472,21 +500,21 @@ export function CommentsListItemLayout(props: CommentsListItemLayoutProps) {
          * that is the unlinked state `hasReferencedValue` exists to show.
          */}
         {Boolean(comment?.contentSnapshot) && (
-          <Flex gap={FLEX_GAP} marginBottom={3}>
-            {withAvatar && <SpacerAvatar $size={avatarSize} />}
+          <HStack gap={FLEX_GAP} xstyle={styles.referencedValue}>
+            {withAvatar && <SpacerAvatar size={avatarSize} />}
 
             <CommentsListItemReferencedValue
               hasReferencedValue={hasReferencedValue}
               value={comment?.contentSnapshot}
             />
-          </Flex>
+          </HStack>
         )}
 
         {isEditing && (
-          <Flex alignItems="flex-start" gap={2}>
-            {withAvatar && <SpacerAvatar $size={avatarSize} />}
+          <HStack align="start" gap={2}>
+            {withAvatar && <SpacerAvatar size={avatarSize} />}
 
-            <Flex flexBasis="0%" flexGrow={1} flexDirection="column">
+            <VStack xstyle={styles.grow}>
               <CommentInput
                 currentUser={currentUser}
                 focusOnMount
@@ -501,23 +529,23 @@ export function CommentsListItemLayout(props: CommentsListItemLayoutProps) {
                 value={value}
                 withAvatar={false}
               />
-            </Flex>
-          </Flex>
+            </VStack>
+          </HStack>
         )}
 
         {!isEditing && (
-          <Flex gap={FLEX_GAP}>
-            {withAvatar && <SpacerAvatar $size={avatarSize} />}
+          <HStack gap={FLEX_GAP}>
+            {withAvatar && <SpacerAvatar size={avatarSize} />}
 
             <CommentMessageSerializer blocks={message} />
-          </Flex>
+          </HStack>
         )}
 
         {hasReactions && (
-          <Flex gap={FLEX_GAP} marginTop={2}>
-            {withAvatar && <SpacerAvatar $size={avatarSize} />}
+          <HStack gap={FLEX_GAP} xstyle={styles.reactions}>
+            {withAvatar && <SpacerAvatar size={avatarSize} />}
 
-            <Box onClick={stopPropagation}>
+            <div onClick={stopPropagation}>
               <CommentReactionsBar
                 currentUser={currentUser}
                 mode={mode}
@@ -525,39 +553,45 @@ export function CommentsListItemLayout(props: CommentsListItemLayoutProps) {
                 reactions={reactions}
                 readOnly={readOnly}
               />
-            </Box>
-          </Flex>
+            </div>
+          </HStack>
         )}
-      </InnerStack>
+      </VStack>
 
       {displayError && (
-        <ErrorFlex gap={FLEX_GAP} $size={avatarSize}>
-          {withAvatar && <SpacerAvatar $size={avatarSize} />}
+        <HStack gap={FLEX_GAP} xstyle={styles.error(avatarPx)}>
+          {withAvatar && <SpacerAvatar size={avatarSize} />}
 
-          <Flex alignItems="center" gap={1} flexBasis="0%" flexGrow={1}>
-            <Text muted size={1} as="div" trim={true}>
+          <HStack align="center" gap={1} xstyle={styles.grow}>
+            <Text as="div" color="inherit" hasCapsize type="supporting" xstyle={textStyles.muted}>
               {hasError && t('list-item.layout-failed-sent')}
               {isRetrying && t('list-item.layout-posting')}
             </Text>
 
-            <Flex hidden={isRetrying}>
-              <RetryCardButton
-                __unstable_focusRing
-                display="flex"
-                forwardedAs="button"
+            <HStack xstyle={isRetrying ? styles.hidden : undefined}>
+              <StudioCard
+                as="button"
+                focusRing
                 onClick={handleCreateRetry}
                 padding={1}
                 radius={2}
                 tone="primary"
+                xstyle={styles.retryCard}
               >
-                <Text size={1} muted as="div" trim={true}>
+                <Text
+                  as="div"
+                  color="inherit"
+                  hasCapsize
+                  type="supporting"
+                  xstyle={textStyles.muted}
+                >
                   {t('list-item.layout-retry')}
                 </Text>
-              </RetryCardButton>
-            </Flex>
-          </Flex>
-        </ErrorFlex>
+              </StudioCard>
+            </HStack>
+          </HStack>
+        </HStack>
       )}
-    </RootStack>
+    </VStack>
   )
 }
