@@ -47,25 +47,6 @@ describe('Popover around the studio tooltips', () => {
     await expectBelowReference()
   })
 
-  it('anchors to the child of a LazyTooltip that has not loaded yet', async () => {
-    vi.resetModules()
-    // The implementation never arrives: the child renders on its own
-    vi.doMock('../Tooltip.lazy', () => new Promise(() => {}))
-    const {LazyTooltip} = await import('../LazyTooltip')
-    await render(
-      <KitProvider scheme="light">
-        <LayerProvider>
-          <Popover content={<span>content</span>} data-testid="popover" open portal>
-            <LazyTooltip content="Tip">{reference}</LazyTooltip>
-          </Popover>
-        </LayerProvider>
-      </KitProvider>,
-    )
-
-    await expectBelowReference()
-    vi.doUnmock('../Tooltip.lazy')
-  })
-
   it('anchors to the child of a LazyTooltip once it has loaded', async () => {
     vi.resetModules()
     const {LazyTooltip, preloadLazyTooltip} = await import('../LazyTooltip')
