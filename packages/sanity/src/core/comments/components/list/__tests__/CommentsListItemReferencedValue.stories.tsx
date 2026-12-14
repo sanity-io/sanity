@@ -1,7 +1,6 @@
 import {type PortableTextBlock} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {CommentsListItemReferencedValue} from '../CommentsListItemReferencedValue'
@@ -38,7 +37,7 @@ type Story = StoryObj<typeof meta>
 export const States: Story = {
   args: {hasReferencedValue: true, value: QUOTE},
   render: () => (
-    <Card padding={4} style={{maxWidth: 420}}>
+    <Box tone="default" padding={4} style={{maxWidth: 420}}>
       <VStack gap={5}>
         <VStack gap={2}>
           <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -53,6 +52,6 @@ export const States: Story = {
           <CommentsListItemReferencedValue hasReferencedValue={false} value={QUOTE} />
         </VStack>
       </VStack>
-    </Card>
+    </Box>
   ),
 }

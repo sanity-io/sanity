@@ -7,12 +7,10 @@ import {
 } from '@portabletext/editor'
 import {NodePlugin} from '@portabletext/editor/plugins'
 import {isPortableTextSpan, isPortableTextTextBlock} from '@sanity/types'
-import {useClickOutsideEvent} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
 import {dequal as isEqual} from 'dequal/lite'
 import {type KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState} from 'react'
-import {css, styled} from 'styled-components'
 
+import {useClickOutsideEvent} from '../../../../../ui-components/hooks/useClickOutsideEvent'
 import {Popover, type PopoverProps} from '../../../../../ui-components/popover/Popover'
 import {useInitialSelection} from '../../../../form/inputs/PortableText/hooks/useInitialSelection'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -20,41 +18,13 @@ import {commentsLocaleNamespace} from '../../../i18n'
 import {MentionsMenu, type MentionsMenuHandle} from '../../mentions/MentionsMenu'
 import {MentionInlineBlock} from '../blocks/MentionInlineBlock'
 import {type CommentInputRenderBlock} from './CommentInput'
+import {mentionsPopover, placeholder as placeholderClass} from './Editable.css'
 import {useCommentInput} from './useCommentInput'
 import {useCursorElement} from './useCursorElement'
 
 const POPOVER_FALLBACK_PLACEMENTS: PopoverProps['fallbackPlacements'] = ['bottom', 'top']
 const INLINE_STYLE: React.CSSProperties = {outline: 'none'}
 const EMPTY_ARRAY: [] = []
-
-const PlaceholderWrapper = styled.span((props) => {
-  const {color} = getTheme_v2(props.theme)
-  return css`
-    color: ${color.input.default.enabled.placeholder};
-    overflow: hidden;
-    text-overflow: ellipsis;
-    text-wrap: nowrap;
-    display: block;
-  `
-})
-
-const StyledPopover = styled(Popover)(({theme}) => {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {space, radius} = theme.sanity
-
-  return css`
-    &&[data-ui-popover-frame] {
-      /* The gap from the caret on whichever side the browser places the menu (it can flip) */
-      margin-block: ${space[1]}px;
-      border-radius: ${radius[3]}px;
-      display: flex;
-      flex-direction: column;
-      overflow: clip;
-      overflow: hidden;
-      width: 300px; // todo: improve
-    }
-  `
-})
 
 interface EditableProps {
   focusLock?: boolean
@@ -108,7 +78,7 @@ export function Editable(props: EditableProps) {
   })
 
   const renderPlaceholder = useCallback(
-    () => <PlaceholderWrapper>{placeholder}</PlaceholderWrapper>,
+    () => <span className={placeholderClass}>{placeholder}</span>,
     [placeholder],
   )
 
@@ -254,8 +224,9 @@ export function Editable(props: EditableProps) {
 
   return (
     <div ref={setRootElement}>
-      <StyledPopover
+      <Popover
         arrow={false}
+        className={mentionsPopover}
         constrainSize
         content={popoverContent}
         fallbackPlacements={POPOVER_FALLBACK_PLACEMENTS}

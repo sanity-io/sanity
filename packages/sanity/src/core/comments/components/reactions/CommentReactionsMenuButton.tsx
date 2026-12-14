@@ -1,7 +1,9 @@
-import {Card, useClickOutsideEvent} from '@sanity/ui'
 import {cloneElement, useCallback, useMemo, useRef, useState} from 'react'
+import {Box} from 'ui5'
 
+import {useClickOutsideEvent} from '../../../../ui-components/hooks/useClickOutsideEvent'
 import {Popover, type PopoverProps} from '../../../../ui-components/popover/Popover'
+import {toneClassName} from '../../../../ui-components/tones/tones'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type TFunction} from '../../../i18n/types'
 import {commentsLocaleNamespace} from '../../i18n'
@@ -101,15 +103,15 @@ export function CommentReactionsMenuButton(props: CommentReactionsMenuButtonProp
   }, [handleClick, open, readOnly, renderMenuButton, t, mode])
 
   const popoverContent = (
-    <Card
+    <Box
       aria-labelledby="reactions-menu-button"
+      className={toneClassName('default')}
       onKeyDown={handleKeyDown}
       padding={1}
       radius={3}
-      tone="default"
     >
       <CommentReactionsMenu onSelect={handleSelect} options={options} />
-    </Card>
+    </Box>
   )
 
   return (
