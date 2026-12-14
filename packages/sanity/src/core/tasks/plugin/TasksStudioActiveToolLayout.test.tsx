@@ -1,41 +1,20 @@
-import {readFileSync} from 'node:fs'
-import {createRequire} from 'node:module'
-import {dirname, join} from 'node:path'
-
-import {LayerProvider, studioTheme, ThemeProvider, useMediaIndex} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import {act} from 'react'
 import {TasksModePromiseContext, TasksNavigationContext} from 'sanity/_singletons'
-import {afterAll, afterEach, beforeAll, describe, expect, it, vi} from 'vitest'
+import {describe, expect, it, vi} from 'vitest'
 
+import {KitRoot, LayerProvider} from '../../../kit'
 import {type Tool} from '../../config/types'
 import {type TasksMode} from '../context/enabled/types'
 import {type TasksNavigationContextValue} from '../context/navigation/types'
 import TasksStudioActiveToolLayout from './TasksStudioActiveToolLayout'
 
-vi.mock(import('@sanity/ui'), async (importOriginal) => {
-  const actual = await importOriginal()
-  return {...actual, useMediaIndex: vi.fn(() => 2)}
-})
+vi.mock('../../../kit/hooks/useMedia', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useMediaIndex: vi.fn(() => 2),
+}))
 
 const tool: Tool = {name: 'structure', title: 'Structure', component: () => null}
-
-// The box that scrolls the tool sets its `overflow` with a `ui5` utility class, and the jsdom suite
-// loads no stylesheet. Load it for this file; its `node` export condition is a no-op shim, hence
-// the path through the package manifest.
-const ui5Styles = document.createElement('style')
-beforeAll(() => {
-  const ui5Manifest = createRequire(import.meta.url).resolve('ui5/package.json')
-  ui5Styles.textContent = readFileSync(join(dirname(ui5Manifest), 'dist/styles.css'), 'utf8')
-  document.head.append(ui5Styles)
-})
-afterAll(() => {
-  ui5Styles.remove()
-})
-
-afterEach(() => {
-  vi.mocked(useMediaIndex).mockReturnValue(2)
-})
 
 const openSidebar = {
   state: {
@@ -61,8 +40,7 @@ describe('TasksStudioActiveToolLayout', () => {
     // oxlint-disable-next-line testing-library/no-unnecessary-act -- the sidebar suspends on the mode promise
     await act(async () => {
       render(
-        // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-        <ThemeProvider theme={studioTheme}>
+        <KitRoot>
           <LayerProvider>
             <TasksModePromiseContext value={pending}>
               <TasksNavigationContext value={openSidebar}>
@@ -73,39 +51,11 @@ describe('TasksStudioActiveToolLayout', () => {
               </TasksNavigationContext>
             </TasksModePromiseContext>
           </LayerProvider>
-        </ThemeProvider>,
+        </KitRoot>,
       )
     })
 
     expect(screen.getByTestId('tool')).toBeInTheDocument()
     expect(screen.getByTestId('tasks-sidebar-loading')).toBeInTheDocument()
-  })
-
-  it('locks the structure pane layout while the fullscreen sidebar is open', async () => {
-    vi.mocked(useMediaIndex).mockReturnValue(0)
-    const pending = new Promise<TasksMode>(() => {})
-
-    // oxlint-disable-next-line testing-library/no-unnecessary-act -- the sidebar suspends on the mode promise
-    await act(async () => {
-      render(
-        // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-        <ThemeProvider theme={studioTheme}>
-          <LayerProvider>
-            <TasksModePromiseContext value={pending}>
-              <TasksNavigationContext value={openSidebar}>
-                <TasksStudioActiveToolLayout
-                  activeTool={tool}
-                  renderDefault={() => <div data-testid="pane-layout" data-ui="PaneLayout" />}
-                />
-              </TasksNavigationContext>
-            </TasksModePromiseContext>
-          </LayerProvider>
-        </ThemeProvider>,
-      )
-    })
-
-    // The collapsed structure layout grows with its content, and the box around the tool scrolls it
-    const toolScroller = screen.getByTestId('pane-layout').parentElement!
-    expect(getComputedStyle(toolScroller).overflow).toBe('hidden')
   })
 })

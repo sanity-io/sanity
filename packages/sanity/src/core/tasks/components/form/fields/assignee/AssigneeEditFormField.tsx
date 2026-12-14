@@ -1,14 +1,8 @@
 import {type Path} from '@sanity/types'
-import {
-  Badge,
-  // oxlint-disable-next-line no-restricted-imports
-  Button,
-  TextSkeleton,
-} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo} from 'react'
-import {Text, Flex, Box} from 'ui5'
 
+import {Badge, Box, Button, Flex, Text, TextSkeleton} from '../../../../../../kit'
 import {Tooltip} from '../../../../../../ui-components/tooltip/Tooltip'
 import {useFormValue} from '../../../../../form/contexts/FormValue'
 import {set} from '../../../../../form/patch/patch'
@@ -21,7 +15,6 @@ import {TasksUserAvatar} from '../../../TasksUserAvatar'
 import {AssigneeSelectionMenu} from './AssigneeSelectionMenu'
 
 const styles = stylex.create({
-  // Button sets `padding: 0` on its root; these win over it regardless of sheet order.
   styledButton: {
     paddingTop: 3,
     paddingBottom: 3,
@@ -58,7 +51,7 @@ export function AssigneeEditFormField(props: AssigneeEditFormFieldProps) {
 
   const displayText = useMemo(() => {
     if (value) {
-      if (mentionOptions.loading) return <TextSkeleton animated style={{width: '10ch'}} />
+      if (mentionOptions.loading) return <TextSkeleton animated width="10ch" />
       if (mentionedUser) return mentionedUser.displayName || mentionedUser.email
       if (!mentionedUser) return t('form.input.assignee.user-not-found.text')
     }
@@ -70,7 +63,7 @@ export function AssigneeEditFormField(props: AssigneeEditFormFieldProps) {
       onSelect={onSelect}
       value={value}
       menuButton={
-        <Button className={stylex.props(styles.styledButton).className} mode="ghost" padding={0}>
+        <Button xstyle={styles.styledButton} mode="ghost" padding={0}>
           <Tooltip
             content={
               value

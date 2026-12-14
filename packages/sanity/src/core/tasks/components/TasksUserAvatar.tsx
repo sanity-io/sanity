@@ -1,32 +1,66 @@
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {UserIcon} from '@sanity/icons/User'
 import {type User} from '@sanity/types'
-import {type AvatarSize} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
-import {css, styled} from 'styled-components'
-import {Icon} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
+import {type AvatarSize, Icon} from '../../../kit'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {AvatarSkeleton, UserAvatar} from '../../components/userAvatar/UserAvatar'
 import {useUser} from '../../store/user/hooks'
 
-const AvatarRoot = styled.div<{$size: AvatarSize; $border?: boolean; $removeBg?: boolean}>(
-  (props) => {
-    const theme = getTheme_v2(props.theme)
-    return css`
-      min-height: ${theme.avatar.sizes[props.$size]?.size}px;
-      min-width: ${theme.avatar.sizes[props.$size]?.size}px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      ${props.$border ? 'box-shadow: inset 0 0 0 1px var(--card-border-color);' : ''};
-      ${props.$removeBg ? '--card-avatar-gray-bg-color: transparent;' : ''}
-      [data-as='button'][data-selected] & [data-ui='Icon'] {
-        --sui-icon-color-muted: light-dark(var(--sui-blue-200), var(--sui-blue-800));
-      }
-    `
+const styles = stylex.create({
+  root: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: '50%',
   },
-)
+  size0: {
+    minHeight: primitives['--sanity-size-avatar-0'],
+    minWidth: primitives['--sanity-size-avatar-0'],
+  },
+  size1: {
+    minHeight: primitives['--sanity-size-avatar-1'],
+    minWidth: primitives['--sanity-size-avatar-1'],
+  },
+  size2: {
+    minHeight: primitives['--sanity-size-avatar-2'],
+    minWidth: primitives['--sanity-size-avatar-2'],
+  },
+  size3: {
+    minHeight: primitives['--sanity-size-avatar-3'],
+    minWidth: primitives['--sanity-size-avatar-3'],
+  },
+  border: {
+    boxShadow: 'inset 0 0 0 1px var(--card-border-color)',
+  },
+  removeBg: {
+    '--card-avatar-gray-bg-color': 'transparent',
+  },
+})
+
+const SIZE_STYLES = [styles.size0, styles.size1, styles.size2, styles.size3] as const
+
+function AvatarRoot(props: {
+  size: AvatarSize
+  border?: boolean
+  removeBg?: boolean
+  children: React.ReactNode
+}) {
+  const {size, border, removeBg, children} = props
+  return (
+    <div
+      {...stylex.props(
+        styles.root,
+        SIZE_STYLES[size],
+        border && styles.border,
+        removeBg && styles.removeBg,
+      )}
+    >
+      {children}
+    </div>
+  )
+}
 
 export function TasksUserAvatar(props: {
   user?: User
@@ -43,7 +77,7 @@ export function TasksUserAvatar(props: {
 
   if (!user || !loadedUser) {
     return (
-      <AvatarRoot $size={size} $border={border}>
+      <AvatarRoot size={size} border={border}>
         <Icon icon={UserIcon} size={size} muted />
       </AvatarRoot>
     )
@@ -57,7 +91,7 @@ export function TasksUserAvatar(props: {
       fallbackPlacements={['top', 'top-start']}
       placement="top-end"
     >
-      <AvatarRoot $size={size} $removeBg={!!loadedUser?.imageUrl}>
+      <AvatarRoot size={size} removeBg={!!loadedUser?.imageUrl}>
         <UserAvatar
           user={loadedUser}
           size={size}

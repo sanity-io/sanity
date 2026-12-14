@@ -1,9 +1,8 @@
-import {Badge, Card, TextSkeleton} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
-import {useCallback, useMemo} from 'react'
-import {css, styled} from 'styled-components'
-import {Text, Flex} from 'ui5'
+import {semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
+import {type ComponentPropsWithRef, useCallback, useMemo} from 'react'
 
+import {Badge, Card, type CardProps, Flex, Text, TextSkeleton} from '../../../../../../kit'
 import {set} from '../../../../../form/patch/patch'
 import {type StringInputProps} from '../../../../../form/types/inputProps'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
@@ -12,22 +11,39 @@ import {tasksLocaleNamespace} from '../../../../i18n'
 import {TasksUserAvatar} from '../../../TasksUserAvatar'
 import {AssigneeSelectionMenu} from './AssigneeSelectionMenu'
 
-const FocusableCard = styled(Card)((props) => {
-  const theme = getTheme_v2(props.theme)
-  return css`
-    &[data-as='button'] {
-      border: 1px solid var(--card-border-color);
-      &:focus-within {
-        border: 1px solid var(--card-focus-ring-color);
-      }
-      --card-muted-fg-color: ${theme.color.input.default.enabled.placeholder};
-      &[data-selected] [data-ui='Text'] {
-        --sui-text-color-muted: light-dark(var(--sui-blue-200), var(--sui-blue-800));
-        --sui-text-color: light-dark(var(--sui-white), var(--sui-black));
-      }
-    }
-  `
+const styles = stylex.create({
+  focusableCard: {
+    borderColor: {
+      'default': 'var(--card-border-color)',
+      ':focus-within': 'var(--card-focus-ring-color)',
+    },
+  },
+  // Not while selected, where the card's own muted colour reads on its inverted background
+  focusableCardUnselected: {
+    'borderColor': {
+      'default': 'var(--card-border-color)',
+      ':focus-within': 'var(--card-focus-ring-color)',
+    },
+    '--card-muted-fg-color': semantic['--sanity-color-input-default-enabled-placeholder'],
+  },
 })
+
+/** A plain element, so the card is interactive (it tints on hover and when selected) like a v4 `data-as="button"` card. */
+function FocusableElement(props: ComponentPropsWithRef<'div'>) {
+  return <div {...props} />
+}
+
+/** The card the menu opens from. `MenuButton` marks it `selected` while the menu is open. */
+function FocusableCard(props: Omit<CardProps<typeof FocusableElement>, 'as' | 'xstyle'>) {
+  const {selected} = props
+  return (
+    <Card
+      {...props}
+      as={FocusableElement}
+      xstyle={selected ? styles.focusableCard : styles.focusableCardUnselected}
+    />
+  )
+}
 
 export function AssigneeCreateFormField(props: StringInputProps) {
   const {value, onChange} = props
@@ -41,7 +57,7 @@ export function AssigneeCreateFormField(props: StringInputProps) {
   const {t} = useTranslation(tasksLocaleNamespace)
   const displayText = useMemo(() => {
     if (value) {
-      if (mentionOptions.loading) return <TextSkeleton animated style={{width: '10ch'}} />
+      if (mentionOptions.loading) return <TextSkeleton animated width="10ch" />
       if (mentionedUser) return mentionedUser.displayName || mentionedUser.email
       if (!mentionedUser) return t('form.input.assignee.user-not-found.text')
     }
@@ -53,7 +69,7 @@ export function AssigneeCreateFormField(props: StringInputProps) {
       onSelect={onSelect}
       value={value}
       menuButton={
-        <FocusableCard data-as="button" padding={1} radius={2} tabIndex={0}>
+        <FocusableCard border data-as="button" padding={1} radius={2} tabIndex={0}>
           <Flex alignItems="center" gap={3}>
             <Flex alignItems="center" gap={1} flexBasis="0%" flexGrow={1}>
               <TasksUserAvatar user={mentionedUser} size={1} border={false} />

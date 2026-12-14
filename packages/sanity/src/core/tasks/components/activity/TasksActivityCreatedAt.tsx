@@ -1,8 +1,7 @@
-import {TextSkeleton} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {memo} from 'react'
-import {Text, Flex} from 'ui5'
 
+import {Flex, Text, TextSkeleton} from '../../../../kit'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useUser} from '../../../store/user/hooks'
@@ -33,7 +32,7 @@ export const TasksActivityCreatedAt = memo(
           <Text size={1} muted as="div" trim={true}>
             <strong style={{fontWeight: 600}}>
               {loading ? (
-                <TextSkeleton className={stylex.props(styles.userSkeleton).className} />
+                <TextSkeleton xstyle={styles.userSkeleton} />
               ) : (
                 (user?.displayName ?? t('panel.activity.unknown-user'))
               )}{' '}

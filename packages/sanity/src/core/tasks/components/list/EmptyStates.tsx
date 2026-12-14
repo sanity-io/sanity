@@ -1,8 +1,8 @@
 import {AddIcon} from '@sanity/icons/Add'
 import * as stylex from '@stylexjs/stylex'
 import {use, useCallback} from 'react'
-import {Text, Flex, Box, VStack} from 'ui5'
 
+import {Box, Flex, Text, VStack} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useTasksMode} from '../../context/enabled/useTasksMode'
@@ -136,7 +136,7 @@ export function EmptyTasksListState() {
         justifyContent={'center'}
       >
         <Text
-          className={stylex.props(styles.animatedText).className}
+          xstyle={styles.animatedText}
           key={key}
           size={1}
           weight="semibold"
@@ -146,14 +146,7 @@ export function EmptyTasksListState() {
           {t(heading)}
         </Text>
         <Box paddingBottom={6} paddingTop={1}>
-          <Text
-            className={stylex.props(styles.animatedText).className}
-            key={key}
-            size={1}
-            align="center"
-            as="div"
-            trim={true}
-          >
+          <Text xstyle={styles.animatedText} key={key} size={1} align="center" as="div" trim={true}>
             {t(text)}
           </Text>
         </Box>

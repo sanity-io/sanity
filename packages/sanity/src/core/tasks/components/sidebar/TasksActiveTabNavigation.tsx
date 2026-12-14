@@ -1,10 +1,10 @@
+import {semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {ChevronLeftIcon} from '@sanity/icons/ChevronLeft'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
-import {getTheme_v2} from '@sanity/ui/theme'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback} from 'react'
-import {styled} from 'styled-components'
-import {Text, Flex, Box} from 'ui5'
 
+import {Box, Flex, Text} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {TooltipDelayGroupProvider} from '../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
@@ -17,14 +17,12 @@ interface TasksActiveTabNavigationProps {
   items: TaskDocument[]
 }
 
-const Divider = styled.div((props) => {
-  const theme = getTheme_v2(props.theme)
-
-  return `
-    height: 25px;
-    width: 1px;
-    background-color: ${theme.color.input.default.enabled.border};
-  `
+const styles = stylex.create({
+  divider: {
+    height: 25,
+    width: 1,
+    backgroundColor: semantic['--sanity-color-input-default-enabled-border'],
+  },
 })
 
 /**
@@ -75,7 +73,7 @@ export function TasksActiveTabNavigation(props: TasksActiveTabNavigationProps) {
           icon={ChevronRightIcon}
           onClick={goToNextTask}
         />
-        <Divider />
+        <div {...stylex.props(styles.divider)} />
       </Flex>
     </TooltipDelayGroupProvider>
   )

@@ -1,8 +1,9 @@
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {type PortableTextBlock} from '@sanity/types'
-import {getTheme_v2} from '@sanity/ui/theme'
-import {startTransition, useCallback, useEffect, useState} from 'react'
-import {css, styled} from 'styled-components'
+import * as stylex from '@stylexjs/stylex'
+import {type CSSProperties, startTransition, useCallback, useEffect, useState} from 'react'
 
+import {sx} from '../../../../../../kit'
 import {CommentInput} from '../../../../../comments/components/pte/comment-input/CommentInput'
 import {set} from '../../../../../form/patch/patch'
 import {type ArrayFieldProps} from '../../../../../form/types/fieldProps'
@@ -13,29 +14,53 @@ import {tasksLocaleNamespace} from '../../../../i18n'
 import {type FormMode} from '../../../../types'
 import {renderBlock} from './render/renderBlock'
 
-const DescriptionInputRoot = styled.div<{$mode: FormMode; $minHeight: number}>((props) => {
-  const theme = getTheme_v2(props.theme)
-  const verticalPadding = props.$mode === 'edit' ? theme.space[1] : theme.space[3]
-  const minHeight = props.$mode === 'edit' ? 120 : 200
-  return css`
-    /* select CommentInputEditableWrap and change the padding */
-    [data-ui='CommentInputEditableWrap'] {
-      overflow: hidden;
-      padding: ${
-        props.$mode === 'edit'
-          ? `${verticalPadding}px 0px`
-          : `${verticalPadding}px ${theme.space[2]}px`
-      };
-      min-height: ${Math.max(props.$minHeight + verticalPadding, minHeight)}px !important;
-    }
-    #comment-input-root {
-      box-shadow: ${props.$mode === 'edit' ? 'none' : ''};
-    }
-    [data-ui='CommentInputActions'] {
-      display: none !important;
-    }
-  `
+// The editable wrap, the actions row and the root of the comment input are the comment input's
+// own elements, so their styles are conditions on the properties of this root.
+const styles = stylex.create({
+  root: {
+    overflow: {'default': null, ":is(*) [data-ui='CommentInputEditableWrap']": 'hidden'},
+    minHeight: {
+      'default': null,
+      ":is(*) [data-ui='CommentInputEditableWrap']": 'var(--description-min-height)',
+    },
+    display: {'default': null, ":is(*) [data-ui='CommentInputActions']": 'none'},
+  },
+  edit: {
+    paddingTop: {
+      'default': null,
+      ":is(*) [data-ui='CommentInputEditableWrap']": primitives['--sanity-space-1'],
+    },
+    paddingBottom: {
+      'default': null,
+      ":is(*) [data-ui='CommentInputEditableWrap']": primitives['--sanity-space-1'],
+    },
+    paddingLeft: {'default': null, ":is(*) [data-ui='CommentInputEditableWrap']": 0},
+    paddingRight: {'default': null, ":is(*) [data-ui='CommentInputEditableWrap']": 0},
+    boxShadow: {'default': null, ':is(*) #comment-input-root': 'none'},
+  },
+  create: {
+    paddingTop: {
+      'default': null,
+      ":is(*) [data-ui='CommentInputEditableWrap']": primitives['--sanity-space-3'],
+    },
+    paddingBottom: {
+      'default': null,
+      ":is(*) [data-ui='CommentInputEditableWrap']": primitives['--sanity-space-3'],
+    },
+    paddingLeft: {
+      'default': null,
+      ":is(*) [data-ui='CommentInputEditableWrap']": primitives['--sanity-space-2'],
+    },
+    paddingRight: {
+      'default': null,
+      ":is(*) [data-ui='CommentInputEditableWrap']": primitives['--sanity-space-2'],
+    },
+  },
 })
+
+// The theme's space steps 1 and 3, in px, for the minimum height of the editable wrap
+const VERTICAL_PADDING = {edit: 4, create: 12} as const
+const MIN_HEIGHT = {edit: 120, create: 200} as const
 
 export function DescriptionInput(props: ArrayFieldProps & {mode: FormMode}) {
   const {
@@ -77,7 +102,12 @@ export function DescriptionInput(props: ArrayFieldProps & {mode: FormMode}) {
 
   if (!currentUser) return null
   return (
-    <DescriptionInputRoot $mode={mode} ref={handleSetRootRef} $minHeight={textBoxScrollHeight}>
+    <div
+      ref={handleSetRootRef}
+      {...sx([styles.root, mode === 'edit' ? styles.edit : styles.create], undefined, {
+        '--description-min-height': `${Math.max(textBoxScrollHeight + VERTICAL_PADDING[mode], MIN_HEIGHT[mode])}px`,
+      } as CSSProperties)}
+    >
       <CommentInput
         expandOnFocus={false}
         currentUser={currentUser}
@@ -89,6 +119,6 @@ export function DescriptionInput(props: ArrayFieldProps & {mode: FormMode}) {
         onDiscardConfirm={() => null}
         renderBlock={renderBlock}
       />
-    </DescriptionInputRoot>
+    </div>
   )
 }

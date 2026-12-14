@@ -1,7 +1,7 @@
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {type CurrentUser} from '@sanity/types'
-import {getTheme_v2} from '@sanity/ui/theme'
-import {use} from 'react'
-import {css, styled} from 'styled-components'
+import * as stylex from '@stylexjs/stylex'
+import {type ReactNode, use} from 'react'
 
 import {CommentsListItem} from '../../../comments-v2/components/list/CommentsListItem'
 import {useComments} from '../../../comments-v2/hooks/useComments'
@@ -33,19 +33,23 @@ interface TasksActivityCommentItemProps {
   onReply: (reply: TaskCommentReply) => void
 }
 
-const CommentListItemRoot = styled.div((props) => {
-  const theme = getTheme_v2(props.theme)
-  return css`
-    [data-ui='CommentsListItem'] {
-      padding-right: ${theme.space[2]}px;
-    }
-
+const styles = stylex.create({
+  commentListItemRoot: {
+    paddingRight: {
+      'default': null,
+      ":is(*) [data-ui='CommentsListItem']": primitives['--sanity-space-2'],
+    },
     // Increase the padding when the comment input is focused
-    [data-ui='CommentInputEditableWrap']:focus-within {
-      padding-bottom: ${theme.space[2]}px;
-    }
-  `
+    paddingBottom: {
+      'default': null,
+      ":is(*) [data-ui='CommentInputEditableWrap']:focus-within": primitives['--sanity-space-2'],
+    },
+  },
 })
+
+function CommentListItemRoot({children}: {children: ReactNode}) {
+  return <div {...stylex.props(styles.commentListItemRoot)}>{children}</div>
+}
 
 /**
  * Comment thread in the activity log. Picks v1 or v2 from `comments.legacy`.

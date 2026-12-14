@@ -1,17 +1,19 @@
-import {useCallback, useMemo, type CSSProperties} from 'react'
-import {Text} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
+import {useCallback, useMemo} from 'react'
 
-import {TabList} from '../../../../kit'
+import {TabList, Text} from '../../../../kit'
 import {Tab} from '../../../../ui-components/tab/Tab'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type SidebarTabsIds} from '../../context/navigation/types'
 import {tasksLocaleNamespace} from '../../i18n'
 
-const LIST_STYLES: CSSProperties = {
-  marginLeft: '-0.5em',
-  justifyContent: 'space-between',
-  display: 'flex',
-}
+const styles = stylex.create({
+  list: {
+    marginLeft: '-0.5em',
+    justifyContent: 'space-between',
+    display: 'flex',
+  },
+})
 
 interface TasksListTabsProps {
   activeTabId: string
@@ -55,7 +57,7 @@ export function TasksListTabs({activeTabId, onChange}: TasksListTabsProps) {
   )
 
   return (
-    <TabList gap={2} style={LIST_STYLES}>
+    <TabList gap={2} xstyle={styles.list}>
       {tabs.map((tab) => (
         <Tab
           key={`${tab.id}-tab`}

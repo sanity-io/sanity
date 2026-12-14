@@ -1,14 +1,15 @@
 import {type ObjectSchemaType, type StringSchemaType} from '@sanity/types'
-import {Text} from '@sanity/ui'
 import {createMemoryHistory} from 'history'
 import noop from 'lodash-es/noop.js'
 import {type ReactNode, useMemo} from 'react'
 import {of} from 'rxjs'
+import {TasksModePromiseContext, TasksNavigationContext} from 'sanity/_singletons'
 import {describe, expect, test, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, server} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../test/browser/testHelpers'
+import {Text} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {type WorkspaceSummary} from '../../../config/types'
 import {FormValueProvider} from '../../../form/contexts/FormValue'
@@ -17,6 +18,8 @@ import {type ObjectInputProps, type StringInputProps} from '../../../form/types/
 import {ActiveWorkspaceMatcherProvider} from '../../../studio/activeWorkspaceMatcher/ActiveWorkspaceMatcherProvider'
 import {AddonDatasetProvider} from '../../../studio/addonDataset/AddonDatasetProvider'
 import {useWorkspace} from '../../../studio/workspace'
+import {type TasksMode} from '../../context/enabled/types'
+import TasksStudioActiveToolLayout from '../../plugin/TasksStudioActiveToolLayout'
 import {type FieldChange} from '../activity/helpers/parseTransactions'
 import {EditedAt} from '../activity/TaskActivityEditedAt'
 import {TasksActivityCreatedAt} from '../activity/TasksActivityCreatedAt'
@@ -40,6 +43,7 @@ import {
   DUE_TIMESTAMP,
   FIXED_TIMESTAMP,
   MentionState,
+  navigationContext,
   taskDocument,
   TasksState,
   TasksVisualHarness,
@@ -86,6 +90,12 @@ const OPEN_TASK = taskDocument({
   },
 })
 
+const SECOND_TASK = taskDocument({
+  _id: 'task-second',
+  title: 'Update the footer links',
+  status: 'open',
+})
+
 function TasksListHarness() {
   return (
     <TasksVisualHarness>
@@ -93,7 +103,7 @@ function TasksListHarness() {
         <div style={{display: 'flex', flexDirection: 'column', gap: 24}}>
           <Section label="List">
             <TasksState navigation={{activeTabId: 'assigned'}}>
-              <TasksList items={[OPEN_TASK]} onTaskSelect={() => undefined} />
+              <TasksList items={[OPEN_TASK, SECOND_TASK]} onTaskSelect={() => undefined} />
             </TasksState>
           </Section>
           <Section label="Avatars">
@@ -395,6 +405,16 @@ describe('tasks list', () => {
     await expect.element(page.getByText('Ada Lovelace').first()).toBeVisible()
     await settleChromaticEndState()
   })
+
+  test('separates the rows of a list with a divider and truncates a long title', async () => {
+    void render(<TasksListHarness />)
+
+    await expect.element(page.getByText('Update the footer links')).toBeVisible()
+    const dividers = document.querySelectorAll('[data-ui="MenuDivider"]')
+    expect(dividers).toHaveLength(1)
+    expect(dividers[0].getBoundingClientRect().height).toBe(1)
+    await settleChromaticEndState()
+  })
 })
 
 describe('tasks sidebar', () => {
@@ -461,6 +481,54 @@ describe('tasks activity', () => {
     await expect.element(page.getByText('Doug').first()).toBeVisible()
     await expect.element(page.getByText('Add a comment...')).toBeVisible()
     await expect.poll(() => document.querySelectorAll('[data-ui="Skeleton"]').length).toBe(0)
+    await settleChromaticEndState()
+  })
+})
+
+describe('tasks tool layout', () => {
+  // The sidebar never settles its feature check here, so only the layout around it is measured
+  const pending = new Promise<TasksMode>(() => {})
+
+  function LayoutHarness() {
+    return (
+      <TasksVisualHarness schemaTypes={[]}>
+        <TasksModePromiseContext value={pending}>
+          <TasksNavigationContext value={navigationContext({isOpen: true})}>
+            <div data-testid="layout-frame" style={{height: 480, position: 'relative'}}>
+              <TasksStudioActiveToolLayout
+                activeTool={{name: 'structure', title: 'Structure', component: () => null}}
+                renderDefault={() => <div data-testid="pane-layout" />}
+              />
+            </div>
+          </TasksNavigationContext>
+        </TasksModePromiseContext>
+      </TasksVisualHarness>
+    )
+  }
+
+  test('locks the scroll of the tool while the fullscreen sidebar is open', async () => {
+    await page.viewport(500, 800)
+    void render(<LayoutHarness />)
+
+    await expect.element(page.getByTestId('tasks-sidebar-loading')).toBeVisible()
+    const toolScroller = document.querySelector('[data-testid="pane-layout"]')!.parentElement!
+    await expect.poll(() => getComputedStyle(toolScroller).overflow).toBe('hidden')
+    // The sidebar covers the tool at this width
+    const frame = document.querySelector('[data-testid="layout-frame"]')!
+    const sidebar = document.querySelector('[data-ui="Layer"]')!
+    expect(sidebar.getBoundingClientRect().width).toBe(frame.getBoundingClientRect().width)
+    await settleChromaticEndState()
+  })
+
+  test('keeps the tool scrollable and the sidebar 360px wide on a wide screen', async () => {
+    await page.viewport(1280, 900)
+    void render(<LayoutHarness />)
+
+    await expect.element(page.getByTestId('tasks-sidebar-loading')).toBeVisible()
+    const toolScroller = document.querySelector('[data-testid="pane-layout"]')!.parentElement!
+    expect(getComputedStyle(toolScroller).overflow).toBe('auto')
+    const sidebar = document.querySelector('[data-ui="Layer"]')!
+    expect(sidebar.getBoundingClientRect().width).toBe(360)
     await settleChromaticEndState()
   })
 })

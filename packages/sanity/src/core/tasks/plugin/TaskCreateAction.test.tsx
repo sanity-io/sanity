@@ -1,4 +1,3 @@
-import {type ToastContextValue, useToast} from '@sanity/ui/toast'
 import {renderHook} from '@testing-library/react'
 import {act, type ReactNode, Suspense} from 'react'
 import {
@@ -9,6 +8,7 @@ import {
 } from 'sanity/_singletons'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
+import {type ToastContextValue, useToast} from '../../../kit'
 import {type DocumentActionDescription} from '../../config/document/actions'
 import {type TasksMode} from '../context/enabled/types'
 import {type TasksNavigationContextValue} from '../context/navigation/types'
@@ -20,16 +20,10 @@ vi.mock('react-i18next', async (importOriginal) => ({
   ...(await importOriginal()),
   useTranslation: () => ({t: (key: string) => key}),
 }))
-vi.mock('@sanity/ui/toast', async () => {
-  const actual = await vi.importActual('@sanity/ui/toast')
-  const useToastMock = vi.fn()
-  return new Proxy(actual, {
-    get: (target, property: keyof typeof actual) => {
-      if (property === 'useToast') return useToastMock
-      return target[property]
-    },
-  })
-})
+vi.mock('../../../kit/overlays/Toast', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useToast: vi.fn(),
+}))
 
 const mockUseToast = vi.mocked(useToast)
 
