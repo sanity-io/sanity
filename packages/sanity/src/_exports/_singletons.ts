@@ -103,6 +103,7 @@ export {
 } from '../_singletons/context/LoggedOutReasonContext'
 export {MediaLibraryIdsContext} from '../_singletons/context/MediaLibraryIdsContext'
 export {MentionUserContext} from '../_singletons/context/MentionUserContext'
+export {MenuContext, type MenuContextValue} from '../_singletons/context/MenuContext'
 export {MountedToolsContext} from '../_singletons/context/MountedToolsContext'
 export {NavbarContext} from '../_singletons/context/NavbarContext'
 export {
@@ -182,6 +183,7 @@ export {SortableItemIdContext} from '../_singletons/context/SortableItemIdContex
 export {StructureToolContext} from '../_singletons/context/StructureToolContext'
 export {StudioAnnouncementContext} from '../_singletons/context/StudioAnnouncementsContext'
 export {StudioErrorHandlerContext} from '../_singletons/context/StudioErrorHandlerContext'
+export {TabListContext} from '../_singletons/context/TabListContext'
 export {TasksContext} from '../_singletons/context/TasksContext'
 export {TasksModePromiseContext} from '../_singletons/context/TasksModePromiseContext'
 export {TasksNavigationContext} from '../_singletons/context/TasksNavigationContext'
