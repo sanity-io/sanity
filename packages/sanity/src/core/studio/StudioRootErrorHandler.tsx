@@ -10,7 +10,7 @@ import {isDocumentLimitError} from '../limits/context/documents/isDocumentLimitE
 import {globalScope} from '../util/globalScope'
 import {FallbackErrorScreen} from './screens/FallbackErrorScreen'
 import {ImportErrorScreen} from './screens/ImportErrorScreen'
-import {SchemaErrorsScreen} from './screens/schemaErrors/SchemaErrorsScreen'
+import {SchemaErrorsScreen} from './screens/schemaErrors/LazySchemaErrorsScreen'
 
 type ErrorState = {
   error?: Error | null
