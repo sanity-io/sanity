@@ -120,10 +120,11 @@ export function VisionDialog(props: VisionDialogProps) {
       {...rest}
       className={cx(styles.dialog, themeStyles.themeTokens, className)}
       header={stringHeader}
-      // A hidden `<Activity>` closes the native dialog with the tree's effects. That is not a
-      // request to close it, and it opens again when the tree is shown.
-      onClose={() => {
-        if (mounted.current) onClose()
+      // The native dialog closing is not always a request to close it. A hidden `<Activity>`
+      // closes it with the tree's effects, and React's strict mode closes and reopens it on mount;
+      // the browser fires `close` in a task after `close()`, by when it is open again.
+      onClose={(event) => {
+        if (mounted.current && !event.currentTarget.open) onClose()
       }}
       open
       ref={setRoot}

@@ -90,4 +90,14 @@ describe('VisionDialog', () => {
     await act(async () => {})
     expect(document.activeElement).not.toBe(opener)
   })
+
+  it('ignores a `close` the browser fires for a dialog that is open again, as strict mode leaves it', () => {
+    openDialog()
+    const dialog = screen.getByTestId('dialog') as HTMLDialogElement
+    expect(dialog.open).toBe(true)
+    // Strict mode closes and reopens the native dialog on mount, and the browser fires `close`
+    // for the first of those in a task after it
+    fireEvent(dialog, new Event('close'))
+    expect(screen.queryByTestId('dialog')).not.toBeNull()
+  })
 })

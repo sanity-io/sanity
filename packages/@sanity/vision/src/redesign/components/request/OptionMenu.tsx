@@ -32,6 +32,13 @@ const MENU_STYLE = {
   overflow: 'auto',
 } as const
 
+/**
+ * The height a menu with a fold opens at, until it has measured the fold. The browser picks the
+ * placement of a popover from its first layout and keeps it while it still fits, so a menu that
+ * opens as tall as all its items would land beside its trigger instead of above or below it.
+ */
+const UNMEASURED_MAX_HEIGHT = 'min(400px, 60dvh)'
+
 /** The keys the menu answers with a focus move, also when they are pressed in the search */
 const MENU_FOCUS_KEYS = new Set(['ArrowDown', 'ArrowUp', 'End', 'Home', 'Tab'])
 
@@ -137,7 +144,9 @@ export function OptionMenuButton({
           onToggle={handleToggle}
           ref={setMenu}
           // Width is inline so it wins over the menu's own `min-width`
-          style={foldHeight === undefined ? MENU_STYLE : {...MENU_STYLE, maxHeight: foldHeight}}
+          style={
+            foldRef ? {...MENU_STYLE, maxHeight: foldHeight ?? UNMEASURED_MAX_HEIGHT} : MENU_STYLE
+          }
         >
           {hasSearch && (
             <Box borderBottom flexShrink={0} padding={2}>
