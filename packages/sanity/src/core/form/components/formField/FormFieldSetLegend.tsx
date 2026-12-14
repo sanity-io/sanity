@@ -1,10 +1,9 @@
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ToggleArrowRightIcon} from '@sanity/icons/ToggleArrowRight'
-import {rem, type Theme} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {memo, type ReactNode} from 'react'
-import {css, styled} from 'styled-components'
-import {Text, Flex, Box, Icon} from 'ui5'
-
-import {focusRingStyle} from './styles'
 
 export interface FormFieldSetLegendProps {
   collapsed: boolean
@@ -13,100 +12,81 @@ export interface FormFieldSetLegendProps {
   title: ReactNode
 }
 
-const Root = styled.legend`
-  /* See: https://thatemil.com/blog/2015/01/03/reset-your-fieldset/ */
-  padding: 0;
-  display: table;
-`
-
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const ToggleButton = styled(Flex).attrs({forwardedAs: 'button'})((props: {theme: Theme}) => {
-  const {theme} = props
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {focusRing, radius} = theme.sanity
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {base} = theme.sanity.color
-
-  return css`
-    appearance: none;
-    border: 0;
-    background: none;
-    color: inherit;
-    -webkit-font-smoothing: inherit;
-    font: inherit;
-    outline: none;
-    border-radius: ${rem(radius[2])};
-
-    &:not([hidden]) {
-      display: flex;
-    }
-
-    &:focus {
-      box-shadow: ${focusRingStyle({base, focusRing})};
-    }
-
-    &:focus:not(:focus-visible) {
-      box-shadow: none;
-    }
-
-    /*
-     * Stretches the hit area over the closest positioned ancestor (the fieldset header row), so
-     * the whole row toggles. Interactive siblings in that row need "position: relative" to stay
-     * above it.
-     */
-    &::after {
-      content: '';
-      position: absolute;
-      top: -10px;
-      right: 0;
-      bottom: -10px;
-      left: -10px;
-    }
-  `
+const styles = stylex.create({
+  root: {
+    // See: https://thatemil.com/blog/2015/01/03/reset-your-fieldset/
+    display: 'table',
+    padding: 0,
+  },
+  toggleButton: {
+    'appearance': 'none',
+    'background': 'none',
+    'borderRadius': primitives['--sanity-radius-2'],
+    'borderWidth': 0,
+    'boxShadow': {
+      'default': null,
+      ':focus-visible': `inset 0 0 0 ${semantic['--sanity-focus-ring-width']} var(--card-focus-ring-color, ${semantic['--sanity-color-focus-ring']})`,
+    },
+    'color': 'inherit',
+    'display': 'flex',
+    'font': 'inherit',
+    'outline': 'none',
+    // Stretches the hit area over the closest positioned ancestor (the fieldset header row), so
+    // the whole row toggles. Interactive siblings in that row need "position: relative" to stay
+    // above it.
+    '::after': {
+      bottom: '-10px',
+      content: '""',
+      left: '-10px',
+      position: 'absolute',
+      right: 0,
+      top: '-10px',
+    },
+  },
+  toggleIconBox: {
+    height: '9px',
+    marginRight: '3px',
+    width: '9px',
+  },
+  // The icon's viewBox is padded, so at the label's 1em its triangle shrinks to a speck. Draw it at
+  // the 20px icon size and pull the padding back into the 9px slot.
+  toggleIcon: {
+    color: 'var(--card-muted-fg-color)',
+    margin: '-5.5px',
+    transform: 'rotate(0) translate3d(0, 0, 0)',
+    transition: 'transform 100ms',
+  },
+  toggleIconExpanded: {
+    transform: 'rotate(90deg) translate3d(0, 0, 0)',
+  },
 })
-
-const ToggleIconBox = styled(Box)`
-  width: 9px;
-  height: 9px;
-  margin-right: 3px;
-
-  & svg {
-    transition: transform 100ms;
-  }
-`
 
 export const FormFieldSetLegend = memo(function FormFieldSetLegend(props: FormFieldSetLegendProps) {
   const {collapsed, collapsible, onClick, title} = props
 
   const text = (
-    <Text weight="medium" size={1} as="div" trim={true}>
+    <Text type="label" display="block" hasCapsize>
       {title}
     </Text>
   )
 
   if (!collapsible) {
-    return <Root>{text}</Root>
+    return <legend {...stylex.props(styles.root)}>{text}</legend>
   }
 
   return (
-    <Root>
-      <ToggleButton type="button" onClick={onClick}>
-        <ToggleIconBox>
-          {/*
-           * The icon's viewBox is padded, so at the label's 1em its triangle shrinks to a speck.
-           * Draw it at the 21px icon size and use trim to pull the padding back into the 9px slot.
-           */}
+    <legend {...stylex.props(styles.root)}>
+      <button type="button" onClick={onClick} {...stylex.props(styles.toggleButton)}>
+        <div {...stylex.props(styles.toggleIconBox)}>
           <Icon
-            muted
-            size={1}
-            trim
             icon={ToggleArrowRightIcon}
-            style={{transform: `rotate(${collapsed ? '0' : '90deg'}) translate3d(0, 0, 0)`}}
+            size="md"
+            xstyle={[styles.toggleIcon, !collapsed && styles.toggleIconExpanded]}
           />
-        </ToggleIconBox>
+        </div>
 
         {text}
-      </ToggleButton>
-    </Root>
+      </button>
+    </legend>
   )
 })

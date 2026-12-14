@@ -1,19 +1,22 @@
-import {VStack} from 'ui5'
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {FormFieldSetLegend} from '../FormFieldSetLegend'
 
-const fieldsetStyle = {border: 0, margin: 0, padding: 0, position: 'relative'} as const
+const styles = stylex.create({
+  fieldset: {border: 0, margin: 0, padding: 0, position: 'relative'},
+})
 
 /** Shows collapsed and expanded disclosure triangles at their intended size. */
 export function FormFieldSetLegendStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <VStack gap={4}>
-        <fieldset style={fieldsetStyle}>
+      <VStack gap={5}>
+        <fieldset {...stylex.props(styles.fieldset)}>
           <FormFieldSetLegend collapsed={true} collapsible title="Collapsed fieldset" />
         </fieldset>
-        <fieldset style={fieldsetStyle}>
+        <fieldset {...stylex.props(styles.fieldset)}>
           <FormFieldSetLegend collapsed={false} collapsible title="Expanded fieldset" />
         </fieldset>
       </VStack>

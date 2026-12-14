@@ -1,15 +1,27 @@
-import {styled} from 'styled-components'
+import * as stylex from '@stylexjs/stylex'
+import {type ComponentProps} from 'react'
 
+import {mergeStyleXProps} from '../mergeStyleXProps'
 import {type FormArea} from './FormRow'
 
-interface Props {
+interface Props extends ComponentProps<'div'> {
   $area: FormArea
 }
+
+const styles = stylex.create({
+  root: {
+    minWidth: 0,
+  },
+  gutterStart: {gridArea: 'gutterStart'},
+  body: {gridArea: 'body'},
+  gutterEnd: {gridArea: 'gutterEnd'},
+})
 
 /**
  * @internal
  */
-export const FormCell = styled.div<Props>`
-  grid-area: ${({$area}) => $area};
-  min-width: 0;
-`
+export function FormCell({$area, className, style, ...rest}: Props) {
+  const sx = stylex.props(styles.root, styles[$area])
+
+  return <div {...rest} {...mergeStyleXProps(sx, {className, style})} />
+}

@@ -1,10 +1,11 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {isKeySegment, type Path, type SchemaType} from '@sanity/types'
-// oxlint-disable-next-line no-restricted-imports
-import {Badge, Button, Inline, useElementSize} from '@sanity/ui'
-// oxlint-disable-next-line no-restricted-imports
-import {MenuItem} from '@sanity/ui/menu'
 import {isEqual} from '@sanity/util/paths'
+import * as stylex from '@stylexjs/stylex'
 import {
   type PropsWithChildren,
   useCallback,
@@ -14,10 +15,11 @@ import {
   type RefAttributes,
 } from 'react'
 import {EnhancedObjectDialogScrollContext} from 'sanity/_singletons'
-import {Text, Box, Flex, PressArea} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
+import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
+import {useElementSize} from '../../../astryx'
 import {useFormValue} from '../../contexts/FormValue'
 import {useBreadcrumbPreview} from '../../hooks/useBreadcrumbPreview'
 import {useBreadcrumbSiblingInfo} from '../../hooks/useBreadcrumbSiblingInfo'
@@ -25,29 +27,125 @@ import {useFormCallbacks} from '../../studio/contexts/FormCallbacks'
 import {NestedObjectOpened} from '../../studio/tree-editing/__telemetry__/nestedObjects.telemetry'
 import {shouldBeInBreadcrumb} from '../../studio/tree-editing/utils/build-tree-editing-state/utils'
 import {useFormBuilder} from '../../useFormBuilder'
-import {breadcrumbItem, breadcrumbSurface} from './DialogBreadcrumbs.css'
 
 const MAX_LENGTH = 5
 const SEPARATOR = '/'
 
-// Inline styles to replace styled-components
-const rootInlineStyle: React.CSSProperties = {
-  flexWrap: 'nowrap',
-  overflow: 'hidden',
-  minWidth: 0,
-  width: '100%',
-}
+/**
+ * The styles of a crumb. The Presentation document breadcrumb applies them to its own crumbs, and
+ * `press` to the interactive element that wraps a `BreadcrumbItemContent`.
+ *
+ * @internal
+ */
+export const breadcrumbItemStyles = stylex.create({
+  // Caps a crumb so a long title ellipsizes instead of pushing its siblings out.
+  item: {
+    maxWidth: '250px',
+    minWidth: 0,
+    width: 'fit-content',
+  },
+  // The interactive element has no hover state of its own, so the surface inside it shows the hover
+  // feedback the breadcrumbs had as bleed buttons, through this custom property.
+  press: {
+    '--breadcrumb-surface-bg': {
+      'default': 'transparent',
+      ':hover': semantic['--sanity-color-bleed-default-hovered-bg'],
+    },
+    'appearance': 'none',
+    'background': 'none',
+    'borderWidth': 0,
+    'color': 'inherit',
+    'cursor': 'default',
+    'display': 'block',
+    'font': 'inherit',
+    'margin': 0,
+    'maxWidth': '100%',
+    'padding': 0,
+    'textAlign': 'inherit',
+  },
+})
 
-const overflowButtonStyle: React.CSSProperties = {
-  maxHeight: '1rem',
-  overflow: 'hidden',
-  minWidth: '2ch',
-}
-
-const overflowTextStyle: React.CSSProperties = {
-  overflow: 'hidden',
-  padding: '8px 0',
-}
+const styles = stylex.create({
+  root: {
+    alignItems: 'center',
+    flexWrap: 'nowrap',
+    minWidth: 0,
+    overflow: 'hidden',
+    width: '100%',
+  },
+  inline: {
+    alignItems: 'center',
+    display: 'flex',
+    flexWrap: 'wrap',
+  },
+  inlineLast: {
+    flex: 1,
+    minWidth: 0,
+  },
+  inlineShrink: {
+    minWidth: 0,
+  },
+  surface: {
+    backgroundColor: 'var(--breadcrumb-surface-bg, transparent)',
+    borderRadius: primitives['--sanity-radius-2'],
+    padding: primitives['--sanity-space-1'],
+  },
+  surfaceContent: {
+    alignItems: 'center',
+    display: 'flex',
+    minWidth: 0,
+  },
+  badge: {
+    flexBasis: 'auto',
+    flexGrow: 0,
+    flexShrink: 0,
+  },
+  title: {
+    minWidth: 0,
+    overflow: 'hidden',
+    padding: primitives['--sanity-space-1'],
+  },
+  capitalize: {
+    textTransform: 'capitalize',
+  },
+  // A bleed button with no more padding than the dots need
+  overflowButton: {
+    appearance: 'none',
+    backgroundColor: {
+      'default': 'transparent',
+      ':hover': semantic['--sanity-color-bleed-default-hovered-bg'],
+      ':active': semantic['--sanity-color-bleed-default-pressed-bg'],
+    },
+    borderRadius: primitives['--sanity-radius-2'],
+    borderWidth: 0,
+    color: semantic['--sanity-color-bleed-default-enabled-fg'],
+    cursor: 'default',
+    font: 'inherit',
+    maxHeight: '1rem',
+    minWidth: '2ch',
+    overflow: 'hidden',
+    padding: primitives['--sanity-space-1'],
+    boxShadow: {
+      'default': null,
+      ':focus-visible': `inset 0 0 0 ${semantic['--sanity-focus-ring-width']} ${semantic['--sanity-color-focus-ring']}`,
+    },
+    outline: 'none',
+  },
+  menuItemContent: {
+    alignItems: 'center',
+    display: 'flex',
+    maxWidth: '250px',
+    minWidth: 0,
+  },
+  menuItemTitle: {
+    minWidth: 0,
+    overflow: 'hidden',
+    paddingBlock: primitives['--sanity-space-1'],
+  },
+  menuItemTitleAfterBadge: {
+    paddingLeft: primitives['--sanity-space-1'],
+  },
+})
 
 interface DialogBreadcrumbsProps {
   currentPath?: Path
@@ -67,11 +165,11 @@ export function SeparatorItem(props: PropsWithChildren & RefAttributes<HTMLDivEl
   const {ref, children} = props
 
   return (
-    <Box ref={ref}>
-      <Text size={1} muted as="div" trim={true}>
+    <div ref={ref}>
+      <Text type="supporting" display="block" hasCapsize>
         {children}
       </Text>
-    </Box>
+    </div>
   )
 }
 
@@ -93,34 +191,28 @@ export function BreadcrumbItemContent({
   capitalize?: boolean
 }) {
   return (
-    <Box className={breadcrumbSurface} padding={1} radius={2}>
-      <Flex alignItems="center" style={{minWidth: 0}}>
+    <div {...stylex.props(styles.surface)}>
+      <div {...stylex.props(styles.surfaceContent)}>
         {index !== undefined && (
-          <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
-            <Badge>#{index}</Badge>
-          </Box>
+          <div {...stylex.props(styles.badge)}>
+            <Badge label={`#${index}`} />
+          </div>
         )}
-        <Box
-          padding={1}
-          style={{
-            minWidth: 0,
-            overflow: 'hidden',
-          }}
-        >
+        <div {...stylex.props(styles.title)}>
           <Text
-            muted={!isSelected}
-            size={1}
+            type="supporting"
+            color={isSelected ? 'primary' : 'secondary'}
             weight={isSelected ? 'bold' : 'medium'}
-            truncate={1}
-            style={{whiteSpace: 'nowrap', textTransform: capitalize ? 'capitalize' : undefined}}
-            as="div"
-            trim={true}
+            maxLines={1}
+            hasTruncateTooltip={false}
+            hasCapsize
+            xstyle={capitalize ? styles.capitalize : undefined}
           >
             {title}
           </Text>
-        </Box>
-      </Flex>
-    </Box>
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -155,9 +247,10 @@ function BreadcrumbButton({
   }, [onPathSelect, itemPath, telemetry])
 
   return (
-    <Box className={breadcrumbItem} width="fit-content" minWidth="0">
-      <PressArea
+    <div {...stylex.props(breadcrumbItemStyles.item)}>
+      <button
         type="button"
+        {...stylex.props(breadcrumbItemStyles.press)}
         onClick={handleClick}
         title={title}
         aria-label={title}
@@ -165,8 +258,8 @@ function BreadcrumbButton({
         data-testid={`breadcrumb-item-${title?.toLowerCase().replace(/ /g, '-')}`}
       >
         <BreadcrumbItemContent title={title} isSelected={isSelected} index={siblingInfo?.index} />
-      </PressArea>
-    </Box>
+      </button>
+    </div>
   )
 }
 
@@ -195,30 +288,32 @@ function BreadcrumbMenuItem({
   }, [onPathSelect, itemPath])
 
   return (
-    <MenuItem padding={1} onClick={handleClick}>
-      <Flex alignItems="center" style={{minWidth: 0, maxWidth: '250px'}}>
-        {siblingInfo && <Badge>#{siblingInfo.index}</Badge>}
-        <Box
-          paddingLeft={siblingInfo?.index ? 1 : 0}
-          paddingY={1}
-          style={{
-            minWidth: 0,
-            overflow: 'hidden',
-          }}
-        >
-          <Text
-            size={1}
-            truncate={1}
-            style={{whiteSpace: 'nowrap', textTransform: 'capitalize'}}
+    <MenuItem
+      onClick={handleClick}
+      renderMenuItem={() => (
+        <div {...stylex.props(styles.menuItemContent)}>
+          {siblingInfo && <Badge label={`#${siblingInfo.index}`} />}
+          <div
+            {...stylex.props(
+              styles.menuItemTitle,
+              siblingInfo?.index ? styles.menuItemTitleAfterBadge : undefined,
+            )}
             title={title}
-            as="div"
-            trim={true}
           >
-            {title}
-          </Text>
-        </Box>
-      </Flex>
-    </MenuItem>
+            <Text
+              type="supporting"
+              color="inherit"
+              maxLines={1}
+              hasTruncateTooltip={false}
+              hasCapsize
+              xstyle={styles.capitalize}
+            >
+              {title}
+            </Text>
+          </div>
+        </div>
+      )}
+    />
   )
 }
 
@@ -236,7 +331,7 @@ export function DialogBreadcrumbs({
   const scrollToTop = use(EnhancedObjectDialogScrollContext)
   const {schemaType: documentSchemaType} = useFormBuilder()
   const documentValue = useFormValue([])
-  const [rootElement, setRootElement] = useState<HTMLDivElement | null>(null)
+  const [rootElement, setRootElement] = useState<HTMLElement | null>(null)
   const size = useElementSize(rootElement)
 
   // Use onNavigate (which updates both the form path and dialog stack) when available,
@@ -337,25 +432,21 @@ export function DialogBreadcrumbs({
     // Collapsed items - render as "..." menu
     if (Array.isArray(item)) {
       return (
-        <Inline key={key}>
+        <div key={key} {...stylex.props(styles.inline)}>
           <MenuButton
             id="breadcrumb-overflow-menu-button"
             button={
-              <Button mode="bleed" padding={1} style={overflowButtonStyle}>
-                <Flex overflow="hidden">
-                  <Text
-                    size={1}
-                    weight="medium"
-                    truncate={1}
-                    style={overflowTextStyle}
-                    aria-label="More breadcrumb items"
-                    as="div"
-                    trim={true}
-                  >
-                    ...
-                  </Text>
-                </Flex>
-              </Button>
+              <button type="button" {...stylex.props(styles.overflowButton)}>
+                <Text
+                  type="label"
+                  display="block"
+                  maxLines={1}
+                  hasTruncateTooltip={false}
+                  aria-label="More breadcrumb items"
+                >
+                  ...
+                </Text>
+              </button>
             }
             popover={{
               placement: 'bottom-start',
@@ -381,7 +472,7 @@ export function DialogBreadcrumbs({
             }
           />
           {showSeparator && <SeparatorItem>{SEPARATOR}</SeparatorItem>}
-        </Inline>
+        </div>
       )
     }
 
@@ -390,12 +481,9 @@ export function DialogBreadcrumbs({
     const isLast = index === items.length - 1
 
     return (
-      <Inline
+      <div
         key={key}
-        flex={isLast ? 1 : undefined}
-        style={{
-          minWidth: 0,
-        }}
+        {...stylex.props(styles.inline, styles.inlineShrink, isLast && styles.inlineLast)}
       >
         <BreadcrumbButton
           itemPath={item.path}
@@ -406,13 +494,13 @@ export function DialogBreadcrumbs({
           onPathSelect={handlePathSelect}
         />
         {showSeparator && <SeparatorItem>{SEPARATOR}</SeparatorItem>}
-      </Inline>
+      </div>
     )
   })
 
   return (
-    <Inline ref={setRootElement} style={rootInlineStyle}>
+    <HStack ref={setRootElement} xstyle={styles.root} wrap="nowrap">
       {nodes}
-    </Inline>
+    </HStack>
   )
 }
