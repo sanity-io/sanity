@@ -228,6 +228,15 @@ function DialogFrame({
     focusOnOpen()
   }, [])
 
+  // Autofocus that turns on after open (a stacked dialog learns it is on top a commit later) still
+  // applies while the focus rests on the dialog itself, where nothing the user chose is
+  useEffect(() => {
+    const element = dialogRef.current
+    if (!autoFocus || !element || !bodyRef.current) return
+    if (document.activeElement !== element) return
+    focusFirstDescendant(bodyRef.current)
+  }, [autoFocus])
+
   // The native dialog closed, which nothing here asks for. A browser fires `close` in a task after
   // `close()`, and React's strict mode closes and reopens the dialog on mount, so a dialog that is
   // open again by then wasn't asked to close. Otherwise the owner decides whether it goes: a
