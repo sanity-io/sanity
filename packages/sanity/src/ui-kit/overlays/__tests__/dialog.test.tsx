@@ -31,6 +31,38 @@ describe('Dialog', () => {
     expect(document.body.contains(dialog)).toBe(true)
   })
 
+  test('keeps the page behind it in the accessibility tree, as v4 does', async () => {
+    render(
+      <>
+        <button type="button">behind</button>
+        <Dialog header="Title" id="dialog">
+          <button type="button">inside</button>
+        </Dialog>
+      </>,
+    )
+
+    // oxlint-disable-next-line testing-library/no-unnecessary-act -- lets the observer see what Base UI marks
+    await act(async () => {})
+    expect(screen.getByRole('button', {name: 'behind'})).not.toHaveAttribute('aria-hidden')
+    expect(screen.getByRole('dialog')).toBeTruthy()
+  })
+
+  test('puts the page behind it back in the tree when a dialog opens above another', async () => {
+    render(
+      <>
+        <button type="button">behind</button>
+        <Dialog id="outer">
+          <Dialog id="inner" />
+        </Dialog>
+      </>,
+    )
+
+    // oxlint-disable-next-line testing-library/no-unnecessary-act -- lets the observer see what Base UI marks
+    await act(async () => {})
+    expect(screen.getByRole('button', {name: 'behind'})).not.toHaveAttribute('aria-hidden')
+    expect(screen.getAllByRole('dialog')).toHaveLength(2)
+  })
+
   test('has a close button only when it can be closed, unless it is hidden', () => {
     const {rerender} = render(<Dialog header="Title" id="dialog" />)
     expect(screen.queryByRole('button', {name: 'Close dialog'})).toBeNull()

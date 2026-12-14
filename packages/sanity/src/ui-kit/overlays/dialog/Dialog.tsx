@@ -32,6 +32,7 @@ import {mergeRefs} from '../../utils/mergeRefs'
 import {containerWidthToPx} from '../containerSizes'
 import {surface} from '../popup.css'
 import {suppressTooltipsOnFocusFor} from '../tooltip/focusSuppression'
+import {useKeepOutsideVisible} from '../useKeepOutsideVisible'
 import {
   card as cardClass,
   cardColumn,
@@ -190,6 +191,9 @@ function DialogLayer(props: DialogProps & Omit<HTMLProps<HTMLDivElement>, 'as' |
     () => mergeRefs(contentRef, forwardedContentRef),
     [forwardedContentRef],
   )
+
+  // v4's dialog traps the focus but never hides the page behind it from assistive technology
+  useKeepOutsideVisible(true, rootRef)
 
   const handleFocus = useLayerActivation({elementRef: rootRef, onActivate, onFocus})
 
