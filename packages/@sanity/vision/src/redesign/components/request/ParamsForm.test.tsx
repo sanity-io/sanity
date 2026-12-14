@@ -1,6 +1,4 @@
 import {Schema} from '@sanity/schema'
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {
   act,
   cleanup,
@@ -15,6 +13,7 @@ import JSON5 from 'json5'
 import {type ReactNode, useState} from 'react'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
+import {VisionTestProvider} from '../../../../test/TestProvider'
 import {type Params} from '../../../util/parseParams'
 import * as fieldGrid from '../fieldGrid.module.css'
 import {ObjectParamInput} from './ObjectParamInput'
@@ -79,6 +78,7 @@ const schema = Schema.compile({
 })
 
 vi.mock('sanity', () => ({
+  useColorSchemeValue: () => 'light',
   defineLocalesResources: (_namespace: string, resources: unknown) => resources,
   useClient: () => searchClient,
   useSchema: () => schema,
@@ -92,7 +92,7 @@ vi.mock('sanity/i18n', () => ({
   }),
 }))
 
-// @sanity/ui's ThemeProvider reads the color scheme preference
+// Astryx reads the color scheme and reduced motion preferences
 vi.stubGlobal(
   'matchMedia',
   vi.fn((query: string) => ({
@@ -107,7 +107,13 @@ vi.stubGlobal(
   })),
 )
 
-const theme = buildTheme()
+/** Astryx buttons are disabled with `aria-disabled`, which keeps them focusable */
+function isDisabled(element: HTMLElement): boolean {
+  return (
+    (element as HTMLButtonElement).disabled === true ||
+    element.getAttribute('aria-disabled') === 'true'
+  )
+}
 
 /** The options of the open autocomplete, which jsdom reports as clipped and so hidden */
 function optionTexts() {
@@ -160,11 +166,9 @@ function Harness(props: {query: string; initial: string; onSubmit: () => void}) 
 function renderForm(query: string, initial = '{}') {
   const onSubmit = vi.fn()
   render(
-    <ThemeProvider theme={theme}>
-      <LayerProvider>
-        <Harness initial={initial} onSubmit={onSubmit} query={query} />
-      </LayerProvider>
-    </ThemeProvider>,
+    <VisionTestProvider>
+      <Harness initial={initial} onSubmit={onSubmit} query={query} />
+    </VisionTestProvider>,
   )
   return {
     onSubmit,
@@ -209,7 +213,7 @@ describe('ParamsForm', () => {
     )
     // The document types are listed by an autocomplete, the options of a string by its suggestions
     fireEvent.focus(within(field('type')).getByRole('combobox'))
-    fireEvent.click(within(field('type')).getByLabelText('Open'))
+    fireEvent.click(within(field('type')).getByRole('combobox'))
     expect(optionTexts()).toEqual(['author', 'post'])
     const statusInput = within(field('status')).getByRole('combobox')
     const list = document.getElementById(statusInput.getAttribute('list') || '')
@@ -262,10 +266,7 @@ describe('ParamsForm', () => {
     expect(params()).toEqual({type: 'AU'})
 
     fireEvent.keyDown(typeInput, {key: 'ArrowDown'})
-    const [listbox] = screen
-      .getAllByRole('listbox', {hidden: true})
-      .filter((element) => !(element instanceof HTMLDataListElement))
-    fireEvent.keyDown(within(listbox).getByRole('option', {hidden: true}), {key: 'Enter'})
+    fireEvent.keyDown(typeInput, {key: 'Enter'})
     await waitFor(() => expect(params()).toEqual({type: 'author'}))
     expect(typeInput).toHaveProperty('value', 'author')
     expect(typeInput.getAttribute('aria-expanded')).toBe('false')
@@ -275,7 +276,7 @@ describe('ParamsForm', () => {
     const {field} = renderForm('*[_type == $type]', '{"type": "post"}')
     const typeInput = within(field('type')).getByRole('combobox')
     fireEvent.focus(typeInput)
-    fireEvent.click(within(field('type')).getByLabelText('Open'))
+    fireEvent.click(within(field('type')).getByRole('combobox'))
     expect(optionTexts()).toEqual(['author', 'post'])
     expect(typeInput).toHaveProperty('value', 'post')
   })
@@ -289,14 +290,11 @@ describe('ParamsForm', () => {
     const types = createSearch.mock.calls.at(-1)?.[0] as {name: string}[]
     expect(types.map((type) => type.name)).toEqual(['author'])
     expect(createSearch.mock.calls.at(-1)?.[2]).toEqual({tag: 'vision.document-id'})
-    fireEvent.click(within(field('authorId')).getByLabelText('Open'))
+    fireEvent.click(within(field('authorId')).getByRole('combobox'))
     await waitFor(() => expect(optionTexts()).toEqual(['Ash author-1']))
 
     fireEvent.keyDown(input, {key: 'ArrowDown'})
-    const [listbox] = screen
-      .getAllByRole('listbox', {hidden: true})
-      .filter((element) => !(element instanceof HTMLDataListElement))
-    fireEvent.keyDown(within(listbox).getByRole('option', {hidden: true}), {key: 'Enter'})
+    fireEvent.keyDown(input, {key: 'Enter'})
     await waitFor(() => expect(params()).toEqual({authorId: 'author-1'}))
   })
 
@@ -325,7 +323,7 @@ describe('ParamsForm', () => {
     act(() => {
       held[1]?.next?.({hits: [{hit: {_id: 'author-2', _type: 'author'}}]})
     })
-    fireEvent.click(within(field('authorId')).getByLabelText('Open'))
+    fireEvent.click(within(field('authorId')).getByRole('combobox'))
     await waitFor(() => expect(optionTexts()).toEqual(['Ash author-2']))
     act(() => {
       held[0]?.next?.({hits: [{hit: {_id: 'author-1', _type: 'author'}}]})
@@ -341,12 +339,14 @@ describe('ParamsForm', () => {
 
     fireEvent.click(within(field('id')).getByTestId('vision-params-form-id-clear'))
     expect(params()).toEqual({id: null})
-    expect(input).toHaveProperty('value', '')
+    // The input starts over once something else changes the param
+    const cleared = within(field('id')).getByRole('combobox')
+    expect(cleared).toHaveProperty('value', '')
 
-    fireEvent.change(input, {target: {value: 'still-text'}})
+    fireEvent.change(cleared, {target: {value: 'still-text'}})
     expect(params()).toEqual({id: 'still-text'})
     // The field's own clear sends an empty string, which removes the param
-    fireEvent.change(input, {target: {value: ''}})
+    fireEvent.change(cleared, {target: {value: ''}})
     expect(params()).toEqual({})
   })
 
@@ -425,12 +425,12 @@ describe('ParamsForm', () => {
     expect(input('title')).toHaveProperty('placeholder', 'vision.params-form.null')
     expect(within(field('title')).queryByTestId('vision-params-form-title-problem')).toBeNull()
     expect(within(field('title')).queryByTestId('vision-params-form-title-required')).toBeNull()
-    expect(clear).toHaveProperty('disabled', true)
+    expect(isDisabled(clear)).toBe(true)
 
     fireEvent.change(input('title'), {target: {value: 'null'}})
     expect(params()).toEqual({title: 'null'})
     expect(input('title')).toHaveProperty('value', 'null')
-    expect(clear).toHaveProperty('disabled', false)
+    expect(isDisabled(clear)).toBe(false)
   })
 
   it('offers the null control for every way a query makes a param optional', () => {
@@ -458,7 +458,7 @@ describe('ParamsForm', () => {
     form.addEventListener('focusout', onBlur)
     for (const input of [
       within(field('rating')).getByRole('spinbutton'),
-      within(field('featured')).getByRole('checkbox'),
+      within(field('featured')).getByRole('switch'),
     ]) {
       input.focus()
       expect(document.activeElement).toBe(input)
@@ -470,15 +470,14 @@ describe('ParamsForm', () => {
 
   it('toggles a boolean with a switch, not set until it is switched', () => {
     const {field, params} = renderForm('*[_type == "post" && featured == $featured]')
-    const toggle = within(field('featured')).getByRole('checkbox') as HTMLInputElement
-    expect(toggle.indeterminate).toBe(true)
+    const toggle = within(field('featured')).getByRole('switch') as HTMLInputElement
+    expect(toggle.checked).toBe(false)
     expect(within(field('featured')).getByText('vision.params-form.not-set')).toBeTruthy()
     // The field label points at the switch
     expect(within(field('featured')).getByLabelText('$featured')).toBe(toggle)
 
     fireEvent.click(toggle)
     expect(params()).toEqual({featured: true})
-    expect(toggle.indeterminate).toBe(false)
     expect(toggle.checked).toBe(true)
     fireEvent.click(toggle)
     expect(params()).toEqual({featured: false})
@@ -491,8 +490,8 @@ describe('ParamsForm', () => {
       '*[_type == "post" && $includeSummary]',
       '{"includeSummary": "yes"}',
     )
-    const toggle = within(field('includeSummary')).getByRole('checkbox') as HTMLInputElement
-    expect(toggle.indeterminate).toBe(true)
+    const toggle = within(field('includeSummary')).getByRole('switch') as HTMLInputElement
+    expect(toggle.checked).toBe(false)
     expect(
       within(field('includeSummary')).getByTestId('vision-params-form-includeSummary-problem'),
     ).toBeTruthy()
@@ -512,8 +511,8 @@ describe('ParamsForm', () => {
     const {field, input, params} = renderForm(
       '*[_type == "post" && featured == $featured]{"extra": $extra}',
     )
-    fireEvent.click(within(field('featured')).getByRole('checkbox'))
-    fireEvent.click(within(field('featured')).getByRole('checkbox'))
+    fireEvent.click(within(field('featured')).getByRole('switch'))
+    fireEvent.click(within(field('featured')).getByRole('switch'))
     expect(params()).toEqual({featured: false})
 
     fireEvent.change(input('extra'), {target: {value: '{a: [1, 2]}'}})
@@ -547,7 +546,7 @@ describe('ParamsForm', () => {
     const {field} = renderForm('*[_id in $ids]', JSON.stringify({ids}))
     expect(within(field('ids')).getAllByRole('combobox')).toHaveLength(100)
     expect(screen.getByTestId('vision-params-form-ids-truncated').textContent).toContain('250')
-    expect(screen.getByTestId('vision-params-form-ids-add')).toHaveProperty('disabled', true)
+    expect(isDisabled(screen.getByTestId('vision-params-form-ids-add'))).toBe(true)
   })
 
   it('sends the items of a boolean list as booleans', () => {
@@ -618,7 +617,7 @@ describe('ParamsForm', () => {
     const fields = [
       input('title'),
       within(field('limit')).getByRole('spinbutton'),
-      within(field('featured')).getByRole('checkbox'),
+      within(field('featured')).getByRole('switch'),
       within(field('types')).getByRole('combobox'),
     ]
     for (const [index, target] of fields.entries()) {
@@ -712,8 +711,8 @@ describe('ParamsForm', () => {
     expect(within(dialog).getByTestId('vision-params-form-filter.label')).toBeTruthy()
     const featured = within(
       within(dialog).getByTestId('vision-params-form-filter.featured'),
-    ).getByRole('checkbox') as HTMLInputElement
-    expect(featured.indeterminate).toBe(true)
+    ).getByRole('switch') as HTMLInputElement
+    expect(featured.checked).toBe(false)
     fireEvent.click(featured)
     expect(featured.checked).toBe(true)
     expect(params()).toEqual({filter: {label: 'x', featured: true}})
@@ -744,39 +743,37 @@ describe('ParamsForm', () => {
     const onBlur = vi.fn()
     const onFieldFocus = vi.fn()
     render(
-      <ThemeProvider theme={theme}>
-        <LayerProvider>
-          <div onFocus={onFieldFocus}>
-            <ObjectParamInput
-              disabled={false}
-              id="range"
-              label="$range"
-              onBlur={onBlur}
-              onChange={vi.fn()}
-              onFocus={onFocus}
-              param={{
-                name: 'range',
-                node: {
-                  type: 'object',
-                  attributes: {min: {type: 'objectAttribute', value: {type: 'number'}}},
+      <VisionTestProvider>
+        <div onFocus={onFieldFocus}>
+          <ObjectParamInput
+            disabled={false}
+            id="range"
+            label="$range"
+            onBlur={onBlur}
+            onChange={vi.fn()}
+            onFocus={onFocus}
+            param={{
+              name: 'range',
+              node: {
+                type: 'object',
+                attributes: {min: {type: 'objectAttribute', value: {type: 'number'}}},
+              },
+              type: {kind: 'any', array: false},
+              usages: [],
+              fields: [
+                {
+                  name: 'min',
+                  node: {type: 'number'},
+                  type: {kind: 'number', array: false},
+                  usages: [],
                 },
-                type: {kind: 'any', array: false},
-                usages: [],
-                fields: [
-                  {
-                    name: 'min',
-                    node: {type: 'number'},
-                    type: {kind: 'number', array: false},
-                    usages: [],
-                  },
-                ],
-              }}
-              renderField={(field) => <input aria-label={field.name} />}
-              value={{min: 1}}
-            />
-          </div>
-        </LayerProvider>
-      </ThemeProvider>,
+              ],
+            }}
+            renderField={(field) => <input aria-label={field.name} />}
+            value={{min: 1}}
+          />
+        </div>
+      </VisionTestProvider>,
     )
     const preview = screen.getByTestId('vision-params-form-range-object')
     fireEvent.focus(preview)

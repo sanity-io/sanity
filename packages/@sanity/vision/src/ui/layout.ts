@@ -57,6 +57,10 @@ export const layoutStyles = stylex.create({
   /** `grid-template-rows` and `grid-template-columns` of an Astryx grid */
   gridRows: (template: string) => ({gridTemplateRows: template}),
   gridColumns: (template: string) => ({gridTemplateColumns: template}),
+  /** Keeps an element with the `hidden` attribute hidden, which a `display` rule would show */
+  displayNone: {display: 'none'},
+  /** `display: flex` with `flex-direction: column` */
+  flexColumn: {display: 'flex', flexDirection: 'column'},
   /** `display: block` */
   block: {display: 'block'},
   /** Visible to assistive technology only */

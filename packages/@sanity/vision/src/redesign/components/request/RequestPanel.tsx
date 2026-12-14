@@ -674,10 +674,9 @@ export function RequestPanel(props: RequestPanelProps) {
             placement="top"
           >
             <Button
-              label={runLabel}
+              label={runDescription}
               icon={<Icon icon={isFetching ? StopIcon : PlayIcon} />}
               size="sm"
-              aria-label={runDescription}
               data-testid="vision-fetch-button"
               isDisabled={!isFetching && !request}
               onClick={isFetching ? onCancel : onRun}

@@ -22,6 +22,7 @@ export function VisionLabel(props: Omit<VisionTextProps, 'size'> & {size?: 0 | 1
   return (
     <VisionText
       as="div"
+      data-ui="Label"
       weight="semibold"
       {...rest}
       xstyle={[styles.label, size === 0 ? styles.size0 : styles.size1, xstyle]}

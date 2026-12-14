@@ -23,6 +23,9 @@ import {VisionText} from '../../../ui/VisionText'
 
 const labelStyles = stylex.create({uppercase: {textTransform: 'uppercase'}})
 
+/** How many frames the search field may take the focus back for as the menu opens */
+const MAX_FOCUS_FRAMES = 30
+
 /** Fits the menu to its labels, from a minimum width */
 const MENU_MIN_WIDTH = 240
 
@@ -66,25 +69,42 @@ export function OptionMenuButton({
   onOpen,
 }: OptionMenuButtonProps) {
   const searchRef = useRef<HTMLInputElement>(null)
-  const [open, setOpen] = useState(false)
   const hasSearch = searchPlaceholder !== undefined
 
   const handleOpenChange = useCallback(
     (isOpen: boolean) => {
-      setOpen(isOpen)
       if (isOpen) onOpen?.()
     },
     [onOpen],
   )
 
-  // The search field takes focus once the menu has opened, and keeps it until the user moves it.
-  // The menu focuses its first item as it opens, so the field takes the focus back a frame later.
-  useLayoutEffect(() => {
-    if (!open || !hasSearch) return undefined
-    searchRef.current?.focus({preventScroll: true})
-    const frame = requestAnimationFrame(() => searchRef.current?.focus({preventScroll: true}))
-    return () => cancelAnimationFrame(frame)
-  }, [open, hasSearch])
+  // The search field takes focus as the menu mounts it, and keeps it until the user moves it. The
+  // menu moves focus itself as it opens, at no fixed time the field could wait out, so the field
+  // takes the focus back for a few frames, until the first key or press of the user.
+  const attachSearch = useCallback((input: HTMLInputElement | null) => {
+    searchRef.current = input
+    if (!input) return undefined
+    let userMoved = false
+    let frames = 0
+    let frame = 0
+    const onInput = (event: Event) => {
+      if (event.target !== input) userMoved = true
+    }
+    const refocus = () => {
+      if (!input.isConnected || userMoved || frames > MAX_FOCUS_FRAMES) return
+      if (document.activeElement !== input) input.focus({preventScroll: true})
+      frames += 1
+      frame = requestAnimationFrame(refocus)
+    }
+    document.addEventListener('pointerdown', onInput, true)
+    document.addEventListener('keydown', onInput, true)
+    refocus()
+    return () => {
+      cancelAnimationFrame(frame)
+      document.removeEventListener('pointerdown', onInput, true)
+      document.removeEventListener('keydown', onInput, true)
+    }
+  }, [])
 
   return (
     <DropdownMenu
@@ -110,7 +130,7 @@ export function OptionMenuButton({
               }
               placeholder={searchPlaceholder}
               radius={2}
-              ref={searchRef}
+              ref={attachSearch}
               value={searchQuery}
             />
           </VStack>

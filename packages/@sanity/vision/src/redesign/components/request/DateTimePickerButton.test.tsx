@@ -1,10 +1,9 @@
 import {Schema} from '@sanity/schema'
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, cleanup, fireEvent, render, screen, within} from '@testing-library/react'
 import {type KeyboardEventHandler, type ReactNode, useState} from 'react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
+import {VisionTestProvider} from '../../../../test/TestProvider'
 import {type Params} from '../../../util/parseParams'
 import {ParamsForm} from './ParamsForm'
 
@@ -13,6 +12,7 @@ const schema = Schema.compile({name: 'test', types: []})
 const PICKED = '2026-03-04T05:06:00.000Z'
 
 vi.mock('sanity', () => ({
+  useColorSchemeValue: () => 'light',
   defineLocalesResources: (_namespace: string, resources: unknown) => resources,
   useSchema: () => schema,
 }))
@@ -44,7 +44,7 @@ vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/laz
   ),
 }))
 
-// @sanity/ui's ThemeProvider reads the color scheme preference
+// Astryx reads the color scheme and reduced motion preferences
 vi.stubGlobal(
   'matchMedia',
   vi.fn((query: string) => ({
@@ -58,8 +58,6 @@ vi.stubGlobal(
     dispatchEvent: vi.fn(),
   })),
 )
-
-const theme = buildTheme()
 
 function Harness(props: {initial: string}) {
   const [raw, setRaw] = useState(props.initial)
@@ -79,11 +77,9 @@ function Harness(props: {initial: string}) {
 
 function renderForm(initial = '{}') {
   render(
-    <ThemeProvider theme={theme}>
-      <LayerProvider>
-        <Harness initial={initial} />
-      </LayerProvider>
-    </ThemeProvider>,
+    <VisionTestProvider>
+      <Harness initial={initial} />
+    </VisionTestProvider>,
   )
   const field = screen.getByTestId('vision-params-form-createdAfter')
   return {
@@ -127,16 +123,27 @@ describe('the date and time param input', () => {
     expect(params()).toEqual({})
   })
 
-  it('closes on Escape and on a click outside it', () => {
+  it('closes on Escape and on a click outside it', async () => {
     const {openButton} = renderForm()
-    fireEvent.click(openButton())
-    fireEvent.keyUp(screen.getByTestId('date-picker'), {key: 'Escape'})
+    const press = async (element: HTMLElement) => {
+      await act(async () => {
+        fireEvent.pointerDown(element)
+        fireEvent.click(element)
+        await new Promise((resolve) => setTimeout(resolve, 50))
+      })
+    }
+    await press(openButton())
+    await act(async () => {
+      fireEvent.keyUp(screen.getByTestId('date-picker'), {key: 'Escape'})
+      await new Promise((resolve) => setTimeout(resolve, 50))
+    })
     expect(screen.queryByTestId('date-picker')).toBeNull()
 
-    fireEvent.click(openButton())
+    await press(openButton())
     expect(screen.queryByTestId('date-picker')).not.toBeNull()
-    act(() => {
-      fireEvent.mouseDown(document.body)
+    await act(async () => {
+      fireEvent.pointerDown(document.body)
+      await new Promise((resolve) => setTimeout(resolve, 50))
     })
     expect(screen.queryByTestId('date-picker')).toBeNull()
   })
@@ -145,13 +152,11 @@ describe('the date and time param input', () => {
     const onFocus = vi.fn()
     const onBlur = vi.fn()
     render(
-      <ThemeProvider theme={theme}>
-        <LayerProvider>
-          <div onBlur={onBlur} onFocus={onFocus}>
-            <Harness initial="{}" />
-          </div>
-        </LayerProvider>
-      </ThemeProvider>,
+      <VisionTestProvider>
+        <div onBlur={onBlur} onFocus={onFocus}>
+          <Harness initial="{}" />
+        </div>
+      </VisionTestProvider>,
     )
     const input = within(screen.getByTestId('vision-params-form-createdAfter')).getByRole('textbox')
     fireEvent.focus(input)

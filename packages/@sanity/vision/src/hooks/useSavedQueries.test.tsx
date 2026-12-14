@@ -34,6 +34,7 @@ const client = {
 const currentUser = {id: 'user-1'}
 
 vi.mock('sanity', () => ({
+  useColorSchemeValue: () => 'light',
   useClient: () => client,
   useCurrentUser: () => currentUser,
 }))

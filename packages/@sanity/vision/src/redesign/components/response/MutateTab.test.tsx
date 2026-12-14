@@ -1,10 +1,9 @@
 import {ClientError, type PromptRequest} from '@sanity/client'
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {cleanup, fireEvent, render, screen, waitFor, within} from '@testing-library/react'
 import {type RefAttributes, useImperativeHandle, useRef} from 'react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
+import {VisionTestProvider} from '../../../../test/TestProvider'
 import {type VisionCodeMirrorHandle} from '../../../codemirror/VisionCodeMirror'
 import {type AiCreditsClient} from '../../util/aiCredits'
 import {type GenerateMutationsClient} from '../../util/generateMutations'
@@ -22,6 +21,7 @@ vi.mock('./CodeDiff', () => ({
 }))
 
 vi.mock('sanity', () => ({
+  useColorSchemeValue: () => 'light',
   defineLocalesResources: (_namespace: string, resources: unknown) => resources,
   useSchema: () => undefined,
 }))
@@ -57,7 +57,7 @@ vi.mock('../../../codemirror/VisionCodeMirror', () => ({
   },
 }))
 
-// @sanity/ui's ThemeProvider reads the color scheme preference
+// Astryx reads the color scheme and reduced motion preferences
 vi.stubGlobal(
   'matchMedia',
   vi.fn((query: string) => ({
@@ -71,8 +71,6 @@ vi.stubGlobal(
     dispatchEvent: vi.fn(),
   })),
 )
-
-const theme = buildTheme()
 
 const CURRENT = [
   {_id: 'a', _rev: 'r1', _type: 'post', _updatedAt: '2026-10-14T10:00:00Z', title: 'Old'},
@@ -127,14 +125,17 @@ function Harness(props: {client: MutateTabClient; dataset?: string; result?: unk
 
 function renderTab(props: Parameters<typeof Harness>[0]) {
   const ui = (next: Parameters<typeof Harness>[0]) => (
-    <ThemeProvider theme={theme}>
-      <LayerProvider>
-        <Harness {...next} />
-      </LayerProvider>
-    </ThemeProvider>
+    <VisionTestProvider>
+      <Harness {...next} />
+    </VisionTestProvider>
   )
   const view = render(ui(props))
   return {...view, rerenderWith: (next: Parameters<typeof Harness>[0]) => view.rerender(ui(next))}
+}
+
+/** Astryx buttons are disabled with `aria-disabled`, which keeps them focusable */
+function isDisabled(element: HTMLElement): boolean {
+  return (element as HTMLButtonElement).disabled || element.getAttribute('aria-disabled') === 'true'
 }
 
 function editor(): HTMLTextAreaElement {
@@ -161,7 +162,7 @@ describe('MutateTab', () => {
     renderTab({client})
 
     write(PATCH)
-    expect(button('vision-mutate-apply').disabled).toBe(true)
+    expect(isDisabled(button('vision-mutate-apply'))).toBe(true)
     fireEvent.click(button('vision-mutate-preview'))
     const preview = await screen.findByTestId('vision-mutate-preview-result')
 
@@ -207,21 +208,21 @@ describe('MutateTab', () => {
     write(PATCH)
     fireEvent.click(button('vision-mutate-preview'))
     await screen.findByTestId('vision-mutate-preview-result')
-    expect(button('vision-mutate-apply').disabled).toBe(false)
+    expect(isDisabled(button('vision-mutate-apply'))).toBe(false)
 
     write(PATCH.replace('New', 'Newer'))
     expect(screen.getByTestId('vision-mutate-stale')).toBeTruthy()
-    expect(button('vision-mutate-apply').disabled).toBe(true)
+    expect(isDisabled(button('vision-mutate-apply'))).toBe(true)
     write(PATCH)
-    expect(button('vision-mutate-apply').disabled).toBe(false)
+    expect(isDisabled(button('vision-mutate-apply'))).toBe(false)
 
     fireEvent.click(screen.getByTestId('vision-mutate-auto-keys'))
-    expect(button('vision-mutate-apply').disabled).toBe(true)
+    expect(isDisabled(button('vision-mutate-apply'))).toBe(true)
     fireEvent.click(screen.getByTestId('vision-mutate-auto-keys'))
-    expect(button('vision-mutate-apply').disabled).toBe(false)
+    expect(isDisabled(button('vision-mutate-apply'))).toBe(false)
 
     rerenderWith({client, dataset: 'production'})
-    expect(button('vision-mutate-apply').disabled).toBe(true)
+    expect(isDisabled(button('vision-mutate-apply'))).toBe(true)
     expect(button('vision-mutate-apply').textContent).toBe(
       'vision.mutate.apply:{"dataset":"production"}',
     )
@@ -233,7 +234,7 @@ describe('MutateTab', () => {
     write(PATCH)
     fireEvent.click(button('vision-mutate-preview'))
     await screen.findByTestId('vision-mutate-preview-result')
-    expect(button('vision-mutate-apply').disabled).toBe(true)
+    expect(isDisabled(button('vision-mutate-apply'))).toBe(true)
     expect(screen.queryAllByTestId('code-diff')).toHaveLength(0)
   })
 
@@ -259,7 +260,7 @@ describe('MutateTab', () => {
     expect(screen.getByTestId('vision-mutate-invalid').textContent).toContain(
       'vision.mutate.invalid-json',
     )
-    expect(button('vision-mutate-preview').disabled).toBe(true)
+    expect(isDisabled(button('vision-mutate-preview'))).toBe(true)
     write('[{"create": {"_id": "a"}}, {"upsert": {}}]')
     expect(screen.getByTestId('vision-mutate-invalid').textContent).toBe(
       'vision.mutate.invalid-mutation:{"index":2}',

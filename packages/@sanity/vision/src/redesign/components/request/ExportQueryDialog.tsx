@@ -202,12 +202,14 @@ export function ExportQueryDialog({request, resolved, onClose}: ExportQueryDialo
           </VisionText>
           <VStack className={styles.exportTabs}>
             <TabList
+              role="tablist"
               onChange={(id) => setActiveId(id as ExportSnippetId)}
               size="sm"
               value={active.id}
             >
               {snippets.map((snippet) => (
                 <Tab
+                  id={`vision-export-${snippet.id}-tab`}
                   key={snippet.id}
                   label={snippet.title}
                   panelId={`vision-export-${snippet.id}-panel`}

@@ -1,11 +1,11 @@
 import {history, undo} from '@codemirror/commands'
 import {type Extension} from '@codemirror/state'
 import {EditorView} from '@codemirror/view'
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {act, render, screen} from '@testing-library/react'
 import {Activity, type RefObject} from 'react'
 import {describe, expect, it, vi} from 'vitest'
 
+import {VisionTestProvider} from '../../test/TestProvider'
 import {EDITOR_FONT_SIZE, firstEditorLineStyle} from './editorMetrics'
 import {historyCompartment} from './extensions'
 import {VisionCodeMirror, type VisionCodeMirrorHandle} from './VisionCodeMirror'
@@ -23,8 +23,7 @@ function editor(
   label = 'Editor',
 ) {
   return (
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    <ThemeProvider theme={studioTheme}>
+    <VisionTestProvider>
       <Activity mode={mode}>
         <VisionCodeMirror
           ref={ref}
@@ -34,7 +33,7 @@ function editor(
           extensions={extensions}
         />
       </Activity>
-    </ThemeProvider>
+    </VisionTestProvider>
   )
 }
 
@@ -70,8 +69,7 @@ describe('VisionCodeMirror', () => {
   it('starts its content flush under a header, and below a floating label otherwise', () => {
     const paddingTop = (underHeader: boolean) => {
       const {container, unmount} = render(
-        // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-        <ThemeProvider theme={studioTheme}>
+        <VisionTestProvider>
           <VisionCodeMirror
             initialValue=""
             label="Editor"
@@ -79,7 +77,7 @@ describe('VisionCodeMirror', () => {
             extensions={NO_EXTENSIONS}
             underHeader={underHeader}
           />
-        </ThemeProvider>,
+        </VisionTestProvider>,
       )
       const root = container.firstElementChild as HTMLElement
       const value = root.style.getPropertyValue('--vision-editor-content-padding-top')

@@ -260,8 +260,6 @@
  * `sanity dev`, where this stylesheet is injected later).
  */
 .panelBody {
-  display: flex;
-  flex: 1;
   flex-direction: column;
   min-height: 0;
   border-top: 1px solid var(--card-border-color);
@@ -718,11 +716,6 @@
   overflow: hidden;
   /* Turning critical for a failed fetch, and back, is a color change */
   transition: background-color 200ms ease;
-}
-
-/* The card sets `display: flex` through its `display` prop; see `.panelBody` */
-.resultContainer {
-  flex-direction: column;
 }
 
 /*

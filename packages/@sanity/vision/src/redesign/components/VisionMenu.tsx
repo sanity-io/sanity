@@ -52,6 +52,8 @@ function mergeTriggerProps(
     merged[key] = /^on[A-Z]/.test(key) ? chain(buttonProps[key], value) : value
   }
   for (const [key, value] of Object.entries(extra)) merged[key] = chain(buttonProps[key], value)
+  // A trigger that has an id keeps it: labels and scripts point at it
+  if (typeof buttonProps.id === 'string') merged.id = buttonProps.id
   const buttonRef = buttonProps.ref
   merged.ref = (node: HTMLElement | null) => {
     assignRef(buttonRef, node)
@@ -85,7 +87,9 @@ export function VisionMenuButton(props: VisionMenuButtonProps) {
   // enters it, which is the next time someone asks for it.
   const [tooltipHeldBack, setTooltipHeldBack] = useState(false)
   const {placement: side, alignment} = toAstryxPlacement(placement)
-  const {'aria-label': ariaLabel, children} = menu.props
+  const {children} = menu.props
+  // Names the menu where the id of the trigger does not, as a trigger with an id of its own keeps it
+  const ariaLabel = menu.props['aria-label'] ?? (button.props['aria-label'] as string | undefined)
 
   const handleOpenChange = (isOpen: boolean) => {
     setOpen(isOpen)
@@ -147,6 +151,7 @@ export interface VisionMenuItemProps {
   'tone'?: 'critical'
   'data-testid'?: string
   'onClick'?: (event: MouseEvent) => void
+  /** More under the label, such as why the item is disabled */
   'children'?: ReactNode
 }
 
@@ -173,7 +178,8 @@ export function VisionMenuItem(props: VisionMenuItemProps) {
       endContent={iconRight ? <Icon icon={iconRight} size="sm" /> : undefined}
       icon={icon ? <Icon icon={icon} size="sm" /> : undefined}
       isDisabled={disabled}
-      label={children ?? text}
+      description={children}
+      label={text}
       onClick={onClick}
       variant={tone === 'critical' ? 'destructive' : 'default'}
     />

@@ -2,7 +2,6 @@ import {Button} from '@astryxdesign/core/Button'
 import {HStack} from '@astryxdesign/core/HStack'
 import {Icon} from '@astryxdesign/core/Icon'
 import {IconButton} from '@astryxdesign/core/IconButton'
-import {Switch} from '@astryxdesign/core/Switch'
 import {VStack} from '@astryxdesign/core/VStack'
 import {type SanityClient} from '@sanity/client'
 import {AddIcon} from '@sanity/icons/Add'
@@ -31,6 +30,7 @@ import {VisionTextArea, VisionInput} from '../../../ui/inputs'
 import {layoutStyles} from '../../../ui/layout'
 import {VisionAutocomplete} from '../../../ui/VisionAutocomplete'
 import {VisionCard} from '../../../ui/VisionCard'
+import {VisionSwitch} from '../../../ui/VisionSwitch'
 import {VisionText} from '../../../ui/VisionText'
 import {type Params} from '../../../util/parseParams'
 import {stringifyParams} from '../../../util/stringifyParams'
@@ -535,8 +535,8 @@ function BooleanInput(props: {
   return (
     <VisionCard border radius={2} tone={invalid ? 'critical' : undefined}>
       <HStack align="center" gap={3} paddingInline={3} paddingBlock={2}>
-        <Switch
-          data-testid="vision-params-form-switch"
+        <VisionSwitch
+          testId="vision-params-form-switch"
           isDisabled={disabled}
           isLabelHidden
           label={label}

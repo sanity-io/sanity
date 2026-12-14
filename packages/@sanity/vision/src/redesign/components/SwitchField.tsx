@@ -1,9 +1,9 @@
 import {HStack} from '@astryxdesign/core/HStack'
-import {Switch} from '@astryxdesign/core/Switch'
 import {VStack} from '@astryxdesign/core/VStack'
 import {type ReactNode} from 'react'
 
 import {layoutStyles} from '../../ui/layout'
+import {VisionSwitch} from '../../ui/VisionSwitch'
 import {VisionText} from '../../ui/VisionText'
 import {HelpPopover} from './HelpPopover'
 
@@ -38,12 +38,12 @@ export function SwitchField(props: SwitchFieldProps) {
       {/* A flex container drops the line box an inline switch would sit on, which would leave
           room for descenders under it and push it off the centre line */}
       <HStack xstyle={layoutStyles.noShrink}>
-        <Switch
-          data-testid={testId}
+        <VisionSwitch
           isDisabled={disabled}
           isLabelHidden
           label={typeof title === 'string' ? title : (infoLabel ?? '')}
           onChange={onChange}
+          testId={testId}
           value={checked}
         />
       </HStack>

@@ -131,27 +131,44 @@ export function VisionAutocomplete<Option extends VisionAutocompleteOption>(
   const fallbackId = useId()
   const inputId = idProp ?? fallbackId
   const listboxId = `${inputId}-listbox`
-  const [open, setOpen] = useState(false)
+  // The text typed while the list is open, `null` while it is closed. It is the text the input
+  // shows, which the owner's `value` follows without ever resetting.
+  const [query, setQuery] = useState<string | null>(null)
+  const open = query !== null
   const [activeIndex, setActiveIndex] = useState(-1)
   const anchorRef = useRef<HTMLElement>(null)
   const [anchorWidth, setAnchorWidth] = useState<number | undefined>(undefined)
 
+  // A change of `value` that the typing did not make, a clear button say, ends the edit. The
+  // owner holds `value` still while the list is open, so typing never changes it.
+  const [previousValue, setPreviousValue] = useState(value)
+  if (value !== previousValue) {
+    setPreviousValue(value)
+    if (query !== null) {
+      setQuery(null)
+      setActiveIndex(-1)
+    }
+  }
+
   const listed = useMemo(
-    () => (filterOption ? options.filter((option) => filterOption(value, option)) : [...options]),
-    [filterOption, options, value],
+    () =>
+      filterOption
+        ? options.filter((option) => filterOption(query ?? value, option))
+        : [...options],
+    [filterOption, options, query, value],
   )
 
   const openList = () => {
     if (open || disabled) return
     setAnchorWidth(anchorRef.current?.getBoundingClientRect().width)
     setActiveIndex(-1)
-    setOpen(true)
+    setQuery(value)
     onQueryChange?.(value)
   }
 
   const closeList = () => {
     if (!open) return
-    setOpen(false)
+    setQuery(null)
     setActiveIndex(-1)
     onQueryChange?.(null)
   }
@@ -251,10 +268,12 @@ export function VisionAutocomplete<Option extends VisionAutocompleteOption>(
         onChange={(event) => {
           const next = event.currentTarget.value
           if (!open) {
+            // Typing opens the list, which reports the text it opened on before the edit
             setAnchorWidth(anchorRef.current?.getBoundingClientRect().width)
             setActiveIndex(-1)
-            setOpen(true)
+            onQueryChange?.(value)
           }
+          setQuery(next)
           onQueryChange?.(next)
         }}
         onClick={openList}
@@ -263,7 +282,7 @@ export function VisionAutocomplete<Option extends VisionAutocompleteOption>(
         placeholder={placeholder}
         role="combobox"
         style={openButton ? {paddingRight: '2rem'} : undefined}
-        value={value}
+        value={query ?? value}
       />
       {openButton ? (
         <button

@@ -26,10 +26,10 @@ export type VisionCardTone =
 type SurfaceTone = Exclude<VisionCardTone, 'neutral' | 'inherit'>
 type SelectableTone = Exclude<SurfaceTone, 'transparent'>
 
-const VisionCardToneContext = createContext<SurfaceTone>('default')
+const VisionCardToneContext = createContext<Exclude<VisionCardTone, 'inherit'>>('default')
 
 /** The tone of the nearest `VisionCard`, `default` outside one */
-export function useVisionCardTone(): SurfaceTone {
+export function useVisionCardTone(): Exclude<VisionCardTone, 'inherit'> {
   return use(VisionCardToneContext)
 }
 
@@ -232,14 +232,15 @@ export function VisionCard<T extends ElementType = 'div'>(props: VisionCardProps
   const interactive = isButton || (asProp !== undefined && typeof asProp !== 'string')
 
   const inherited = useVisionCardTone()
-  const tone: SurfaceTone =
-    toneProp === 'inherit' ? inherited : toneProp === 'neutral' ? 'default' : toneProp
-  const selectableTone: SelectableTone = tone === 'transparent' ? 'default' : tone
+  const tone = toneProp === 'inherit' ? inherited : toneProp
+  // `neutral` renders like `default`
+  const surfaceTone: SurfaceTone = tone === 'neutral' ? 'default' : tone
+  const selectableTone: SelectableTone = surfaceTone === 'transparent' ? 'default' : surfaceTone
   const contextValue = useMemo(() => tone, [tone])
 
   const sx = stylex.props(
     styles.root,
-    toneProp !== 'inherit' && toneStyles[tone],
+    toneProp !== 'inherit' && toneStyles[surfaceTone],
     interactive && selectableStyles[selectableTone],
     selected && selectedStyles[selectableTone],
     disabled && disabledStyles[selectableTone],

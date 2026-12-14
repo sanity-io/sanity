@@ -1,11 +1,13 @@
-import {Card, Flex, Label, Stack} from '@sanity/ui'
-import {Tooltip} from '@sanity/ui/tooltip'
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {type ReactNode} from 'react'
 import {fn, expect, screen, userEvent, within} from 'storybook/test'
-import {Text} from 'ui5'
 
+import {VisionCard} from '../../../ui/VisionCard'
+import {VisionLabel} from '../../../ui/VisionLabel'
 import {HighlightedCode} from '../HighlightedCode'
+import {VisionTooltip} from '../VisionTooltip'
 import {GenerateQueryButton} from './GenerateQueryButton'
 
 /**
@@ -27,15 +29,15 @@ type Story = StoryObj<typeof meta>
 
 function QueryEndChrome({action}: {action: ReactNode}) {
   return (
-    <Card border padding={4} radius={2} style={{maxWidth: 480}}>
-      <Stack gap={3}>
-        <Label muted size={1}>
+    <VisionCard border padding={4} radius={2} style={{maxWidth: 480}}>
+      <VStack gap={3}>
+        <VisionLabel muted size={1}>
           Query
-        </Label>
+        </VisionLabel>
         <HighlightedCode code={'*[_type == "author"]'} language="groq" size={1} />
-        <Flex>{action}</Flex>
-      </Stack>
-    </Card>
+        <HStack>{action}</HStack>
+      </VStack>
+    </VisionCard>
   )
 }
 
@@ -63,9 +65,9 @@ export const UnderQuery: Story = {
  */
 export const InTooltip: Story = {
   render: (args) => (
-    <Tooltip content={<Text size={1}>Uses AI credits</Text>} placement="bottom" portal>
+    <VisionTooltip content={<span>Uses AI credits</span>} placement="bottom">
       <GenerateQueryButton {...args} />
-    </Tooltip>
+    </VisionTooltip>
   ),
   play: async ({canvasElement}) => {
     const canvas = within(canvasElement)

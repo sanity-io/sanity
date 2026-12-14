@@ -689,6 +689,7 @@ export function QueryTab({animateFirstShow, tab, rootElement}: QueryTabProps) {
           xstyle={[layoutStyles.noShrink, layoutStyles.borderBottom]}
         >
           <TabList
+            role="tablist"
             onChange={(pane) => setMobilePane(pane === 'response' ? 'response' : 'request')}
             size="sm"
             value={mobilePane}
@@ -713,7 +714,7 @@ export function QueryTab({animateFirstShow, tab, rootElement}: QueryTabProps) {
           hidden={mobilePane !== 'request'}
           id={tabElementId('vision-mobile-request-pane')}
           role="tabpanel"
-          xstyle={layoutStyles.grow}
+          xstyle={[layoutStyles.grow, mobilePane !== 'request' && layoutStyles.displayNone]}
         >
           {requestPanel}
         </VStack>
@@ -723,7 +724,7 @@ export function QueryTab({animateFirstShow, tab, rootElement}: QueryTabProps) {
           hidden={mobilePane !== 'response'}
           id={tabElementId('vision-mobile-response-pane')}
           role="tabpanel"
-          xstyle={layoutStyles.grow}
+          xstyle={[layoutStyles.grow, mobilePane !== 'response' && layoutStyles.displayNone]}
         >
           {responsePanel}
         </VStack>

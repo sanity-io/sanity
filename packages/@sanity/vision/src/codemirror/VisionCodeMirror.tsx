@@ -20,7 +20,7 @@ import {
 } from 'react'
 import {useColorSchemeValue} from 'sanity'
 
-import {editorContentPaddingTop} from './editorMetrics'
+import {EDITOR_FONT_SIZE, editorContentPaddingTop} from './editorMetrics'
 import {historyCompartment} from './extensions'
 import {textChanges} from './textChanges'
 import {visionTooltips} from './tooltips'
@@ -33,6 +33,7 @@ import {whitespaceChanges} from './whitespaceChanges'
 const EDITING_IDLE_MS = 1_000
 
 interface EditorRootStyle extends CSSProperties {
+  '--vision-editor-font-size': string
   '--vision-editor-content-padding-top': string
 }
 
@@ -46,6 +47,7 @@ function EditorRoot({
   children: ReactNode
 }) {
   const style: EditorRootStyle = {
+    '--vision-editor-font-size': `${EDITOR_FONT_SIZE}px`,
     '--vision-editor-content-padding-top': editorContentPaddingTop(underHeader),
   }
 

@@ -1,15 +1,17 @@
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, cleanup, fireEvent, render, screen, within} from '@testing-library/react'
 import {type ReactNode} from 'react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
-import {textWithoutTooltips, tooltipOf} from '../../test/tooltip'
+import {VisionTestProvider} from '../../test/TestProvider'
+import {textWithoutTooltips, tooltipTexts} from '../../test/tooltip'
 import {ResultView, type ResultViewCopy} from './ResultView'
 
 const intentClick = vi.fn((event: {preventDefault: () => void}) => event.preventDefault())
 
-vi.mock('sanity', () => ({useDataset: () => 'test'}))
+vi.mock('sanity', () => ({
+  useColorSchemeValue: () => 'light',
+  useDataset: () => 'test',
+}))
 vi.mock('sanity/router', () => ({
   IntentLink: (props: {children: ReactNode}) => <a data-testid="intent-link">{props.children}</a>,
   useIntentLink: ({intent, params}: {intent: string; params: {id: string}}) => ({
@@ -18,7 +20,7 @@ vi.mock('sanity/router', () => ({
   }),
 }))
 
-// @sanity/ui's ThemeProvider reads the color scheme preference
+// Astryx reads the color scheme and reduced motion preferences
 vi.stubGlobal(
   'matchMedia',
   vi.fn((query: string) => ({
@@ -33,7 +35,6 @@ vi.stubGlobal(
   })),
 )
 
-const theme = buildTheme()
 const data = [
   {
     _id: 'drafts.a',
@@ -46,11 +47,9 @@ const data = [
 
 function renderResult(copy?: ResultViewCopy, datasetName = 'test') {
   return render(
-    <ThemeProvider theme={theme}>
-      <LayerProvider>
-        <ResultView copy={copy} data={data} datasetName={datasetName} />
-      </LayerProvider>
-    </ThemeProvider>,
+    <VisionTestProvider>
+      <ResultView copy={copy} data={data} datasetName={datasetName} />
+    </VisionTestProvider>,
   )
 }
 
@@ -163,13 +162,11 @@ describe('ResultView', () => {
     const copy = copyButton(id)
     const edit = editButton(id)!
 
-    expect(tooltipOf(copy)).toBeNull()
-    expect(tooltipOf(edit)).toBeNull()
+    expect(tooltipTexts()).toEqual([])
     fireEvent.mouseEnter(copy)
     fireEvent.focus(edit)
 
-    expect(tooltipOf(copy)?.textContent).toBe('Copy value')
-    expect(tooltipOf(edit)?.textContent).toBe('vision.result.edit-document')
+    expect(tooltipTexts()).toEqual(['Copy value', 'vision.result.edit-document'])
   })
 
   it('has no actions unless asked for, and still links document IDs', () => {

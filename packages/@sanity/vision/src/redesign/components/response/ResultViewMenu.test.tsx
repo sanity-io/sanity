@@ -1,11 +1,10 @@
 import {DocumentsIcon} from '@sanity/icons/Documents'
 import {JsonIcon} from '@sanity/icons/Json'
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
-import {cleanup, fireEvent, render, screen, waitFor, within} from '@testing-library/react'
+import {act, cleanup, fireEvent, render, screen, waitFor, within} from '@testing-library/react'
 import {useState} from 'react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
+import {VisionTestProvider} from '../../../../test/TestProvider'
 import {TreeViewIcon} from '../viewIcons'
 import {type ResultViewOption, ResultViewMenu} from './ResultViewMenu'
 
@@ -22,8 +21,6 @@ vi.stubGlobal(
     dispatchEvent: vi.fn(),
   })),
 )
-
-const theme = buildTheme()
 
 function shownText(element: HTMLElement): string {
   return element.textContent || ''
@@ -53,32 +50,29 @@ interface HarnessProps {
 function Harness({onChange, testId, views = VIEWS}: HarnessProps) {
   const [view, setView] = useState<View>('json')
   return (
-    <ThemeProvider theme={theme}>
-      <LayerProvider>
-        <ResultViewMenu
-          onChange={(next) => {
-            onChange(next)
-            setView(next)
-          }}
-          testId={testId}
-          value={view}
-          views={views}
-        />
-      </LayerProvider>
-    </ThemeProvider>
+    <VisionTestProvider>
+      <ResultViewMenu
+        onChange={(next) => {
+          onChange(next)
+          setView(next)
+        }}
+        testId={testId}
+        value={view}
+        views={views}
+      />
+    </VisionTestProvider>
   )
 }
 
 async function openMenu() {
-  fireEvent.click(screen.getByTestId('vision-result-view-button'))
-  let menu: HTMLElement | undefined
-  await waitFor(() => {
-    menu = screen
-      .getAllByTestId('vision-result-view-menu')
-      .find((candidate) => !candidate.closest('[style*="display: none"]'))
-    expect(menu).toBeTruthy()
+  const button = screen.getByTestId('vision-result-view-button')
+  await act(async () => {
+    button.focus()
+    fireEvent.pointerDown(button)
+    fireEvent.click(button)
+    await new Promise((resolve) => setTimeout(resolve, 50))
   })
-  return menu as HTMLElement
+  return screen.getByRole('menu')
 }
 
 describe('ResultViewMenu', () => {
@@ -88,12 +82,12 @@ describe('ResultViewMenu', () => {
     render(<Harness onChange={vi.fn()} />)
     const button = screen.getByTestId('vision-result-view-button')
     expect(shownText(button)).toBe('JSON')
-    expect(button.hasAttribute('aria-controls')).toBe(false)
+    expect(button.getAttribute('aria-expanded')).toBe('false')
 
     const menu = await openMenu()
+    expect(button.getAttribute('aria-expanded')).toBe('true')
     expect(button.getAttribute('aria-controls')).toBe(menu.id)
-    expect(within(menu).getByRole('menu', {hidden: true})).toBeTruthy()
-    const items = within(menu).getAllByRole('menuitemradio', {hidden: true})
+    const items = within(menu).getAllByRole('menuitemradio')
     expect(items.map((item) => item.textContent)).toEqual(['JSON', 'Tree', 'Documents'])
     expect(items.map((item) => item.getAttribute('aria-checked'))).toEqual([
       'true',
@@ -101,8 +95,11 @@ describe('ResultViewMenu', () => {
       'false',
     ])
 
-    fireEvent.keyDown(menu, {key: 'Escape'})
-    await waitFor(() => expect(button.hasAttribute('aria-controls')).toBe(false))
+    await act(async () => {
+      fireEvent.keyDown(items[0], {key: 'Escape'})
+      await new Promise((resolve) => setTimeout(resolve, 250))
+    })
+    expect(button.getAttribute('aria-expanded')).toBe('false')
   })
 
   it('shows each view with its icon, in the menu and on the button', async () => {
@@ -110,17 +107,24 @@ describe('ResultViewMenu', () => {
     const button = screen.getByTestId('vision-result-view-button')
     expect(iconNames(button)).toEqual(['json', 'chevron-down'])
 
-    const items = within(await openMenu()).getAllByRole('menuitemradio', {hidden: true})
+    const items = within(await openMenu()).getAllByRole('menuitemradio')
     expect(items.map((item) => iconNames(item)[0])).toEqual(['json', 'tree-view', 'documents'])
 
-    fireEvent.click(items[2])
+    await act(async () => {
+      fireEvent.click(items[2])
+      await new Promise((resolve) => setTimeout(resolve, 50))
+    })
     await waitFor(() => expect(iconNames(button)).toEqual(['documents', 'chevron-down']))
   })
 
   it('switches to the view picked from the menu', async () => {
     const onChange = vi.fn()
     render(<Harness onChange={onChange} />)
-    fireEvent.click(within(await openMenu()).getByTestId('vision-result-view-documents'))
+    await openMenu()
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('vision-result-view-documents'))
+      await new Promise((resolve) => setTimeout(resolve, 50))
+    })
     expect(onChange).toHaveBeenCalledWith('documents')
     expect(shownText(screen.getByTestId('vision-result-view-button'))).toBe('Documents')
   })

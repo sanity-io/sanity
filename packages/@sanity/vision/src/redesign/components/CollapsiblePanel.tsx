@@ -6,6 +6,7 @@ import {IconButton} from '@astryxdesign/core/IconButton'
 import {Tab, TabList} from '@astryxdesign/core/TabList'
 import {VStack} from '@astryxdesign/core/VStack'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactElement, type ReactNode, type SVGProps, useEffect, useRef} from 'react'
 import {useTranslation} from 'sanity/i18n'
 
@@ -56,6 +57,10 @@ export interface CollapsiblePanelTab {
   toolbar?: ReactNode
   content: ReactNode
 }
+
+const bodyStyles = stylex.create({
+  root: {display: 'flex', flex: 1},
+})
 
 export interface CollapsiblePanelProps {
   /** Prefix for the tab and panel element ids */
@@ -124,6 +129,7 @@ export function CollapsiblePanel(props: CollapsiblePanelProps) {
       <HStack align="center" className={styles.panelBar} gap={2} justify="between">
         <VStack className={styles.panelTabs} ref={stripRef}>
           <TabList
+            role="tablist"
             hasDivider={false}
             onChange={(tabId) => {
               onTabChange(tabId)
@@ -168,7 +174,7 @@ export function CollapsiblePanel(props: CollapsiblePanelProps) {
       {!collapsed && (
         <div
           aria-labelledby={elementId(`${activeTab.id}-tab`)}
-          className={cx(motion.body, styles.panelBody)}
+          className={cx(stylex.props(bodyStyles.root).className, motion.body, styles.panelBody)}
           id={elementId(`${activeTab.id}-panel`)}
           role="tabpanel"
         >

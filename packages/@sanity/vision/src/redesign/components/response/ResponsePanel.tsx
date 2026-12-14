@@ -423,6 +423,7 @@ export function ResponsePanel(props: ResponsePanelProps) {
           data-refreshing={hasResult && status === 'fetching'}
           data-testid="vision-result"
           tone={status === 'failed' ? 'critical' : 'default'}
+          xstyle={layoutStyles.flexColumn}
         >
           <div
             className={cx(styles.paneToolbar, styles.paneToolbarMain)}

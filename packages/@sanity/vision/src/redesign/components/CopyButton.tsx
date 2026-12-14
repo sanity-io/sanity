@@ -57,7 +57,11 @@ export function CopyButton({label, onCopy, disabled, testId = 'vision-copy'}: Co
           onClick={() => void handleClick()}
         />
       </VisionTooltip>
-      <span {...stylex.props(layoutStyles.visuallyHidden)} aria-live="polite">
+      <span
+        {...stylex.props(layoutStyles.visuallyHidden)}
+        aria-live="polite"
+        data-testid={`${testId}-announcement`}
+      >
         {copied ? t('vision.copied') : ''}
       </span>
     </>

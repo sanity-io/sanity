@@ -180,10 +180,13 @@ export function DocumentIdInput(props: DocumentIdInputProps) {
   const [heldValue, setHeldValue] = useState<string | null>(null)
   // What this field last wrote. When the value differs, something outside cleared or replaced it.
   const [written, setWritten] = useState(text)
+  // The input starts over then, as a new one, rather than keeping the text typed before
+  const [editKey, setEditKey] = useState(0)
   if (text !== written) {
     setWritten(text)
     setHeldValue(null)
     setSearchText(null)
+    setEditKey((key) => key + 1)
   }
   const activeQuery = searchText?.trim() || null
   const [hitsFor, setHitsFor] = useState<string | null>(activeQuery)
@@ -249,6 +252,7 @@ export function DocumentIdInput(props: DocumentIdInputProps) {
       filterOption={() => true}
       fontSize={1}
       id={id ?? fallbackId}
+      key={editKey}
       loading={loading}
       matchInputWidth={false}
       minListWidth={280}

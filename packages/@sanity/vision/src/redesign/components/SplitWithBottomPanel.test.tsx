@@ -1,15 +1,15 @@
-import {LayerProvider, ThemeProvider, useBoundaryElement} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {cleanup, fireEvent, render, screen} from '@testing-library/react'
 import {useState} from 'react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
+import {VisionTestProvider} from '../../../test/TestProvider'
 import {type VisionExperience, VisionExperienceContext} from '../store/VisionActorContext'
 import {PANEL_HEADER_HEIGHT} from './CollapsiblePanel'
 import {MIN_PANEL_BODY_HEIGHT} from './panelSnapShut'
 import {type BottomPanelState, SplitWithBottomPanel} from './SplitWithBottomPanel'
 
 vi.mock('sanity', () => ({
+  useColorSchemeValue: () => 'light',
   defineLocalesResources: (_namespace: string, resources: unknown) => resources,
 }))
 vi.mock('sanity/i18n', () => ({
@@ -17,7 +17,7 @@ vi.mock('sanity/i18n', () => ({
   useTranslation: () => ({t: (key: string) => key}),
 }))
 
-// @sanity/ui's ThemeProvider reads the color scheme preference
+// Astryx reads the color scheme and reduced motion preferences
 vi.stubGlobal(
   'matchMedia',
   vi.fn((query: string) => ({
@@ -36,17 +36,16 @@ vi.stubGlobal(
   'ResizeObserver',
   class {
     observe() {}
+    unobserve() {}
     disconnect() {}
   },
 )
 
-const theme = buildTheme()
 const EXPERIENCE: VisionExperience = {layout: 'columns'}
 
-/** Renders the test id of the boundary element its overlays would be kept inside */
+/** Marks where a region of a pane renders */
 function BoundaryProbe({testId}: {testId: string}) {
-  const boundary = useBoundaryElement().element
-  return <span data-boundary={boundary?.dataset.testid ?? 'none'} data-testid={testId} />
+  return <span data-testid={testId} />
 }
 
 function Pane({name}: {name: 'request' | 'response'}) {
@@ -71,43 +70,42 @@ afterEach(() => {
     'ResizeObserver',
     class {
       observe() {}
+      unobserve() {}
       disconnect() {}
     },
   )
 })
 
 describe('SplitWithBottomPanel', () => {
-  it('keeps the overlays of each pane inside that pane', () => {
+  it('renders the regions of each pane inside that pane', () => {
     render(
-      <ThemeProvider theme={theme}>
-        <LayerProvider>
-          <VisionExperienceContext value={EXPERIENCE}>
-            <Pane name="request" />
-            <Pane name="response" />
-          </VisionExperienceContext>
-        </LayerProvider>
-      </ThemeProvider>,
+      <VisionTestProvider>
+        <VisionExperienceContext value={EXPERIENCE}>
+          <Pane name="request" />
+          <Pane name="response" />
+        </VisionExperienceContext>
+      </VisionTestProvider>,
     )
 
     for (const name of ['request', 'response']) {
       for (const region of ['main', 'panel', 'footer']) {
-        expect(screen.getByTestId(`${name}-${region}-probe`).dataset.boundary).toBe(
-          `vision-${name}`,
-        )
+        expect(
+          screen
+            .getByTestId(`vision-${name}`)
+            .contains(screen.getByTestId(`${name}-${region}-probe`)),
+        ).toBe(true)
       }
     }
   })
 
   it("names each pane's divider after its own details panel", () => {
     render(
-      <ThemeProvider theme={theme}>
-        <LayerProvider>
-          <VisionExperienceContext value={EXPERIENCE}>
-            <Pane name="request" />
-            <Pane name="response" />
-          </VisionExperienceContext>
-        </LayerProvider>
-      </ThemeProvider>,
+      <VisionTestProvider>
+        <VisionExperienceContext value={EXPERIENCE}>
+          <Pane name="request" />
+          <Pane name="response" />
+        </VisionExperienceContext>
+      </VisionTestProvider>,
     )
 
     expect(screen.getByTestId('vision-request-split-handle').getAttribute('aria-label')).toBe(
@@ -158,13 +156,11 @@ function renderPane({minMainHeight}: {minMainHeight?: number} = {}) {
     },
   )
   render(
-    <ThemeProvider theme={theme}>
-      <LayerProvider>
-        <VisionExperienceContext value={EXPERIENCE}>
-          <ControlledPane minMainHeight={minMainHeight} />
-        </VisionExperienceContext>
-      </LayerProvider>
-    </ThemeProvider>,
+    <VisionTestProvider>
+      <VisionExperienceContext value={EXPERIENCE}>
+        <ControlledPane minMainHeight={minMainHeight} />
+      </VisionExperienceContext>
+    </VisionTestProvider>,
   )
   return {
     handle: screen.getByTestId('vision-response-split-handle'),

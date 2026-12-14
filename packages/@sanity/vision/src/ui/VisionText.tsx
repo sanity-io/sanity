@@ -145,6 +145,7 @@ export function VisionText(props: VisionTextProps) {
 
   return (
     <Component
+      data-ui="Text"
       {...rest}
       className={[sx.className, className].filter(Boolean).join(' ') || undefined}
       style={{...sx.style, ...style}}
