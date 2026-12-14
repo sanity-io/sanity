@@ -17,7 +17,9 @@ test(`unpublished documents can be deleted`, async ({page, createDraftDocument})
   await page.getByTestId('action-Delete').click()
   await page.getByTestId('confirm-button').click()
 
-  await expect(page.getByText('The document was successfully deleted')).toBeVisible()
+  await expect(
+    page.getByText('The document was successfully deleted').filter({visible: true}),
+  ).toBeVisible()
 })
 
 test(`published documents can be deleted`, async ({page, createDraftDocument}) => {
@@ -37,7 +39,9 @@ test(`published documents can be deleted`, async ({page, createDraftDocument}) =
   await page.getByTestId('action-Delete').click()
   await page.getByTestId('confirm-button').click()
 
-  await expect(page.getByText('The document was successfully deleted')).toBeVisible()
+  await expect(
+    page.getByText('The document was successfully deleted').filter({visible: true}),
+  ).toBeVisible()
 })
 
 test(`deleted document shows the right name from last revision`, async ({
@@ -68,7 +72,9 @@ test(`deleted document shows the right name from last revision`, async ({
   await page.getByTestId('confirm-button').click()
 
   // Wait for deletion to complete
-  await expect(page.getByText('The document was successfully deleted')).toBeVisible()
+  await expect(
+    page.getByText('The document was successfully deleted').filter({visible: true}),
+  ).toBeVisible()
 
   // Navigate back to the original document URL once it's deleted since it navigates back to the initial structure
   await page.goto(documentUrl)

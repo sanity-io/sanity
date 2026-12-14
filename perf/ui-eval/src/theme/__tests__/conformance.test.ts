@@ -86,6 +86,21 @@ describe('theme conformance', () => {
     expect(result.spacing.checked).toBe(0)
   })
 
+  test('nothing checked has no score', () => {
+    const result = checkConformance([], indexTokens(fixture, 'light'))
+    expect(conformanceScore(result)).toBeNull()
+  })
+
+  test('icon sizes are not font sizes', () => {
+    const tokens = {
+      ...fixture,
+      light: {...fixture.light, 'font.text.9.font-size': '91px', 'font.text.9.icon-size': '93px'},
+    }
+    const light = indexTokens(tokens, 'light')
+    expect(light.fontSize.get(91)).toEqual(['font.text.9.font-size'])
+    expect(light.fontSize.has(93)).toBe(false)
+  })
+
   test('rejects a file that does not follow the contract', () => {
     expect(() => validateThemeTokens({version: 2})).toThrow(/unsupported version/)
     expect(() => validateThemeTokens({version: 1, accent: '#000', light: {}})).toThrow(

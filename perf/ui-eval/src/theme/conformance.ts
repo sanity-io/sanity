@@ -169,12 +169,13 @@ export function mergeConformance(results: ConformanceResult[]): ConformanceResul
 }
 
 /** Matched share over every checked value, 0–1 (1 when nothing was checked). */
-export function conformanceScore(result: ConformanceResult): number {
+/** Share of checked values that matched a token; null when nothing was checked. */
+export function conformanceScore(result: ConformanceResult): number | null {
   let checked = 0
   let matched = 0
   for (const property of THEME_PROPERTIES) {
     checked += result[property].checked
     matched += result[property].matched
   }
-  return checked === 0 ? 1 : matched / checked
+  return checked === 0 ? null : matched / checked
 }

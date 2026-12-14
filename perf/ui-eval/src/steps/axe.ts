@@ -4,6 +4,7 @@ import path from 'node:path'
 import {type AxeRecord, summarizeAxe} from '../a11y/axe'
 import {runKeyboardWalk, type WalkResult} from '../a11y/keyboard'
 import {type Scheme} from '../manifest/types'
+import {readRunShotIds} from '../shots/runIndex'
 import {openStudioSession} from '../shots/session'
 import {log, readJson, writeJson} from '../util'
 import {type Step} from './types'
@@ -14,13 +15,16 @@ import {type Step} from './types'
  */
 export const axeStep: Step = async (context) => {
   const axeDir = path.join(context.outDir, 'a11y', 'axe')
+  const runIds = readRunShotIds(path.join(context.outDir, 'shots'))
   const records: AxeRecord[] = fs.existsSync(axeDir)
     ? fs
         .readdirSync(axeDir)
         .filter((file) => file.endsWith('.json'))
+        .filter((file) => !runIds || runIds.has(path.basename(file, '.json')))
         .map((file) => readJson<AxeRecord>(path.join(axeDir, file)))
     : []
   const axe = summarizeAxe(records)
+  const scanned = records.length > 0
 
   const walks = context.manifest.keyboardWalks.filter((walk) => context.phases.includes(walk.phase))
   const schemes: Scheme[] = context.filter.schemes ?? ['light', 'dark']
@@ -49,16 +53,17 @@ export const axeStep: Step = async (context) => {
   writeJson(path.join(context.outDir, 'a11y', 'summary.json'), {axe, keyboard})
   const errors = results.filter((result) => result.status === 'error')
   return {
-    status: errors.length > 0 ? 'failed' : 'ok',
+    status: errors.length > 0 || !scanned ? 'failed' : 'ok',
     summary: {
       statesScanned: axe.states,
       violations: axe.violations,
       nodes: axe.nodes,
-      weighted: axe.weighted,
+      // A run without axe records must not read as zero violations in the rubric
+      weighted: scanned ? axe.weighted : null,
       keyboard,
     },
     notes: [
-      records.length === 0
+      !scanned
         ? 'no axe results: run the shots step first'
         : `axe on ${axe.states} states: ${axe.violations.critical} critical, ${axe.violations.serious} serious, ${axe.violations.moderate} moderate, ${axe.violations.minor} minor (weighted ${axe.weighted})`,
       ...Object.entries(axe.byRule)
