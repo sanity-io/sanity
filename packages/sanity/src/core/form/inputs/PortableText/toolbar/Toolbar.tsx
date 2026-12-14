@@ -35,12 +35,16 @@ interface ToolbarProps {
 }
 
 const styles = stylex.create({
+  // Astryx sizes an icon-only button, and the style select, by the theme's element size, which is
+  // taller than the studio's default button. The toolbar keeps the studio's size, 25px, so the
+  // block styles, the actions and the insert menu fit in a pane as narrow as the document pane.
   root: {
-    minHeight: 0,
-    minWidth: 0,
-    alignItems: 'center',
-    display: 'flex',
-    width: '100%',
+    '--size-element-md': primitives['--sanity-font-text-2-icon-size'],
+    'minHeight': 0,
+    'minWidth': 0,
+    'alignItems': 'center',
+    'display': 'flex',
+    'width': '100%',
   },
   styleSelectFlex: {
     minHeight: 0,
