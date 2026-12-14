@@ -1,10 +1,11 @@
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {type ColorTints} from '@sanity/color'
-import {getTheme_v2} from '@sanity/ui/theme'
+import * as stylex from '@stylexjs/stylex'
 import {AnimatePresence, motion, type Transition, type Variants} from 'motion/react'
 import {useCallback, useEffect, useId, useMemo, useReducer, useState} from 'react'
-import {css, styled} from 'styled-components'
-import {Text, Box} from 'ui5'
 
+import {Box, Text, useTheme_v2} from '../../../../../kit'
+import {sx} from '../../../../../kit/sx'
 import {usePresenceReporter} from '../../../../presence/overlay/tracker'
 import {type FieldPresenceData, type FormNodePresence} from '../../../../presence/types'
 import {useUserColor} from '../../../../user-color/hooks'
@@ -35,75 +36,79 @@ const CONTENT_TEXT_TRANSITION: Transition = {
   delay: 0.15,
 }
 
-const CursorLine = styled.span<{$tints: ColorTints}>(({theme, $tints}) => {
-  const isDark = getTheme_v2(theme)?.color._dark
-  const bg = $tints[isDark ? 400 : 500].hex
-  const fg = $tints[isDark ? 900 : 50].hex
-
-  return css`
-    --presence-cursor-bg: ${bg};
-    --presence-cursor-fg: ${fg};
-
-    border-left: 1px solid transparent;
-    border-color: var(--presence-cursor-bg);
-    margin-left: -1px;
-    position: relative;
-    word-break: normal;
-    white-space: normal;
-    mix-blend-mode: unset;
-    pointer-events: none;
-  `
+const styles = stylex.create({
+  cursorLine: (bg: string, fg: string) => ({
+    '--presence-cursor-bg': bg,
+    '--presence-cursor-fg': fg,
+    'borderLeftWidth': 1,
+    'borderLeftStyle': 'solid',
+    'borderLeftColor': 'var(--presence-cursor-bg)',
+    'marginLeft': -1,
+    'position': 'relative',
+    'wordBreak': 'normal',
+    'whiteSpace': 'normal',
+    'mixBlendMode': 'unset',
+    'pointerEvents': 'none',
+  }),
+  cursorDot: {
+    'backgroundColor': 'var(--presence-cursor-bg)',
+    'borderRadius': '50%',
+    'width': DOT_SIZE,
+    'height': DOT_SIZE,
+    'position': 'absolute',
+    'top': -(DOT_SIZE - 1),
+    'left': -0.5,
+    'transform': 'translateX(-50%)',
+    'mixBlendMode': 'unset',
+    'zIndex': 0,
+    'pointerEvents': 'all',
+    // Increase the hit area of the cursor dot
+    '::before': {
+      content: '""',
+      position: 'absolute',
+      top: -(DOT_SIZE / 2),
+      left: '50%',
+      transform: 'translateX(-50%)',
+      width: DOT_SIZE * 2,
+      height: DOT_SIZE * 3,
+      opacity: 0.5,
+    },
+  },
+  userBox: {
+    position: 'absolute',
+    top: -(DOT_SIZE * 1.5),
+    left: -(DOT_SIZE * 0.75),
+    transformOrigin: 'left',
+    whiteSpace: 'nowrap',
+    paddingBlock: 3,
+    paddingInline: 6,
+    boxSizing: 'border-box',
+    borderRadius: primitives['--sanity-radius-4'],
+    backgroundColor: 'var(--presence-cursor-bg)',
+    zIndex: 1,
+    mixBlendMode: 'unset',
+    userSelect: 'none',
+  },
+  userText: {
+    color: 'var(--presence-cursor-fg)',
+    mixBlendMode: 'unset',
+  },
 })
 
-const CursorDot = styled.div`
-  background-color: var(--presence-cursor-bg);
-  border-radius: 50%;
-  width: ${DOT_SIZE}px;
-  height: ${DOT_SIZE}px;
-  position: absolute;
-  top: -${DOT_SIZE - 1}px;
-  left: -0.5px;
-  transform: translateX(-50%);
-  mix-blend-mode: unset;
-  z-index: 0;
-  pointer-events: all;
+const MotionBox = motion.create(Box)
+const MotionText = motion.create(Text)
 
-  // Increase the hit area of the cursor dot
-  &:before {
-    content: '';
-    position: absolute;
-    top: -${DOT_SIZE / 2}px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: ${DOT_SIZE * 2}px;
-    height: ${DOT_SIZE * 3}px;
-    opacity: 0.5;
-  }
-`
+function CursorLine(props: React.ComponentProps<'span'> & {tints: ColorTints}): React.JSX.Element {
+  const {tints, className, style, ...rest} = props
+  const isDark = useTheme_v2().color._dark
+  const bg = tints[isDark ? 400 : 500].hex
+  const fg = tints[isDark ? 900 : 50].hex
+  return <span {...rest} {...sx([styles.cursorLine(bg, fg)], className, style)} />
+}
 
-const UserBox = styled(motion.create(Box))(({theme}) => {
-  const radius = getTheme_v2(theme)?.radius[4]
-
-  return css`
-    position: absolute;
-    top: -${DOT_SIZE * 1.5}px;
-    left: -${DOT_SIZE * 0.75}px;
-    transform-origin: left;
-    white-space: nowrap;
-    padding: 3px 6px;
-    box-sizing: border-box;
-    border-radius: ${radius}px;
-    background-color: var(--presence-cursor-bg);
-    z-index: 1;
-    mix-blend-mode: unset;
-    user-select: none;
-  `
-})
-
-const UserText = styled(motion.create(Text))`
-  color: var(--presence-cursor-fg);
-  mix-blend-mode: unset;
-`
+function CursorDot(): React.JSX.Element {
+  return <div {...stylex.props(styles.cursorDot)} />
+}
 
 interface UserPresenceCursorProps {
   children?: React.ReactNode
@@ -170,7 +175,7 @@ export function UserPresenceCursor(props: UserPresenceCursorProps): React.JSX.El
   return (
     <>
       <CursorLine
-        $tints={tints}
+        tints={tints}
         contentEditable={false}
         data-testid={testId}
         onMouseEnter={handleMouseEnter}
@@ -179,15 +184,16 @@ export function UserPresenceCursor(props: UserPresenceCursorProps): React.JSX.El
       >
         <AnimatePresence>
           {hovered && (
-            <UserBox
+            <MotionBox
               animate="animate"
               exit="exit"
               flex={1}
               initial="initial"
               transition={CONTENT_BOX_TRANSITION}
               variants={CONTENT_BOX_VARIANTS}
+              xstyle={styles.userBox}
             >
-              <UserText
+              <MotionText
                 animate="animate"
                 exit="exit"
                 initial="initial"
@@ -195,12 +201,13 @@ export function UserPresenceCursor(props: UserPresenceCursorProps): React.JSX.El
                 transition={CONTENT_TEXT_TRANSITION}
                 variants={CONTENT_TEXT_VARIANTS}
                 weight="medium"
-                forwardedAs="div"
+                as="div"
                 trim={true}
+                xstyle={styles.userText}
               >
                 {user.displayName}
-              </UserText>
-            </UserBox>
+              </MotionText>
+            </MotionBox>
           )}
         </AnimatePresence>
 

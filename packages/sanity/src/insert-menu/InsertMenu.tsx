@@ -1,16 +1,28 @@
-/* oxlint-disable no-restricted-imports -- this vendored insert menu mirrors the app-frontend build and uses @sanity/ui primitives directly; the studio ui-components wrappers are not API-compatible (e.g. MenuItem with children) */
 import {SearchIcon} from '@sanity/icons/Search'
 import {ThLargeIcon} from '@sanity/icons/ThLarge'
 import {UlistIcon} from '@sanity/icons/Ulist'
 import {type InsertMenuOptions, type SchemaType} from '@sanity/types'
-import {Button, Tab, TabList, TextInput} from '@sanity/ui'
-import {Menu, MenuItem, type MenuItemProps} from '@sanity/ui/menu'
-import {Tooltip} from '@sanity/ui/tooltip'
+import * as stylex from '@stylexjs/stylex'
 import startCase from 'lodash-es/startCase.js'
-import {useReducer, useState, type ChangeEvent, type CSSProperties} from 'react'
+import {useReducer, useState, type ChangeEvent} from 'react'
 import {isValidElementType} from 'react-is'
-import {Text, Flex, Grid, Box, Icon, type IconProps} from 'ui5'
 
+import {
+  Box,
+  Button,
+  Flex,
+  Grid,
+  Icon,
+  type IconProps,
+  Menu,
+  MenuItem,
+  type MenuItemProps,
+  Tab,
+  TabList,
+  Text,
+  TextInput,
+  Tooltip,
+} from '../kit'
 import {getSchemaTypeIcon} from './getSchemaTypeIcon'
 
 type InsertMenuGroup = NonNullable<InsertMenuOptions['groups']>[number] & {selected: boolean}
@@ -44,10 +56,54 @@ function fullInsertMenuReducer(state: InsertMenuState, event: InsertMenuEvent): 
 
 const ALL_ITEMS_GROUP_NAME = 'all-items'
 
-const gridStyle: CSSProperties = {
-  gridTemplateColumns: 'repeat(auto-fill, minmax(118px, 1fr))',
-  alignItems: 'start',
-}
+const styles = stylex.create({
+  options: {
+    borderBottomWidth: 1,
+    borderBottomStyle: 'solid',
+    borderBottomColor: 'var(--card-border-color)',
+  },
+  grid: {
+    gridTemplateColumns: 'repeat(auto-fill, minmax(118px, 1fr))',
+    alignItems: 'start',
+  },
+  gridItem: {
+    overflow: 'hidden',
+  },
+  gridPreview: {
+    backgroundColor: 'var(--card-muted-bg-color)',
+    paddingBottom: '66.6%',
+    position: 'relative',
+  },
+  gridIconWrapper: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: '100%',
+    height: '100%',
+  },
+  gridIcon: {
+    color: 'var(--card-icon-color)',
+  },
+  gridImage: {
+    objectFit: 'contain',
+    width: '100%',
+    height: '100%',
+    position: 'absolute',
+    inset: 0,
+  },
+  gridOutline: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: '100%',
+    height: '100%',
+    boxShadow: 'inset 0 0 0 0.5px var(--card-fg-color)',
+    opacity: 0.1,
+  },
+  gridTitle: {
+    color: 'inherit',
+  },
+})
 
 /** @alpha */
 export type InsertMenuProps = InsertMenuOptions & {
@@ -98,7 +154,7 @@ export function InsertMenu(props: InsertMenuProps): React.JSX.Element {
         <Box
           {...(showingAnyOptions
             ? {
-                style: {borderBottom: '1px solid var(--card-border-color)'},
+                xstyle: styles.options,
                 paddingBottom: 1,
               }
             : {})}
@@ -173,7 +229,7 @@ export function InsertMenu(props: InsertMenuProps): React.JSX.Element {
               </Text>
             </Box>
           ) : !selectedView ? null : selectedView.name === 'grid' ? (
-            <Grid gridAutoRows="auto" flexBasis="0%" flexGrow={1} gap={1} style={gridStyle}>
+            <Grid gridAutoRows="auto" flexBasis="0%" flexGrow={1} gap={1} xstyle={styles.grid}>
               {filteredSchemaTypes.map((schemaType) => (
                 <GridMenuItem
                   key={schemaType.name}
@@ -267,68 +323,33 @@ function GridMenuItem(props: GridMenuItemProps) {
   const hasPreviewImage = Boolean(props.previewImageUrl) && !failedToLoad
 
   return (
-    <MenuItem padding={0} radius={2} onClick={props.onClick} style={{overflow: 'hidden'}}>
+    <MenuItem padding={0} radius={2} onClick={props.onClick} xstyle={styles.gridItem}>
       <Flex flexDirection="column" gap={1} padding={1}>
-        <Box
-          flexBasis="auto"
-          flexGrow={0}
-          flexShrink={0}
-          style={{
-            backgroundColor: 'var(--card-muted-bg-color)',
-            paddingBottom: '66.6%',
-            position: 'relative',
-          }}
-        >
+        <Box flexBasis="auto" flexGrow={0} flexShrink={0} xstyle={styles.gridPreview}>
           {isValidElementType(IconComponent) && !hasPreviewImage ? (
-            <Flex
-              alignItems="center"
-              justifyContent="center"
-              style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                width: '100%',
-                height: '100%',
-              }}
-            >
+            <Flex alignItems="center" justifyContent="center" xstyle={styles.gridIconWrapper}>
               <Icon
                 size={1}
                 muted
                 icon={IconComponent as IconProps['icon']}
-                style={{color: 'var(--card-icon-color)'}}
+                xstyle={styles.gridIcon}
               />
             </Flex>
           ) : null}
           {hasPreviewImage ? (
             <img
               src={props.previewImageUrl}
-              style={{
-                objectFit: 'contain',
-                width: '100%',
-                height: '100%',
-                position: 'absolute',
-                inset: 0,
-              }}
+              {...stylex.props(styles.gridImage)}
               onError={() => {
                 setFailedToLoad(true)
               }}
             />
           ) : null}
 
-          <div
-            style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              width: '100%',
-              height: '100%',
-              boxShadow: 'inset 0 0 0 0.5px var(--card-fg-color)',
-              opacity: 0.1,
-            }}
-          />
+          <div {...stylex.props(styles.gridOutline)} />
         </Box>
         <Box flexBasis="auto" flexGrow={0} flexShrink={0} paddingX={2} paddingY={1}>
-          <Text size={1} weight="medium" as="div" trim={true} style={{color: 'inherit'}}>
+          <Text size={1} weight="medium" as="div" trim={true} xstyle={styles.gridTitle}>
             {props.schemaType.title ?? props.schemaType.name}
           </Text>
         </Box>

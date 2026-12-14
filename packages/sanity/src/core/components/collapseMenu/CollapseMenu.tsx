@@ -1,3 +1,4 @@
+import * as stylex from '@stylexjs/stylex'
 import difference from 'lodash-es/difference.js'
 import {
   Children,
@@ -11,9 +12,8 @@ import {
   useState,
   type RefAttributes,
 } from 'react'
-import {css, styled} from 'styled-components'
-import {Flex, type MarginProps, type GapProps} from 'ui5'
 
+import {Flex, type GapProps, type LayoutProps} from '../../../kit'
 import {type MenuButtonProps} from '../../../ui-components/menuButton/MenuButton'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {ContextMenuButton} from '../contextMenuButton/ContextMenuButton'
@@ -39,41 +39,28 @@ const FOCUS_RING_PADDING = 3
 
 const NO_ELEMENTS: React.JSX.Element[] = []
 
-const OPTION_STYLE = css`
-  list-style: none;
-  display: flex;
-  white-space: nowrap;
-
-  &[data-hidden='true'] {
-    opacity: 0;
-    visibility: hidden;
-  }
-`
-
-const OuterFlex = styled(Flex)`
-  padding: ${FOCUS_RING_PADDING}px;
-  margin: -${FOCUS_RING_PADDING}px;
-  box-sizing: border-box;
-`
-
-const RootFlex = styled(Flex)`
-  border-radius: inherit;
-  position: relative;
-`
-
-const RowFlex = styled(Flex)`
-  width: max-content;
-  &[data-hidden='true'] {
-    visibility: hidden;
-    position: relative;
-    margin-top: -1px;
-    height: 1px;
-  }
-`
-
-const OptionObserveElement = styled(ObserveElement)`
-  ${OPTION_STYLE}
-`
+const styles = stylex.create({
+  option: {
+    listStyle: 'none',
+    whiteSpace: 'nowrap',
+  },
+  outer: {
+    padding: FOCUS_RING_PADDING,
+    margin: -FOCUS_RING_PADDING,
+    boxSizing: 'border-box',
+  },
+  root: {
+    borderRadius: 'inherit',
+    position: 'relative',
+  },
+  row: {
+    width: 'max-content',
+    visibility: {'default': null, ':is([data-hidden="true"])': 'hidden'},
+    position: {'default': null, ':is([data-hidden="true"])': 'relative'},
+    marginTop: {'default': null, ':is([data-hidden="true"])': -1},
+    height: {'default': null, ':is([data-hidden="true"])': 1},
+  },
+})
 
 function _isReactElement(node: unknown): node is React.JSX.Element {
   return Boolean(node)
@@ -299,16 +286,23 @@ export function AutoCollapseMenu(
   )
 
   return (
-    <OuterFlex
+    <Flex
       alignItems="center"
       data-ui="CollapseMenu"
       overflow="hidden"
       ref={setRootRef}
+      xstyle={styles.outer}
       {...rest}
     >
-      <RootFlex flexDirection="column" flexBasis="0%" flexGrow={1} justifyContent="center">
+      <Flex
+        flexDirection="column"
+        flexBasis="0%"
+        flexGrow={1}
+        justifyContent="center"
+        xstyle={styles.root}
+      >
         {/* The actual visible options */}
-        <RowFlex gap={gap}>
+        <Flex gap={gap} xstyle={styles.row}>
           {pendingIntersections.length === 0 &&
             visibleMenuOptions.map((optionElement, index) => {
               const {dividerBefore, tooltipText = '', tooltipProps = {}} = optionElement.props
@@ -330,7 +324,7 @@ export function AutoCollapseMenu(
                 </Fragment>
               )
             })}
-        </RowFlex>
+        </Flex>
         {/* The hidden rows measure against the outer element, known after the first commit.
             Mounting them then, rather than with a viewport root they would re-measure against a
             commit later, keeps it to one measurement; both commits happen before the first paint. */}
@@ -358,11 +352,11 @@ export function AutoCollapseMenu(
             />
           </>
         )}
-      </RootFlex>
+      </Flex>
 
       {/* Show the collapsed items that doesn't fit in a menu */}
       {overflowingCollapsedOptionElements.length > 0 && (
-        <Flex marginLeft={gap as MarginProps['marginLeft']}>
+        <Flex marginLeft={gap as LayoutProps['marginLeft']}>
           <CollapseOverflowMenu
             disableRestoreFocusOnClose={disableRestoreFocusOnClose}
             menuButton={menuButton}
@@ -372,7 +366,7 @@ export function AutoCollapseMenu(
           />
         </Flex>
       )}
-    </OuterFlex>
+    </Flex>
   )
 }
 
@@ -386,7 +380,7 @@ const RenderHidden = memo(function RenderHidden(props: {
 }) {
   const {elements, gap, intersectionOptions, leading, onIntersectionChange} = props
   return (
-    <RowFlex data-hidden aria-hidden="true" gap={gap} overflow="hidden">
+    <Flex data-hidden aria-hidden="true" gap={gap} overflow="hidden" xstyle={styles.row}>
       {leading &&
         // A footprint only: it must not answer queries meant for the element it stands in for,
         // nor reach the caller through that element's ref (`cloneElement` keeps it otherwise)
@@ -404,7 +398,8 @@ const RenderHidden = memo(function RenderHidden(props: {
           <Fragment key={element.key}>
             {dividerBefore && index !== 0 && <CollapseMenuDivider hidden />}
 
-            <OptionObserveElement
+            <ObserveElement
+              xstyle={styles.option}
               options={intersectionOptions}
               // Entries are delivered oldest first, so the last one is current
               onIntersectionChange={(e) => onIntersectionChange(e[e.length - 1], element)}
@@ -415,10 +410,10 @@ const RenderHidden = memo(function RenderHidden(props: {
                   'aria-hidden': true,
                 })}
               </Flex>
-            </OptionObserveElement>
+            </ObserveElement>
           </Fragment>
         )
       })}
-    </RowFlex>
+    </Flex>
   )
 })

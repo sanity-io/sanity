@@ -1,11 +1,10 @@
-import {Card} from '@sanity/ui'
-import {VStack} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {Card, VStack} from '../../../../../../kit'
 import {TEXT_STYLES} from '../textStyles'
 
 const STYLE_TITLES: Record<string, string> = {

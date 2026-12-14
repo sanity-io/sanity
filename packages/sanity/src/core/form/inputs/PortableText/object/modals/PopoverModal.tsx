@@ -1,5 +1,4 @@
 import {CloseIcon} from '@sanity/icons/Close'
-import {BoundaryElementProvider, useClickOutsideEvent, useGlobalKeyDown} from '@sanity/ui'
 import {
   type ComponentProps,
   type ReactNode,
@@ -11,8 +10,15 @@ import {
 } from 'react'
 import FocusLock from 'react-focus-lock'
 import {type PortableTextEditorElement} from 'sanity/_singletons'
-import {Text, Flex, Box} from 'ui5'
 
+import {
+  BoundaryElementProvider,
+  Box,
+  Flex,
+  Text,
+  useClickOutsideEvent,
+  useGlobalKeyDown,
+} from '../../../../../../kit'
 import {Button} from '../../../../../../ui-components/button/Button'
 import {type PopoverProps} from '../../../../../../ui-components/popover/Popover'
 import {LoadingBlock} from '../../../../../components/loadingBlock/LoadingBlock'

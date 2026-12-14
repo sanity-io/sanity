@@ -1,8 +1,6 @@
-import {Card, Skeleton, TextSkeleton} from '@sanity/ui'
-import {Box, Flex, type PaddingProps} from 'ui5'
-
+import {Box, Card, Flex, Skeleton, TextSkeleton} from '../../../../kit'
 import {PREVIEW_SIZES} from '../../../components/previews/constants'
-import {TEXT_STYLE_PADDING} from './text/constants'
+import {type PaddingProps, TEXT_STYLE_PADDING} from './text/constants'
 
 interface BlockFallbackProps {
   hasBlockActions: boolean

@@ -6,12 +6,10 @@ import {
 import {CollapseIcon} from '@sanity/icons/Collapse'
 import {ExpandIcon} from '@sanity/icons/Expand'
 import {type ObjectSchemaType, type Path, type SchemaType} from '@sanity/types'
-import {useElementSize} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {memo, type MouseEvent, useCallback, useMemo, useState} from 'react'
-import {css, styled} from 'styled-components'
-import {Flex, Box} from 'ui5'
 
+import {Box, Flex, useElementSize, useToast} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {useRovingFocus} from '../../../../components/rovingFocus/useRovingFocus'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -35,30 +33,30 @@ interface ToolbarProps {
   readOnly?: boolean
 }
 
-const RootFlex = styled(Flex)`
-  width: 100%;
-`
-
-const StyleSelectBox = styled(Box)`
-  width: 8em;
-`
-
-const StyleSelectFlex = styled(Flex)`
-  border-right: 1px solid var(--card-border-color);
-`
-
-const ActionMenuBox = styled(Box)<{$withInsertMenu: boolean}>`
-  ${({$withInsertMenu}) =>
-    $withInsertMenu &&
-    css`
-      max-width: max-content;
-      border-right: 1px solid var(--card-border-color);
-    `}
-`
-
-const FullscreenButtonBox = styled(Box)`
-  border-left: 1px solid var(--card-border-color);
-`
+const styles = stylex.create({
+  root: {
+    width: '100%',
+  },
+  styleSelectBox: {
+    width: '8em',
+  },
+  styleSelectFlex: {
+    borderRightWidth: 1,
+    borderRightStyle: 'solid',
+    borderRightColor: 'var(--card-border-color)',
+  },
+  actionMenuBoxWithInsertMenu: {
+    maxWidth: 'max-content',
+    borderRightWidth: 1,
+    borderRightStyle: 'solid',
+    borderRightColor: 'var(--card-border-color)',
+  },
+  fullscreenButtonBox: {
+    borderLeftWidth: 1,
+    borderLeftStyle: 'solid',
+    borderLeftColor: 'var(--card-border-color)',
+  },
+})
 
 const SLOW_INITIAL_VALUE_LIMIT = 300
 
@@ -101,30 +99,38 @@ const InnerToolbar = memo(function InnerToolbar({
   }, [])
 
   return (
-    <RootFlex
+    <Flex
       alignItems="center"
       ref={setRootElement}
       onMouseDown={preventEditorBlurOnToolbarMouseDown}
+      xstyle={styles.root}
     >
       {showBlockStyleSelect && (
-        <StyleSelectFlex {...(collapsed ? {flexBasis: '0%', flexGrow: 1} : undefined)}>
-          <StyleSelectBox padding={isFullscreen ? 2 : 1} data-testid="block-style-select">
+        <Flex
+          {...(collapsed ? {flexBasis: '0%', flexGrow: 1} : undefined)}
+          xstyle={styles.styleSelectFlex}
+        >
+          <Box
+            padding={isFullscreen ? 2 : 1}
+            data-testid="block-style-select"
+            xstyle={styles.styleSelectBox}
+          >
             <BlockStyleSelect
               disabled={disabled}
               items={blockStyles}
               // send the boundary in cases of PTEs within PTEs
               boundaryElement={rootElement}
             />
-          </StyleSelectBox>
-        </StyleSelectFlex>
+          </Box>
+        </Flex>
       )}
 
       <Flex flexBasis="0%" flexGrow={1}>
         {showActionMenu && (
-          <ActionMenuBox
+          <Box
             {...(collapsed ? undefined : {flexBasis: '0%', flexGrow: 1})}
             padding={isFullscreen ? 2 : 1}
-            $withInsertMenu={showInsertMenu}
+            xstyle={showInsertMenu ? styles.actionMenuBoxWithInsertMenu : undefined}
           >
             <ActionMenu
               disabled={disabled}
@@ -132,7 +138,7 @@ const InnerToolbar = memo(function InnerToolbar({
               groups={actionGroups}
               isFullscreen={isFullscreen}
             />
-          </ActionMenuBox>
+          </Box>
         )}
 
         {showInsertMenu && (
@@ -149,7 +155,7 @@ const InnerToolbar = memo(function InnerToolbar({
           </Box>
         )}
       </Flex>
-      <FullscreenButtonBox padding={isFullscreen ? 2 : 1}>
+      <Box padding={isFullscreen ? 2 : 1} xstyle={styles.fullscreenButtonBox}>
         <Button
           aria-label={t('inputs.portable-text.action.expand-editor')}
           icon={isFullscreen ? CollapseIcon : ExpandIcon}
@@ -167,8 +173,8 @@ const InnerToolbar = memo(function InnerToolbar({
             portal: 'default',
           }}
         />
-      </FullscreenButtonBox>
-    </RootFlex>
+      </Box>
+    </Flex>
   )
 })
 

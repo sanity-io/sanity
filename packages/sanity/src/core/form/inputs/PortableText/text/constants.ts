@@ -1,5 +1,17 @@
 import {type ElementType} from 'react'
-import {type PaddingProps} from 'ui5'
+
+import {type LayoutProps} from '../../../../../kit'
+
+export type PaddingProps = Pick<
+  LayoutProps,
+  | 'padding'
+  | 'paddingX'
+  | 'paddingY'
+  | 'paddingTop'
+  | 'paddingRight'
+  | 'paddingBottom'
+  | 'paddingLeft'
+>
 
 export const TEXT_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 

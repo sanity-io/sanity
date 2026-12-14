@@ -2,8 +2,8 @@ import {type EditorSelection, PortableTextEditor, usePortableTextEditor} from '@
 import {type ObjectSchemaType, type Path, type PortableTextTextBlock} from '@sanity/types'
 import {isEqual} from '@sanity/util/paths'
 import {type ReactNode, useCallback, useEffect, useMemo, useState} from 'react'
-import {Text, Flex, Box, type PaddingProps} from 'ui5'
 
+import {Flex, Box} from '../../../../../kit'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {useHoveredChange} from '../../../../changeIndicators/useHoveredChange'
 import {pathToString} from '../../../../field/paths/helpers'
@@ -35,18 +35,18 @@ import {debugRender} from '../debugRender'
 import {useMemberValidation} from '../hooks/useMemberValidation'
 import {usePortableTextMarkers} from '../hooks/usePortableTextMarkers'
 import {usePortableTextMemberItem} from '../hooks/usePortableTextMembers'
-import {TEXT_STYLE_PADDING} from './constants'
+import {type PaddingProps, TEXT_STYLE_PADDING} from './constants'
 import {
   BlockActionsInner,
   BlockActionsOuter,
   ChangeIndicatorWrapper,
-  ListPrefixWrapper,
+  ListPrefix,
   TextBlockWrapper,
+  TextContent,
   TextFlex,
   TextRoot,
   TooltipBox,
 } from './TextBlock.styles'
-import {TextContainer} from './textStyles'
 
 export interface TextBlockProps {
   children: ReactNode
@@ -188,19 +188,11 @@ export function TextBlock(props: TextBlockProps) {
 
   const text = useMemo(() => {
     return (
-      <TextFlex alignItems="flex-start" $level={value?.level}>
-        {listItem && (
-          <ListPrefixWrapper contentEditable={false}>
-            <Text data-list-prefix="" as="div" trim={true}>
-              <span>
-                <TextContainer />
-              </span>
-            </Text>
-          </ListPrefixWrapper>
-        )}
-        <div data-text="" style={debugRender()}>
+      <TextFlex alignItems="flex-start" level={value?.level}>
+        {listItem && <ListPrefix level={value.level || 1} listItem={listItem} />}
+        <TextContent data-text="" style={debugRender()}>
           {children}
-        </div>
+        </TextContent>
       </TextFlex>
     )
   }, [listItem, value.level, children])
@@ -354,7 +346,6 @@ export function TextBlock(props: TextBlockProps) {
                 portal="editor"
               >
                 <TextRoot
-                  $level={value.level || 1}
                   data-error={hasError ? '' : undefined}
                   data-list-item={listItem}
                   data-markers={hasMarkers ? '' : undefined}
@@ -385,7 +376,7 @@ export function TextBlock(props: TextBlockProps) {
             {changeIndicatorVisible && (
               <ChangeIndicatorWrapper
                 // Use current memberItem when available for accurate data, fallback to cached for stability
-                $hasChanges={(memberItem ?? memberItemRef).member.item.changed}
+                hasChanges={(memberItem ?? memberItemRef).member.item.changed}
                 contentEditable={false}
               >
                 <StyledChangeIndicatorWithProvidedFullPath
@@ -397,7 +388,7 @@ export function TextBlock(props: TextBlockProps) {
               </ChangeIndicatorWrapper>
             )}
             {(changeHovered || isFocusedDivergence) && (
-              <ReviewChangesHighlightBlock $fullScreen={Boolean(isFullscreen)} />
+              <ReviewChangesHighlightBlock fullScreen={Boolean(isFullscreen)} />
             )}
           </Flex>
         </FormNodeDivergenceDetail>
