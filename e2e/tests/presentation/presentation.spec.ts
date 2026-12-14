@@ -9,7 +9,8 @@ test.describe('Presentation', () => {
     await expect(page.getByTestId('presentation-root')).toBeVisible()
   })
 
-  test('should be able to load a simple preview', async ({page}) => {
+  // Skipped in the Studio UI stack eval: the preview app's `@sanity/visual-editing` overlay needs `@sanity/ui` v4 and is dropped.
+  test.skip('should be able to load a simple preview', async ({page}) => {
     const root = page.getByTestId('presentation-root')
     await expect(root).toBeVisible()
     const previewIframe = root.locator('iframe')
@@ -24,7 +25,8 @@ test.describe('Presentation', () => {
     await expect(previewIframeContents.locator('sanity-visual-editing')).toBeAttached()
   })
 
-  test('should be able to toggle preview viewport', async ({page, browserName}) => {
+  // Skipped in the Studio UI stack eval: the preview app's `@sanity/visual-editing` overlay needs `@sanity/ui` v4 and is dropped.
+  test.skip('should be able to toggle preview viewport', async ({page, browserName}) => {
     // For now, only test in other browsers except firefox due to flakiness in Firefox with the requests
     test.skip(browserName === 'firefox')
 

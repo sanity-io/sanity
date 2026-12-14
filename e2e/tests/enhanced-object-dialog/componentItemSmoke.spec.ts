@@ -20,7 +20,8 @@ test.describe('Enhanced Object Dialog - schema with component item and input smo
     await expect(page.getByTestId('nested-object-dialog')).toBeVisible()
   })
 
-  test(`opening - when clicking the internationalized array string field, the modal should not open`, async ({
+  // Skipped in the Studio UI stack eval: `sanity-plugin-internationalized-array` needs `@sanity/ui` v4 and is dropped from the eval studios.
+  test.skip(`opening - when clicking the internationalized array string field, the modal should not open`, async ({
     page,
   }) => {
     // The value input renders outside the field wrapper and item keys are
@@ -34,7 +35,8 @@ test.describe('Enhanced Object Dialog - schema with component item and input smo
     await expect(page.getByTestId('nested-object-dialog')).not.toBeVisible()
   })
 
-  test(`opening - when clicking the internationalized array string field, and click the next one, the modal should not open`, async ({
+  // Skipped in the Studio UI stack eval: `sanity-plugin-internationalized-array` needs `@sanity/ui` v4 and is dropped from the eval studios.
+  test.skip(`opening - when clicking the internationalized array string field, and click the next one, the modal should not open`, async ({
     page,
   }) => {
     const greetingField = page.getByTestId('field-greeting')

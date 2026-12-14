@@ -3,7 +3,8 @@ import {expect} from '@playwright/test'
 import {retryingClickUntilVisible} from '../../helpers/retryingClick'
 import {test} from '../../studio-test'
 
-test('media plugin should open from input', async ({page, createDraftDocument}) => {
+// Skipped in the Studio UI stack eval: `sanity-plugin-media` needs `@sanity/ui` v4 and is dropped from the eval studios.
+test.skip('media plugin should open from input', async ({page, createDraftDocument}) => {
   await createDraftDocument('/content/input-standard;imagesTest')
 
   // wait for input to be visible (nth(1) = mainImage, first image field in imagesTest schema)
@@ -25,7 +26,8 @@ test('media plugin should open from input', async ({page, createDraftDocument}) 
   await expect(page.getByRole('button', {name: 'Insert image imagesTest'})).toBeVisible()
 })
 
-test('open media plugin from navbar', async ({page}) => {
+// Skipped in the Studio UI stack eval: `sanity-plugin-media` needs `@sanity/ui` v4 and is dropped from the eval studios.
+test.skip('open media plugin from navbar', async ({page}) => {
   await page.goto('/')
   await expect(page.getByTestId('parent-config-studio-tool-menu')).toBeVisible()
 
