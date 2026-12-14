@@ -3,10 +3,10 @@ import {CircleIcon} from '@sanity/icons/Circle'
 import {EditIcon} from '@sanity/icons/Edit'
 import {LinkIcon} from '@sanity/icons/Link'
 import {UserIcon} from '@sanity/icons/User'
-import {TextSkeleton} from '@sanity/ui'
+import {type ReactNode} from 'react'
 import {IntentLink} from 'sanity/router'
-import {styled} from 'styled-components'
 
+import {TextSkeleton} from '../../../../../ui-components/skeleton/TextSkeleton'
 import {useDateTimeFormat, type UseDateTimeFormatOptions} from '../../../../hooks/useDateTimeFormat'
 import {type RelativeTimeOptions, useRelativeTime} from '../../../../hooks/useRelativeTime'
 import {useSchema} from '../../../../hooks/useSchema'
@@ -16,6 +16,7 @@ import {useUser} from '../../../../store/user/hooks'
 import {TASK_STATUS} from '../../../constants/TaskStatus'
 import {useDocumentPreviewValues} from '../../../hooks/useDocumentPreviewValues'
 import {type TaskTarget} from '../../../types'
+import {linkWrapper, noWrap, strong} from './helpers.css'
 import {type FieldChange} from './parseTransactions'
 
 const DATE_FORMAT_OPTIONS: UseDateTimeFormatOptions = {
@@ -31,12 +32,13 @@ const RELATIVE_TIME_OPTIONS: RelativeTimeOptions = {
   useTemporalPhrase: true,
 }
 
-const Strong = styled.strong`
-  font-weight: 600;
-`
-export const NoWrap = styled.span`
-  white-space: nowrap;
-`
+function Strong({children}: {children?: ReactNode}) {
+  return <strong className={strong}>{children}</strong>
+}
+
+export function NoWrap({children}: {children?: ReactNode}) {
+  return <span className={noWrap}>{children}</span>
+}
 
 export function useUpdatedTimeAgo(timestamp: string) {
   const date = new Date(timestamp)
@@ -71,15 +73,6 @@ function DueByChange({date}: {date: string}) {
   )
 }
 
-const LinkWrapper = styled.span`
-  > a {
-    color: var(--card-fg-muted-color);
-    text-decoration: underline;
-    text-underline-offset: 1px;
-    font-weight: 600;
-  }
-`
-
 function TargetContentChange({target}: {target: TaskTarget}) {
   const schema = useSchema()
   const documentId = target.document._ref
@@ -102,11 +95,11 @@ function TargetContentChange({target}: {target: TaskTarget}) {
   }
 
   return (
-    <LinkWrapper>
+    <span className={linkWrapper}>
       <IntentLink intent="edit" params={{id: documentId, type: documentType}}>
         {value?.title}
       </IntentLink>
-    </LinkWrapper>
+    </span>
   )
 }
 

@@ -1,24 +1,18 @@
 import {TaskIcon} from '@sanity/icons/Task'
-import {Badge, useMediaIndex} from '@sanity/ui'
+import {clsx} from 'clsx'
 import {use, useCallback, useMemo} from 'react'
 import {TasksModePromiseContext} from 'sanity/_singletons'
-import {styled} from 'styled-components'
+import {Badge} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
+import {useMediaIndex} from '../../../ui-components/hooks/useMediaQuery'
+import {badgeToneProps} from '../../../ui-components/tones/tones'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {getTargetDocumentId} from '../components/form/utils'
 import {useTasksNavigation} from '../context/navigation/useTasksNavigation'
 import {useTasks} from '../context/tasks/useTasks'
 import {tasksLocaleNamespace} from '../i18n'
-
-const ButtonContainer = styled.div`
-  position: relative;
-  [data-ui='Badge'] {
-    position: absolute;
-    top: -2px;
-    right: -2px;
-  }
-`
+import {badge, buttonContainer} from './TasksFooterOpenTasks.css'
 
 /**
  * Button that shows how many pending tasks are assigned to the current document.
@@ -59,7 +53,7 @@ export default function TasksFooterOpenTasks() {
 
   if (mediaIndex < 3) {
     return (
-      <ButtonContainer>
+      <div className={buttonContainer}>
         <Button
           mode="bleed"
           icon={TaskIcon}
@@ -71,10 +65,13 @@ export default function TasksFooterOpenTasks() {
             }),
           }}
         />
-        <Badge data-testid="tasks-badge" tone="primary" fontSize={0}>
-          {pendingTasks.length}
-        </Badge>
-      </ButtonContainer>
+        <Badge
+          className={clsx(badge, badgeToneProps('primary').className)}
+          data-testid="tasks-badge"
+          density="compact"
+          text={String(pendingTasks.length)}
+        />
+      </div>
     )
   }
   return (

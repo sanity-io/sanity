@@ -1,14 +1,9 @@
 import {type Path} from '@sanity/types'
-import {
-  Badge,
-  // oxlint-disable-next-line no-restricted-imports
-  Button,
-  TextSkeleton,
-} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
-import {Text, Flex, Box} from 'ui5'
+import {Badge, Box, Flex, Text} from 'ui5'
 
-import {Tooltip} from '../../../../../../ui-components/tooltip/Tooltip'
+import {Button} from '../../../../../../ui-components/button/Button'
+import {TextSkeleton} from '../../../../../../ui-components/skeleton/TextSkeleton'
 import {useFormValue} from '../../../../../form/contexts/FormValue'
 import {set} from '../../../../../form/patch/patch'
 import {type PatchEvent} from '../../../../../form/patch/PatchEvent'
@@ -60,29 +55,29 @@ export function AssigneeEditFormField(props: AssigneeEditFormFieldProps) {
       onSelect={onSelect}
       value={value}
       menuButton={
-        <Button className={styledButton} mode="ghost" padding={0}>
-          <Tooltip
-            content={
-              value
-                ? t('form.input.assignee.user-assigned.tooltip')
-                : t('form.input.assignee.no-user-assigned.tooltip')
-            }
-          >
-            <Flex alignItems="center" gap={3}>
-              <Flex alignItems="center" gap={2} flexBasis="0%" flexGrow={1}>
-                <TasksUserAvatar user={mentionedUser} size={0} />
-                <Box>
-                  <Text size={1} truncate={1} as="div" trim={true}>
-                    {displayText}
-                  </Text>
-                </Box>
-              </Flex>
-
-              {value && mentionedUser && !mentionedUser.granted && (
-                <Badge fontSize={1}>{t('form.input.assignee.unauthorized.text')}</Badge>
-              )}
+        <Button
+          className={styledButton}
+          mode="ghost"
+          tooltipProps={{
+            content: value
+              ? t('form.input.assignee.user-assigned.tooltip')
+              : t('form.input.assignee.no-user-assigned.tooltip'),
+          }}
+        >
+          <Flex alignItems="center" gap={3}>
+            <Flex alignItems="center" gap={2} flexBasis="0%" flexGrow={1}>
+              <TasksUserAvatar user={mentionedUser} size={0} />
+              <Box>
+                <Text size={1} truncate={1} as="div" trim={true}>
+                  {displayText}
+                </Text>
+              </Box>
             </Flex>
-          </Tooltip>
+
+            {value && mentionedUser && !mentionedUser.granted && (
+              <Badge density="compact" text={t('form.input.assignee.unauthorized.text')} />
+            )}
+          </Flex>
         </Button>
       }
     />

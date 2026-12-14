@@ -1,7 +1,7 @@
-import {Card, Text} from '@sanity/ui'
 import {use, useCallback, useMemo} from 'react'
-import {Spinner, Flex} from 'ui5'
+import {Flex, Spinner, Text} from 'ui5'
 
+import {toneProps} from '../../../../ui-components/tones/tones'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useCurrentUser} from '../../../store/user/hooks'
 import {useTasksMode} from '../../context/enabled/useTasksMode'
@@ -77,7 +77,16 @@ export function TasksStudioSidebar() {
   }, [filteredList, isLoading, onTaskSelect, selectedTask, viewMode, mode, t])
 
   return (
-    <Card className={rootCard} display="flex" height="fill" flex={1} overflow="hidden">
+    <Flex
+      {...toneProps('default')}
+      className={rootCard}
+      flexBasis="0%"
+      flexDirection="column"
+      flexGrow={1}
+      flexShrink={1}
+      height="100%"
+      overflow="hidden"
+    >
       <Flex className={headerStack} gap={3} padding={3} flexDirection="column">
         <TasksSidebarHeader items={filteredList} />
         {mode !== null && viewMode === 'list' && !isLoading && (
@@ -97,6 +106,6 @@ export function TasksStudioSidebar() {
       >
         {content}
       </Flex>
-    </Card>
+    </Flex>
   )
 }

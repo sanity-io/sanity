@@ -1,19 +1,18 @@
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button as UIButton,
-  Card,
-} from '@sanity/ui'
 import {isThisISOWeek} from 'date-fns/isThisISOWeek'
 import {isToday} from 'date-fns/isToday'
 import {useMemo} from 'react'
 import {Text, Box, Flex, VStack} from 'ui5'
 
+import {Button} from '../../../../ui-components/button/Button'
+import {toneProps} from '../../../../ui-components/tones/tones'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useDateTimeFormat, type UseDateTimeFormatOptions} from '../../../hooks/useDateTimeFormat'
+import {useTranslation} from '../../../i18n/hooks/useTranslation'
+import {tasksLocaleNamespace} from '../../i18n'
 import {type TaskDocument} from '../../types'
 import {TasksUserAvatar} from '../TasksUserAvatar'
 import {DocumentPreview} from './DocumentPreview'
-import {taskDetailsRoot, titleButton} from './TasksListItem.css'
+import {taskDetailsRoot} from './TasksListItem.css'
 import {TasksStatus} from './TasksStatus'
 
 interface TasksListItemProps extends Pick<
@@ -66,7 +65,7 @@ function TaskDueDate({dueBy}: {dueBy: string}) {
 
   return (
     <Tooltip content={fullDate}>
-      <Card tone={isDueByToday ? 'critical' : 'transparent'} padding={1} radius={2}>
+      <Box {...toneProps(isDueByToday ? 'critical' : 'transparent')} padding={1} radius={2}>
         <Flex alignItems="center" gap={2}>
           <Text
             as="time"
@@ -79,12 +78,13 @@ function TaskDueDate({dueBy}: {dueBy: string}) {
             {isDueByToday ? 'Today' : isDueThisWeek ? day : monthAndDay}
           </Text>
         </Flex>
-      </Card>
+      </Box>
     </Tooltip>
   )
 }
 
 export function TasksListItem(props: TasksListItemProps) {
+  const {t} = useTranslation(tasksLocaleNamespace)
   const {assignedTo, title, dueBy, target, onSelect, documentId, status} = props
   const targetDocument = useMemo(() => getTargetDocumentMeta(target), [target])
 
@@ -96,11 +96,13 @@ export function TasksListItem(props: TasksListItemProps) {
         </Box>
 
         <Flex flexBasis="0%" flexGrow={1}>
-          <UIButton className={titleButton} onClick={onSelect} mode="bleed" padding={2}>
-            <Text size={1} truncate={1} weight="semibold" as="div" trim={true}>
-              {title || 'Untitled'}
-            </Text>
-          </UIButton>
+          <Button
+            justify="flex-start"
+            mode="bleed"
+            onClick={onSelect}
+            text={title || t('panel.drafts.untitled')}
+            width="fill"
+          />
         </Flex>
 
         <TasksUserAvatar user={assignedTo ? {id: assignedTo} : undefined} withTooltip />

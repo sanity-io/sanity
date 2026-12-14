@@ -1,22 +1,19 @@
 import {UserIcon} from '@sanity/icons/User'
-import {Badge, TextInput, VirtualList} from '@sanity/ui'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  MenuItem,
-} from '@sanity/ui/menu'
 import deburr from 'lodash-es/deburr.js'
 import {type ChangeEvent, type KeyboardEvent, useCallback, useMemo, useRef, useState} from 'react'
-import {Text, Container, Flex, Box} from 'ui5'
+import {Badge, Box, Container, Flex, Text} from 'ui5'
 
 import {Menu} from '../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../ui-components/menuButton/MenuButton'
+import {MenuItem} from '../../../../../../ui-components/menuItem/MenuItem'
+import {TextInput} from '../../../../../../ui-components/textInput/TextInput'
 import {LoadingBlock} from '../../../../../components/loadingBlock/LoadingBlock'
 import {type UserWithPermission} from '../../../../../hooks/useUserListWithPermissions'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {useMentionUser} from '../../../../context/mentionUser/useMentionUser'
 import {tasksLocaleNamespace} from '../../../../i18n'
 import {TasksUserAvatar} from '../../../TasksUserAvatar'
-import {mentionUserMenuItemText, styledMenu} from './AssigneeSelectionMenu.css'
+import {optionsList, styledMenu} from './AssigneeSelectionMenu.css'
 
 type SelectItemHandler = (id: string) => void
 
@@ -29,25 +26,25 @@ function MentionUserMenuItem(props: {
   const {t} = useTranslation(tasksLocaleNamespace)
   const handleSelect = useCallback(() => onSelect(user.id), [user, onSelect])
   return (
-    <MenuItem onClick={handleSelect} padding={1} disabled={!user.granted} pressed={pressed}>
-      <Flex alignItems="center" gap={3}>
-        <Flex alignItems="center" gap={2} flexBasis="0%" flexGrow={1}>
-          <TasksUserAvatar user={user.id ? user : undefined} size={1} />
-          <Text
-            className={mentionUserMenuItemText}
-            size={1}
-            truncate={1}
-            title={user.displayName}
-            as="div"
-            trim={true}
-          >
-            {user.displayName}
-          </Text>
-        </Flex>
+    <MenuItem
+      onClick={handleSelect}
+      disabled={!user.granted}
+      pressed={pressed}
+      renderMenuItem={() => (
+        <Flex alignItems="center" gap={3}>
+          <Flex alignItems="center" gap={2} flexBasis="0%" flexGrow={1}>
+            <TasksUserAvatar user={user.id ? user : undefined} size={1} />
+            <Text size={1} truncate={1} title={user.displayName} as="div" trim={true}>
+              {user.displayName}
+            </Text>
+          </Flex>
 
-        {!user.granted && <Badge fontSize={1}>{t('form.input.assignee.unauthorized.text')}</Badge>}
-      </Flex>
-    </MenuItem>
+          {!user.granted && (
+            <Badge density="compact" text={t('form.input.assignee.unauthorized.text')} />
+          )}
+        </Flex>
+      )}
+    />
   )
 }
 
@@ -150,14 +147,13 @@ function MentionsMenu({onSelect, value = ''}: {onSelect: SelectItemHandler; valu
         border={false}
         onChange={handleSearchChange}
         value={searchTerm}
-        fontSize={1}
         icon={UserIcon}
         ref={inputRef}
         name="assigneeSearch"
         autoComplete="off"
       />
 
-      <div style={{maxHeight: '320px', overflowY: 'scroll', paddingTop: '8px'}}>
+      <div className={optionsList}>
         {filteredOptions.length === 0 ? (
           <Box padding={3}>
             <Text align="center" size={1} muted as="div" trim={true}>
@@ -165,7 +161,7 @@ function MentionsMenu({onSelect, value = ''}: {onSelect: SelectItemHandler; valu
             </Text>
           </Box>
         ) : (
-          <VirtualList items={filteredOptions} renderItem={renderItem} />
+          filteredOptions.map(renderItem)
         )}
       </div>
     </div>

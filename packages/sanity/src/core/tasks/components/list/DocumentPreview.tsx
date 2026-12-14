@@ -1,24 +1,14 @@
 import {DocumentIcon} from '@sanity/icons/Document'
-import {TextSkeleton} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
 import {IntentLink} from 'sanity/router'
-import {styled} from 'styled-components'
 import {Text, Flex, Icon} from 'ui5'
 
+import {TextSkeleton} from '../../../../ui-components/skeleton/TextSkeleton'
 import {useSchema} from '../../../hooks/useSchema'
 import {getDefaultVariant} from '../../../perspective/getDefaultVariant'
 import {usePerspective} from '../../../perspective/usePerspective'
 import {useDocumentPreviewValues} from '../../hooks/useDocumentPreviewValues'
+import {intentLink} from './DocumentPreview.css'
 
-const StyledIntentLink = styled(IntentLink)((props) => {
-  const theme = getTheme_v2(props.theme)
-
-  return `
-  text-decoration: underline;
-  text-decoration-color: ${theme.color.input.default.enabled.border};
-  text-underline-offset: 2px;
-`
-})
 export function DocumentPreview({
   documentId,
   documentType,
@@ -45,11 +35,12 @@ export function DocumentPreview({
     <Flex alignItems="center" gap={2}>
       <Icon icon={DocumentIcon} size={1} style={{margin: '-0.375rem'}} />
       {isLoading ? (
-        <TextSkeleton size={1} muted />
+        <TextSkeleton size={1} />
       ) : (
         <Text
           size={1}
-          as={StyledIntentLink}
+          as={IntentLink}
+          className={intentLink}
           intent="edit"
           params={{id: documentId, type: documentType}}
           weight="medium"

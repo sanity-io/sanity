@@ -2,14 +2,9 @@ import {render} from '@testing-library/react'
 import {type ReactNode} from 'react'
 import {type Mock, beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {V4ThemeBridge} from '../../../../studio/transitional/V4ThemeBridge'
 import {useWorkspace} from '../../../../studio/workspace'
 import {type TaskDocument} from '../../../types'
 import {TasksCommentsActivity} from './TasksCommentsActivity'
-
-function renderWithTheme(ui: ReactNode) {
-  return render(<V4ThemeBridge scheme="light">{ui}</V4ThemeBridge>)
-}
 
 let capturedCommentsProviderProps: Record<string, unknown> | undefined
 let capturedCommentsProviderV2Props: Record<string, unknown> | undefined
@@ -65,7 +60,7 @@ describe('TasksCommentsActivity', () => {
     it('mounts the v1 provider when legacy is on', () => {
       mockUseWorkspace.mockReturnValue({comments: {legacy: true}})
 
-      renderWithTheme(<TasksCommentsActivity value={task} onChange={vi.fn()} activityData={[]} />)
+      render(<TasksCommentsActivity value={task} onChange={vi.fn()} activityData={[]} />)
 
       expect(capturedCommentsProviderProps).toEqual(
         expect.objectContaining({
@@ -81,7 +76,7 @@ describe('TasksCommentsActivity', () => {
     })
 
     it('mounts the v2 provider when legacy is off', () => {
-      renderWithTheme(<TasksCommentsActivity value={task} onChange={vi.fn()} activityData={[]} />)
+      render(<TasksCommentsActivity value={task} onChange={vi.fn()} activityData={[]} />)
 
       expect(capturedCommentsProviderV2Props).toEqual(
         expect.objectContaining({

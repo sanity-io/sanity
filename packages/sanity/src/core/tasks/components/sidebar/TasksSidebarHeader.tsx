@@ -1,10 +1,6 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {CloseIcon} from '@sanity/icons/Close'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button as UIButton,
-} from '@sanity/ui'
 import {use, useCallback} from 'react'
 import {Text, Flex, Box} from 'ui5'
 
@@ -16,6 +12,7 @@ import {tasksLocaleNamespace} from '../../i18n'
 import {type TaskDocument} from '../../types'
 import {TasksActiveTabNavigation} from './TasksActiveTabNavigation'
 import {TasksHeaderDraftsMenu} from './TasksHeaderDraftsMenu'
+import {capitalized} from './TasksSidebarHeader.css'
 
 interface TasksSidebarHeaderProps {
   items: TaskDocument[]
@@ -51,20 +48,10 @@ export function TasksSidebarHeader(props: TasksSidebarHeaderProps) {
           </Box>
         ) : (
           <>
-            <UIButton mode="bleed" gap={2} padding={2} onClick={handleGoBack}>
-              <Text size={1} as="div" trim={true}>
-                {t('panel.title')}
-              </Text>
-            </UIButton>
+            <Button mode="bleed" text={t('panel.title')} onClick={handleGoBack} />
             <ChevronRightIcon />
             <Box paddingX={2}>
-              <Text
-                size={1}
-                weight="semibold"
-                style={{textTransform: 'capitalize'}}
-                as="div"
-                trim={true}
-              >
+              <Text className={capitalized} size={1} weight="semibold" as="div" trim={true}>
                 {viewMode === 'create' || viewMode === 'draft'
                   ? t('panel.create.title')
                   : activeTabId}

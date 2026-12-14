@@ -1,12 +1,11 @@
-import {useMediaIndex} from '@sanity/ui'
 import {uuid} from '@sanity/uuid'
 import {render, screen} from '@testing-library/react'
 import {act, Suspense} from 'react'
 import {TasksModePromiseContext} from 'sanity/_singletons'
 import {beforeAll, beforeEach, describe, expect, it, vi} from 'vitest'
 
+import {useMediaIndex} from '../../../ui-components/hooks/useMediaQuery'
 import {LayerProvider} from '../../../ui-components/layer/LayerProvider'
-import {V4ThemeBridge} from '../../studio/transitional/V4ThemeBridge'
 import {type TasksMode} from '../context/enabled/types'
 import {TasksNavigationProvider} from '../context/navigation/TasksNavigationProvider'
 import {TasksProvider} from '../context/tasks/TasksProvider'
@@ -27,16 +26,10 @@ vi.mock('../store/useTasksStore', () => ({useTasksStore: vi.fn()}))
 vi.mock('../context/isLastPane/useIsLastPane', () => ({
   useIsLastPane: vi.fn().mockReturnValue(true),
 }))
-vi.mock('@sanity/ui', async () => {
-  const actual = await vi.importActual('@sanity/ui')
-  const useMediaIndexMock = vi.fn()
-  return new Proxy(actual, {
-    get: (target, property: keyof typeof actual) => {
-      if (property === 'useMediaIndex') return useMediaIndexMock
-      return target[property]
-    },
-  })
-})
+vi.mock('../../../ui-components/hooks/useMediaQuery', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  useMediaIndex: vi.fn(),
+}))
 vi.mock('../../../ui-components/toast/useToast', async () => {
   const actual = await vi.importActual('../../../ui-components/toast/useToast')
   const useToastMock = vi.fn()
@@ -102,17 +95,15 @@ const wrapperFor = (mode: TasksMode) => {
   const modePromise = Promise.resolve<TasksMode>(mode)
   return function Wrapper({children}: {children?: React.ReactNode}) {
     return (
-      <V4ThemeBridge scheme="light">
-        <LayerProvider>
-          <TasksModePromiseContext value={modePromise}>
-            <TasksProvider>
-              <TasksNavigationProvider>
-                <Suspense fallback={null}>{children}</Suspense>
-              </TasksNavigationProvider>
-            </TasksProvider>
-          </TasksModePromiseContext>
-        </LayerProvider>
-      </V4ThemeBridge>
+      <LayerProvider>
+        <TasksModePromiseContext value={modePromise}>
+          <TasksProvider>
+            <TasksNavigationProvider>
+              <Suspense fallback={null}>{children}</Suspense>
+            </TasksNavigationProvider>
+          </TasksProvider>
+        </TasksModePromiseContext>
+      </LayerProvider>
     )
   }
 }
@@ -153,8 +144,7 @@ describe('TasksFooterOpenTasks', () => {
   it('renders null if there are no pending tasks', async () => {
     setUpMocks({tasks: []})
     const {container} = await renderFooter(<TasksFooterOpenTasks />)
-    // The bridge's v4 ToastProvider draws a list of its own
-    expect(container.querySelectorAll(':scope > :not([data-ui="ToastProvider"])')).toHaveLength(0)
+    expect(container).toBeEmptyDOMElement()
   })
   it('renders the button if it has tasks and an active document', async () => {
     setUpMocks({tasks: [createTaskMock({targetDocumentId: 'doc1'})]})
@@ -187,8 +177,7 @@ describe('TasksFooterOpenTasks', () => {
     await act(async () => {
       vi.advanceTimersByTime(1000)
     })
-    // The bridge's v4 ToastProvider draws a list of its own
-    expect(container.querySelectorAll(':scope > :not([data-ui="ToastProvider"])')).toHaveLength(0)
+    expect(container).toBeEmptyDOMElement()
   })
   it('should not render the button if it has tasks and no active document', async () => {
     setUpMocks({tasks: [createTaskMock({targetDocumentId: 'doc1'})]})
@@ -198,8 +187,7 @@ describe('TasksFooterOpenTasks', () => {
     await act(async () => {
       vi.advanceTimersByTime(1000)
     })
-    // The bridge's v4 ToastProvider draws a list of its own
-    expect(container.querySelectorAll(':scope > :not([data-ui="ToastProvider"])')).toHaveLength(0)
+    expect(container).toBeEmptyDOMElement()
   })
 
   it('renders button with badge when mediaIndex is less than 3', async () => {
@@ -253,8 +241,7 @@ describe('TasksFooterOpenTasks', () => {
     await act(async () => {
       vi.advanceTimersByTime(1000)
     })
-    // The bridge's v4 ToastProvider draws a list of its own
-    expect(container.querySelectorAll(':scope > :not([data-ui="ToastProvider"])')).toHaveLength(0)
+    expect(container).toBeEmptyDOMElement()
   })
 
   it('does not render the button when a version document is active but the task targets the base document', async () => {
@@ -270,8 +257,7 @@ describe('TasksFooterOpenTasks', () => {
     await act(async () => {
       vi.advanceTimersByTime(1000)
     })
-    // The bridge's v4 ToastProvider draws a list of its own
-    expect(container.querySelectorAll(':scope > :not([data-ui="ToastProvider"])')).toHaveLength(0)
+    expect(container).toBeEmptyDOMElement()
   })
 
   it('does not render the button when the task targets a different version of the active document', async () => {
@@ -289,7 +275,6 @@ describe('TasksFooterOpenTasks', () => {
     await act(async () => {
       vi.advanceTimersByTime(1000)
     })
-    // The bridge's v4 ToastProvider draws a list of its own
-    expect(container.querySelectorAll(':scope > :not([data-ui="ToastProvider"])')).toHaveLength(0)
+    expect(container).toBeEmptyDOMElement()
   })
 })

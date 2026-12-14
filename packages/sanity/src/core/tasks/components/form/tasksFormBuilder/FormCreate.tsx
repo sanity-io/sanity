@@ -1,8 +1,7 @@
 import {TrashIcon} from '@sanity/icons/Trash'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Switch} from '@sanity/ui'
-import {useCallback, useEffect, useState, useEffectEvent} from 'react'
-import {Text, Flex, Box} from 'ui5'
+import {useCallback, useEffect, useId, useState, useEffectEvent} from 'react'
+import {Box, Flex, Switch, Text} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {useToast} from '../../../../../ui-components/toast/useToast'
@@ -39,6 +38,7 @@ export function FormCreate(props: ObjectInputProps) {
   const toast = useToast()
   const telemetry = useTelemetry()
 
+  const createMoreId = useId()
   const [createMore, setCreateMore] = useState(false)
   const handleCreateMore = useCallback(() => setCreateMore((p) => !p), [])
 
@@ -131,8 +131,8 @@ export function FormCreate(props: ObjectInputProps) {
           )}
 
           <Flex alignItems="center" gap={2} justifyContent={'flex-end'} flexBasis="0%" flexGrow={1}>
-            <Switch onChange={handleCreateMore} checked={createMore} />
-            <Text size={1} muted as="div" trim={true}>
+            <Switch id={createMoreId} onChange={handleCreateMore} checked={createMore} />
+            <Text as="label" htmlFor={createMoreId} size={1} muted trim={true}>
               {t('form.input.create-more.text')}
             </Text>
           </Flex>
