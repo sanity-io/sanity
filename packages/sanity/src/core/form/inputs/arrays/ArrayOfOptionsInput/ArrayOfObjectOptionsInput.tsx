@@ -1,9 +1,8 @@
 import {type ArraySchemaType, isKeyedObject} from '@sanity/types'
-import {Card, Checkbox} from '@sanity/ui'
 import {resolveTypeName} from '@sanity/util/content'
 import {useCallback, useMemo} from 'react'
-import {Grid, Flex, Box} from 'ui5'
 
+import {Box, Card, Checkbox, Flex, Grid} from '../../../../../kit'
 import {ChangeIndicator} from '../../../../changeIndicators/ChangeIndicator'
 import {IncompatibleItemType} from '../../../members/array/IncompatibleItemType'
 import {set, unset} from '../../../patch/patch'

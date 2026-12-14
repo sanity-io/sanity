@@ -3,13 +3,21 @@
 import {AccessDeniedIcon} from '@sanity/icons/AccessDenied'
 import {UploadIcon} from '@sanity/icons/Upload'
 import {type SchemaType} from '@sanity/types'
-import {Card, Inline, Layer} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import sortBy from 'lodash-es/sortBy.js'
 import {type ComponentType, type ReactNode, type RefAttributes, useCallback, useState} from 'react'
-import {styled} from 'styled-components'
-import {Text, Flex, Box, Icon} from 'ui5'
 
+import {
+  Box,
+  Card,
+  type CardProps,
+  Flex,
+  Icon,
+  Inline,
+  Layer,
+  Text,
+  useToast,
+} from '../../../../../kit'
 import {type FIXME} from '../../../../FIXME'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {withFocusRing} from '../../../components/withFocusRing/withFocusRing'
@@ -33,9 +41,27 @@ interface UploadTask {
   uploaderCandidates: ResolvedUploader[]
 }
 
-const Root = styled.div`
-  position: relative;
-`
+const styles = stylex.create({
+  root: {
+    position: 'relative',
+  },
+  card: {
+    height: '100%',
+  },
+  overlay: {
+    position: 'absolute',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    top: -2,
+    left: -2,
+    right: -2,
+    bottom: -2,
+    backgroundColor: 'var(--card-bg-color)',
+    opacity: 0.8,
+  },
+})
 
 function getUploadCandidates(
   types: SchemaType[],
@@ -122,7 +148,7 @@ function uploadTarget<Props>(
     const handleFilesOut = useCallback(() => setHoveringFiles([]), [])
 
     return (
-      <Root>
+      <div {...stylex.props(styles.root)}>
         <FileTarget
           {...rest}
           ref={forwardedRef}
@@ -131,40 +157,27 @@ function uploadTarget<Props>(
           onFilesOut={handleFilesOut}
         >
           {resolveUploader && hoveringFiles.length > 0 && (
-            <Overlay zOffset={10}>
+            <Layer zOffset={10} xstyle={styles.overlay}>
               <DropMessage
                 hoveringFiles={hoveringFiles}
                 types={types}
                 resolveUploader={resolveUploader}
               />
-            </Overlay>
+            </Layer>
           )}
           {children}
         </FileTarget>
-      </Root>
+      </div>
     )
   }
 }
 
-const StyledCard = styled(Card)`
-  height: 100%;
-`
+function StyledCard(props: CardProps) {
+  const {xstyle, ...rest} = props
+  return <Card {...rest} xstyle={[styles.card, xstyle]} />
+}
 
 export const UploadTargetCard = withFocusRing(uploadTarget(StyledCard))
-
-const Overlay = styled(Layer)`
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  top: -2px;
-  left: -2px;
-  right: -2px;
-  bottom: -2px;
-  background-color: var(--card-bg-color);
-  opacity: 0.8;
-`
 
 interface DropMessageProps {
   hoveringFiles: FileLike[]

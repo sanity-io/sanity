@@ -1,6 +1,5 @@
-import {useClickOutsideEvent} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {uuid} from '@sanity/uuid'
+import * as stylex from '@stylexjs/stylex'
 import {
   type FocusEvent,
   type KeyboardEvent,
@@ -10,10 +9,9 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Text, Flex, VStack} from 'ui5'
 
+import {Box, Flex, Text, useClickOutsideEvent, useToast, VStack} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
-import {ReferenceInputPreviewCard} from '../../../components/previewCard/PreviewCard'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
 import {usePerspective} from '../../../perspective/usePerspective'
@@ -39,6 +37,14 @@ import {useReferenceInput} from './useReferenceInput'
 import {useReferenceItemRef} from './useReferenceItemRef'
 
 const NO_FILTER = () => true
+
+const styles = stylex.create({
+  // this is a hack to avoid layout jumps while previews are loading
+  // there's probably better ways of solving this
+  option: {
+    minHeight: 36,
+  },
+})
 
 function isNodeInside(
   node: EventTarget | Node | null,
@@ -230,27 +236,29 @@ export function ReferenceInput(props: ReferenceInputProps) {
   const renderOption = useCallback(
     (option: AutocompleteOption) => {
       return (
-        <ReferenceInputPreviewCard forwardedAs="button" type="button" radius={2} tone="inherit">
+        <Box radius={2} xstyle={styles.option}>
           <OptionPreview
             id={option.hit.id}
             type={option.hit.type}
             renderPreview={renderPreview}
             referenceType={schemaType}
           />
-        </ReferenceInputPreviewCard>
+        </Box>
       )
     },
     [schemaType, renderPreview],
   )
 
-  const renderValue = useCallback(() => {
-    return (loadableReferenceInfo.result?.preview?.snapshot?.title ||
-      loadableReferenceInfo.result?.preview?.original?.title ||
-      '') as string
-  }, [
-    loadableReferenceInfo.result?.preview?.original?.title,
-    loadableReferenceInfo.result?.preview?.snapshot?.title,
-  ])
+  // The autocomplete labels every option with this too, and an option without a label can't be
+  // chosen, so only the current reference shows its title and the others show their id
+  const currentRefTitle = (loadableReferenceInfo.result?.preview?.snapshot?.title ||
+    loadableReferenceInfo.result?.preview?.original?.title ||
+    '') as string
+  const currentRef = value?._ref
+  const renderValue = useCallback(
+    (optionValue: string) => (optionValue === currentRef ? currentRefTitle : optionValue),
+    [currentRef, currentRefTitle],
+  )
 
   // --- click outside / blur handling
   const {menuRef, menuButtonRef, containerRef} = useReferenceItemRef()

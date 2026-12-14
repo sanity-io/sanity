@@ -1,7 +1,7 @@
-import {useElementSize} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, type Ref, useCallback, useState} from 'react'
-import {Grid} from 'ui5'
+
+import {Grid, useElementSize} from '../../../../kit'
 
 const styles = stylex.create({
   narrow: {
@@ -30,11 +30,7 @@ export function AutocompleteContainer(props: {children: ReactNode; ref?: Ref<HTM
   const narrow = (inputWrapperSize?.border.width || 480) < 480
 
   return (
-    <Grid
-      ref={handleNewRef}
-      gap={1}
-      className={stylex.props(narrow ? styles.narrow : styles.wide).className}
-    >
+    <Grid ref={handleNewRef} gap={1} xstyle={narrow ? styles.narrow : styles.wide}>
       {children}
     </Grid>
   )

@@ -1,21 +1,17 @@
 import {DndContext} from '@dnd-kit/core'
 import {SortableContext} from '@dnd-kit/sortable'
-import {studioTheme, ThemeProvider} from '@sanity/ui'
-import {render, screen} from '@testing-library/react'
 import {SortableItemIdContext} from 'sanity/_singletons'
-import {describe, expect, it, vi} from 'vitest'
+import {describe, expect, test} from 'vitest'
+import {render} from 'vitest-browser-react'
+import {page} from 'vitest/browser'
 
+import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {DragHandle} from './DragHandle'
 
-vi.mock('../../../../i18n/hooks/useTranslation', () => ({
-  useTranslation: () => ({t: (key: string) => key}),
-}))
-
-function renderDragHandle(props: Partial<React.ComponentProps<typeof DragHandle>> = {}) {
+function DragHandleHarness(props: Partial<React.ComponentProps<typeof DragHandle>>) {
   const id = 'item-1'
-  return render(
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    <ThemeProvider theme={studioTheme}>
+  return (
+    <TestWrapper schemaTypes={[]}>
       <DndContext>
         <SortableContext items={[id]}>
           <SortableItemIdContext.Provider value={id}>
@@ -23,7 +19,7 @@ function renderDragHandle(props: Partial<React.ComponentProps<typeof DragHandle>
           </SortableItemIdContext.Provider>
         </SortableContext>
       </DndContext>
-    </ThemeProvider>,
+    </TestWrapper>
   )
 }
 
@@ -39,15 +35,25 @@ describe('DragHandle', () => {
   //
   // dnd-kit docs:
   // https://docs.dndkit.com/api-documentation/sensors/pointer#recommendations
-  it('renders with touch-action: none so PointerSensor can receive touch input', () => {
-    renderDragHandle()
-    expect(screen.getByRole('button')).toHaveStyle('touch-action: none')
+  test('renders with touch-action: none so PointerSensor can receive touch input', async () => {
+    await render(<DragHandleHarness />)
+
+    const handle = page.getByRole('button').element()
+    expect(getComputedStyle(handle).touchAction).toBe('none')
+    expect(getComputedStyle(handle).cursor).toBe('ns-resize')
   })
 
-  it('keeps touch-action: auto when readOnly', () => {
+  test('uses a move cursor in a grid', async () => {
+    await render(<DragHandleHarness $grid />)
+
+    expect(getComputedStyle(page.getByRole('button').element()).cursor).toBe('move')
+  })
+
+  test('keeps touch-action: auto when readOnly', async () => {
     // The handle is non-interactive when readOnly, so native scrolling should
     // remain enabled when a touch gesture starts on the handle area.
-    renderDragHandle({readOnly: true})
-    expect(screen.getByRole('button')).toHaveStyle('touch-action: auto')
+    await render(<DragHandleHarness readOnly />)
+
+    expect(getComputedStyle(page.getByRole('button').element()).touchAction).toBe('auto')
   })
 })

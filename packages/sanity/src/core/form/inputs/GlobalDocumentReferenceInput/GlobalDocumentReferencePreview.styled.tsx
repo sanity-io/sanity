@@ -1,7 +1,7 @@
 import * as stylex from '@stylexjs/stylex'
 import {type ComponentProps} from 'react'
-import {Flex} from 'ui5'
 
+import {Flex} from '../../../../kit'
 import {sx} from '../../../../kit/sx'
 
 const styles = stylex.create({
