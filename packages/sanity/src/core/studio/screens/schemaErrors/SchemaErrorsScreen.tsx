@@ -25,7 +25,7 @@ interface SchemaErrorsScreenProps {
 
 const styles = stylex.create({
   screen: {height: '100%'},
-  container: {maxWidth: primitives['--sanity-container-1'], width: '100%'},
+  container: {maxWidth: primitives['--sanity-container-1'], width: '100%', marginInline: 'auto'},
   columns: {gridTemplateColumns: 'max-content auto'},
 })
 

@@ -3,6 +3,7 @@ import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {CloseIcon} from '@sanity/icons/Close'
 import {LaunchIcon} from '@sanity/icons/Launch'
 import * as stylex from '@stylexjs/stylex'
+import {type CSSProperties} from 'react'
 
 import {Button} from '../../../ui-components/button/Button'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
@@ -14,18 +15,27 @@ import {
 
 const WHITE = primitives['--sanity-palette-white']
 
+/** White on the image in every state, with no chrome: overrides of the studio `Button`'s colours. */
+const CLOSE_BUTTON_COLORS = {
+  '--_sel-bg': 'transparent',
+  '--_sel-border': 'transparent',
+  '--_sel-fg': WHITE,
+  '--_sel-icon': WHITE,
+  '--_sel-hovered-border': 'transparent',
+  '--_sel-hovered-fg': WHITE,
+  '--_sel-pressed-border': 'transparent',
+  '--_sel-pressed-fg': WHITE,
+  'boxShadow': 'none',
+} as CSSProperties
+
 const styles = stylex.create({
-  // Absolutely positioned close button, over the image
+  // Positions the close button over the image; its colours go on the button itself
+  // (`CLOSE_BUTTON_COLORS`), which paints from its own custom properties rather than inheriting
   closeButton: {
-    '--card-fg-color': WHITE,
-    'backgroundColor': 'transparent',
-    'borderRadius': 9999,
-    'boxShadow': 'none',
-    'color': WHITE,
-    'position': 'absolute',
-    'right': primitives['--sanity-space-3'],
-    'top': primitives['--sanity-space-3'],
-    'zIndex': 20,
+    position: 'absolute',
+    right: primitives['--sanity-space-3'],
+    top: primitives['--sanity-space-3'],
+    zIndex: 20,
   },
   image: {
     height: 200,
@@ -106,6 +116,8 @@ export function UpsellDialog(props: UpsellDialogProps) {
           mode="bleed"
           tone="default"
           onClick={onClose}
+          radius="full"
+          style={CLOSE_BUTTON_COLORS}
           tabIndex={-1}
           tooltipProps={null}
         />

@@ -58,7 +58,11 @@ function onlyPandaCss(plugin: Plugin): Plugin {
   const transform = plugin.transform as Extract<Plugin['transform'], {handler: unknown}>
   return {
     ...plugin,
-    transform: {...transform, filter: {id: new RegExp(`^${escapeRegExp(PANDA_CSS)}(?:\\?|$)`)}},
+    // Vite module ids use forward slashes on every platform
+    transform: {
+      ...transform,
+      filter: {id: new RegExp(`^${escapeRegExp(PANDA_CSS.replaceAll('\\', '/'))}(?:\\?|$)`)},
+    },
   }
 }
 

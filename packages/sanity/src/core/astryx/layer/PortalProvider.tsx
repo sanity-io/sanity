@@ -1,3 +1,4 @@
+import {PortalProvider as LegacyPortalProvider} from '@sanity/ui'
 import {type ReactNode, useSyncExternalStore} from 'react'
 
 import {PortalContext, type PortalContextValue} from './portalContext'
@@ -34,5 +35,14 @@ export function PortalProvider({
     elements,
   }
 
-  return <PortalContext value={value}>{children}</PortalContext>
+  // While ported and unported code mix, the v4 portal context follows too, so code that still reads
+  // it (`usePortalBoundary`, v4 popovers) sees the innermost portal of either stack. Leaves with v4
+  // in phase D.
+  return (
+    <PortalContext value={value}>
+      <LegacyPortalProvider element={value.element} __unstable_elements={elements}>
+        {children}
+      </LegacyPortalProvider>
+    </PortalContext>
+  )
 }

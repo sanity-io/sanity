@@ -23,7 +23,7 @@ client.create(doc).catch(handle)`
 const styles = stylex.create({
   screen: {height: '100%'},
   sections: {gap: primitives['--sanity-space-6']},
-  container: {maxWidth: primitives['--sanity-container-3'], width: '100%'},
+  container: {maxWidth: primitives['--sanity-container-3'], width: '100%', marginInline: 'auto'},
   message: {fontWeight: 700, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere'},
   muted: {color: 'var(--card-muted-fg-color)'},
 })
