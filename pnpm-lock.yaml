@@ -943,6 +943,9 @@ importers:
         specifier: ^10.1.0
         version: 10.1.0
     devDependencies:
+      '@repo/eval-sanity-theme':
+        specifier: workspace:*
+        version: link:../../packages/@repo/eval-sanity-theme
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.3
@@ -1068,6 +1071,9 @@ importers:
       '@repo/css-modules-kit':
         specifier: workspace:*
         version: link:../../packages/@repo/css-modules-kit
+      '@repo/eval-sanity-theme':
+        specifier: workspace:*
+        version: link:../../packages/@repo/eval-sanity-theme
       '@repo/pandacss':
         specifier: workspace:*
         version: link:../../packages/@repo/pandacss
@@ -2935,6 +2941,9 @@ importers:
         specifier: ^2.9.1
         version: 2.9.1
     devDependencies:
+      '@repo/eval-sanity-theme':
+        specifier: workspace:*
+        version: link:../../packages/@repo/eval-sanity-theme
       '@repo/test-config':
         specifier: workspace:*
         version: link:../../packages/@repo/test-config

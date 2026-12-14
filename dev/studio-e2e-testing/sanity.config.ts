@@ -1,3 +1,7 @@
+// The shared Sanity theme's fonts for the UI stack eval; the built `sanity` can't import the
+// private theme package, so the studio loads them
+import '@repo/eval-sanity-theme/css/fonts.css'
+
 import {BookIcon} from '@sanity/icons/Book'
 import {PlayIcon} from '@sanity/icons/Play'
 import {visionTool} from '@sanity/vision'

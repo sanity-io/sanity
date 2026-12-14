@@ -2,9 +2,6 @@
 import 'ui5/polyfills'
 import 'ui5/styles.css'
 import '@sanity/ui/styles.css'
-import '@repo/eval-sanity-theme/css/fonts.css'
-// The shared Sanity theme's `@sanity/ui` 5 adapter overrides ui5's tokens, so it loads after them
-import '@repo/eval-sanity-theme/ui5/sanity-theme.css'
 // oxlint-disable-next-line import/no-unassigned-import -- side effect: keeps the module augmentations declared by this module on the public type surface
 import '../core/form/types/definitionExtensions'
 

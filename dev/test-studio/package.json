@@ -51,6 +51,7 @@
   },
   "devDependencies": {
     "@repo/css-modules-kit": "workspace:*",
+    "@repo/eval-sanity-theme": "workspace:*",
     "@repo/pandacss": "workspace:*",
     "@repo/test-config": "workspace:*",
     "@types/lodash-es": "^4.17.12",

@@ -28,6 +28,7 @@
     "urlpattern-polyfill": "^10.1.0"
   },
   "devDependencies": {
+    "@repo/eval-sanity-theme": "workspace:*",
     "@types/react": "catalog:",
     "vite": "catalog:"
   }

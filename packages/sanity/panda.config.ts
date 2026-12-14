@@ -1,5 +1,6 @@
 import {defineConfig, type Config} from '@pandacss/dev'
 
+import {loadThemeTokensGlobalCss} from './panda.themeTokens.mjs'
 import {cardVarsGlobalCss} from './src/ui-components/tones/cardVars'
 
 // The static styles of the studio: `css()` calls in the `.css.ts` modules next to the
@@ -30,6 +31,8 @@ export default defineConfig({
   strictPropertyValues: true,
   // Lets a studio verify that the static stylesheet loaded, e.g. with auto-updates
   globalCss: {
+    // The shared Sanity theme's `@sanity/ui` 5 tokens (its private package can't be imported by `lib`)
+    ...loadThemeTokensGlobalCss(),
     // The v4 `--card-*` variables and the `primary`/`transparent` tones, on the shared Sanity theme
     ...cardVarsGlobalCss,
     // ui5's Toaster sits in the top layer, so it needs no z-index; this keeps v4's vertical inset

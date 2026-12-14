@@ -60,10 +60,8 @@ const config = await defineConfig({
   },
   // The entry points import each other through `sanity/...` self-references (e.g.
   // `sanity/_singletons`), which must stay external so they resolve through the exports map at
-  // runtime instead of being inlined into every chunk that imports them. The shared theme's
-  // stylesheets stay imports of `lib/index.js` too: bundled, tsdown would write their CSS to a
-  // `lib/style.css` that nothing imports, and leave the fonts they `@import` unresolved
-  deps: {neverBundle: [/^sanity(\/|$)/, /^@repo\/eval-sanity-theme\//]},
+  // runtime instead of being inlined into every chunk that imports them
+  deps: {neverBundle: [/^sanity(\/|$)/]},
   // Emits `lib/analyze-data.md` (LLM-friendly module/chunk breakdown). Opt-in because analysis
   // adds work to the tsdown build. Usage: `pnpm analyze:sanity` from the repo root (see AGENTS.md).
   bundleAnalyzer: process.env.ENABLE_BUNDLE_ANALYZER === 'true',

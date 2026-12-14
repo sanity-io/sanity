@@ -14,7 +14,6 @@ import '@repo/pandacss/panda.css'
 // archives is the one production renders.
 import 'ui5/styles.css'
 import '@repo/eval-sanity-theme/css/fonts.css'
-import '@repo/eval-sanity-theme/ui5/sanity-theme.css'
 // Fail any test during which react-dom reports a prop leaking onto a DOM element (see the module
 // for the matched diagnostics). Installed before the console overrides below so those wrap it.
 // oxlint-disable-next-line no-unassigned-import
