@@ -3,7 +3,6 @@ import {fromString as pathFromString} from '@sanity/util/paths'
 import {memo, Suspense, useMemo} from 'react'
 import {usePerspective} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text, VStack} from 'ui5'
 
 import {ReferenceInputOptionsProvider} from '../../../core/form/studio/contexts/ReferenceInputOptions'
 import {
@@ -16,6 +15,7 @@ import {useTemplatePermissions} from '../../../core/store/grants/templatePermiss
 import {CopyPasteProvider} from '../../../core/studio/copyPaste/CopyPasteProvider'
 import {useWorkspace} from '../../../core/studio/workspace'
 import {getPublishedId} from '../../../core/util/draftUtils'
+import {Text, VStack} from '../../../ui-kit'
 import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
 import {DiffViewDocumentLayout} from '../../diffView/plugin/DiffViewDocumentLayout'
 import {structureLocaleNamespace} from '../../i18n'

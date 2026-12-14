@@ -1,9 +1,7 @@
 import {DocumentsIcon} from '@sanity/icons/Documents'
-import {Text} from '@sanity/ui'
 import {useCallback, useMemo, useState} from 'react'
 import {type SystemVariant, useListFormat, usePerspective} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Flex} from 'ui5'
 
 import {useDocumentVersions} from '../../../../../../../core/releases/hooks/useDocumentVersions'
 import {type VersionInfoDocumentStub} from '../../../../../../../core/releases/store/types'
@@ -30,6 +28,7 @@ import {
 } from '../../../../../../../core/variants/util/variantType'
 import {MenuItem} from '../../../../../../../ui-components/menuItem/MenuItem'
 import {Tooltip} from '../../../../../../../ui-components/tooltip/Tooltip'
+import {Flex, Text} from '../../../../../../../ui-kit'
 import {usePerspectiveNavigator} from '../../../../../../hooks/usePerspectiveNavigator'
 import {structureLocaleNamespace} from '../../../../../../i18n'
 import {useDocumentPane} from '../../../../useDocumentPane'
@@ -48,7 +47,7 @@ function VersionCount(props: {bundleTitles: string[]}) {
   return (
     <Tooltip
       content={
-        <Text size={1} as="div">
+        <Text size={1} as="div" trim>
           {t('document-panel-navigation.variants.versions-tooltip', {
             count: bundleTitles.length,
             bundles: listFormat.format(bundleTitles),
@@ -59,10 +58,17 @@ function VersionCount(props: {bundleTitles: string[]}) {
       portal
     >
       <Flex alignItems="center" gap={2}>
-        <Text muted size={1} className={versionCount} data-testid="variant-version-count">
+        <Text
+          muted
+          size={1}
+          as="div"
+          trim
+          className={versionCount}
+          data-testid="variant-version-count"
+        >
           {bundleTitles.length}
         </Text>
-        <Text muted size={0}>
+        <Text muted size={0} as="div" trim>
           <DocumentsIcon />
         </Text>
       </Flex>

@@ -1,7 +1,7 @@
 import {ArrowRightIcon} from '@sanity/icons/ArrowRight'
 import {Fragment} from 'react'
-import {Text, Flex, Box} from 'ui5'
 
+import {Box, Flex, Text} from '../../../../../ui-kit'
 import {LOADING_PANE} from '../../../../constants'
 import {type Panes} from '../../../../structureResolvers/useResolvedPanes'
 import {DocumentHeaderBreadcrumbItem} from './DocumentHeaderBreadcrumbItem'

@@ -1,8 +1,7 @@
 import {type ObjectSchemaType} from '@sanity/types'
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {Card, Text, VStack} from '../../../../../../ui-kit'
 import {FormHeader} from '../FormHeader'
 
 const NOOP = () => undefined

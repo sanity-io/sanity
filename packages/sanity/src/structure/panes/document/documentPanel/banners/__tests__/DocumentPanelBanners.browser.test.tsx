@@ -1,7 +1,6 @@
 import {takeSnapshot} from '@chromatic-com/vitest'
 import {type ReleaseDocument, type SanityDocument} from '@sanity/client'
 import {defineField, defineType, type ObjectSchemaType} from '@sanity/types'
-import {ThemeColorProvider} from '@sanity/ui'
 import {type ReactNode, useMemo, useState} from 'react'
 import {BehaviorSubject} from 'rxjs'
 import {
@@ -35,6 +34,7 @@ import {type VersionInfoDocumentStub} from '../../../../../../core/releases/stor
 import {useActiveReleases} from '../../../../../../core/releases/store/useActiveReleases'
 import {useArchivedReleases} from '../../../../../../core/releases/store/useArchivedReleases'
 import {useDocumentStore} from '../../../../../../core/store/datastores'
+import {KitProvider} from '../../../../../../ui-kit'
 import {type PaneRouterContextValue} from '../../../../../components/paneRouter/types'
 import {type Panes} from '../../../../../structureResolvers/useResolvedPanes'
 import {type PaneNode} from '../../../../../types'
@@ -722,7 +722,7 @@ describe('document panel banners', () => {
     })
     const setParams = vi.fn()
     const draftsBanner = (scheme: 'light' | 'dark', testId: string) => (
-      <ThemeColorProvider scheme={scheme}>
+      <KitProvider scheme={scheme}>
         <div data-testid={testId}>
           <BannerHarness
             perspective={withVariant(draftsPerspective)}
@@ -731,7 +731,7 @@ describe('document panel banners', () => {
             <DocumentNotInVariantBanner bannerCase={{kind: 'create', perspective: 'drafts'}} />
           </BannerHarness>
         </div>
-      </ThemeColorProvider>
+      </KitProvider>
     )
 
     await render(

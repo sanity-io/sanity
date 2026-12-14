@@ -1,12 +1,12 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {CloseIcon} from '@sanity/icons/Close'
-import {type ButtonTone, Card} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ComponentProps, type MouseEvent, useCallback} from 'react'
 import {useTranslation} from 'sanity/i18n'
 
 import {truncateString} from '../../../../../../core/util/unicodeString'
 import {Button, type ButtonProps} from '../../../../../../ui-components/button/Button'
+import {type ButtonTone, Card} from '../../../../../../ui-kit'
 import {
   dropdownButtonCard,
   dropdownButtonClear,

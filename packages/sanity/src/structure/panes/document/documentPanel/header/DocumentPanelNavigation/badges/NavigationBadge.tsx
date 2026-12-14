@@ -1,8 +1,8 @@
-import {type BadgeTone} from '@sanity/ui'
 import {type TargetPerspective} from 'sanity'
 
 import {Chip} from '../../../../../../../core/releases/components/Chip'
 import {ReleaseAvatarIcon} from '../../../../../../../core/releases/components/ReleaseAvatar'
+import {type BadgeTone} from '../../../../../../../ui-kit'
 
 /** @internal */
 export interface NavigationBadgeProps {
