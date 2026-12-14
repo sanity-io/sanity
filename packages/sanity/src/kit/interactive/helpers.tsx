@@ -6,6 +6,7 @@ import {
   type ReactNode,
   type Ref,
   type RefCallback,
+  useEffect,
 } from 'react'
 import {isValidElementType} from 'react-is'
 
@@ -86,21 +87,45 @@ export function stateStyles<S>(
   }
 }
 
+type NativeControl = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+
 /**
- * The part of a `ChangeEvent<HTMLInputElement>` the v4 inputs' call sites read (`currentTarget.checked`,
- * `currentTarget.value`, `currentTarget.name`), for UI SDK parts that report a new state instead of
- * dispatching a native `change` event.
+ * Keeps the native control's validity in step with a v4 `customValidity` prop: a message makes it
+ * invalid for the form and `''` clears it. `getControl` is read after every render, so it can find
+ * a control the UI SDK renders beside its part.
  */
-export function createChangeEvent<T extends HTMLElement = HTMLInputElement>(
-  target: Partial<Record<'checked' | 'value' | 'name' | 'id' | 'type' | 'indeterminate', unknown>>,
+export function useCustomValidity(
+  getControl: () => NativeControl | null | undefined,
+  customValidity: string | undefined,
+): void {
+  useEffect(() => {
+    getControl()?.setCustomValidity(customValidity ?? '')
+  })
+}
+
+/**
+ * The hidden native input the UI SDK renders right after a `Checkbox` or `Switch` button, which is
+ * what takes part in forms. Absent while the part is unmounted.
+ */
+export function hiddenInputOf(button: HTMLElement | null | undefined): HTMLInputElement | null {
+  const sibling = button?.nextElementSibling
+  return sibling instanceof HTMLInputElement ? sibling : null
+}
+
+/**
+ * A `ChangeEvent` for a control the UI SDK reports on without dispatching a native `change`:
+ * `target` and `currentTarget` are the native control itself, so `.checked`, `.value`, `.name`,
+ * `.form` and `.validity` read as they do in v4.
+ */
+export function createChangeEvent<T extends NativeControl>(
+  control: T,
   nativeEvent: Event | undefined,
 ): ChangeEvent<T> {
   const event = nativeEvent ?? new Event('change')
-  const currentTarget = {...target} as unknown as EventTarget & T
   return {
     nativeEvent: event,
-    target: currentTarget,
-    currentTarget,
+    target: control,
+    currentTarget: control,
     bubbles: event.bubbles,
     cancelable: event.cancelable,
     defaultPrevented: event.defaultPrevented,
@@ -113,5 +138,29 @@ export function createChangeEvent<T extends HTMLElement = HTMLInputElement>(
     stopPropagation: () => event.stopPropagation(),
     isPropagationStopped: () => false,
     persist: () => {},
-  } as unknown as ChangeEvent<T>
+  }
+}
+
+type ControlState = Partial<Pick<HTMLInputElement, 'checked' | 'indeterminate' | 'value'>>
+
+/**
+ * Runs `onChange` with the control already holding the new state, like a native `change` event, and
+ * then puts it back: the UI SDK writes the new state when the caller accepts it, and a controlled
+ * caller that refuses leaves the control as it was.
+ */
+export function emitChange<T extends NativeControl>(
+  control: T,
+  next: ControlState,
+  nativeEvent: Event | undefined,
+  onChange: ((event: ChangeEvent<T>) => void) | undefined,
+): void {
+  const previous: Record<string, unknown> = {}
+  const target = control as Record<string, unknown>
+  for (const key of Object.keys(next)) previous[key] = target[key]
+  Object.assign(control, next)
+  try {
+    onChange?.(createChangeEvent(control, nativeEvent))
+  } finally {
+    Object.assign(control, previous)
+  }
 }

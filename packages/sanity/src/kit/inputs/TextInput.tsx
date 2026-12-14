@@ -1,10 +1,17 @@
 import {CloseIcon} from '@sanity/icons/Close'
 import {type StyleXStyles} from '@stylexjs/stylex'
 import {Input, InputClear, InputGroup} from '@ui-sdk/react/input'
-import {type ComponentPropsWithRef, type ElementType, type HTMLProps, type ReactNode} from 'react'
+import {
+  type ComponentPropsWithRef,
+  type ElementType,
+  type HTMLProps,
+  type ReactNode,
+  useMemo,
+  useRef,
+} from 'react'
 
 import {fieldStyles} from '../interactive/fieldStyles'
-import {renderIcon} from '../interactive/helpers'
+import {mergeRefs, renderIcon, useCustomValidity} from '../interactive/helpers'
 import {
   fontSizeStyles,
   gapStyles,
@@ -105,6 +112,9 @@ export function TextInput(props: TextInputProps) {
   } = props
 
   const invalid = Boolean(customValidity)
+  const inputRef = useRef<HTMLInputElement | null>(null)
+  const mergedRef = useMemo(() => mergeRefs(ref, inputRef), [ref])
+  useCustomValidity(() => inputRef.current, customValidity)
   const hasClear = Boolean(clearButton) && !disabled && !readOnly
   const clearProps = typeof clearButton === 'object' ? clearButton : undefined
 
@@ -133,7 +143,7 @@ export function TextInput(props: TextInputProps) {
           defaultValue={defaultValue === undefined ? undefined : String(defaultValue)}
           disabled={disabled}
           readOnly={readOnly}
-          ref={ref}
+          ref={mergedRef}
           type={type}
           value={value === undefined ? undefined : String(value)}
         />
