@@ -17,6 +17,7 @@ import {COMMAND_LIST_ACTIVATE_ITEM_EVENT} from '../../../core/components/command
 import {useSetVariant} from '../../../core/perspective/useSetVariant'
 import {isVariantId} from '../../../core/variants/types'
 import {Popover} from '../../../ui-components/popover/Popover'
+import {Portal} from '../../../ui-components/portal/Portal'
 import {DOCUMENT_GROUP_INSPECTOR_NAME} from '../../panes/document/constants'
 import {insideTriangle, type Point} from './hoverIntent'
 
@@ -476,37 +477,41 @@ export function PaneItemVersionsFlyout(props: {
           {children}
         </span>
       )}
+      {/* Outside the list's DOM: the list handles the arrow keys and Enter of everything below it,
+          which are the keys of the flyout's rows. Its React parents still see the flyout's events. */}
       {open && row && (
-        <Popover
-          arrow={false}
-          content={
-            <div
-              // Portalled, but still inside the row's React tree: a click on it must not also open
-              // the row's document
-              onClick={(event) => event.stopPropagation()}
-              onKeyDown={handleKeyDown}
-              onPointerEnter={keepOpen}
-              onPointerLeave={handleFlyoutPointerLeave}
-              ref={flyoutRef}
-            >
-              <RenderList actions={actions} renderList={renderList} />
-            </div>
-          }
-          // Beside the row only, never over the rows above or below it. `flip` checks the cross
-          // axis too, so near the bottom of the screen it rejects every side placement and would
-          // take a top or bottom one if it were listed. With only sides to pick from it keeps
-          // one, and `shift` slides the flyout up to stay on screen.
-          fallbackPlacements={['right-end', 'left-start', 'left-end']}
-          floatingBoundary={document.body}
-          open
-          padding={0}
-          placement="right-start"
-          portal
-          radius={3}
-          referenceBoundary={document.body}
-          referenceElement={row}
-          shadow={0}
-        />
+        <Portal>
+          <Popover
+            arrow={false}
+            content={
+              <div
+                // Portalled, but still inside the row's React tree: a click on it must not also open
+                // the row's document
+                onClick={(event) => event.stopPropagation()}
+                onKeyDown={handleKeyDown}
+                onPointerEnter={keepOpen}
+                onPointerLeave={handleFlyoutPointerLeave}
+                ref={flyoutRef}
+              >
+                <RenderList actions={actions} renderList={renderList} />
+              </div>
+            }
+            // Beside the row only, never over the rows above or below it. `flip` checks the cross
+            // axis too, so near the bottom of the screen it rejects every side placement and would
+            // take a top or bottom one if it were listed. With only sides to pick from it keeps
+            // one, and `shift` slides the flyout up to stay on screen.
+            fallbackPlacements={['right-end', 'left-start', 'left-end']}
+            floatingBoundary={document.body}
+            open
+            padding={0}
+            placement="right-start"
+            portal
+            radius={3}
+            referenceBoundary={document.body}
+            referenceElement={row}
+            shadow={0}
+          />
+        </Portal>
       )}
     </>
   )
