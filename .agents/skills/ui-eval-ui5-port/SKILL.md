@@ -107,6 +107,12 @@ that package; never import `sanity` source paths from another package.
 
 ## Colours, spacing and type in `.css.ts`
 
+- **Specificity against ui5.** ui5 layers only its reset; its component CSS is unlayered, so a
+  plain Panda class on a ui5 component loses. Repeat the class (`'&&': {…}`, `'&&&': {…}`) until it
+  wins, as `ui-components/button/Button.css.ts` does. ui5 class names carry a hash
+  (`sui-Button-752276`): never select them; target `[data-ui="Button"]`, your own class or ui5's
+  CSS variables (`--sui-badge-background`, …).
+
 - Colours: `var(--card-fg-color)`, `var(--card-muted-fg-color)`, `var(--card-bg-color)`,
   `var(--card-border-color)` and the other v4 `--card-*` names still work everywhere: the panda
   `globalCss` from `ui-components/tones/cardVars.ts` maps them to the shared theme per tone. For

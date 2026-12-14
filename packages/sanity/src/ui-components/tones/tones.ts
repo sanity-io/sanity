@@ -60,6 +60,30 @@ export function toneProps(tone: CardTone | undefined): {tone?: UI5Tone; classNam
   return {className: `sanity-tone-${tone}`}
 }
 
+/** The tones `@sanity/ui` 5's `Badge`, `Text` and `Icon` accept: v5 tones without `default`. @internal */
+export type UI5ContentTone = Exclude<UI5Tone, 'default'>
+
+/**
+ * Maps a v4 badge tone onto `@sanity/ui` 5's `Badge`. `default` becomes v5's default (neutral)
+ * badge, and `primary`, which v5 lacks, gets the `sanity-badge-primary` class that points the
+ * badge's own variables at the theme's primary badge colours.
+ *
+ * @example
+ * ```tsx
+ * <Badge {...badgeToneProps(tone)} text={label} />
+ * ```
+ *
+ * @internal
+ */
+export function badgeToneProps(tone: BadgeTone | undefined): {
+  tone?: UI5ContentTone
+  className?: string
+} {
+  if (!tone || tone === 'default' || tone === 'neutral') return {}
+  if (tone === 'primary') return {className: 'sanity-badge-primary'}
+  return {tone}
+}
+
 /**
  * The class that paints a surface in a tone, including the v4 `--card-*` custom properties for
  * descendants that read them. Pair `muted` with it for v4's `<Card muted>`.

@@ -106,6 +106,11 @@ function buildCardVarsGlobalCss(): Record<string, Record<string, string>> {
     }
   }
   css['.sanity-tone-muted'] = {backgroundColor: 'var(--card-muted-bg-color)'}
+  // ui5's component CSS is unlayered, so the class is doubled to win over `.sui-Badge-<hash>`
+  css['.sanity-badge-primary.sanity-badge-primary'] = {
+    '--sui-badge-background': 'var(--card-badge-primary-bg-color)',
+    '--sui-badge-color': 'var(--card-badge-primary-fg-color)',
+  }
   return css
 }
 

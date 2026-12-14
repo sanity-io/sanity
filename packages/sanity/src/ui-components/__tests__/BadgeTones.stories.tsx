@@ -1,35 +1,16 @@
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {type CSSProperties} from 'react'
 import {Badge, Box, Flex, Text, VStack} from 'ui5'
 
-import {type BadgeTone} from '../tones/tones'
+import {badgeToneProps, type BadgeTone} from '../tones/tones'
 
 const TONES: BadgeTone[] = ['default', 'primary', 'positive', 'caution', 'critical']
-
-/**
- * `default` is v5's untoned badge. v5 has no `primary` badge: it takes the studio's v4 badge
- * colours, which the tone bridge in `tones/cardVars.ts` keeps, from the properties the badge
- * paints with.
- */
-function badgeTone(tone: BadgeTone) {
-  if (tone === 'default') return {}
-  if (tone === 'primary') {
-    return {
-      style: {
-        '--sui-badge-background': 'var(--card-badge-primary-bg-color)',
-        '--sui-badge-color': 'var(--card-badge-primary-fg-color)',
-      } as CSSProperties,
-    }
-  }
-  return {tone}
-}
 
 /**
  * Tone sentinel for `@sanity/ui` 5 Badge. Badges are nested inside cards, menus
  * and banners throughout the studio; explicit tones here catch token/radius
  * regressions the Box story's inherited (untinted) Badge would miss. `default`
- * is v5's `neutral`, and `primary` comes from the studio's `sanity-tone-primary`
- * class through `toneProps`.
+ * is v5's `neutral`, and `primary` comes from the studio's `sanity-badge-primary`
+ * class through `badgeToneProps`.
  */
 const meta = {
   title: 'Sanity UI/Badge Tones',
@@ -49,7 +30,7 @@ export const AllTones: Story = {
           </Text>
           <Flex gap={2} flexWrap="wrap">
             {TONES.map((tone) => (
-              <Badge key={tone} {...badgeTone(tone)}>
+              <Badge key={tone} {...badgeToneProps(tone)}>
                 {tone}
               </Badge>
             ))}
@@ -61,7 +42,7 @@ export const AllTones: Story = {
           </Text>
           <Flex gap={2} flexWrap="wrap">
             {TONES.map((tone) => (
-              <Badge key={`${tone}-sm`} density="compact" {...badgeTone(tone)}>
+              <Badge key={`${tone}-sm`} density="compact" {...badgeToneProps(tone)}>
                 {tone}
               </Badge>
             ))}
