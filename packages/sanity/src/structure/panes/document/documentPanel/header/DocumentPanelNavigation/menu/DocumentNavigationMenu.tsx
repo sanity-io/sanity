@@ -1,11 +1,12 @@
 import {Text, TextInput} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ChangeEvent, type ReactElement, type ReactNode, useCallback, useId} from 'react'
 import {useTranslation} from 'sanity/i18n'
 import {Box, Flex, Eyebrow} from 'ui5'
 
 import {Menu} from '../../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../../ui-components/menuButton/MenuButton'
-import {menuOverflowScroller} from '../../../../../../../ui-components/menuButton/menuOverflow.css'
+import {menuOverflowScroller} from '../../../../../../../ui-components/menuButton/menuOverflow'
 import {useFocusSearchOnOpen} from '../../../../../../../ui-components/menuButton/useFocusSearchOnOpen'
 import {useMenuOverflow} from '../../../../../../../ui-components/menuButton/useMenuOverflow'
 import {documentNavigationMenu, menuSectionLabel} from './DocumentNavigationMenu.css'
@@ -99,7 +100,7 @@ export function DocumentNavigationMenu(props: DocumentNavigationMenuProps) {
           </Box>
           {hasMatches ? (
             <Flex
-              className={menuOverflowScroller}
+              {...stylex.props(menuOverflowScroller)}
               flexDirection="column"
               flexGrow={1}
               flexShrink={1}

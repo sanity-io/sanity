@@ -45,10 +45,9 @@ export function StudioThemeProvider({children}: StudioThemeProviderProps) {
       <ColorSchemeSetValueContext.Provider value={false}>
         <ColorSchemeValueContext.Provider value={scheme}>
           <ThemeProvider scheme={scheme} theme={getThemeValues(theme)}>
+            {/* Nested under the root one in `StudioProvider`: only overrides the scheme */}
             <Theme theme={sanityTheme} mode={scheme}>
-              <AstryxLayerProvider>
-                <LayerProvider>{children}</LayerProvider>
-              </AstryxLayerProvider>
+              <LayerProvider>{children}</LayerProvider>
             </Theme>
           </ThemeProvider>
         </ColorSchemeValueContext.Provider>
@@ -58,19 +57,21 @@ export function StudioThemeProvider({children}: StudioThemeProviderProps) {
 
   return (
     <ThemeProvider theme={getThemeValues(theme)}>
-      <AstryxTheme>
-        <LayerProvider>{children}</LayerProvider>
-      </AstryxTheme>
+      <LayerProvider>{children}</LayerProvider>
     </ThemeProvider>
   )
 }
 
 /**
- * The shared Sanity theme for Astryx components. Astryx's root `<Theme>` writes `data-theme` and
- * `color-scheme` on `<html>`, so it gets the studio's resolved scheme rather than its own `system`
- * default, or the two would disagree.
+ * The shared Sanity theme for Astryx components and Astryx's overlay root, mounted in
+ * `StudioProvider` right under the color scheme so everything below it (the root error handler's
+ * toasts included) renders in it. Astryx's root `<Theme>` writes `data-theme` and `color-scheme` on
+ * `<html>`, so it gets the studio's resolved scheme rather than its own `system` default, or the
+ * two would disagree.
+ *
+ * @internal
  */
-function AstryxTheme({children}: {children: ReactNode}) {
+export function StudioAstryxRoot({children}: {children: ReactNode}) {
   const scheme = useColorSchemeValue()
   return (
     <Theme theme={sanityTheme} mode={scheme}>

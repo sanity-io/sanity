@@ -3,6 +3,8 @@ import 'blob-polyfill'
 // oxlint-disable-next-line no-unassigned-import
 import './clipboardItemPolyfill'
 // oxlint-disable-next-line no-unassigned-import
+import './dialogPolyfill'
+// oxlint-disable-next-line no-unassigned-import
 import './preferences'
 // oxlint-disable-next-line no-unassigned-import
 import '@testing-library/jest-dom/vitest'

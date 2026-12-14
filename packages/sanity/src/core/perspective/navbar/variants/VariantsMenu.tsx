@@ -4,6 +4,7 @@ import {SearchIcon} from '@sanity/icons/Search'
 import {TextInput} from '@sanity/ui'
 // oxlint-disable-next-line no-restricted-imports -- audience rows lay out their own content, which the ui-components MenuItem does not take
 import {MenuItem as UIMenuItem} from '@sanity/ui/menu'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, Suspense, use, useCallback, useMemo, useState, type JSX} from 'react'
 import {VariantsModePromiseContext} from 'sanity/_singletons'
 import {useIntentLink} from 'sanity/router'
@@ -11,7 +12,7 @@ import {Text, Flex, Box, Icon} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
-import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow.css'
+import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow'
 import {useFocusSearchOnOpen} from '../../../../ui-components/menuButton/useFocusSearchOnOpen'
 import {useMenuOverflow} from '../../../../ui-components/menuButton/useMenuOverflow'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
@@ -283,7 +284,7 @@ export function VariantsMenu({
               <FilterNoMatches filter={filterQuery.trim()} variantsEnabled />
             ) : (
               <Flex
-                className={menuOverflowScroller}
+                {...stylex.props(menuOverflowScroller)}
                 flexDirection="column"
                 flexGrow={1}
                 flexShrink={1}

@@ -3,6 +3,7 @@ import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 // oxlint-disable-next-line no-restricted-imports -- the select is a ghost Button holding its own layout (glyph, value, chevron); Studio's Button only takes text and icons
 import {Button as UIButton, Label, TextInput} from '@sanity/ui'
 import {MenuDivider} from '@sanity/ui/menu'
+import * as stylex from '@stylexjs/stylex'
 import {
   type ComponentProps,
   type ComponentType,
@@ -21,7 +22,7 @@ import {Box, Flex, Text} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
-import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow.css'
+import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow'
 import {useFocusSearchOnOpen} from '../../../../ui-components/menuButton/useFocusSearchOnOpen'
 import {useMenuOverflow} from '../../../../ui-components/menuButton/useMenuOverflow'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
@@ -327,7 +328,7 @@ export const CreateVariantPicker: ComponentType<{
               </Box>
             ) : (
               <Flex
-                className={menuOverflowScroller}
+                {...stylex.props(menuOverflowScroller)}
                 flexDirection="column"
                 flexGrow={1}
                 flexShrink={1}

@@ -184,7 +184,8 @@ describe('useUpsellContext', () => {
     await userEvent.click(screen.getByRole('button', {name: 'open'}))
 
     // The dialog leaf reads the failed result and closes itself; nothing stays open empty
-    expect(await screen.findByText('Unable to perform this action')).toBeInTheDocument()
+    // An Astryx toast also announces its text through a live region, so the title appears twice
+    expect(await screen.findAllByText('Unable to perform this action')).not.toHaveLength(0)
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     expect(screen.getByTestId('open-state')).toHaveTextContent('false')
     expect(telemetryLogs.dialogDismissed).toHaveBeenCalledTimes(1)
