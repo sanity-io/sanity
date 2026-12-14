@@ -2,10 +2,11 @@ import {CalendarIcon} from '@sanity/icons/Calendar'
 import {ChevronLeftIcon} from '@sanity/icons/ChevronLeft'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {Card} from '@sanity/ui'
-import {type ComponentProps, type JSX, type ReactNode} from 'react'
+import {type JSX, type ReactNode} from 'react'
 import {Box, Flex, Icon, type IconProps, Text} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {RingIcon} from '../../../components/temporary-icons/Ring'
 
 /**
  * The footer menu items' icon style, so the menu's own rows put their marks in the same column.
@@ -27,34 +28,22 @@ export function MenuMarkSlot(props: {children: ReactNode}): JSX.Element {
 }
 
 /**
- * An empty icon the size of the menu's icons. Links in the menu's groups take it in place of an
- * icon, so their titles stay in the title column while the heading alone carries the dimension's
- * icon.
- *
- * @internal
- */
-export function BlankMenuIcon(props: ComponentProps<typeof CalendarIcon>): JSX.Element {
-  // A real icon, hidden, so the slot is exactly as wide and tall as the other items' icons
-  return <CalendarIcon {...props} aria-hidden style={{...props.style, visibility: 'hidden'}} />
-}
-
-/**
- * “No release”: an empty ring the size of the variant rhombus, in the muted colour, for the
- * absence of a release (Default, a real version, has the grey rhombus).
+ * “No release”: the Drafts ring at the same size, in grey. With no release applied you see the
+ * versions themselves, so the row takes their mark, muted (Default has the grey rhombus).
  *
  * @internal
  */
 export function NoReleaseMark(): JSX.Element {
+  // Drafts' ring at Drafts' size (`ReleaseAvatarIcon` with `size="small"`), in the muted colour
   return (
-    <span
-      aria-hidden
+    <Icon
+      icon={RingIcon}
+      size={1}
       style={{
-        display: 'inline-block',
-        width: 9,
-        height: 9,
-        borderRadius: '50%',
-        border: '1.3px solid var(--card-muted-fg-color)',
-        boxSizing: 'border-box',
+        margin: '-0.375rem',
+        color: 'var(--card-muted-fg-color)',
+        ['--card-icon-color' as string]: 'var(--card-muted-fg-color)',
+        ['--sui-icon-color' as string]: 'var(--card-muted-fg-color)',
       }}
     />
   )

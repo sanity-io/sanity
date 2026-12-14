@@ -57,7 +57,8 @@ export function NewVariantDefinitionMenuItem(props: {onCreate: () => void}) {
 export function ViewVariantDefinitionsMenuItem(
   props: {
     text?: string
-    icon?: ComponentProps<typeof MenuItem>['icon']
+    /** Replaces the rhombus; `null` drops it, when a heading above already names the dimension. */
+    icon?: ComponentProps<typeof MenuItem>['icon'] | null
     iconRight?: ComponentProps<typeof MenuItem>['iconRight']
   } = {},
 ) {
@@ -69,7 +70,7 @@ export function ViewVariantDefinitionsMenuItem(
       as="a"
       data-testid="view-variant-definitions-menu-item"
       href={href}
-      icon={props.icon ?? <VariantMark size="row" />}
+      icon={props.icon === null ? undefined : (props.icon ?? <VariantMark size="row" />)}
       iconRight={props.iconRight}
       onClick={onClick}
       text={props.text ?? t('navbar.variant.menu.view-variant-definitions')}

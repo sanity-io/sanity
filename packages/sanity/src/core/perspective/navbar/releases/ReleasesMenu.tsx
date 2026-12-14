@@ -35,7 +35,6 @@ import {MenuSectionDivider} from '../MenuSectionDivider'
 import {usePerspectiveDetailLinkTrigger} from '../PerspectiveDetailLink'
 import {useStableMenuWidth} from '../useStableMenuWidth'
 import {
-  BlankMenuIcon,
   NoReleaseMark,
   PerspectiveMenuGroupHeading,
   PerspectiveMenuSummaryRow,
@@ -427,7 +426,7 @@ export function ReleasesMenu({
                         value={variantTitle ?? t('navbar.variant.default')}
                       />
                       <ViewVariantDefinitionsMenuItem
-                        icon={BlankMenuIcon}
+                        icon={null}
                         iconRight={ArrowTopRightIcon}
                         text={t('navbar.variant.menu.view-all-variant-definitions')}
                       />
@@ -450,12 +449,12 @@ export function ReleasesMenu({
                           value={selectedReleaseTitle ?? t('release.navbar.no-release')}
                         />
                         <ViewContentReleasesMenuItem
-                          icon={BlankMenuIcon}
+                          icon={null}
                           iconRight={ArrowTopRightIcon}
                           text={t('release.menu.view-all-releases')}
                         />
                         <ScheduledDraftsMenuItem
-                          icon={BlankMenuIcon}
+                          icon={null}
                           iconRight={ArrowTopRightIcon}
                           text={t('release.menu.view-all-scheduled-drafts')}
                         />

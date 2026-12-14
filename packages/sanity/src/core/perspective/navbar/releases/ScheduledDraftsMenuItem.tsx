@@ -16,8 +16,8 @@ export const ScheduledDraftsMenuItem: ComponentType<{
   text?: string
   /** Trailing icon, such as the arrow that says the link leaves the menu for another page. */
   iconRight?: ComponentProps<typeof MenuItem>['iconRight']
-  /** Replaces the calendar, such as with an empty icon when a heading names the dimension. */
-  icon?: ComponentProps<typeof MenuItem>['icon']
+  /** Replaces the calendar; `null` drops it, when a heading above already names the dimension. */
+  icon?: ComponentProps<typeof MenuItem>['icon'] | null
 }> = ({icon, iconRight, text}) => {
   const {t} = useTranslation()
   const telemetry = useTelemetry()
@@ -46,7 +46,7 @@ export const ScheduledDraftsMenuItem: ComponentType<{
       as="a"
       href={href}
       onClick={onClick}
-      icon={icon ?? CalendarIcon}
+      icon={icon === null ? undefined : (icon ?? CalendarIcon)}
       iconRight={iconRight}
       text={text ?? t('release.menu.scheduled-drafts')}
       data-testid="scheduled-drafts-menu-item"
