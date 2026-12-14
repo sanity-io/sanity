@@ -1,10 +1,8 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CopyIcon} from '@sanity/icons/Copy'
-// oxlint-disable-next-line no-restricted-imports -- the ui-components Dialog calls `useTranslation`, which suspends the crash screen (see below)
-import {Card, Dialog} from '@sanity/ui'
 import {useCallback, useId, useMemo, useState} from 'react'
-import {Box, Code, Flex, Text, VStack} from 'ui5'
 
+import {Box, Card, Code, Dialog, Flex, Text, VStack} from '../../../kit'
 import {Button} from '../../../ui-components/button/Button'
 import {strings} from './strings'
 import {stringifyErrorDetails, useCopyErrorDetails} from './useCopyErrorDetails'
@@ -39,9 +37,10 @@ export function ErrorDetailsDialog({error, eventId, onClose}: ErrorDetailsDialog
   return (
     // This is not the ui-components Dialog: that one calls `useTranslation`, and on the root crash
     // screen (under `FallbackLocaleProvider`) that suspends until the studio strings load,
-    // replacing the crash screen with a loading block. The layout below copies its padding and
-    // footer.
+    // replacing the crash screen with a loading block. The kit Dialog only does when its close
+    // button has no `closeButtonLabel`. The layout below copies the wrapper's padding and footer.
     <Dialog
+      closeButtonLabel={strings['error-details-dialog.close-button.aria-label']}
       id={`error-details-dialog-${id}`}
       data-testid="error-details-dialog"
       header={strings['error-details-dialog.header']}

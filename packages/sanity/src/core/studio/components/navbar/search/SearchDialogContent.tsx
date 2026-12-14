@@ -1,9 +1,9 @@
 import {type StackablePerspective} from '@sanity/client'
-import {Card, Portal} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useState} from 'react'
 import FocusLock from 'react-focus-lock'
-import {Box} from 'ui5'
 
+import {Box, Card, Portal} from '../../../../../kit'
 import {supportsTouch} from '../../../../util/supportsTouch'
 import {useColorSchemeValue} from '../../../colorScheme'
 import {Filters} from './components/filters/Filters'
@@ -11,8 +11,26 @@ import {RecentSearches} from './components/recentSearches/RecentSearches'
 import {SearchHeader} from './components/SearchHeader'
 import {SearchResults} from './components/searchResults/SearchResults'
 import {useSearchState} from './contexts/search/useSearchState'
-import {innerCard, searchDialogBox} from './SearchDialog.css'
 import {hasSearchableTerms} from './utils/hasSearchableTerms'
+
+const styles = stylex.create({
+  innerCard: {
+    flexDirection: 'column',
+    overflow: 'clip',
+    pointerEvents: 'all',
+    position: 'relative',
+  },
+  searchDialogBox: {
+    height: '100%',
+    left: 0,
+    overflow: 'clip',
+    pointerEvents: 'none',
+    position: 'fixed',
+    top: 0,
+    width: '100%',
+    zIndex: 1,
+  },
+})
 
 interface SearchDialogContentProps {
   onClose: () => void
@@ -41,8 +59,14 @@ export default function SearchDialogContent({
   return (
     <Portal>
       <FocusLock autoFocus={!supportsTouch} returnFocus>
-        <Box className={searchDialogBox}>
-          <Card className={innerCard} display="flex" height="fill" scheme={scheme} tone="default">
+        <Box xstyle={styles.searchDialogBox}>
+          <Card
+            display="flex"
+            height="fill"
+            scheme={scheme}
+            tone="default"
+            xstyle={styles.innerCard}
+          >
             <SearchHeader onClose={onClose} ref={setInputElement} />
             {filtersVisible && (
               <Card borderTop flex="none">

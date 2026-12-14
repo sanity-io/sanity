@@ -1,8 +1,7 @@
 import {type CrossDatasetReferenceSchemaType} from '@sanity/types'
-import {TextSkeleton} from '@sanity/ui'
 import {type Observable} from 'rxjs'
-import {Text, Flex} from 'ui5'
 
+import {Flex, Text, TextSkeleton} from '../../../../kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Alert} from '../../components/Alert'
 import {CrossDatasetReferencePreview} from './CrossDatasetReferencePreview'

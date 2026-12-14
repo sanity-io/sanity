@@ -1,38 +1,38 @@
-import {Card, rem} from '@sanity/ui'
-import {styled} from 'styled-components'
-import {Text} from 'ui5'
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 
+import {Card, Text} from '../../../../kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type StringDiff, type StringDiffSegment} from '../../types'
 import {DiffCard} from './DiffCard'
 
-const RoundedCard = styled.span`
-  border-radius: ${({theme}) => rem(theme.sanity.radius[1]) /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-`
-
-const ChangeSegment = styled(Text)`
-  &:not([hidden]) {
-    display: inline;
-    line-height: calc(1.25em + 2px);
-  }
-
-  &:hover {
-    background-color: none !important;
-    background-image: linear-gradient(
-      to bottom,
-      var(--card-bg-color) 0,
-      var(--card-bg-color) 33.333%,
-      currentColor 33.333%,
-      currentColor 100%
-    );
-    background-size: 1px 3px;
-    background-repeat: repeat-x;
-    background-position-y: bottom;
-    padding-bottom: 3px;
-    box-shadow: 0 0 0 1px var(--card-bg-color);
-    z-index: 1;
-  }
-`
+const styles = stylex.create({
+  roundedCard: {
+    display: 'inline',
+    borderRadius: primitives['--sanity-radius-1'],
+  },
+  changeSegment: {
+    display: 'inline',
+    lineHeight: 'calc(1.25em + 2px)',
+    paddingBottom: {'default': null, ':hover': 3},
+    backgroundImage: {
+      'default': null,
+      ':hover':
+        'linear-gradient(to bottom, var(--card-bg-color) 0, var(--card-bg-color) 33.333%, currentColor 33.333%, currentColor 100%)',
+    },
+    backgroundSize: {'default': null, ':hover': '1px 3px'},
+    backgroundRepeat: {'default': null, ':hover': 'repeat-x'},
+    backgroundPositionY: {'default': null, ':hover': 'bottom'},
+    boxShadow: {'default': null, ':hover': '0 0 0 1px var(--card-bg-color)'},
+    zIndex: {'default': null, ':hover': 1},
+  },
+  noDecoration: {
+    textDecorationLine: 'none',
+  },
+  inline: {
+    display: 'inline',
+  },
+})
 
 /** @internal */
 export function DiffStringSegment(props: {segment: StringDiffSegment}): React.JSX.Element {
@@ -46,11 +46,12 @@ export function DiffStringSegment(props: {segment: StringDiffSegment}): React.JS
         annotation={segment.annotation}
         disableHoverEffect
         tooltip={{description: t('changes.added-label')}}
-        as={RoundedCard}
+        as="span"
+        xstyle={styles.roundedCard}
       >
-        <ChangeSegment forwardedAs="ins" style={{textDecoration: 'none'}}>
+        <Text as="ins" trim={false} xstyle={[styles.changeSegment, styles.noDecoration]}>
           {text}
-        </ChangeSegment>
+        </Text>
       </DiffCard>
     )
   }
@@ -59,17 +60,20 @@ export function DiffStringSegment(props: {segment: StringDiffSegment}): React.JS
     return (
       <DiffCard
         annotation={segment.annotation}
-        as={RoundedCard}
+        as="span"
+        xstyle={styles.roundedCard}
         disableHoverEffect
         tooltip={{description: t('changes.removed-label')}}
       >
-        <ChangeSegment forwardedAs="del">{text}</ChangeSegment>
+        <Text as="del" trim={false} xstyle={styles.changeSegment}>
+          {text}
+        </Text>
       </DiffCard>
     )
   }
 
   return (
-    <Card as="span" radius={2} style={{display: 'inline'}}>
+    <Card as="span" radius={2} xstyle={styles.inline}>
       {text}
     </Card>
   )

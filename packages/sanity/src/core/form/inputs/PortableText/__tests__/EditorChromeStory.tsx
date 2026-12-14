@@ -8,12 +8,11 @@ import {
   type ObjectSchemaType,
   type PortableTextBlock,
 } from '@sanity/types'
-import {Card, PortalProvider, TextInput, usePortal} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {useMemo, useState} from 'react'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Card, PortalProvider, Text, TextInput, usePortal, VStack} from '../../../../../kit'
 import {useSchema} from '../../../../hooks/useSchema'
 import {PortableTextMemberSchemaTypesProvider} from '../contexts/PortableTextMemberSchemaTypes'
 import {ToolbarCard} from '../Editor.styles'

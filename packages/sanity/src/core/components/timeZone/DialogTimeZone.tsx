@@ -1,10 +1,9 @@
+import {primitives, semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {SearchIcon} from '@sanity/icons/Search'
-import {Card, Inline, type Theme} from '@sanity/ui'
-import {Autocomplete} from '@sanity/ui/autocomplete'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo, useState} from 'react'
-import {css, styled} from 'styled-components'
-import {Text, Flex, VStack, Link} from 'ui5'
 
+import {Autocomplete, Box, Flex, Inline, Link, Text, VStack} from '../../../kit'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {type TimeZoneScope, type TimeZoneScopeType, useTimeZone} from '../../hooks/useTimeZone'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
@@ -15,29 +14,24 @@ export interface DialogTimeZoneProps {
   timeZoneScope: TimeZoneScope
 }
 
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const TimeZoneCitySpan = styled.span(({theme}: {theme: Theme}) => {
-  return css`
-    color: ${theme.sanity.color.base.fg /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-    font-weight: 500;
-    margin-left: 1em;
-  `
-})
-
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const TimeZoneOffsetSpan = styled.span(({theme}: {theme: Theme}) => {
-  return css`
-    color: ${theme.sanity.color.muted.default.enabled.fg /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-    font-weight: 500;
-  `
-})
-
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const TimeZoneAlternativeNameSpan = styled.span(({theme}: {theme: Theme}) => {
-  return css`
-    color: ${theme.sanity.color.input.default.readOnly.fg /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-    float: right;
-  `
+const styles = stylex.create({
+  city: {
+    color: 'var(--card-fg-color)',
+    fontWeight: primitives['--sanity-font-text-weight-medium'],
+    marginLeft: '1em',
+  },
+  offset: {
+    color: 'var(--card-muted-fg-color)',
+    fontWeight: primitives['--sanity-font-text-weight-medium'],
+  },
+  alternativeName: {
+    color: semantic['--sanity-color-input-default-read-only-fg'],
+    float: 'right',
+  },
+  link: {
+    cursor: 'pointer',
+    color: 'var(--card-link-color)',
+  },
 })
 
 const DialogTimeZone = (props: DialogTimeZoneProps) => {
@@ -98,18 +92,18 @@ const DialogTimeZone = (props: DialogTimeZoneProps) => {
 
   const renderOption = useCallback((option: NormalizedTimeZone) => {
     return (
-      <Card as="button" padding={3}>
+      <Box padding={3}>
         <Text size={1} truncate={1} as="div" trim={true}>
-          <TimeZoneCitySpan>{option.city}</TimeZoneCitySpan>
-          <TimeZoneOffsetSpan>
+          <span {...stylex.props(styles.city)}>{option.city}</span>
+          <span {...stylex.props(styles.offset)}>
             {' '}
             ({'GMT'}
             {option.offset})
-          </TimeZoneOffsetSpan>
+          </span>
 
-          <TimeZoneAlternativeNameSpan>{option.alternativeName}</TimeZoneAlternativeNameSpan>
+          <span {...stylex.props(styles.alternativeName)}>{option.alternativeName}</span>
         </Text>
-      </Card>
+      </Box>
     )
   }, [])
   const renderValue = useCallback((_value: string, option?: NormalizedTimeZone) => {
@@ -161,11 +155,7 @@ const DialogTimeZone = (props: DialogTimeZoneProps) => {
             </Inline>
             {!isLocalTzSelected && (
               <Text size={1} weight="medium" as="div" trim={true}>
-                <Link
-                  onClick={handleTimeZoneSelectLocal}
-                  style={{cursor: 'pointer', color: 'var(--card-link-color)'}}
-                  underlined={false}
-                >
+                <Link onClick={handleTimeZoneSelectLocal} xstyle={styles.link} underlined={false}>
                   {t('time-zone.action.select-local-time-zone')}
                 </Link>
               </Text>
@@ -173,6 +163,7 @@ const DialogTimeZone = (props: DialogTimeZoneProps) => {
           </Flex>
 
           <Autocomplete
+            clearButton
             fontSize={2}
             icon={SearchIcon}
             id="timezone"
@@ -183,16 +174,6 @@ const DialogTimeZone = (props: DialogTimeZoneProps) => {
             padding={4}
             filterOption={filterOption}
             placeholder={t('time-zone.action.search-for-timezone-placeholder')}
-            popover={{
-              // Dialog is portaled to the document root, so its Autocomplete
-              // popover should be bounded by document.body rather than any
-              // panel-scoped scroll container. Set both boundaries to match the
-              // pre-v4 `boundaryElement` behavior.
-              floatingBoundary: document.body,
-              referenceBoundary: document.body,
-              constrainSize: true,
-              placement: 'bottom-start',
-            }}
             renderOption={renderOption}
             renderValue={renderValue}
             tabIndex={-1}

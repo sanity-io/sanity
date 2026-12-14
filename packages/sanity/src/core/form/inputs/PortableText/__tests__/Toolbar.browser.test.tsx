@@ -160,11 +160,7 @@ describe('Portable Text Input', () => {
         // Assertion: Overflowing block link should appear in the "Add" menu button.
         // Menus keep their items mounted while closed, so read the one that is open.
         const openMenuText = () =>
-          Array.from(
-            window.document.querySelectorAll<HTMLElement>(
-              '[data-ui="MenuButton__popover"] [data-ui="Menu"]',
-            ),
-          )
+          Array.from(window.document.querySelectorAll<HTMLElement>('[data-ui="Menu"]'))
             .filter((menu) => menu.checkVisibility())
             .map((menu) => menu.textContent)
             .join('')
@@ -381,8 +377,13 @@ describe('Portable Text Input', () => {
         await page.getByTestId('add-single-object-button').click()
 
         // nested PTE object item
-        const untitledButtons = page.getByRole('button', {name: 'Untitled'}).elements()
-        expect(untitledButtons.length).toBeGreaterThanOrEqual(2)
+        // (the dialog behind the open one is hidden from the accessibility tree, but still holds it)
+        await expect
+          .poll(
+            () =>
+              page.getByRole('button', {name: 'Untitled', includeHidden: true}).elements().length,
+          )
+          .toBeGreaterThanOrEqual(2)
 
         // get the nested PTE
         const $overlay = page.getByTestId('activate-overlay')

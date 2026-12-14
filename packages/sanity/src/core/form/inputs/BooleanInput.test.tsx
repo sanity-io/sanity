@@ -62,10 +62,10 @@ it('renders the boolean input field', async () => {
     render: (inputProps) => <BooleanInput {...inputProps} />,
   })
 
-  const input = result.container.querySelector('input[id="booleanTest"]')
+  const input = result.container.querySelector('[id="booleanTest"]')
   expect(input).toBeDefined()
-  expect(input).toHaveAttribute('type', 'checkbox')
-  expect(input).toBePartiallyChecked()
+  expect(input).toHaveAttribute('role', 'switch')
+  expect(input).toHaveAttribute('data-indeterminate')
 })
 
 describe('Mouse accessibility', () => {
@@ -74,7 +74,7 @@ describe('Mouse accessibility', () => {
       fieldDefinition: defs.booleanTest,
       render: (inputProps) => <BooleanInput {...inputProps} />,
     })
-    const input = result.container.querySelector('input[id="booleanTest"]')
+    const input = result.container.querySelector('[id="booleanTest"]')
     await userEvent.click(input!)
     expect(onFocus).toHaveBeenCalled()
   })
@@ -85,7 +85,7 @@ describe('Mouse accessibility', () => {
       render: (inputProps) => <BooleanInput {...inputProps} />,
     })
 
-    const input = result.container.querySelector('input[id="booleanTest"]')
+    const input = result.container.querySelector('[id="booleanTest"]')
     await userEvent.click(input!)
     expect(onChange).toHaveBeenCalled()
   })
@@ -98,7 +98,7 @@ describe('Keyboard accessibility', () => {
       render: (inputProps) => <BooleanInput {...inputProps} />,
     })
 
-    const input = result.container.querySelector('input[id="booleanTest"]')
+    const input = result.container.querySelector('[id="booleanTest"]')
     await userEvent.tab()
     expect(input).toHaveFocus()
     expect(onFocus).toHaveBeenCalled()
@@ -110,7 +110,7 @@ describe('Keyboard accessibility', () => {
       render: (inputProps) => <BooleanInput {...inputProps} />,
     })
 
-    const input = result.container.querySelector('input[id="booleanTest"]')
+    const input = result.container.querySelector('[id="booleanTest"]')
     await userEvent.click(input!)
     await waitFor(() => {
       expect(onChange).toHaveBeenCalled()
@@ -123,7 +123,7 @@ describe('Keyboard accessibility', () => {
       render: (inputProps) => <BooleanInput {...inputProps} />,
     })
 
-    const input = result.container.querySelector('input[id="booleanTest"]')
+    const input = result.container.querySelector('[id="booleanTest"]')
     await userEvent.tab()
     await userEvent.tab()
     expect(input).not.toHaveFocus()
@@ -139,7 +139,7 @@ describe('Layout options', () => {
       render: (inputProps) => <BooleanInput {...inputProps} />,
     })
 
-    const input = result.container.querySelector('input[id="booleanTest"][data-ui="Switch"]')
+    const input = result.container.querySelector('[id="booleanTest"][data-ui="Switch"]')
     expect(input).toBeDefined()
   })
 
@@ -149,7 +149,7 @@ describe('Layout options', () => {
       render: (inputProps) => <BooleanInput {...inputProps} />,
     })
 
-    const input = result.container.querySelector('input[id="booleanTest"][data-ui="Checkbox"]')
+    const input = result.container.querySelector('[id="booleanTest"][data-ui="Checkbox"]')
     expect(input).toBeDefined()
   })
 })
@@ -161,7 +161,7 @@ describe('readOnly property', () => {
       render: (inputProps) => <BooleanInput {...inputProps} readOnly />,
     })
 
-    const input = result.container.querySelector('input[id="booleanReadOnly"]')
+    const input = result.container.querySelector('[id="booleanReadOnly"]')
     expect(input).toBeDisabled()
 
     // Mouse event
@@ -180,7 +180,7 @@ describe('readOnly property', () => {
       render: (inputProps) => <BooleanInput {...inputProps} readOnly />,
     })
 
-    const input = container.querySelector('input[id="booleanReadOnly"]')
+    const input = container.querySelector('[id="booleanReadOnly"]')
     await userEvent.hover(input!)
 
     await screen.findByText('Disabled')
@@ -192,7 +192,7 @@ describe('readOnly property', () => {
       render: (inputProps) => <BooleanInput {...inputProps} />,
     })
 
-    const input = result.container.querySelector('input[id="readOnlyCallback"]')
+    const input = result.container.querySelector('[id="readOnlyCallback"]')
     expect(input).not.toBeDisabled()
 
     // Mouse event
@@ -213,7 +213,7 @@ describe('readOnly property', () => {
       render: (inputProps) => <BooleanInput {...inputProps} />,
     })
 
-    const input = result.container.querySelector('input[id="readOnlyWithDocument"]')
+    const input = result.container.querySelector('[id="readOnlyWithDocument"]')
     expect(input).toBeDisabled()
 
     // Mouse event

@@ -1,31 +1,23 @@
-import {TextSkeleton} from '@sanity/ui'
-import {css, styled} from 'styled-components'
-import {Text, Flex} from 'ui5'
+import {primitives, semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 
+import {TextSkeleton, Text, Flex} from '../../../../../kit'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {useCurrentUser, useUser} from '../../../../store/user/hooks'
 import {CommentsAvatar} from '../../avatars/CommentsAvatar'
 
-const Span = styled.span(({theme}) => {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {regular} = theme.sanity.fonts?.text.weights || {}
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {hovered} = theme.sanity.color?.card || {}
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {bg} = theme.sanity.color.selectable?.caution.pressed || {}
-
-  return css`
-    font-weight: ${regular};
-    color: var(--card-link-fg-color);
-    border-radius: 2px;
-    background-color: ${hovered.bg};
-    padding: 1px;
-    box-sizing: border-box;
-
-    &[data-active='true'] {
-      background-color: ${bg};
-    }
-  `
+const styles = stylex.create({
+  span: {
+    backgroundColor: semantic['--sanity-color-selectable-default-hovered-bg'],
+    borderRadius: 2,
+    boxSizing: 'border-box',
+    color: 'var(--card-link-fg-color)',
+    fontWeight: primitives['--sanity-font-text-weight-regular'],
+    padding: 1,
+  },
+  active: {
+    backgroundColor: semantic['--sanity-color-selectable-caution-pressed-bg'],
+  },
 })
 
 interface MentionInlineBlockProps {
@@ -37,6 +29,7 @@ export function MentionInlineBlock(props: MentionInlineBlockProps) {
   const {selected, userId} = props
   const [user, loading] = useUser(userId)
   const currentUser = useCurrentUser()
+  const isActive = currentUser?.id === userId
 
   if (!user || loading)
     return (
@@ -65,9 +58,13 @@ export function MentionInlineBlock(props: MentionInlineBlockProps) {
         </Flex>
       }
     >
-      <Span data-selected={selected} data-active={currentUser?.id === userId}>
+      <span
+        data-selected={selected}
+        data-active={isActive}
+        {...stylex.props(styles.span, isActive && styles.active)}
+      >
         @{user.displayName}
-      </Span>
+      </span>
     </Tooltip>
   )
 }

@@ -1,7 +1,6 @@
-import {type BadgeTone, Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, VStack, Flex} from 'ui5'
 
+import {type BadgeTone, Card, Flex, Text, VStack} from '../../../../kit'
 import {
   activeASAPRelease,
   activeCardinalityOneRelease,

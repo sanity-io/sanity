@@ -1,9 +1,8 @@
 import {type PortableTextBlock} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {type ComponentProps} from 'react'
-import {Text, VStack} from 'ui5'
 
+import {Card, Text, VStack} from '../../../../kit'
 import {type UpsellData, type UpsellDataResult} from '../types'
 import {UpsellPanel} from '../UpsellPanel'
 

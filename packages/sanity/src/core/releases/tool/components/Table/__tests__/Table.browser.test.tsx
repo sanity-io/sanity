@@ -1,10 +1,8 @@
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {useState} from 'react'
-import {Text, Flex} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 
+import {Flex, KitRoot, Text} from '../../../../../../kit'
 import {Table} from '../Table'
 import {Headers} from '../TableHeader'
 import {type Column} from '../types'
@@ -106,8 +104,6 @@ function createColumns(showRowActions: boolean): Column<Datum>[] {
   ]
 }
 
-const theme = buildTheme()
-
 const renderRowActions = () => (
   <button
     type="button"
@@ -123,7 +119,7 @@ function TableHarness({containerWidth, showRowActions = false}: TableHarnessProp
   const columns = createColumns(showRowActions)
 
   return (
-    <ThemeProvider theme={theme}>
+    <KitRoot>
       <div
         ref={setScrollContainer}
         data-testid="table-scroll-container"
@@ -139,7 +135,7 @@ function TableHarness({containerWidth, showRowActions = false}: TableHarnessProp
           rowActions={showRowActions ? renderRowActions : undefined}
         />
       </div>
-    </ThemeProvider>
+    </KitRoot>
   )
 }
 

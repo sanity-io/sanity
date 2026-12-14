@@ -1,8 +1,12 @@
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {memo} from 'react'
-import {Text, Box} from 'ui5'
 
+import {Box, Card, Text} from '../../../../../../../../../kit'
 import {type FilterMenuItemHeader} from '../../../../types'
+
+const styles = stylex.create({
+  title: {color: 'var(--card-muted-fg-color)'},
+})
 
 interface MenuItemHeaderFields {
   item: FilterMenuItemHeader
@@ -19,7 +23,7 @@ export const MenuItemHeader = memo(function MenuItemHeader({item}: MenuItemHeade
           weight="medium"
           as="div"
           trim={true}
-          style={{color: 'var(--card-muted-fg-color)'}}
+          xstyle={styles.title}
         >
           {item.title}
         </Text>

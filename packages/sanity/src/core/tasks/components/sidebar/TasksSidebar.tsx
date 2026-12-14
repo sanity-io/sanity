@@ -1,7 +1,7 @@
-import {Card, Text} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {use, useCallback, useMemo} from 'react'
-import {Spinner, Flex} from 'ui5'
 
+import {Card, Flex, Spinner, Text} from '../../../../kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useCurrentUser} from '../../../store/user/hooks'
 import {useTasksMode} from '../../context/enabled/useTasksMode'
@@ -13,8 +13,31 @@ import {getTargetDocumentId} from '../form/utils'
 import {TasksList} from '../list/TasksList'
 import {TasksUpsellPanel} from '../upsell/TasksUpsellPanel'
 import {TasksListTabs} from './TasksListTabs'
-import {contentFlex, headerStack, rootCard} from './TasksSidebar.css'
 import {TasksSidebarHeader} from './TasksSidebarHeader'
+
+const fadeIn = stylex.keyframes({
+  from: {opacity: 0},
+  to: {opacity: 1},
+})
+
+const styles = stylex.create({
+  rootCard: {
+    flexDirection: 'column',
+    // Set by `TasksStudioActiveToolLayout` unless the sidebar was already open when it mounted
+    animationName: {'default': null, ':is([data-tasks-sidebar-fade-in] *)': fadeIn},
+    animationDuration: '0.2s',
+    animationTimingFunction: 'ease-out',
+  },
+  contentFlex: {
+    overflowY: 'scroll',
+    overflowX: 'hidden',
+  },
+  headerStack: {
+    borderBottomWidth: 1,
+    borderBottomStyle: 'solid',
+    borderBottomColor: 'var(--card-border-color)',
+  },
+})
 
 /**
  * @internal
@@ -77,8 +100,8 @@ export function TasksStudioSidebar() {
   }, [filteredList, isLoading, onTaskSelect, selectedTask, viewMode, mode, t])
 
   return (
-    <Card className={rootCard} display="flex" height="fill" flex={1} overflow="hidden">
-      <Flex className={headerStack} gap={3} padding={3} flexDirection="column">
+    <Card xstyle={styles.rootCard} display="flex" height="fill" flex={1} overflow="hidden">
+      <Flex xstyle={styles.headerStack} gap={3} padding={3} flexDirection="column">
         <TasksSidebarHeader items={filteredList} />
         {mode !== null && viewMode === 'list' && !isLoading && (
           <TasksListTabs activeTabId={activeTabId} onChange={setActiveTab} />
@@ -86,7 +109,7 @@ export function TasksStudioSidebar() {
       </Flex>
 
       <Flex
-        className={contentFlex}
+        xstyle={styles.contentFlex}
         flexDirection="column"
         flexBasis="0%"
         flexGrow={1}

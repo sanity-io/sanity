@@ -1,10 +1,8 @@
 import {type EditableReleaseDocument} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {type FormEvent, useCallback, useState} from 'react'
-import {Box, Flex} from 'ui5'
 
+import {Box, Card, Flex, useToast} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'

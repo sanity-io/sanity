@@ -19,12 +19,14 @@ describe('VariantsMenu search field', () => {
     const input = search.element()
     await expect.poll(() => document.activeElement).toBe(input)
 
-    // A closed menu stays mounted, hidden, so the same field must take the focus on the next open
+    // The menu mounts its content on open, so the next open renders a new field that takes the focus
     await trigger.click()
-    await expect.poll(() => input.checkVisibility()).toBe(false)
+    await expect.element(page.getByRole('menu')).not.toBeInTheDocument()
     await trigger.click()
-    await expect.poll(() => input.checkVisibility()).toBe(true)
-    await expect.poll(() => document.activeElement).toBe(input)
+    await expect.element(search).toBeVisible()
+    const reopened = search.element()
+    expect(reopened).not.toBe(input)
+    await expect.poll(() => document.activeElement).toBe(reopened)
   })
 
   it('moves from the field to the last shown row on ArrowUp, past the footer a filter hides', async () => {

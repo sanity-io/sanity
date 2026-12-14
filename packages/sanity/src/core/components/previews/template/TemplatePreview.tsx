@@ -1,10 +1,9 @@
-import {rem, TextSkeleton} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ElementType, isValidElement, type ReactNode} from 'react'
 import {isValidElementType} from 'react-is'
-import {styled} from 'styled-components'
-import {Text, Flex, Box} from 'ui5'
 import {getDevicePixelRatio} from 'use-device-pixel-ratio'
 
+import {Box, Flex, Text, TextSkeleton} from '../../../../kit'
 import {Media, type MediaProps} from '../_common/Media'
 import {PREVIEW_SIZES} from '../constants'
 import {type PreviewMediaDimensions} from '../types'
@@ -28,32 +27,28 @@ const DEFAULT_MEDIA_DIMENSION: PreviewMediaDimensions = {
   dpr: getDevicePixelRatio(),
 }
 
-const Root = styled(Box)`
-  height: 100%;
+// `header.height` is `PREVIEW_SIZES.default.media.height`: StyleX only takes literals here.
+// The links and icons inside a template are the caller's, so their rules ride on the root's own
+// properties as descendant conditions.
+const styles = stylex.create({
+  root: {
+    height: '100%',
+    color: {'default': null, ':is(*) a': 'currentColor'},
+    textDecoration: {'default': null, ':is(*) a': 'none'},
+    margin: {'default': null, ':is(*) svg[data-sanity-icon]': 0},
+  },
+  header: {height: 33},
+  title: {maxWidth: 160, width: '80%'},
+  subtitle: {maxWidth: 120, width: '60%'},
+})
 
-  a {
-    color: currentColor;
-    text-decoration: none;
-  }
+function TitleSkeleton() {
+  return <TextSkeleton animated radius={1} xstyle={styles.title} />
+}
 
-  svg[data-sanity-icon] {
-    margin: 0;
-  }
-`
-
-const HeaderFlex = styled(Flex).attrs({alignItems: 'center'})`
-  height: ${rem(PREVIEW_SIZES.default.media.height)};
-`
-
-const TitleSkeleton = styled(TextSkeleton).attrs({animated: true, radius: 1})`
-  max-width: ${rem(160)};
-  width: 80%;
-`
-
-const SubtitleSkeleton = styled(TextSkeleton).attrs({animated: true, radius: 1, size: 1})`
-  max-width: ${rem(120)};
-  width: 60%;
-`
+function SubtitleSkeleton() {
+  return <TextSkeleton animated radius={1} size={1} xstyle={styles.subtitle} />
+}
 
 /**
  * @hidden
@@ -71,20 +66,20 @@ export function TemplatePreview(props: TemplatePreviewProps) {
 
   if (isPlaceholder) {
     return (
-      <Root>
-        <HeaderFlex>
+      <Box xstyle={styles.root}>
+        <Flex alignItems="center" xstyle={styles.header}>
           <Flex flexBasis="0%" flexGrow={1} gap={2} flexDirection="column">
             <TitleSkeleton />
             <SubtitleSkeleton />
           </Flex>
-        </HeaderFlex>
-      </Root>
+        </Flex>
+      </Box>
     )
   }
 
   return (
-    <Root>
-      <HeaderFlex>
+    <Box xstyle={styles.root}>
+      <Flex alignItems="center" xstyle={styles.header}>
         <Flex flexBasis="0%" flexGrow={1} gap={2} flexDirection="column">
           {isValidElementType(Title) && (
             <Text truncate={1} as="div" trim={true}>
@@ -114,7 +109,7 @@ export function TemplatePreview(props: TemplatePreviewProps) {
             <Media dimensions={mediaDimensions} layout="default" media={media} />
           </Flex>
         )}
-      </HeaderFlex>
+      </Flex>
 
       {description && (
         <Box marginTop={3}>
@@ -123,6 +118,6 @@ export function TemplatePreview(props: TemplatePreviewProps) {
           </Text>
         </Box>
       )}
-    </Root>
+    </Box>
   )
 }

@@ -497,11 +497,17 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   'changes.versions.draft': 'Draft',
 
   /** --- Common components --- */
+  /** Accessible name of the clear button of a text input, when its caller gives none */
+  'common.clear-button.aria-label': 'Clear',
+
   /** Tooltip text for context menu buttons */
   'common.context-menu-button.tooltip': 'Show more',
 
   /** Default text for dialog cancel button */
   'common.dialog.cancel-button.text': 'Cancel',
+
+  /** Accessible name of the close button of a dialog, when its caller gives none */
+  'common.dialog.close-button.aria-label': 'Close dialog',
 
   /** Default text for dialog confirm button */
   'common.dialog.confirm-button.text': 'Confirm',
@@ -517,6 +523,9 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
     'Documents are read-only until the connection is restored.',
   /** The title of the reconnecting toast */
   'common.reconnecting.toast.title': 'Trying to connect…',
+
+  /** Accessible label for the button that closes a toast notification */
+  'common.toast.close-label': 'Close notification',
 
   /** Tooltip when a variant has more than one condition that is not in the configured list. */
   'conditions.mismatch.multiple':

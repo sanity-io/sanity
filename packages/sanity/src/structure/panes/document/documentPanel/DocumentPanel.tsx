@@ -1,8 +1,6 @@
-import {BoundaryElementProvider, PortalProvider, usePortal} from '@sanity/ui'
-import {clsx} from 'clsx'
+import * as stylex from '@stylexjs/stylex'
 import {useEffect, useMemo, useRef, useState} from 'react'
 import {type ReleaseDocument, usePerspective, useWorkspace} from 'sanity'
-import {Flex, Box} from 'ui5'
 
 import {PortalBoundaryProvider} from '../../../../core/components/portalBoundary/PortalBoundaryProvider'
 import {ScrollContainer} from '../../../../core/components/scroll/scrollContainer'
@@ -28,6 +26,7 @@ import {
   isPausedCardinalityOneRelease,
 } from '../../../../core/util/releaseUtils'
 import {isDraftVersion} from '../../../../core/util/versionsUtils'
+import {BoundaryElementProvider, PortalProvider, usePortal, Flex, Box} from '../../../../kit'
 import {PaneContent} from '../../../components/pane/PaneContent'
 import {usePane} from '../../../components/pane/usePane'
 import {usePaneLayout} from '../../../components/pane/usePaneLayout'
@@ -58,10 +57,24 @@ import {ScheduledReleaseBanner} from './banners/ScheduledReleaseBanner'
 import {SeeDraftBanner} from './banners/SeeDraftBanner'
 import {UnpublishedDocumentBanner} from './banners/UnpublishedDocumentBanner'
 import {VariantDefinitionNotFoundBanner} from './banners/VariantDefinitionNotFoundBanner'
-import {documentBox, scroller, scrollerEnabled} from './DocumentPanel.css'
 import {FormView} from './documentViews/FormView'
 import {getNavigationBadges} from './header/DocumentPanelNavigation/badges/getNavigationBadges'
 import {DocumentPanelSubHeader} from './header/DocumentPanelSubHeader'
+
+const styles = stylex.create({
+  documentBox: {
+    position: 'relative',
+  },
+  scroller: {
+    height: '100%',
+  },
+  scrollerEnabled: {
+    overflow: 'auto',
+    position: 'relative',
+    scrollBehavior: 'smooth',
+    outline: 'none',
+  },
+})
 
 interface DocumentPanelProps {
   footerHeight: number | null
@@ -461,7 +474,7 @@ export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
               {banners}
               <DocumentPanelSubHeader />
             </LegacyLayerProvider>
-            <Box className={documentBox} flexBasis="0%" flexGrow={2}>
+            <Box xstyle={styles.documentBox} flexBasis="0%" flexGrow={2}>
               {/* The scroll container is the visible region for everything portaled into the pane
                   (between the sticky header and footer): popovers that escape dialogs use it as
                   their boundary, see PortalBoundaryProvider. */}
@@ -473,7 +486,10 @@ export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
                       containerElement={formContainerElement}
                     >
                       <ScrollContainer
-                        className={clsx(scroller, !layoutCollapsed && scrollerEnabled)}
+                        className={
+                          stylex.props(styles.scroller, !layoutCollapsed && styles.scrollerEnabled)
+                            .className
+                        }
                         data-testid="document-panel-scroller"
                         ref={setDocumentScrollElement}
                       >

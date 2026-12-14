@@ -8,6 +8,7 @@ export const strings = {
   'error-details-dialog.description':
     'These technical details may be useful for developers. Copy them and share them with your development team or Sanity Support.',
   'error-details-dialog.close': 'Close',
+  'error-details-dialog.close-button.aria-label': 'Close dialog',
   'error-details-dialog.serialize-failed': 'The error details could not be read.',
   'copy-error-details.title': 'Copy to clipboard',
   'copy-error-details.copied': 'Copied',

@@ -2,12 +2,18 @@ import {AccessDeniedIcon} from '@sanity/icons/AccessDenied'
 import {BinaryDocumentIcon} from '@sanity/icons/BinaryDocument'
 import {ImageIcon} from '@sanity/icons/Image'
 import {ReadOnlyIcon} from '@sanity/icons/ReadOnly'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
-import {Text, Flex, Icon} from 'ui5'
 
+import {Text, Flex, Icon} from '../../../../../kit'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {type FileLike} from '../../../studio/uploads/types'
-import {root} from './PlaceholderText.css'
+
+const styles = stylex.create({
+  root: {
+    pointerEvents: 'none',
+  },
+})
 
 interface Props {
   readOnly?: boolean
@@ -63,7 +69,7 @@ export function PlaceholderText(props: Props) {
   }, [acceptedFiles, directUploads, hoveringFiles, readOnly, rejectedFilesCount, t, type])
 
   return (
-    <Flex alignItems="center" className={root} gap={3} justifyContent="center" paddingLeft={1}>
+    <Flex alignItems="center" xstyle={styles.root} gap={3} justifyContent="center" paddingLeft={1}>
       <Icon muted size={1} icon={messageIcon} style={{margin: '-0.375rem'}} />
 
       <Text size={1} muted as="div" trim={true}>

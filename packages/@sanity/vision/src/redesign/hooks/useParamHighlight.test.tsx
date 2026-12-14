@@ -2,11 +2,13 @@ import {EditorSelection, EditorState} from '@codemirror/state'
 import {EditorView} from '@codemirror/view'
 import {groq} from '@sanity/lezer-groq'
 import {Schema} from '@sanity/schema'
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {cleanup, fireEvent, render, screen, within} from '@testing-library/react'
 import {type ReactNode, type RefObject} from 'react'
 import {createPortal} from 'react-dom'
+import {
+  KitRoot,
+  LayerProvider,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
 import {type VisionCodeMirrorHandle} from '../../codemirror/VisionCodeMirror'
@@ -29,7 +31,7 @@ vi.mock('sanity/i18n', () => ({
   useTranslation: () => ({t: (key: string) => key}),
 }))
 
-// @sanity/ui's ThemeProvider reads the color scheme preference
+// The kit reads media queries, which jsdom does not implement
 vi.stubGlobal(
   'matchMedia',
   vi.fn((query: string) => ({
@@ -44,7 +46,6 @@ vi.stubGlobal(
   })),
 )
 
-const theme = buildTheme()
 const QUERY = '*[_type == "post" && title == $title && body match $search]{"again": $title}'
 
 let view: EditorView | undefined
@@ -108,11 +109,11 @@ describe('useParamHighlight with the Params form', () => {
   it('marks the focused param in the query, follows focus, and clears when it leaves', () => {
     const selection = EditorSelection.create([EditorSelection.range(2, 7)])
     render(
-      <ThemeProvider theme={theme}>
+      <KitRoot>
         <LayerProvider>
           <Harness queryEditorRef={queryEditor(selection)} />
         </LayerProvider>
-      </ThemeProvider>,
+      </KitRoot>,
     )
     expect(marked()).toEqual([])
 

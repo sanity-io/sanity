@@ -1,11 +1,18 @@
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {SparklesIcon} from '@sanity/icons/Sparkles'
-import {Badge, Card, Stack} from '@sanity/ui'
 import {dequal} from 'dequal/lite'
 import {type ReactNode, Suspense, use, useId, useMemo, useState} from 'react'
 import {useDateTimeFormat} from 'sanity'
+import {
+  Badge,
+  Box,
+  Button,
+  Card,
+  Flex,
+  Stack,
+  Text,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation, type TFunction} from 'sanity/i18n'
-import {Text, Box, Flex, Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {DelayedSpinner} from '../../../components/DelayedSpinner'
@@ -400,6 +407,7 @@ function HistoryEntry(props: {
         )}
         {comparable && (
           <Button
+            padding={2}
             aria-controls={changesId}
             aria-expanded={expanded}
             data-testid="vision-history-changes-toggle"
@@ -491,6 +499,7 @@ function HistoryEntry(props: {
                   {t('vision.history.changes-failed')}
                 </Text>
                 <Button
+                  padding={2}
                   // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                   level="secondary"
                   onClick={() => {
@@ -549,6 +558,7 @@ function HistoryEntry(props: {
                             )}
                           </Text>
                           <Button
+                            padding={2}
                             data-testid="vision-history-hidden-toggle"
                             // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                             level="tertiary"

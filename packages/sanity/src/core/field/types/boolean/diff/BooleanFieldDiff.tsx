@@ -1,5 +1,4 @@
-import {Text, Box, Flex} from 'ui5'
-
+import {Text, Box, Flex} from '../../../../../kit'
 import {useDiffAnnotationColor} from '../../../diff/annotations/hooks'
 import {DiffTooltip} from '../../../diff/components/DiffTooltip'
 import {FromToArrow} from '../../../diff/components/FromToArrow'

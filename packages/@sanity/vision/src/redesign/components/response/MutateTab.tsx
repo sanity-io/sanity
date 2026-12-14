@@ -1,10 +1,21 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
-import {Badge, type BadgeTone, Card, Label, Stack} from '@sanity/ui'
 import {Suspense, useCallback, useId, useMemo, useState} from 'react'
+import {
+  Badge,
+  Box,
+  Button,
+  Card,
+  Flex,
+  Grid,
+  IconButton,
+  Label,
+  Stack,
+  Text,
+  type BadgeTone,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation, type TFunction} from 'sanity/i18n'
-import {Text, Box, Flex, Grid, Button as Ui5Button, IconButton, Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {DelayedSpinner} from '../../../components/DelayedSpinner'
@@ -208,6 +219,7 @@ function ChangeRow(props: {change: DocumentChange; hiddenPaths: string[][]; expa
         </Box>
         {changed && (
           <Button
+            padding={2}
             aria-controls={diffId}
             aria-expanded={expanded}
             data-testid="vision-mutate-change-toggle"
@@ -228,6 +240,7 @@ function ChangeRow(props: {change: DocumentChange; hiddenPaths: string[][]; expa
                   {t('vision.mutate.changes-failed')}
                 </Text>
                 <Button
+                  padding={2}
                   // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                   level="secondary"
                   onClick={retry}
@@ -431,7 +444,8 @@ export function MutateTab(props: MutateTabProps) {
                   )}
                   <VisionMenuButton
                     button={
-                      <Ui5Button
+                      <Button
+                        padding={2}
                         data-testid="vision-mutate-add"
                         disabled={!canAdd}
                         iconStart={AddIcon}
@@ -575,6 +589,7 @@ export function MutateTab(props: MutateTabProps) {
           />
           <Flex alignItems="center" flexWrap="wrap" gap={2}>
             <Button
+              padding={2}
               data-testid="vision-mutate-preview"
               disabled={!run || !canRequest || state.pending !== undefined}
               // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
@@ -588,6 +603,7 @@ export function MutateTab(props: MutateTabProps) {
               text={t('vision.mutate.preview')}
             />
             <Button
+              padding={2}
               data-testid="vision-mutate-apply"
               disabled={!canApply}
               loading={state.pending === 'apply'}

@@ -1,12 +1,12 @@
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {expect, waitFor, within} from 'storybook/test'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
+import {Text, VStack} from '../../../kit'
 import {Dialog} from '../Dialog'
 
 /**
- * The studio's `ui-components` wrapper around the `@sanity/ui` Dialog.
+ * The studio's `ui-components` wrapper around the kit Dialog.
  * Rendered inside `TestWrapper` because the footer's default button labels
  * resolve through the studio i18n instance the mock workspace registers.
  */
@@ -59,8 +59,10 @@ const overflowingBody = (
   </VStack>
 )
 
+const overflowingBodyRef: {current: HTMLDivElement | null} = {current: null}
+
 /**
- * Tall body scrolled to the end so Chromatic can see padding-bottom. ui5 Box
+ * Tall body scrolled to the end so Chromatic can see padding-bottom. A Box
  * with flex-basis 0% + flex-grow 1 (and its default minHeight 0) sizes to the
  * scrollport, which drops that padding out of the scrollable overflow.
  */
@@ -68,6 +70,7 @@ export const OverflowingBody: Story = {
   args: {
     id: 'storybook-dialog-overflow',
     header: 'Overflowing dialog',
+    contentRef: overflowingBodyRef,
     width: 1,
     onClose: () => null,
     children: overflowingBody,
@@ -75,9 +78,9 @@ export const OverflowingBody: Story = {
   play: async () => {
     const body = within(document.body)
     const dialog = await body.findByRole('dialog', {}, {timeout: 5000})
-    const content = dialog.querySelector('[data-ui="DialogContent"]')
-    if (!(content instanceof HTMLElement)) {
-      throw new Error('expected [data-ui="DialogContent"]')
+    const content = overflowingBodyRef.current
+    if (!content || !dialog.contains(content)) {
+      throw new Error('expected the dialog body')
     }
     await waitFor(() => expect(content.scrollHeight).toBeGreaterThan(content.clientHeight))
     content.scrollTop = content.scrollHeight

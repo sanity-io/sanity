@@ -1,5 +1,4 @@
 import {type SanityClient} from '@sanity/client'
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen, waitFor} from '@testing-library/react'
 import {of} from 'rxjs'
 import {afterEach, describe, expect, it, vi} from 'vitest'
@@ -84,7 +83,8 @@ describe('LoginComponent redirectOnSingle', () => {
     vi.restoreAllMocks()
   })
 
-  function renderLogin(opts: {isHandlingCallback: () => boolean}) {
+  async function renderLogin(opts: {isHandlingCallback: () => boolean}) {
+    const TestProvider = await createTestProvider()
     // Capture writes to window.location.href without navigating jsdom.
     const setHref = vi.fn()
     Object.defineProperty(window, 'location', {
@@ -121,11 +121,10 @@ describe('LoginComponent redirectOnSingle', () => {
     })
 
     render(
-      // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-      <ThemeProvider theme={studioTheme}>
+      <TestProvider>
         {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
         <LoginComponent projectId="p" basePath="/" />
-      </ThemeProvider>,
+      </TestProvider>,
     )
     return {setHref}
   }
@@ -135,7 +134,7 @@ describe('LoginComponent redirectOnSingle', () => {
     // handleCallbackUrl is still exchanging the sid, otherwise the studio
     // bounces back to the provider before the freshly exchanged credential is
     // applied, wasting a full round-trip before login finally sticks.
-    const {setHref} = renderLogin({isHandlingCallback: () => true})
+    const {setHref} = await renderLogin({isHandlingCallback: () => true})
 
     // Wait for a deterministic signal that providers resolved and the chooser
     // rendered (rather than redirecting) — the heading only shows once the
@@ -145,7 +144,7 @@ describe('LoginComponent redirectOnSingle', () => {
   })
 
   it('DOES redirect to the single provider when no callback is in flight', async () => {
-    const {setHref} = renderLogin({isHandlingCallback: () => false})
+    const {setHref} = await renderLogin({isHandlingCallback: () => false})
 
     await waitFor(() => expect(setHref).toHaveBeenCalledTimes(1))
     expect(setHref).toHaveBeenCalledWith(expect.stringContaining('/auth/saml/login'))
@@ -177,13 +176,13 @@ describe('LoginComponent with no providers', () => {
     // falling back to defaults), so the chooser would otherwise render an empty,
     // dead-end dialog. We surface a caution card explaining the misconfiguration.
     const LoginComponent = createEmptyProviderLogin()
+    const TestProvider = await createTestProvider()
 
     render(
-      // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-      <ThemeProvider theme={studioTheme}>
+      <TestProvider>
         {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
         <LoginComponent projectId="p" basePath="/" />
-      </ThemeProvider>,
+      </TestProvider>,
     )
 
     await screen.findByText('No login providers available')
@@ -216,13 +215,13 @@ describe('LoginComponent with no providers', () => {
   it('hides the switch action when onChooseAnotherWorkspace is not provided', async () => {
     // There's only one workspace to use, so there's nothing to switch to.
     const LoginComponent = createEmptyProviderLogin()
+    const TestProvider = await createTestProvider()
 
     render(
-      // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-      <ThemeProvider theme={studioTheme}>
+      <TestProvider>
         {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
         <LoginComponent projectId="p" basePath="/" />
-      </ThemeProvider>,
+      </TestProvider>,
     )
 
     await screen.findByText('No login providers available')

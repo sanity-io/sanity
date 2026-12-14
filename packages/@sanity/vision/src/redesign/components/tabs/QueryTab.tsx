@@ -1,10 +1,14 @@
-import {Tab, TabList} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {useSelector} from '@xstate/react'
 import debounce from 'lodash-es/debounce.js'
 import {useCallback, useEffect, useMemo, useRef, useState, useEffectEvent} from 'react'
+import {
+  Box,
+  Flex,
+  Tab,
+  TabList,
+  useToast,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {type VisionQueryRunData} from '../../../__telemetry__/vision.telemetry'

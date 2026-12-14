@@ -1,9 +1,8 @@
 import {type StackablePerspective} from '@sanity/client'
-import {Card} from '@sanity/ui'
-import {clsx} from 'clsx'
+import * as stylex from '@stylexjs/stylex'
 import {type MouseEvent, useCallback, useDeferredValue} from 'react'
-import {Flex} from 'ui5'
 
+import {Card, Flex} from '../../../../../../../kit'
 import {CommandList} from '../../../../../../components/commandList/CommandList'
 import {type CommandListRenderItemCallback} from '../../../../../../components/commandList/types'
 import {useTranslation} from '../../../../../../i18n/hooks/useTranslation'
@@ -14,7 +13,20 @@ import {NoResults} from '../NoResults'
 import {SearchError} from '../SearchError'
 import {SortMenu} from '../SortMenu'
 import {type ItemSelectHandler, SearchResultItem} from './item/SearchResultItem'
-import {loadingFirstPage, searchResultsInnerFlex} from './SearchResults.css'
+
+const styles = stylex.create({
+  searchResultsInnerFlex: {
+    opacity: 1,
+    overflowX: 'hidden',
+    overflowY: 'auto',
+    position: 'relative',
+    transition: '300ms opacity',
+    width: '100%',
+  },
+  loadingFirstPage: {
+    opacity: 0.5,
+  },
+})
 
 const VIRTUAL_LIST_SEARCH_RESULT_ITEM_HEIGHT = 57 // px
 const VIRTUAL_LIST_OVERSCAN = 4
@@ -106,12 +118,12 @@ export function SearchResults({
           {/* Results */}
           <Flex
             aria-busy={result.loading || isPending}
-            className={clsx(
-              searchResultsInnerFlex,
-              result.loading && cursor === null && loadingFirstPage,
-            )}
             flexBasis="0%"
             flexGrow={1}
+            xstyle={[
+              styles.searchResultsInnerFlex,
+              result.loading && cursor === null && styles.loadingFirstPage,
+            ]}
           >
             {hasError ? (
               <SearchError />

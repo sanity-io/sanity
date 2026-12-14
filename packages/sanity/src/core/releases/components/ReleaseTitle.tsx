@@ -1,6 +1,6 @@
 import {type ReactElement, type ReactNode} from 'react'
-import {Text, type TextProps, Box} from 'ui5'
 
+import {Box, Text, type TextProps} from '../../../kit'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {getReleaseTitleDetails} from '../util/getReleaseTitleDetails'
 
@@ -18,7 +18,7 @@ export interface ReleaseTitleProps {
   enableTooltip?: boolean
   tooltipMaxWidth?: string
   children?: (details: ReleaseTitleDetails) => ReactElement
-  textProps?: Omit<TextProps<'div'>, 'children' | 'as'>
+  textProps?: Omit<TextProps, 'children' | 'as'>
 }
 
 const DEFAULT_TOOLTIP_MAX_WIDTH = '300px'

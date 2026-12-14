@@ -3,11 +3,9 @@ import {EditIcon} from '@sanity/icons/Edit'
 import {LinkIcon} from '@sanity/icons/Link'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {UndoIcon} from '@sanity/icons/Undo'
-import {Card} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
-import {styled} from 'styled-components'
-import {Flex} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
+import {Card, MenuDivider, Flex} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton, type MenuButtonProps} from '../../../../ui-components/menuButton/MenuButton'
@@ -44,11 +42,11 @@ const POPOVER_PROPS: MenuButtonProps['popover'] = {
   placement: 'bottom-end',
 }
 
-const FloatingCard = styled(Card)`
-  &:empty {
-    display: none;
-  }
-`
+const styles = stylex.create({
+  floatingCard: {
+    display: {'default': 'flex', ':empty': 'none'},
+  },
+})
 
 interface CommentsListItemContextMenuProps {
   canDelete: boolean | undefined
@@ -91,7 +89,7 @@ export function CommentsListItemContextMenu(props: CommentsListItemContextMenuPr
   return (
     <TooltipDelayGroupProvider>
       <Flex>
-        <FloatingCard display="flex" shadow={2} padding={1} radius={2} sizing="border">
+        <Card xstyle={styles.floatingCard} shadow={2} padding={1} radius={2} sizing="border">
           {onReactionSelect && (
             <CommentReactionsMenuButton
               mode={mode}
@@ -171,7 +169,7 @@ export function CommentsListItemContextMenu(props: CommentsListItemContextMenuPr
               popover={POPOVER_PROPS}
             />
           )}
-        </FloatingCard>
+        </Card>
       </Flex>
     </TooltipDelayGroupProvider>
   )

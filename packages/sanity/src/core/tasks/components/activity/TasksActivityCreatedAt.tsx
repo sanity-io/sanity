@@ -1,14 +1,19 @@
-import {TextSkeleton} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {memo} from 'react'
-import {Text, Flex} from 'ui5'
 
+import {Flex, Text, TextSkeleton} from '../../../../kit'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useUser} from '../../../store/user/hooks'
 import {tasksLocaleNamespace} from '../../i18n'
 import {NoWrap, useUpdatedTimeAgo} from './helpers'
-import {userSkeleton} from './TasksActivityCreatedAt.css'
 import {ActivityItem} from './TasksActivityItem'
+
+const styles = stylex.create({
+  userSkeleton: {
+    maxWidth: '15ch',
+  },
+})
 
 interface TasksActivityCreatedAtProps {
   createdAt: string
@@ -27,7 +32,7 @@ export const TasksActivityCreatedAt = memo(
           <Text size={1} muted as="div" trim={true}>
             <strong style={{fontWeight: 600}}>
               {loading ? (
-                <TextSkeleton className={userSkeleton} />
+                <TextSkeleton xstyle={styles.userSkeleton} />
               ) : (
                 (user?.displayName ?? t('panel.activity.unknown-user'))
               )}{' '}

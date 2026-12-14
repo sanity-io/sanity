@@ -20,14 +20,20 @@ export interface StudioProps {
    * It also fires on first render with its initial value if you don't provide a `scheme` prop.
    *
    * If the user selects "System" in the "Appearance" menu, the callback will be fired with `"system"` as the scheme.
-   * To resolve `"system"` to the same color scheme as the Studio use the `usePrefersDark` hook from `@sanity/ui`:
+   * To resolve `"system"` to the same color scheme as the Studio, follow the `prefers-color-scheme` media query:
    *
    * ```tsx
-   * import {usePrefersDark} from '@sanity/ui'
+   * import {useSyncExternalStore} from 'react'
    * import {Studio} from 'sanity'
    *
+   * const darkQuery = window.matchMedia('(prefers-color-scheme: dark)')
+   * const subscribe = (onChange: () => void) => {
+   *   darkQuery.addEventListener('change', onChange)
+   *   return () => darkQuery.removeEventListener('change', onChange)
+   * }
+   *
    * export default function StudioPage() {
-   *   const prefersDark = usePrefersDark()
+   *   const prefersDark = useSyncExternalStore(subscribe, () => darkQuery.matches)
    *   const [_scheme, setScheme] = useState('system')
    *   const prefersScheme = prefersDark ? 'dark' : 'light'
    *   const scheme = _scheme === 'system' ? prefersScheme : _scheme

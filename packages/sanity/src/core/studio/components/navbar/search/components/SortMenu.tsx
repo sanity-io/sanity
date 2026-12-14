@@ -1,10 +1,9 @@
 import {SortIcon} from '@sanity/icons/Sort'
-import {Card} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
+import * as stylex from '@stylexjs/stylex'
 import {dequal as isEqual} from 'dequal/lite'
 import {useCallback, useId, useMemo} from 'react'
-import {Flex} from 'ui5'
 
+import {Card, Flex, MenuDivider} from '../../../../../../kit'
 import {Button} from '../../../../../../ui-components/button/Button'
 import {Menu} from '../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../ui-components/menuButton/MenuButton'
@@ -14,7 +13,12 @@ import {useWorkspace} from '../../../../workspace'
 import {useSearchState} from '../contexts/search/useSearchState'
 import {getOrderings} from '../definitions/getOrderings'
 import {type SearchOrdering} from '../types'
-import {sortMenuContentFlex} from './SortMenu.css'
+
+const styles = stylex.create({
+  sortMenuContentFlex: {
+    boxSizing: 'border-box',
+  },
+})
 
 interface SearchDivider {
   type: 'divider'
@@ -81,10 +85,10 @@ export function SortMenu() {
     <Card borderBottom>
       <Flex
         alignItems="center"
-        className={sortMenuContentFlex}
         flexBasis="0%"
         flexGrow={1}
         padding={2}
+        xstyle={styles.sortMenuContentFlex}
       >
         <MenuButton
           button={<Button mode="bleed" icon={SortIcon} text={t(currentMenuItem.titleKey)} />}

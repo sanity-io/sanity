@@ -1,8 +1,13 @@
 import {CloseIcon} from '@sanity/icons/Close'
 import {type KeyboardEvent, type ReactNode, useCallback, ViewTransition} from 'react'
 import TrapFocus from 'react-focus-lock'
+import {
+  Box,
+  Flex,
+  IconButton,
+  Text,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation, type TFunction} from 'sanity/i18n'
-import {Text, Box, Flex, IconButton} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {type VisionDrawer} from '../../store/types'

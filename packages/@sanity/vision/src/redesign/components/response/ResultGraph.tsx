@@ -4,7 +4,6 @@ import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {CopyIcon} from '@sanity/icons/Copy'
 import {ExpandIcon} from '@sanity/icons/Expand'
 import {RemoveIcon} from '@sanity/icons/Remove'
-import {useTheme_v2 as useThemeV2} from '@sanity/ui'
 import {
   type CSSProperties,
   type KeyboardEvent,
@@ -17,8 +16,12 @@ import {
   useState,
   useEffectEvent,
 } from 'react'
+import {
+  IconButton,
+  Text,
+  useTheme_v2 as useThemeV2,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation, type TFunction} from 'sanity/i18n'
-import {Text, IconButton} from 'ui5'
 
 import {type ResultViewCopy} from '../../../components/ResultView'
 import {visionLocaleNamespace} from '../../../i18n'

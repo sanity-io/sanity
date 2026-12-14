@@ -4,7 +4,6 @@ import noop from 'lodash-es/noop.js'
 import {type EditStateFor, type PluginOptions, type SanityDocument, useSchema} from 'sanity'
 import {DocumentPaneContext} from 'sanity/_singletons'
 import {route, RouterProvider} from 'sanity/router'
-import {Text} from 'ui5'
 import {describe, expect, it, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
@@ -13,6 +12,7 @@ import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {useFormState} from '../../../../core/form/store/useFormState'
 import {StudioLayoutComponent} from '../../../../core/studio/StudioLayoutComponent'
 import {EMPTY_ARRAY} from '../../../../core/util/empty'
+import {Text, ToastProvider} from '../../../../kit'
 import {type DocumentPaneContextValue} from '../../../panes/document/DocumentPaneContext'
 import {DocumentPanel} from '../../../panes/document/documentPanel/DocumentPanel'
 import {structureTool} from '../../../structureTool'
@@ -136,7 +136,7 @@ function DocumentPaneLayout({paneKey}: {paneKey: string}) {
         <DocumentPanel
           footer={
             <PaneFooter padding={3}>
-              <Text>Document footer</Text>
+              <Text as="span">Document footer</Text>
             </PaneFooter>
           }
           footerHeight={null}
@@ -184,13 +184,15 @@ describe('StructureTool in the collapsed layout', () => {
     await page.viewport(390, 664)
     await render(
       <TestWrapper schemaTypes={schemaTypes} plugins={plugins} workspaceOptions={workspaceOptions}>
-        <RouterProvider router={router} state={routerState} onNavigate={noop}>
-          <div style={{display: 'flex', height: 600}}>
-            <div style={{flex: 1, minWidth: 0}}>
-              <StudioLayoutComponent />
+        <ToastProvider>
+          <RouterProvider router={router} state={routerState} onNavigate={noop}>
+            <div style={{display: 'flex', height: 600}}>
+              <div style={{flex: 1, minWidth: 0}}>
+                <StudioLayoutComponent />
+              </div>
             </div>
-          </div>
-        </RouterProvider>
+          </RouterProvider>
+        </ToastProvider>
       </TestWrapper>,
     )
 

@@ -3,7 +3,7 @@ import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CloseIcon} from '@sanity/icons/Close'
 import {FilterIcon} from '@sanity/icons/Filter'
 import {SearchIcon} from '@sanity/icons/Search'
-import {Card, TextInput, useClickOutsideEvent} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {
   type ComponentType,
   type KeyboardEvent,
@@ -14,8 +14,8 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Text, Flex, Box, VStack, Icon} from 'ui5'
 
+import {Box, Card, Flex, Icon, Text, TextInput, useClickOutsideEvent, VStack} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {Popover} from '../../../../ui-components/popover/Popover'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
@@ -23,6 +23,13 @@ import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {variantsLocaleNamespace} from '../../i18n'
 import {getVariantConditionIcon} from '../detail/variantConditionIcons'
 import {type ConditionFacet} from '../util'
+
+const styles = stylex.create({
+  // The chip's glyph takes the card's icon colour, not its text colour
+  chipIcon: {
+    color: 'var(--card-icon-color)',
+  },
+})
 
 // Condition keys are authored strings ("brand", "market", …); present them title-cased.
 function facetLabel(key: string): string {
@@ -249,11 +256,8 @@ function FilterChip({
           <Icon
             icon={ChipIcon}
             size={1}
-            style={{
-              '--sui-icon-color': 'var(--card-icon-color)',
-              'margin': '-0.375rem',
-              'display': 'block',
-            }}
+            style={{margin: '-0.375rem', display: 'block'}}
+            xstyle={styles.chipIcon}
           />
         </Box>
         {!iconOnly && (

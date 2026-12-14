@@ -1,8 +1,8 @@
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {expect, userEvent, waitFor, within} from 'storybook/test'
-import {Flex} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {Flex} from '../../../../kit'
 import {ReleasesMenu} from '../releases/ReleasesMenu'
 
 /**

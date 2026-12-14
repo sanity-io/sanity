@@ -1,4 +1,5 @@
 import {DocumentsIcon} from '@sanity/icons/Documents'
+import * as stylex from '@stylexjs/stylex'
 import {useEffect, useMemo, useRef, useState} from 'react'
 import {
   type DocumentInspectorProps,
@@ -12,7 +13,6 @@ import {
 } from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
-import {Flex} from 'ui5'
 
 import {
   DocumentGroupInventory,
@@ -29,6 +29,7 @@ import {useDocumentStore} from '../../../../../core/store/datastores'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../../../core/studioClient'
 import {getDocumentVersionVariantId} from '../../../../../core/util/getDocumentVersionVariant'
 import {readVersionType} from '../../../../../core/util/versionsUtils'
+import {Flex} from '../../../../../kit'
 import {ReferencePreviewLink} from '../../../../components/confirmDeleteDialog/ReferencePreviewLink'
 import {referringDocuments} from '../../../../components/confirmDeleteDialog/useReferringDocuments'
 import {VersionsPreviewList} from '../../../../components/confirmDeleteDialog/VersionsPreviewList'
@@ -43,8 +44,19 @@ import {CREATE_VARIANT_PARAM, EMPTY_PARAMS} from '../../constants'
 import {DocumentInspectorHeader} from '../../documentInspector/DocumentInspectorHeader'
 import {useDocumentPane} from '../../useDocumentPane'
 import {CompareVersionsAction} from './CompareVersionsAction'
-import {documentGroupInventoryContainer} from './DocumentGroupInspector.css'
 import {isAddToReleaseShown} from './isAddToReleaseShown'
+
+const styles = stylex.create({
+  documentGroupInventoryContainer: {
+    display: 'flex',
+    flexDirection: 'column',
+    minBlockSize: 0,
+    flexGrow: 1,
+    borderBlockStartWidth: 1,
+    borderBlockStartStyle: 'solid',
+    borderBlockStartColor: 'var(--card-border-color)',
+  },
+})
 
 const documentGroupInventoryComponents: DocumentGroupInventoryComponents = {
   DocTitle,
@@ -183,7 +195,7 @@ export function DocumentGroupInspector(props: DocumentInspectorProps): React.JSX
         title={t('document-group-inventory.panel-title')}
       />
       <div
-        className={documentGroupInventoryContainer}
+        {...stylex.props(styles.documentGroupInventoryContainer)}
         data-testid="document-group-inspector-content"
         data-document-group-inventory-scroll={layoutCollapsed ? 'ancestor' : undefined}
       >

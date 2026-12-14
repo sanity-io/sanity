@@ -1,8 +1,7 @@
 import {ResetIcon as ClearIcon} from '@sanity/icons/Reset'
 import {SyncIcon as ReplaceIcon} from '@sanity/icons/Sync'
 import {type CrossDatasetReferenceSchemaType, type CrossDatasetReferenceValue} from '@sanity/types'
-import {Card, Inline, useClickOutsideEvent} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {
   type FocusEvent,
   type KeyboardEvent,
@@ -14,15 +13,15 @@ import {
   useState,
 } from 'react'
 import {type Observable} from 'rxjs'
-import {Flex, VStack} from 'ui5'
 
+import {Box, Card, Flex, Inline, useClickOutsideEvent, useToast, VStack} from '../../../../kit'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {ChangeIndicator} from '../../../changeIndicators/ChangeIndicator'
 import {ContextMenuButton} from '../../../components/contextMenuButton/ContextMenuButton'
 import {DashboardLink} from '../../../components/DashboardLink'
-import {PreviewCard, ReferenceInputPreviewCard} from '../../../components/previewCard/PreviewCard'
+import {PreviewCard} from '../../../components/previewCard/PreviewCard'
 import {type FIXME} from '../../../FIXME'
 import {useFeatureEnabled, FEATURES} from '../../../hooks/useFeatureEnabled'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -41,6 +40,14 @@ import {ReferenceAutocomplete} from './ReferenceAutocomplete'
 import {type CrossDatasetReferenceInfo, type CrossDatasetSearchHit} from './types'
 import {type GetReferenceInfoFn, useReferenceInfo} from './useReferenceInfo'
 import {useProjectId} from './utils/useProjectId'
+
+const styles = stylex.create({
+  // this is a hack to avoid layout jumps while previews are loading
+  // there's probably better ways of solving this
+  option: {
+    minHeight: 36,
+  },
+})
 
 /** @internal */
 export interface CrossDatasetReferenceInputProps extends ObjectInputProps<
@@ -230,13 +237,13 @@ export function CrossDatasetReferenceInput(props: CrossDatasetReferenceInputProp
   const renderOption = useCallback(
     (option: FIXME) => {
       return (
-        <ReferenceInputPreviewCard forwardedAs="button" type="button" radius={2} tone="inherit">
+        <Box radius={2} xstyle={styles.option}>
           <OptionPreview
             referenceType={schemaType}
             document={option.hit.published}
             getReferenceInfo={getReferenceInfoMemo}
           />
-        </ReferenceInputPreviewCard>
+        </Box>
       )
     },
     [schemaType, getReferenceInfoMemo],

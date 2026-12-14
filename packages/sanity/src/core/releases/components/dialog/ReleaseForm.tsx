@@ -1,15 +1,6 @@
 import {type EditableReleaseDocument, type ReleaseType} from '@sanity/client'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {
-  // oxlint-disable-next-line no-restricted-imports -- fine-grained control needed
-  Button,
-  TabPanel,
-} from '@sanity/ui'
-import {
-  // oxlint-disable-next-line no-restricted-imports -- fine-grained control needed
-  MenuItem,
-} from '@sanity/ui/menu'
 import {addHours} from 'date-fns/addHours'
 import {startOfHour} from 'date-fns/startOfHour'
 import {
@@ -21,8 +12,8 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Text, Flex, VStack, Icon} from 'ui5'
 
+import {Button, Flex, Icon, MenuItem, TabPanel, Text, VStack} from '../../../../kit'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
@@ -193,7 +184,7 @@ export function ReleaseForm(props: {
             ref={setMenuButton}
             button={
               <Button mode="ghost">
-                <Flex justifyContent="space-between" alignItems="center">
+                <Flex flexGrow={1} justifyContent="space-between" alignItems="center">
                   <ReleaseTypeOption
                     text={t(`release.type.${releaseType}`)}
                     releaseType={releaseType}

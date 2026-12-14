@@ -11,8 +11,7 @@ import {
   urlSearchParamVercelSetBypassCookie,
   type VercelSetBypassCookieValue,
 } from '@sanity/preview-url-secret/constants'
-import {Card, usePrefersReducedMotion} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {useSelector} from '@xstate/react'
 import {AnimatePresence, motion, MotionConfig} from 'motion/react'
 import {
@@ -30,9 +29,19 @@ import {
 } from 'react'
 import {useCurrentUser} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Spinner, Code, Text, Flex, VStack, Eyebrow} from 'ui5'
 
 import {STUDIO_RESIZE_TRANSITION_TYPE} from '../../core/viewTransitions/transitionTypes'
+import {
+  Card,
+  Code,
+  Eyebrow,
+  Flex,
+  Spinner,
+  Text,
+  usePrefersReducedMotion,
+  useToast,
+  VStack,
+} from '../../kit'
 import {Button} from '../../ui-components/button/Button'
 import {TooltipDelayGroupProvider} from '../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import {ErrorCard} from '../components/ErrorCard'
@@ -55,6 +64,26 @@ import {MissingPreviewAccessCard} from './MissingPreviewAccessCard'
 import {PreviewHeader} from './PreviewHeader'
 
 const MotionFlex = motion.create(Flex)
+
+const styles = stylex.create({
+  stage: {position: 'relative'},
+  stageBusy: {cursor: 'wait'},
+  cover: {position: 'absolute', inset: 0},
+  opaque: {backgroundColor: 'var(--card-bg-color)'},
+  raised: {zIndex: 1},
+  blurred: {
+    backdropFilter: 'blur(2px)',
+    transitionProperty: 'backdrop-filter',
+    transitionDuration: '0.2s',
+    transitionTimingFunction: 'ease-in-out',
+  },
+  blurredTimedOut: {backdropFilter: 'blur(16px) saturate(0.5) grayscale(0.5)'},
+  invisible: {opacity: 0},
+  desktopSize: {width: '100%', height: '100%'},
+  mobileSize: {width: 375, height: 650},
+})
+
+const viewportSizeStyles = {desktop: styles.desktopSize, mobile: styles.mobileSize}
 
 /** @public */
 export interface PreviewProps {
@@ -421,10 +450,7 @@ export const Preview = memo(function PreviewComponent(
             height="100%"
             justifyContent="center"
             padding={currentViewport === 'desktop' ? 0 : 2}
-            style={{
-              position: 'relative',
-              cursor: iframeIsBusy ? 'wait' : undefined,
-            }}
+            xstyle={[styles.stage, iframeIsBusy && styles.stageBusy]}
           >
             <AnimatePresence>
               {showMissingPreviewSecretAccess ? (
@@ -436,12 +462,7 @@ export const Preview = memo(function PreviewComponent(
                   variants={errorVariants}
                   justifyContent="center"
                   alignItems="center"
-                  style={{
-                    background: 'var(--card-bg-color)',
-                    inset: '0',
-                    position: 'absolute',
-                    zIndex: 1,
-                  }}
+                  xstyle={[styles.cover, styles.opaque, styles.raised]}
                 >
                   <MissingPreviewAccessCard
                     flex={1}
@@ -457,23 +478,15 @@ export const Preview = memo(function PreviewComponent(
                   variants={spinnerVariants}
                   justifyContent="center"
                   alignItems="center"
-                  style={{
-                    inset: '0',
-                    position: 'absolute',
-                    backdropFilter: overlaysConnectionTimedOut
-                      ? 'blur(16px) saturate(0.5) grayscale(0.5)'
-                      : 'blur(2px)',
-                    ['transition' as string]: 'backdrop-filter 0.2s ease-in-out',
-                    // @TODO Because of Safari we have to do this
-                    WebkitBackdropFilter: overlaysConnectionTimedOut
-                      ? 'blur(16px) saturate(0.5) grayscale(0.5)'
-                      : 'blur(2px)',
-                    WebkitTransition: '-webkit-backdrop-filter 0.2s ease-in-out',
-                    zIndex: 1,
-                  }}
+                  xstyle={[
+                    styles.cover,
+                    styles.blurred,
+                    overlaysConnectionTimedOut && styles.blurredTimedOut,
+                    styles.raised,
+                  ]}
                 >
                   <Flex
-                    style={sizes[currentViewport]}
+                    xstyle={viewportSizeStyles[currentViewport]}
                     justifyContent="center"
                     alignItems="center"
                     flexDirection="column"
@@ -484,7 +497,7 @@ export const Preview = memo(function PreviewComponent(
                         disabled
                         mode="ghost"
                         text={t('preview-frame.continue-button.text')}
-                        style={{opacity: 0}}
+                        xstyle={styles.invisible}
                       />
                     )}
                     <Card
@@ -498,12 +511,9 @@ export const Preview = memo(function PreviewComponent(
                         alignItems="center"
                         flexDirection="column"
                         gap={4}
+                        role="status"
                       >
-                        <Spinner
-                          style={{
-                            color: 'var(--sui-foreground-low)',
-                          }}
-                        />
+                        <Spinner aria-hidden muted size={2} />
                         <Text
                           muted
                           size={1}
@@ -535,24 +545,17 @@ export const Preview = memo(function PreviewComponent(
                   variants={spinnerVariants}
                   justifyContent="center"
                   alignItems="center"
-                  style={{
-                    inset: '0',
-                    position: 'absolute',
-                    // boxShadow: '0 0 0 1px var(--card-shadow-outline-color)',
-                  }}
+                  xstyle={styles.cover}
                 >
                   <Flex
-                    style={sizes[currentViewport]}
+                    xstyle={viewportSizeStyles[currentViewport]}
                     justifyContent="center"
                     alignItems="center"
                     flexDirection="column"
                     gap={4}
+                    role="status"
                   >
-                    <Spinner
-                      style={{
-                        color: 'var(--sui-foreground-low)',
-                      }}
-                    />
+                    <Spinner aria-hidden muted size={2} />
                     <Text muted size={1} as="div" trim={true}>
                       {t('preview-frame.status', {context: 'loading'})}
                     </Text>
@@ -566,14 +569,9 @@ export const Preview = memo(function PreviewComponent(
                   variants={errorVariants}
                   justifyContent="center"
                   alignItems="center"
-                  style={{
-                    background: 'var(--card-bg-color)',
-                    inset: '0',
-                    position: 'absolute',
-                    // Stay above the click-prevention overlay so "Retry" stays clickable while
-                    // the iframe is still considered busy (e.g. a load that never finishes)
-                    zIndex: 1,
-                  }}
+                  // `raised` stays above the click-prevention overlay so "Retry" stays clickable while
+                  // the iframe is still considered busy (e.g. a load that never finishes)
+                  xstyle={[styles.cover, styles.opaque, styles.raised]}
                 >
                   <ErrorCard
                     flex={1}

@@ -4,6 +4,7 @@ import {fileURLToPath} from 'node:url'
 import {pandacss} from '@pandacss/vite'
 import {viteBuildTarget} from '@repo/browser-targets'
 import {viteCssModules} from '@repo/css-modules-kit'
+import {sanityStylex} from '@repo/stylex/vite'
 import {MADE_WITH_PANDA_SYMBOL} from '@sanity/pandacss-tsdown-plugin'
 import {removeCascadeLayers} from '@sanity/pandacss-tsdown-plugin/vite'
 import viteReact from '@vitejs/plugin-react'
@@ -93,6 +94,7 @@ export function createDefaultConfig({
       'process.env': {},
     },
     plugins: [
+      ...(styles === 'panda' ? sanityStylex() : []),
       // `compiler` runs React Compiler through `oxc-transform-react`, in the same native pass
       // as the TypeScript/JSX transform (no babel in the pipeline)
       viteReact({compiler: {target: '19'}}),

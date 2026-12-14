@@ -2,11 +2,11 @@ import {type ReleaseDocument} from '@sanity/client'
 import {ComposeSparklesIcon} from '@sanity/icons/ComposeSparkles'
 import {LockIcon} from '@sanity/icons/Lock'
 import {UnlockIcon} from '@sanity/icons/Unlock'
-import {type BadgeTone} from '@sanity/ui'
 import {memo, type ReactNode, useEffect, useMemo, useRef} from 'react'
 import {useObservable} from 'react-rx'
 import scrollIntoView from 'scroll-into-view-if-needed'
 
+import {type BadgeTone} from '../../../../kit'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {INITIAL_COMPANION_DOCS} from '../../../canvas/store/createCanvasCompanionDocsStore'
 import {useCanvasCompanionDocsStore} from '../../../canvas/store/useCanvasCompanionDocsStore'
@@ -107,10 +107,10 @@ export const VersionChip = memo(function VersionChip(props: {
   }, [selected])
 
   const {
+    closeContextMenu,
     contextMenu,
     handleContextMenu,
     popoverRef,
-    referenceElement,
     setReferenceElement,
     dialogState,
     closeDialog,
@@ -168,7 +168,7 @@ export const VersionChip = memo(function VersionChip(props: {
         releaseLinkLocation="document_header"
         contextMenu={contextMenu}
         popoverRef={popoverRef}
-        referenceElement={referenceElement}
+        onClose={closeContextMenu}
         documentGroupId={documentGroupId}
         versionId={versionId}
         documentType={documentType}

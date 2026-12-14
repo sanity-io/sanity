@@ -1,7 +1,5 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
-
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {Card, Text, VStack} from '../../../../kit'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {AgentBundleMenuItem} from '../releases/AgentBundleMenuItem'
 

@@ -1,8 +1,7 @@
+import {primitives, semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-// oxlint-disable-next-line no-restricted-imports -- the select is a ghost Button holding its own layout (glyph, value, chevron); Studio's Button only takes text and icons
-import {Button as UIButton, Label, TextInput} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
+import * as stylex from '@stylexjs/stylex'
 import {
   type ComponentProps,
   type ComponentType,
@@ -17,11 +16,12 @@ import {
   useState,
 } from 'react'
 import {CreateVariantInfoTooltipContext} from 'sanity/_singletons'
-import {Box, Flex, Text} from 'ui5'
 
+// The select is a ghost kit Button holding its own layout (glyph, value, chevron); Studio's Button only takes text and icons
+import {Box, Button as KitButton, Flex, Label, MenuDivider, Text, TextInput} from '../../../../kit'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
-import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow.css'
+import {menuOverflowStyles} from '../../../../ui-components/menuButton/menuOverflow.styles'
 import {useFocusSearchOnOpen} from '../../../../ui-components/menuButton/useFocusSearchOnOpen'
 import {useMenuOverflow} from '../../../../ui-components/menuButton/useMenuOverflow'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
@@ -29,17 +29,96 @@ import {Popover} from '../../../../ui-components/popover/Popover'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../../i18n/localeNamespaces'
-import {
-  createVariantPickerDescription,
-  createVariantPickerField,
-  createVariantPickerGlyph,
-  createVariantPickerInfo,
-  createVariantPickerInfoButton,
-  createVariantPickerMenu,
-  createVariantPickerMutedGlyph,
-  createVariantPickerSelect,
-  createVariantPickerTitleRow,
-} from './CreateVariantPicker.css'
+
+const styles = stylex.create({
+  // A title over its select, sharing one left edge.
+  field: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: primitives['--sanity-space-2'],
+  },
+
+  // The title and its info button, on the title's text line.
+  titleRow: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: primitives['--sanity-space-1'],
+  },
+
+  // The info button's box: zero high with visible overflow, so the button is centred on the title
+  // line without making the line taller.
+  info: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    height: 0,
+    overflow: 'visible',
+  },
+
+  // The info glyph takes the muted foreground, the chevron's colour (about 4.5:1 light, 5.3:1
+  // dark), rather than the bleed button's icon colour.
+  infoButton: {
+    '--card-icon-color': {
+      'default': 'var(--card-muted-fg-color)',
+      ':hover': semantic['--sanity-color-bleed-default-hovered-icon'],
+      ':active': semantic['--sanity-color-bleed-default-pressed-icon'],
+    },
+  },
+
+  // The quieter line under a select.
+  description: {
+    minWidth: 0,
+  },
+
+  // The select, the size of the "Create variant definition" dialog's condition inputs. The height
+  // is in rem, so it grows with the reader's font size.
+  select: {
+    'width': '100%',
+    'minWidth': 0,
+    'height': '2.0625rem',
+    'paddingBlock': 0,
+    // The select's 1px edge is the button's `--card-border-color`, about 1.25:1 against the card
+    // in both schemes, and its fill is barely darker than the card, so nothing marked the field
+    // (WCAG 1.4.11 asks 3:1 for a component's boundary). The edge takes the muted foreground
+    // instead, the chevron's colour (about 4.5:1 light, 5.3:1 dark), in every state; the focus ring
+    // replaces the edge as before, and a disabled select keeps its disabled border.
+    '--card-border-color': {
+      'default': 'var(--card-muted-fg-color)',
+      ':disabled': semantic['--sanity-color-ghost-default-disabled-border'],
+    },
+  },
+
+  // A glyph in the select keeps its natural size and is centred on the text line. The zero-high
+  // box with visible overflow keeps it from changing the select's height.
+  glyph: {
+    display: 'inline-flex',
+    flexShrink: 0,
+    alignItems: 'center',
+    height: 0,
+    overflow: 'visible',
+    fontSize: '0.9375rem',
+    lineHeight: 0,
+  },
+
+  // The glyph of an empty select, and the chevron, are muted, whatever colour the glyph owns. A
+  // variant mark paints itself in the variant colour, so it reads `data-muted-glyph` to follow.
+  mutedGlyph: {
+    '--icon-color': 'var(--card-muted-fg-color)',
+    '--card-icon-color': 'var(--card-muted-fg-color)',
+    'color': 'var(--card-muted-fg-color)',
+  },
+
+  // The menu: as wide as its select, never narrower than `MIN_MENU_WIDTH` (set inline). The search
+  // field is the menu's header, pinned above the list, which scrolls as in every other studio menu.
+  // Long names end in an ellipsis instead of widening the menu.
+  menu: {
+    maxWidth: `calc(100vw - 2 * ${primitives['--sanity-space-3']})`,
+  },
+
+  menuItem: {
+    minWidth: 0,
+    maxWidth: '100%',
+  },
+})
 
 /**
  * The narrowest a select's menu opens, whatever the select's width: wide enough for a long variant
@@ -66,14 +145,6 @@ export interface CreateVariantPickerOption {
 }
 
 const NO_OPTIONS: CreateVariantPickerOption[] = []
-
-/**
- * The menu does not move the focus to an item when it opens (not even for a keyboard open): the
- * search field takes it, see `useFocusSearchOnOpen`.
- */
-const FilterMenu: ComponentType<ComponentProps<typeof Menu>> = (props) => (
-  <Menu {...props} shouldFocus={null} />
-)
 
 /**
  * A Sanity icon in a box as wide as the ink it paints, so its left edge is the ink's left edge.
@@ -178,9 +249,9 @@ export const CreateVariantPicker: ComponentType<{
   const [filterQuery, setFilterQuery] = useState('')
   const [menuWidth, setMenuWidth] = useState<number | undefined>(undefined)
   const focusSearchField = useFocusSearchOnOpen()
-  const {scrollerRef: overflowRef, onOpen: scrollListToSelection} = useMenuOverflow()
-  // The list stays mounted while the menu is closed, so it keeps its scroll position. Each change
-  // to the search starts it at the top again; each open is handled by `useMenuOverflow`.
+  const {scrollerRef: overflowRef} = useMenuOverflow()
+  // The list mounts with each open, and `useMenuOverflow` starts it at the top or the selection. Each
+  // change to the search starts it at the top again.
   const listElement = useRef<HTMLDivElement | null>(null)
   const scrollListToTop = useCallback(() => {
     if (listElement.current) listElement.current.scrollTop = 0
@@ -212,6 +283,7 @@ export const CreateVariantPicker: ComponentType<{
       key={option.key}
       __unstable_subtitle={option.subtitle}
       aria-checked={option.key === value?.key}
+      xstyle={styles.menuItem}
       icon={option.icon}
       role="menuitemradio"
       text={option.text}
@@ -225,10 +297,10 @@ export const CreateVariantPicker: ComponentType<{
   const glyph = empty ? emptyIcon : (value.selectIcon ?? (value.icon as ReactNode))
 
   return (
-    <div className={createVariantPickerField} data-testid={`${testId}-field`}>
+    <div {...stylex.props(styles.field)} data-testid={`${testId}-field`}>
       {/* A plain title, not a <label>: clicking a label for a button clicks the button, which
           would open the menu from the title. The select takes its name from the title instead. */}
-      <div className={createVariantPickerTitleRow} data-testid={`${testId}-title-row`}>
+      <div {...stylex.props(styles.titleRow)} data-testid={`${testId}-title-row`}>
         <Text size={1} weight="medium" id={titleId} data-testid={`${testId}-title`}>
           {label}
         </Text>
@@ -241,14 +313,12 @@ export const CreateVariantPicker: ComponentType<{
           // The menu is as wide as its select, and never narrower than MIN_MENU_WIDTH.
           const trigger = document.getElementById(id)
           setMenuWidth(trigger ? trigger.getBoundingClientRect().width : undefined)
-          // The top of the list, or the selected option
-          scrollListToSelection()
         }}
         button={
-          <UIButton
+          <KitButton
             aria-labelledby={`${titleId} ${id}`}
             aria-describedby={description ? descriptionId : undefined}
-            className={createVariantPickerSelect}
+            xstyle={styles.select}
             data-testid={`${testId}-button`}
             disabled={
               disabled ||
@@ -259,14 +329,16 @@ export const CreateVariantPicker: ComponentType<{
               )
             }
             mode="ghost"
-            padding={3}
+            paddingX={3}
+            paddingY={0}
             radius={2}
             title={value?.text}
           >
-            <Flex alignItems="center" gap={2} minWidth="0">
+            <Flex alignItems="center" flexGrow={1} gap={2} minWidth="0">
               {glyph && (
                 <span
-                  className={empty ? createVariantPickerMutedGlyph : createVariantPickerGlyph}
+                  {...stylex.props(styles.glyph, empty && styles.mutedGlyph)}
+                  data-muted-glyph={empty ? '' : undefined}
                   data-testid={`${testId}-glyph`}
                 >
                   {glyph}
@@ -283,42 +355,46 @@ export const CreateVariantPicker: ComponentType<{
                   {value?.text ?? placeholder}
                 </Text>
               </Box>
-              <span className={createVariantPickerMutedGlyph}>
+              <span {...stylex.props(styles.glyph, styles.mutedGlyph)} data-muted-glyph="">
                 <ChevronDownIcon />
               </span>
             </Flex>
-          </UIButton>
+          </KitButton>
         }
         menu={
-          <FilterMenu
-            className={createVariantPickerMenu}
+          <Menu
             data-testid={testId}
+            header={
+              <Box padding={1}>
+                <TextInput
+                  // Named by the same text it shows, so a field with its own placeholder (the variant
+                  // search) is not announced as the generic "Search…".
+                  aria-label={
+                    filterPlaceholder ?? t('document-group.create-variant.filter-placeholder')
+                  }
+                  ref={focusSearchField}
+                  fontSize={1}
+                  onChange={(event) => {
+                    setFilterQuery(event.currentTarget.value)
+                    scrollListToTop()
+                  }}
+                  placeholder={
+                    filterPlaceholder ?? t('document-group.create-variant.filter-placeholder')
+                  }
+                  radius={2}
+                  value={filterQuery}
+                />
+              </Box>
+            }
+            list={{ref: scrollerRef, xstyle: menuOverflowStyles.scroller}}
+            gap={0}
             padding={1}
             style={{
-              minWidth: `min(${MIN_MENU_WIDTH}, calc(100vw - 2 * var(--sui-space-3)))`,
+              minWidth: `min(${MIN_MENU_WIDTH}, calc(100vw - 2 * ${primitives['--sanity-space-3']}))`,
               width: menuWidth,
             }}
+            xstyle={styles.menu}
           >
-            <Box flexShrink={0} padding={1}>
-              <TextInput
-                // Named by the same text it shows, so a field with its own placeholder (the variant
-                // search) is not announced as the generic "Search…".
-                aria-label={
-                  filterPlaceholder ?? t('document-group.create-variant.filter-placeholder')
-                }
-                ref={focusSearchField}
-                fontSize={1}
-                onChange={(event) => {
-                  setFilterQuery(event.currentTarget.value)
-                  scrollListToTop()
-                }}
-                placeholder={
-                  filterPlaceholder ?? t('document-group.create-variant.filter-placeholder')
-                }
-                radius={2}
-                value={filterQuery}
-              />
-            </Box>
             {sections.length === 0 ? (
               <Box data-testid={`${testId}-no-matches`} paddingX={3} paddingY={3}>
                 <Text muted size={1}>
@@ -326,42 +402,32 @@ export const CreateVariantPicker: ComponentType<{
                 </Text>
               </Box>
             ) : (
-              <Flex
-                className={menuOverflowScroller}
-                flexDirection="column"
-                flexGrow={1}
-                flexShrink={1}
-                minHeight="0"
-                overflowY="auto"
-                ref={scrollerRef}
-              >
-                {/* The 4px top, with the search field's 4px, puts the first row 8px below the field.
-                The 4px bottom, with the menu's own 4px, puts the last row 8px above the menu's
-                edge. */}
-                <Flex flexDirection="column" flexShrink={0} gap={1} paddingX={1} paddingY={1}>
-                  {sections.flatMap((section, index) => [
-                    ...(index > 0 ? [<MenuDivider key={`${section.key}-divider`} />] : []),
-                    ...(section.label
-                      ? [
-                          <Box
-                            key={`${section.key}-label`}
-                            paddingX={3}
-                            // The column's 4px top already sits above the first heading
-                            paddingTop={index === 0 ? 2 : 3}
-                            paddingBottom={2}
-                          >
-                            <Label muted size={1} style={{textTransform: 'uppercase'}}>
-                              {section.label}
-                            </Label>
-                          </Box>,
-                        ]
-                      : []),
-                    ...section.options.map(renderOption),
-                  ])}
-                </Flex>
+              /* The 4px top, with the search field's 4px, puts the first row 8px below the field.
+              The 4px bottom, with the menu's own 4px, puts the last row 8px above the menu's
+              edge. */
+              <Flex flexDirection="column" flexShrink={0} gap={1} paddingX={1} paddingY={1}>
+                {sections.flatMap((section, index) => [
+                  ...(index > 0 ? [<MenuDivider key={`${section.key}-divider`} />] : []),
+                  ...(section.label
+                    ? [
+                        <Box
+                          key={`${section.key}-label`}
+                          paddingX={3}
+                          // The column's 4px top already sits above the first heading
+                          paddingTop={index === 0 ? 2 : 3}
+                          paddingBottom={2}
+                        >
+                          <Label muted size={1} style={{textTransform: 'uppercase'}}>
+                            {section.label}
+                          </Label>
+                        </Box>,
+                      ]
+                    : []),
+                  ...section.options.map(renderOption),
+                ])}
               </Flex>
             )}
-          </FilterMenu>
+          </Menu>
         }
         popover={{
           constrainSize: true,
@@ -376,7 +442,7 @@ export const CreateVariantPicker: ComponentType<{
       />
       {description && (
         <Text
-          className={createVariantPickerDescription}
+          xstyle={styles.description}
           data-testid={`${testId}-description`}
           id={descriptionId}
           muted
@@ -419,16 +485,16 @@ function InfoButton({info, testId}: {info: {text: string; label: string}; testId
   }, [id, reportShown])
 
   return (
-    <span className={createVariantPickerInfo}>
+    <span {...stylex.props(styles.info)}>
       <Tooltip
         // Plain text, so it takes the standard tooltip's text size like every other tooltip
         content={info.text}
         placement="top"
         fallbackPlacements={['bottom']}
       >
-        <UIButton
+        <KitButton
           aria-label={info.label}
-          className={createVariantPickerInfoButton}
+          xstyle={styles.infoButton}
           data-testid={testId}
           fontSize={1}
           icon={InfoOutlineIcon}

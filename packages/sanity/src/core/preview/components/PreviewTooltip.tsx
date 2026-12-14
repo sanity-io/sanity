@@ -1,11 +1,21 @@
-import {PortalProvider} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type MouseEvent, type ReactNode, useCallback, useEffect, useRef, useState} from 'react'
 
+import {PortalProvider} from '../../../kit'
 import {Popover, type PopoverProps} from '../../../ui-components/popover/Popover'
 import {TOOLTIP_DELAY_PROPS} from '../../../ui-components/tooltip/constants'
 import {Tooltip, type TooltipProps} from '../../../ui-components/tooltip/Tooltip'
 import {useWorkspace} from '../../studio/workspace'
-import {anchor as anchorClassName, popover} from './PreviewTooltip.css'
+
+const styles = stylex.create({
+  anchor: {
+    alignItems: 'center',
+    display: 'flex',
+  },
+  popover: {
+    pointerEvents: 'none',
+  },
+})
 
 /**
  * Where a preview row's popover opens: `below` its anchor (or above it when there is no room), or
@@ -54,7 +64,7 @@ export function PreviewTooltipAnchor({children}: {children: ReactNode}) {
   }
 
   return (
-    <span className={anchorClassName} data-preview-tooltip-anchor="">
+    <span {...stylex.props(styles.anchor)} data-preview-tooltip-anchor="">
       {children}
     </span>
   )
@@ -196,7 +206,7 @@ export function PreviewPopover(props: PreviewTooltipProps) {
       {anchor && !suspended && (
         <PortalProvider element={document.body}>
           <Popover
-            className={popover}
+            xstyle={styles.popover}
             content={content}
             floatingBoundary={document.body}
             open

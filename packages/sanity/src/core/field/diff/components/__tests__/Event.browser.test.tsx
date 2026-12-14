@@ -1,11 +1,10 @@
-import {Card, Text} from '@sanity/ui'
-import {VStack} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
 import {isShown, settleOpenTooltip} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Card, Text, VStack} from '../../../../../kit'
 import {LocaleProvider} from '../../../../i18n/components/LocaleProvider'
 import {
   type CreateDocumentVersionEvent,
@@ -141,11 +140,12 @@ describe('Event', () => {
     // The inline variant lists the contributors below the event.
     const inline = page.getByTestId('event-edit-inline')
     await expect.element(inline.getByText('Changes by', {exact: true})).toBeVisible()
-    await expect.element(inline.getByText('Doug', {exact: true})).toBeVisible()
+    // The avatar's own tooltip is mounted while closed and names him too, ahead of the line
+    await expect.element(inline.getByText('Doug', {exact: true}).last()).toBeVisible()
 
     // The tooltip variant lists them on hover of the trailing avatar stack
-    // (the leading stack is the event author).
-    expect(edit.getByText('Changes by', {exact: true}).elements()).toHaveLength(0)
+    // (the leading stack is the event author). The closed tooltip stays mounted, hidden.
+    await expect.element(edit.getByText('Changes by', {exact: true})).not.toBeVisible()
     const stacks = edit.element().querySelectorAll('[data-ui="AvatarStack"]')
     expect(stacks).toHaveLength(2)
     await userEvent.hover(stacks[1])

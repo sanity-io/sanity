@@ -584,6 +584,9 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /** The text shown if a document's title via a preview value cannot be determined due to an unknown schema type */
   'doc-title.unknown-schema-type.text': 'Unknown schema type: {{schemaType}}',
 
+  /** Accessibility label for the close button of a dialog opened by a custom document action */
+  'document-action.dialog.close-button.aria-label': 'Close dialog',
+
   /** Tooltip text shown for the close button of the document inspector */
   'document-inspector.close-button.tooltip': 'Close',
   /** The title shown in the dialog header, when inspecting a valid document */
@@ -853,6 +856,8 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   'panes.document-list-pane.reconnecting': 'Trying to connect…',
   /** The aria-label for the search input on the document list pane */
   'panes.document-list-pane.search-input.aria-label': 'Search list',
+  /** The aria-label for the button that clears the search input on the document list pane */
+  'panes.document-list-pane.search-input.clear-button.aria-label': 'Clear search',
   /** The search input for the search input on the document list pane */
   'panes.document-list-pane.search-input.placeholder': 'Search list',
   /** The aria-label for the sort-order control shown beneath the document list search input */

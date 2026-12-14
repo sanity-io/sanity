@@ -1,4 +1,3 @@
-import {type RootTheme} from '@sanity/ui/theme'
 import {firstValueFrom} from 'rxjs'
 
 import {type WorkspaceSummary} from '../../config/types'
@@ -28,7 +27,6 @@ async function resolveSchemaDescriptorId(workspace: WorkspaceSummary): Promise<s
  *
  * @param userApplication - The user application
  * @param workspaces - Array of all workspaces in the Studio
- * @param theme - The Studio theme to use for rendering icons
  * @param signal - Aborts the upload when the registering effect is torn down
  * @returns Promise that resolves when upload is complete
  * @internal
@@ -36,7 +34,6 @@ async function resolveSchemaDescriptorId(workspace: WorkspaceSummary): Promise<s
 export async function registerStudioManifest(
   userApplication: UserApplication,
   workspaces: WorkspaceSummary[],
-  theme: RootTheme,
   signal?: AbortSignal,
 ): Promise<void> {
   const {id, projectId, isLegacy} = userApplication
@@ -60,7 +57,6 @@ export async function registerStudioManifest(
         icon: ws.icon,
         title: ws.title || ws.name,
         subtitle: ws.subtitle,
-        theme,
       }),
     bundleVersion: SANITY_VERSION,
     buildId,

@@ -1,12 +1,12 @@
-import {Card, type Theme} from '@sanity/ui'
+import {semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {isAfter} from 'date-fns/isAfter'
 import {isBefore} from 'date-fns/isBefore'
 import {isSameDay} from 'date-fns/isSameDay'
 import {isSameMonth} from 'date-fns/isSameMonth'
 import {useCallback} from 'react'
-import {css, styled} from 'styled-components'
-import {Text} from 'ui5'
 
+import {Card, Text} from '../../../../../../../../../../../../kit'
 import {useCalendar} from './contexts/useDatePicker'
 
 interface CalendarDayProps {
@@ -14,44 +14,46 @@ interface CalendarDayProps {
   onSelect: (date: Date) => void
 }
 
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const CircleSvg = styled.svg(({theme}: {theme: Theme}) => {
-  return css`
-    bottom: 0;
-    left: 0;
-    position: absolute;
-    right: 0;
-    top: 0;
-
-    circle {
-      stroke: ${theme.sanity.color.card.enabled.border /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-      stroke-width: 3;
-      fill: none;
-    }
-  `
+const styles = stylex.create({
+  day: {
+    position: 'relative',
+  },
+  focused: {
+    zIndex: 1,
+  },
+  startDate: {
+    borderBottomRightRadius: 0,
+    borderTopRightRadius: 0,
+  },
+  endDate: {
+    borderBottomLeftRadius: 0,
+    borderTopLeftRadius: 0,
+  },
+  // The days between the start and the end of a range are tinted, as v4's primary card is
+  withinRange: {
+    '--card-bg-color': {
+      'default': semantic['--sanity-color-surface-primary-bg'],
+      ':hover': semantic['--sanity-color-selectable-primary-hovered-bg'],
+      ':active': semantic['--sanity-color-selectable-primary-pressed-bg'],
+    },
+    'borderBottomLeftRadius': 0,
+    'borderBottomRightRadius': 0,
+    'borderTopLeftRadius': 0,
+    'borderTopRightRadius': 0,
+  },
+  todayCircle: {
+    bottom: 0,
+    left: 0,
+    position: 'absolute',
+    right: 0,
+    top: 0,
+  },
+  circle: {
+    fill: 'none',
+    stroke: 'var(--card-border-color)',
+    strokeWidth: 3,
+  },
 })
-
-const CustomCard = styled(Card)`
-  position: relative;
-
-  &[data-focused='true'] {
-    z-index: 1;
-  }
-
-  &[data-start-date='true'] {
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
-  }
-
-  &[data-end-date='true'] {
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-  }
-
-  &[data-within-range='true'] {
-    border-radius: 0;
-  }
-`
 
 export function CalendarDay({date, onSelect}: CalendarDayProps) {
   const handleClick = useCallback(() => {
@@ -78,17 +80,17 @@ export function CalendarDay({date, onSelect}: CalendarDayProps) {
     isBefore(date, selectedEndDate)
 
   return (
-    <CustomCard
+    <Card
       __unstable_focusRing
       aria-label={date.toDateString()}
       aria-pressed={isSelected}
+      as="button"
       data-end-date={isEndDate ? true : undefined}
       data-focused={isFocused ? 'true' : ''}
       data-ui="CalendarDay"
       aria-selected={isSelected}
       data-start-date={isStartDate ? true : undefined}
       data-within-range={isWithinRange ? true : undefined}
-      forwardedAs="button"
       onClick={handleClick}
       paddingX={3}
       paddingY={2}
@@ -97,17 +99,25 @@ export function CalendarDay({date, onSelect}: CalendarDayProps) {
       selected={isSelected || isStartDate || isEndDate}
       tabIndex={-1}
       tone={isWithinRange ? 'primary' : 'default'}
+      xstyle={[
+        styles.day,
+        isFocused && styles.focused,
+        isStartDate && styles.startDate,
+        isEndDate && styles.endDate,
+        isWithinRange && styles.withinRange,
+      ]}
     >
       {isToday && (
-        <CircleSvg
+        <svg
           height="100%"
           preserveAspectRatio="xMidYMid meet"
           vectorEffect="non-scaling-stroke"
           viewBox="0 0 100 100"
           width="100%"
+          {...stylex.props(styles.todayCircle)}
         >
-          <circle cx="50" cy="50" r="40%" />
-        </CircleSvg>
+          <circle cx="50" cy="50" r="40%" {...stylex.props(styles.circle)} />
+        </svg>
       )}
       <Text
         align="center"
@@ -120,6 +130,6 @@ export function CalendarDay({date, onSelect}: CalendarDayProps) {
       >
         {date.getDate()}
       </Text>
-    </CustomCard>
+    </Card>
   )
 }

@@ -1,12 +1,12 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {CloseIcon} from '@sanity/icons/Close'
-import {Card, Layer, useLayer} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {clsx} from 'clsx'
 import {AnimatePresence, motion} from 'motion/react'
 import {type ComponentProps, useEffect} from 'react'
 import TrapFocus from 'react-focus-lock'
-import {Text, Box, Flex} from 'ui5'
 
+import {Box, Card, Flex, Layer, Text, useLayer} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {Resizable} from '../../../components/resizer/Resizable'
@@ -14,7 +14,15 @@ import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {releasesLocaleNamespace} from '../../i18n'
 import {type ReleaseEvents} from './events/useReleaseEvents'
 import {ReleaseActivityList} from './ReleaseActivityList'
-import {fillHeight} from './ReleaseDashboardActivityPanel.css'
+
+const styles = stylex.create({
+  fillHeight: {
+    '--card-border-color': 'transparent',
+    'height': '100%',
+    'display': 'flex',
+    'flexDirection': 'column',
+  },
+})
 
 interface ReleaseDashboardActivityPanelProps {
   events: ReleaseEvents
@@ -33,7 +41,7 @@ const MotionCard = motion.create(Card)
 
 function FillHeight(props: ComponentProps<'div'>) {
   const {className, ...rest} = props
-  return <div {...rest} className={clsx(fillHeight, className)} />
+  return <div {...rest} className={clsx(stylex.props(styles.fillHeight).className, className)} />
 }
 // In overlay mode the panel is not part of the layout, so Escape is the keyboard escape hatch (in
 // addition to the header close button and the Activity toggle). It sits in its own Layer so it only

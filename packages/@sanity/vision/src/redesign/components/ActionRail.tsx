@@ -1,5 +1,5 @@
 import {type ReactNode} from 'react'
-import {Flex} from 'ui5'
+import {Flex} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {cx} from '../util/cx'
 import * as styles from './redesign.module.css'

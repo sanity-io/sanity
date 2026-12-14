@@ -1,12 +1,16 @@
 import {CloseIcon} from '@sanity/icons/Close'
 import {SparklesIcon} from '@sanity/icons/Sparkles'
-import {Button, TextInput} from '@sanity/ui'
 import {type KeyboardEvent} from 'react'
+import {
+  Box,
+  Button,
+  Flex,
+  IconButton,
+  KitTextInput as TextInput,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, IconButton} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
-import * as styles from './redesign.module.css'
 
 export interface PromptRowProps {
   label: string

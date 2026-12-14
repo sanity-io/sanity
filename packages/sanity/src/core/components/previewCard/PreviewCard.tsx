@@ -1,21 +1,14 @@
-import {Card, type CardProps} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ElementType, type HTMLProps, useMemo, type RefAttributes} from 'react'
 import {PreviewCardContext} from 'sanity/_singletons'
-import {css, styled} from 'styled-components'
 
-/** @internal */
-const StyledCard = styled(Card)(() => {
-  return css`
-    /* TextWithTone uses its own logic to set color, and we therefore need */
-    /* to override this logic in order to set the correct color in different states */
-    &[data-selected],
-    &[data-pressed],
-    &:active {
-      [data-ui='TextWithTone'] {
-        color: inherit;
-      }
-    }
-  `
+import {Card, type CardProps} from '../../../kit'
+import {previewCardMarker} from './PreviewCard.stylex'
+
+const styles = stylex.create({
+  // this is a hack to avoid layout jumps while previews are loading
+  // there's probably better ways of solving this
+  referenceInput: {minHeight: 36},
 })
 
 /** @internal */
@@ -23,34 +16,40 @@ export interface PreviewCardContextValue {
   selected?: boolean
 }
 
+type PreviewCardProps = CardProps<ElementType> &
+  Omit<HTMLProps<HTMLDivElement>, 'as' | 'height' | 'ref'> &
+  RefAttributes<HTMLDivElement>
+
 /**
+ * `TextWithTone` uses its own logic to set its colour, and takes the card's colour instead while
+ * the card is selected, pressed or active (see `PreviewCard.stylex.ts`).
+ *
  * @hidden
  * @internal */
-export function PreviewCard(
-  props: CardProps<ElementType> &
-    Omit<HTMLProps<HTMLDivElement>, 'as' | 'height' | 'ref'> &
-    RefAttributes<HTMLDivElement>,
-) {
-  const {ref, children, selected, as, ...restProps} = props
+export function PreviewCard(props: PreviewCardProps) {
+  const {ref, children, selected, xstyle, ...restProps} = props
 
   const value = useMemo(() => ({selected}), [selected])
 
   return (
-    <StyledCard data-ui="PreviewCard" {...restProps} forwardedAs={as} ref={ref} selected={selected}>
+    <Card
+      data-ui="PreviewCard"
+      {...restProps}
+      ref={ref}
+      selected={selected}
+      xstyle={[previewCardMarker, xstyle]}
+    >
       <PreviewCardContext.Provider value={value}>{children}</PreviewCardContext.Provider>
-    </StyledCard>
+    </Card>
   )
 }
 
 /**
- *  This is a workaround for a circular import issue.
- * Calling `styled(PreviewCard)` at program load time triggered a build error with the commonjs bundle because it tried
- * to access the PreviewCard variable/symbol before it was initialized.
- * The workaround is to colocate the styled component with the component itself.
+ * A `PreviewCard` that keeps its height while its preview loads.
+ *
  * @internal
  */
-export const ReferenceInputPreviewCard = styled(PreviewCard)`
-  /* this is a hack to avoid layout jumps while previews are loading
-    there's probably better ways of solving this */
-  min-height: 36px;
-`
+export function ReferenceInputPreviewCard(props: PreviewCardProps) {
+  const {xstyle, ...restProps} = props
+  return <PreviewCard {...restProps} xstyle={[styles.referenceInput, xstyle]} />
+}

@@ -25,7 +25,7 @@ export function WorkspaceMenuItem({workspace, isSelected, scrollbarWidth}: Works
   const state = useWorkspaceLoginStatus(workspace)
   const {setActiveWorkspace} = useActiveWorkspace()
 
-  const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+  const handleClick = (event: MouseEvent<HTMLElement>) => {
     // The Dashboard renders every workspace in its own iframe. Its bridge prevents the default of a
     // click on another workspace's link and opens that workspace's iframe, so don't also switch here.
     if (event.defaultPrevented) return

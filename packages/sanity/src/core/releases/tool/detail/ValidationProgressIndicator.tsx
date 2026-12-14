@@ -1,15 +1,21 @@
+import {semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {CheckmarkCircleIcon} from '@sanity/icons/CheckmarkCircle'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
-import {Card, type CardTone} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useEffect, useMemo, useState} from 'react'
-import {Text, Flex, Icon} from 'ui5'
 
+import {Card, type CardTone, Flex, Icon, Text} from '../../../../kit'
 import {ProgressIcon} from '../../../../ui-components/progressIcon/ProgressIcon'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {releasesLocaleNamespace} from '../../i18n'
 import {getDocumentValidationLoading} from '../../util/getDocumentValidationLoading'
 import {type DocumentInRelease} from './types'
+
+const styles = stylex.create({
+  // The kit's neutral card has the colours of the default one, so the pill keeps v4's grey fill
+  neutral: {backgroundColor: semantic['--sanity-color-ghost-default-hovered-bg']},
+})
 
 export function ValidationProgressIndicator({
   documents,
@@ -80,6 +86,7 @@ export function ValidationProgressIndicator({
       padding={isMinimal ? 0 : 2}
       radius="full"
       tone={tone}
+      xstyle={tone === 'neutral' ? styles.neutral : undefined}
       style={{
         background: cardBackground,
       }}

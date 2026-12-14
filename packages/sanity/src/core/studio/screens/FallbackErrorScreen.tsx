@@ -1,7 +1,6 @@
 /* oxlint-disable i18next/no-literal-string */
-import {Card} from '@sanity/ui'
-import {Heading, Code, Text, Container, VStack, Flex} from 'ui5'
 
+import {Card, Code, Container, Flex, Heading, Text, VStack} from '../../../kit'
 import {ErrorActions} from '../../components/errorActions/ErrorActions'
 import {isDev, isProd} from '../../environment'
 import {isClientRequestError} from '../requestErrors/classify'
@@ -59,13 +58,7 @@ export function FallbackErrorScreen(props: {
                 <Card border radius={2} overflow="auto" padding={4} tone="critical">
                   <VStack gap={4}>
                     {message && (
-                      <Code
-                        size={1}
-                        style={{
-                          fontWeight: 'var(--sui-bold)',
-                        }}
-                        trim
-                      >
+                      <Code size={1} weight="bold" trim>
                         {message}
                       </Code>
                     )}

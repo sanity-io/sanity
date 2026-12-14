@@ -7,6 +7,7 @@ import {page, userEvent} from 'vitest/browser'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {CommandList} from '../../../../core/components/commandList/CommandList'
+import {PortalProvider} from '../../../../kit'
 import {DOCUMENT_GROUP_INSPECTOR_NAME} from '../../../panes/document/constants'
 import {router} from '../../../router'
 import {type RouterPanes} from '../../../types'
@@ -363,5 +364,43 @@ describe('PaneItemVersionsFlyout', () => {
     await expect.poll(() => page.getByRole('menu', {name: 'Versions'}).elements().length).toBe(0)
     expect(onFieldEscape).toHaveBeenCalledTimes(1)
     await expect.element(field).toHaveFocus()
+  })
+
+  it('renders the flyout outside the list it opens from, in the body when there is no portal host', async () => {
+    void render(
+      <TestWrapper schemaTypes={[]}>
+        <DocumentList onNavigate={vi.fn()} />
+      </TestWrapper>,
+    )
+    await page.getByTestId('row-riften').hover()
+    const menu = page.getByRole('menu', {name: 'Versions'})
+    await expect.element(menu).toBeVisible()
+    // The list handles its own arrow keys, so the flyout's DOM must not be inside it
+    const list = page.getByRole('listbox', {name: 'Books'}).element()
+    expect(list.contains(menu.element())).toBe(false)
+    expect(menu.element().closest('[data-testid="host"]')).toBeNull()
+  })
+
+  it('renders the flyout in the portal host when there is one', async () => {
+    function Hosted() {
+      const [host, setHost] = useState<HTMLElement | null>(null)
+      return (
+        <PortalProvider element={host}>
+          <div data-testid="host" ref={setHost} />
+          <DocumentList onNavigate={vi.fn()} />
+        </PortalProvider>
+      )
+    }
+    void render(
+      <TestWrapper schemaTypes={[]}>
+        <Hosted />
+      </TestWrapper>,
+    )
+    await page.getByTestId('row-riften').hover()
+    const menu = page.getByRole('menu', {name: 'Versions'})
+    await expect.element(menu).toBeVisible()
+    const list = page.getByRole('listbox', {name: 'Books'}).element()
+    expect(list.contains(menu.element())).toBe(false)
+    expect(page.getByTestId('host').element().contains(menu.element())).toBe(true)
   })
 })

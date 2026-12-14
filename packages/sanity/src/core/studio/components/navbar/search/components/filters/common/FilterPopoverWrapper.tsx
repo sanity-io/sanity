@@ -1,12 +1,22 @@
-import {Card, useGlobalKeyDown, useLayer} from '@sanity/ui'
-import {clsx} from 'clsx'
+import * as stylex from '@stylexjs/stylex'
 import {isHotkey} from 'is-hotkey-esm'
-import {type ComponentProps, type ReactNode, useCallback, useEffect, useState} from 'react'
+import {type ReactNode, useCallback, useEffect, useState} from 'react'
 import FocusLock from 'react-focus-lock'
-import {Flex} from 'ui5'
 
+import {Card, Flex, useGlobalKeyDown, useLayer} from '../../../../../../../../kit'
 import {POPOVER_INPUT_PADDING, POPOVER_RADIUS, POPOVER_VERTICAL_MARGIN} from '../../../constants'
-import {hiddenOverlay} from './FilterPopoverWrapper.css'
+
+const styles = stylex.create({
+  hiddenOverlay: {
+    background: 'transparent',
+    height: '100%',
+    left: 0,
+    position: 'fixed',
+    top: 0,
+    width: '100%',
+    zIndex: -1,
+  },
+})
 
 interface FilterPopoverWrapperProps {
   anchorElement?: HTMLElement | null
@@ -17,11 +27,6 @@ interface FilterPopoverWrapperProps {
 const isEscape = isHotkey('escape')
 
 const MAX_HEIGHT = 500 // px
-
-function HiddenOverlay(props: ComponentProps<'div'>) {
-  const {className, ...rest} = props
-  return <div {...rest} className={clsx(hiddenOverlay, className)} />
-}
 
 export function FilterPopoverWrapper({
   anchorElement,
@@ -45,7 +50,7 @@ export function FilterPopoverWrapper({
 
   return (
     <>
-      <HiddenOverlay onClick={onClose} />
+      <div aria-hidden="true" onClick={onClose} {...stylex.props(styles.hiddenOverlay)} />
       <FocusLock autoFocus={false} returnFocus>
         <Card
           display="flex"

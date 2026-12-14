@@ -1,14 +1,21 @@
 import {type ReleaseType} from '@sanity/client'
 import {PublishIcon} from '@sanity/icons/Publish'
-import {Card, TabList, useClickOutsideEvent} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {isBefore} from 'date-fns/isBefore'
 import {startOfMinute} from 'date-fns/startOfMinute'
 import {dequal as isEqual} from 'dequal/lite'
 import {useCallback, useMemo, useRef, useState} from 'react'
-import {styled} from 'styled-components'
-import {Spinner, Text, Flex, VStack} from 'ui5'
 
+import {
+  Card,
+  Flex,
+  Spinner,
+  TabList,
+  Text,
+  VStack,
+  useClickOutsideEvent,
+  useToast,
+} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {Popover} from '../../../../ui-components/popover/Popover'
 import {Tab} from '../../../../ui-components/tab/Tab'
@@ -37,23 +44,30 @@ import {ReleaseDateInput} from './ReleaseDateInput'
 // The Schedule value reads as plain text (matching the other property values), but stays clickable
 // to open the picker: a flush, chrome-free button that only underlines on hover — no pill, and its
 // text sits on the same left edge as every other value.
-const ScheduleTrigger = styled.button`
-  appearance: none;
-  background: none;
-  border: 0;
-  margin: 0;
-  padding: 0;
-  display: block;
-  width: 100%;
-  min-width: 0;
-  text-align: left;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  &:hover {
-    text-decoration: underline;
-  }
-`
+const styles = stylex.create({
+  scheduleTrigger: {
+    appearance: 'none',
+    backgroundColor: 'transparent',
+    borderWidth: 0,
+    margin: 0,
+    padding: 0,
+    display: 'block',
+    width: '100%',
+    minWidth: 0,
+    textAlign: 'left',
+    color: 'inherit',
+    fontFamily: 'inherit',
+    fontSize: 'inherit',
+    fontStyle: 'inherit',
+    fontWeight: 'inherit',
+    lineHeight: 'inherit',
+    cursor: 'pointer',
+    textDecoration: {
+      'default': null,
+      ':hover': 'underline',
+    },
+  },
+})
 
 export function ReleaseTypePicker(props: {release: NotArchivedRelease}): React.JSX.Element {
   const {release} = props
@@ -357,13 +371,15 @@ export function ReleaseTypePicker(props: {release: NotArchivedRelease}): React.J
         </Tooltip>
       ) : (
         <Card tone={tone} padding={0} style={{background: 'transparent'}}>
-          <ScheduleTrigger
+          <button
+            type="button"
             ref={buttonRef}
             onClick={handleOnPickerClick}
             data-testid="release-type-picker"
+            {...stylex.props(styles.scheduleTrigger)}
           >
             {valueText}
-          </ScheduleTrigger>
+          </button>
         </Card>
       )}
     </Popover>

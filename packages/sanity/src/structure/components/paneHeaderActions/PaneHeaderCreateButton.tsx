@@ -15,15 +15,14 @@ import {Button} from '../../../ui-components/button/Button'
 import {Menu} from '../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../ui-components/menuItem/MenuItem'
-import {type PopoverProps} from '../../../ui-components/popover/Popover'
 import {structureLocaleNamespace} from '../../i18n'
 import {InsufficientPermissionsMessageTooltip} from './InsufficientPermissionsMessageTooltip'
 
-const POPOVER_PROPS: PopoverProps = {
+const POPOVER_PROPS = {
   constrainSize: true,
   placement: 'bottom',
   portal: true,
-}
+} as const
 
 const getIntentProps = (
   templates: Template[],

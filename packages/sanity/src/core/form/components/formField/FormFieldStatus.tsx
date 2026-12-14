@@ -1,5 +1,5 @@
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode} from 'react'
-import {styled} from 'styled-components'
 
 /** @internal */
 export interface FieldStatusProps {
@@ -8,32 +8,40 @@ export interface FieldStatusProps {
   position?: 'top' | 'bottom'
 }
 
-const Root = styled.div`
-  display: flex;
-  justify-content: flex-end;
-  box-sizing: border-box;
-  min-height: var(--avatar-height);
-  width: 77px;
-  margin-left: var(--small-padding);
-
-  &[data-max-avatars='1'] {
-    max-width: 23px;
-  }
-
-  &[data-position='top'] {
-    align-self: flex-start;
-  }
-
-  &[data-position='bottom'] {
-    align-self: flex-end;
-  }
-`
+const styles = stylex.create({
+  root: {
+    display: 'flex',
+    justifyContent: 'flex-end',
+    boxSizing: 'border-box',
+    minHeight: 'var(--avatar-height)',
+    width: 77,
+    marginLeft: 'var(--small-padding)',
+  },
+  singleAvatar: {
+    maxWidth: 23,
+  },
+  top: {
+    alignSelf: 'flex-start',
+  },
+  bottom: {
+    alignSelf: 'flex-end',
+  },
+})
 
 /** @internal */
 export function FormFieldStatus({children, maxAvatars, position = 'bottom'}: FieldStatusProps) {
   return (
-    <Root data-max-avatars={maxAvatars} data-position={position}>
+    <div
+      data-max-avatars={maxAvatars}
+      data-position={position}
+      {...stylex.props(
+        styles.root,
+        maxAvatars === 1 && styles.singleAvatar,
+        position === 'top' && styles.top,
+        position === 'bottom' && styles.bottom,
+      )}
+    >
       {children}
-    </Root>
+    </div>
   )
 }

@@ -1,8 +1,7 @@
 import {DownloadIcon} from '@sanity/icons/Download'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {type Asset, type AssetFromSource, type AssetSourceComponentProps} from '@sanity/types'
-import {Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import uniqueId from 'lodash-es/uniqueId.js'
 import {
   type KeyboardEvent,
@@ -15,8 +14,8 @@ import {
   type RefAttributes,
 } from 'react'
 import {type Subscription} from 'rxjs'
-import {Text, Flex, VStack, Icon} from 'ui5'
 
+import {Card, useToast, Text, Flex, VStack, Icon} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
 import {useClient} from '../../../../hooks/useClient'
@@ -26,7 +25,17 @@ import {Translate} from '../../../../i18n/Translate'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../../studioClient'
 import {FileListView} from '../file/FileListView'
 import {ImageListView} from '../image/ImageListView'
-import {cardLoadMore} from './SelectAssetsDialog.css'
+
+const styles = stylex.create({
+  cardLoadMore: {
+    borderTopWidth: 1,
+    borderTopStyle: 'solid',
+    borderTopColor: 'var(--card-border-color)',
+    position: 'sticky',
+    bottom: 0,
+    zIndex: 200,
+  },
+})
 
 const PER_PAGE = 200
 const ASSET_TYPE_IMAGE = 'sanity.imageAsset'
@@ -293,7 +302,7 @@ function SelectAssetsComponent(props: AssetSourceComponentProps & RefAttributes<
           />
         )}
         {assets.length > 0 && !isLastPage && (
-          <Card className={cardLoadMore} tone="default" padding={4}>
+          <Card xstyle={styles.cardLoadMore} tone="default" padding={4}>
             <Flex flexDirection="column">
               <Button
                 type="button"

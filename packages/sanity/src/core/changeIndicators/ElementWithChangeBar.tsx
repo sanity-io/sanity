@@ -1,7 +1,7 @@
-import {useLayer} from '@sanity/ui'
 import {type ReactNode, use, useMemo} from 'react'
 import {ReviewChangesContext} from 'sanity/_singletons'
 
+import {useLayer} from '../../kit'
 import {Tooltip} from '../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../i18n/hooks/useTranslation'
 import {

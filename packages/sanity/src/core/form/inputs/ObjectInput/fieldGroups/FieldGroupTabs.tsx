@@ -1,8 +1,8 @@
 import {type FormNodeValidation, type Path} from '@sanity/types'
-import {ElementQuery, Select, TabList} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ChangeEvent, memo, useCallback} from 'react'
-import {styled} from 'styled-components'
 
+import {ElementQuery, Select, TabList} from '../../../../../kit'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {StatusIcon} from '../../../components/formField/ValidationStatusIcon'
 import {type FormFieldGroup} from '../../../store/types/fieldGroup'
@@ -19,22 +19,16 @@ interface FieldGroupTabsProps {
   path: Path
 }
 
-const Root = styled(ElementQuery)`
-  /* Hide on small screens */
-  &[data-eq-max~='0'] [data-ui='TabList'] {
-    display: none;
-  }
-
-  /* Hide on medium to large screens */
-  [data-ui='Select'] {
-    display: none;
-  }
-
-  /* Show on small screens */
-  &[data-eq-max~='0'] [data-ui='Select'] {
-    display: block;
-  }
-`
+const styles = stylex.create({
+  // Hide on small screens
+  tabList: {
+    display: {default: null, [stylex.when.ancestor(':is([data-eq-max~="0"])')]: 'none'},
+  },
+  // Show on small screens
+  select: {
+    display: {default: 'none', [stylex.when.ancestor(':is([data-eq-max~="0"])')]: 'block'},
+  },
+})
 
 /* For medium to large screens, use TabList and Tab from Sanity UI  */
 const GroupTabs = ({
@@ -50,7 +44,7 @@ const GroupTabs = ({
 }) => {
   const {t} = useTranslation()
   return (
-    <TabList gap={2} data-testid="field-group-tabs">
+    <TabList xstyle={styles.tabList} gap={2} data-testid="field-group-tabs">
       {groups.map((group) => {
         const title = group.i18n?.title
           ? t(group.i18n.title.key, {ns: group.i18n.title.ns})
@@ -106,6 +100,7 @@ const GroupSelect = ({
 
   return (
     <Select
+      xstyle={styles.select}
       aria-label={t('inputs.object.field-group-tabs.aria-label')}
       autoFocus={shouldAutoFocus}
       data-testid="field-group-select"
@@ -154,9 +149,9 @@ export const FieldGroupTabs = memo(function FieldGroupTabs({
   const validation = useChildValidation(props.path, true)
 
   return (
-    <Root data-testid="field-group-root">
+    <ElementQuery {...stylex.props(stylex.defaultMarker())} data-testid="field-group-root">
       <GroupTabs {...props} disabled={disabled} onClick={handleClick} validation={validation} />
       <GroupSelect {...props} disabled={disabled} onSelect={handleClick} validation={validation} />
-    </Root>
+    </ElementQuery>
   )
 })

@@ -1,6 +1,6 @@
 import {useCallback, useMemo} from 'react'
-import {VStack} from 'ui5'
 
+import {VStack} from '../../../../../../../../../../kit'
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'
 import {type OperatorDateDirectionValue} from '../../../../../definitions/operators/dateOperators'

@@ -1,7 +1,9 @@
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {fireEvent, render, screen} from '@testing-library/react'
 import {type ComponentProps, type ReactNode} from 'react'
+import {
+  KitRoot,
+  LayerProvider,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {describe, expect, it, vi} from 'vitest'
 
 import {type QueryLintFinding} from '../../util/groqLint'
@@ -19,7 +21,7 @@ vi.mock('sanity/i18n', () => ({
   }),
 }))
 
-// @sanity/ui's ThemeProvider reads the color scheme preference
+// The kit reads media queries, which jsdom does not implement
 vi.stubGlobal(
   'matchMedia',
   vi.fn((query: string) => ({
@@ -33,8 +35,6 @@ vi.stubGlobal(
     dispatchEvent: vi.fn(),
   })),
 )
-
-const theme = buildTheme()
 
 const findings: QueryLintFinding[] = [
   {
@@ -60,11 +60,11 @@ const findings: QueryLintFinding[] = [
 function renderTab(props: Partial<ComponentProps<typeof LintTab>> = {}) {
   const onReveal = vi.fn()
   render(
-    <ThemeProvider theme={theme}>
+    <KitRoot>
       <LayerProvider>
         <LintTab findings={findings} onReveal={onReveal} {...props} />
       </LayerProvider>
-    </ThemeProvider>,
+    </KitRoot>,
   )
   return {onReveal}
 }

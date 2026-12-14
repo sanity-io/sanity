@@ -1,9 +1,9 @@
 import {type PluginPayload} from '@sanity/media-library-types/plugin'
 import {type Asset} from '@sanity/types'
-import {Card, useTheme} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, useCallback, useMemo} from 'react'
-import {Flex, Box} from 'ui5'
 
+import {Card, useTheme, Flex, Box} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useAuthType} from '../hooks/useAuthType'
@@ -13,6 +13,18 @@ import {useSanityMediaLibraryConfig} from '../hooks/useSanityMediaLibraryConfig'
 import {type PluginPostMessage} from '../types'
 import {AppDialog} from './Dialog'
 import {Iframe} from './Iframe'
+
+const styles = stylex.create({
+  frame: {
+    borderTopColor: 'var(--card-border-color)',
+    borderTopStyle: 'solid',
+    borderTopWidth: 1,
+    display: 'flex',
+    height: '100%',
+    overflow: 'hidden',
+    position: 'relative',
+  },
+})
 
 export interface OpenInSourceDialogProps {
   /** Opaque key for Media Library iframe picker state partitioning; usually precomputed in the asset source. */
@@ -38,7 +50,6 @@ export function OpenInSourceDialog(props: OpenInSourceDialogProps): ReactNode {
   } = props
   const theme = useTheme()
   const {t} = useTranslation()
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   const {dark} = theme.sanity.color
   const mediaLibraryConfig = useSanityMediaLibraryConfig()
   const appHost = mediaLibraryConfig.__internal.hosts.app
@@ -87,7 +98,6 @@ export function OpenInSourceDialog(props: OpenInSourceDialogProps): ReactNode {
       id="media-library-plugin-dialog-open-in-source"
       onClose={onClose}
       onClickOutside={onClose}
-      open
       data-testid="media-library-plugin-dialog-open-in-source"
       width={3}
       footer={
@@ -125,16 +135,7 @@ export function OpenInSourceDialog(props: OpenInSourceDialogProps): ReactNode {
         </Card>
       }
     >
-      <Box
-        style={{
-          position: 'absolute',
-          inset: 0,
-          borderTop: '1px solid',
-          borderColor: 'var(--card-border-color)',
-          overflow: 'hidden',
-          display: 'flex',
-        }}
-      >
+      <Box xstyle={styles.frame}>
         <Iframe ref={setIframe} src={iframeUrl} />
       </Box>
     </AppDialog>

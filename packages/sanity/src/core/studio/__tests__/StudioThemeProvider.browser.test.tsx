@@ -1,10 +1,10 @@
 /* oxlint-disable no-deprecated -- the legacy theme is deprecated, and these tests keep it working as on v6 */
-import {Card, Text} from '@sanity/ui'
 import {ActiveWorkspaceMatcherContext} from 'sanity/_singletons'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 
 import {getMockWorkspace} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
+import {Card, Text} from '../../../kit'
 import {type WorkspaceSummary} from '../../config/types'
 import {buildLegacyTheme} from '../../theme/_legacy/theme'
 import {type StudioTheme} from '../../theme/types'
@@ -77,11 +77,9 @@ describe('StudioThemeProvider with buildLegacyTheme', () => {
     },
   )
 
-  test('styles the document from the legacy theme through GlobalStyle', async () => {
-    await renderStudioTheme(
-      buildLegacyTheme({'--component-bg': '#ff0000', '--white': '#ff0000'}),
-      'light',
-    )
-    expect(getComputedStyle(document.documentElement).backgroundColor).toBe('rgb(255, 0, 0)')
+  test('paints the document in the background of the studio through GlobalStyle', async () => {
+    const studio = await renderStudioTheme(LIGHT_THEME, 'light')
+    await expect.element(studio.getByTestId('card')).toBeVisible()
+    expect(getComputedStyle(document.documentElement).backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
   })
 })

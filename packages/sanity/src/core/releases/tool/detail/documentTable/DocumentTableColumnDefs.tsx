@@ -2,15 +2,14 @@ import {type ReleaseState} from '@sanity/client'
 import {CheckmarkCircleIcon} from '@sanity/icons/CheckmarkCircle'
 import {ClockIcon} from '@sanity/icons/Clock'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
-import {Badge, Skeleton} from '@sanity/ui'
 import {toString as pathToString} from '@sanity/util/paths'
+import * as stylex from '@stylexjs/stylex'
 // oxlint-disable-next-line @sanity/i18n/no-i18next-import -- figure out how to have the linter be fine with importing types-only
 import {type TFunction} from 'i18next'
 import {memo, useCallback, useEffect, useRef, useState} from 'react'
 import {IntentLink} from 'sanity/router'
-import {styled} from 'styled-components'
-import {Text, Box, Flex, Icon} from 'ui5'
 
+import {Badge, Box, Flex, Icon, Skeleton, Text} from '../../../../../kit'
 import {ToneIcon} from '../../../../../ui-components/toneIcon/ToneIcon'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {EditedByAvatar} from '../../../../components/documentTable/EditedByCell'
@@ -69,13 +68,15 @@ const MemoReleaseDocumentPreview = memo(
     prev.releaseState === next.releaseState,
 )
 
-// Carries its own overflow CSS because @sanity/ui's `textOverflow` prop is inert here.
-const TruncatedSpan = styled.span`
-  display: block;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-`
+const styles = stylex.create({
+  // Carries its own overflow CSS because the `textOverflow` prop is inert here.
+  truncated: {
+    display: 'block',
+    whiteSpace: 'nowrap',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+  },
+})
 
 /** @internal - exported for unit testing only */
 export function DocumentType({type}: {type: string}) {
@@ -126,7 +127,9 @@ export function DocumentType({type}: {type: string}) {
 
   const textElement = (
     <Text size={1} as="div" trim={true}>
-      <TruncatedSpan ref={measureRef}>{title}</TruncatedSpan>
+      <span ref={measureRef} {...stylex.props(styles.truncated)}>
+        {title}
+      </span>
     </Text>
   )
 

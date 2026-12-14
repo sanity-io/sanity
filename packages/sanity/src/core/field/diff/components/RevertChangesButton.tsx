@@ -1,30 +1,63 @@
+import {semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {RevertIcon} from '@sanity/icons/Revert'
+import * as stylex from '@stylexjs/stylex'
 import {type HTMLProps, type RefAttributes} from 'react'
-import {styled} from 'styled-components'
 
+import {Text} from '../../../../kit'
 import {Button, type ButtonProps} from '../../../../ui-components/button/Button'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
+import {revertChangesButtonMarker} from './RevertChangesButton.stylex'
 
-const Root = styled(Button)`
-  [data-ui='Text'] {
-    font-weight: normal;
-  }
+const MARKER_CLASS_NAME = stylex.props(revertChangesButtonMarker).className
 
-  div[data-ui='Box'] {
-    display: none;
-  }
+const CRITICAL = semantic['--sanity-color-solid-critical-enabled-bg']
 
-  &:not([data-disabled='true']):hover,
-  &:not([data-disabled='true']):focus {
-    --card-fg-color: ${({theme}) => theme.sanity.color.solid.critical.enabled.bg /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-    --card-bg-color: transparent;
-    --card-border-color: transparent;
-
-    div[data-ui='Box'] {
-      display: block;
-    }
-  }
-`
+// While the button is enabled and hovered or focused, it loses its background and border and takes
+// the critical colour. The button's own colours are set per state, so a style that overrides them
+// repeats the resting value as `default`: one for the resting button and one for the selected one.
+const styles = stylex.create({
+  restColors: {
+    '--card-fg-color': {
+      'default': semantic['--sanity-color-bleed-default-enabled-fg'],
+      ':hover': CRITICAL,
+      ':focus': CRITICAL,
+    },
+    '--card-bg-color': {
+      'default': semantic['--sanity-color-bleed-default-enabled-bg'],
+      ':hover': 'transparent',
+      ':focus': 'transparent',
+    },
+    '--card-border-color': {
+      'default': semantic['--sanity-color-bleed-default-enabled-border'],
+      ':hover': 'transparent',
+      ':focus': 'transparent',
+    },
+  },
+  selectedColors: {
+    '--card-fg-color': {
+      'default': semantic['--sanity-color-bleed-default-selected-fg'],
+      ':hover': CRITICAL,
+      ':focus': CRITICAL,
+    },
+    '--card-bg-color': {
+      'default': semantic['--sanity-color-bleed-default-selected-bg'],
+      ':hover': 'transparent',
+      ':focus': 'transparent',
+    },
+    '--card-border-color': {
+      'default': semantic['--sanity-color-bleed-default-selected-border'],
+      ':hover': 'transparent',
+      ':focus': 'transparent',
+    },
+  },
+  label: {
+    display: {
+      default: 'none',
+      [stylex.when.ancestor(':is(:hover, :focus):not(:disabled)', revertChangesButtonMarker)]:
+        'block',
+    },
+  },
+})
 
 /** @internal */
 export function RevertChangesButton(
@@ -33,18 +66,24 @@ export function RevertChangesButton(
       changeCount: number
     } & RefAttributes<HTMLButtonElement>,
 ) {
-  const {ref, selected, changeCount, ...restProps} = props
+  const {ref, selected, changeCount, className, disabled, ...restProps} = props
   const {t} = useTranslation()
 
   return (
-    <Root
+    <Button
       icon={RevertIcon}
       selected={selected}
-      text={t('changes.action.revert-changes-confirm-change', {count: changeCount})}
       mode="bleed"
       ref={ref}
       tooltipProps={null}
+      className={[MARKER_CLASS_NAME, className].filter(Boolean).join(' ')}
+      disabled={disabled}
+      xstyle={!disabled && (selected ? styles.selectedColors : styles.restColors)}
       {...restProps}
-    />
+    >
+      <Text size={1} as="div" xstyle={styles.label}>
+        {t('changes.action.revert-changes-confirm-change', {count: changeCount})}
+      </Text>
+    </Button>
   )
 }

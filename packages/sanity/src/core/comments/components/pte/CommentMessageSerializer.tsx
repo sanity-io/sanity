@@ -1,23 +1,19 @@
 import {PortableText, type PortableTextComponents} from '@portabletext/react'
+import * as stylex from '@stylexjs/stylex'
 import {Fragment, type PropsWithChildren, useMemo} from 'react'
-import {css, styled} from 'styled-components'
-import {VStack} from 'ui5'
 
+import {VStack} from '../../../../kit'
 import {type CommentMessage} from '../../types'
 import {transformChildren} from '../../utils/transform-children'
 import {MentionInlineBlock} from './blocks/MentionInlineBlock'
 import {NormalBlock} from './blocks/NormalBlock'
 
-const PortableTextWrap = styled(VStack)(() => {
-  return css`
-    & > [data-ui='Text']:not(:first-child) {
-      margin-top: 1em; // todo: improve
-    }
-
-    & > [data-ui='Text']:empty {
-      display: none;
-    }
-  `
+const styles = stylex.create({
+  // The blocks are separated by 1em, and an empty block takes up no space.
+  block: {
+    display: {'default': null, ':empty': 'none'},
+    marginTop: {'default': null, ':not(:first-child)': '1em'},
+  },
 })
 
 const EMPTY_ARRAY: [] = []
@@ -25,7 +21,7 @@ const EMPTY_ARRAY: [] = []
 function NormalBlockTransformed(props: PropsWithChildren) {
   const children = useMemo(() => transformChildren(props.children), [props.children])
 
-  return <NormalBlock>{children}</NormalBlock>
+  return <NormalBlock xstyle={styles.block}>{children}</NormalBlock>
 }
 
 const components: PortableTextComponents = {
@@ -83,8 +79,8 @@ export function CommentMessageSerializer(props: CommentMessageSerializerProps): 
   const {blocks} = props
 
   return (
-    <PortableTextWrap>
+    <VStack>
       <PortableText value={blocks || EMPTY_ARRAY} components={components} />
-    </PortableTextWrap>
+    </VStack>
   )
 }

@@ -1,12 +1,23 @@
 import {type FormNodeValidation} from '@sanity/types'
-import {type Placement} from '@sanity/ui'
-import {Text, Box, Flex, VStack, type TextProps, Icon} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
+import {Box, Flex, Text, type TextProps, VStack} from '../../../../kit'
+import {type Placement} from '../../../../kit/interactive/placement'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useListFormat} from '../../../hooks/useListFormat'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
-import {statusIconWrapper, styledStack} from './FormFieldValidationStatus.css'
 import {StatusIcon} from './ValidationStatusIcon'
+
+const styles = stylex.create({
+  statusIconWrapper: {
+    left: 8,
+    position: 'relative',
+    width: 25,
+  },
+  styledStack: {
+    maxWidth: 200,
+  },
+})
 
 /** @internal */
 export interface FormFieldValidationStatusProps {
@@ -42,7 +53,7 @@ export function FormFieldValidationStatus(props: FormFieldValidationStatusProps)
   return (
     <Tooltip
       content={
-        <VStack className={styledStack} gap={3}>
+        <VStack gap={3} xstyle={styles.styledStack}>
           {showSummary && <FormFieldValidationSummary validation={validation} />}
 
           {!showSummary && (
@@ -59,7 +70,7 @@ export function FormFieldValidationStatus(props: FormFieldValidationStatusProps)
       placement={placement}
       fallbackPlacements={['bottom', 'right', 'left']}
     >
-      <div className={statusIconWrapper}>
+      <div {...stylex.props(styles.statusIconWrapper)}>
         <StatusIcon size={fontSize} status={status} style={{margin: '-0.375rem'}} />
       </div>
     </Tooltip>

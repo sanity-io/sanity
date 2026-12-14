@@ -1,7 +1,6 @@
 import {type ArraySchemaType, type FormNodeValidation} from '@sanity/types'
-import {Card, type CardTone} from '@sanity/ui'
-import {Text} from 'ui5'
 
+import {Card, type CardTone, Text} from '../../../../../kit'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 
 /**

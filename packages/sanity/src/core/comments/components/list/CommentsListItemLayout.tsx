@@ -1,12 +1,19 @@
-import {hues} from '@sanity/color'
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {type CurrentUser} from '@sanity/types'
-import {type AvatarSize, Card, TextSkeleton, useClickOutsideEvent} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {IntentLink} from 'sanity/router'
-import {css, styled} from 'styled-components'
-import {Text, Box, Flex, VStack} from 'ui5'
 
+import {
+  type AvatarSize,
+  Card,
+  TextSkeleton,
+  useClickOutsideEvent,
+  Text,
+  Box,
+  Flex,
+  VStack,
+} from '../../../../kit'
 import {useDidUpdate} from '../../../form/hooks/useDidUpdate'
 import {useDateTimeFormat} from '../../../hooks/useDateTimeFormat'
 import {type RelativeTimeOptions, useRelativeTime} from '../../../hooks/useRelativeTime'
@@ -33,6 +40,7 @@ import {CommentMessageSerializer} from '../pte/CommentMessageSerializer'
 import {CommentReactionsBar} from '../reactions/CommentReactionsBar'
 import {CommentsListItemContextMenu} from './CommentsListItemContextMenu'
 import {CommentsListItemReferencedValue} from './CommentsListItemReferencedValue'
+import {threadCardMarker} from './ThreadCard.stylex'
 
 const stopPropagation = (e: React.MouseEvent<HTMLDivElement>) => e.stopPropagation()
 
@@ -51,105 +59,79 @@ function CommentIntentLink({
   )
 }
 
-const ContextMenuBox = styled(Box)``
-
 const SKELETON_INLINE_STYLE: React.CSSProperties = {width: '50%'}
 
 const EMPTY_ARRAY: [] = []
 
-const TimeText = styled(Text)(({theme}) => {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const isDark = theme.sanity.color.dark
-  const fg = hues.gray[isDark ? 200 : 800].hex
-
-  return css`
-    min-width: max-content;
-    --card-fg-color: ${fg};
-    color: var(--card-fg-color);
-  `
+const styles = stylex.create({
+  grayText: {
+    color: `light-dark(${primitives['--sanity-palette-gray-800']}, ${primitives['--sanity-palette-gray-200']})`,
+  },
+  timeText: {
+    minWidth: 'max-content',
+  },
+  size0: {minHeight: primitives['--sanity-size-avatar-0']},
+  size1: {minHeight: primitives['--sanity-size-avatar-1']},
+  size2: {minHeight: primitives['--sanity-size-avatar-2']},
+  size3: {minHeight: primitives['--sanity-size-avatar-3']},
+  innerStack: {
+    transitionDuration: '200ms',
+    transitionProperty: 'opacity',
+    transitionTimingFunction: 'ease',
+  },
+  innerStackMuted: {
+    opacity: 0.5,
+    transitionProperty: 'none',
+  },
+  retryButton: {
+    backgroundColor: {
+      'default': 'transparent',
+      ':hover': 'var(--card-bg-color)',
+    },
+  },
+  rootStack: {
+    position: 'relative',
+  },
+  // Only show the floating layer on hover when hover is supported. Else, the layer is always
+  // visible.
+  contextMenuBox: {
+    opacity: {
+      'default': null,
+      '@media (hover: hover)': {
+        'default': 0,
+        ':focus-within': 1,
+        [stylex.when.ancestor(':hover')]: 1,
+      },
+    },
+    position: {'default': null, '@media (hover: hover)': 'absolute'},
+    right: {'default': null, '@media (hover: hover)': 0},
+    top: {'default': null, '@media (hover: hover)': 0},
+    transform: {
+      'default': null,
+      '@media (hover: hover)': `translate(${primitives['--sanity-space-1']}, calc(${primitives['--sanity-space-1']} * -1))`,
+    },
+  },
+  // Hovering the thread reveals only the parent comment's menu, not the replies' menus.
+  contextMenuBoxRoot: {
+    opacity: {
+      'default': null,
+      '@media (hover: hover)': {
+        'default': 0,
+        ':focus-within': 1,
+        [stylex.when.ancestor(':hover')]: 1,
+        [stylex.when.ancestor(
+          ':is([data-hovered="true"]:not([data-active="true"]))',
+          threadCardMarker,
+        )]: 1,
+      },
+    },
+  },
+  contextMenuBoxOpen: {
+    opacity: 1,
+  },
 })
 
-const HeaderFlex = styled(Flex)<{$size: AvatarSize}>((props) => {
-  const theme = getTheme_v2(props.theme)
-
-  return css`
-    min-height: ${theme.avatar.sizes[props.$size]?.size}px;
-  `
-})
-
-const IntentText = styled(Text)(({theme}) => {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const isDark = theme.sanity.color.dark
-  const fg = hues.gray[isDark ? 200 : 800].hex
-
-  return css`
-    --card-fg-color: ${fg};
-    color: var(--card-fg-color);
-  `
-})
-
-const InnerStack = styled(VStack)`
-  transition: opacity 200ms ease;
-
-  &[data-muted='true'] {
-    transition: unset;
-    opacity: 0.5;
-  }
-`
-
-const ErrorFlex = styled(Flex)<{$size: AvatarSize}>((props) => {
-  const theme = getTheme_v2(props.theme)
-
-  return css`
-    min-height: ${theme.avatar.sizes[props.$size]?.size}px;
-  `
-})
-
-const RetryCardButton = styled(Card)`
-  /* Add not on hover */
-  &:not(:hover) {
-    background-color: transparent;
-  }
-`
-
-const RootStack = styled(VStack)(({theme}) => {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {space} = theme.sanity
-
-  return css`
-    position: relative;
-
-    /* Only show the floating layer on hover when hover is supported.
-    Else, the layer is always visible. */
-    @media (hover: hover) {
-      ${ContextMenuBox} {
-        opacity: 0;
-        position: absolute;
-        right: 0;
-        top: 0;
-        transform: translate(${space[1]}px, -${space[1]}px);
-      }
-
-      ${ContextMenuBox} {
-        &:focus-within {
-          opacity: 1;
-        }
-      }
-
-      &:hover {
-        ${ContextMenuBox} {
-          opacity: 1;
-        }
-      }
-    }
-
-    &[data-menu-open='true'] {
-      ${ContextMenuBox} {
-        opacity: 1;
-      }
-    }
-  `
-})
+const AVATAR_SIZE_STYLES = [styles.size0, styles.size1, styles.size2, styles.size3] as const
 
 interface CommentsListItemLayoutProps {
   avatarSize?: AvatarSize
@@ -345,20 +327,25 @@ export function CommentsListItemLayout(props: CommentsListItemLayoutProps) {
   )
 
   return (
-    <RootStack
+    <VStack
       data-menu-open={menuOpen ? 'true' : 'false'}
       data-testid="comments-list-item-layout"
       onKeyDown={handleRootKeyDown}
       ref={rootElementRef}
       gap={4}
+      xstyle={[stylex.defaultMarker(), styles.rootStack]}
     >
-      <InnerStack gap={1} data-muted={displayError}>
-        <HeaderFlex
+      <VStack
+        gap={1}
+        data-muted={displayError}
+        xstyle={[styles.innerStack, displayError && styles.innerStackMuted]}
+      >
+        <Flex
           alignItems="center"
           gap={FLEX_GAP}
           flexBasis="0%"
           flexGrow={1}
-          $size={avatarSize}
+          xstyle={AVATAR_SIZE_STYLES[avatarSize]}
         >
           {withAvatar && <CommentsAvatar user={user} size={avatarSize} />}
 
@@ -376,24 +363,31 @@ export function CommentsListItemLayout(props: CommentsListItemLayoutProps) {
 
                 {!displayError && (
                   <Flex alignItems="center" gap={1}>
-                    <TimeText muted size={0} forwardedAs="div" trim={true}>
+                    <Text
+                      muted
+                      size={0}
+                      as="div"
+                      trim={true}
+                      xstyle={[styles.grayText, styles.timeText]}
+                    >
                       <time dateTime={createdDate.toISOString()} title={formattedCreatedAt}>
                         {createdTimeAgo}
                       </time>
-                    </TimeText>
+                    </Text>
 
                     {formattedLastEditAt && editedDate && (
-                      <TimeText
+                      <Text
                         muted
                         size={0}
                         title={formattedLastEditAt}
-                        forwardedAs="div"
+                        as="div"
                         trim={true}
+                        xstyle={[styles.grayText, styles.timeText]}
                       >
                         <time dateTime={editedDate.toISOString()} title={formattedLastEditAt}>
                           ({t('list-item.layout-edited')})
                         </time>
-                      </TimeText>
+                      </Text>
                     )}
                   </Flex>
                 )}
@@ -402,7 +396,7 @@ export function CommentsListItemLayout(props: CommentsListItemLayoutProps) {
 
             {intent && (
               <Box flexBasis="0%" flexGrow={1}>
-                <IntentText muted size={0} truncate={1} forwardedAs="div" trim={true}>
+                <Text muted size={0} truncate={1} as="div" trim={true} xstyle={styles.grayText}>
                   <Translate
                     t={t}
                     i18nKey="list-item.layout-context"
@@ -410,13 +404,21 @@ export function CommentsListItemLayout(props: CommentsListItemLayoutProps) {
                     components={{IntentLink: CommentIntentLink}}
                     componentProps={{intent}}
                   />
-                </IntentText>
+                </Text>
               </Box>
             )}
           </Flex>
 
           {!isEditing && !displayError && (
-            <ContextMenuBox data-root-menu={isParent ? 'true' : 'false'} onClick={stopPropagation}>
+            <Box
+              data-root-menu={isParent ? 'true' : 'false'}
+              onClick={stopPropagation}
+              xstyle={[
+                styles.contextMenuBox,
+                isParent && styles.contextMenuBoxRoot,
+                menuOpen && styles.contextMenuBoxOpen,
+              ]}
+            >
               <CommentsListItemContextMenu
                 canDelete={canDelete}
                 canEdit={canEdit}
@@ -432,13 +434,13 @@ export function CommentsListItemLayout(props: CommentsListItemLayoutProps) {
                 readOnly={readOnly}
                 status={comment.status}
               />
-            </ContextMenuBox>
+            </Box>
           )}
-        </HeaderFlex>
+        </Flex>
 
         {isTextSelectionComment(comment) && Boolean(comment?.contentSnapshot) && (
           <Flex gap={FLEX_GAP} marginBottom={3}>
-            {withAvatar && <SpacerAvatar $size={avatarSize} />}
+            {withAvatar && <SpacerAvatar size={avatarSize} />}
 
             <CommentsListItemReferencedValue
               hasReferencedValue={hasReferencedValue}
@@ -449,7 +451,7 @@ export function CommentsListItemLayout(props: CommentsListItemLayoutProps) {
 
         {isEditing && (
           <Flex alignItems="flex-start" gap={2}>
-            {withAvatar && <SpacerAvatar $size={avatarSize} />}
+            {withAvatar && <SpacerAvatar size={avatarSize} />}
 
             <Flex flexBasis="0%" flexGrow={1} flexDirection="column">
               <CommentInput
@@ -472,7 +474,7 @@ export function CommentsListItemLayout(props: CommentsListItemLayoutProps) {
 
         {!isEditing && (
           <Flex gap={FLEX_GAP}>
-            {withAvatar && <SpacerAvatar $size={avatarSize} />}
+            {withAvatar && <SpacerAvatar size={avatarSize} />}
 
             <CommentMessageSerializer blocks={message} />
           </Flex>
@@ -480,7 +482,7 @@ export function CommentsListItemLayout(props: CommentsListItemLayoutProps) {
 
         {hasReactions && (
           <Flex gap={FLEX_GAP} marginTop={2}>
-            {withAvatar && <SpacerAvatar $size={avatarSize} />}
+            {withAvatar && <SpacerAvatar size={avatarSize} />}
 
             <Box onClick={stopPropagation}>
               <CommentReactionsBar
@@ -493,11 +495,11 @@ export function CommentsListItemLayout(props: CommentsListItemLayoutProps) {
             </Box>
           </Flex>
         )}
-      </InnerStack>
+      </VStack>
 
       {displayError && (
-        <ErrorFlex gap={FLEX_GAP} $size={avatarSize}>
-          {withAvatar && <SpacerAvatar $size={avatarSize} />}
+        <Flex gap={FLEX_GAP} xstyle={AVATAR_SIZE_STYLES[avatarSize]}>
+          {withAvatar && <SpacerAvatar size={avatarSize} />}
 
           <Flex alignItems="center" gap={1} flexBasis="0%" flexGrow={1}>
             <Text muted size={1} as="div" trim={true}>
@@ -506,23 +508,24 @@ export function CommentsListItemLayout(props: CommentsListItemLayoutProps) {
             </Text>
 
             <Flex hidden={isRetrying}>
-              <RetryCardButton
+              <Card
                 __unstable_focusRing
+                as="button"
                 display="flex"
-                forwardedAs="button"
                 onClick={handleCreateRetry}
                 padding={1}
                 radius={2}
                 tone="primary"
+                xstyle={styles.retryButton}
               >
                 <Text size={1} muted as="div" trim={true}>
                   {t('list-item.layout-retry')}
                 </Text>
-              </RetryCardButton>
+              </Card>
             </Flex>
           </Flex>
-        </ErrorFlex>
+        </Flex>
       )}
-    </RootStack>
+    </VStack>
   )
 }

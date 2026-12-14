@@ -1,6 +1,6 @@
 import {lazy, Suspense} from 'react'
-import {VStack} from 'ui5'
 
+import {VStack} from '../../../../../kit'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
 import {type FIXME} from '../../../../FIXME'

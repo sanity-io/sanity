@@ -6,7 +6,6 @@ import {describe, expect, it, vi} from 'vitest'
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {type PathSyncState} from '../../types/pathSyncChannel'
 import {DiffViewPane} from '../DiffViewPane'
-import {readOnlyPane} from '../DiffViewPane.css'
 
 const portalBoundaryCapture = vi.hoisted(() => ({current: null as HTMLElement | null}))
 
@@ -66,20 +65,14 @@ describe('DiffViewPane with Variants off', () => {
       {wrapper},
     )
     const pane = screen.getByTestId('diffView-document-panel-portal').parentElement
-    return pane?.className.split(' ') ?? []
+    return pane?.hasAttribute('data-read-only-pane') ?? false
   }
 
   it("keeps main's pane, without the read-only styling", async () => {
-    const classes = await renderPane(false)
-    for (const className of readOnlyPane.split(' ')) {
-      expect(classes).not.toContain(className)
-    }
+    expect(await renderPane(false)).toBe(false)
   })
 
   it('styles the pane read-only with Variants on', async () => {
-    const classes = await renderPane(true)
-    for (const className of readOnlyPane.split(' ')) {
-      expect(classes).toContain(className)
-    }
+    expect(await renderPane(true)).toBe(true)
   })
 })

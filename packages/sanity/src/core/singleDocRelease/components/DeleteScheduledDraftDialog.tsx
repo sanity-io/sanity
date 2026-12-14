@@ -1,12 +1,10 @@
 import {type ReleaseDocument, type SanityDocument} from '@sanity/client'
 import {type PreviewValue} from '@sanity/types'
-import {Checkbox} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {dequal} from 'dequal/lite'
 import omit from 'lodash-es/omit.js'
 import {type ChangeEvent, type ReactNode, useCallback, useMemo, useState} from 'react'
-import {Text, Box, Flex} from 'ui5'
 
+import {Box, Checkbox, Flex, Text, useToast} from '../../../kit'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {LoadingBlock} from '../../components/loadingBlock/LoadingBlock'
 import {useSchema} from '../../hooks/useSchema'

@@ -1,8 +1,7 @@
 import {type CurrentUser} from '@sanity/types'
-import {clsx} from 'clsx'
-import {type ComponentPropsWithRef} from 'react'
-import {type TextProps, Text, Box, Flex} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
+import {type TextProps, Text, Box, Flex} from '../../../../kit'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useListFormat} from '../../../hooks/useListFormat'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -11,19 +10,32 @@ import {useUser} from '../../../store/user/hooks'
 import {COMMENT_REACTION_EMOJIS} from '../../constants'
 import {commentsLocaleNamespace} from '../../i18n'
 import {type CommentReactionShortNames} from '../../types'
-import {contentStack, inlineText, textBox, textGroup} from './CommentReactionsUsersTooltip.css'
-import {EmojiText} from './EmojiText.styled'
+import {EmojiText} from './EmojiText'
+
+const styles = stylex.create({
+  contentStack: {
+    maxWidth: 180,
+  },
+  textGroup: {
+    display: 'inline-block',
+  },
+  inlineText: {
+    // `!important` is carried over from the original rule.
+    display: 'inline-block !important',
+    whiteSpace: 'break-spaces',
+  },
+  textBox: {
+    lineHeight: 1,
+    textAlign: 'center',
+  },
+})
 
 const TEXT_SIZE: TextProps['size'] = 1
 
-type InlineTextProps = TextProps<'div'> & Omit<ComponentPropsWithRef<'div'>, keyof TextProps<'div'>>
+function InlineText(props: TextProps) {
+  const {xstyle, ...rest} = props
 
-function InlineText(props: InlineTextProps) {
-  const {className, ...rest} = props
-
-  return (
-    <Text {...rest} size={TEXT_SIZE} className={clsx(inlineText, className)} as="div" trim={true} />
-  )
+  return <Text size={TEXT_SIZE} {...rest} xstyle={[styles.inlineText, xstyle]} />
 }
 
 const LEADING_NON_WHITESPACE_RE = /^\S+/
@@ -106,7 +118,7 @@ function FormattedUserList({
 
       elements.push(
         // Key (value) is user ID, thus unique
-        <div className={textGroup} key={item.value}>
+        <div {...stylex.props(styles.textGroup)} key={item.value}>
           <InlineText weight="medium">
             <UserDisplayName currentUserId={currentUserId} isFirst={i === 0} userId={item.value} />
           </InlineText>
@@ -162,12 +174,14 @@ function CommentReactionsUsersTooltipContent(
   const {t} = useTranslation(commentsLocaleNamespace)
 
   return (
-    <Flex className={contentStack} padding={1} flexDirection="column">
+    <Flex padding={1} flexDirection="column" xstyle={styles.contentStack}>
       <Flex justifyContent="center" paddingBottom={2} paddingTop={1}>
-        <EmojiText size={4}>{COMMENT_REACTION_EMOJIS[reactionName]}</EmojiText>
+        <EmojiText size={4} as="div" trim={true}>
+          {COMMENT_REACTION_EMOJIS[reactionName]}
+        </EmojiText>
       </Flex>
 
-      <Box className={textBox}>
+      <Box xstyle={styles.textBox}>
         <Translate
           t={t}
           i18nKey="reactions.users-reacted-with-reaction"

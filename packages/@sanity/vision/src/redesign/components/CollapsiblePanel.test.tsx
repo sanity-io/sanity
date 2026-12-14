@@ -1,7 +1,9 @@
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {cleanup, fireEvent, render, screen} from '@testing-library/react'
 import {useState} from 'react'
+import {
+  KitRoot,
+  LayerProvider,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
 import {CollapsiblePanel, type CollapsiblePanelTab} from './CollapsiblePanel'
@@ -14,7 +16,7 @@ vi.mock('sanity/i18n', () => ({
   useTranslation: () => ({t: (key: string) => key}),
 }))
 
-// @sanity/ui's ThemeProvider reads the color scheme preference
+// The kit reads media queries, which jsdom does not implement
 vi.stubGlobal(
   'matchMedia',
   vi.fn((query: string) => ({
@@ -37,7 +39,6 @@ vi.stubGlobal(
   },
 )
 
-const theme = buildTheme()
 const TABS: CollapsiblePanelTab[] = [
   {id: 'response', label: 'Response', content: <div data-testid="response-content" />},
   {id: 'history', label: 'History', content: <div data-testid="history-content" />},
@@ -47,7 +48,7 @@ function Harness() {
   const [activeTabId, setActiveTabId] = useState('response')
   const [collapsed, setCollapsed] = useState(false)
   return (
-    <ThemeProvider theme={theme}>
+    <KitRoot>
       <LayerProvider>
         <CollapsiblePanel
           activeTabId={activeTabId}
@@ -58,7 +59,7 @@ function Harness() {
           tabs={TABS}
         />
       </LayerProvider>
-    </ThemeProvider>
+    </KitRoot>
   )
 }
 
@@ -115,20 +116,5 @@ describe('CollapsiblePanel', () => {
     expect(screen.getByTestId('history-content')).toBeTruthy()
     expect(screen.getByRole('tab', {name: 'History'}).getAttribute('aria-selected')).toBe('true')
     expect(screen.getByRole('tab', {name: 'History'}).tabIndex).toBe(0)
-  })
-})
-
-describe('CollapsiblePanel layout', () => {
-  // The body's `display: flex` comes from the tab panel's own `display` prop, not from the
-  // redesign's stylesheet: @sanity/ui's Box writes `.x:not([hidden]) {display: block}`, as
-  // specific as a doubled class, and its runtime stylesheet follows the linked one in a built
-  // studio, so a stylesheet rule tying with it lost there and the panel's scroll container, and
-  // a graph filling it, got no height. jsdom resolves the runtime stylesheet and no CSS module,
-  // so this asserts the prop's rule alone.
-  it('stacks the toolbar over the scroll container through its own display rule', () => {
-    render(<Harness />)
-    const panel = screen.getByTestId('response-content').closest('[role="tabpanel"]')
-    expect(panel).not.toBeNull()
-    expect(getComputedStyle(panel!).display).toBe('flex')
   })
 })

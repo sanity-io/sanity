@@ -1,29 +1,96 @@
-/* oxlint-disable no-restricted-imports */
-import {Badge} from '@sanity/ui'
-import {MenuItem as UIMenuItem, type MenuItemProps as UIMenuItemProps} from '@sanity/ui/menu'
-import {type ElementType, type ReactNode, useMemo} from 'react'
-import {Text, Flex, Box, Icon, type IconProps} from 'ui5'
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
+import {type ComponentProps, type ElementType, type ReactNode, useMemo} from 'react'
 
 import {Hotkeys} from '../../core/components/Hotkeys'
+import {
+  Badge,
+  Box,
+  Flex,
+  Icon,
+  type IconProps,
+  MenuItem as KitMenuItem,
+  type MenuItemProps as KitMenuItemProps,
+  Text,
+} from '../../kit'
+import {type MenuItemOwnProps as KitMenuItemOwnProps} from '../../kit/menu/MenuItem'
 import {Tooltip, type TooltipProps} from '../tooltip/Tooltip'
-import {previewWrapper, subtitleText} from './MenuItem.css'
+
+const styles = stylex.create({
+  // Using px value here to make title/subtitles align with icon
+  subtitleText: {
+    marginTop: 2,
+  },
+
+  previewWrapper: {
+    height: 25,
+    width: 25,
+    overflow: 'hidden',
+  },
+
+  content: {
+    minWidth: 0,
+    flexGrow: 1,
+  },
+
+  icon: {
+    marginInline: '-0.375rem',
+    marginBlock: '-0.5rem',
+    color: 'var(--item-icon-color, currentcolor)',
+  },
+
+  iconRight: {
+    margin: '-0.375rem',
+    color: 'var(--item-icon-color, currentcolor)',
+  },
+
+  hotkeys: {
+    marginTop: -4,
+    marginBottom: -4,
+  },
+
+  badge: {
+    marginTop: -4,
+    marginBottom: -4,
+  },
+
+  // The item sets its text colour for its tone and state, and `--item-muted-fg-color` for the
+  // muted text on it
+  title: {
+    color: 'inherit',
+  },
+
+  subtitle: {
+    color: 'var(--item-muted-fg-color)',
+  },
+
+  withPreview: {
+    paddingBlock: primitives['--sanity-space-1'],
+    paddingLeft: primitives['--sanity-space-1'],
+    paddingRight: primitives['--sanity-space-3'],
+  },
+
+  disabledPreview: {
+    opacity: 0.25,
+  },
+})
 
 const FONT_SIZE = 1
 const SUBTITLE_FONT_SIZE = 0
 
 /** @internal */
-export type MenuItemProps<E extends ElementType = 'button'> = Omit<
-  UIMenuItemProps<E>,
-  'children' | 'icon' | 'iconRight' | 'text'
-> & {
+export type MenuItemProps<E extends ElementType = 'button'> = MenuItemOwnProps &
+  Omit<ComponentProps<E>, keyof MenuItemOwnProps | 'as'> & {as?: E}
+
+type MenuItemOwnProps = Omit<KitMenuItemOwnProps, 'icon' | 'iconRight' | 'text'> & {
   badgeText?: string
   /**
-   * Usage of `children` is not supported, import `MenuItem` from `@sanity/ui` instead.
+   * Usage of `children` is not supported, import `MenuItem` from the kit instead.
    */
   children?: undefined
   disabled?: boolean
-  icon?: UIMenuItemProps['icon']
-  iconRight?: UIMenuItemProps['iconRight']
+  icon?: KitMenuItemOwnProps['icon']
+  iconRight?: KitMenuItemOwnProps['iconRight']
   /**
    * Previews should be 25x25.
    */
@@ -47,7 +114,7 @@ export type MenuItemProps<E extends ElementType = 'button'> = Omit<
 }
 
 /**
- * Customized Sanity UI <MenuItem> that restricts usage of `children` to encourage simple,
+ * Customized Studio kit <MenuItem> that restricts usage of `children` to encourage simple,
  * single line menu items.
  *
  * The workspace menu button needed a subtitle - hence, the StudioUI MenuIten now takes a subtitle prop.
@@ -71,15 +138,15 @@ export function MenuItem<E extends ElementType = 'button'>({
   tooltipProps,
   __unstable_subtitle,
   __unstable_space,
+  xstyle,
   ...rest
 }: MenuItemProps<E>) {
   const menuItemContent = useMemo(() => {
     return (
-      <Flex alignItems="center" gap={2}>
+      <Flex alignItems="center" gap={2} xstyle={styles.content}>
         {preview && (
           <Box
-            className={previewWrapper}
-            style={{opacity: disabled ? 0.25 : undefined}}
+            xstyle={[styles.previewWrapper, disabled && styles.disabledPreview]}
             paddingRight={__unstable_space ? 1 : 0}
           >
             <Flex alignItems="center" height="100%" justifyContent="center">
@@ -89,15 +156,7 @@ export function MenuItem<E extends ElementType = 'button'>({
         )}
         {IconComponent && (
           <Box paddingRight={1}>
-            <Icon
-              size={FONT_SIZE}
-              icon={IconComponent as IconProps['icon']}
-              style={{
-                marginInline: '-0.375rem',
-                marginBlock: '-0.5rem',
-                color: 'var(--card-icon-color)',
-              }}
-            />
+            <Icon size={FONT_SIZE} icon={IconComponent as IconProps['icon']} xstyle={styles.icon} />
           </Box>
         )}
         {text && (
@@ -113,20 +172,19 @@ export function MenuItem<E extends ElementType = 'button'>({
               weight="medium"
               as="div"
               trim={true}
-              style={{color: 'var(--card-fg-color)'}}
+              xstyle={styles.title}
             >
               {text}
             </Text>
             {__unstable_subtitle && (
               <Text
-                className={subtitleText}
+                xstyle={[styles.subtitleText, styles.subtitle]}
                 size={SUBTITLE_FONT_SIZE}
                 truncate={1}
                 weight="medium"
                 muted
                 as="div"
                 trim={true}
-                style={{color: 'var(--card-muted-fg-color)'}}
               >
                 {__unstable_subtitle}
               </Text>
@@ -135,10 +193,10 @@ export function MenuItem<E extends ElementType = 'button'>({
         )}
         {(badgeText || hotkeys || IconRightComponent) && (
           <Flex alignItems="center" gap={3} marginLeft={3}>
-            {hotkeys && <Hotkeys keys={hotkeys} style={{marginTop: -4, marginBottom: -4}} />}
+            {hotkeys && <Hotkeys keys={hotkeys} {...stylex.props(styles.hotkeys)} />}
 
             {badgeText && (
-              <Badge fontSize={0} style={{marginTop: -4, marginBottom: -4}}>
+              <Badge fontSize={0} xstyle={styles.badge}>
                 {badgeText}
               </Badge>
             )}
@@ -147,7 +205,7 @@ export function MenuItem<E extends ElementType = 'button'>({
               <Icon
                 size={FONT_SIZE}
                 icon={IconRightComponent as IconProps['icon']}
-                style={{margin: '-0.375rem', color: 'var(--card-icon-color)'}}
+                xstyle={styles.iconRight}
               />
             )}
           </Flex>
@@ -167,24 +225,22 @@ export function MenuItem<E extends ElementType = 'button'>({
   ])
 
   const children = (
-    <UIMenuItem
+    <KitMenuItem
       disabled={disabled}
-      paddingLeft={preview ? 1 : 3}
-      paddingRight={3}
-      paddingY={preview ? 1 : 3}
+      padding={3}
       ref={ref}
-      // UIMenuItem is not invoked with E, so forwarded `as` props need a wide cast.
-      {...(rest as UIMenuItemProps)}
+      xstyle={[preview ? styles.withPreview : undefined, xstyle]}
+      {...(rest as KitMenuItemProps)}
     >
       {typeof childrenProp === 'undefined' && typeof renderMenuItem === 'function'
         ? renderMenuItem(menuItemContent)
         : menuItemContent}
-    </UIMenuItem>
+    </KitMenuItem>
   )
 
   if (tooltipProps) {
     return (
-      <Tooltip content={tooltipProps?.content} portal {...tooltipProps}>
+      <Tooltip content={tooltipProps?.content} {...tooltipProps}>
         {/* This div is needed to make the tooltip work in disabled menu items */}
         <div>{children}</div>
       </Tooltip>

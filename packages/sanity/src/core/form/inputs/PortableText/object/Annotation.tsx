@@ -327,7 +327,7 @@ export const DefaultAnnotationComponent = (props: BlockAnnotationProps): React.J
 
   return (
     <Root
-      $toneKey={toneKey}
+      toneKey={toneKey}
       aria-label={t('inputs.portable-text.annotation-aria-label')}
       data-link={isLink ? '' : undefined}
       data-error={hasError ? '' : undefined}

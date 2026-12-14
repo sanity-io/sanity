@@ -1,6 +1,7 @@
 import {ArrowDownIcon} from '@sanity/icons/ArrowDown'
 import {ArrowRightIcon} from '@sanity/icons/ArrowRight'
-import {Box, Icon, type TextAlign} from 'ui5'
+
+import {Box, Icon, type TextAlign} from '../../../../kit'
 
 /** @internal */
 export type FromToArrowDirection = 'down' | 'right'

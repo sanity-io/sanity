@@ -1,17 +1,13 @@
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen, waitFor} from '@testing-library/react'
 import {type ReactNode} from 'react'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
+import {KitRoot} from '../../../kit'
 import {type StudioReadyMeasured as StudioReadyMeasuredType} from '../__telemetry__/bootstrap.telemetry'
 import {type StudioLayoutComponent as StudioLayoutComponentType} from '../StudioLayoutComponent'
 
-// StudioLayout renders `@sanity/ui` components that require a `ThemeProvider`
-// via context. Wrap every render in a minimal studio theme.
-const wrapper = ({children}: {children: ReactNode}) => (
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  <ThemeProvider theme={studioTheme}>{children}</ThemeProvider>
-)
+// StudioLayout renders kit components that read the theme from the `KitRoot` context.
+const wrapper = ({children}: {children: ReactNode}) => <KitRoot scheme="light">{children}</KitRoot>
 
 vi.mock('@sanity/telemetry/react', () => ({
   useTelemetry: vi.fn(),
@@ -43,7 +39,8 @@ vi.mock('sanity/router', () => ({
   useRouterState: vi.fn(),
 }))
 
-vi.mock('sanity/_singletons', () => ({
+vi.mock('sanity/_singletons', async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
   MountedToolsContext: {
     Provider: ({children}: {children: React.ReactNode}) => <>{children}</>,
   },

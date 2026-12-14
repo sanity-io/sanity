@@ -1,3 +1,4 @@
+import * as stylex from '@stylexjs/stylex'
 import {addDays} from 'date-fns/addDays'
 import {addMonths} from 'date-fns/addMonths'
 import {isAfter} from 'date-fns/isAfter'
@@ -13,12 +14,20 @@ import {
   useState,
 } from 'react'
 import {CalendarContext} from 'sanity/_singletons'
-import {Flex, Box} from 'ui5'
 
+import {Box, Flex} from '../../../../../../../../../../../../kit'
 import {useCurrentLocale} from '../../../../../../../../../../../i18n/hooks/useLocale'
 import {CalendarHeader} from './CalendarHeader'
 import {CalendarMonth} from './CalendarMonth'
 import {ARROW_KEYS} from './constants'
+
+const styles = stylex.create({
+  preserveFocus: {
+    outlineStyle: 'none',
+    overflow: 'hidden',
+    position: 'absolute',
+  },
+})
 
 type CalendarProps = Omit<ComponentProps<'div'>, 'onSelect'> & {
   date?: Date
@@ -36,11 +45,7 @@ type CalendarProps = Omit<ComponentProps<'div'>, 'onSelect'> & {
 // focus gets lost on render, so this provides us with a stable element to help us preserve focus on a child element of
 // the calendar grid between re-renders
 const PRESERVE_FOCUS_ELEMENT = (
-  <span
-    data-preserve-focus
-    style={{overflow: 'hidden', position: 'absolute', outline: 'none'}}
-    tabIndex={-1}
-  />
+  <span data-preserve-focus tabIndex={-1} {...stylex.props(styles.preserveFocus)} />
 )
 
 export function Calendar(props: CalendarProps) {

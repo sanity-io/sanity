@@ -1,7 +1,3 @@
-import {
-  type ButtonTone,
-  type DialogProps, // oxlint-disable-line no-restricted-imports
-} from '@sanity/ui'
 import {type ComponentType, type ReactNode} from 'react'
 
 import {type EditStateFor} from '../../store/document/document-pair/editState'
@@ -143,7 +139,7 @@ export interface DuplicateDocumentActionComponent
  * @beta */
 export interface DocumentActionConfirmDialogProps {
   type: 'confirm'
-  tone?: ButtonTone
+  tone?: 'default' | 'neutral' | 'primary' | 'suggest' | 'positive' | 'caution' | 'critical'
   message: ReactNode
   onConfirm: () => void
   onCancel: () => void
@@ -164,7 +160,7 @@ export interface DocumentActionModalDialogProps {
    * @hidden
    * @beta
    */
-  footer?: DialogProps['footer']
+  footer?: ReactNode
   /**
    *
    * @hidden

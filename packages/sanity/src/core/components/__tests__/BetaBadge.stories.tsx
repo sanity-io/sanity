@@ -1,7 +1,6 @@
-import {Card, Flex, Inline, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text} from 'ui5'
 
+import {Card, Flex, Inline, Stack, Text} from '../../../kit'
 import {BetaBadge} from '../BetaBadge'
 
 const LABELS = ['Beta', 'Alpha', 'New', 'Experimental']

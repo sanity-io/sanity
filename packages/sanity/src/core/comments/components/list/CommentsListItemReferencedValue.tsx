@@ -1,15 +1,13 @@
 import {toPlainText} from '@portabletext/react'
-import {hues} from '@sanity/color'
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {LinkRemovedIcon} from '@sanity/icons/LinkRemoved'
 import {isPortableTextTextBlock} from '@sanity/types'
-import {type Theme} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
-import {css, styled} from 'styled-components'
-import {Text, Box, Flex, Icon} from 'ui5'
 
+import {Text, Box, Flex, Icon} from '../../../../kit'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
-import {COMMENTS_HIGHLIGHT_HUE_KEY} from '../../constants'
 import {commentsLocaleNamespace} from '../../i18n'
 import {type CommentDocument} from '../../types'
 
@@ -18,28 +16,19 @@ function truncate(str: string, length = 250) {
   return `${str.slice(0, length)}...`
 }
 
-interface BlockQuoteStackProps {
-  $hasReferencedValue: boolean
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  theme: Theme
-}
-
-const InlineBox = styled(Box).attrs({marginLeft: 1, marginRight: 2})`
-  &:not([data-hidden]) {
-    display: inline;
-  }
-`
-
-const BlockQuoteStack = styled(Flex)<BlockQuoteStackProps>(({theme, $hasReferencedValue}) => {
-  const isDark = theme.sanity.v2?.color._dark
-
-  const hue = $hasReferencedValue ? COMMENTS_HIGHLIGHT_HUE_KEY : 'gray'
-  const borderColor = isDark ? hues[hue][700].hex : hues[hue][300].hex
-
-  return css`
-    border-left: 2px solid ${borderColor};
-    word-break: break-word;
-  `
+const styles = stylex.create({
+  inlineBox: {
+    display: 'inline',
+  },
+  blockQuote: {
+    borderLeftColor: `light-dark(${primitives['--sanity-palette-gray-300']}, ${primitives['--sanity-palette-gray-700']})`,
+    borderLeftStyle: 'solid',
+    borderLeftWidth: 2,
+    wordBreak: 'break-word',
+  },
+  blockQuoteReferenced: {
+    borderLeftColor: `light-dark(${primitives['--sanity-palette-yellow-300']}, ${primitives['--sanity-palette-yellow-700']})`,
+  },
 })
 
 interface CommentsListItemReferencedValueProps {
@@ -67,33 +56,33 @@ export function CommentsListItemReferencedValue(props: CommentsListItemReference
   if (!resolvedValue) return null
 
   return (
-    <BlockQuoteStack
-      $hasReferencedValue={Boolean(hasReferencedValue)}
+    <Flex
+      as="blockquote"
       data-testid="comments-list-item-referenced-value"
       flexBasis="0%"
       flexGrow={1}
       flexDirection="column"
-      forwardedAs="blockquote"
       padding={1}
       paddingLeft={2}
+      xstyle={[styles.blockQuote, hasReferencedValue && styles.blockQuoteReferenced]}
     >
       <Flex alignItems="flex-start">
         <Text size={1} muted as="div" trim={true}>
           {!hasReferencedValue && (
             <Tooltip content={tooltipText}>
-              <InlineBox>
+              <Box marginLeft={1} marginRight={2} xstyle={styles.inlineBox}>
                 <Icon
                   size={1}
                   icon={LinkRemovedIcon}
                   style={{margin: '-0.375rem', display: 'inline'}}
                 />
-              </InlineBox>
+              </Box>
             </Tooltip>
           )}
 
           {resolvedValue}
         </Text>
       </Flex>
-    </BlockQuoteStack>
+    </Flex>
   )
 }

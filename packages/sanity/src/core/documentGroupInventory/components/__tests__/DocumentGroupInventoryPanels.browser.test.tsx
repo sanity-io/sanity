@@ -1,12 +1,11 @@
 import {configure, takeSnapshot} from '@chromatic-com/vitest'
+import {semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {type ReleaseDocument} from '@sanity/client'
 import {defineField, defineType} from '@sanity/types'
-import {Card, PortalProvider} from '@sanity/ui'
 import {useSelector} from '@xstate/react'
 import {type ComponentType, useMemo, useRef, useState} from 'react'
 import {BehaviorSubject} from 'rxjs'
 import {PerspectiveContext} from 'sanity/_singletons'
-import {Text} from 'ui5'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
@@ -22,6 +21,7 @@ import {
 
 import {isShown, testHelpers} from '../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {Card, PortalProvider, Text} from '../../../../kit'
 import {
   STATUS_MARKS,
   type StatusMarkName,
@@ -444,7 +444,7 @@ describe('CreateVariant', () => {
     await userEvent.click($variantMenu.getByRole('menuitemradio', {name: 'Summer sale'}))
     await expect.element($variantTrigger).toHaveTextContent('Summer sale')
     await expect.element($create).toBeEnabled()
-    await expect.element($variantMenu).not.toBeVisible()
+    await expect.element($variantMenu).not.toBeInTheDocument()
     await settleChromaticEndState()
 
     await userEvent.click($create)
@@ -478,7 +478,7 @@ describe('CreateVariant', () => {
       )
       .toBeVisible()
     await userEvent.keyboard('{Escape}')
-    await expect.element($baseMenu).not.toBeVisible()
+    await expect.element($baseMenu).not.toBeInTheDocument()
 
     await userEvent.click($targetTrigger)
     await userEvent.click(
@@ -496,7 +496,7 @@ describe('CreateVariant', () => {
     await expect.element($baseTrigger).toMatchTextContent('Default · Published')
     expect(variantCreationRef.getSnapshot().context.selectedBaseId).toBe(PUBLISHED.id)
 
-    await expect.element($targetMenu).not.toBeVisible()
+    await expect.element($targetMenu).not.toBeInTheDocument()
     await settleChromaticEndState()
   })
 
@@ -540,7 +540,7 @@ describe('CreateVariant', () => {
 
     await userEvent.click($variantTrigger)
     await userEvent.click($variantMenu.getByRole('menuitemradio', {name: 'Summer sale'}))
-    await expect.element($variantMenu).not.toBeVisible()
+    await expect.element($variantMenu).not.toBeInTheDocument()
 
     await userEvent.click($targetTrigger)
     await expect.element($targetMenu).toBeVisible()
@@ -582,7 +582,7 @@ describe('CreateVariant', () => {
     expect(variantCreationRef.getSnapshot().matches({active: 'configuring'})).toBe(true)
 
     // The menu animates out after a pick; settling while it is still visible would wait for it.
-    await expect.element($variantMenu).not.toBeVisible()
+    await expect.element($variantMenu).not.toBeInTheDocument()
     await settleChromaticEndState()
   })
 
@@ -614,7 +614,7 @@ describe('CreateVariant', () => {
       .toHaveTextContent('Nothing matches "zzz"')
 
     await userEvent.keyboard('{Escape}')
-    await expect.element($targetMenu).not.toBeVisible()
+    await expect.element($targetMenu).not.toBeInTheDocument()
     await userEvent.click($targetTrigger)
     await expect.element($targetMenu.getByPlaceholder('Search…')).toHaveValue('')
     await expect.element($targetMenu.getByLabelText('Search…')).toHaveValue('')
@@ -630,7 +630,7 @@ describe('CreateVariant', () => {
 
     // The filter only narrows the list; the current option is unchanged.
     await userEvent.keyboard('{Escape}')
-    await expect.element($targetMenu).not.toBeVisible()
+    await expect.element($targetMenu).not.toBeInTheDocument()
     await expect.element($targetTrigger).toMatchTextContent('Drafts')
 
     await settleChromaticEndState()
@@ -654,7 +654,7 @@ describe('CreateVariant', () => {
 
     // The menu stays mounted while closed, so the filter is focused again on the next open.
     await userEvent.keyboard('{Escape}')
-    await expect.element($targetMenu).not.toBeVisible()
+    await expect.element($targetMenu).not.toBeInTheDocument()
     // Keep the pointer off the options, which take focus when hovered.
     await userEvent.hover(page.getByRole('heading', {name: 'New variant of Ursula K. Le Guin'}))
 
@@ -666,7 +666,7 @@ describe('CreateVariant', () => {
       await userEvent.keyboard(key)
       await expect.element($filter).toHaveFocus()
       await userEvent.keyboard('{Escape}')
-      await expect.element($targetMenu).not.toBeVisible()
+      await expect.element($targetMenu).not.toBeInTheDocument()
     }
 
     await openFromKeyboard('{Enter}')
@@ -695,7 +695,7 @@ describe('CreateVariant', () => {
     await userEvent.click($targetTrigger)
     await expect.element($targetMenu).toBeVisible()
     await userEvent.keyboard('{Escape}')
-    await expect.element($targetMenu).not.toBeVisible()
+    await expect.element($targetMenu).not.toBeInTheDocument()
     expect(variantCreationRef.getSnapshot().matches({active: 'configuring'})).toBe(true)
 
     $targetTrigger.element().focus()
@@ -747,7 +747,7 @@ describe('CreateVariant', () => {
       await userEvent.click($trigger)
       await expect.element($menu).toBeVisible()
       await userEvent.keyboard('{Escape}')
-      await expect.element($menu).not.toBeVisible()
+      await expect.element($menu).not.toBeInTheDocument()
     }
     // The select is still named by its title.
     await expect.element(page.getByRole('button', {name: /^Add to/})).toBeVisible()
@@ -883,7 +883,7 @@ describe('CreateVariant', () => {
 
     // Closed and opened again: back at the top, with the search field still focused.
     await userEvent.keyboard('{Escape}')
-    await expect.element($baseMenu).not.toBeVisible()
+    await expect.element($baseMenu).not.toBeInTheDocument()
     await userEvent.click($baseTrigger)
     await expect.element($baseMenu).toBeVisible()
     await expect.poll(() => listScroller()?.scrollTop).toBe(0)
@@ -1308,6 +1308,8 @@ function SelectionPanel({
     <TestWrapper schemaTypes={SCHEMA_TYPES} betaFeatures={VARIANTS_ON}>
       <Card
         scheme={scheme}
+        // A card that sets the scheme sets the tone's colours too, in that scheme
+        tone="default"
         style={{display: 'flex', flexDirection: 'column', width: 300, height: 600}}
         data-testid="selection-panel"
       >
@@ -1427,12 +1429,22 @@ function selectionRow(setName: string, rowName: string): HTMLElement {
   return row
 }
 
-function rowCheckbox(setName: string, rowName: string): HTMLInputElement {
-  return selectionRow(setName, rowName).querySelector<HTMLInputElement>('input[type="checkbox"]')!
+/** Whether a checkbox is checked. */
+function isChecked(checkbox: HTMLElement): boolean {
+  return checkbox.getAttribute('aria-checked') === 'true'
 }
 
-function groupCheckbox(setName: string): HTMLInputElement {
-  return selectionSet(setName).querySelector<HTMLInputElement>('header input[type="checkbox"]')!
+/** Whether a checkbox is partly checked. */
+function isIndeterminate(checkbox: HTMLElement): boolean {
+  return checkbox.getAttribute('aria-checked') === 'mixed'
+}
+
+function rowCheckbox(setName: string, rowName: string): HTMLElement {
+  return selectionRow(setName, rowName).querySelector<HTMLElement>('[role="checkbox"]')!
+}
+
+function groupCheckbox(setName: string): HTMLElement {
+  return selectionSet(setName).querySelector<HTMLElement>('header [role="checkbox"]')!
 }
 
 /**
@@ -1443,7 +1455,7 @@ async function pointAt(element: Element) {
   await userEvent.hover(page.elementLocator(element.closest('[data-variant-name], header')!))
 }
 
-async function clickCheckbox(checkbox: HTMLInputElement) {
+async function clickCheckbox(checkbox: HTMLElement) {
   await pointAt(checkbox)
   await userEvent.click(page.elementLocator(checkbox))
 }
@@ -1463,10 +1475,19 @@ function rgb(value: string) {
   return color
 }
 
-/** The colour of the 1px border Sanity UI draws as an inset box shadow on the checkbox's box. */
-function checkboxBorder(checkbox: HTMLInputElement) {
-  const shadow = getComputedStyle(checkbox.nextElementSibling!).boxShadow
-  return rgb(/(rgba?\([^)]*\)|color\([^)]*\))/.exec(shadow)![1])
+/** The colour of the checkbox's 1px border. */
+function checkboxBorder(checkbox: HTMLElement) {
+  return rgb(getComputedStyle(checkbox).borderTopColor)
+}
+
+/** What a theme token's colour computes to inside an element, in that element's colour scheme. */
+function themeColor(inside: HTMLElement, token: string) {
+  const probe = document.createElement('span')
+  probe.style.color = token
+  inside.append(probe)
+  const color = rgb(getComputedStyle(probe).color)
+  probe.remove()
+  return color
 }
 
 /** The background painted behind an element: its own, or the nearest ancestor's. */
@@ -1479,7 +1500,7 @@ function background(element: HTMLElement) {
 }
 
 /** The contrast of a checkbox's border against the row behind it. */
-function railContrast(checkbox: HTMLInputElement, row: HTMLElement) {
+function railContrast(checkbox: HTMLElement, row: HTMLElement) {
   return contrastRatio(checkboxBorder(checkbox), background(row))
 }
 
@@ -1532,7 +1553,6 @@ const UI5 = {
     open: [64, 67, 231], // blue-600
     openTitle: [255, 255, 255], // white
     openSubtitle: [229, 237, 255], // blue-100
-    openVariantMark: [241, 235, 255], // suggest --foreground-low-emphasized: purple-100
     checked: [245, 248, 255], // blue-50
     checkedHeader: [219, 229, 255], // blue-200
     hover: [246, 246, 248], // --background-low: gray-50
@@ -1543,7 +1563,6 @@ const UI5 = {
     open: [117, 149, 255], // blue-400
     openTitle: [13, 14, 18], // black (#0d0e12 since ui5 5.0.0-alpha.28)
     openSubtitle: [22, 26, 65], // blue-900
-    openVariantMark: [35, 23, 63], // suggest --foreground-low-emphasized: purple-900
     checked: [16, 18, 40], // blue-950
     checkedHeader: [25, 36, 87], // blue-800
     hover: [27, 29, 39], // gray-900: --background-low is gray-950, the panel's own background
@@ -1688,7 +1707,7 @@ describe('Inventory selection', () => {
         type: 'selection.addMany',
         variantIds: [DRAFT.id, DRAFT_VIP.id, DRAFT_SUMMER.id],
       })
-      await expect.poll(() => groupCheckbox('Draft').checked).toBe(true)
+      await expect.poll(() => isChecked(groupCheckbox('Draft'))).toBe(true)
       await userEvent.hover(page.getByTestId('chromatic-pointer-park'))
 
       const row = selectionRow('Draft', 'VIP users')
@@ -1716,7 +1735,7 @@ describe('Inventory selection', () => {
         [groupCheckbox('Draft'), header('Draft')],
         [rowCheckbox('Draft', 'VIP users'), row],
       ] as const) {
-        const box = getComputedStyle(checkbox.nextElementSibling!)
+        const box = getComputedStyle(checkbox)
         expect(rgb(box.backgroundColor)).toEqual(ui5.checkboxFill)
         expect(rgb(box.color)).toEqual(ui5.checkboxTick)
         expect(contrastRatio(rgb(box.backgroundColor), background(element))).toBeGreaterThanOrEqual(
@@ -1758,7 +1777,10 @@ describe('Inventory selection', () => {
         expect(background(open)).toEqual(ui5.open)
         expect(rgb(getComputedStyle(title(open)).color)).toEqual(ui5.openTitle)
         expect(rgb(getComputedStyle(meta).color)).toEqual(ui5.openSubtitle)
-        expect(rgb(getComputedStyle(mark()).color)).toEqual(ui5.openVariantMark)
+        // The variant mark takes the suggest tone's icon colour on a strong selected background
+        expect(rgb(getComputedStyle(mark()).color)).toEqual(
+          themeColor(open, semantic['--sanity-color-selectable-suggest-selected-icon']),
+        )
         expect(textContrast(title(open), open)).toBeGreaterThanOrEqual(4.5)
         expect(textContrast(meta, open)).toBeGreaterThanOrEqual(4.5)
         expect(
@@ -1775,10 +1797,10 @@ describe('Inventory selection', () => {
         type: 'selection.addMany',
         variantIds: [DRAFT_VIP.id, DRAFT_SUMMER.id],
       })
-      await expect.poll(() => rowCheckbox('Draft', 'VIP users').checked).toBe(true)
+      await expect.poll(() => isChecked(rowCheckbox('Draft', 'VIP users'))).toBe(true)
       await userEvent.hover(page.getByTestId('chromatic-pointer-park'))
       expectOpen()
-      const box = getComputedStyle(rowCheckbox('Draft', 'VIP users').nextElementSibling!)
+      const box = getComputedStyle(rowCheckbox('Draft', 'VIP users'))
       expect(rgb(box.backgroundColor)).toEqual(ui5.checkboxTick)
       expect(rgb(box.color)).toEqual(ui5.checkboxFill)
       expect(contrastRatio(rgb(box.backgroundColor), background(open))).toBeGreaterThanOrEqual(3)
@@ -1808,7 +1830,7 @@ describe('Inventory selection', () => {
     const $create = page.getByRole('button', {name: 'Create variant'})
     await expect.element($create).toBeVisible()
     const group = groupCheckbox('Published')
-    const restShadow = getComputedStyle(group.nextElementSibling!).boxShadow
+    expect(getComputedStyle(group).outlineStyle).toBe('none')
     ;($create.element() as HTMLButtonElement).focus()
     // The header's collapse toggle, then its checkbox, which shows as focus enters the header
     await userEvent.tab()
@@ -1816,13 +1838,9 @@ describe('Inventory selection', () => {
     await userEvent.tab()
 
     expect(document.activeElement).toBe(group)
-    // The focus ring is more than the 1px inset border it replaces
-    await expect
-      .poll(() => getComputedStyle(group.nextElementSibling!).boxShadow)
-      .not.toBe(restShadow)
-    expect(getComputedStyle(group.nextElementSibling!).boxShadow).not.toMatch(
-      /^\S+ 0px 0px 0px 1px inset$/,
-    )
+    // The focus ring is drawn around the box, and is more than the 1px border it surrounds
+    await expect.poll(() => getComputedStyle(group).outlineStyle).toBe('solid')
+    expect(Number.parseFloat(getComputedStyle(group).outlineWidth)).toBeGreaterThan(1)
   })
 
   it('draws a visible focus ring on the row, its tab stop', async () => {
@@ -1850,10 +1868,14 @@ describe('Inventory selection', () => {
     void render(<SelectionPanel refs={refs} />)
 
     // Mounted and empty before anything is selected, so the first count is announced
-    const $status = page.getByRole('status')
+    const $status = page.getByTestId('selected-count-status')
     await expect.element($status).toBeInTheDocument()
+    await expect.element($status).toHaveAttribute('role', 'status')
     await expect.element($status).toHaveAttribute('aria-live', 'polite')
     await expect.element($status).toHaveTextContent('')
+    await expect
+      .element(page.getByRole('button', {name: 'VIP users', exact: true}))
+      .toBeInTheDocument()
 
     await clickCheckbox(rowCheckbox('Draft', 'VIP users'))
     await expect.element($status).toHaveTextContent('1 selected')
@@ -1893,11 +1915,11 @@ describe('Inventory selection', () => {
     await userEvent.click($group)
     expect(selected(refs)).toEqual([DRAFT.id, DRAFT_SUMMER.id, DRAFT_VIP.id].toSorted())
     await expect.element($group).toBeChecked()
-    expect(groupCheckbox('Draft').indeterminate).toBe(false)
+    expect(isIndeterminate(groupCheckbox('Draft'))).toBe(false)
 
     await userEvent.click(page.getByRole('checkbox', {name: 'Select VIP users'}))
     await expect.element($group).not.toBeChecked()
-    await expect.poll(() => groupCheckbox('Draft').indeterminate).toBe(true)
+    await expect.poll(() => isIndeterminate(groupCheckbox('Draft'))).toBe(true)
 
     // From the partly checked state, the group checkbox selects the rest
     await userEvent.click($group)
@@ -1906,7 +1928,7 @@ describe('Inventory selection', () => {
 
     await userEvent.click($group)
     expect(selected(refs)).toEqual([])
-    await expect.poll(() => groupCheckbox('Draft').indeterminate).toBe(false)
+    await expect.poll(() => isIndeterminate(groupCheckbox('Draft'))).toBe(false)
   })
 
   it('replaces the header row with the action bar while anything is checked', async () => {
@@ -2008,7 +2030,7 @@ describe('Inventory selection', () => {
 
     // The row: a lock instead of a checkbox, named with the reason
     const row = selectionRow(setName, 'Default')
-    expect(row.querySelector('input[type="checkbox"]')).toBeNull()
+    expect(row.querySelector('[role="checkbox"]')).toBeNull()
     const lock = row.querySelector<HTMLElement>('[data-testid="selection-lock"]')!
     expect(lock.getAttribute('aria-label')).toBe(`Select Default. ${SCHEDULED_REASON}`)
     // The row is the keyboard's tab stop, and carries the reason as its description
@@ -2021,7 +2043,7 @@ describe('Inventory selection', () => {
     // Closed tooltips stay mounted, so look for the open one
     await expect
       .poll(() =>
-        [...document.querySelectorAll('[data-ui="Tooltip"]')]
+        [...document.querySelectorAll('[role="tooltip"]')]
           .filter(isShown)
           .map((tooltip) => tooltip.textContent),
       )
@@ -2031,7 +2053,7 @@ describe('Inventory selection', () => {
 
     // The header: the same lock with the reason for the whole set, and no second line
     const header = selectionSet(setName).querySelector('header')!
-    expect(header.querySelector('input[type="checkbox"]')).toBeNull()
+    expect(header.querySelector('[role="checkbox"]')).toBeNull()
     expect(header.querySelector('[data-testid="selection-lock"]')!.getAttribute('aria-label')).toBe(
       `Select all in ${setName}. ${SCHEDULED_GROUP_REASON}`,
     )
@@ -2295,7 +2317,7 @@ describe('Inventory group collapse', () => {
 
     // The collapsed header still shows the partial selection, and select mode still holds
     await userEvent.hover(page.getByTestId('chromatic-pointer-park'))
-    expect(groupCheckbox('Draft').indeterminate).toBe(true)
+    expect(isIndeterminate(groupCheckbox('Draft'))).toBe(true)
     await expect.poll(() => isShown(groupCheckbox('Draft'))).toBe(true)
     await expect.element(page.getByText('1 selected', {exact: true})).toBeVisible()
 

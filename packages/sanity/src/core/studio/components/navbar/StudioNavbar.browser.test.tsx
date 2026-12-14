@@ -3,19 +3,20 @@ import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {HelpCircleIcon} from '@sanity/icons/HelpCircle'
 import {SearchIcon} from '@sanity/icons/Search'
 import {UsersIcon} from '@sanity/icons/Users'
+import * as stylex from '@stylexjs/stylex'
 import noop from 'lodash-es/noop.js'
 import {RouterProvider} from 'sanity/router'
-import {Flex, Grid} from 'ui5'
 import {beforeEach, describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {expectStable, withSilentIntersectionObserver} from '../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {Flex, Grid} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {type Tool} from '../../../config/types'
 import {createRouter} from '../../router/router'
-import {navbar, navGrid, navTools} from './StudioNavbar.css'
+import {navbarStyles} from './StudioNavbar.styles'
 import {ToolCollapseMenu} from './tools/ToolCollapseMenu'
 
 function NoopTool() {
@@ -30,7 +31,7 @@ function makeTools(titles: string[]): Tool[] {
   }))
 }
 
-// The dev test studio's tool menu: roughly 900px of tabs.
+// The dev test studio's tool menu: roughly 1000px of tabs at the kit's text sizes.
 const TOOLS = makeTools([
   'Structure',
   'Presentation',
@@ -58,16 +59,16 @@ const RELEASE_BUTTON_STYLE = {width: 80} as const
  * `StudioNavbar`'s frame: its container, grid and tools column classes around
  * the real `ToolCollapseMenu`, with stand-ins for the side clusters (home /
  * workspace / new document / search on the left; presence / help / releases
- * on the right) that are ui5 `Flex` rows like the real ones — and so carry
- * ui5's `min-width: 0`, which is what let the columns collapse.
+ * on the right) that are kit `Flex` rows like the real ones — and so carry
+ * the kit's `min-width: 0`, which is what let the columns collapse.
  */
 function NavbarFrame(props: {tools?: Tool[]; width: number}) {
   const {tools = TOOLS, width} = props
   return (
     <TestWrapper schemaTypes={[]}>
       <RouterProvider router={router} state={{tool: 'structure'}} onNavigate={noop}>
-        <div className={navbar} style={{width}}>
-          <Grid className={navGrid} data-testid="nav-grid" gap={1}>
+        <div className={stylex.props(navbarStyles.navbar).className} style={{width}}>
+          <Grid data-testid="nav-grid" gap={1} xstyle={navbarStyles.navGrid}>
             <Flex alignItems="center" data-testid="nav-left" gap={2} justifyContent="flex-start">
               <Button
                 iconRight={ChevronDownIcon}
@@ -78,7 +79,7 @@ function NavbarFrame(props: {tools?: Tool[]; width: number}) {
               <Button icon={AddIcon} mode="bleed" tooltipProps={null} />
               <Button icon={SearchIcon} mode="bleed" tooltipProps={null} />
             </Flex>
-            <Flex alignItems="center" className={navTools} justifyContent="center">
+            <Flex alignItems="center" justifyContent="center" xstyle={navbarStyles.navTools}>
               <ToolCollapseMenu activeToolName="structure" tools={tools} />
             </Flex>
             <Flex alignItems="center" data-testid="nav-right" gap={1} justifyContent="flex-end">
@@ -109,7 +110,7 @@ function columnWidths() {
 
 // The interactive overflow button; the measurement row's clone carries no id.
 function overflowButton() {
-  return document.querySelector<HTMLElement>('#menu-button')
+  return document.getElementById('menu-button')
 }
 
 /** Horizontal extent of a cluster's children, which may overflow the column. */
@@ -173,7 +174,7 @@ describe('StudioNavbar grid', () => {
   it('lays out by the width of the navbar, not the viewport', async () => {
     // Room to spare, yet narrower than the centered layout's threshold: the side
     // columns hug their content instead of stretching to equal widths.
-    await render(<NavbarFrame width={1500} />)
+    await render(<NavbarFrame width={1600} />)
 
     await expect.element(page.getByRole('link', {name: 'Releases'})).toBeVisible()
     await expectStable(layoutSignature)

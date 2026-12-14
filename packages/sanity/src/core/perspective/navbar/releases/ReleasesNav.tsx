@@ -1,7 +1,7 @@
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ComponentType} from 'react'
-import {styled} from 'styled-components'
 
+import {Card} from '../../../../kit'
 import {useReleasesToolAvailable} from '../../../schedules/hooks/useReleasesToolAvailable'
 import {useWorkspace} from '../../../studio/workspace'
 import {ReleasesToolLink} from '../../ReleasesToolLink'
@@ -10,23 +10,25 @@ import {usePerspective} from '../../usePerspective'
 import {CurrentGlobalPerspectiveLabel} from '../currentGlobalPerspectiveLabel'
 import {ReleasesMenu} from './ReleasesMenu'
 
-const ReleasesNavContainer = styled(Card)`
-  position: relative;
-  display: flex;
-  &:not([hidden]) {
-    display: flex;
-  }
-  align-items: center;
-  gap: 2px;
-  padding: 2px;
-  margin: -4px 0;
-
-  a:hover,
-  button:hover {
-    position: relative;
-    z-index: 2;
-  }
-`
+const styles = stylex.create({
+  container: {
+    position: {
+      'default': 'relative',
+      ':is(*) a:hover': 'relative',
+      ':is(*) button:hover': 'relative',
+    },
+    zIndex: {
+      'default': null,
+      ':is(*) a:hover': 2,
+      ':is(*) button:hover': 2,
+    },
+    alignItems: 'center',
+    gap: 2,
+    padding: 2,
+    marginTop: -4,
+    marginBottom: -4,
+  },
+})
 
 interface Props {
   /** Stretches the variants chip to its parent's width. The classic pill keeps its own width. */
@@ -75,10 +77,18 @@ export const ReleasesNav: ComponentType<Props> = ({
   if (variantsEnabled) return menu
 
   return (
-    <ReleasesNavContainer border data-ui="ReleasesNav" flex="none" radius="full" tone="inherit">
+    <Card
+      border
+      data-ui="ReleasesNav"
+      display="flex"
+      flex="none"
+      radius="full"
+      tone="inherit"
+      xstyle={styles.container}
+    >
       {withReleasesToolButton && releasesToolAvailable && <ReleasesToolLink />}
       <CurrentGlobalPerspectiveLabel selectedPerspective={selectedPerspective} />
       {menu}
-    </ReleasesNavContainer>
+    </Card>
   )
 }

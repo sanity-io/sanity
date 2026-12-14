@@ -1,8 +1,6 @@
-import {Card} from '@sanity/ui'
 import {type MouseEvent, useCallback} from 'react'
 import {type DocumentGroupEvent} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Flex} from 'ui5'
 
 import {Event} from '../../../../../core/field/diff/components/Event'
 import {
@@ -12,6 +10,7 @@ import {
   isUnpublishDocumentEvent,
   isUnscheduleDocumentVersionEvent,
 } from '../../../../../core/store/events/types'
+import {Card, Flex} from '../../../../../kit'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 
 export interface TimelineItemProps {

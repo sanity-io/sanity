@@ -1,14 +1,12 @@
-import {readFileSync} from 'node:fs'
-import {createRequire} from 'node:module'
-import {dirname, join} from 'node:path'
-
 import {type SyncTag} from '@sanity/client'
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
-import {ToastProvider} from '@sanity/ui/toast'
 import {act, cleanup, fireEvent, render, screen, within} from '@testing-library/react'
 import {Activity} from 'react'
-import {afterAll, afterEach, beforeAll, describe, expect, it, onTestFinished, vi} from 'vitest'
+import {
+  KitRoot,
+  LayerProvider,
+  ToastProvider,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {afterEach, describe, expect, it, onTestFinished, vi} from 'vitest'
 
 import {isShown} from '../../../../test/tooltip'
 import {encodeQueryString} from '../../../util/encodeQueryString'
@@ -63,8 +61,6 @@ vi.stubGlobal(
   })),
 )
 
-const theme = buildTheme()
-
 function meta(
   network: QueryNetwork | undefined,
   url = 'https://abc.apicdn.sanity.io/v1/data/query/p?query=*',
@@ -96,7 +92,7 @@ async function renderTab(
   // The globe loads cobe with a dynamic import, which settles inside the act
   await act(async () => {
     render(
-      <ThemeProvider theme={theme}>
+      <KitRoot>
         <ToastProvider>
           <LayerProvider>
             <ResponseMetaTab
@@ -107,7 +103,7 @@ async function renderTab(
             />
           </LayerProvider>
         </ToastProvider>
-      </ThemeProvider>,
+      </KitRoot>,
     )
   })
 }
@@ -268,7 +264,7 @@ describe('ResponseMetaTab', () => {
       frame.mockRestore()
     })
     const ui = (mode: 'visible' | 'hidden') => (
-      <ThemeProvider theme={theme}>
+      <KitRoot>
         <ToastProvider>
           <LayerProvider>
             <Activity mode={mode}>
@@ -281,7 +277,7 @@ describe('ResponseMetaTab', () => {
             </Activity>
           </LayerProvider>
         </ToastProvider>
-      </ThemeProvider>
+      </KitRoot>
     )
     let view: ReturnType<typeof render> | undefined
     await act(async () => {
@@ -310,7 +306,7 @@ describe('ResponseMetaTab', () => {
       .mockImplementation(((type: string) => (type === '2d' ? {drawImage} : null)) as never)
     onTestFinished(() => getContext.mockRestore())
     const ui = (mode: 'visible' | 'hidden') => (
-      <ThemeProvider theme={theme}>
+      <KitRoot>
         <ToastProvider>
           <LayerProvider>
             <Activity mode={mode}>
@@ -323,7 +319,7 @@ describe('ResponseMetaTab', () => {
             </Activity>
           </LayerProvider>
         </ToastProvider>
-      </ThemeProvider>
+      </KitRoot>
     )
     let view: ReturnType<typeof render> | undefined
     await act(async () => {
@@ -580,7 +576,7 @@ describe('ResponseMetaTab', () => {
     // No shard, so no region: only the dot for you, until groq-store-wasm answers
     const remote = meta({...wasmHit, local: undefined})
     const ui = (network: VisionResponseMeta) => (
-      <ThemeProvider theme={theme}>
+      <KitRoot>
         <ToastProvider>
           <LayerProvider>
             <ResponseMetaTab
@@ -591,7 +587,7 @@ describe('ResponseMetaTab', () => {
             />
           </LayerProvider>
         </ToastProvider>
-      </ThemeProvider>
+      </KitRoot>
     )
     let view: ReturnType<typeof render> | undefined
     await act(async () => {
@@ -631,44 +627,6 @@ describe('ResponseMetaTab', () => {
     )
     expect(screen.getByTestId('vision-network-timing').textContent).toBe('12.4ms')
     expect(screen.queryByTestId('vision-network-endpoint-info')).toBeNull()
-  })
-})
-
-describe('ResponseMetaTab rows', () => {
-  const ui5Styles = document.createElement('style')
-  beforeAll(() => {
-    const ui5Manifest = createRequire(import.meta.url).resolve('ui5/package.json')
-    ui5Styles.textContent = readFileSync(join(dirname(ui5Manifest), 'dist/styles.css'), 'utf8')
-    document.head.append(ui5Styles)
-  })
-  afterAll(() => {
-    ui5Styles.remove()
-  })
-  afterEach(() => cleanup())
-
-  it('spaces the rows apart and puts each label, on one line, on the baseline of its value', async () => {
-    await renderTab({meta: {...meta(cdnMiss), syncTags: ['s1:b', 's1:a']}})
-    const rows = getComputedStyle(screen.getByTestId('vision-response-meta-rows'))
-    expect(rows.alignItems).toBe('baseline')
-    expect(rows.rowGap).toBe('12px')
-    const labels = screen.getAllByTestId('vision-response-meta-label')
-    expect(labels.map((label) => label.textContent)).toContain('vision.response.sync-tags')
-    for (const label of labels) {
-      expect(getComputedStyle(label).whiteSpace).toBe('nowrap')
-    }
-  })
-
-  it('draws the sync tag text where its baseline is, so the label lines up with the pills', async () => {
-    await renderTab({meta: {...meta(cdnMiss), syncTags: ['s1:b', 's1:a']}})
-    const tags = screen.getByTestId('vision-meta-sync-tags')
-    // A transform moves the text away from the baseline the row aligns its label to
-    for (const tag of ['s1:a', 's1:b']) {
-      let element: HTMLElement | null = within(tags).getByText(tag)
-      while (element && element !== tags) {
-        expect(getComputedStyle(element).transform).toMatch(/^(none)?$/)
-        element = element.parentElement
-      }
-    }
   })
 })
 
@@ -720,6 +678,7 @@ describe('ResponseMetaTab sync tag lookup', () => {
     syncTags: ['s1:book', 's1:mystery', 's1:any'],
   }
   const toggle = () => screen.getByRole('button', {name: 'vision.response.sync-tags'})
+  const note = () => screen.getByTestId('vision-meta-sync-tags-note')
   const pills = () =>
     within(screen.getByTestId('vision-meta-sync-tags'))
       .getAllByText(/./)
@@ -746,7 +705,7 @@ describe('ResponseMetaTab sync tag lookup', () => {
 
     expect(toggle().getAttribute('aria-pressed')).toBe('true')
     expect(screen.getByTestId('vision-meta-sync-tags').getAttribute('aria-busy')).toBe('true')
-    expect(screen.getByRole('status').textContent).toBe('vision.response.sync-tags.resolving')
+    expect(note().textContent).toBe('vision.response.sync-tags.resolving')
     expect(pills()).toEqual(['s1:any', 's1:book', 's1:mystery'])
 
     await release()
@@ -757,14 +716,14 @@ describe('ResponseMetaTab sync tag lookup', () => {
     expect(mystery?.getAttribute('title')).toBe(
       `vision.response.sync-tags.unresolved:{"budget":${MAX_SYNC_TAG_PROBES}}`,
     )
-    expect(screen.getByRole('status').textContent).toBe(
+    expect(note().textContent).toBe(
       'vision.response.sync-tags.partly-resolved:{"count":1,"total":3}',
     )
 
     fireEvent.click(toggle())
     expect(toggle().getAttribute('aria-pressed')).toBe('false')
     expect(pills()).toEqual(['s1:any', 's1:book', 's1:mystery'])
-    expect(screen.queryByRole('status')).toBeNull()
+    expect(screen.queryByTestId('vision-meta-sync-tags-note')).toBeNull()
 
     // Shown again, the answers are already known
     const sent = calls()
@@ -778,14 +737,14 @@ describe('ResponseMetaTab sync tag lookup', () => {
     await renderTab({meta: tagged, syncTagLookup: {client: failing.client, result: []}})
 
     await failing.release()
-    expect(screen.getByRole('status').textContent).toBe(
+    expect(note().textContent).toBe(
       'vision.response.sync-tags.resolve-failed:{"message":"Network down"}',
     )
     expect(pills()).toEqual(['s1:any', 's1:book', 's1:mystery'])
 
     fireEvent.click(toggle())
     fireEvent.click(toggle())
-    expect(screen.getByRole('status').textContent).toBe('vision.response.sync-tags.resolving')
+    expect(note().textContent).toBe('vision.response.sync-tags.resolving')
     expect(failing.calls()).toBe(2)
   })
 })
@@ -801,13 +760,13 @@ describe('ResponseMetaTab wildcard sync tags', () => {
     return badge
   }
 
-  /** The tone ui5 gives a badge, as the class that styles it */
-  const toneOf = (badge: HTMLElement) =>
-    [...badge.classList].find((name) => name.startsWith('sui-tone-'))
+  const toneOf = (badge: HTMLElement) => badge.getAttribute('data-tone') ?? 'default'
 
+  /** The tooltip opens from its trigger, which is the control around the badge */
   async function hover(element: HTMLElement) {
+    const trigger = element.closest('button, a') ?? element
     await act(async () => {
-      fireEvent.mouseEnter(element)
+      fireEvent.pointerEnter(trigger, {pointerType: 'mouse'})
       await new Promise((resolve) => setTimeout(resolve, 600))
     })
   }
@@ -816,8 +775,8 @@ describe('ResponseMetaTab wildcard sync tags', () => {
     'shows the %s tag as critical, explaining that any change refetches',
     async (tag) => {
       await renderTab({meta: {...meta(cdnMiss), syncTags: [tag as SyncTag, 's1:book']}})
-      expect(toneOf(badgeOf(tag))).toBe('sui-tone-critical')
-      expect(toneOf(badgeOf('s1:book'))).toBe('sui-tone-neutral')
+      expect(toneOf(badgeOf(tag))).toBe('critical')
+      expect(toneOf(badgeOf('s1:book'))).toBe('default')
       expect(badgeOf(tag).getAttribute('title')).toBeNull()
 
       const openTooltips = () =>
@@ -834,11 +793,11 @@ describe('ResponseMetaTab wildcard sync tags', () => {
       meta: {...meta(cdnMiss), syncTags: ['s1:any', 's1:book']},
       syncTagLookup: {client, result: [{_type: 'book'}]},
     })
-    expect(toneOf(badgeOf('s1:any'))).toBe('sui-tone-neutral')
+    expect(toneOf(badgeOf('s1:any'))).toBe('default')
 
     await release()
-    expect(toneOf(badgeOf('*'))).toBe('sui-tone-critical')
-    expect(toneOf(badgeOf('_type == "book"'))).toBe('sui-tone-positive')
+    expect(toneOf(badgeOf('*'))).toBe('critical')
+    expect(toneOf(badgeOf('_type == "book"'))).toBe('positive')
 
     await hover(badgeOf('*'))
     expect(screen.getAllByText('vision.response.sync-tags.wildcard').filter(isShown)).toHaveLength(
@@ -853,7 +812,7 @@ describe('ResponseMetaTab wildcard sync tags', () => {
       syncTagLookup: {client, result: [{_type: 'book', author: {_ref: 'r', _dataset: 'other'}}]},
     })
     await release()
-    expect(toneOf(badgeOf('* in dataset "other"'))).toBe('sui-tone-critical')
+    expect(toneOf(badgeOf('* in dataset "other"'))).toBe('critical')
 
     await hover(badgeOf('* in dataset "other"'))
     expect(

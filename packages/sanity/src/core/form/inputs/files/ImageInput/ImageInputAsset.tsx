@@ -1,8 +1,8 @@
 import {getImageDimensions} from '@sanity/asset-utils'
 import {type AssetSource, type UploadState} from '@sanity/types'
 import {type CSSProperties, type FocusEvent, memo, useCallback, useMemo} from 'react'
-import {Box} from 'ui5'
 
+import {Box} from '../../../../../kit'
 import {ChangeIndicator} from '../../../../changeIndicators/ChangeIndicator'
 import {type InputOnSelectFileFunctionProps, type InputProps} from '../../../types/inputProps'
 import {UploadTargetCard} from '../common/uploadTarget/UploadTargetCard'

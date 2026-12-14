@@ -1,7 +1,9 @@
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, cleanup, fireEvent, render, screen, within} from '@testing-library/react'
 import {type ReactNode} from 'react'
+import {
+  KitRoot,
+  LayerProvider,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
 import {textWithoutTooltips, tooltipOf} from '../../test/tooltip'
@@ -18,7 +20,7 @@ vi.mock('sanity/router', () => ({
   }),
 }))
 
-// @sanity/ui's ThemeProvider reads the color scheme preference
+// The kit reads media queries, which jsdom does not implement
 vi.stubGlobal(
   'matchMedia',
   vi.fn((query: string) => ({
@@ -33,7 +35,6 @@ vi.stubGlobal(
   })),
 )
 
-const theme = buildTheme()
 const data = [
   {
     _id: 'drafts.a',
@@ -46,11 +47,11 @@ const data = [
 
 function renderResult(copy?: ResultViewCopy, datasetName = 'test') {
   return render(
-    <ThemeProvider theme={theme}>
+    <KitRoot>
       <LayerProvider>
         <ResultView copy={copy} data={data} datasetName={datasetName} />
       </LayerProvider>
-    </ThemeProvider>,
+    </KitRoot>,
   )
 }
 

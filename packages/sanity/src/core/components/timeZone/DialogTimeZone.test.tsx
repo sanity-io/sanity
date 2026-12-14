@@ -106,8 +106,8 @@ describe('DialogTimeZone', () => {
 
     // Clear and type to search for London
     const combobox = screen.getByRole('combobox')
-    await user.clear(combobox)
-    await user.type(combobox, 'London')
+    await user.tripleClick(combobox)
+    await user.keyboard('London')
 
     // Verify the input contains London
     expect(combobox).toHaveValue('London')

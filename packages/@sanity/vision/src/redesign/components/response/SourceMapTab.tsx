@@ -1,8 +1,13 @@
 import {type ContentSourceMap} from '@sanity/client'
-import {Stack} from '@sanity/ui'
 import {useMemo} from 'react'
+import {
+  Box,
+  Button,
+  Flex,
+  Stack,
+  Text,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Button} from 'ui5'
 
 import {ResultView, type ResultViewCopy} from '../../../components/ResultView'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -58,6 +63,7 @@ export function SourceMapTab(props: SourceMapTabProps) {
           <Stack gap={3}>
             <Flex>
               <Button
+                padding={2}
                 data-testid="vision-source-map-fetch"
                 disabled={!onFetch || fetching}
                 // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
@@ -88,6 +94,7 @@ export function SourceMapTab(props: SourceMapTabProps) {
             </Text>
             <Flex>
               <Button
+                padding={2}
                 data-testid="vision-source-map-show-option"
                 // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                 level="tertiary"

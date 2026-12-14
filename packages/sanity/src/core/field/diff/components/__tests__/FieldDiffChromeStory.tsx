@@ -1,8 +1,7 @@
 import {DocumentIcon} from '@sanity/icons/Document'
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Card, Text, VStack} from '../../../../../kit'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {MissingSinceDocumentError} from '../../../../store/events/getDocumentChanges'
 import {ChangeBreadcrumb} from '../ChangeBreadcrumb'

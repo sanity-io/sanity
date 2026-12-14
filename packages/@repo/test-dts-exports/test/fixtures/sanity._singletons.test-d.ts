@@ -76,6 +76,16 @@ import type {
   HoveredFieldContext,
   HoveredFieldContextValue,
   IsLastPaneContext,
+  KitCardToneContext,
+  KitDialogContext,
+  KitLayerContext,
+  KitMenuHostContext,
+  KitMenuItemsContext,
+  KitPortalContext,
+  KitRootContext,
+  KitTabSelectionContext,
+  KitToastContext,
+  KitTooltipDelayGroupContext,
   LiveUserApplicationContext,
   LiveUserApplicationContextValue,
   LocaleContext,
@@ -381,6 +391,36 @@ describe('sanity/_singletons', () => {
   })
   test('IsLastPaneContext', () => {
     expectTypeOf<typeof IsLastPaneContext>().not.toBeNever()
+  })
+  test('KitCardToneContext', () => {
+    expectTypeOf<typeof KitCardToneContext>().not.toBeNever()
+  })
+  test('KitDialogContext', () => {
+    expectTypeOf<typeof KitDialogContext>().not.toBeNever()
+  })
+  test('KitLayerContext', () => {
+    expectTypeOf<typeof KitLayerContext>().not.toBeNever()
+  })
+  test('KitMenuHostContext', () => {
+    expectTypeOf<typeof KitMenuHostContext>().not.toBeNever()
+  })
+  test('KitMenuItemsContext', () => {
+    expectTypeOf<typeof KitMenuItemsContext>().not.toBeNever()
+  })
+  test('KitPortalContext', () => {
+    expectTypeOf<typeof KitPortalContext>().not.toBeNever()
+  })
+  test('KitRootContext', () => {
+    expectTypeOf<typeof KitRootContext>().not.toBeNever()
+  })
+  test('KitTabSelectionContext', () => {
+    expectTypeOf<typeof KitTabSelectionContext>().not.toBeNever()
+  })
+  test('KitToastContext', () => {
+    expectTypeOf<typeof KitToastContext>().not.toBeNever()
+  })
+  test('KitTooltipDelayGroupContext', () => {
+    expectTypeOf<typeof KitTooltipDelayGroupContext>().not.toBeNever()
   })
   test('LiveUserApplicationContext', () => {
     expectTypeOf<typeof LiveUserApplicationContext>().not.toBeNever()

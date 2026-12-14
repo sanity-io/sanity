@@ -6,6 +6,7 @@ import {page} from 'vitest/browser'
 
 import {TestForm} from '../../../../../../test/browser/TestForm'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {KitRoot, ToastProvider} from '../../../../../kit'
 
 // Enough fields above `friends` that it is out of view when an animal's dialog opens, so
 // scrolling to it and back to the top is observable.
@@ -74,12 +75,16 @@ const FRIENDS_FIELD = `${WHALE_FIELD}.friends`
 
 function DialogBreadcrumbsHarness() {
   return (
-    <TestWrapper schemaTypes={SCHEMA}>
-      <TestForm
-        document={DOCUMENT}
-        openPath={['animals', {_key: 'whale'}, 'friends', {_key: 'dolphin'}]}
-      />
-    </TestWrapper>
+    <KitRoot>
+      <ToastProvider>
+        <TestWrapper schemaTypes={SCHEMA}>
+          <TestForm
+            document={DOCUMENT}
+            openPath={['animals', {_key: 'whale'}, 'friends', {_key: 'dolphin'}]}
+          />
+        </TestWrapper>
+      </ToastProvider>
+    </KitRoot>
   )
 }
 
@@ -87,8 +92,11 @@ function visibleDialogs(): HTMLElement[] {
   return Array.from(
     document.querySelectorAll<HTMLElement>('[data-testid="nested-object-dialog"]'),
   ).filter((dialog) =>
-    // Dialogs behind the open one stay mounted with a transparent card.
-    dialog.querySelector('[data-ui="DialogCard"]')?.checkVisibility({opacityProperty: true}),
+    // Dialogs behind the open one stay mounted with a hidden card.
+    (dialog.querySelector('[data-ui="DialogCard"]') ?? dialog).checkVisibility({
+      opacityProperty: true,
+      visibilityProperty: true,
+    }),
   )
 }
 
@@ -243,21 +251,25 @@ describe('dialog breadcrumbs overflow menu', () => {
 
   test('shows the collapsed breadcrumbs and navigates to the chosen one', async () => {
     void render(
-      <TestWrapper schemaTypes={NESTED_SCHEMA}>
-        <TestForm
-          document={NESTED_DOCUMENT}
-          openPath={[
-            'nodes',
-            {_key: 'n1'},
-            'children',
-            {_key: 'n2'},
-            'children',
-            {_key: 'n3'},
-            'children',
-            {_key: 'n4'},
-          ]}
-        />
-      </TestWrapper>,
+      <KitRoot>
+        <ToastProvider>
+          <TestWrapper schemaTypes={NESTED_SCHEMA}>
+            <TestForm
+              document={NESTED_DOCUMENT}
+              openPath={[
+                'nodes',
+                {_key: 'n1'},
+                'children',
+                {_key: 'n2'},
+                'children',
+                {_key: 'n3'},
+                'children',
+                {_key: 'n4'},
+              ]}
+            />
+          </TestWrapper>
+        </ToastProvider>
+      </KitRoot>,
     )
     await expect.element(breadcrumb('level-four')).toHaveAttribute('aria-current', 'location')
 

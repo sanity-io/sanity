@@ -1,44 +1,36 @@
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {CloseIcon} from '@sanity/icons/Close'
-import {Layer, type ResponsiveWidthProps, type Theme, usePortal} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type Dispatch, type ReactNode, type SetStateAction, useCallback} from 'react'
 import TrapFocus, {type ReactFocusLockProps} from 'react-focus-lock'
-import {css, styled} from 'styled-components'
-import {Text, Flex, Box, VStack} from 'ui5'
 
+import {Box, Flex, Layer, type Responsive, Text, usePortal, VStack} from '../../../kit'
 import {Button} from '../../../ui-components/button/Button'
 import {Popover, type PopoverProps} from '../../../ui-components/popover/Popover'
 import {PopoverContainer} from './PopoverContainer'
 
-const StyledPopover = styled(Popover)(() => {
-  return css`
-    /* Make the popover scrollable if it overflows the viewport.
-     * Reserve space for the scrollbar so content that grows past the viewport
-     * (e.g. when switching tabs) doesn't cause a horizontal layout shift.
-     * position:relative makes the wrapper an offsetParent so change-connector
-     * geometry subtracts its scrollTop. */
-    [data-ui='Popover__wrapper'] {
-      overflow: auto;
-      position: relative;
-      scrollbar-gutter: stable;
-    }
-  `
-})
-
-// This layer is sticky so that the header is always visible when scrolling
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const StickyLayer = styled(Layer)((props: {theme: Theme}) => {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const radii = props.theme.sanity.radius[3]
-
-  return css`
-    position: sticky;
-    top: 0;
-    width: 100%;
-    background: var(--card-bg-color);
-    border-bottom: 1px solid var(--card-border-color);
-    border-top-left-radius: ${radii}px;
-    border-top-right-radius: ${radii}px;
-  `
+const styles = stylex.create({
+  // The popover's content scroller. It is the offsetParent of everything in the dialog, so
+  // change-connector geometry subtracts its scrollTop, and the sticky header sticks to it. The
+  // scrollbar gutter is reserved so content that grows past the viewport (e.g. when switching tabs)
+  // doesn't shift horizontally.
+  scroller: {
+    overflow: 'auto',
+    position: 'relative',
+    scrollbarGutter: 'stable',
+  },
+  // This layer is sticky so that the header is always visible when scrolling
+  stickyLayer: {
+    position: 'sticky',
+    top: 0,
+    width: '100%',
+    backgroundColor: 'var(--card-bg-color)',
+    borderBottomWidth: 1,
+    borderBottomStyle: 'solid',
+    borderBottomColor: 'var(--card-border-color)',
+    borderTopLeftRadius: primitives['--sanity-radius-3'],
+    borderTopRightRadius: primitives['--sanity-radius-3'],
+  },
 })
 
 interface PopoverDialogProps {
@@ -46,7 +38,7 @@ interface PopoverDialogProps {
   header?: ReactNode
   onClose: () => void
   referenceElement: PopoverProps['referenceElement']
-  width: ResponsiveWidthProps['width']
+  width: Responsive<number | 'auto'> | undefined
   containerRef?: Dispatch<SetStateAction<HTMLDivElement | null>>
 }
 
@@ -80,7 +72,7 @@ export function PopoverDialog(props: PopoverDialogProps) {
     <PopoverContainer width={width} data-testid="popover-dialog">
       <TrapFocus autoFocus whiteList={trapPaneFocus}>
         <VStack ref={containerRef}>
-          <StickyLayer>
+          <Layer xstyle={styles.stickyLayer}>
             <Box padding={2} paddingLeft={4}>
               <Flex alignItems="center" gap={2}>
                 <Box flexBasis="0%" flexGrow={1}>
@@ -96,7 +88,7 @@ export function PopoverDialog(props: PopoverDialogProps) {
                 />
               </Flex>
             </Box>
-          </StickyLayer>
+          </Layer>
           <Box padding={4}>{children}</Box>
         </VStack>
       </TrapFocus>
@@ -109,12 +101,13 @@ export function PopoverDialog(props: PopoverDialogProps) {
   //  - clickOutside needs to work through portals. So if you have an array inside here that opens its items in a dialog/portal,
   //    any clicks inside such dialogs or portals should not cause _this_ popover to close
   return (
-    <StyledPopover
+    <Popover
       portal
       constrainSize
       content={content}
       open
       referenceElement={referenceElement}
+      wrapperXstyle={styles.scroller}
     />
   )
 }

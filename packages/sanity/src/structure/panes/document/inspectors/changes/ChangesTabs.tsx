@@ -1,12 +1,12 @@
 import {CloseIcon} from '@sanity/icons/Close'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {Card, TabList, TabPanel} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useState} from 'react'
 import {type DocumentInspectorProps, type TargetPerspective, usePerspective} from 'sanity'
 import {Translate, useTranslation, type TFunction} from 'sanity/i18n'
-import {Text, Flex, Box, Icon} from 'ui5'
 
 import {isReleaseDocument} from '../../../../../core/releases/store/types'
+import {Box, Card, Flex, Icon, TabList, TabPanel, Text} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {Tab} from '../../../../../ui-components/tab/Tab'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
@@ -17,9 +17,15 @@ import {
   HISTORY_INSPECTOR_NAME,
   resolveChangesInspectorTab,
 } from '../../constants'
-import {fadeInFlex} from './ChangesTabs.css'
 import {EventsInspector} from './EventsInspector'
 import {EventsSelector} from './EventsSelector'
+
+const styles = stylex.create({
+  fadeInFlex: {
+    opacity: {'default': 0, ':is([data-ready])': 1},
+    transition: 'opacity 200ms',
+  },
+})
 
 export function ChangesTabs(props: DocumentInspectorProps) {
   const {params, setParams} = usePaneRouter()
@@ -41,12 +47,12 @@ export function ChangesTabs(props: DocumentInspectorProps) {
 
   return (
     <Flex
-      className={fadeInFlex}
       flexDirection="column"
       padding={0}
       height="100%"
       data-ready={isReady ? '' : undefined}
       ref={setParentRef}
+      xstyle={styles.fadeInFlex}
     >
       <Card paddingBottom={1}>
         <Flex alignItems="center" padding={3} gap={2}>

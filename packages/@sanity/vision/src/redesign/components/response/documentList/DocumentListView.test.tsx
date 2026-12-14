@@ -1,7 +1,9 @@
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, cleanup, fireEvent, render, screen, within} from '@testing-library/react'
 import {type ReactNode} from 'react'
+import {
+  KitRoot,
+  LayerProvider,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {afterAll, afterEach, beforeAll, describe, expect, it, vi} from 'vitest'
 
 import {textWithoutTooltips} from '../../../../../test/tooltip'
@@ -19,7 +21,8 @@ const schema = {
   get: (name: string) => schemaTypes.get(name),
 }
 
-vi.mock('sanity', () => ({
+vi.mock('sanity', async (importOriginal) => ({
+  ...(await importOriginal()),
   useDataset: () => 'workspace-dataset',
   useProjectId: () => 'workspace-project',
   useSchema: () => schema,
@@ -33,57 +36,66 @@ const useValuePreview = vi.fn(
   },
 )
 
-vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', () => ({
-  getPublishedId: (id: string) => id.replace(/^(drafts\.|versions\.[^.]+\.)/, ''),
-  isDraftId: (id: string) => id.startsWith('drafts.'),
-  getVersionFromId: (id: string) => /^versions\.([^.]+)\./.exec(id)?.[1],
-}))
+vi.mock(
+  'sanity/_dangerously_use_private_internals_that_do_not_follow_semver',
+  async (importOriginal) => ({
+    ...(await importOriginal()),
+    getPublishedId: (id: string) => id.replace(/^(drafts\.|versions\.[^.]+\.)/, ''),
+    isDraftId: (id: string) => id.startsWith('drafts.'),
+    getVersionFromId: (id: string) => /^versions\.([^.]+)\./.exec(id)?.[1],
+  }),
+)
 
-vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy', () => ({
-  useValuePreview: (props: {
-    value: {_id: string}
-    schemaType: unknown
-    perspectiveStack: unknown
-  }) => useValuePreview(props),
-  SanityDefaultPreview: ({
-    title,
-    subtitle,
-    imageUrl,
-    media,
-  }: {
-    title?: string
-    subtitle?: string
-    imageUrl?: string
-    media?: unknown
-  }) => (
-    <div data-image={imageUrl} data-media={media ? 'yes' : undefined} data-testid="preview">
-      <span>{title}</span>
-      {subtitle ? <span>{subtitle}</span> : null}
-    </div>
-  ),
-  PreviewCard: ({
-    as,
-    children,
-    href,
-    tabIndex,
-    'data-testid': testId,
-  }: {
-    'as'?: string
-    'children': ReactNode
-    'href'?: string
-    'data-testid'?: string
-    'tabIndex'?: number
-  }) =>
-    as === 'a' ? (
-      <a data-testid={testId} href={href} tabIndex={tabIndex}>
-        {children}
-      </a>
-    ) : (
-      <div>{children}</div>
+vi.mock(
+  'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy',
+  async (importOriginal) => ({
+    ...(await importOriginal()),
+    useValuePreview: (props: {
+      value: {_id: string}
+      schemaType: unknown
+      perspectiveStack: unknown
+    }) => useValuePreview(props),
+    SanityDefaultPreview: ({
+      title,
+      subtitle,
+      imageUrl,
+      media,
+    }: {
+      title?: string
+      subtitle?: string
+      imageUrl?: string
+      media?: unknown
+    }) => (
+      <div data-image={imageUrl} data-media={media ? 'yes' : undefined} data-testid="preview">
+        <span>{title}</span>
+        {subtitle ? <span>{subtitle}</span> : null}
+      </div>
     ),
-}))
+    PreviewCard: ({
+      as,
+      children,
+      href,
+      tabIndex,
+      'data-testid': testId,
+    }: {
+      'as'?: string
+      'children': ReactNode
+      'href'?: string
+      'data-testid'?: string
+      'tabIndex'?: number
+    }) =>
+      as === 'a' ? (
+        <a data-testid={testId} href={href} tabIndex={tabIndex}>
+          {children}
+        </a>
+      ) : (
+        <div>{children}</div>
+      ),
+  }),
+)
 
-vi.mock('sanity/router', () => ({
+vi.mock('sanity/router', async (importOriginal) => ({
+  ...(await importOriginal()),
   useIntentLink: ({intent, params}: {intent: string; params: {id: string; type: string}}) => ({
     href: `/intent/${intent}/id=${params.id};type=${params.type}`,
     onClick: () => undefined,
@@ -116,8 +128,6 @@ vi.stubGlobal(
   })),
 )
 
-const theme = buildTheme()
-
 function renderParsed(result: unknown, datasetName = 'workspace-dataset') {
   renderList(parseDocumentList(result), datasetName)
 }
@@ -129,7 +139,7 @@ function renderList(
   action?: ReactNode,
 ) {
   render(
-    <ThemeProvider theme={theme}>
+    <KitRoot>
       <LayerProvider>
         <DocumentListView
           datasetName={datasetName}
@@ -139,7 +149,7 @@ function renderList(
           action={action}
         />
       </LayerProvider>
-    </ThemeProvider>,
+    </KitRoot>,
   )
 }
 

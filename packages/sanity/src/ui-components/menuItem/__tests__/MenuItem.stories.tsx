@@ -5,7 +5,7 @@ import {MenuItemStory} from './MenuItemStory'
 /**
  * The studio's `ui-components` MenuItem wrapper: fixed padding/font, plus
  * studio-only badge, subtitle, preview and hotkeys. Tone and layout here
- * cascade through every document/array/navbar menu during the ui5 migration.
+ * cascade through every document/array/navbar menu.
  */
 const meta = {
   title: 'UI Components/Menu Item',

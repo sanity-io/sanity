@@ -1,6 +1,4 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack, Box} from 'ui5'
-
+import {Card, Text, VStack, Box} from '../../../../kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
 import {MissingSinceDocumentError} from '../../../store/events/getDocumentChanges'

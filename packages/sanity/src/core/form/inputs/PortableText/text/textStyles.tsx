@@ -1,6 +1,37 @@
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {type ComponentProps, type ComponentType, type HTMLProps} from 'react'
-import {styled} from 'styled-components'
-import {Heading, Text} from 'ui5'
+
+import {Heading, Text} from '../../../../../kit'
+import {sx} from '../../../../../kit/sx'
+
+const styles = stylex.create({
+  container: {
+    display: 'block',
+  },
+  blockQuote: {
+    // Makes the bar visible when the block quote sits in a menu item that is highlighted or
+    // selected, as the block style select renders it
+    '--card-border-color': {
+      'default': null,
+      ':is([data-ui="MenuItem"]:is([data-highlighted], [data-selected], [data-pressed]) *)':
+        'var(--card-muted-fg-color)',
+    },
+    'position': 'relative',
+    'display': 'block',
+    'margin': 0,
+    'paddingLeft': primitives['--sanity-space-3'],
+    '::before': {
+      content: '""',
+      position: 'absolute',
+      left: 0,
+      top: -4,
+      bottom: -4,
+      width: 3,
+      backgroundColor: 'var(--card-border-color)',
+    },
+  },
+})
 
 type TextStyleProps = Omit<HTMLProps<HTMLDivElement>, 'as' | 'ref'>
 type BlockQuoteStyleProps = Omit<HTMLProps<HTMLQuoteElement>, 'as' | 'ref'>
@@ -9,9 +40,10 @@ type HeadingStyleProps = Omit<ComponentProps<typeof Heading>, 'as'>
 /**
  * Without this container, editing with Android breaks due to how Text is styled via `responsiveFont` in `@sanity/ui`
  */
-export const TextContainer = styled.div`
-  display: block;
-`
+export function TextContainer(props: ComponentProps<'div'>) {
+  const {className, style, ...rest} = props
+  return <div {...rest} {...sx([styles.container], className, style)} />
+}
 
 /**
  * Portable Text Input built in style
@@ -81,32 +113,19 @@ export const Heading6 = ({children, ...rest}: TextStyleProps) => (
   </Heading>
 )
 
-const BlockQuoteRoot = styled.blockquote`
-  position: relative;
-  display: block;
-  margin: 0;
-  padding-left: ${({theme}) => theme.sanity.space[3] /* oxlint-disable-line no-deprecated -- will fix in follow up PR */}px;
-
-  &::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: -4px;
-    bottom: -4px;
-    width: 3px;
-    background: var(--card-border-color);
-  }
-`
-
 /**
  * Styled component for Portable Text 'blockquote' style
  */
-export const BlockQuote = ({children, ...rest}: TextStyleProps) => (
-  <BlockQuoteRoot data-testid="text-style--blockquote" {...(rest as BlockQuoteStyleProps)}>
+export const BlockQuote = ({children, className, style, ...rest}: TextStyleProps) => (
+  <blockquote
+    data-testid="text-style--blockquote"
+    {...(rest as BlockQuoteStyleProps)}
+    {...sx([styles.blockQuote], className, style)}
+  >
     <Text as="p" trim={true}>
       {children}
     </Text>
-  </BlockQuoteRoot>
+  </blockquote>
 )
 
 /**

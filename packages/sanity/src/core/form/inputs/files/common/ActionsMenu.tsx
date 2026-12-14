@@ -2,10 +2,9 @@ import {CopyIcon} from '@sanity/icons/Copy'
 import {DownloadIcon} from '@sanity/icons/Download'
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {ResetIcon} from '@sanity/icons/Reset'
-import {MenuDivider} from '@sanity/ui/menu'
-import {useToast} from '@sanity/ui/toast'
 import {type MouseEventHandler, type ReactNode, useCallback} from 'react'
 
+import {MenuDivider, useToast} from '../../../../../kit'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 

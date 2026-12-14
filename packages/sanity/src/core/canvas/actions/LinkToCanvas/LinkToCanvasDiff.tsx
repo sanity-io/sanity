@@ -1,24 +1,25 @@
+import {semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {ArrowRightIcon} from '@sanity/icons/ArrowRight'
 import {ComposeSparklesIcon} from '@sanity/icons/ComposeSparkles'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {type SanityDocument} from '@sanity/types'
-import {type BadgeTone, Card} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
+import * as stylex from '@stylexjs/stylex'
 import {motion} from 'motion/react'
-import {css, styled} from 'styled-components'
-import {Text, VStack, Box, Flex, Icon} from 'ui5'
 
+import {Box, Card, Flex, Icon, Text, VStack} from '../../../../kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {ReleaseAvatarIcon} from '../../../releases/components/ReleaseAvatar'
 import {getDocumentVariantType} from '../../../util/getDocumentVariantType'
 import {canvasLocaleNamespace} from '../../i18n'
 import {DocumentDiff} from './DocumentDiff/DocumentDiff'
 
-const ChipCard = styled(Card)<{tone: BadgeTone}>((props) => {
-  const {color} = getTheme_v2(props.theme)
-  return css`
-    --card-fg-color: ${color.button.ghost[props.tone].enabled.fg};
-  `
+const styles = stylex.create({
+  chipPositive: {
+    '--card-fg-color': semantic['--sanity-color-ghost-positive-enabled-fg'],
+  },
+  chipCaution: {
+    '--card-fg-color': semantic['--sanity-color-ghost-caution-enabled-fg'],
+  },
 })
 
 const VersionChip = ({id, showSparkles}: {id: string; showSparkles?: boolean}) => {
@@ -27,7 +28,13 @@ const VersionChip = ({id, showSparkles}: {id: string; showSparkles?: boolean}) =
   const badgeTone = documentVariantType === 'published' ? 'positive' : 'caution'
 
   return (
-    <ChipCard tone={badgeTone} padding={2} paddingRight={3} radius={'full'}>
+    <Card
+      tone={badgeTone}
+      padding={2}
+      paddingRight={3}
+      radius="full"
+      xstyle={documentVariantType === 'published' ? styles.chipPositive : styles.chipCaution}
+    >
       <Flex gap={2} alignItems="center">
         {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
         <ReleaseAvatarIcon tone={documentVariantType === 'published' ? 'positive' : 'caution'} />
@@ -43,7 +50,7 @@ const VersionChip = ({id, showSparkles}: {id: string; showSparkles?: boolean}) =
           />
         )}
       </Flex>
-    </ChipCard>
+    </Card>
   )
 }
 

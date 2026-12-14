@@ -1,6 +1,7 @@
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {type CurrentUser} from '@sanity/types'
-import {type AvatarSize, useLayer} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {
   type KeyboardEvent,
   memo,
@@ -10,9 +11,8 @@ import {
   useRef,
   useState,
 } from 'react'
-import {css, styled} from 'styled-components'
-import {type PaddingProps, Flex, VStack} from 'ui5'
 
+import {type AvatarSize, useLayer, type LayoutProps, Flex, VStack} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {type UserListWithPermissionsHookValue} from '../../../hooks/useUserListWithPermissions'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -33,6 +33,7 @@ import {SpacerAvatar} from '../avatars/SpacerAvatar'
 import {CommentInput, type CommentInputHandle} from '../pte/comment-input/CommentInput'
 import {CommentsListItemLayout} from './CommentsListItemLayout'
 import {ThreadCard} from './styles'
+import {threadCardMarker} from './ThreadCard.stylex'
 
 const EMPTY_ARRAY: [] = []
 
@@ -47,50 +48,27 @@ const DEFAULT_AVATAR_CONFIG: CommentsListItemProps['avatarConfig'] = {
 
 // data-active = when the comment is selected
 // data-hovered = when the mouse is over the comment
-const StyledThreadCard = styled(ThreadCard)(() => {
-  return css`
-    position: relative;
-
-    &:has(> [data-ui='GhostButton']:focus:focus-visible) {
-      box-shadow:
-        inset 0 0 0 1px var(--card-border-color),
-        0 0 0 1px var(--card-bg-color),
-        0 0 0 2px var(--card-focus-ring-color);
-    }
-
-    // The hover styles is managed with the [data-hovered] attribute instead of the :hover pseudo class
-    // since we want to show the hover styles when hovering over the menu items in the context menu as well.
-    // The context menu is rendered using a portal, so the :hover pseudo class won't work when hovering over
-    // the menu items.
-    &:not([data-active='true']) {
-      @media (hover: hover) {
-        &[data-hovered='true'] {
-          [data-root-menu='true'] {
-            opacity: 1;
-          }
-        }
-      }
-    }
-  `
+const styles = stylex.create({
+  threadCard: {
+    position: 'relative',
+    boxShadow: {
+      'default': null,
+      ':has(> [data-ui="GhostButton"]:focus:focus-visible)':
+        'inset 0 0 0 1px var(--card-border-color), 0 0 0 1px var(--card-bg-color), 0 0 0 2px var(--card-focus-ring-color)',
+    },
+  },
+  expandButton: {
+    fontWeight: primitives['--sanity-font-text-weight-medium'],
+  },
+  ghostButton: {
+    opacity: 0,
+    position: 'absolute',
+    right: 0,
+    top: 0,
+    bottom: 0,
+    left: 0,
+  },
 })
-
-const ExpandButton = styled(Button)(({theme}) => {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {medium} = theme.sanity.fonts.text.weights
-
-  return css`
-    font-weight: ${medium};
-  `
-})
-
-const GhostButton = styled.button`
-  opacity: 0;
-  position: absolute;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  left: 0;
-`
 
 export interface CommentsListItemProps {
   avatarConfig?: {
@@ -102,7 +80,7 @@ export interface CommentsListItemProps {
   canReply?: boolean
   currentUser: CurrentUser
   hasReferencedValue?: boolean
-  innerPadding?: PaddingProps['padding']
+  innerPadding?: LayoutProps['padding']
   isSelected: boolean
   mentionOptions: UserListWithPermissionsHookValue
   mode: CommentsUIMode
@@ -248,7 +226,8 @@ export const CommentsListItem = memo(function CommentsListItem(props: CommentsLi
   }`
 
   return (
-    <StyledThreadCard
+    <ThreadCard
+      xstyle={[threadCardMarker, styles.threadCard]}
       data-active={isSelected ? 'true' : 'false'}
       data-hovered={mouseOver ? 'true' : 'false'}
       data-testid="comments-list-item"
@@ -257,7 +236,8 @@ export const CommentsListItem = memo(function CommentsListItem(props: CommentsLi
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      <GhostButton
+      <button
+        {...stylex.props(styles.ghostButton)}
         data-ui="GhostButton"
         aria-label={t('list-item.go-to-field-button.aria-label')}
       />
@@ -301,11 +281,12 @@ export const CommentsListItem = memo(function CommentsListItem(props: CommentsLi
           <Flex gap={1} paddingY={1}>
             <SpacerAvatar />
 
-            <ExpandButton
+            <Button
               iconRight={ChevronDownIcon}
               mode="bleed"
               onClick={handleExpand}
               text={expandButtonText}
+              xstyle={styles.expandButton}
             />
           </Flex>
         )}
@@ -358,6 +339,6 @@ export const CommentsListItem = memo(function CommentsListItem(props: CommentsLi
           />
         )}
       </Flex>
-    </StyledThreadCard>
+    </ThreadCard>
   )
 })

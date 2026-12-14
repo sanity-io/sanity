@@ -1,5 +1,9 @@
-import {Portal, PortalProvider, usePortal} from '@sanity/ui'
 import {type ReactNode} from 'react'
+import {
+  Portal,
+  PortalProvider,
+  usePortal,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {useTabDrawerSlot} from '../store/VisionActorContext'
 

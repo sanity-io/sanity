@@ -1,80 +1,104 @@
+import {primitives, semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {CloseIcon} from '@sanity/icons/Close'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
-import {useEffect} from 'react'
-import {css, keyframes, styled} from 'styled-components'
-import {Text, VStack, Box} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
+import {useEffect, useState} from 'react'
 
+import {Box, Card, Layer, Text, VStack} from '../../../kit'
 import {Button} from '../../../ui-components/button/Button'
-import {Popover} from '../../../ui-components/popover/Popover'
+import {useZIndex} from '../../components/zOffsets/useZIndex'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {SANITY_VERSION} from '../../version'
 import {ProductAnnouncementCardSeen} from './__telemetry__/studioAnnouncements.telemetry'
+import {announcementRootMarker} from './StudioAnnouncementsCard.stylex'
 
-const keyframe = keyframes`
-  0% {
-    background-position: 100%;
-  }
-  100% {
-    background-position: -100%;
-  }
-`
-
-const Root = styled.div((props) => {
-  const theme = getTheme_v2(props.theme)
-  const cardHoverBg = theme.color.selectable.default.hovered.bg
-  const cardNormalBg = theme.color.selectable.default.enabled.bg
-
-  return css`
-    position: relative;
-    cursor: pointer;
-    // hide the close button
-    #close-floating-button {
-      opacity: 0;
-      transition: opacity 0.2s;
-    }
-
-    &:hover {
-      > [data-ui='whats-new-card'] {
-        --card-bg-color: ${cardHoverBg};
-        box-shadow: inset 0 0 2px 1px var(--card-skeleton-color-to);
-        background-image: linear-gradient(
-          to right,
-          var(--card-bg-color),
-          var(--card-bg-color),
-          ${cardNormalBg},
-          var(--card-bg-color),
-          var(--card-bg-color),
-          var(--card-bg-color)
-        );
-        background-position: 100%;
-        background-size: 200% 100%;
-        background-attachment: fixed;
-        animation-name: ${keyframe};
-        animation-timing-function: ease-in;
-        animation-iteration-count: infinite;
-        animation-duration: 2000ms;
-      }
-      #close-floating-button {
-        opacity: 1;
-        background: transparent;
-
-        &:hover {
-          transition: all 0.2s;
-          box-shadow: 0 0 0 1px ${theme.color.selectable.default.hovered.border};
-        }
-      }
-    }
-  `
+const slide = stylex.keyframes({
+  '0%': {backgroundPosition: '100%'},
+  '100%': {backgroundPosition: '-100%'},
 })
 
-const ButtonRoot = styled.div`
-  z-index: 1;
-  position: absolute;
-  top: 2px;
-  right: 6px;
-`
+const styles = stylex.create({
+  // Pinned to the viewport's bottom-left corner, where v4's anchorless popover sat
+  floating: {
+    bottom: 12,
+    left: 12,
+    maxWidth: `min(${primitives['--sanity-container-0']}, calc(100vw - 24px))`,
+    position: 'fixed',
+  },
+  root: {
+    position: 'relative',
+    cursor: 'pointer',
+  },
+  card: {
+    '--card-bg-color': {
+      default: null,
+      [stylex.when.ancestor(':hover', announcementRootMarker)]:
+        semantic['--sanity-color-selectable-default-hovered-bg'],
+    },
+    'boxShadow': {
+      default: null,
+      [stylex.when.ancestor(':hover', announcementRootMarker)]:
+        'inset 0 0 2px 1px var(--card-skeleton-color-to)',
+    },
+    'backgroundImage': {
+      default: null,
+      [stylex.when.ancestor(':hover', announcementRootMarker)]: `linear-gradient(
+        to right,
+        var(--card-bg-color),
+        var(--card-bg-color),
+        ${semantic['--sanity-color-selectable-default-enabled-bg']},
+        var(--card-bg-color),
+        var(--card-bg-color),
+        var(--card-bg-color)
+      )`,
+    },
+    'backgroundPosition': {
+      default: null,
+      [stylex.when.ancestor(':hover', announcementRootMarker)]: '100%',
+    },
+    'backgroundSize': {
+      default: null,
+      [stylex.when.ancestor(':hover', announcementRootMarker)]: '200% 100%',
+    },
+    'backgroundAttachment': {
+      default: null,
+      [stylex.when.ancestor(':hover', announcementRootMarker)]: 'fixed',
+    },
+    'animationName': {
+      default: null,
+      [stylex.when.ancestor(':hover', announcementRootMarker)]: slide,
+    },
+    'animationTimingFunction': {
+      default: null,
+      [stylex.when.ancestor(':hover', announcementRootMarker)]: 'ease-in',
+    },
+    'animationIterationCount': {
+      default: null,
+      [stylex.when.ancestor(':hover', announcementRootMarker)]: 'infinite',
+    },
+    'animationDuration': {
+      default: null,
+      [stylex.when.ancestor(':hover', announcementRootMarker)]: '2000ms',
+    },
+  },
+  buttonRoot: {
+    zIndex: 1,
+    position: 'absolute',
+    top: 2,
+    right: 6,
+    opacity: {default: 0, [stylex.when.ancestor(':hover', announcementRootMarker)]: 1},
+    transition: 'opacity 0.2s',
+  },
+  buttonRing: {
+    display: 'inline-flex',
+    borderRadius: primitives['--sanity-radius-3'],
+    boxShadow: {
+      'default': null,
+      ':hover': `0 0 0 1px ${semantic['--sanity-color-selectable-default-hovered-border']}`,
+    },
+    transition: 'box-shadow 0.2s',
+  },
+})
 
 interface StudioAnnouncementCardProps {
   title: string
@@ -114,21 +138,18 @@ export function StudioAnnouncementsCard({
     }
   }, [telemetry, id, title, isOpen, name])
 
+  const zIndex = useZIndex()
+  // As v4's popover did: nothing renders until the card first opens, then it stays mounted, hidden
+  const [hasOpened, setHasOpened] = useState(isOpen)
+  if (isOpen && !hasOpened) setHasOpened(true)
+  if (!hasOpened) return null
+
   return (
-    <Popover
-      open={isOpen}
-      shadow={3}
-      portal
-      style={{
-        bottom: 12,
-        left: 12,
-        top: 'none',
-      }}
-      width={0}
-      placement="bottom-start"
-      content={
-        <Root data-ui="whats-new-root">
+    <Layer hidden={!isOpen} open={isOpen} xstyle={styles.floating} zOffset={zIndex.popover}>
+      <Card radius={3} shadow={3} tone="default">
+        <div data-ui="whats-new-root" {...stylex.props(styles.root, announcementRootMarker)}>
           <Card
+            xstyle={styles.card}
             data-ui="whats-new-card"
             padding={3}
             radius={3}
@@ -147,21 +168,23 @@ export function StudioAnnouncementsCard({
               </Text>
             </VStack>
           </Card>
-          <ButtonRoot>
-            <Button
-              id="close-floating-button"
-              mode="bleed"
-              onClick={onCardDismiss}
-              icon={CloseIcon}
-              tone="default"
-              aria-label={t('announcement.floating-button.dismiss-label')}
-              tooltipProps={{
-                content: t('announcement.floating-button.dismiss'),
-              }}
-            />
-          </ButtonRoot>
-        </Root>
-      }
-    />
+          <div {...stylex.props(styles.buttonRoot)}>
+            <div {...stylex.props(styles.buttonRing)}>
+              <Button
+                id="close-floating-button"
+                mode="bleed"
+                onClick={onCardDismiss}
+                icon={CloseIcon}
+                tone="default"
+                aria-label={t('announcement.floating-button.dismiss-label')}
+                tooltipProps={{
+                  content: t('announcement.floating-button.dismiss'),
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      </Card>
+    </Layer>
   )
 }

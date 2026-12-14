@@ -1,10 +1,10 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {CloseIcon} from '@sanity/icons/Close'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, type RefAttributes} from 'react'
-import {Text, Flex} from 'ui5'
 
+import {Card, Text, Flex} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
@@ -12,7 +12,14 @@ import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {commentsLocaleNamespace} from '../../i18n'
 import {type CommentStatus, type CommentsUIMode} from '../../types'
-import {root} from './CommentsInspectorHeader.css'
+
+const styles = stylex.create({
+  root: {
+    lineHeight: 0,
+    position: 'relative',
+    zIndex: 1,
+  },
+})
 
 interface CommentsInspectorHeaderProps {
   onClose: () => void
@@ -31,7 +38,7 @@ export function CommentsInspectorHeader(
   const handleSetResolvedView = useCallback(() => onViewChange('resolved'), [onViewChange])
 
   return (
-    <Card className={root} ref={ref}>
+    <Card ref={ref} xstyle={styles.root}>
       <Flex padding={2}>
         <Flex alignItems="center" flexBasis="0%" flexGrow={1} gap={2} paddingY={2} padding={3}>
           <Text as="h1" size={1} weight="medium" trim={true}>

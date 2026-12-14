@@ -1,8 +1,17 @@
-import {Flex} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
+import {Flex} from '../../../../../../../../kit'
 import {type SearchFilter} from '../../../types'
 import {FilterForm} from './FilterForm'
-import {containerFlex} from './FilterPopoverContent.css'
+
+const styles = stylex.create({
+  containerFlex: {
+    maxWidth: 480,
+    overflow: 'clip',
+    width: '100%',
+    minWidth: 150,
+  },
+})
 
 interface FilterPopoverContentProps {
   filter: SearchFilter
@@ -10,7 +19,7 @@ interface FilterPopoverContentProps {
 
 export function FilterPopoverContent({filter}: FilterPopoverContentProps) {
   return (
-    <Flex className={containerFlex} flexDirection="column">
+    <Flex flexDirection="column" xstyle={styles.containerFlex}>
       <FilterForm filter={filter} />
     </Flex>
   )

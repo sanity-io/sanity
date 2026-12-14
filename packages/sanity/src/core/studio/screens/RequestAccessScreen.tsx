@@ -1,11 +1,10 @@
-import {RequestAccessForm} from '@sanity/access-ui'
-import {Card} from '@sanity/ui'
 import {useCallback} from 'react'
 import {useSyncObservable} from 'react-rx'
-import {Container, Flex} from 'ui5'
 
+import {Card, Container, Flex} from '../../../kit'
 import {LoadingBlock} from '../../components/loadingBlock/LoadingBlock'
 import {useActiveWorkspace} from '../activeWorkspaceMatcher/useActiveWorkspace'
+import {RequestAccessForm} from './RequestAccessForm'
 
 /**
  * Studio wiring around the shared request-access screen: resolves the client,

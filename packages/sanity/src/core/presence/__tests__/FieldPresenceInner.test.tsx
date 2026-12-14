@@ -1,8 +1,8 @@
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import {type ReactNode} from 'react'
 import {describe, expect, it, vi} from 'vitest'
 
+import {KitRoot} from '../../../kit'
 import {DEFAULT_MAX_AVATARS_FIELDS, MAX_AVATARS_DOCK} from '../constants'
 import {FieldPresenceInner} from '../FieldPresence'
 import {type FormNodePresence} from '../types'
@@ -41,8 +41,7 @@ function presence(
 const users = (count: number) => Array.from({length: count}, (_, i) => presence(`u${i + 1}`))
 
 function Wrapper({children}: {children: ReactNode}) {
-  // oxlint-disable-next-line no-deprecated -- studioTheme is what the studio renders with
-  return <ThemeProvider theme={studioTheme}>{children}</ThemeProvider>
+  return <KitRoot>{children}</KitRoot>
 }
 
 const renderInner = (ui: ReactNode) => render(ui, {wrapper: Wrapper})

@@ -6,40 +6,26 @@ import {DocumentIcon} from '@sanity/icons/Document'
 import {EditIcon} from '@sanity/icons/Edit'
 import {PublishIcon} from '@sanity/icons/Publish'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {type ButtonTone, Card} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {expect, userEvent, waitFor, within} from 'storybook/test'
-import {Text, Flex} from 'ui5'
 
+import {Card, Flex, MenuDivider, Text} from '../../../kit'
 import {Button} from '../../button/Button'
 import {Menu} from '../../menu/Menu'
 import {MenuButton} from '../../menuButton/MenuButton'
 import {MenuItem} from '../../menuItem/MenuItem'
 import {MenuGroup, type MenuGroupProps} from '../MenuGroup'
 
-const TONES: ButtonTone[] = ['default', 'primary', 'positive', 'caution', 'critical']
+const TONES = ['default', 'primary', 'positive', 'caution', 'critical'] as const
 
-// @sanity/ui MenuGroup ships no default flyout placement, so an unconfigured
-// submenu inherits Popover's `placement="bottom"` and opens directly below its
-// own trigger, occluding the items underneath. Studio call sites (e.g.
-// UploadDropDownMenu, FieldActionMenuNode) pass a right-first placement whose
-// fallbacks lead with `left-start`, so a starved edge flips to the other side
-// instead of stacking below.
-//
-// `animate: true` works around an @sanity/ui 4.0.6 issue: a non-animated
-// nested popover inherits the animated outer menu popover's motion variants
-// (the studio MenuButton forces `animate`), mounts on the "hidden" variant
-// (opacity 0) and never receives the "visible" transition, leaving the flyout
-// permanently invisible. Animating the submenu gives it its own transition.
+// A group opens its flyout to the right of its row. Studio call sites (e.g.
+// UploadDropDownMenu, FieldActionMenuNode) pass the same right-first placement.
 const SUBMENU_POPOVER: MenuGroupProps['popover'] = {
-  animate: true,
   placement: 'right-start',
-  fallbackPlacements: ['left-start', 'bottom', 'top'],
 }
 
 /**
- * The studio's `ui-components` wrapper around the `@sanity/ui` MenuGroup,
+ * The studio's `ui-components` wrapper around the kit MenuGroup,
  * pinning `fontSize`/`padding` for layout consistency and adding an optional
  * tooltip. A group lives inside a `Menu` and opens its children in a flyout,
  * keeping the top level of a long menu short and scannable.
@@ -120,20 +106,18 @@ export const Open: Story = {
             </MenuGroup>
           </Menu>
         }
-        popover={{portal: true}}
       />
     </Flex>
   ),
   play: async ({canvasElement}) => {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole('button', {name: 'Document actions'}))
-    // The menu portals to document.body; the group trigger renders as a
-    // plain button, not role="menuitem"
+    // The menu renders in the browser's top layer, and the group trigger is a menu item
     const body = within(document.body)
-    await waitFor(() => expect(body.getByRole('button', {name: 'Export'})).toBeVisible(), {
+    await waitFor(() => expect(body.getByRole('menuitem', {name: 'Export'})).toBeVisible(), {
       timeout: 3000,
     })
-    await userEvent.click(body.getByRole('button', {name: 'Export'}))
+    await userEvent.click(body.getByRole('menuitem', {name: 'Export'}))
     await waitFor(
       () => expect(body.getByRole('menuitem', {name: 'Export as JSON'})).toBeVisible(),
       {timeout: 3000},

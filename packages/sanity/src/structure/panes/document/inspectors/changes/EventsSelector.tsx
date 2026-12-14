@@ -1,9 +1,7 @@
-import {BoundaryElementProvider, Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useState} from 'react'
 import {type DocumentGroupEvent} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Flex} from 'ui5'
 
 import {LoadingBlock} from '../../../../../core/components/loadingBlock/LoadingBlock'
 import {ScrollContainer} from '../../../../../core/components/scroll/scrollContainer'
@@ -15,10 +13,19 @@ import {
   isUnpublishDocumentEvent,
   isUnscheduleDocumentVersionEvent,
 } from '../../../../../core/store/events/types'
+import {BoundaryElementProvider, Card, Flex, useToast} from '../../../../../kit'
 import {EventsTimeline} from '../../timeline/events/EventsTimeline'
 import {TimelineError} from '../../timeline/TimelineError'
 import {useDocumentPane} from '../../useDocumentPane'
-import {scroller} from './Scroller.css'
+
+const styles = stylex.create({
+  scroller: {
+    height: '100%',
+    overflow: 'auto',
+    position: 'relative',
+    scrollBehavior: 'smooth',
+  },
+})
 
 export function EventsSelector({showList}: {showList: boolean}) {
   const [scrollRef, setScrollRef] = useState<HTMLDivElement | null>(null)
@@ -92,7 +99,11 @@ export function EventsSelector({showList}: {showList: boolean}) {
           <TimelineError />
         ) : (
           <BoundaryElementProvider element={scrollRef}>
-            <ScrollContainer className={scroller} data-ui="Scroller" ref={getScrollerRef}>
+            <ScrollContainer
+              className={stylex.props(styles.scroller).className}
+              data-ui="Scroller"
+              ref={getScrollerRef}
+            >
               {listHeight &&
               // This forces the list to unmount and remount, which is needed to reset the scroll position
               showList &&

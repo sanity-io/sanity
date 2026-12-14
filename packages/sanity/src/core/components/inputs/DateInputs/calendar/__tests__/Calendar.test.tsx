@@ -215,8 +215,8 @@ describe('Calendar updates displayed month when user sets current time', () => {
     )
 
     // Calendar should show April 2029
-    const monthSelect = screen.getByRole('combobox') as HTMLSelectElement
-    expect(monthSelect).toHaveValue('3') // 0-indexed: April = 3
+    const monthSelect = screen.getByRole('combobox')
+    expect(monthSelect).toHaveTextContent('April')
     expect(screen.getByTestId('date-input')).toHaveValue('2029')
 
     // Re-rendering with a new value should not change the displayed month/year.
@@ -231,7 +231,7 @@ describe('Calendar updates displayed month when user sets current time', () => {
         />
       </TestProvider>,
     )
-    expect(monthSelect).toHaveValue('3') // 0-indexed: April = 3
+    expect(monthSelect).toHaveTextContent('April')
     expect(screen.getByTestId('date-input')).toHaveValue('2029')
 
     vi.useFakeTimers({toFake: ['Date']})
@@ -240,7 +240,7 @@ describe('Calendar updates displayed month when user sets current time', () => {
     await userEvent.click(screen.getByRole('button', {name: 'Set to current time'}))
 
     expect(mockOnSelect).toHaveBeenCalledWith(new Date('2024-01-15T12:34:00Z'))
-    expect(monthSelect).toHaveValue('0') // 0-indexed: January = 0
+    expect(monthSelect).toHaveTextContent('January')
     expect(screen.getByTestId('date-input')).toHaveValue('2024')
   })
 })

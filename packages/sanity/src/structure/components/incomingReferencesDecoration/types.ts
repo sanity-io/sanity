@@ -1,4 +1,3 @@
-import {type SelectableTone} from '@sanity/ui'
 import {
   type ActionComponent,
   type DocumentActionDialogProps,
@@ -6,6 +5,10 @@ import {
   type SanityClient,
   type SanityDocument,
 } from 'sanity'
+
+import {type StateTone} from '../../../kit'
+
+type SelectableTone = Exclude<StateTone, 'neutral'>
 
 export type IncomingReferenceActionsContext = {
   /**

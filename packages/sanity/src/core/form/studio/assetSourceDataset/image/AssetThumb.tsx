@@ -1,14 +1,9 @@
 import {type Asset} from '@sanity/types'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button,
-  Card,
-} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {memo, useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {type Subscription} from 'rxjs'
-import {styled} from 'styled-components'
 
+import {Box, Button, Card, useToast} from '../../../../../kit'
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
 import {useClient} from '../../../../hooks/useClient'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -32,58 +27,47 @@ const DPI =
     ? 1
     : Math.round(window.devicePixelRatio)
 
-const Image = styled.img`
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: contain;
-`
-
-const Container = styled(Card)`
-  position: relative;
-  z-index: 1;
-  padding-bottom: 100%;
-`
-
-const Root = styled.div`
-  position: relative;
-  display: inherit;
-`
-const MenuContainer = styled.div`
-  box-sizing: border-box;
-  position: absolute;
-  z-index: 2;
-  top: 3px;
-  right: 3px;
-
-  & button[data-selected] {
-    display: block;
-  }
-
-  @media (hover: hover) {
-    // If hover is supported, hide the buttons until the user hovers or focuses the asset
-    // Use opacity to enable the buttons to still be focusable
-    & button {
-      opacity: 0;
-    }
-
-    ${Root}:hover & {
-      button {
-        opacity: 1;
-      }
-    }
-
-    ${Root}:focus-within & {
-      button {
-        opacity: 1;
-      }
-    }
-  }
-`
+const styles = stylex.create({
+  image: {
+    display: 'block',
+    height: '100%',
+    left: 0,
+    objectFit: 'contain',
+    position: 'absolute',
+    top: 0,
+    width: '100%',
+    zIndex: 1,
+  },
+  container: {
+    paddingBottom: '100%',
+    position: 'relative',
+    zIndex: 1,
+  },
+  root: {
+    display: 'inherit',
+    position: 'relative',
+  },
+  menuContainer: {
+    boxSizing: 'border-box',
+    position: 'absolute',
+    right: 3,
+    top: 3,
+    zIndex: 2,
+    // If hover is supported, hide the buttons until the user hovers or focuses the asset. Opacity
+    // keeps the buttons focusable.
+    opacity: {
+      'default': 1,
+      '@media (hover: hover)': {
+        default: 0,
+        [stylex.when.ancestor(':hover')]: 1,
+        [stylex.when.ancestor(':focus-within')]: 1,
+      },
+    },
+  },
+  button: {
+    padding: 2,
+  },
+})
 
 export const AssetThumb = memo(function AssetThumb(props: AssetProps) {
   const versionedClient = useClient(DEFAULT_STUDIO_CLIENT_OPTIONS)
@@ -206,32 +190,33 @@ export const AssetThumb = memo(function AssetThumb(props: AssetProps) {
     : `${url}?h=${imgH}&fit=max`
 
   return (
-    <Root>
+    <div {...stylex.props(styles.root, stylex.defaultMarker())}>
       <Button
         selected={isSelected}
         tabIndex={0}
         data-id={_id}
         mode="ghost"
+        onClick={onClick}
         // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
         onKeyPress={onKeyPress}
         padding={0}
-        style={{padding: 2}}
+        xstyle={styles.button}
       >
-        <Container __unstable_checkered>
-          <Image
+        <Card xstyle={styles.container} __unstable_checkered>
+          <Box
+            as="img"
+            xstyle={styles.image}
             alt={originalFilename}
             src={imageUrl}
-            onClick={onClick}
-            data-id={_id}
             referrerPolicy="strict-origin-when-cross-origin"
           />
           {isDeleting && <LoadingBlock />}
-        </Container>
+        </Card>
       </Button>
-      <MenuContainer>
+      <div {...stylex.props(styles.menuContainer)}>
         <AssetMenu isSelected={isSelected} onAction={handleMenuAction} />
-      </MenuContainer>
+      </div>
       {usageDialog || deleteDialog}
-    </Root>
+    </div>
   )
 })

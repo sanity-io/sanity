@@ -274,6 +274,34 @@ export async function settleOpenTooltip(): Promise<void> {
 const POINTER_PARK_TESTID = 'chromatic-pointer-park'
 
 /**
+ * A modal that is open in the browser's top layer: a native `<dialog>` opened with
+ * `showModal()`, or a modal rendered as an open popover (the kit's `Dialog`, built on UI SDK:
+ * `[data-slot="dialog-content"][aria-modal="true"][popover]`, with a sibling backdrop that
+ * covers the viewport). The browser, or the library for the popover form, makes the rest of
+ * the page inert, and the backdrop intercepts every pointer event outside the dialog. A
+ * `[aria-modal="true"]` element outside the top layer (a v4 `@sanity/ui` dialog in a portal)
+ * leaves the page interactive and does not match.
+ */
+const OPEN_MODAL_SELECTOR = 'dialog:modal, [aria-modal="true"]:popover-open'
+
+const isInert = (el: Element): boolean => el.matches(':is([inert], [inert] *)')
+
+/**
+ * The topmost open modal, `undefined` if none is open. Top layer order is the order the modals
+ * were shown in, which document order only approximates, so a modal that something above it
+ * made inert is skipped before taking the last one.
+ */
+function topmostOpenModal(): HTMLElement | undefined {
+  const modals = Array.from(window.document.querySelectorAll<HTMLElement>(OPEN_MODAL_SELECTOR))
+  return modals.findLast((modal) => !isInert(modal)) ?? modals.at(-1)
+}
+
+const pointerParks = (): HTMLElement[] =>
+  Array.from(
+    window.document.querySelectorAll<HTMLElement>(`[data-testid="${POINTER_PARK_TESTID}"]`),
+  )
+
+/**
  * Transparent, topmost, fixed 4×4 element in the bottom-right corner of the
  * viewport that the real pointer is moved onto. The setup file's `beforeEach`
  * mounts it and `settleChromaticEndState` hovers it again at the end of a
@@ -281,45 +309,73 @@ const POINTER_PARK_TESTID = 'chromatic-pointer-park'
  * stationary pointer keeps hitting the park (and nothing rendered later under
  * that coordinate) throughout the test and while Chromatic archives the end
  * state.
+ *
+ * It is a child of `<body>`, except while a modal is open (`OPEN_MODAL_SELECTOR`): a
+ * `<body>` child is inert then, and covered by the modal's backdrop, so the pointer could
+ * never reach it (Playwright's hover waits for the hit target until it times out). The park
+ * for that case is a child of the topmost modal, at the same viewport coordinates: a fixed
+ * element is not clipped by the modal's `overflow`, and it stacks above the backdrop with the
+ * modal. The pointer then hovers the modal's own ancestors (which `hoveredOutside` ignores)
+ * and nothing interactive inside it. It is removed with the modal, and the `<body>` park
+ * serves again afterwards.
  */
 function getPointerPark(): HTMLElement {
-  const existing = window.document.querySelector<HTMLElement>(
-    `[data-testid="${POINTER_PARK_TESTID}"]`,
-  )
+  const host = topmostOpenModal() ?? window.document.body
+  const existing = pointerParks().find((park) => park.parentElement === host)
   if (existing) return existing
   const park = window.document.createElement('div')
   park.setAttribute('data-testid', POINTER_PARK_TESTID)
   park.setAttribute('aria-hidden', 'true')
   park.style.cssText = 'position:fixed;right:8px;bottom:8px;width:4px;height:4px;z-index:2147483647'
-  window.document.body.appendChild(park)
+  host.appendChild(park)
   return park
 }
 
 /**
- * Move the real pointer onto the park element (mounting it if needed) and
+ * Move the real pointer onto the park (mounting it if needed) and
  * return it. Used at the end of a test by `settleChromaticEndState`, by the
  * setup file's `beforeEach` so every test starts with the pointer on the park
  * in the bottom-right corner of the default viewport rather than at a fresh
  * page's top-left corner, and by its `afterEach` (after the viewport is
  * restored, before the park is removed) so the pointer rests in that corner
  * between tests rather than wherever the previous test's last click or its
- * reduced-viewport park left it.
+ * reduced-viewport park left it. With a modal open the park is the one inside
+ * it (see `getPointerPark`).
  */
 export async function parkPointer(): Promise<HTMLElement> {
   const park = getPointerPark()
+  if (park.parentElement === window.document.body) raiseToTopLayer(park)
   await userEvent.hover(park)
   return park
 }
 
-export function removePointerPark(): void {
-  window.document.querySelector(`[data-testid="${POINTER_PARK_TESTID}"]`)?.remove()
+/**
+ * Menus, selects and popovers render in the browser's top layer, which no z-index outranks, so a
+ * `<body>` park would sit under one that covers the corner. Showing the park as a popover puts it
+ * last in the top layer, above every popup open at that moment. (With a modal open the park is a
+ * child of the modal instead, see `getPointerPark`.)
+ */
+function raiseToTopLayer(park: HTMLElement): void {
+  if (!park.hasAttribute('popover')) {
+    park.setAttribute('popover', 'manual')
+    park.style.cssText +=
+      ';inset:auto;right:8px;bottom:8px;margin:0;padding:0;border:0;background:transparent;overflow:visible'
+  }
+  if (park.matches(':popover-open')) park.hidePopover()
+  park.showPopover()
 }
 
-/** Elements matching `:hover` other than the root, body and the pointer park. */
+export function removePointerPark(): void {
+  for (const park of pointerParks()) park.remove()
+}
+
+/**
+ * Elements matching `:hover` other than the pointer park and its ancestors (the root and
+ * body, or with the park inside a modal, also the modal and everything above it: none of
+ * them is a control under the pointer).
+ */
 function hoveredOutside(park: HTMLElement): Element[] {
-  return Array.from(window.document.querySelectorAll(':hover')).filter(
-    (el) => el !== window.document.documentElement && el !== window.document.body && el !== park,
-  )
+  return Array.from(window.document.querySelectorAll(':hover')).filter((el) => !el.contains(park))
 }
 
 function describeElement(el: Element): string {
@@ -813,7 +869,8 @@ export function testHelpers() {
      * Wait for focused node to have specific text content
      */
     waitForFocusedNodeText: async (text: string) => {
-      const maxWait = 5000
+      // As long as `expect.poll`'s timeout: the first test of a file also loads the editor's chunks
+      const maxWait = 10_000
       const interval = 50
       let elapsed = 0
 
@@ -898,6 +955,15 @@ export function testHelpers() {
      * Chromatic records which elements match `:hover` / `:focus` at archive
      * time and re-applies those states when it renders the DOM, so the pointer
      * position at the end of a test is part of the snapshot.
+     *
+     * With a modal open (a native `<dialog>` or the kit's top-layer dialog) the
+     * page behind it is inert and its backdrop covers the viewport, so the
+     * pointer is parked on a transparent element inside the topmost modal at
+     * the same bottom-right viewport corner instead (see `getPointerPark`).
+     * The guarantees are the same either way: nothing outside the park and its
+     * ancestors is `:hover`ed, no tooltip is visible, and an open modal stays
+     * open and stops resizing. Focus is never moved by the park: a test that
+     * wants a focus ring (or none) puts focus there itself.
      */
     settleChromaticEndState: async (options?: {
       styleSelectText?: RegExp
@@ -918,12 +984,12 @@ export function testHelpers() {
       // Menus and listboxes (e.g. the comment mentions popover) are positioned
       // by Floating UI after they open.
       const menuSig = boxSig('[role="menu"], [role="listbox"]')
-      // Modal `@sanity/ui` dialog cards (`nested-object-dialog`,
-      // `default-edit-object-dialog`, …). Centered by CSS rather than
-      // Floating UI, but their height follows the lazily rendered form inside,
-      // and tests settle with them open, so they must stay open and stop
-      // resizing before the archive.
-      const dialogSig = boxSig('[data-ui="DialogCard"]')
+      // Modal dialogs: `@sanity/ui` dialog cards (`nested-object-dialog`,
+      // `default-edit-object-dialog`, …) and the kit's top-layer dialog
+      // content. Centered by CSS rather than Floating UI, but their height
+      // follows the lazily rendered content inside, and tests settle with them
+      // open, so they must stay open and stop resizing before the archive.
+      const dialogSig = boxSig('[data-ui="DialogCard"], [data-slot="dialog-content"]')
       // CollapseMenu measures toolbar width asynchronously; button set /
       // x-offsets must stop moving or identical-code captures disagree on
       // overflow "..." vs inline Strong/Italic/etc.

@@ -1,13 +1,19 @@
 import {CloseIcon} from '@sanity/icons/Close'
-import {Card, type CardProps} from '@sanity/ui'
-import {clsx} from 'clsx'
+import * as stylex from '@stylexjs/stylex'
 import {type ElementType, type HTMLProps, type ReactNode} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box, Icon, type IconProps} from 'ui5'
 
+import {Box, Card, type CardProps, Flex, Icon, type IconProps, Text} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {structureLocaleNamespace} from '../../../i18n'
-import {root} from './DocumentInspectorHeader.css'
+
+const styles = stylex.create({
+  root: {
+    position: 'relative',
+    zIndex: 1,
+    lineHeight: 0,
+  },
+})
 
 export interface DocumentInspectorHeaderProps {
   /**
@@ -28,7 +34,8 @@ export interface DocumentInspectorHeaderProps {
  * @internal
  */
 export function DocumentInspectorHeader(
-  props: DocumentInspectorHeaderProps & Omit<HTMLProps<HTMLDivElement>, 'as' | 'height' | 'ref'>,
+  props: DocumentInspectorHeaderProps &
+    Omit<HTMLProps<HTMLDivElement>, 'as' | 'height' | 'ref' | 'width'>,
 ) {
   const {
     actions,
@@ -38,13 +45,14 @@ export function DocumentInspectorHeader(
     closeButtonLabel,
     icon,
     onClose,
+    style,
     title,
     ...restProps
   } = props
   const {t} = useTranslation(structureLocaleNamespace)
 
   return (
-    <Card {...restProps} as={forwardedAs} className={clsx(root, className)}>
+    <Card {...restProps} as={forwardedAs} className={className} xstyle={styles.root}>
       <Flex padding={2}>
         <Box flexBasis="0%" flexGrow={1} padding={3}>
           <Flex alignItems="center" gap={2}>

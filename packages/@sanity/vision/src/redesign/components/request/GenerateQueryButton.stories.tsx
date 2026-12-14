@@ -1,9 +1,14 @@
-import {Card, Flex, Label, Stack} from '@sanity/ui'
-import {Tooltip} from '@sanity/ui/tooltip'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {type ReactNode} from 'react'
-import {fn, expect, screen, userEvent, within} from 'storybook/test'
-import {Text} from 'ui5'
+import {
+  Card,
+  Flex,
+  Label,
+  Stack,
+  Text,
+  Tooltip,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {expect, fn, screen, userEvent, waitFor, within} from 'storybook/test'
 
 import {HighlightedCode} from '../HighlightedCode'
 import {GenerateQueryButton} from './GenerateQueryButton'
@@ -63,13 +68,22 @@ export const UnderQuery: Story = {
  */
 export const InTooltip: Story = {
   render: (args) => (
-    <Tooltip content={<Text size={1}>Uses AI credits</Text>} placement="bottom" portal>
+    <Tooltip
+      content={
+        <Text as="span" size={1}>
+          Uses AI credits
+        </Text>
+      }
+      placement="bottom"
+      portal
+    >
       <GenerateQueryButton {...args} />
     </Tooltip>
   ),
   play: async ({canvasElement}) => {
     const canvas = within(canvasElement)
     await userEvent.hover(canvas.getByRole('button', {name: 'Generate'}))
-    await expect(await screen.findByText('Uses AI credits')).toBeVisible()
+    // The tooltip's content is mounted while it is closed, and shows once the hover delay passes
+    await waitFor(() => expect(screen.getByText('Uses AI credits')).toBeVisible())
   },
 }

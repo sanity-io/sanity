@@ -1,59 +1,51 @@
-import {css, styled} from 'styled-components'
+import * as stylex from '@stylexjs/stylex'
+import {type ComponentProps} from 'react'
 
-export const Body = styled.div(() => {
-  return css`
-    flex: 1 1 auto;
-    min-block-size: 0;
-    overflow-x: clip;
-    overflow-y: auto;
-    overscroll-behavior: contain;
+import {mask} from './Body.stylex'
+import {bodyMarker} from './VariantSet/VariantSet.stylex'
 
-    @property --end-mask-color {
-      syntax: '<color>';
-      inherits: false;
-      initial-value: #000;
-    }
-
-    @keyframes fade-mask {
-      0% {
-        --end-mask-color: transparent;
-      }
-      2%,
-      98% {
-        --end-mask-color: transparent;
-      }
-      100% {
-        --end-mask-color: #000;
-      }
-    }
-
-    --mask-size: 3rem;
-
-    mask-image: linear-gradient(
-      #000 var(--mask-size),
-      #000 calc(100% - var(--mask-size)),
-      var(--end-mask-color)
-    );
-
-    mask-position: 0% 0%;
-    mask-repeat: no-repeat;
-    mask-size: 100% 100%;
-    animation: fade-mask;
-    animation-timeline: scroll(self y);
-
-    /*
-     * Select mode: once any version is checked, every selection checkbox shows, so the selection
-     * can grow without hunting for hidden boxes. Unchecking the last one, or Clear, hides them.
-     */
-    &:has(.selection-checkbox input:is(:checked, :indeterminate)) .selection-checkbox {
-      visibility: visible;
-    }
-
-    [data-document-group-inventory-scroll='ancestor'] & {
-      overflow-y: visible;
-      overscroll-behavior: auto;
-      mask-image: none;
-      animation: none;
-    }
-  `
+const fadeMask = stylex.keyframes({
+  '0%': {[mask.endColor]: 'transparent'},
+  '2%': {[mask.endColor]: 'transparent'},
+  '98%': {[mask.endColor]: 'transparent'},
+  '100%': {[mask.endColor]: '#000'},
 })
+
+const styles = stylex.create({
+  body: {
+    flex: '1 1 auto',
+    minHeight: 0,
+    overflowX: 'clip',
+    overflowY: {
+      'default': 'auto',
+      ':is([data-document-group-inventory-scroll="ancestor"] *)': 'visible',
+    },
+    overscrollBehavior: {
+      'default': 'contain',
+      ':is([data-document-group-inventory-scroll="ancestor"] *)': 'auto',
+    },
+    // The list fades out at its top and bottom edges, and the bottom fade goes once the list is
+    // scrolled to its end
+    maskImage: {
+      'default': `linear-gradient(#000 3rem, #000 calc(100% - 3rem), ${mask.endColor})`,
+      ':is([data-document-group-inventory-scroll="ancestor"] *)': 'none',
+    },
+    maskPosition: '0% 0%',
+    maskRepeat: 'no-repeat',
+    maskSize: '100% 100%',
+    animationName: {
+      'default': fadeMask,
+      ':is([data-document-group-inventory-scroll="ancestor"] *)': 'none',
+    },
+    animationTimeline: 'scroll(self y)',
+  },
+})
+
+/**
+ * The inventory's scrolling list. Once any version is checked, every selection checkbox shows (see
+ * the checkbox's `visibility`), so the selection can grow without hunting for hidden boxes.
+ * Unchecking the last one, or Clear, hides them.
+ */
+export function Body(props: ComponentProps<'div'>) {
+  return <div {...props} {...stylex.props(styles.body, bodyMarker)} />
+}

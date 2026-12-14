@@ -1,7 +1,6 @@
-import {Card} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
-import {Code, Text, Grid, VStack} from 'ui5'
 
+import {Card, Code, Text, Grid, VStack} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {isDev} from '../../../environment'
 import {useSchema} from '../../../hooks/useSchema'

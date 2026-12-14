@@ -1,71 +1,47 @@
+import * as stylex from '@stylexjs/stylex'
 import {type MouseEvent, useCallback, useRef} from 'react'
-import {css, styled} from 'styled-components'
 
-interface PositionProps {
-  $position: 'left' | 'right'
-}
-
-const Root = styled.div<PositionProps>`
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 9px;
-  z-index: 201;
-  cursor: ew-resize;
-
-  ${({$position}) =>
-    $position === 'right'
-      ? css`
-          right: -4px;
-        `
-      : css`
-          left: -4px;
-        `}
-
-  /* Border */
-  & > span:nth-child(1) {
-    display: block;
-    border-left: 1px solid var(--card-border-color);
-    position: absolute;
-    top: 0;
-    ${({$position}) =>
-      $position === 'right'
-        ? css`
-            right: 4px;
-          `
-        : css`
-            left: 4px;
-          `}
-    bottom: 0;
-    transition: opacity 200ms;
-  }
-
-  /* Hover effect */
-  & > span:nth-child(2) {
-    display: block;
-    position: absolute;
-    top: 0;
-    ${({$position}) =>
-      $position === 'right'
-        ? css`
-            right: 0px;
-          `
-        : css`
-            left: 0px;
-          `}
-    width: 9px;
-    bottom: 0;
-    background-color: var(--card-border-color);
-    opacity: 0;
-    transition: opacity 150ms;
-  }
-
-  @media (hover: hover) {
-    &:hover > span:nth-child(2) {
-      opacity: 0.2;
-    }
-  }
-`
+const styles = stylex.create({
+  root: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    width: 9,
+    zIndex: 201,
+    cursor: 'ew-resize',
+  },
+  rootRight: {right: -4},
+  rootLeft: {left: -4},
+  border: {
+    display: 'block',
+    borderLeftWidth: 1,
+    borderLeftStyle: 'solid',
+    borderLeftColor: 'var(--card-border-color)',
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    transitionProperty: 'opacity',
+    transitionDuration: '200ms',
+  },
+  borderRight: {right: 4},
+  borderLeft: {left: 4},
+  hover: {
+    display: 'block',
+    position: 'absolute',
+    top: 0,
+    width: 9,
+    bottom: 0,
+    backgroundColor: 'var(--card-border-color)',
+    opacity: {
+      default: 0,
+      [stylex.when.ancestor(':hover')]: {'default': 0, '@media (hover: hover)': 0.2},
+    },
+    transitionProperty: 'opacity',
+    transitionDuration: '150ms',
+  },
+  hoverRight: {right: 0},
+  hoverLeft: {left: 0},
+})
 
 export function Resizer(props: {
   onResize: (delta: number) => void
@@ -99,13 +75,22 @@ export function Resizer(props: {
     [onResize, onResizeStart],
   )
 
-  return (
-    <Root $position={position} onMouseDown={handleMouseDown}>
-      {/* Hover effect */}
-      <span />
+  const right = position === 'right'
 
+  return (
+    <div
+      {...stylex.props(
+        styles.root,
+        right ? styles.rootRight : styles.rootLeft,
+        stylex.defaultMarker(),
+      )}
+      onMouseDown={handleMouseDown}
+    >
       {/* Border */}
-      <span />
-    </Root>
+      <span {...stylex.props(styles.border, right ? styles.borderRight : styles.borderLeft)} />
+
+      {/* Hover effect */}
+      <span {...stylex.props(styles.hover, right ? styles.hoverRight : styles.hoverLeft)} />
+    </div>
   )
 }

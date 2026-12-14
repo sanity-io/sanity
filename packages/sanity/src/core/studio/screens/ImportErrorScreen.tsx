@@ -1,12 +1,11 @@
 /* oxlint-disable i18next/no-literal-string,@sanity/i18n/no-attribute-string-literals */
 import {SyncIcon} from '@sanity/icons/Sync'
-import {Card, Inline} from '@sanity/ui'
 import {useEffect, useMemo} from 'react'
 import {useSyncObservable} from 'react-rx'
 import {of, take, timer} from 'rxjs'
 import {map} from 'rxjs/operators'
-import {Heading, Code, Text, Container, VStack, Flex} from 'ui5'
 
+import {Card, Code, Container, Flex, Heading, Inline, Text, VStack} from '../../../kit'
 import {Button} from '../../../ui-components/button/Button'
 import {isDev} from '../../environment'
 import {reloadStudio} from '../reloadStudio'
@@ -60,13 +59,7 @@ export function ImportErrorScreen(props: {error: Error; eventId?: string; autoRe
                 <Card border radius={2} overflow="auto" padding={4} tone="critical">
                   <VStack gap={4}>
                     {error.message && (
-                      <Code
-                        size={1}
-                        style={{
-                          fontWeight: 'var(--sui-bold)',
-                        }}
-                        trim
-                      >
+                      <Code size={1} weight="bold" trim>
                         {error.message}
                       </Code>
                     )}

@@ -1,10 +1,44 @@
-import {type ButtonMode, type ButtonTone, Card, type CardTone} from '@sanity/ui'
-import {type ComponentType, type ElementType, type ReactNode} from 'react'
+import * as stylex from '@stylexjs/stylex'
+import {
+  cloneElement,
+  type ComponentType,
+  type ElementType,
+  isValidElement,
+  type ReactNode,
+} from 'react'
 import {useWorkspace} from 'sanity'
-import {Box, Flex, Icon} from 'ui5'
 
+import {
+  type ButtonMode,
+  type ButtonTone,
+  Card,
+  type CardTone,
+  Box,
+  Flex,
+  Icon,
+} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
-import {contentTruncatesChips} from './Banner.css'
+
+const styles = stylex.create({
+  /**
+   * For the variant banners: the sentence may narrow below its longest unbreakable run (an inline
+   * name chip), so a chip truncates inside the banner instead of widening it. Applied to the
+   * content element itself, the one child of the sentence's row.
+   */
+  contentTruncatesChips: {
+    minWidth: 0,
+    maxWidth: '100%',
+  },
+})
+
+/** The `content` element with the truncating-chip style added to its own `className`. */
+function withTruncatingChips(content: ReactNode): ReactNode {
+  if (!isValidElement<{className?: string}>(content)) return content
+  const chipClassName = stylex.props(styles.contentTruncatesChips).className
+  return cloneElement(content, {
+    className: [content.props.className, chipClassName].filter(Boolean).join(' '),
+  })
+}
 
 interface BannerProps {
   action?: {
@@ -124,10 +158,9 @@ export function Banner(props: BannerProps) {
               flexBasis="0%"
               minWidth="0"
               paddingY={2}
-              className={truncateChips ? contentTruncatesChips : undefined}
               style={{textWrap: 'balance'}}
             >
-              {content}
+              {truncateChips ? withTruncatingChips(content) : content}
             </Flex>
           </Flex>
 

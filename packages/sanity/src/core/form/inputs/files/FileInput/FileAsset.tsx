@@ -1,9 +1,8 @@
 import {isFileSource} from '@sanity/asset-utils'
 import {type AssetSource} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
-import {Flex, Box} from 'ui5'
 
+import {Card, Flex, Box} from '../../../../../kit'
 import {ChangeIndicator} from '../../../../changeIndicators/ChangeIndicator'
 import {AssetSourceBrowser} from '../common/AssetSourceBrowser'
 import {UploadPlaceholder} from '../common/UploadPlaceholder'

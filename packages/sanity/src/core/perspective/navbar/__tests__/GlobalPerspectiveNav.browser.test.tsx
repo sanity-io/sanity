@@ -1,16 +1,15 @@
 import {configure} from '@chromatic-com/vitest'
 import {UsersIcon} from '@sanity/icons/Users'
-import {BoundaryElementProvider, Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {type ReactNode} from 'react'
 import {route, RouterProvider} from 'sanity/router'
-import {Flex} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {expectStable} from '../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {BoundaryElementProvider, Card, Flex} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {GlobalPerspectiveNav} from '../GlobalPerspectiveNav'
 import {ReleasesNav} from '../releases/ReleasesNav'
@@ -25,10 +24,7 @@ const router = route.create('/', [
 // The open menu is a measurement, not a visual state worth archiving.
 configure({disableAutoSnapshot: true})
 
-/**
- * The open popover of the releases menu: `@sanity/ui` keeps closed menus mounted and hidden,
- * so the open one is picked by visibility.
- */
+/** The open popup of the releases menu, which mounts its content on open. */
 async function openReleasesMenu(): Promise<HTMLElement> {
   const trigger = page.getByTestId('global-perspective-menu-button')
   await expect.element(trigger).toBeVisible()
@@ -36,8 +32,8 @@ async function openReleasesMenu(): Promise<HTMLElement> {
   let popover: HTMLElement | undefined
   await expect
     .poll(() => {
-      popover = [...document.querySelectorAll<HTMLElement>('[data-ui="MenuButton__popover"]')].find(
-        (element) => element.checkVisibility(),
+      popover = [...document.querySelectorAll<HTMLElement>('[data-ui="Menu"]')].find((element) =>
+        element.checkVisibility(),
       )
       return popover
     })
@@ -76,7 +72,8 @@ describe('GlobalPerspectiveNav', () => {
 
     const popover = await openReleasesMenu()
     await expect.poll(() => popover.getBoundingClientRect().height).toBeGreaterThan(100)
-    expect(parseFloat(popover.style.maxHeight || 'Infinity')).toBeGreaterThan(100)
+    // The room the popup is given: `max-height: var(--available-height)`
+    expect(parseFloat(getComputedStyle(popover).maxHeight || 'Infinity')).toBeGreaterThan(100)
     const drafts = [...popover.querySelectorAll('[role="menuitem"]')].find((item) =>
       item.textContent?.includes('Drafts'),
     )

@@ -1,9 +1,9 @@
+import {semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {DocumentIcon} from '@sanity/icons/Document'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
-import {styled} from 'styled-components'
-import {Text, Box, Flex} from 'ui5'
 
+import {Box, Card, Flex, Text} from '../../../../../kit'
 import {useUnitFormatter} from '../../../../hooks/useUnitFormatter'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {ChangeList} from '../../../diff/components/ChangeList'
@@ -16,23 +16,17 @@ import {type DiffComponent, type ObjectDiff} from '../../../types'
 import {getHumanFriendlyBytes, getSizeDiff} from './helpers'
 import {type File, type FileAsset} from './types'
 
-const SizeDiff = styled.div`
-  ${({theme}) => `
-    --size-diff-positive: ${theme.sanity.color.solid.positive.enabled.bg /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-    --size-diff-negative: ${theme.sanity.color.solid.critical.enabled.bg /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-  `}
-  &:not([hidden]) {
-    display: inline-block;
-  }
-
-  [data-number='positive'] {
-    color: var(--size-diff-positive);
-  }
-
-  [data-number='negative'] {
-    color: var(--size-diff-negative);
-  }
-`
+const styles = stylex.create({
+  sizeDiff: {
+    display: 'inline-block',
+  },
+  positive: {
+    color: semantic['--sanity-color-solid-positive-enabled-bg'],
+  },
+  negative: {
+    color: semantic['--sanity-color-solid-critical-enabled-bg'],
+  },
+})
 
 export const FileFieldDiff: DiffComponent<ObjectDiff<File>> = ({diff, schemaType}) => {
   const {fromValue, toValue, fields} = diff
@@ -83,10 +77,11 @@ export const FileFieldDiff: DiffComponent<ObjectDiff<File>> = ({diff, schemaType
             {nextSize}
           </Text>
           {pctDiff !== 0 && (
-            <Card radius={2} padding={1} as={SizeDiff} marginLeft={2}>
+            <Card radius={2} padding={1} xstyle={styles.sizeDiff} marginLeft={2}>
               <Text
                 size={0}
                 data-number={pctDiff > 0 ? 'positive' : 'negative'}
+                xstyle={pctDiff > 0 ? styles.positive : styles.negative}
                 as="div"
                 trim={true}
               >

@@ -1,6 +1,6 @@
-import {Card, useClickOutsideEvent} from '@sanity/ui'
 import {cloneElement, useCallback, useMemo, useRef, useState} from 'react'
 
+import {Card, useClickOutsideEvent} from '../../../../kit'
 import {Popover, type PopoverProps} from '../../../../ui-components/popover/Popover'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type TFunction} from '../../../i18n/types'

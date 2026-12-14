@@ -1,23 +1,35 @@
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type Ref, useCallback, useMemo, useState} from 'react'
 import {usePerspective, useWorkspace} from 'sanity'
-import {Flex} from 'ui5'
 
 import {getCreatableVariantTarget} from '../../../../core/hooks/useTargetDocumentState'
 import {getDefaultVariant} from '../../../../core/perspective/getDefaultVariant'
 import {isReleaseDocument} from '../../../../core/releases/store/types'
 import {isPublishedPerspective} from '../../../../core/releases/util/util'
+import {Card, Flex} from '../../../../kit'
 import {usePaneRouter} from '../../../components/paneRouter/usePaneRouter'
 import {SpacerButton} from '../../../components/spacerButton/SpacerButton'
 import {EMPTY_PARAMS} from '../constants'
 import {DocumentGroupInventoryButton} from '../documentPanel/header/DocumentGroupInventoryButton'
 import {useDocumentPane} from '../useDocumentPane'
 import {DocumentBadges} from './DocumentBadges'
-import {root} from './DocumentStatusBar.css'
 import {DocumentStatusBarActions, HistoryStatusBarActions} from './DocumentStatusBarActions'
 import {DocumentStatusLine} from './DocumentStatusLine'
 import {RevisionStatusLine} from './RevisionStatusLine'
 import {useResizeObserver} from './useResizeObserver'
+
+const fadeIn = stylex.keyframes({
+  from: {opacity: 0.2},
+  to: {opacity: 1},
+})
+
+const styles = stylex.create({
+  root: {
+    animationName: fadeIn,
+    animationDuration: '0.3s',
+    animationTimingFunction: 'ease-out',
+  },
+})
 
 export interface DocumentStatusBarProps {
   actionsBoxRef?: Ref<HTMLDivElement>
@@ -106,7 +118,7 @@ export function DocumentStatusBar(props: DocumentStatusBarProps) {
 
   return (
     <Card
-      className={root}
+      xstyle={styles.root}
       key={showingRevision ? 'revision' : 'published'}
       tone={showingRevision ? 'caution' : undefined}
       radius={3}

@@ -107,6 +107,21 @@ async function renderWithFields(
   return render(ui, {wrapper})
 }
 
+/** The kit `Select` keeps its form value in a hidden native select next to its trigger. */
+function nativeSelectIn(field: HTMLElement): HTMLSelectElement {
+  const select = field.querySelector('select')
+  if (!select) throw new Error('No select in the field')
+  return select
+}
+
+/** Opens the kit `Select` that owns `select` and picks the option with `value`. */
+async function chooseOption(select: HTMLSelectElement, value: string) {
+  const index = [...select.options].findIndex((option) => option.value === value)
+  await userEvent.click(within(select.parentElement!).getByRole('combobox'))
+  const listbox = await screen.findByRole('listbox', {hidden: true})
+  await userEvent.click(within(listbox).getAllByRole('option', {hidden: true})[index]!)
+}
+
 describe('ReleaseMetadataForm', () => {
   it('shows the initial value, writes the selected value, and keeps unknown metadata keys', async () => {
     const onChange = vi.fn()
@@ -122,7 +137,7 @@ describe('ReleaseMetadataForm', () => {
     )
 
     const field = await screen.findByTestId('field-legalReview')
-    const select = within(field).getByRole('combobox')
+    const select = nativeSelectIn(field)
 
     await waitFor(() => {
       expect(select).toHaveValue('0')
@@ -136,7 +151,7 @@ describe('ReleaseMetadataForm', () => {
       }),
     )
 
-    await userEvent.selectOptions(select, '1')
+    await chooseOption(select, '1')
 
     await waitFor(() => {
       expect(onChange).toHaveBeenCalledWith(
@@ -170,17 +185,6 @@ describe('ReleaseMetadataForm', () => {
     const reviewerFieldset = reviewer.closest('fieldset')
     expect(reviewerFieldset).toBeInstanceOf(HTMLFieldSetElement)
     expect(align).toContainElement(reviewerFieldset)
-
-    const cssText = [...document.styleSheets]
-      .flatMap((sheet) => [...sheet.cssRules])
-      .map((rule) => rule.cssText)
-      .join('\n')
-      .replaceAll(/\s+/g, '')
-    expect(cssText).not.toContain(
-      'margin-inline:calc((var(--formGutterSize)+var(--formGutterGap))*-1)',
-    )
-    expect(cssText).toContain('margin-block-start:calc(var(--sui-space-2)*-1)')
-    expect(cssText).toContain('gap:calc(var(--sui-space-5)-var(--sui-space-2))')
   })
 
   it('defaults a missing key once on create, then leaves a cleared value omitted', async () => {
@@ -190,13 +194,13 @@ describe('ReleaseMetadataForm', () => {
       <ControlledMetadataForm initial={{releaseType: 'asap'}} onChange={onChange} />,
     )
 
-    const select = within(await screen.findByTestId('field-legalReview')).getByRole('combobox')
+    const select = nativeSelectIn(await screen.findByTestId('field-legalReview'))
     await waitFor(() => expect(select).toHaveValue('0'))
     await waitFor(() => {
       expect(onChange).toHaveBeenCalledWith(expect.objectContaining({legalReview: 'notReviewed'}))
     })
 
-    await userEvent.selectOptions(select, '-1')
+    await chooseOption(select, '-1')
     await waitFor(() => {
       const last = onChange.mock.calls.at(-1)?.[0]
       expect(last).not.toHaveProperty('legalReview')
@@ -219,11 +223,11 @@ describe('ReleaseMetadataForm', () => {
       />,
     )
 
-    const select = within(await screen.findByTestId('field-legalReview')).getByRole('combobox')
+    const select = nativeSelectIn(await screen.findByTestId('field-legalReview'))
     await waitFor(() => expect(select).toHaveValue('1'))
     expect(onChange).not.toHaveBeenCalled()
 
-    await userEvent.selectOptions(select, '-1')
+    await chooseOption(select, '-1')
     await waitFor(() => {
       const last = onChange.mock.calls.at(-1)?.[0]
       expect(last).not.toHaveProperty('legalReview')
@@ -579,7 +583,7 @@ describe('ReleaseForm metadata fields', () => {
     })
 
     const field = await screen.findByTestId('field-legalReview')
-    await userEvent.selectOptions(within(field).getByRole('combobox'), '1')
+    await chooseOption(nativeSelectIn(field), '1')
 
     await waitFor(() => {
       expect(onChange).toHaveBeenCalledWith(

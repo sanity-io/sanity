@@ -1,11 +1,10 @@
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {type Path} from '@sanity/types'
-import {useClickOutsideEvent} from '@sanity/ui'
 import {DEFAULT_DATE_FORMAT, format, parse} from '@sanity/util/legacyDateFormat'
 import {type KeyboardEvent, useCallback, useMemo, useRef, useState} from 'react'
 import ReactFocusLock from 'react-focus-lock'
-import {Flex, Box} from 'ui5'
 
+import {Box, Flex, useClickOutsideEvent} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {Popover} from '../../../../../ui-components/popover/Popover'
 import {type CalendarLabels} from '../../../../components/inputs/DateInputs/calendar/types'

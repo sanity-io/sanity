@@ -4,8 +4,11 @@ import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
 import {JsonIcon} from '@sanity/icons/Json'
 import {PackageIcon} from '@sanity/icons/Package'
 import {useState} from 'react'
+import {
+  IconButton,
+  Text,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {IconButton, Text} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -104,7 +107,7 @@ export function ResultActionsMenu({
               text={t('vision.result.export-csv')}
             >
               {csvUnavailable ? (
-                <Text className={styles.exportUnavailableHint} muted size={1}>
+                <Text as="span" className={styles.exportUnavailableHint} muted size={1}>
                   {csvUnavailableHint}
                 </Text>
               ) : null}

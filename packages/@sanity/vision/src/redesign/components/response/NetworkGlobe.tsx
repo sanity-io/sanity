@@ -1,6 +1,6 @@
-import {useTheme_v2 as useThemeV2} from '@sanity/ui'
 import {type Arc, type COBEOptions, type Marker} from 'cobe'
 import {useEffect, useRef} from 'react'
+import {useTheme_v2 as useThemeV2} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {type ApproximateLocation} from '../../util/timeZoneLocation'
 import * as styles from './NetworkGlobe.module.css'

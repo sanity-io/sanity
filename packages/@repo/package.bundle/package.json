@@ -13,6 +13,7 @@
     "@pandacss/vite": "catalog:",
     "@repo/browser-targets": "workspace:*",
     "@repo/css-modules-kit": "workspace:*",
+    "@repo/stylex": "workspace:*",
     "@repo/test-config": "workspace:*",
     "@repo/tsconfig": "workspace:*",
     "@sanity/pandacss-tsdown-plugin": "catalog:",

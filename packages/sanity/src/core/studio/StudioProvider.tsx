@@ -2,6 +2,7 @@ import {DeferredTelemetryProvider} from '@sanity/telemetry/react'
 import {ToastProvider} from '@sanity/ui/toast'
 import {lazy, type ReactNode, Suspense, useEffect, useMemo} from 'react'
 
+import {ToastProvider as KitToastProvider} from '../../kit'
 import {LoadingBlock} from '../components/loadingBlock/LoadingBlock'
 import {preloadWorkspaceResolver} from '../config/prepareConfig'
 import {errorReporter} from '../error/errorReporter'
@@ -86,40 +87,42 @@ export function StudioProvider({
       <ColorSchemeProvider onSchemeChange={onSchemeChange} scheme={scheme}>
         <ToastProvider paddingY={7} zOffset={Z_OFFSET.toast}>
           <FallbackLocaleProvider>
-            <StudioErrorBoundary>
-              <StudioRootErrorHandler>
-                <WorkspacesProvider
-                  config={config}
-                  basePath={basePath}
-                  LoadingComponent={LoadingBlock}
-                  primaryProjectId={primaryProjectId}
-                >
-                  <VisibleWorkspacesProvider>
-                    <ActiveWorkspaceMatcher
-                      unstable_history={history}
-                      NotFoundComponent={NotFoundScreen}
-                      LoadingComponent={LoadingBlock}
-                    >
-                      <ActiveWorkspaceLocaleProvider>
-                        <StudioThemeProvider>
-                          <UserColorManagerProvider>
-                            <ConfigErrorGate>
-                              <AuthBoundary
-                                LoadingComponent={LoadingBlock}
-                                AuthenticateComponent={AuthenticateScreen}
-                                NotAuthenticatedComponent={NotAuthenticatedScreen}
-                              >
-                                {_children}
-                              </AuthBoundary>
-                            </ConfigErrorGate>
-                          </UserColorManagerProvider>
-                        </StudioThemeProvider>
-                      </ActiveWorkspaceLocaleProvider>
-                    </ActiveWorkspaceMatcher>
-                  </VisibleWorkspacesProvider>
-                </WorkspacesProvider>
-              </StudioRootErrorHandler>
-            </StudioErrorBoundary>
+            <KitToastProvider paddingY={7}>
+              <StudioErrorBoundary>
+                <StudioRootErrorHandler>
+                  <WorkspacesProvider
+                    config={config}
+                    basePath={basePath}
+                    LoadingComponent={LoadingBlock}
+                    primaryProjectId={primaryProjectId}
+                  >
+                    <VisibleWorkspacesProvider>
+                      <ActiveWorkspaceMatcher
+                        unstable_history={history}
+                        NotFoundComponent={NotFoundScreen}
+                        LoadingComponent={LoadingBlock}
+                      >
+                        <ActiveWorkspaceLocaleProvider>
+                          <StudioThemeProvider>
+                            <UserColorManagerProvider>
+                              <ConfigErrorGate>
+                                <AuthBoundary
+                                  LoadingComponent={LoadingBlock}
+                                  AuthenticateComponent={AuthenticateScreen}
+                                  NotAuthenticatedComponent={NotAuthenticatedScreen}
+                                >
+                                  {_children}
+                                </AuthBoundary>
+                              </ConfigErrorGate>
+                            </UserColorManagerProvider>
+                          </StudioThemeProvider>
+                        </ActiveWorkspaceLocaleProvider>
+                      </ActiveWorkspaceMatcher>
+                    </VisibleWorkspacesProvider>
+                  </WorkspacesProvider>
+                </StudioRootErrorHandler>
+              </StudioErrorBoundary>
+            </KitToastProvider>
           </FallbackLocaleProvider>
         </ToastProvider>
       </ColorSchemeProvider>

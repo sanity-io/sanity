@@ -1,5 +1,4 @@
-import {Text, VStack} from 'ui5'
-
+import {Text, VStack} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {AlertStrip} from '../../components/AlertStrip'

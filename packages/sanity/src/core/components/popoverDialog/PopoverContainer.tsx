@@ -1,43 +1,59 @@
-import {
-  _responsive,
-  rem,
-  type ResponsiveWidthProps,
-  type ResponsiveWidthStyleProps,
-} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, type RefAttributes} from 'react'
-import {styled} from 'styled-components'
-import {Container, type ContainerProps} from 'ui5'
 
-// This is a workaround to make sure that the Container gets the correct width when used inside a popover.
-// The default Container uses `maxWidth` which doesn't work well with popovers because the popover
-// calculates its width based on the content width.
-const StyledContainer = styled(Container)<ResponsiveWidthStyleProps>((props) => {
-  const {theme} = props
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {container, media} = theme.sanity
+import {
+  Box,
+  type BoxProps,
+  Container,
+  type ContainerProps,
+  type Responsive,
+  themeValues,
+} from '../../../kit'
 
-  return _responsive(media, props.$width, (val) => ({
-    // Make sure that the Container gets the correct width when used inside a popover.
-    width: val === 'auto' ? 'none' : rem(container[val]),
-    // Make sure that the Container width is constrained by available space.
-    maxWidth: '100%',
-  }))
+type PopoverContainerWidth = number | 'auto'
+
+const styles = stylex.create({
+  // Make sure that the width is constrained by available space.
+  constrained: {maxWidth: '100%'},
 })
 
 interface PopoverContainerProps extends Omit<ContainerProps, 'width'> {
   children: ReactNode
-  width?: ResponsiveWidthProps['width']
+  width?: Responsive<PopoverContainerWidth>
 }
 
+/** A width in px for a container width index, none for `auto` so the width before it applies. */
+function toWidth(width: PopoverContainerWidth | null | undefined): string | null {
+  return width === undefined || width === null || width === 'auto'
+    ? null
+    : `${themeValues.container[width]}px`
+}
+
+function toWidths(
+  width: Responsive<PopoverContainerWidth>,
+): readonly (PopoverContainerWidth | null | undefined)[] {
+  return typeof width === 'number' || width === 'auto' ? [width] : width
+}
+
+// This is a workaround to make sure that the container gets the correct width when used inside a popover.
+// The default `Container` uses `maxWidth` which doesn't work well with popovers because the popover
+// calculates its width based on the content width.
 export function PopoverContainer(props: PopoverContainerProps & RefAttributes<HTMLDivElement>) {
   const {ref, width = [], ...restProps} = props
+  const widths = toWidths(width)
+
+  if (widths.length === 0) {
+    return <Container {...restProps} data-ui="PopoverContainer" ref={ref} />
+  }
 
   return (
-    <StyledContainer
-      {...restProps}
+    <Box
+      {...(restProps as BoxProps)}
       data-ui="PopoverContainer"
-      $width={Array.isArray(width) ? width : [width]}
+      marginX="auto"
       ref={ref}
+      width={widths.map(toWidth)}
+      xstyle={styles.constrained}
     />
   )
 }

@@ -1,23 +1,21 @@
+import {semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {DocumentIcon} from '@sanity/icons/Document'
-import {TextSkeleton} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
+import * as stylex from '@stylexjs/stylex'
 import {IntentLink} from 'sanity/router'
-import {styled} from 'styled-components'
-import {Text, Flex, Icon} from 'ui5'
 
+import {Flex, Icon, Text, TextSkeleton} from '../../../../kit'
 import {useSchema} from '../../../hooks/useSchema'
 import {getDefaultVariant} from '../../../perspective/getDefaultVariant'
 import {usePerspective} from '../../../perspective/usePerspective'
 import {useDocumentPreviewValues} from '../../hooks/useDocumentPreviewValues'
 
-const StyledIntentLink = styled(IntentLink)((props) => {
-  const theme = getTheme_v2(props.theme)
-
-  return `
-  text-decoration: underline;
-  text-decoration-color: ${theme.color.input.default.enabled.border};
-  text-underline-offset: 2px;
-`
+const styles = stylex.create({
+  link: {
+    textDecorationLine: 'underline',
+    textDecorationColor: semantic['--sanity-color-input-default-enabled-border'],
+    textUnderlineOffset: 2,
+    maxWidth: '20ch',
+  },
 })
 export function DocumentPreview({
   documentId,
@@ -43,17 +41,17 @@ export function DocumentPreview({
 
   return (
     <Flex alignItems="center" gap={2}>
-      <Icon icon={DocumentIcon} size={1} style={{margin: '-0.375rem'}} />
+      <Icon icon={DocumentIcon} size={1} trim />
       {isLoading ? (
         <TextSkeleton size={1} muted />
       ) : (
         <Text
           size={1}
-          as={StyledIntentLink}
+          as={IntentLink}
           intent="edit"
           params={{id: documentId, type: documentType}}
           weight="medium"
-          style={{maxWidth: '20ch'}}
+          xstyle={styles.link}
           truncate={1}
           trim={true}
         >

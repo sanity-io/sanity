@@ -1,4 +1,4 @@
-import {BoundaryElementProvider, Card, type CardProps} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {
   type HTMLProps,
   type ReactNode,
@@ -11,11 +11,10 @@ import {
   type RefAttributes,
 } from 'react'
 import {PaneContext} from 'sanity/_singletons'
-import {styled} from 'styled-components'
-import {Code, Flex} from 'ui5'
 
 import {LegacyLayerProvider} from '../../../core/components/transitional/LegacyLayerProvider'
 import {IsLastPaneProvider} from '../../../core/tasks/context/isLastPane/IsLastPaneProvider'
+import {BoundaryElementProvider, Card, type CardProps, Code, Flex} from '../../../kit'
 import {PANE_COLLAPSED_WIDTH, PANE_DEBUG, PANE_DEFAULT_MIN_WIDTH} from './constants'
 import {PaneDivider} from './PaneDivider'
 import {usePaneLayout} from './usePaneLayout'
@@ -31,13 +30,14 @@ interface PaneProps {
   selected?: boolean
 }
 
-const Root = styled(Card)`
-  outline: none;
-
-  // NOTE: This will render a border to the right side of each pane
-  // without taking up physical space.
-  box-shadow: 1px 0 0 var(--card-border-color);
-`
+const styles = stylex.create({
+  root: {
+    outline: 'none',
+    // NOTE: This will render a border to the right side of each pane
+    // without taking up physical space.
+    boxShadow: '1px 0 0 var(--card-border-color)',
+  },
+})
 
 /**
  * @hidden
@@ -45,7 +45,7 @@ const Root = styled(Card)`
  */
 export function Pane(
   props: PaneProps &
-    Omit<CardProps, 'as' | 'overflow'> &
+    Omit<CardProps, 'as' | 'overflow' | 'flex' | 'minWidth' | 'maxWidth'> &
     Omit<HTMLProps<HTMLDivElement>, 'as' | 'height' | 'hidden' | 'id' | 'style'> &
     RefAttributes<HTMLDivElement>,
 ) {
@@ -196,7 +196,7 @@ export function Pane(
       <LegacyLayerProvider zOffset="pane">
         <PaneContext.Provider value={contextValue}>
           <IsLastPaneProvider isLastPane={isLast}>
-            <Root
+            <Card
               data-testid="pane"
               data-ui="Pane"
               tone="inherit"
@@ -209,6 +209,7 @@ export function Pane(
               data-pane-selected={selected ? '' : undefined}
               ref={setRef}
               style={style}
+              xstyle={styles.root}
             >
               {PANE_DEBUG && (
                 <Card padding={4} tone={expanded ? 'primary' : 'caution'}>
@@ -233,7 +234,7 @@ export function Pane(
                   </Flex>
                 )}
               </BoundaryElementProvider>
-            </Root>
+            </Card>
           </IsLastPaneProvider>
         </PaneContext.Provider>
       </LegacyLayerProvider>

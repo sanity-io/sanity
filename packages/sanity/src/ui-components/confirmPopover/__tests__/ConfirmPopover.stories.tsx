@@ -4,8 +4,8 @@ import {ConfirmPopoverStory} from './ConfirmPopoverStory'
 
 /**
  * The studio's inline confirmation popover. Footer buttons inherit card/button
- * tones, so a ui5 migration can change both layout (portal placement, min
- * width) and the critical/caution confirm treatment without a type error.
+ * tones, so a change can alter both layout (placement, min width) and the
+ * critical/caution confirm treatment without a type error.
  * The harness wraps `TestWrapper` because cancel/confirm labels resolve
  * through studio i18n.
  */

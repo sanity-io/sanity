@@ -99,9 +99,10 @@ function PaneHeaderActionIntentButton(props: {intent: Intent; node: _PaneMenuIte
 
   return (
     <StatusButton
-      forwardedAs="a"
+      // An anchor ignores `disabled`, so a disabled action renders as a button without a URL
+      as={isDisabled ? undefined : 'a'}
       disabled={isDisabled}
-      href={intentLink.href}
+      href={isDisabled ? undefined : intentLink.href}
       icon={node.icon}
       onClick={handleClick}
       selected={node.selected}

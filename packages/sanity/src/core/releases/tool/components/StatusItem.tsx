@@ -1,6 +1,6 @@
-import {Card} from '@sanity/ui'
 import {type ReactNode} from 'react'
-import {Text, Box, Flex} from 'ui5'
+
+import {Box, Card, Flex, Text} from '../../../../kit'
 
 export function StatusItem(props: {avatar?: ReactNode; text: ReactNode; testId?: string}) {
   const {avatar, text, testId} = props

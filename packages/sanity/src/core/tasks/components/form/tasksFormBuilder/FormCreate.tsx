@@ -1,10 +1,8 @@
 import {TrashIcon} from '@sanity/icons/Trash'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Switch} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useEffect, useState, useEffectEvent} from 'react'
-import {Text, Flex, Box} from 'ui5'
 
+import {Box, Flex, Switch, Text, useToast} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {set} from '../../../../form/patch/patch'
 import {type ObjectInputProps} from '../../../../form/types/inputProps'
@@ -131,7 +129,11 @@ export function FormCreate(props: ObjectInputProps) {
           )}
 
           <Flex alignItems="center" gap={2} justifyContent={'flex-end'} flexBasis="0%" flexGrow={1}>
-            <Switch onChange={handleCreateMore} checked={createMore} />
+            <Switch
+              aria-label={t('form.input.create-more.text')}
+              onChange={handleCreateMore}
+              checked={createMore}
+            />
             <Text size={1} muted as="div" trim={true}>
               {t('form.input.create-more.text')}
             </Text>

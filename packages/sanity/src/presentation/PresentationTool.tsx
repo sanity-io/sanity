@@ -14,7 +14,7 @@ import {
   urlSearchParamVercelProtectionBypass,
   urlSearchParamVercelSetBypassCookie,
 } from '@sanity/preview-url-secret/constants'
-import {BoundaryElementProvider, useMediaIndex} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useActorRef, useSelector} from '@xstate/react'
 import {
   lazy,
@@ -28,11 +28,11 @@ import {
 } from 'react'
 import {type SanityDocument, type Tool, useDataset, useProjectId, useWorkspace} from 'sanity'
 import {type RouterContextValue, useRouter} from 'sanity/router'
-import {Flex} from 'ui5'
 
 import {COMMENTS_INSPECTOR_NAME} from '../core/comments/constants'
 import {type CommentIntentGetter} from '../core/comments/types'
 import {useUnique} from '../core/util/useUnique'
+import {BoundaryElementProvider, Flex, useMediaIndex} from '../kit'
 import {DEFAULT_TOOL_NAME, EDIT_INTENT_MODE, NARROW_MEDIA_INDEX} from './constants'
 import PostMessageFeatures from './features/PostMessageFeatures'
 import {presentationMachine} from './machines/presentation-machine'
@@ -50,7 +50,6 @@ import {PresentationNavigateProvider} from './PresentationNavigateProvider'
 import {PresentationNavigator, usePresentationNavigator} from './PresentationNavigator'
 import {PresentationParamsProvider} from './PresentationParamsProvider'
 import {PresentationProvider} from './PresentationProvider'
-import {container} from './PresentationTool.css'
 import {Preview} from './preview/Preview'
 import {
   type FrameState,
@@ -74,6 +73,12 @@ import {usePresentationVariant} from './usePresentationVariant'
 import {useStatus} from './useStatus'
 import {useTargetOrigin} from './useTargetOrigin'
 import {debounce} from './util/debounce'
+
+const styles = stylex.create({
+  container: {
+    overflowX: 'auto',
+  },
+})
 
 const LiveQueries = lazy(() => import('./loader/LiveQueries'))
 const PostMessageDocuments = lazy(() => import('./overlays/PostMessageDocuments'))
@@ -558,7 +563,7 @@ export default function PresentationTool(props: {
           <PresentationParamsProvider params={params}>
             <SharedStateProvider comlink={visualEditingComlink}>
               <Flex
-                className={container}
+                xstyle={styles.container}
                 data-testid="presentation-root"
                 flexDirection="column"
                 height="100%"

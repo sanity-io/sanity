@@ -2,9 +2,8 @@ import {
   type GlobalDocumentReferenceSchemaType,
   type GlobalDocumentReferenceValue,
 } from '@sanity/types'
-import {TextSkeleton} from '@sanity/ui'
-import {Text, Flex, type TextProps} from 'ui5'
 
+import {Flex, Text, type TextProps, TextSkeleton} from '../../../../kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
 import {GlobalDocumentReferencePreview} from './GlobalDocumentReferencePreview'

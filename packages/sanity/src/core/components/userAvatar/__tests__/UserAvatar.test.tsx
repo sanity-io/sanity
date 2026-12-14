@@ -9,7 +9,7 @@ import {useCurrentUser} from '../../../store/user/hooks'
 import {type UserStore} from '../../../store/user/userStore'
 import {ColorSchemeProvider} from '../../../studio/colorScheme'
 import {UserColorManagerProvider} from '../../../user-color/provider'
-import {UserAvatar} from '../UserAvatar'
+import {AvatarSkeleton, UserAvatar} from '../UserAvatar'
 
 vi.mock('../../../store/datastores', () => ({useUserStore: vi.fn()}))
 vi.mock('../../../store/user/hooks', () => ({useCurrentUser: vi.fn()}))
@@ -253,8 +253,9 @@ describe('UserAvatar', () => {
         </>,
       )
 
+      // jsdom loads no stylesheet, so the sizes are compared by their StyleX classes
       const [legacy, small, medium] = [...container.querySelectorAll(SKELETON)].map(
-        (skeleton) => getComputedStyle(skeleton).width,
+        (skeleton) => skeleton.className,
       )
       expect(legacy).toBe(small)
       expect(legacy).not.toBe(medium)
@@ -309,5 +310,25 @@ describe('UserAvatar', () => {
       expect(screen.getByLabelText('Ada Lovelace')).toBeInTheDocument()
       expect(getUser).toHaveBeenCalledWith(ada.id)
     })
+  })
+})
+
+describe('AvatarSkeleton', () => {
+  it('passes its other props and ref on to the skeleton', () => {
+    let refElement: HTMLDivElement | null = null
+    render(
+      <AvatarSkeleton
+        $size={0}
+        data-testid="avatar-skeleton"
+        ref={(element) => {
+          refElement = element
+        }}
+        title="Loading"
+      />,
+    )
+
+    const skeleton = screen.getByTestId('avatar-skeleton')
+    expect(skeleton).toHaveAttribute('title', 'Loading')
+    expect(refElement).toBe(skeleton)
   })
 })

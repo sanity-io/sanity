@@ -9,7 +9,10 @@ import {
   useState,
   ViewTransition,
 } from 'react'
-import {Flex, TooltipGroup} from 'ui5'
+import {
+  Flex,
+  TooltipDelayGroupProvider,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {useVisionTelemetry} from '../../__telemetry__/useVisionTelemetry'
 import {useSavedQueries} from '../../hooks/useSavedQueries'
@@ -29,7 +32,6 @@ import {
 } from '../store/VisionActorContext'
 import {selectActiveTab, selectOpenDrawer, toTabDrawer, visionMachine} from '../store/visionMachine'
 import {loadVisionState, type VisionStorageDefaults} from '../store/visionStorage'
-import {cx} from '../util/cx'
 import {estimateVisionLayoutWidths, getVisionLayout} from '../util/visionLayout'
 import {AiCreditsUpsellProvider} from './AiCreditsUpsell'
 import {AiFeaturesProvider} from './AiFeaturesProvider'
@@ -43,7 +45,6 @@ import {VisionSidebar} from './sidebar/VisionSidebar'
 import {QueryTab, type QueryTabProps} from './tabs/QueryTab'
 import {QueryTabBar} from './tabs/QueryTabBar'
 import {HiddenQueryTabContext} from './tabs/queryTabShown'
-import * as themeStyles from './themeTokens.module.css'
 import {VisionDialogs} from './VisionDialogs'
 import {VisionUrlState} from './VisionUrlState'
 import {VisionWebMcp} from './VisionWebMcp'
@@ -51,6 +52,9 @@ import {VisionWebMcp} from './VisionWebMcp'
 interface VisionRootStyle extends CSSProperties {
   '--vision-bottom-bar-height': string
 }
+
+/** The first tooltip waits a moment; once one is open, its neighbours open without waiting */
+const TOOLTIP_DELAY = {open: 400, close: 0} as const
 
 const ROOT_STYLE: VisionRootStyle = {'--vision-bottom-bar-height': `${PANEL_HEADER_HEIGHT}px`}
 
@@ -165,9 +169,9 @@ export function VisionRedesign(props: VisionRedesignProps) {
                 <AiCreditsUpsellProvider projectId={projectId}>
                   {/* The first tooltip waits a moment so passing the pointer over a control does
                       not flash one; once one is open, its neighbours open without waiting */}
-                  <TooltipGroup className={styles.tooltipGroup}>
+                  <TooltipDelayGroupProvider delay={TOOLTIP_DELAY}>
                     <Flex
-                      className={cx(styles.root, themeStyles.themeTokens)}
+                      className={styles.root}
                       data-testid="vision-root"
                       data-vision-layout={layout}
                       height="100%"
@@ -212,7 +216,7 @@ export function VisionRedesign(props: VisionRedesignProps) {
                     <VisionUrlState tab={activeTab} />
                     <OpenSavedQueriesAsTabs />
                     <VisionWebMcp tab={activeTab} />
-                  </TooltipGroup>
+                  </TooltipDelayGroupProvider>
                 </AiCreditsUpsellProvider>
               </AiFeaturesProvider>
             </TabDrawerSlotContext.Provider>

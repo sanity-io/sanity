@@ -1,6 +1,6 @@
 /* oxlint-disable @sanity/i18n/no-attribute-template-literals */
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import startCase from 'lodash-es/startCase.js'
 import {
   Activity,
@@ -17,9 +17,8 @@ import {
 } from 'react'
 import {MountedToolsContext, NavbarContext, RouterContext} from 'sanity/_singletons'
 import {RouteScope, useRouterState} from 'sanity/router'
-import {styled} from 'styled-components'
-import {Box, Flex} from 'ui5'
 
+import {Box, Card, Flex} from '../../kit'
 import {LoadingBlock} from '../components/loadingBlock/LoadingBlock'
 import {isDefaultRouteTool} from '../config/isDefaultRouteTool'
 import {type ActiveToolLayoutProps} from '../config/studio/types'
@@ -44,16 +43,17 @@ const DetectViteDevServerStopped = lazy(() => import('./ViteDevServerStopped'))
 
 const detectViteDevServerStopped = import.meta.hot && process.env.NODE_ENV === 'development'
 
-const SearchFullscreenPortalCard = styled(Card)`
-  height: 100%;
-  left: 0;
-  overflow: hidden;
-  overflow: clip;
-  position: fixed;
-  top: 0;
-  width: 100%;
-  z-index: 200;
-`
+const styles = stylex.create({
+  searchFullscreenPortal: {
+    height: '100%',
+    left: 0,
+    overflow: 'clip',
+    position: 'fixed',
+    top: 0,
+    width: '100%',
+    zIndex: 200,
+  },
+})
 
 // Module-level one-shot guard so the event fires once per page load, not
 // per-mount (StrictMode double-mounts in dev; re-mounting Studio shouldn't
@@ -235,7 +235,7 @@ export function StudioLayoutComponent() {
           <ToolNotFoundScreen toolName={activeToolName} />
         )}
         {searchFullscreenOpen && (
-          <SearchFullscreenPortalCard ref={setSearchFullscreenPortalEl} overflow="auto" />
+          <Card ref={setSearchFullscreenPortalEl} xstyle={styles.searchFullscreenPortal} />
         )}
         {reactActivityModeEnabled ? (
           <StudioErrorBoundary>

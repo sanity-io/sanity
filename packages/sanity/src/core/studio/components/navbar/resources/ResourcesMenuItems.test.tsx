@@ -1,5 +1,3 @@
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, render, screen} from '@testing-library/react'
 import {type ReactNode} from 'react'
 import {type ObservablePromise, preloadObservablePromise} from 'react-rx'
@@ -7,6 +5,7 @@ import {of, Subject} from 'rxjs'
 import semver from 'semver'
 import {describe, expect, it, vi} from 'vitest'
 
+import {LayerProvider, KitRoot} from '../../../../../kit'
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {type ResourcesResponse} from './helper-functions/types'
 import {ResourcesMenuItems} from './ResourcesMenuItems'
@@ -29,13 +28,12 @@ vi.mock('../../../../store/datastores', () => ({
   useProjectStore: () => ({getGrants: () => of([])}),
 }))
 
-const theme = buildTheme()
 const wrapper = ({children}: {children: ReactNode}) => (
-  <ThemeProvider theme={theme}>
+  <KitRoot>
     <LayerProvider>
       <Menu>{children}</Menu>
     </LayerProvider>
-  </ThemeProvider>
+  </KitRoot>
 )
 
 const response: ResourcesResponse = {
@@ -80,7 +78,7 @@ describe('ResourcesMenuItems', () => {
     await renderMenuItems(preloadObservablePromise(response$))
     const versionRow = screen.getByTestId('menu-item-studio-version')
     const loadingBlock = screen.getByTestId('loading-block')
-    const [divider] = screen.getAllByRole('separator')
+    const [divider] = screen.getAllByRole('separator', {hidden: true})
     // The boundary sits below the version row and the divider, so only the sections slot waits
     expect(precedes(versionRow, divider)).toBe(true)
     expect(precedes(divider, loadingBlock)).toBe(true)

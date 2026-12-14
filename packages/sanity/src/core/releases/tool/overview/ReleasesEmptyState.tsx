@@ -1,6 +1,4 @@
-import {Inline} from '@sanity/ui'
-import {Text, Flex} from 'ui5'
-
+import {Flex, Inline, Text} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useReleasesUpsell} from '../../contexts/upsell/useReleasesUpsell'

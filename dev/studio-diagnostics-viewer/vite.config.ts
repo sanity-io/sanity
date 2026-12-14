@@ -1,6 +1,7 @@
 import {fileURLToPath} from 'node:url'
 
 import {sanityPandaCss} from '@repo/pandacss/vite'
+import {sanityStylex} from '@repo/stylex/vite'
 import viteReact from '@vitejs/plugin-react'
 import {defaultClientConditions, defineConfig, normalizePath} from 'vite'
 
@@ -20,6 +21,7 @@ export default defineConfig(({command}) => ({
     ...(command === 'serve'
       ? sanityPandaCss({entry: new RegExp(`^${escapeRegExp(ENTRY_ID)}(?:\\?|$)`)})
       : []),
+    ...sanityStylex(),
   ],
   // Dev resolves the sanity package to workspace sources (same trick as the
   // dev studios' cli configs), so `pnpm dev:studio-diagnostics` works without

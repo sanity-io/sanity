@@ -1,6 +1,6 @@
 /**
- * Dialogs render their content into the hosting pane's portal — outside the pane's DOM
- * subtree — and shadow the ambient `BoundaryElementProvider` with their own scroll box (#12721).
+ * Dialogs render their content in the top layer — outside the pane's DOM subtree — and shadow the
+ * ambient `BoundaryElementProvider` with their own scroll box (#12721).
  * Popovers that may escape the dialog (reference results, the array insert menu) must still
  * resolve to the pane's declared portal boundary from inside every dialog implementation.
  *
@@ -8,12 +8,12 @@
  * #14661 / #14726 happened, so these tests mount the real wrappers under a pane-shaped surface
  * and let them portal for real.
  */
-import {BoundaryElementProvider, PortalProvider} from '@sanity/ui'
 import {render, waitFor} from '@testing-library/react'
 import {type ReactNode, useLayoutEffect, useMemo, useState} from 'react'
 import {beforeEach, describe, expect, test, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../test/testUtils/TestProvider'
+import {BoundaryElementProvider, PortalProvider} from '../../../kit'
 import {PortalBoundaryProvider} from '../../components/portalBoundary/PortalBoundaryProvider'
 import {usePortalBoundary} from '../../components/portalBoundary/usePortalBoundary'
 import {useReferenceAutocompletePopoverBoundary} from '../hooks/useReferenceAutocompletePopoverBoundary'
@@ -187,11 +187,11 @@ describe('dialogs keep the pane as boundary for popovers that escape them', () =
       })
       expect(capture.current?.portalBoundary).toBe(pane.scroller)
 
-      // The dialog really portaled out of the pane's DOM subtree — the case a containment test
-      // between pane and input gets wrong.
+      // The popup really left the pane's DOM subtree, into the top layer — the case a containment
+      // test between pane and input gets wrong.
       const probe = capture.current!.probe
       expect(pane.scroller!.contains(probe)).toBe(false)
-      expect(pane.portal!.contains(probe)).toBe(true)
+      expect(probe.closest('[popover]')).not.toBeNull()
     })
   }
 })

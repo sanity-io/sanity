@@ -3,6 +3,7 @@ import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {useDocumentVersions} from '../../../../core/releases/hooks/useDocumentVersions'
+import {withKitToasts} from '../../../__tests__/withKitToasts'
 import {structureUsEnglishLocaleBundle} from '../../../i18n'
 import {ConfirmDeleteDialog} from '../ConfirmDeleteDialog'
 import {useReferringDocuments} from '../useReferringDocuments'
@@ -54,7 +55,9 @@ describe('ConfirmDeleteDialog', () => {
 
   it('uses single-document copy when only one version exists', async () => {
     mockUseDocumentVersions.mockReturnValue(withVersions(1))
-    const wrapper = await createTestProvider({resources: [structureUsEnglishLocaleBundle]})
+    const wrapper = withKitToasts(
+      await createTestProvider({resources: [structureUsEnglishLocaleBundle]}),
+    )
 
     render(<ConfirmDeleteDialog id="doc1" type="post" onCancel={vi.fn()} onConfirm={vi.fn()} />, {
       wrapper,
@@ -68,7 +71,9 @@ describe('ConfirmDeleteDialog', () => {
 
   it('uses all-versions copy when multiple versions exist', async () => {
     mockUseDocumentVersions.mockReturnValue(withVersions(3))
-    const wrapper = await createTestProvider({resources: [structureUsEnglishLocaleBundle]})
+    const wrapper = withKitToasts(
+      await createTestProvider({resources: [structureUsEnglishLocaleBundle]}),
+    )
 
     render(<ConfirmDeleteDialog id="doc1" type="post" onCancel={vi.fn()} onConfirm={vi.fn()} />, {
       wrapper,
@@ -87,7 +92,9 @@ describe('ConfirmDeleteDialog', () => {
       ...noReferences,
       totalCount: 2,
     } as unknown as ReturnType<typeof useReferringDocuments>)
-    const wrapper = await createTestProvider({resources: [structureUsEnglishLocaleBundle]})
+    const wrapper = withKitToasts(
+      await createTestProvider({resources: [structureUsEnglishLocaleBundle]}),
+    )
 
     render(<ConfirmDeleteDialog id="doc1" type="post" onCancel={vi.fn()} onConfirm={vi.fn()} />, {
       wrapper,
@@ -101,7 +108,9 @@ describe('ConfirmDeleteDialog', () => {
     mockUseDocumentVersions.mockReturnValue({data: [], loading: true} as unknown as ReturnType<
       typeof useDocumentVersions
     >)
-    const wrapper = await createTestProvider({resources: [structureUsEnglishLocaleBundle]})
+    const wrapper = withKitToasts(
+      await createTestProvider({resources: [structureUsEnglishLocaleBundle]}),
+    )
 
     render(<ConfirmDeleteDialog id="doc1" type="post" onCancel={vi.fn()} onConfirm={vi.fn()} />, {
       wrapper,
@@ -114,7 +123,9 @@ describe('ConfirmDeleteDialog', () => {
 
   it('skips incoming ref validations on versions and shows a simple unpublish confirm when incoming refs are disabled', async () => {
     mockUseDocumentVersions.mockReturnValue(withVersions(1))
-    const wrapper = await createTestProvider({resources: [structureUsEnglishLocaleBundle]})
+    const wrapper = withKitToasts(
+      await createTestProvider({resources: [structureUsEnglishLocaleBundle]}),
+    )
 
     render(
       <ConfirmDeleteDialog
@@ -131,7 +142,7 @@ describe('ConfirmDeleteDialog', () => {
     expect(mockUseReferringDocuments).toHaveBeenCalledWith('doc1', {enabled: false})
     expect(await screen.findByText('Unpublish now')).toBeInTheDocument()
     expect(screen.queryByText('Unpublish anyway')).not.toBeInTheDocument()
-    expect(screen.getByRole('dialog')).toHaveTextContent(
+    expect(screen.getByRole('dialog', {hidden: true})).toHaveTextContent(
       'Are you sure you want to unpublish “Doc title”?',
     )
   })

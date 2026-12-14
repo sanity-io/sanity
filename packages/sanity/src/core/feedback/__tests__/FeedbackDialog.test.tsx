@@ -51,7 +51,6 @@ describe('FeedbackDialog', () => {
     )
 
     const consentSwitch = screen.getByLabelText('Can we follow up with you about this feedback?')
-    expect(consentSwitch.tagName).toBe('INPUT')
-    expect(consentSwitch).toHaveAttribute('type', 'checkbox')
+    expect(consentSwitch).toHaveAttribute('role', 'switch')
   })
 })

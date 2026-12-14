@@ -1,32 +1,69 @@
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {type Path} from '@sanity/types'
-import {type LayerContextValue, Card} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
-import {css, styled} from 'styled-components'
+import * as stylex from '@stylexjs/stylex'
+import {type ComponentProps} from 'react'
 
+import {Card, type LayerContextValue} from '../../../kit'
 import {pathToAnchorIdent} from '../../form/utils/pathToAnchorIdent'
 
-interface Props {
-  $path: Path
-  $layer: LayerContextValue
+const ANCHOR_PATH = '--divergence-overlay-anchor'
+const LAYER_Z_INDEX = '--divergence-overlay-z-index'
+const ANCHORED = '@supports (position-anchor: --anchor)'
+
+const styles = stylex.create({
+  overlay: {
+    inlineSize: {
+      default: '100%',
+      [ANCHORED]: `calc(anchor-size(inline) + ${primitives['--sanity-space-5']})`,
+    },
+    marginBlockStart: primitives['--sanity-space-3'],
+    position: {
+      default: null,
+      [ANCHORED]: 'fixed',
+    },
+    positionAnchor: {
+      default: null,
+      [ANCHORED]: `var(${ANCHOR_PATH})`,
+    },
+    positionArea: {
+      default: null,
+      [ANCHORED]: 'block-end span-all',
+    },
+    positionTryFallbacks: {
+      default: null,
+      [ANCHORED]: 'flip-block',
+    },
+    zIndex: {
+      default: null,
+      [ANCHORED]: `var(${LAYER_Z_INDEX})`,
+    },
+  },
+})
+
+type DivergenceOverlayProps = ComponentProps<typeof Card> & {
+  /** The path of the input the overlay opens under. */
+  path: Path
+  layer: LayerContextValue
 }
 
 /**
+ * The detail of a divergence, anchored under the input it belongs to where the browser supports
+ * anchor positioning, and in the flow of the field otherwise.
+ *
  * @internal
  */
-export const DivergenceOverlay = styled(Card)<Props>(({$path, $layer, ...props}) => {
-  const theme = getTheme_v2(props.theme)
+export function DivergenceOverlay(props: DivergenceOverlayProps) {
+  const {path, layer, style, xstyle, ...rest} = props
 
-  return css`
-    inline-size: 100%;
-    margin-block-start: ${theme.space[3]}px;
-
-    @supports (position-anchor: --anchor) {
-      position: fixed;
-      position-anchor: ${pathToAnchorIdent('input', $path)};
-      position-area: block-end span-all;
-      position-try-fallbacks: flip-block;
-      inline-size: calc(anchor-size(inline) + ${theme.space[5]}px);
-      z-index: ${$layer.zIndex};
-    }
-  `
-})
+  return (
+    <Card
+      {...rest}
+      style={{
+        [ANCHOR_PATH]: pathToAnchorIdent('input', path),
+        [LAYER_Z_INDEX]: layer.zIndex,
+        ...style,
+      }}
+      xstyle={[styles.overlay, xstyle]}
+    />
+  )
+}

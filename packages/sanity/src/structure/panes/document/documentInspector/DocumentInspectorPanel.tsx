@@ -1,7 +1,7 @@
 import {Suspense, useCallback} from 'react'
-import {Box} from 'ui5'
 
 import {Resizable} from '../../../../core/components/resizer/Resizable'
+import {Box} from '../../../../kit'
 import {usePane} from '../../../components/pane/usePane'
 import {useStructureTool} from '../../../useStructureTool'
 import {DOCUMENT_INSPECTOR_MAX_WIDTH, DOCUMENT_INSPECTOR_MIN_WIDTH} from '../constants'

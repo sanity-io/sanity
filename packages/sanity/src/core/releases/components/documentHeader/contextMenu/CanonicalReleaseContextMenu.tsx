@@ -2,12 +2,11 @@ import {type ReleaseDocument} from '@sanity/client'
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {MenuDivider} from '@sanity/ui/menu'
 import {memo} from 'react'
 import {IntentLink} from 'sanity/router'
-import {Spinner} from 'ui5'
 
-import {Menu} from '../../../../../ui-components/menu/Menu'
+import {MenuDivider, Spinner} from '../../../../../kit'
+import {Menu, type MenuProps} from '../../../../../ui-components/menu/Menu'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useWorkspace} from '../../../../studio/workspace'
@@ -22,6 +21,8 @@ import {useHasCopyToDraftOption} from './CopyToDraftsMenuItem'
 import {CopyToReleaseMenuGroup} from './CopyToReleaseMenuGroup'
 
 interface CanonicalReleaseContextMenuProps {
+  /** How the menu opens, when no `MenuButton` does: `open`, `anchor` and the like. */
+  menuProps?: MenuProps
   bundleId: string
   /** Where the menu is opened, reported when "View release" is followed */
   releaseLinkLocation: Extract<ReleaseDetailLinkLocation, 'document_inspector' | 'document_header'>
@@ -68,6 +69,7 @@ export const CanonicalReleaseContextMenu = memo(function CanonicalReleaseContext
     isDiscardable = true,
     releaseLinkLocation,
     documentType,
+    menuProps,
   } = props
   const {t} = useTranslation()
   const telemetry = useTelemetry()
@@ -80,7 +82,7 @@ export const CanonicalReleaseContextMenu = memo(function CanonicalReleaseContext
   const showCopyToReleaseMenuItem = isReleasesEnabled || hasCopyToDraftOption
 
   return (
-    <Menu>
+    <Menu {...menuProps}>
       {release && (
         <IntentLink
           intent={RELEASES_INTENT}

@@ -3,7 +3,6 @@ import {render, screen, waitFor} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {findByDataUi} from '../../../../../../test/setup/customQueries'
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
 import {activeASAPRelease} from '../../../__fixtures__/release.fixture'
 import {
@@ -118,8 +117,10 @@ describe('CreateReleaseDialog', () => {
       await waitFor(() => expect(onCancelMock).toHaveBeenCalledOnce())
       expect(useReleaseOperationsMockReturn.createRelease).not.toHaveBeenCalled()
       expect(onSubmitMock).not.toHaveBeenCalled()
-      expect(await findByDataUi(document.body, 'Toast')).toHaveTextContent(
-        'This workspace is limited to 1 release',
+      await waitFor(() =>
+        expect(document.querySelector('[data-slot="toast-title"]')).toHaveTextContent(
+          'This workspace is limited to 1 release',
+        ),
       )
     })
   })

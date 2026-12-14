@@ -163,7 +163,6 @@ export function ParsedDateTextInput({
       placement="top"
       portal
     >
-      {/* HACK: Wrapping element required for <Tooltip> to function */}
       <CustomTextInput
         {...rest}
         clearButton={!!inputValue}

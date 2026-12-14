@@ -1,4 +1,4 @@
-import {DialogProvider, type DialogProviderProps, useElementSize} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {clsx} from 'clsx'
 import {isHotkey} from 'is-hotkey-esm'
 import {type ComponentProps, useCallback, useMemo, useState} from 'react'
@@ -10,7 +10,6 @@ import {
 } from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
-import {Flex} from 'ui5'
 
 import {ChangeConnectorRoot} from '../../../../core/changeIndicators/overlay/ChangeConnectorRoot'
 import {useZIndex} from '../../../../core/components/zOffsets/useZIndex'
@@ -19,6 +18,7 @@ import {FieldActionsProvider} from '../../../../core/form/field/actions/FieldAct
 import {FieldActionsResolver} from '../../../../core/form/field/actions/FieldActionsResolver'
 import {useDocumentIdStack} from '../../../../core/hooks/useDocumentIdStack'
 import {useGlobalCopyPasteElementHandler} from '../../../../core/hooks/useGlobalCopyPasteElementHandler'
+import {DialogProvider, type DialogProviderProps, Flex, useElementSize} from '../../../../kit'
 import {Pane} from '../../../components/pane/Pane'
 import {usePaneLayout} from '../../../components/pane/usePaneLayout'
 import {usePaneRouter} from '../../../components/paneRouter/usePaneRouter'
@@ -38,11 +38,9 @@ import {DocumentActionShortcuts} from '../keyboardShortcuts/DocumentActionShortc
 import {getMenuItems} from '../menuItems'
 import {useCompareVersionsDocuments} from '../useCompareVersionsDocuments'
 import {useDocumentPane} from '../useDocumentPane'
-import {changeConnectorRoot} from './DocumentLayout.css'
+import {documentLayoutStyles} from './DocumentLayout.styles'
 import {DocumentLayoutError} from './DocumentLayoutError'
 import {DocumentLayoutFooter} from './DocumentLayoutFooter'
-
-const EMPTY_ARRAY: [] = []
 
 const DIALOG_PROVIDER_POSITION: DialogProviderProps['position'] = [
   // We use the `position: fixed` for dialogs on narrower screens (first two media breakpoints).
@@ -52,10 +50,17 @@ const DIALOG_PROVIDER_POSITION: DialogProviderProps['position'] = [
   'absolute',
 ]
 
+const EMPTY_ARRAY: [] = []
+
 function StyledChangeConnectorRoot(props: ComponentProps<typeof ChangeConnectorRoot>) {
   const {className, ...restProps} = props
 
-  return <ChangeConnectorRoot {...restProps} className={clsx(changeConnectorRoot, className)} />
+  return (
+    <ChangeConnectorRoot
+      {...restProps}
+      className={clsx(stylex.props(documentLayoutStyles.changeConnectorRoot).className, className)}
+    />
+  )
 }
 
 export function DocumentLayout() {

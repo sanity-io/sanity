@@ -1,4 +1,5 @@
 import {sanityPandaCss} from '@repo/pandacss/vite'
+import {sanityStylex} from '@repo/stylex/vite'
 import {type StorybookConfig} from '@storybook/react-vite'
 import viteReact from '@vitejs/plugin-react'
 import {defaultClientConditions, mergeConfig} from 'vite'
@@ -23,7 +24,13 @@ const config: StorybookConfig = {
       // studio ships with (via `oxc-transform-react`, no babel), and the
       // `monorepo` exports condition that resolves workspace packages to their
       // TypeScript source.
-      plugins: [...sanityPandaCss(), viteReact({compiler: {target: '19'}})],
+      plugins: [
+        ...sanityPandaCss(),
+        ...sanityStylex({runtimeInjection: true}),
+        viteReact({compiler: {target: '19'}}),
+      ],
+      // Pre-bundled up front: StyleX's `runtimeInjection` imports it from every styled module
+      optimizeDeps: {include: ['@stylexjs/stylex/lib/stylex-inject']},
       resolve: {
         conditions: ['monorepo', ...defaultClientConditions],
         dedupe: ['react', 'react-dom', 'sanity', 'styled-components', 'ui5'],

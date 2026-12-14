@@ -1,13 +1,12 @@
 import {Schema} from '@sanity/schema'
 import {type Reference} from '@sanity/types'
-import {LayerProvider, studioTheme, ThemeProvider} from '@sanity/ui'
-import {ToastProvider} from '@sanity/ui/toast'
 import {render, screen} from '@testing-library/react'
 import noop from 'lodash-es/noop.js'
 import {of} from 'rxjs'
 import {route, RouterProvider} from 'sanity/router'
 import {describe, expect, test, vi} from 'vitest'
 
+import {KitRoot, LayerProvider, ToastProvider} from '../../../../../kit'
 import {ReferenceInput} from '../ReferenceInput'
 import {type ReferenceInfo, type ReferenceInputProps} from '../types'
 
@@ -36,8 +35,7 @@ function ReferenceInputTester(
 
   return (
     <RouterProvider router={route.intents('/intents')} state={{}} onNavigate={noop}>
-      {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
-      <ThemeProvider scheme="light" theme={studioTheme}>
+      <KitRoot scheme="light">
         <ToastProvider>
           <LayerProvider>
             <ReferenceInput
@@ -55,7 +53,7 @@ function ReferenceInputTester(
             />
           </LayerProvider>
         </ToastProvider>
-      </ThemeProvider>
+      </KitRoot>
     </RouterProvider>
   )
 }

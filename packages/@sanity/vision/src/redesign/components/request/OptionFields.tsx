@@ -1,10 +1,6 @@
 import {CircleIcon} from '@sanity/icons/Circle'
 import {StackCompactIcon} from '@sanity/icons/StackCompact'
-import {Card, Stack} from '@sanity/ui'
-import {Autocomplete} from '@sanity/ui/autocomplete'
-import {MenuDivider} from '@sanity/ui/menu'
-import {Tooltip} from '@sanity/ui/tooltip'
-import {type ReactNode, useCallback, useEffect, useId, useMemo, useRef, useState} from 'react'
+import {useCallback, useEffect, useId, useMemo, useRef, useState} from 'react'
 import {usePerspective, useWorkspace} from 'sanity'
 import {
   ReleaseAvatarIcon,
@@ -12,8 +8,19 @@ import {
   getVariantTitle,
   useScheduledDraftsEnabled,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {
+  Autocomplete,
+  Box,
+  Card,
+  Flex,
+  Icon,
+  MenuDivider,
+  Stack,
+  Text,
+  Tooltip,
+  VisuallyHidden,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Icon, VisuallyHidden} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {DEFAULT_API_VERSION, VARIANTS_API_VERSION} from '../../../apiVersions'
@@ -24,14 +31,12 @@ import {prefixApiVersion} from '../../../util/prefixApiVersion'
 import {validateApiVersion} from '../../../util/validateApiVersion'
 import {type VisionPerspective, type VisionVariantMode} from '../../store/types'
 import {type ApiVersionOption, getApiVersionOptions} from '../../util/apiVersionOptions'
-import {cx} from '../../util/cx'
 import {API_CDN_DOCS_URL, PERSPECTIVES_DOCS_URL} from '../../util/docsUrls'
+import {popupScrollRef} from '../../util/popupScroll'
 import {getEffectivePerspective} from '../../util/tabPerspective'
 import {HelpPopover} from '../HelpPopover'
-import * as styles from '../redesign.module.css'
 import {SwitchField} from '../SwitchField'
 import {useTabElementId} from '../tabs/queryTabShown'
-import * as themeStyles from '../themeTokens.module.css'
 import {
   OptionItemContent,
   OptionMenuButton,
@@ -169,7 +174,7 @@ export function ApiVersionField({
         animate
         arrow={false}
         content={
-          <Box className={themeStyles.themeTokens} padding={1}>
+          <Box padding={1}>
             <Text as="div" size={1} trim={true}>
               {t('settings.api-version-locked-for-variant', {apiVersion: VARIANTS_API_VERSION})}
             </Text>
@@ -199,6 +204,7 @@ export function ApiVersionField({
             </VisuallyHidden>
           )}
           <Autocomplete
+            clearButton
             customValidity={isValid ? undefined : t('settings.error.invalid-api-version')}
             data-testid={`${id}-select`}
             disabled={locked}
@@ -227,15 +233,7 @@ export function ApiVersionField({
             options={options}
             padding={2}
             placeholder={DEFAULT_API_VERSION}
-            popover={{
-              animate: true,
-              className: cx(styles.popoverScroll, themeStyles.themeTokens),
-              constrainSize: true,
-              fallbackPlacements: ['top-start'],
-              matchReferenceWidth: false,
-              placement: 'bottom-start',
-              portal: true,
-            }}
+            popupRef={popupScrollRef}
             renderOption={renderOption}
             value={heldValue ?? shownValue}
           />

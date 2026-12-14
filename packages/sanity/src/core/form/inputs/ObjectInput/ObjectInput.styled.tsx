@@ -1,14 +1,26 @@
-import {Card} from '@sanity/ui'
-import {styled} from 'styled-components'
-import {Grid} from 'ui5'
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
+import {type ComponentProps} from 'react'
 
-// The negative margins here removes the extra space between the tabs and the fields when inside of a grid
-export const FieldGroupTabsWrapper = styled(Card)<{$level?: number}>`
-  margin-bottom: ${({$level, theme}) => ($level === 0 ? 0 : theme.sanity.space[5] * -1) /* oxlint-disable-line no-deprecated -- will fix in follow up PR */}px;
-  padding-bottom: ${({$level, theme}) =>
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    $level === 0 ? theme.sanity.space[4] : theme.sanity.space[4]}px;
-`
-export const AlignedBottomGrid = styled(Grid)`
-  align-items: flex-end;
-`
+import {Card, Grid} from '../../../../kit'
+
+const styles = stylex.create({
+  // The negative margin removes the extra space between the tabs and the fields when inside of a grid
+  nestedTabsWrapper: {
+    marginBottom: `calc(${primitives['--sanity-space-5']} * -1)`,
+    paddingBottom: primitives['--sanity-space-4'],
+  },
+  rootTabsWrapper: {
+    marginBottom: 0,
+    paddingBottom: primitives['--sanity-space-4'],
+  },
+})
+
+export function FieldGroupTabsWrapper(props: ComponentProps<typeof Card> & {level?: number}) {
+  const {level, ...rest} = props
+  return <Card {...rest} xstyle={level === 0 ? styles.rootTabsWrapper : styles.nestedTabsWrapper} />
+}
+
+export function AlignedBottomGrid(props: ComponentProps<typeof Grid>) {
+  return <Grid {...props} alignItems="flex-end" />
+}

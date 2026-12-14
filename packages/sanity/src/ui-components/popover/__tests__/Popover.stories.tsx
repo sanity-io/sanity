@@ -1,15 +1,13 @@
-import {Box, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, Flex, Grid} from 'ui5'
 
+import {Box, Flex, Grid, Stack, Text} from '../../../kit'
 import {Button} from '../../button/Button'
 import {Popover} from '../Popover'
 
 /**
- * The studio's `ui-components` wrapper around the `@sanity/ui` Popover. The
+ * The studio's `ui-components` wrapper around the kit Popover. The
  * only behavioural difference from the primitive is that `animate` defaults
- * to `true`, so every studio popover animates in unless a nested popover opts
- * out to avoid AnimatePresence conflicts. Everything floating in the studio
+ * to `true`, so every studio popover animates in unless a caller opts out. Everything floating in the studio
  * (menus, hover cards, inline pickers) sits on this surface.
  */
 const meta = {
@@ -37,7 +35,7 @@ const popoverContent = (
 export const Default: Story = {
   render: () => (
     <Flex alignItems="center" justifyContent="center" style={{minHeight: 240}}>
-      <Popover content={popoverContent} open placement="bottom" portal>
+      <Popover content={popoverContent} open placement="bottom">
         <Button mode="ghost" text="Anchor" />
       </Popover>
     </Flex>
@@ -55,7 +53,7 @@ const placementContent = (
 function PlacementCell(props: {placement: 'top' | 'right' | 'bottom' | 'left'}) {
   return (
     <Flex justifyContent="center" paddingY={5}>
-      <Popover content={placementContent} open placement={props.placement} portal>
+      <Popover content={placementContent} open placement={props.placement}>
         <Button mode="ghost" text={props.placement} />
       </Popover>
     </Flex>

@@ -64,7 +64,7 @@ vi.mock('@sanity/telemetry/react', () => ({
   useTelemetry: vi.fn(() => telemetryMock),
 }))
 
-vi.mock('@sanity/ui/toast', async (importOriginal) => ({
+vi.mock('../../../../kit/overlays/Toast', async (importOriginal) => ({
   ...(await importOriginal()),
   useToast: vi.fn(() => toastMock),
 }))
@@ -450,7 +450,7 @@ describe('VariantDetail', () => {
     const deleteItem = await screen.findByTestId('delete-variant-menu-item')
 
     await waitFor(() => {
-      expect(deleteItem).toBeDisabled()
+      expect(deleteItem).toHaveAttribute('aria-disabled', 'true')
     })
     await user.click(deleteItem)
 

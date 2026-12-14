@@ -1,15 +1,34 @@
-/* oxlint-disable i18next/no-literal-string, @sanity/i18n/no-attribute-string-literals -- Diagnostics uses fixed English terminology so support and users see the same technical labels. */
 import {DownloadIcon} from '@sanity/icons/Download'
-import {Badge, type BadgeTone, Box, Card, Switch} from '@sanity/ui'
+/* oxlint-disable i18next/no-literal-string, @sanity/i18n/no-attribute-string-literals -- Diagnostics uses fixed English terminology so support and users see the same technical labels. */
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, useState} from 'react'
-import {Heading, Text, Flex, Grid, type GapProps, type TextProps, VStack} from 'ui5'
 
+import {
+  Badge,
+  Box,
+  Card,
+  Flex,
+  Grid,
+  Heading,
+  Switch,
+  Text,
+  type BadgeTone,
+  type GapProps,
+  type TextProps,
+  VStack,
+} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {LISTENER_WARNING_THRESHOLD} from '../../../../network/listenerCountWarning'
 import {type StudioDiagnostics} from '../../../diagnostics/gatherStudioDiagnostics'
 import {type StyleSheetDiagnostic} from '../../../diagnostics/getStylesDiagnostics'
-import {codeValue} from './DiagnosticsReport.css'
 import {RequestPerformanceReport} from './RequestPerformanceReport'
+
+const diagnosticsStyles = stylex.create({
+  codeValue: {
+    fontFamily: 'var(--card-code-family, monospace)',
+    overflowWrap: 'anywhere',
+  },
+})
 
 type DiagnosticStatus = StudioDiagnostics['network']['protocol']['status']
 
@@ -229,7 +248,7 @@ export function DiagnosticsReport({
                 >
                   <Flex flexBasis="0%" flexGrow={1} gap={2} flexDirection="column">
                     <Text size={1} weight="semibold" as="div" trim={true}>
-                      <span className={codeValue}>{request.path}</span>
+                      <span {...stylex.props(diagnosticsStyles.codeValue)}>{request.path}</span>
                     </Text>
                     {request.detail || request.error ? (
                       <Text muted size={1} as="div" trim={true}>
@@ -313,7 +332,11 @@ function DetailRow({
           as="div"
           trim={true}
         >
-          {monospace ? <span className={codeValue}>{displayValue}</span> : displayValue}
+          {monospace ? (
+            <span {...stylex.props(diagnosticsStyles.codeValue)}>{displayValue}</span>
+          ) : (
+            displayValue
+          )}
         </Text>
       </Box>
     </Flex>
@@ -338,7 +361,7 @@ function StyledComponentsReport({sheets}: {sheets: StyleSheetDiagnostic[]}) {
         value={versions.join(', ')}
       />
       <DetailRow
-        label={<span className={codeValue}>{'<style data-styled>'}</span>}
+        label={<span {...stylex.props(diagnosticsStyles.codeValue)}>{'<style data-styled>'}</span>}
         wideLabel
         value={
           multipleRuntimes ? (

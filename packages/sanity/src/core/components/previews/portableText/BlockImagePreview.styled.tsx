@@ -1,30 +1,39 @@
-import {Card, rem} from '@sanity/ui'
-import {styled} from 'styled-components'
-import {Flex, Box} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
-import {PREVIEW_SIZES} from '../constants'
+import {Box, type BoxProps, Card, type CardProps, Flex, type FlexProps} from '../../../../kit'
 
-export const HeaderFlex = styled(Flex).attrs({alignItems: 'center'})`
-  height: ${rem(PREVIEW_SIZES.block.media.height)};
-  white-space: nowrap;
-  position: relative;
-  z-index: 1;
-`
+// `header.height` is `PREVIEW_SIZES.block.media.height`: StyleX only takes literals here
+const styles = stylex.create({
+  header: {
+    height: 33,
+    whiteSpace: 'nowrap',
+    position: 'relative',
+    zIndex: 1,
+  },
+  media: (ratio: number) => ({
+    overflow: 'hidden',
+    paddingBottom: `${ratio}%`,
+    position: {'default': 'relative', ':is(*) > span': 'absolute'},
+    top: {'default': null, ':is(*) > span': 0},
+    left: {'default': null, ':is(*) > span': 0},
+    right: {'default': null, ':is(*) > span': 0},
+    bottom: {'default': null, ':is(*) > span': 0},
+  }),
+  root: {
+    borderRadius: 1,
+    overflow: 'hidden',
+  },
+})
 
-export const MediaCard = styled(Card)<{$ratio: number}>`
-  overflow: hidden;
-  position: relative;
-  padding-bottom: ${({$ratio}) => $ratio}%;
+export function HeaderFlex(props: FlexProps) {
+  return <Flex alignItems="center" {...props} xstyle={styles.header} />
+}
 
-  & > span {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-  }
-`
+export function MediaCard(props: CardProps & {ratio: number}) {
+  const {ratio, ...rest} = props
+  return <Card {...rest} xstyle={styles.media(ratio)} />
+}
 
-export const RootBox = styled(Box).attrs({overflow: 'hidden'})`
-  border-radius: ${({theme}) => theme.sanity.radius[1] /* oxlint-disable-line no-deprecated -- will fix in follow up PR */}px;
-`
+export function RootBox(props: BoxProps) {
+  return <Box {...props} xstyle={styles.root} />
+}

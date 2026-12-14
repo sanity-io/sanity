@@ -85,7 +85,9 @@ describe('ReleasesUpsellProvider', () => {
       await userEvent.click(screen.getByRole('button', {name: 'reached'}))
     })
 
-    expect(await screen.findByRole('dialog')).toHaveTextContent('You can have 4 active releases')
+    // The kit dialog opens at once with the loading content, and the upsell content follows
+    await screen.findByText(/You can have 4 active releases/)
+    expect(screen.getByRole('dialog')).toHaveTextContent('You can have 4 active releases')
     expect(telemetryLogs.dialogViewed).toHaveBeenCalledWith('navbar')
   })
 })

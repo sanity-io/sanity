@@ -1,8 +1,7 @@
-import {Card} from '@sanity/ui'
 import {isSameDay} from 'date-fns/isSameDay'
 import {isSameMonth} from 'date-fns/isSameMonth'
-import {Grid, Box, Eyebrow} from 'ui5'
 
+import {Card, Grid, Box, Eyebrow} from '../../../../../kit'
 import {type TimeZoneScope, useTimeZone} from '../../../../hooks/useTimeZone'
 import {useCurrentLocale} from '../../../../i18n/hooks/useLocale'
 import {getWeekDayNames, useWeeksOfMonth} from '../../DateInputs/calendar/utils'

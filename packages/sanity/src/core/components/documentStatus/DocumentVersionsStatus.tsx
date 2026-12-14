@@ -1,7 +1,7 @@
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
-import {Text, Flex, Box, VStack} from 'ui5'
 
+import {Box, Card, Flex, Text, VStack} from '../../../kit'
 import {useDocumentVersionTitle} from '../../hooks/useDocumentVersionTitle'
 import {useRelativeTime} from '../../hooks/useRelativeTime'
 import {useSchema} from '../../hooks/useSchema'
@@ -11,7 +11,6 @@ import {useActiveReleases} from '../../releases/store/useActiveReleases'
 import {useWorkspace} from '../../studio/workspace'
 import {type SystemVariant} from '../../variants/types'
 import {DocumentVersionIcons} from './DocumentVersionIcons'
-import {titleStack, updatedAtText, versionStatusItem} from './DocumentVersionsStatus.css'
 import {getDocumentVersionStatusTimestampKey} from './getDocumentVersionStatusTimestampKey'
 import {GroupedDocumentVersionsStatus} from './GroupedDocumentVersionsStatus'
 import {
@@ -19,6 +18,23 @@ import {
   groupDocumentVersionsForStatus,
   SHOW_AGENT_VERSIONS_IN_STATUS,
 } from './sortDocumentVersionsForStatus'
+
+const styles = stylex.create({
+  titleStack: {
+    minWidth: 0,
+    width: '100%',
+  },
+
+  updatedAtText: {
+    flex: 'none',
+    whiteSpace: 'nowrap',
+  },
+
+  versionStatusItem: {
+    paddingBlock: 2,
+    paddingInline: 0,
+  },
+})
 
 const NO_VARIANTS = new Map<string, SystemVariant>()
 
@@ -97,9 +113,9 @@ function VersionStatus({version}: DocumentVersionStatusItem) {
   })
 
   return (
-    <Box className={versionStatusItem}>
+    <Box xstyle={styles.versionStatusItem}>
       <Flex gap={2} justifyContent="space-between" paddingY={2}>
-        <VStack className={titleStack} gap={2}>
+        <VStack xstyle={styles.titleStack} gap={2}>
           <Text
             size={1}
             title={isTruncated ? fullTitle : undefined}
@@ -109,7 +125,7 @@ function VersionStatus({version}: DocumentVersionStatusItem) {
           >
             {title}
           </Text>
-          <Text className={updatedAtText} muted size={1} as="div" trim={true}>
+          <Text xstyle={styles.updatedAtText} muted size={1} as="div" trim={true}>
             {timestampLabel}
           </Text>
         </VStack>

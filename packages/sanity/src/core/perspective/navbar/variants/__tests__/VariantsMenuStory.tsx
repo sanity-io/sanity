@@ -1,9 +1,9 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {type ReactNode, useState} from 'react'
 import {of} from 'rxjs'
-import {Flex} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Flex} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {useGlobalListenerStore} from '../../../../store/datastores'
 import {useResourceCache} from '../../../../store/ResourceCacheProvider'

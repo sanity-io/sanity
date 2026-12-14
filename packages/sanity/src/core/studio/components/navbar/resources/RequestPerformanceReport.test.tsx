@@ -1,9 +1,8 @@
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {render, screen} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {describe, expect, it, vi} from 'vitest'
 
+import {KitRoot} from '../../../../../kit'
 import {
   type RequestPerformanceEntry,
   type RequestPerformanceSessionSummary,
@@ -13,7 +12,7 @@ import {RequestPerformanceReport} from './RequestPerformanceReport'
 describe('RequestPerformanceReport', () => {
   it('renders an empty state for a target without observed requests', () => {
     render(
-      <ThemeProvider theme={buildTheme()}>
+      <KitRoot>
         <RequestPerformanceReport
           history={{
             dataset: 'production',
@@ -29,7 +28,7 @@ describe('RequestPerformanceReport', () => {
             truncated: false,
           }}
         />
-      </ThemeProvider>,
+      </KitRoot>,
     )
 
     expect(
@@ -42,7 +41,7 @@ describe('RequestPerformanceReport', () => {
 
   it('does not present aborted requests as errors or include them in bucket summaries', () => {
     render(
-      <ThemeProvider theme={buildTheme()}>
+      <KitRoot>
         <RequestPerformanceReport
           history={{
             dataset: 'production',
@@ -77,7 +76,7 @@ describe('RequestPerformanceReport', () => {
             truncated: false,
           }}
         />
-      </ThemeProvider>,
+      </KitRoot>,
     )
 
     const points = screen.getAllByTestId('diagnostics-request-history-point')
@@ -261,7 +260,7 @@ function renderReport(
   const sessionSummary = options.sessionSummary ?? summarizeSession(sessionEntries)
 
   return render(
-    <ThemeProvider theme={buildTheme()}>
+    <KitRoot>
       <RequestPerformanceReport
         diagnosticsCompletedAt={options.diagnosticsCompletedAt}
         diagnosticsStartedAt={options.diagnosticsStartedAt}
@@ -276,7 +275,7 @@ function renderReport(
         }}
         useUtc={options.useUtc}
       />
-    </ThemeProvider>,
+    </KitRoot>,
   )
 }
 

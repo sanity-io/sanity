@@ -3,12 +3,10 @@ import {BoltIcon} from '@sanity/icons/Bolt'
 import {ClockIcon} from '@sanity/icons/Clock'
 import {DotIcon} from '@sanity/icons/Dot'
 import SparkleIcon from '@sanity/icons/Sparkle'
-import {type BadgeTone} from '@sanity/ui'
-import {clsx} from 'clsx'
 import {type CSSProperties, use} from 'react'
 import {WorkspaceContext} from 'sanity/_singletons'
-import {Flex, Icon, type IconProps as UIIconProps, type Space} from 'ui5'
 
+import {type BadgeTone, Flex, Icon, type IconProps as UIIconProps} from '../../../kit'
 import {BoltSmallIcon} from '../../components/temporary-icons/BoltSmall'
 import {CircleSmallIcon} from '../../components/temporary-icons/CircleSmall'
 import {CircleXsIcon} from '../../components/temporary-icons/CircleXs'
@@ -22,7 +20,6 @@ import {isReleaseDocument} from '../store/types'
 import {RELEASE_TYPES_TONES} from '../util/const'
 import {getReleaseTone} from '../util/getReleaseTone'
 import {isDraftPerspective} from '../util/util'
-import {releaseAvatarIcon} from './ReleaseAvatar.css'
 
 interface IconProps {
   'data-testid': string
@@ -124,12 +121,12 @@ export const ReleaseAvatarIcon = ({
 
   const iconProps: IconProps = {
     'data-testid': `release-avatar-${resolvedTone}`,
-    'className': clsx(releaseAvatarIcon, className),
+    'className': className,
     'style': {
       '--card-icon-color': `var(--card-badge-${resolvedTone}-icon-color)`,
-      '--sui-icon-color': `var(--card-badge-${resolvedTone}-icon-color)`,
+      'color': `var(--card-badge-${resolvedTone}-icon-color)`,
       'margin': fontSize === 2 ? '-0.4375rem' : '-0.375rem',
-    },
+    } as CSSProperties,
     'size': fontSize,
   }
   if (isAgentBundleName(release)) return <Icon icon={SparkleIcon} {...iconProps} />
@@ -170,10 +167,10 @@ export function ReleaseAvatar({
   padding = 3,
   ...iconProps
 }: ReleaseAvatarIconProps & {
-  padding?: Space
+  padding?: number
 }): React.JSX.Element {
   // A flex container blockifies the glyph even when a v4 `Text` ancestor makes it inline (see
-  // `ReleaseAvatar.css.ts`), so the padded box keeps the same size in both contexts.
+  // `styles.icon`), so the padded box keeps the same size in both contexts.
   return (
     <Flex flexBasis="auto" flexGrow={0} flexShrink={0} padding={padding} style={{borderRadius: 3}}>
       <ReleaseAvatarIcon {...iconProps} />

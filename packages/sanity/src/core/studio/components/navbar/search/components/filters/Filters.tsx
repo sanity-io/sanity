@@ -1,6 +1,6 @@
 import {useCallback, useEffect, useState} from 'react'
-import {Flex} from 'ui5'
 
+import {Flex} from '../../../../../../../kit'
 import {Button} from '../../../../../../../ui-components/button/Button'
 import {useTranslation} from '../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../contexts/search/useSearchState'

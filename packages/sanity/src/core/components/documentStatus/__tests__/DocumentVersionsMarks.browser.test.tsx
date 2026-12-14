@@ -118,7 +118,7 @@ function Harness(props: {inventory: boolean; children: ReactNode}) {
 
 /** The text of the tooltips and popovers on screen. */
 function shownOverlayText() {
-  return [...document.querySelectorAll('[data-ui="Tooltip"], [data-ui="Popover"]')]
+  return [...document.querySelectorAll('[role="tooltip"], [data-ui="Popover"]')]
     .filter((element) => element.checkVisibility())
     .map((element) => element.textContent ?? '')
     .join(' ')

@@ -1,6 +1,6 @@
-import {TabList} from '@sanity/ui'
 import {type ComponentType, type ReactNode, useCallback} from 'react'
 
+import {TabList} from '../../../../../kit'
 import {Tab} from '../../../../../ui-components/tab/Tab'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {useDocumentPane} from '../../useDocumentPane'

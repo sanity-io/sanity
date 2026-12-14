@@ -37,7 +37,7 @@ vi.mock('@sanity/telemetry/react', () => ({
   useTelemetry: vi.fn(() => telemetryMock),
 }))
 
-vi.mock('@sanity/ui/toast', async (importOriginal) => ({
+vi.mock('../../../../../kit/overlays/Toast', async (importOriginal) => ({
   ...(await importOriginal()),
   useToast: vi.fn(() => toastMock),
 }))
@@ -612,8 +612,7 @@ const mappedConditions = [
 ]
 
 /**
- * Menus stay mounted while closed (`<Activity>`, @sanity/ui v4), so the list is resolved through
- * the trigger it labels rather than by looking it up on the page.
+ * A closed menu unmounts, so the open one is the only menu, found through the trigger it labels.
  */
 function getMenuFor(trigger: HTMLElement): HTMLElement {
   const menu = screen
@@ -822,6 +821,10 @@ describe('CreateVariantDialog mapped conditions', () => {
     expect(
       within(secondKeyMenu).getByTestId('variant-form-condition-key-option-locale'),
     ).toBeInTheDocument()
+
+    // Only one menu is open at a time: close this one, then open the first row's
+    await user.keyboard('{Escape}')
+    await user.click(keyMenuButtons[0]!)
 
     const firstKeyMenu = getMenuFor(keyMenuButtons[0]!)
     expect(

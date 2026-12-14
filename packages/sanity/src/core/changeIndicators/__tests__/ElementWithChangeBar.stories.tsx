@@ -1,14 +1,13 @@
-import {Card, TextInput} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
+import {Card, TextInput, Text, VStack} from '../../../kit'
 import {ElementWithChangeBar} from '../ElementWithChangeBar'
 
 /**
  * Static-styles migration sentinel: the change indicator bar was one of the
- * first components migrated from styled-components to `.css.ts` static styles
- * (`ElementWithChangeBar.css.ts`, now Panda CSS), so this story guards that
+ * first components migrated from styled-components to static styles (`ElementWithChangeBar.styled.tsx`,
+ * now StyleX), so this story guards that
  * styling path.
  * Rendered inside `TestWrapper` because the component needs the review
  * changes context, layers and studio i18n.

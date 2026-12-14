@@ -7,8 +7,8 @@ import {
   useUpsellData,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {
-  type UpsellDataResult,
   UpsellDialog,
+  type UpsellDataResult,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {useVisionTelemetry} from '../../__telemetry__/useVisionTelemetry'

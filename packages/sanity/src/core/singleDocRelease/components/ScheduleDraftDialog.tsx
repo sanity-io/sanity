@@ -1,12 +1,11 @@
-import {Card} from '@sanity/ui'
 import {format} from 'date-fns/format'
 import {isBefore} from 'date-fns/isBefore'
 import {isValid} from 'date-fns/isValid'
 import {parse} from 'date-fns/parse'
 import {startOfMinute} from 'date-fns/startOfMinute'
 import {useCallback, useMemo, useState} from 'react'
-import {Text, Flex, VStack} from 'ui5'
 
+import {Card, Flex, Text, VStack} from '../../../kit'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {MONTH_PICKER_VARIANT} from '../../components/inputs/DateInputs/calendar/Calendar'
 import {type CalendarLabels} from '../../components/inputs/DateInputs/calendar/types'

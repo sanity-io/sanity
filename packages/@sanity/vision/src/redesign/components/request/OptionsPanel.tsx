@@ -1,7 +1,6 @@
-import {Stack} from '@sanity/ui'
 import {Fragment, type ReactNode} from 'react'
+import {Box, Stack} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Box} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {type ResolvedRequest} from '../../hooks/useResolvedRequest'

@@ -1,11 +1,10 @@
 import {type SanityClient} from '@sanity/client'
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {Subject} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
+import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {RequestAccessScreen} from '../RequestAccessScreen'
 
 vi.mock('../../activeWorkspaceMatcher/useActiveWorkspace', () => ({
@@ -28,7 +27,6 @@ function makeClient(projectId: string, stateResponse: unknown = {state: 'eligibl
   return client as unknown as SanityClient
 }
 
-const theme = buildTheme()
 const currentUser = {
   name: 'Test User',
   email: 'test@example.com',
@@ -41,12 +39,13 @@ const currentUser = {
  * stays stuck on the fallback.
  */
 async function renderScreen() {
+  const TestProvider = await createTestProvider()
   // oxlint-disable-next-line testing-library/no-unnecessary-act -- see doc comment
   await act(async () => {
     render(
-      <ThemeProvider theme={theme}>
+      <TestProvider>
         <RequestAccessScreen />
-      </ThemeProvider>,
+      </TestProvider>,
     )
   })
 }

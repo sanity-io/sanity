@@ -1,8 +1,9 @@
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode} from 'react'
-import {styled} from 'styled-components'
-import {Heading, type HeadingSize} from 'ui5'
 
-const headingSizes: Record<string, HeadingSize | undefined> = {
+import {Heading, type HeadingProps} from '../../../../../../kit'
+
+const headingSizes: Record<string, HeadingProps['size'] | undefined> = {
   h1: 2,
   h2: 1,
   h3: 0,
@@ -11,16 +12,16 @@ const headingSizes: Record<string, HeadingSize | undefined> = {
   h6: 0,
 }
 
-const StyledHeading = styled(Heading)`
-  &:not([hidden]) {
-    display: inline;
-  }
-`
+const styles = stylex.create({
+  heading: {
+    display: 'inline',
+  },
+})
 
 export function Header({style, children}: {style: string; children: ReactNode}): React.JSX.Element {
   return (
-    <StyledHeading forwardedAs="h2" size={headingSizes[style]}>
+    <Heading as="h2" size={headingSizes[style]} trim={false} xstyle={styles.heading}>
       {children}
-    </StyledHeading>
+    </Heading>
   )
 }

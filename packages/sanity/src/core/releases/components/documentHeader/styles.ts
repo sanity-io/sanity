@@ -1,16 +1,17 @@
-import {
-  Button, // oxlint-disable-line no-restricted-imports
-} from '@sanity/ui'
-import {styled} from 'styled-components'
+import * as stylex from '@stylexjs/stylex'
 
-export const ChipButtonContainer = styled.span`
-  display: inline-flex;
-  --border-color: var(--card-border-color);
-`
-
-export const ChipButton = styled(Button)`
-  flex: none;
-  transition: none;
-  cursor: pointer;
-  --card-border-color: var(--border-color);
-`
+export const chipStyles = stylex.create({
+  container: {
+    'display': 'inline-flex',
+    '--border-color': 'var(--card-border-color)',
+  },
+  button: {
+    'flexGrow': 0,
+    'flexShrink': 0,
+    'flexBasis': 'auto',
+    'transitionProperty': 'none',
+    'cursor': 'pointer',
+    // Pins the border to the colour the chip strip's card has, whatever the button's state
+    '--card-border-color': 'var(--border-color)',
+  },
+})

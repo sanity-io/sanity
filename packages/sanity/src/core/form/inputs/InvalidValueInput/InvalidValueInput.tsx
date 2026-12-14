@@ -1,8 +1,7 @@
-import {Card} from '@sanity/ui'
 import isPlainObject from 'lodash-es/isPlainObject.js'
 import {useCallback, useImperativeHandle, useMemo, type RefAttributes} from 'react'
-import {Code, Text, Flex, VStack} from 'ui5'
 
+import {Card, Code, Text, Flex, VStack} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {isDev} from '../../../environment'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'

@@ -1,17 +1,29 @@
-import {styled} from 'styled-components'
-import {Flex} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
+import {type ComponentProps} from 'react'
 
-import {AVATAR_SIZE} from './constants'
+import {Flex} from '../../kit'
 
-export const FlexWrapper = styled(Flex)`
-  & > div:first-child {
-    flex: 1;
-    min-width: 0;
-  }
-`
+const styles = stylex.create({
+  spacer: {
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: '0%',
+    minWidth: 0,
+  },
+  innerBox: {
+    // `AVATAR_SIZE`: StyleX only takes values written in the file or in a `.stylex.ts` file
+    height: 25,
+    minWidth: 23,
+    verticalAlign: 'top',
+  },
+})
 
-export const InnerBox = styled(Flex)`
-  height: ${AVATAR_SIZE}px;
-  min-width: 23px;
-  vertical-align: top;
-`
+/** Takes the room in front of the avatars, so they sit at the end of the row. */
+export function Spacer() {
+  return <div {...stylex.props(styles.spacer)} />
+}
+
+export function InnerBox(props: ComponentProps<typeof Flex>) {
+  const {xstyle, ...rest} = props
+  return <Flex {...rest} xstyle={[styles.innerBox, xstyle]} />
+}

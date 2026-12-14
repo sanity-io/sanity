@@ -1,7 +1,25 @@
-import {clsx} from 'clsx'
+import * as stylex from '@stylexjs/stylex'
 import {type HTMLAttributes, type RefAttributes} from 'react'
 
-import {menuLeadingColumn} from './MenuLeadingColumn.css'
+import {sx} from '../../kit/sx'
+
+const styles = stylex.create({
+  // The leading column of a menu row: a 21px box, the width of the glyph box a `MenuItem`'s `icon`
+  // slot draws, so a row that lays out its own leading glyph lines up with the rows that use the
+  // slot. The glyph is centred in the box across and along it.
+  //
+  // Glyphs trim their own box (ui5 `Icon` with a `-0.375rem` margin), so they overflow the box
+  // evenly on every side rather than leaving it off-centre.
+  menuLeadingColumn: {
+    display: 'flex',
+    flex: 'none',
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: 21,
+    // The glyph's box height, so a column in a row of its own text lines sits on the first line
+    height: 21,
+  },
+})
 
 /** @internal */
 export type MenuLeadingColumnProps = HTMLAttributes<HTMLSpanElement> &
@@ -16,7 +34,7 @@ export type MenuLeadingColumnProps = HTMLAttributes<HTMLSpanElement> &
  * @internal
  */
 export function MenuLeadingColumn(props: MenuLeadingColumnProps) {
-  const {className, ref, ...rest} = props
+  const {className, ref, style, ...rest} = props
 
-  return <span {...rest} className={clsx(menuLeadingColumn, className)} ref={ref} />
+  return <span {...rest} {...sx(styles.menuLeadingColumn, className, style)} ref={ref} />
 }

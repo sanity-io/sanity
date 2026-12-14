@@ -1,10 +1,18 @@
 import {type SyncTag} from '@sanity/client'
 import {CopyIcon} from '@sanity/icons/Copy'
-import {Badge, Stack, TextInput} from '@sanity/ui'
 import {type CSSProperties, type ReactNode, useMemo} from 'react'
 import {useNumberFormat} from 'sanity'
+import {
+  Badge,
+  Box,
+  Flex,
+  Grid,
+  IconButton,
+  Stack,
+  Text,
+  KitTextInput as TextInput,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Badge as Ui5Badge, Text, Box, Flex, Grid, IconButton} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -216,7 +224,7 @@ function SyncTagsRow(props: {
                   key={tag}
                 >
                   <VisionTooltipTarget>
-                    <Ui5Badge
+                    <Badge
                       data-resolved={resolved ? meaning !== undefined : undefined}
                       data-wildcard=""
                       tone="critical"
@@ -224,13 +232,13 @@ function SyncTagsRow(props: {
                       <Text size={0} as="span" trim={true}>
                         {shown}
                       </Text>
-                    </Ui5Badge>
+                    </Badge>
                   </VisionTooltipTarget>
                 </VisionTooltip>
               )
             }
             return (
-              <Ui5Badge
+              <Badge
                 data-resolved={resolved ? meaning !== undefined : undefined}
                 key={tag}
                 title={
@@ -245,7 +253,7 @@ function SyncTagsRow(props: {
                 <Text size={0} as="span" trim={true}>
                   {shown}
                 </Text>
-              </Ui5Badge>
+              </Badge>
             )
           })}
         </Flex>

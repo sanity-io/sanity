@@ -2,10 +2,9 @@ import {CheckmarkCircleIcon} from '@sanity/icons/CheckmarkCircle'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {type ButtonTone, Card, Flex, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Icon, Text} from 'ui5'
 
+import {type ButtonTone, Card, Flex, Stack, Icon, Text} from '../../../../kit'
 import {TextWithTone} from '../TextWithTone'
 
 // The five tones the component styles; any other ButtonTone falls through to

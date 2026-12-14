@@ -1,9 +1,8 @@
 import {type CurrentUser} from '@sanity/types'
-import {Card, Flex, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
+import {Card, Flex, Stack, Text} from '../../../kit'
 import {
   InsufficientPermissionsMessage,
   type InsufficientPermissionsMessageProps,

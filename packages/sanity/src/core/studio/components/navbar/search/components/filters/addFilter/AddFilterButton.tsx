@@ -1,7 +1,7 @@
 import {AddIcon} from '@sanity/icons/Add'
-import {useClickOutsideEvent} from '@sanity/ui'
 import {useCallback, useRef, useState} from 'react'
 
+import {useClickOutsideEvent} from '../../../../../../../../kit'
 import {Button} from '../../../../../../../../ui-components/button/Button'
 import {Popover} from '../../../../../../../../ui-components/popover/Popover'
 import {useTranslation} from '../../../../../../../i18n/hooks/useTranslation'

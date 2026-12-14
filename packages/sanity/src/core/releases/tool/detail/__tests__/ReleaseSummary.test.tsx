@@ -15,11 +15,7 @@ import {
   mockUseDocumentPairPermissions,
   useDocumentPairPermissionsMockReturn,
 } from '../../../../../../test/mocks/useDocumentPairPermissions.mock'
-import {
-  getAllByDataUi,
-  getByDataUi,
-  queryByDataUi,
-} from '../../../../../../test/setup/customQueries'
+import {getByDataUi, queryByDataUi} from '../../../../../../test/setup/customQueries'
 import {setupVirtualListEnv} from '../../../../../../test/testUtils/setupVirtualListEnv'
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
 import {type DocumentActionsResolver} from '../../../../config/types'
@@ -230,16 +226,9 @@ const getUnpublishMenuItem = (openMenu: HTMLElement) =>
 const publishOnly: DocumentActionsResolver = (prev) =>
   prev.filter(({action}) => action === 'publish')
 
-// Every row keeps its menu mounted, and closed ones are hidden with `display: none`. Runtime
-// styles are disabled in jsdom, so the open menu does not read as visible to `getByRole` either,
-// which is why it is picked by the absence of that hidden style.
-const getOpenRowMenu = () => {
-  const [openMenu] = getAllByDataUi(document.body, 'MenuButton__popover').filter(
-    (popover) => popover.style.display !== 'none',
-  )
-
-  return openMenu
-}
+// A closed menu unmounts, so the one open row menu is the only menu in the document. Its popup is
+// not visible to `getByRole` in jsdom, hence `hidden`.
+const getOpenRowMenu = () => screen.getByRole('menu', {hidden: true})
 
 describe('ReleaseSummary', () => {
   setupVirtualListEnv()
@@ -485,7 +474,9 @@ describe('ReleaseSummary', () => {
     it('enables unpublish for a variant row whose variant is published', async () => {
       setDocumentVersions([variantPublishedSibling])
 
-      expect(getUnpublishMenuItem(await openFirstRowMenu({documents: [variantRow]}))).toBeEnabled()
+      expect(
+        getUnpublishMenuItem(await openFirstRowMenu({documents: [variantRow]})),
+      ).not.toHaveAttribute('aria-disabled', 'true')
     })
 
     it('disables unpublish for a variant row with no published sibling', async () => {
@@ -493,7 +484,7 @@ describe('ReleaseSummary', () => {
 
       expect(
         getUnpublishMenuItem(await openFirstRowMenu({documents: [publishedBaseVariantRow]})),
-      ).toBeDisabled()
+      ).toHaveAttribute('aria-disabled', 'true')
     })
 
     // The sibling is present, so the readiness gate is the only thing disabling the item.
@@ -502,7 +493,7 @@ describe('ReleaseSummary', () => {
 
       expect(
         getUnpublishMenuItem(await openFirstRowMenu({documents: [publishedBaseVariantRow]})),
-      ).toBeDisabled()
+      ).toHaveAttribute('aria-disabled', 'true')
     })
 
     it('explains a denied unpublish with the roles message', async () => {
@@ -510,7 +501,7 @@ describe('ReleaseSummary', () => {
 
       const openMenu = await openFirstRowMenu({documents: [releaseDocuments[0]]})
 
-      expect(getUnpublishMenuItem(openMenu)).toBeDisabled()
+      expect(getUnpublishMenuItem(openMenu)).toHaveAttribute('aria-disabled', 'true')
       expect(
         screen.getByText('You do not have permission to unpublish this document.'),
       ).toBeInTheDocument()

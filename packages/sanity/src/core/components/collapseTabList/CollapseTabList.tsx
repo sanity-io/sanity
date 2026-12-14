@@ -1,3 +1,4 @@
+import * as stylex from '@stylexjs/stylex'
 import {
   Children,
   cloneElement,
@@ -8,13 +9,38 @@ import {
   useState,
   type RefAttributes,
 } from 'react'
-import {Flex, type GapProps} from 'ui5'
 
+import {Flex, type GapProps} from '../../../kit'
 import {type MenuButtonProps} from '../../../ui-components/menuButton/MenuButton'
 import {CollapseOverflowMenu} from '../collapseMenu/CollapseOverflowMenu'
 import {type ObservedIntersection, ObserveElement} from '../collapseMenu/ObserveElement'
 import {ContextMenuButton} from '../contextMenuButton/ContextMenuButton'
-import {hiddenRow, menuButtonPlaceholder, optionObserveElement} from './CollapseTabList.css'
+
+const styles = stylex.create({
+  optionObserveElement: {
+    listStyle: 'none',
+    whiteSpace: 'nowrap',
+    flexShrink: 0,
+    opacity: 0,
+    visibility: 'hidden',
+  },
+
+  hiddenRow: {
+    opacity: 0,
+    height: '0.1px',
+    overflow: 'hidden',
+    // Cancels out the height above so the row takes up no layout space. Without it the
+    // fraction rounds up and the navbar renders 51px high instead of 50px, out of
+    // alignment with the Sanity dashboard UI around the studio
+    marginTop: '-0.1px',
+    pointerEvents: 'none',
+  },
+
+  menuButtonPlaceholder: {
+    display: 'flex',
+    visibility: 'hidden',
+  },
+})
 
 function _isReactElement(node: unknown): node is React.JSX.Element {
   return Boolean(node)
@@ -134,7 +160,7 @@ export function CollapseTabList(props: CollapseTabListProps & RefAttributes<HTML
           // wide-regime `auto` grid track) wide enough on its own, and makes the
           // swap with the real menu button layout-stable.
           <div
-            className={menuButtonPlaceholder}
+            {...stylex.props(styles.menuButtonPlaceholder)}
             aria-hidden="true"
             data-testid="collapse-tab-list-placeholder"
           >
@@ -149,7 +175,7 @@ export function CollapseTabList(props: CollapseTabListProps & RefAttributes<HTML
 
       {/* Element that always render all the children to keep track of their position and if the available space to render them */}
       <Flex
-        className={hiddenRow}
+        xstyle={styles.hiddenRow}
         justifyContent="flex-start"
         gap={gap}
         ref={setRootRef}
@@ -166,7 +192,7 @@ export function CollapseTabList(props: CollapseTabListProps & RefAttributes<HTML
         {rootEl &&
           children.map((child) => (
             <ObserveElement
-              className={optionObserveElement}
+              xstyle={styles.optionObserveElement}
               key={`${child.key}_observer`}
               options={intersectionOptions}
               // Entries are delivered oldest first, so the last one is current

@@ -5,11 +5,14 @@ import {
   type RangeDecoration,
 } from '@portabletext/editor'
 import {type Path} from '@sanity/types'
-import {BoundaryElementProvider, useBoundaryElement, useGlobalKeyDown, useLayer} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
 import {type ReactNode, useCallback, useMemo, useState} from 'react'
-import {css, styled} from 'styled-components'
 
+import {
+  BoundaryElementProvider,
+  useBoundaryElement,
+  useGlobalKeyDown,
+  useLayer,
+} from '../../../../kit'
 import {TooltipDelayGroupProvider} from '../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {PresenceOverlay} from '../../../presence/overlay/PresenceOverlay'
@@ -20,6 +23,8 @@ import {
   EditableCard,
   EditableContent,
   EditableWrapper,
+  PlaceholderWrapper,
+  PortalContainer,
   Root,
   Scroller,
   ToolbarCard,
@@ -35,13 +40,6 @@ const noOutlineStyle = {outline: 'none'} as const
 // The <FormBuilder> id that represents the default (document pane) form layout.
 // This is used to determine whether this editor should apply document pane specific styling.
 const FORM_BUILDER_DEFAULT_ID = 'root'
-
-const PlaceholderWrapper = styled.span((props) => {
-  const {color} = getTheme_v2(props.theme)
-  return css`
-    color: ${color.input.default.enabled.placeholder};
-  `
-})
 
 interface EditorProps {
   elementRef: React.RefObject<HTMLDivElement | null>
@@ -168,10 +166,10 @@ export function Editor(props: EditorProps): ReactNode {
   const collapsibleToolbar = id === FORM_BUILDER_DEFAULT_ID
 
   const editableContent = (
-    <EditableContent $isFullscreen={isFullscreen}>
+    <EditableContent isFullscreen={isFullscreen}>
       <EditableWrapper
-        $isFullscreen={isFullscreen}
-        $isOneLine={isOneLine}
+        isFullscreen={isFullscreen}
+        isOneLine={isOneLine}
         tone={readOnly ? 'transparent' : 'default'}
       >
         <BoundaryElementProvider element={isFullscreen ? scrollElement : boundaryElement}>
@@ -186,7 +184,8 @@ export function Editor(props: EditorProps): ReactNode {
       data-fullscreen={isFullscreen}
       data-testid="pt-editor"
       ref={setRootElement}
-      $isOneLine={isOneLine}
+      isFullscreen={isFullscreen}
+      isOneLine={isOneLine}
     >
       {isActive && !hideToolbar && (
         <BoundaryElementProvider element={isFullscreen ? rootElement : boundaryElement}>
@@ -216,7 +215,7 @@ export function Editor(props: EditorProps): ReactNode {
           {isFullscreen ? <PresenceOverlay>{editableContent}</PresenceOverlay> : editableContent}
         </Scroller>
 
-        <div data-portal="" ref={setPortalElement} />
+        <PortalContainer data-portal="" ref={setPortalElement} />
       </EditableCard>
     </Root>
   )

@@ -1,5 +1,5 @@
 import {type HotspotPreview, type Image, type ImageSchemaType} from '@sanity/types'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {
   type ReactNode,
   useCallback,
@@ -9,8 +9,8 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Heading, Text, Box, Flex, Grid, VStack} from 'ui5'
 
+import {Card, Heading, Text, Box, Flex, Grid, VStack} from '../../../../../kit'
 import {ChangeIndicator} from '../../../../changeIndicators/ChangeIndicator'
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -25,8 +25,13 @@ import {RatioBox} from '../common/RatioBox'
 import {DEFAULT_CROP, DEFAULT_HOTSPOT} from './imagetool/constants'
 import {HotspotImage} from './imagetool/HotspotImage'
 import {ImageTool} from './imagetool/ImageTool'
-import {placeholder} from './ImageToolInput.css'
 import {useLoadImage} from './useLoadImage'
+
+const styles = stylex.create({
+  placeholder: {
+    minHeight: '6em',
+  },
+})
 
 export interface ImageToolInputProps extends Omit<
   ObjectInputProps<Image, ImageSchemaType>,
@@ -247,7 +252,7 @@ export function ImageToolInput(props: ImageToolInputProps) {
                             crop={localValue.crop || DEFAULT_CROP}
                           />
                         ) : (
-                          <div className={placeholder} />
+                          <div {...stylex.props(styles.placeholder)} />
                         )}
                       </Card>
                     </RatioBox>

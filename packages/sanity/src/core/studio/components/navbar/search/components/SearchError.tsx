@@ -1,8 +1,13 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Flex, Box, Icon} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
+import {Box, Flex, Icon} from '../../../../../../kit'
 import {TextWithTone} from '../../../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
+
+const styles = stylex.create({
+  icon: {margin: '-0.4375rem'},
+})
 
 export function SearchError() {
   const {t} = useTranslation()
@@ -19,7 +24,7 @@ export function SearchError() {
       padding={4}
     >
       <Box marginBottom={1} flexShrink={0}>
-        <Icon icon={WarningOutlineIcon} style={{margin: '-0.4375rem'}} />
+        <Icon icon={WarningOutlineIcon} xstyle={styles.icon} />
       </Box>
       <TextWithTone size={2} tone="critical" weight="medium">
         {t('search.error.unspecified-error-title')}

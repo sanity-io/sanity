@@ -1,6 +1,4 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
-
+import {Card, Text, VStack} from '../../../../../kit'
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
 import {ReleasesMenuItemIndicator, ReleasesMenuLabelIndicator} from '../ReleasesLayerIndicator'
@@ -21,28 +19,18 @@ export function ReleasesLayerIndicatorStory() {
           </Text>
           <Card padding={1} radius={2} shadow={2}>
             <Menu>
-              <ReleasesMenuItemIndicator
-                $inRange
-                $first
-                $last={false}
-                $isDefaultPerspective={false}
-              >
+              <ReleasesMenuItemIndicator inRange first last={false} isDefaultPerspective={false}>
                 <MenuItem text="First in range" />
               </ReleasesMenuItemIndicator>
               <ReleasesMenuItemIndicator
-                $inRange
-                $first={false}
-                $last={false}
-                $isDefaultPerspective={false}
+                inRange
+                first={false}
+                last={false}
+                isDefaultPerspective={false}
               >
                 <MenuItem text="Within range" />
               </ReleasesMenuItemIndicator>
-              <ReleasesMenuItemIndicator
-                $inRange
-                $first={false}
-                $last
-                $isDefaultPerspective={false}
-              >
+              <ReleasesMenuItemIndicator inRange first={false} last isDefaultPerspective={false}>
                 <MenuItem text="Last in range" />
               </ReleasesMenuItemIndicator>
             </Menu>
@@ -54,15 +42,10 @@ export function ReleasesLayerIndicatorStory() {
           </Text>
           <Card padding={1} radius={2} shadow={2}>
             <Menu>
-              <ReleasesMenuItemIndicator $inRange $first $last={false} $isDefaultPerspective>
+              <ReleasesMenuItemIndicator inRange first last={false} isDefaultPerspective>
                 <MenuItem text="Published" />
               </ReleasesMenuItemIndicator>
-              <ReleasesMenuItemIndicator
-                $inRange
-                $first={false}
-                $last
-                $isDefaultPerspective={false}
-              >
+              <ReleasesMenuItemIndicator inRange first={false} last isDefaultPerspective={false}>
                 <MenuItem text="Asap release" />
               </ReleasesMenuItemIndicator>
             </Menu>
@@ -75,10 +58,10 @@ export function ReleasesLayerIndicatorStory() {
           <Card padding={1} radius={2} shadow={2}>
             <Menu>
               <ReleasesMenuItemIndicator
-                $inRange={false}
-                $first={false}
-                $last={false}
-                $isDefaultPerspective={false}
+                inRange={false}
+                first={false}
+                last={false}
+                isDefaultPerspective={false}
               >
                 <MenuItem text="Filtered out" />
               </ReleasesMenuItemIndicator>
@@ -91,22 +74,12 @@ export function ReleasesLayerIndicatorStory() {
           </Text>
           <Card padding={1} radius={2} shadow={2}>
             <VStack gap={2}>
-              <ReleasesMenuLabelIndicator
-                $withinRange
-                paddingLeft={2}
-                paddingTop={3}
-                paddingBottom={1}
-              >
+              <ReleasesMenuLabelIndicator withinRange paddingTop={3} paddingBottom={1}>
                 <Text muted size={1} as="div" trim={true}>
                   ASAP (line through label)
                 </Text>
               </ReleasesMenuLabelIndicator>
-              <ReleasesMenuLabelIndicator
-                $withinRange={false}
-                paddingLeft={2}
-                paddingTop={3}
-                paddingBottom={1}
-              >
+              <ReleasesMenuLabelIndicator withinRange={false} paddingTop={3} paddingBottom={1}>
                 <Text muted size={1} as="div" trim={true}>
                   Scheduled (no line)
                 </Text>

@@ -9,6 +9,7 @@ import {FormBuilderContext} from 'sanity/_singletons'
 import {describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
+import {KitRoot, ToastProvider} from '../../../../../kit'
 import {type FIXME} from '../../../../FIXME'
 import {createSchema} from '../../../../schema/createSchema'
 import {DocumentIdProvider} from '../../../contexts/DocumentIdProvider'
@@ -175,17 +176,21 @@ async function setupTest(fieldName: 'body' | 'items', value?: {_key: string; _ty
   const BaseTestWrapper = await createTestProvider()
 
   const TestWrapper: ComponentType<PropsWithChildren> = ({children}) => (
-    <BaseTestWrapper>
-      <FormBuilderContext.Provider value={formBuilder}>
-        <FormCallbacksProvider {...formCallbacks}>
-          <DocumentIdProvider id="test">
-            <DocumentFieldActionsProvider actions={EMPTY_ARRAY}>
-              {children}
-            </DocumentFieldActionsProvider>
-          </DocumentIdProvider>
-        </FormCallbacksProvider>
-      </FormBuilderContext.Provider>
-    </BaseTestWrapper>
+    <KitRoot>
+      <ToastProvider>
+        <BaseTestWrapper>
+          <FormBuilderContext.Provider value={formBuilder}>
+            <FormCallbacksProvider {...formCallbacks}>
+              <DocumentIdProvider id="test">
+                <DocumentFieldActionsProvider actions={EMPTY_ARRAY}>
+                  {children}
+                </DocumentFieldActionsProvider>
+              </DocumentIdProvider>
+            </FormCallbacksProvider>
+          </FormBuilderContext.Provider>
+        </BaseTestWrapper>
+      </ToastProvider>
+    </KitRoot>
   )
 
   let capturedOnChange: ArrayOfObjectsInputProps['onChange'] | undefined

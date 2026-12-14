@@ -1,9 +1,9 @@
 import {history, undo} from '@codemirror/commands'
 import {type Extension} from '@codemirror/state'
 import {EditorView} from '@codemirror/view'
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {act, render, screen} from '@testing-library/react'
 import {Activity, type RefObject} from 'react'
+import {KitRoot} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {describe, expect, it, vi} from 'vitest'
 
 import {EDITOR_FONT_SIZE, firstEditorLineStyle} from './editorMetrics'
@@ -23,8 +23,7 @@ function editor(
   label = 'Editor',
 ) {
   return (
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    <ThemeProvider theme={studioTheme}>
+    <KitRoot>
       <Activity mode={mode}>
         <VisionCodeMirror
           ref={ref}
@@ -34,7 +33,7 @@ function editor(
           extensions={extensions}
         />
       </Activity>
-    </ThemeProvider>
+    </KitRoot>
   )
 }
 
@@ -70,8 +69,7 @@ describe('VisionCodeMirror', () => {
   it('starts its content flush under a header, and below a floating label otherwise', () => {
     const paddingTop = (underHeader: boolean) => {
       const {container, unmount} = render(
-        // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-        <ThemeProvider theme={studioTheme}>
+        <KitRoot>
           <VisionCodeMirror
             initialValue=""
             label="Editor"
@@ -79,9 +77,9 @@ describe('VisionCodeMirror', () => {
             extensions={NO_EXTENSIONS}
             underHeader={underHeader}
           />
-        </ThemeProvider>,
+        </KitRoot>,
       )
-      const root = container.firstElementChild as HTMLElement
+      const root = container.querySelector('[style*="--vision-editor"]') as HTMLElement
       const value = root.style.getPropertyValue('--vision-editor-content-padding-top')
       unmount()
       return value
@@ -95,7 +93,7 @@ describe('VisionCodeMirror', () => {
 
   it('sizes its text from the shared editor metrics', () => {
     const {container, unmount} = render(editor('visible', {current: null}, vi.fn()))
-    const root = container.firstElementChild as HTMLElement
+    const root = container.querySelector('[style*="--vision-editor"]') as HTMLElement
     expect(root.style.getPropertyValue('--vision-editor-font-size')).toBe(`${EDITOR_FONT_SIZE}px`)
     unmount()
   })

@@ -1,6 +1,9 @@
 import {type FileContents, FileDiff, registerCustomTheme} from '@pierre/diffs'
-import {useTheme, useTheme_v2 as useThemeV2} from '@sanity/ui'
 import {type CSSProperties, useEffect, useMemo, useRef} from 'react'
+import {
+  useTheme,
+  useTheme_v2 as useThemeV2,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {createHighlightSpecs} from '../../../codemirror/useCodemirrorTheme'
 import {

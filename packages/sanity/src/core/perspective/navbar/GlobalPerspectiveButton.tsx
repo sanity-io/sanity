@@ -1,25 +1,103 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {CloseIcon} from '@sanity/icons/Close'
-// oxlint-disable-next-line no-restricted-imports -- the label is an animated node; the studio Button types `text` as a string
-import {Button as UIButton, Card, type ButtonProps as UIButtonProps} from '@sanity/ui'
-import {clsx} from 'clsx'
+import * as stylex from '@stylexjs/stylex'
 import {type MouseEvent, useCallback} from 'react'
-import {Text, VStack} from 'ui5'
 
+import {
+  Button as KitButton,
+  Card,
+  Text,
+  VStack,
+  type ButtonProps as KitButtonProps,
+} from '../../../kit'
 import {Button} from '../../../ui-components/button/Button'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {truncateString} from '../../util/unicodeString'
 import {AnimatedTextWidth} from './AnimatedTextWidth'
-import {
-  perspectiveButtonCard,
-  perspectiveButtonCardFullWidth,
-  perspectiveButtonCardInline,
-  perspectiveButtonClear,
-  perspectiveButtonDivider,
-  perspectiveButtonTrigger,
-  perspectiveButtonTriggerFullWidth,
-} from './GlobalPerspectiveButton.css'
+import {ClearPerspectiveIcon} from './ClearPerspectiveIcon'
+
+/** `@sanity/ui` `radius="full"`. Large enough that the 31px controls become a pill. */
+const PILL_RADIUS = 9999
+
+/**
+ * The height of the controls in the pill. With the border the chip is 33px tall, as tall as the
+ * classic releases pill.
+ */
+const PILL_HEIGHT = 31
+
+const styles = stylex.create({
+  /**
+   * Centers the trigger and the clear control in the pill, and clips their hover fill to it. The
+   * clip also cuts off a square focus ring at the corners, so each control rounds the corners
+   * that meet the pill.
+   */
+  card: {
+    overflow: 'hidden',
+    // A block-level card stretches to its parent. The chip should stay as wide
+    // as the trigger, including when it is not a flex item.
+    width: 'fit-content',
+    alignItems: 'center',
+  },
+  /**
+   * In the navbar row, whose buttons are 25px tall. Like the classic releases pill, the 33px chip
+   * overhangs them by 4px above and below, into the navbar's padding, so it does not make the
+   * navbar taller. It wins over the card's own margin.
+   */
+  cardInline: {
+    marginTop: -4,
+    marginBottom: -4,
+  },
+  /**
+   * `fullWidth`: the chip fills its parent instead of fitting the trigger. The nav drawer stacks
+   * these chips, so they keep their full height there instead of overhanging their neighbours.
+   */
+  cardFullWidth: {
+    width: '100%',
+  },
+  /** Hairline between the trigger and the clear control. */
+  divider: {
+    width: 1,
+    height: PILL_HEIGHT,
+    alignSelf: 'stretch',
+    backgroundColor: 'var(--card-border-color)',
+  },
+  /**
+   * Clear control. The button root ships `padding: 0`, and the padding prop is applied to the
+   * inner span, so these win on both.
+   */
+  clear: {
+    height: PILL_HEIGHT,
+    paddingTop: 0,
+    paddingBottom: 0,
+    paddingLeft: 2,
+    paddingRight: 2,
+    borderTopRightRadius: PILL_RADIUS,
+    borderBottomRightRadius: PILL_RADIUS,
+    borderTopLeftRadius: 0,
+    borderBottomLeftRadius: 0,
+  },
+  /**
+   * Trigger. The button root ships `padding: 0` and `radius={0}`; these win over both. The left
+   * corners follow the pill. The right corners do too when this is the only control: a clear
+   * button beside it keeps that edge square.
+   */
+  trigger: {
+    height: PILL_HEIGHT,
+    paddingLeft: 6,
+    paddingRight: 4,
+    borderTopLeftRadius: PILL_RADIUS,
+    borderBottomLeftRadius: PILL_RADIUS,
+    borderTopRightRadius: {'default': null, ':only-child': PILL_RADIUS},
+    borderBottomRightRadius: {'default': null, ':only-child': PILL_RADIUS},
+  },
+  /** `fullWidth`: the trigger takes the width the clear control leaves. */
+  triggerFullWidth: {
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: '0%',
+    minWidth: 0,
+  },
+})
 
 /**
  * The longest label the chip shows, in characters. A longer one is cut with an ellipsis, so a long
@@ -49,7 +127,7 @@ type GlobalPerspectiveButtonProps = {
    */
   pickerLabel?: string
   /** Icon rendered before the label. */
-  icon: UIButtonProps['icon']
+  icon: KitButtonProps['icon']
   /**
    * Clears a non-default perspective. When omitted, the chip is the default
    * selection and the remove control stays hidden.
@@ -61,7 +139,7 @@ type GlobalPerspectiveButtonProps = {
    * measured width and clip it.
    */
   fullWidth?: boolean
-} & Omit<UIButtonProps, 'children' | 'icon' | 'iconRight' | 'mode' | 'text' | 'width'>
+} & Omit<KitButtonProps, 'children' | 'icon' | 'iconRight' | 'mode' | 'text' | 'width'>
 
 /**
  * Shared chip for the global perspective pickers (releases and variants).
@@ -106,14 +184,11 @@ export function GlobalPerspectiveButton(props: GlobalPerspectiveButtonProps) {
   return (
     <Card
       border
-      className={clsx(
-        perspectiveButtonCard,
-        fullWidth ? perspectiveButtonCardFullWidth : perspectiveButtonCardInline,
-      )}
       data-ui="GlobalPerspectiveButton"
       display="flex"
       flex="none"
       radius="full"
+      xstyle={[styles.card, fullWidth ? styles.cardFullWidth : styles.cardInline]}
     >
       <Tooltip
         content={
@@ -131,10 +206,9 @@ export function GlobalPerspectiveButton(props: GlobalPerspectiveButtonProps) {
         portal
         disabled={menuOpen || (!pickerLabel && !showFullText)}
       >
-        <UIButton
+        <KitButton
           {...buttonProps}
           aria-label={showFullText ? uncutText : buttonProps['aria-label']}
-          className={clsx(perspectiveButtonTrigger, fullWidth && perspectiveButtonTriggerFullWidth)}
           gap={2}
           icon={icon}
           iconRight={ChevronDownIcon}
@@ -144,21 +218,23 @@ export function GlobalPerspectiveButton(props: GlobalPerspectiveButtonProps) {
           ref={ref}
           radius={0}
           text={fullWidth ? text : <AnimatedTextWidth text={label}>{label}</AnimatedTextWidth>}
+          textOverflow={fullWidth ? 'ellipsis' : undefined}
+          xstyle={[styles.trigger, fullWidth && styles.triggerFullWidth]}
         />
       </Tooltip>
 
       {handleClearPerspective ? (
         <>
-          <div aria-hidden className={perspectiveButtonDivider} />
+          <div aria-hidden {...stylex.props(styles.divider)} />
           <Button
             aria-label={clearLabel}
-            className={perspectiveButtonClear}
             data-testid="global-perspective-button-clear"
-            icon={CloseIcon}
+            icon={ClearPerspectiveIcon}
             mode="bleed"
             onClick={handleClear}
             onMouseDown={handleClearMouseDown}
             tooltipProps={{content: clearLabel}}
+            xstyle={styles.clear}
           />
         </>
       ) : null}

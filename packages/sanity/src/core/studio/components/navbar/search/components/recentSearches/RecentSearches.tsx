@@ -1,7 +1,7 @@
-import {Card, useMediaIndex} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo, useRef} from 'react'
-import {Text, Box} from 'ui5'
 
+import {Box, Card, Text, useMediaIndex} from '../../../../../../../kit'
 import {Button} from '../../../../../../../ui-components/button/Button'
 import {CommandList} from '../../../../../../components/commandList/CommandList'
 import {
@@ -13,7 +13,14 @@ import {useSearchState} from '../../contexts/search/useSearchState'
 import {type RecentSearch, useRecentSearchesStore} from '../../datastores/recentSearches'
 import {Instructions} from '../Instructions'
 import {RecentSearchItem} from './item/RecentSearchItem'
-import {recentSearchesBox} from './RecentSearches.css'
+
+const styles = stylex.create({
+  recentSearchesBox: {
+    overflowX: 'hidden',
+    overflowY: 'auto',
+    position: 'relative',
+  },
+})
 
 const VIRTUAL_LIST_RECENT_SEARCH_ITEM_HEIGHT = 36 // px
 
@@ -76,8 +83,8 @@ export function RecentSearches({inputElement}: RecentSearchesProps) {
   return (
     <Card
       borderTop={hasRecentSearches || (!hasRecentSearches && !filtersVisible && fullscreen)}
-      className={recentSearchesBox}
       flex={1}
+      xstyle={styles.recentSearchesBox}
     >
       {recentSearches.length > 0 ? (
         <>

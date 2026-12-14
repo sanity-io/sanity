@@ -1,6 +1,7 @@
 import {type CSSProperties, type RefObject, useCallback, useRef, useState} from 'react'
 
-const MAX_MEASURE_ATTEMPTS = 4
+/** The kit menu's content mounts after the open callback ran, so give it a few frames to appear. */
+const MAX_MEASURE_ATTEMPTS = 10
 
 /**
  * A searchable menu sizes itself to its content, between a minimum and a maximum width, so it
@@ -8,8 +9,8 @@ const MAX_MEASURE_ATTEMPTS = 4
  * opens: after it has laid out, that width is held until `resetMenuWidth` on close, so filtering
  * or a title change cannot resize it. Put `menuRef` on the `Menu` and spread `menuStyle` on it.
  *
- * The open callback runs before the popover is shown, and the menu node is portaled in on open,
- * so the measurement waits until a frame where it has a real width.
+ * The open callback runs before the popup is shown, and the kit `Menu` mounts its content on open,
+ * so the measurement waits until a frame where `menuRef` is set and the menu has a real width.
  *
  * It lives in `ui-components` so the navbar, document panel and form menus can all use it.
  */

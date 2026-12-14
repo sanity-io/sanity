@@ -1,6 +1,10 @@
 import {type ReactElement} from 'react'
+import {
+  Text,
+  VStack,
+  type Placement,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {type Placement, Text, VStack} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
 import {VisionTooltip} from './VisionTooltip'

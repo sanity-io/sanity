@@ -9,7 +9,6 @@ import {
   type ObjectSchemaType,
   type PortableTextBlock,
 } from '@sanity/types'
-import {Card, PortalProvider, usePortal} from '@sanity/ui'
 import {useMemo, useState} from 'react'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -17,6 +16,7 @@ import {page, userEvent} from 'vitest/browser'
 
 import {isShown, testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {Card, PortalProvider, usePortal} from '../../../../../../kit'
 import {useSchema} from '../../../../../hooks/useSchema'
 import {
   PortableTextMemberSchemaTypesProvider,

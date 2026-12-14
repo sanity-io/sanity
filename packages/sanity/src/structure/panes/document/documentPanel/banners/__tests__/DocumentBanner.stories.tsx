@@ -5,7 +5,7 @@ import {DocumentBannerStory} from './DocumentBannerStory'
 
 /**
  * Reuses the in-package harness: Box padding and card tones on the shared
- * document-pane Banner after the ui5 Box migration.
+ * document-pane Banner.
  */
 const meta = {
   title: 'Structure/Document Banner',

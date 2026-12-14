@@ -7,6 +7,7 @@ import {route, RouterProvider} from 'sanity/router'
 import {describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
+import {withKitToasts} from '../../../__tests__/withKitToasts'
 import {structureUsEnglishLocaleBundle} from '../../../i18n'
 import {type ItemChild} from '../../../structureBuilder/ChildResolver'
 import {type StructureBuilder} from '../../../structureBuilder/types'
@@ -57,16 +58,18 @@ function createSlowStructure() {
 }
 
 async function renderStructureTool(structure: StructureResolver, panes: RouterPanes) {
-  const TestProvider = await createTestProvider({
-    config: defineConfig({
-      projectId: 'test',
-      dataset: 'test',
-      schema: {
-        types: [{name: 'page', type: 'document', fields: [{name: 'title', type: 'string'}]}],
-      },
+  const TestProvider = withKitToasts(
+    await createTestProvider({
+      config: defineConfig({
+        projectId: 'test',
+        dataset: 'test',
+        schema: {
+          types: [{name: 'page', type: 'document', fields: [{name: 'title', type: 'string'}]}],
+        },
+      }),
+      resources: [structureUsEnglishLocaleBundle],
     }),
-    resources: [structureUsEnglishLocaleBundle],
-  })
+  )
   const router = route.create('/', [route.intents('/intent')])
   const ui = (routerPanes: RouterPanes) => (
     <TestProvider>

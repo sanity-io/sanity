@@ -1,10 +1,31 @@
-import {clsx} from 'clsx'
+import * as stylex from '@stylexjs/stylex'
 
-import {
-  menuSectionDivider,
-  menuSectionDividerEnd,
-  menuSectionDividerStart,
-} from './MenuSectionDivider.css'
+const styles = stylex.create({
+  /**
+   * A 1px rule between two groups of a menu. It sits inside a group that is padded 8px across
+   * (the menu's inset), so it starts and ends where the rows do instead of running edge to edge.
+   *
+   * The group's 4px vertical padding is the space on the rule's far side. The margins move the
+   * rule into that padding, flush with the group's edge, where a border would sit: the next
+   * group's own 4px padding then gives 4px on the near side. The group keeps its layout, as with
+   * a border.
+   */
+  divider: {
+    flexShrink: 0,
+    height: 1,
+    backgroundColor: 'var(--card-border-color)',
+  },
+  /** At the end of its group: 4px below the rows, then the group's edge. */
+  end: {
+    marginTop: 4,
+    marginBottom: -4,
+  },
+  /** At the start of its group: the group's edge, then 4px above the rows. */
+  start: {
+    marginTop: -4,
+    marginBottom: 4,
+  },
+})
 
 /**
  * The rule between two groups of a perspective menu, inset to the menu's 8px inset with 4px
@@ -17,10 +38,7 @@ export function MenuSectionDivider(props: {placement: 'start' | 'end'}) {
   return (
     <div
       aria-hidden
-      className={clsx(
-        menuSectionDivider,
-        props.placement === 'start' ? menuSectionDividerStart : menuSectionDividerEnd,
-      )}
+      {...stylex.props(styles.divider, props.placement === 'start' ? styles.start : styles.end)}
       data-ui="MenuSectionDivider"
     />
   )

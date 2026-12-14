@@ -1,13 +1,12 @@
 import {diffInput, wrap} from '@sanity/diff'
 import {type Path} from '@sanity/types'
-import {BoundaryElementProvider, Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {motion} from 'motion/react'
 import {type ReactElement, type ReactNode, useMemo, useState} from 'react'
 import {useSyncObservable} from 'react-rx'
 import {type DocumentGroupEvent, type ObjectSchemaType, usePerspective} from 'sanity'
 import {DocumentChangeContext} from 'sanity/_singletons'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Spinner, Text, Flex, Box, Grid} from 'ui5'
 
 import {ChangeFieldWrapper} from '../../../../../core/changeIndicators/ChangeFieldWrapper'
 import {LoadingBlock} from '../../../../../core/components/loadingBlock/LoadingBlock'
@@ -22,12 +21,25 @@ import {getTargetSiblings} from '../../../../../core/hooks/useTargetDocumentStat
 import {isReleaseDocument} from '../../../../../core/releases/store/types'
 import {useEvents} from '../../../../../core/store/events/EventsProvider'
 import {isNonSelectableTerminalEvent} from '../../../../../core/store/events/types'
+import {BoundaryElementProvider, Box, Card, Flex, Grid, Spinner, Text} from '../../../../../kit'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {EventsTimelineMenu} from '../../timeline/events/EventsTimelineMenu'
 import {useDocumentPane} from '../../useDocumentPane'
-import {spinnerContainer} from './EventsInspector.css'
 import {getPublishedComparisonBase, getPublishedSiblingScopeId} from './getPublishedComparisonBase'
-import {scroller} from './Scroller.css'
+
+const styles = stylex.create({
+  spinnerContainer: {
+    width: '100%',
+    position: 'absolute',
+    bottom: -4,
+  },
+  scroller: {
+    height: '100%',
+    overflow: 'auto',
+    position: 'relative',
+    scrollBehavior: 'smooth',
+  },
+})
 
 const DIFF_INITIAL_VALUE = {
   diff: null,
@@ -234,7 +246,12 @@ export function EventsInspector({showChanges}: {showChanges: boolean}): ReactEle
             initial={{opacity: 0}}
             transition={{delay: 0.2, duration: 0.2}}
           >
-            <Flex className={spinnerContainer} justifyContent="center" alignItems="center" gap={2}>
+            <Flex
+              className={stylex.props(styles.spinnerContainer).className}
+              justifyContent="center"
+              alignItems="center"
+              gap={2}
+            >
               <Text muted size={0} as="div" trim={true}>
                 {t('changes.loading-changes')}
               </Text>
@@ -246,7 +263,11 @@ export function EventsInspector({showChanges}: {showChanges: boolean}): ReactEle
 
       <Card flex={1} paddingX={2} paddingY={2}>
         <BoundaryElementProvider element={scrollRef}>
-          <ScrollContainer className={scroller} data-ui="Scroller" ref={setScrollRef}>
+          <ScrollContainer
+            className={stylex.props(styles.scroller).className}
+            data-ui="Scroller"
+            ref={setScrollRef}
+          >
             <Box flexBasis="0%" flexGrow={1} paddingX={3} height="100%">
               {showChanges && (
                 <Content

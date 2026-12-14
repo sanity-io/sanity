@@ -1,9 +1,9 @@
 import {AddUserIcon} from '@sanity/icons/AddUser'
 import {UsersIcon} from '@sanity/icons/Users'
-import {MenuDivider} from '@sanity/ui/menu'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo, useState} from 'react'
-import {Text, Box, VStack} from 'ui5'
 
+import {Box, MenuDivider, Text, VStack} from '../../../../../kit'
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuButton, type MenuButtonProps} from '../../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
@@ -14,8 +14,18 @@ import {useColorSchemeValue} from '../../../colorScheme'
 import {useEnvAwareSanityWebsiteUrl} from '../../../hooks/useEnvAwareSanityWebsiteUrl'
 import {useWorkspace} from '../../../workspace'
 import {useCanInviteProjectMembers} from '../useCanInviteMembers'
-import {footerStack, menu} from './PresenceMenu.css'
 import {PresenceMenuItem} from './PresenceMenuItem'
+
+const styles = stylex.create({
+  menu: {
+    maxWidth: 260,
+  },
+  footerStack: {
+    position: 'sticky',
+    bottom: 0,
+    backgroundColor: 'var(--card-bg-color)',
+  },
+})
 
 export function PresenceMenu() {
   const presence = useGlobalPresence()
@@ -84,7 +94,7 @@ export function PresenceMenu() {
       id="global-presence-menu"
       onOpen={() => setOpen(true)}
       menu={
-        <Menu className={menu}>
+        <Menu xstyle={styles.menu}>
           {hasPresence &&
             presence.map((item) => (
               <PresenceMenuItem
@@ -111,7 +121,7 @@ export function PresenceMenu() {
           )}
 
           {canInviteMembers && (
-            <VStack className={footerStack} gap={1}>
+            <VStack xstyle={styles.footerStack} gap={1}>
               <MenuDivider />
 
               <MenuItem

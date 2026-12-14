@@ -40,8 +40,19 @@ afterEach(async () => {
 // is no document to style.
 if (typeof document !== 'undefined') {
   const floatingCardStyles = document.createElement('style')
-  floatingCardStyles.textContent = '[data-placement][hidden] { display: flex; }'
+  floatingCardStyles.textContent = [
+    '[data-placement][hidden] { display: flex; }',
+    // The UI SDK shows its popups with `showPopover()`, which jsdom doesn't implement, so its UA
+    // stylesheet keeps every `[popover]` at `display: none` and nothing inside an open dialog,
+    // menu or popover can be focused or typed into. Open parts carry `data-open`; closed ones
+    // stay hidden.
+    '[popover][data-open] { display: block; }',
+  ].join('\n')
   document.head.append(floatingCardStyles)
+
+  // jsdom lays nothing out, so it has no `scrollIntoView`, which the UI SDK menu calls on the item
+  // it highlights. A test that spies on it assigns its own.
+  Element.prototype.scrollIntoView ??= () => {}
 }
 
 // get rid of context warning

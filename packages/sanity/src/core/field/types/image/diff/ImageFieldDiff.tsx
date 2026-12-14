@@ -1,7 +1,6 @@
 import {type Image} from '@sanity/types'
-import {Card} from '@sanity/ui'
-import {Text, Box} from 'ui5'
 
+import {Card, Text, Box} from '../../../../../kit'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {type TFunction} from '../../../../i18n/types'
 import {getAnnotationAtPath} from '../../../diff/annotations/helpers'

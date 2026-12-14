@@ -1,7 +1,5 @@
 /* oxlint-disable i18next/no-literal-string, @sanity/i18n/no-attribute-string-literals -- Diagnostics uses fixed English terminology so support and users see the same technical labels. */
 import {DownloadIcon} from '@sanity/icons/Download'
-import {Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {
   useCallback,
   useEffect,
@@ -11,8 +9,8 @@ import {
   useState,
   version as reactVersion,
 } from 'react'
-import {Spinner, Text, Flex, VStack} from 'ui5'
 
+import {Card, Flex, Spinner, Text, useToast, VStack} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
 import {useClient} from '../../../../hooks/useClient'

@@ -1,18 +1,18 @@
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {type User} from '@sanity/types'
+import * as stylex from '@stylexjs/stylex'
+import {type RefAttributes, Suspense, use, useMemo} from 'react'
+import {type ObservablePromise, useObservablePromise} from 'react-rx'
+import {catchError, type Observable, of} from 'rxjs'
+
 import {
   Avatar,
   type AvatarPosition,
   type AvatarProps,
   type AvatarSize,
   type AvatarStatus,
-  Skeleton,
-} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
-import {type RefAttributes, Suspense, use, useMemo} from 'react'
-import {type ObservablePromise, useObservablePromise} from 'react-rx'
-import {catchError, type Observable, of} from 'rxjs'
-import {css, styled} from 'styled-components'
-
+} from '../../../kit/primitives/Avatar'
+import {Skeleton, type SkeletonProps} from '../../../kit/primitives/Skeleton'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {useUserStore} from '../../store/datastores'
 import {useCurrentUser} from '../../store/user/hooks'
@@ -21,7 +21,22 @@ import {useUserColor} from '../../user-color/hooks'
 import {createObservableCache} from '../../util/createObservableCache'
 import {isRecord} from '../../util/isRecord'
 
-interface AvatarSkeletonProps {
+const skeletonStyles = stylex.create({
+  round: {borderRadius: '50%'},
+  s0: {width: primitives['--sanity-size-avatar-0'], height: primitives['--sanity-size-avatar-0']},
+  s1: {width: primitives['--sanity-size-avatar-1'], height: primitives['--sanity-size-avatar-1']},
+  s2: {width: primitives['--sanity-size-avatar-2'], height: primitives['--sanity-size-avatar-2']},
+  s3: {width: primitives['--sanity-size-avatar-3'], height: primitives['--sanity-size-avatar-3']},
+})
+
+const SKELETON_SIZES = [
+  skeletonStyles.s0,
+  skeletonStyles.s1,
+  skeletonStyles.s2,
+  skeletonStyles.s3,
+] as const
+
+type AvatarSkeletonProps = SkeletonProps & {
   $size?: AvatarSize
 }
 
@@ -29,15 +44,10 @@ interface AvatarSkeletonProps {
  * A loading skeleton element representing a user avatar
  * @beta
  */
-export const AvatarSkeleton = styled(Skeleton)<AvatarSkeletonProps>((props) => {
-  const theme = getTheme_v2(props.theme)
-  const size = props.$size ?? 1
-  return css`
-    border-radius: 50%;
-    width: ${theme.avatar.sizes[size].size}px;
-    height: ${theme.avatar.sizes[size].size}px;
-  `
-})
+export function AvatarSkeleton(props: AvatarSkeletonProps) {
+  const {$size = 1, xstyle, ...rest} = props
+  return <Skeleton {...rest} xstyle={[skeletonStyles.round, SKELETON_SIZES[$size], xstyle]} />
+}
 
 /**
  * @hidden

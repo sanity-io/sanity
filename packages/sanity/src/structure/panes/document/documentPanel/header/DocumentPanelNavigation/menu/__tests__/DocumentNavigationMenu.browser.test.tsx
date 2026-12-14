@@ -1,6 +1,5 @@
 import {configure} from '@chromatic-com/vitest'
 import {AddIcon} from '@sanity/icons/Add'
-import {BoundaryElementProvider, Button} from '@sanity/ui'
 import {useState} from 'react'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -8,6 +7,7 @@ import {page, userEvent} from 'vitest/browser'
 
 import {expectStable} from '../../../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../../../test/browser/TestWrapper'
+import {BoundaryElementProvider, Button} from '../../../../../../../../kit'
 import {MenuItem} from '../../../../../../../../ui-components/menuItem/MenuItem'
 import {DocumentNavigationMenu} from '../DocumentNavigationMenu'
 
@@ -217,7 +217,7 @@ describe('DocumentNavigationMenu: reopening a scrolled list', () => {
 
   async function close() {
     await userEvent.keyboard('{Escape}')
-    await expect.element(page.getByTestId('pill-menu')).not.toBeVisible()
+    await expect.element(page.getByTestId('pill-menu')).not.toBeInTheDocument()
   }
 
   /** Leaves the list scrolled so a row is cut in half at its top. */

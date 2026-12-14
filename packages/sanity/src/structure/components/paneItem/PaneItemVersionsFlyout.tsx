@@ -16,6 +16,7 @@ import {useRouter} from 'sanity/router'
 import {COMMAND_LIST_ACTIVATE_ITEM_EVENT} from '../../../core/components/commandList/CommandList'
 import {useSetVariant} from '../../../core/perspective/useSetVariant'
 import {isVariantId} from '../../../core/variants/types'
+import {Portal} from '../../../kit'
 import {Popover} from '../../../ui-components/popover/Popover'
 import {DOCUMENT_GROUP_INSPECTOR_NAME} from '../../panes/document/constants'
 import {insideTriangle, type Point} from './hoverIntent'
@@ -477,36 +478,40 @@ export function PaneItemVersionsFlyout(props: {
         </span>
       )}
       {open && row && (
-        <Popover
-          arrow={false}
-          content={
-            <div
-              // Portalled, but still inside the row's React tree: a click on it must not also open
-              // the row's document
-              onClick={(event) => event.stopPropagation()}
-              onKeyDown={handleKeyDown}
-              onPointerEnter={keepOpen}
-              onPointerLeave={handleFlyoutPointerLeave}
-              ref={flyoutRef}
-            >
-              <RenderList actions={actions} renderList={renderList} />
-            </div>
-          }
-          // Beside the row only, never over the rows above or below it. `flip` checks the cross
-          // axis too, so near the bottom of the screen it rejects every side placement and would
-          // take a top or bottom one if it were listed. With only sides to pick from it keeps
-          // one, and `shift` slides the flyout up to stay on screen.
-          fallbackPlacements={['right-end', 'left-start', 'left-end']}
-          floatingBoundary={document.body}
-          open
-          padding={0}
-          placement="right-start"
-          portal
-          radius={3}
-          referenceBoundary={document.body}
-          referenceElement={row}
-          shadow={0}
-        />
+        // The kit's popovers render in place, which would put the flyout's DOM inside the list the
+        // row is in, where the list's own key handling would see the flyout's arrow keys. The
+        // popover's `portal` only moves its DOM node into a portal provider's element, so with no
+        // provider (a standalone list) this `Portal` is what moves it to `document.body`. Needed
+        // in both cases: `PaneItemVersionsFlyout.browser.test.tsx` fails without it.
+        <Portal>
+          <Popover
+            arrow={false}
+            content={
+              <div
+                // Portalled, but still inside the row's React tree: a click on it must not also open
+                // the row's document
+                onClick={(event) => event.stopPropagation()}
+                onKeyDown={handleKeyDown}
+                onPointerEnter={keepOpen}
+                onPointerLeave={handleFlyoutPointerLeave}
+                ref={flyoutRef}
+              >
+                <RenderList actions={actions} renderList={renderList} />
+              </div>
+            }
+            // Beside the row only, never over the rows above or below it. The UI SDK flips a
+            // `right` popup only to `left`, and shifts it along the row to stay on screen, so this
+            // lateral-only list is what it does anyway (`Popover.browser.test.tsx` pins it).
+            fallbackPlacements={['right-end', 'left-start', 'left-end']}
+            open
+            padding={0}
+            placement="right-start"
+            portal
+            radius={3}
+            referenceElement={row}
+            shadow={0}
+          />
+        </Portal>
       )}
     </>
   )

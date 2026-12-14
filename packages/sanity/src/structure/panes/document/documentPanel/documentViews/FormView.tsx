@@ -1,4 +1,3 @@
-import {focusFirstDescendant} from '@sanity/ui'
 import {
   type FormEvent,
   useCallback,
@@ -17,7 +16,6 @@ import {
   usePerspective,
 } from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Spinner, Text, Flex, Box} from 'ui5'
 
 import {Delay} from '../../../../../core/components/Delay'
 import {FormContainer} from '../../../../../core/form/components/layout/FormContainer'
@@ -30,6 +28,7 @@ import {getTargetScopeId} from '../../../../../core/hooks/useTargetDocumentState
 import {PresenceOverlay} from '../../../../../core/presence/overlay/PresenceOverlay'
 import {useDocumentStore} from '../../../../../core/store/datastores'
 import {useDocumentPresence} from '../../../../../core/store/presence/useDocumentPresence'
+import {focusFirstDescendant, Spinner, Text, Flex, Box} from '../../../../../kit'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {CREATE_VARIANT_PARAM} from '../../constants'

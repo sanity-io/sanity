@@ -1,15 +1,23 @@
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button, // Button with specific styling and children.
-} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {memo, useCallback} from 'react'
-import {Box, type MarginProps, type PaddingProps} from 'ui5'
 
+import {Box, Button} from '../../../../../../../../../kit'
 import {useSearchState} from '../../../../contexts/search/useSearchState'
 import {type FilterMenuItemFilter} from '../../../../types'
 import {getFilterKey} from '../../../../utils/filterUtils'
+import {type MarginProps, type PaddingProps} from '../../../common/spacingProps'
 import {FilterDetails} from '../../common/FilterDetails'
 import {FilterTooltip} from './FilterTooltip'
+
+const styles = stylex.create({
+  button: {
+    position: 'relative',
+    whiteSpace: 'normal',
+  },
+  fill: {
+    width: '100%',
+  },
+})
 
 interface FilterMenuItemProps extends MarginProps, PaddingProps {
   item: FilterMenuItemFilter
@@ -38,27 +46,31 @@ export const MenuItemFilter = memo(function MenuItemFilter({
 
   return (
     <Box {...rest}>
-      <Button
-        disabled={isAlreadyActive}
-        fontSize={1}
-        justify="flex-start"
-        mode="bleed"
-        onClick={isAlreadyActive ? undefined : handleClick}
-        padding={0}
-        style={{position: 'relative', whiteSpace: 'normal', width: '100%'}}
-        tabIndex={-1}
-        tone={item?.tone}
+      <FilterTooltip
+        fieldDefinition={item.fieldDefinition}
+        filterDefinition={item.filterDefinition}
+        visible={tooltipEnabled}
       >
-        <FilterTooltip
-          fieldDefinition={item.fieldDefinition}
-          filterDefinition={item.filterDefinition}
-          visible={tooltipEnabled}
-        >
-          <Box padding={3}>
-            <FilterDetails filter={item.filter} />
-          </Box>
-        </FilterTooltip>
-      </Button>
+        {/* This div is needed to make the tooltip work on a disabled button */}
+        <div {...stylex.props(styles.fill)}>
+          <Button
+            disabled={isAlreadyActive}
+            fontSize={1}
+            justify="flex-start"
+            mode="bleed"
+            onClick={isAlreadyActive ? undefined : handleClick}
+            padding={0}
+            tabIndex={-1}
+            tone={item?.tone}
+            width="fill"
+            xstyle={styles.button}
+          >
+            <Box padding={3}>
+              <FilterDetails filter={item.filter} />
+            </Box>
+          </Button>
+        </div>
+      </FilterTooltip>
     </Box>
   )
 })

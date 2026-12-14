@@ -1,7 +1,7 @@
 import {useTelemetry} from '@sanity/telemetry/react'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useEffect, useMemo} from 'react'
 
+import {useToast} from '../../kit'
 import {useClient} from '../hooks/useClient'
 import {useSchema} from '../hooks/useSchema'
 import {useTemplates} from '../hooks/useTemplates'

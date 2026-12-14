@@ -1,7 +1,7 @@
-import {type ResponsivePaddingProps} from '@sanity/ui'
 import {type ScrollToOptions} from '@tanstack/react-virtual'
 import {type ReactNode} from 'react'
-import {type PaddingProps} from 'ui5'
+
+import {type LayoutProps} from '../../../kit'
 
 /** @internal */
 export type CommandListElementType = 'input' | 'list'
@@ -38,7 +38,17 @@ export interface CommandListHandle {
 }
 
 /** @internal */
-export interface CommandListProps<T = any> extends PaddingProps {
+/** @internal */
+export interface CommandListProps<T = any> extends Pick<
+  LayoutProps,
+  | 'padding'
+  | 'paddingX'
+  | 'paddingY'
+  | 'paddingTop'
+  | 'paddingRight'
+  | 'paddingBottom'
+  | 'paddingLeft'
+> {
   /** The data attribute to apply to any active virtual list items */
   activeItemDataAttr?: string
   /** `aria-label` to apply to the virtual list container element */

@@ -1,5 +1,4 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {Button, TabList, TabPanel, type ButtonTone} from '@sanity/ui'
 import {
   type FocusEvent,
   type MouseEvent,
@@ -8,8 +7,16 @@ import {
   useEffect,
   useRef,
 } from 'react'
+import {
+  Box,
+  Button,
+  Flex,
+  IconButton,
+  TabList,
+  TabPanel,
+  type ButtonTone,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, IconButton} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
 import {useScrolledFromTop} from '../hooks/useScrolledFromTop'

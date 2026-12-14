@@ -1,8 +1,7 @@
-import {rem} from '@sanity/ui'
-import {styled} from 'styled-components'
-import {Text, Flex, Box, VStack} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 import {getDevicePixelRatio} from 'use-device-pixel-ratio'
 
+import {Box, Flex, Text, VStack} from '../../../../kit'
 import {LinearProgress} from '../../progress/LinearProgress'
 import {Media} from '../_common/Media'
 import {PREVIEW_SIZES} from '../constants'
@@ -16,9 +15,10 @@ const DEFAULT_MEDIA_DIMENSIONS: PreviewMediaDimensions = {
   dpr: getDevicePixelRatio(),
 }
 
-const HeaderFlex = styled(Flex).attrs({alignItems: 'center'})`
-  min-height: ${rem(PREVIEW_SIZES.block.media.height)};
-`
+// `header.minHeight` is `PREVIEW_SIZES.block.media.height`: StyleX only takes literals here
+const styles = stylex.create({
+  header: {minHeight: 33},
+})
 
 /**
  * @hidden
@@ -41,7 +41,7 @@ export function BlockPreview(props: Omit<PreviewProps<'block'>, 'renderDefault'>
 
   return (
     <VStack data-testid="block-preview" gap={1}>
-      <HeaderFlex data-testid="block-preview__header">
+      <Flex alignItems="center" data-testid="block-preview__header" xstyle={styles.header}>
         {media && <Media dimensions={mediaDimensions} layout="block" media={media as any} />}
 
         <Flex
@@ -102,7 +102,7 @@ export function BlockPreview(props: Omit<PreviewProps<'block'>, 'renderDefault'>
 
           {actions as any}
         </Flex>
-      </HeaderFlex>
+      </Flex>
 
       {children && <div data-testid="block-preview__children">{children}</div>}
     </VStack>

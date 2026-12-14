@@ -1,11 +1,11 @@
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {expect, waitFor, within} from 'storybook/test'
+import {expect, userEvent, waitFor, within} from 'storybook/test'
 
 import {CopyToDraftsMenuItemStory} from './CopyToDraftsMenuItemStory'
 
 /**
  * Chromatic sentinel: Box padding around the drafts avatar in the
- * copy-to-drafts menu row. The menu stays closed besides this single item.
+ * copy-to-drafts menu row, with the menu opened from its button.
  */
 const meta = {
   title: 'Releases/Copy To Drafts Menu Item',
@@ -21,6 +21,7 @@ export const Default: Story = {
   // default drifting can't turn this into an auto-accepted blank baseline.
   play: async ({canvasElement}) => {
     const canvas = within(canvasElement)
+    await userEvent.click(await canvas.findByRole('button', {name: 'Open menu'}))
     await waitFor(() => expect(canvas.getByTestId('copy-to-drafts-menu-item')).toBeVisible(), {
       timeout: 3000,
     })

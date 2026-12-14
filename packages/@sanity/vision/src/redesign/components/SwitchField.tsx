@@ -1,6 +1,10 @@
-import {Stack, Switch} from '@sanity/ui'
 import {type ReactNode} from 'react'
-import {Text, Box, Flex} from 'ui5'
+import {
+  Flex,
+  Stack,
+  Switch,
+  Text,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {HelpPopover} from './HelpPopover'
 

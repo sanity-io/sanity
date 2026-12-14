@@ -2,10 +2,15 @@ import {CodeIcon} from '@sanity/icons/Code'
 import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
 import {UnpublishIcon} from '@sanity/icons/Unpublish'
 import {UsersIcon} from '@sanity/icons/Users'
-import {Button} from '@sanity/ui'
 import {useCallback, useState} from 'react'
+import {
+  Box,
+  Button,
+  Flex,
+  IconButton,
+  Text,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, IconButton, Text, Button as Ui5Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -14,7 +19,6 @@ import {type ResolvedRequest} from '../../hooks/useResolvedRequest'
 import {useShareTab} from '../../hooks/useShareTab'
 import {type QueryRequest, type VisionTab} from '../../store/types'
 import {usePendingEdits} from '../../store/VisionActorContext'
-import * as themeStyles from '../themeTokens.module.css'
 import {VisionDialog} from '../VisionDialog'
 import {VisionMenu, VisionMenuButton, VisionMenuItem} from '../VisionMenu'
 import {ExportQueryDialog} from './ExportQueryDialog'
@@ -104,7 +108,8 @@ export function QueryActionsMenu(props: QueryActionsMenuProps) {
           data-testid="vision-share-tab-dialog"
           footer={
             <Flex gap={2} justifyContent="flex-end" padding={3}>
-              <Ui5Button
+              <Button
+                padding={2}
                 // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                 level="tertiary"
                 onClick={shareTab.cancelShare}
@@ -123,7 +128,7 @@ export function QueryActionsMenu(props: QueryActionsMenuProps) {
           onClose={shareTab.cancelShare}
           width={0}
         >
-          <Box className={themeStyles.themeTokens} padding={4}>
+          <Box padding={4}>
             <Text size={1} as="div" trim={true}>
               {t('save-query.share-warning')}
             </Text>

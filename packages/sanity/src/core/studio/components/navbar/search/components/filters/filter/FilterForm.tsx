@@ -1,9 +1,8 @@
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Card} from '@sanity/ui'
 import {type ErrorInfo, Suspense, useCallback, useState} from 'react'
 import FocusLock, {MoveFocusInside} from 'react-focus-lock'
-import {Text, Box, Flex, VStack} from 'ui5'
 
+import {Box, Card, Flex, Text, VStack} from '../../../../../../../../kit'
 import {Button} from '../../../../../../../../ui-components/button/Button'
 import {ErrorBoundary} from '../../../../../../../../ui-components/errorBoundary/ErrorBoundary'
 import {LoadingBlock} from '../../../../../../../components/loadingBlock/LoadingBlock'

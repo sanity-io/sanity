@@ -1,9 +1,7 @@
 import {type ReleaseDocument} from '@sanity/client'
-import {type BadgeTone} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {type CSSProperties, useCallback, useEffect, useRef, useState} from 'react'
-import {Text, Flex} from 'ui5'
 
+import {type BadgeTone, Flex, Text, useToast} from '../../../../kit'
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {useDocumentOperation} from '../../../hooks/useDocumentOperation'

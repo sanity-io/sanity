@@ -1,10 +1,9 @@
 import {AddUserIcon} from '@sanity/icons/AddUser'
 import {CogIcon} from '@sanity/icons/Cog'
-import {TextSkeleton} from '@sanity/ui'
-import {Suspense, use} from 'react'
+import {type CSSProperties, Suspense, use} from 'react'
 import {type ObservablePromise} from 'react-rx'
-import {Text, Flex} from 'ui5'
 
+import {Flex, Text, TextSkeleton} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useActiveWorkspace} from '../../../activeWorkspaceMatcher/useActiveWorkspace'
@@ -12,6 +11,8 @@ import {useEnvAwareSanityWebsiteUrl} from '../../../hooks/useEnvAwareSanityWebsi
 import {useWorkspace} from '../../../workspace'
 import {useCanInviteProjectMembers} from '../useCanInviteMembers'
 import {WorkspacePreviewIcon} from './WorkspacePreview'
+
+const noBorderColor = {'--card-border-color': 'unset'} as CSSProperties
 
 function ProjectName({promise}: {promise: ObservablePromise<string | null>}) {
   const name = use(promise)
@@ -64,7 +65,7 @@ export function ManageMenu({
           target="_blank"
           icon={CogIcon}
           text={t('user-menu.action.manage-project-aria-label')}
-          style={{'--card-border-color': 'unset'}}
+          style={noBorderColor}
         />
         {canInviteMembers && (
           <Button
@@ -74,7 +75,7 @@ export function ManageMenu({
             target="_blank"
             icon={AddUserIcon}
             text={t('user-menu.action.invite-members')}
-            style={{'--card-border-color': 'unset'}}
+            style={noBorderColor}
           />
         )}
       </Flex>

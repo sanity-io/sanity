@@ -1,5 +1,4 @@
 import {configure} from '@chromatic-com/vitest'
-import {BoundaryElementProvider, Flex} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {of} from 'rxjs'
 import {ActiveWorkspaceMatcherContext, VisibleWorkspacesContext} from 'sanity/_singletons'
@@ -9,6 +8,7 @@ import {page, userEvent} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {BoundaryElementProvider, Flex} from '../../../../../../kit'
 import {createWorkspaceSummaries} from '../../__tests__/workspaceSummaryFixtures'
 import {WorkspaceMenuButton} from '../WorkspaceMenuButton'
 

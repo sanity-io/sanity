@@ -1,10 +1,7 @@
 import {type ReleaseDocument} from '@sanity/client'
-import {Card, Text} from '@sanity/ui'
-import {VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
-import {Menu} from '../../../../../../ui-components/menu/Menu'
-import {MenuItem} from '../../../../../../ui-components/menuItem/MenuItem'
+import {Card, Text, VStack} from '../../../../../../kit'
 import {
   activeASAPRelease,
   activeScheduledRelease,
@@ -35,7 +32,8 @@ const ROWS: {label: string; release: ReleaseDocument}[] = [
 /**
  * Chromatic sentinel for the copy-to-release menu row: the release avatar
  * beside a two-line title / timing column, with the lock icon on a release
- * that is already scheduled. Fixture dates sit far enough in the past that
+ * that is already scheduled. The row is shown on its own: a kit `Menu` is a popup in the top
+ * layer, so a grid of menus would stack. Fixture dates sit far enough in the past that
  * the relative formatter always falls back to a plain locale date. Grid
  * harness for the co-located Storybook CSF file.
  */
@@ -49,13 +47,8 @@ export function VersionContextMenuItemStory() {
               <Text muted size={1} weight="medium">
                 {label}
               </Text>
-              <Card padding={1} radius={2} shadow={2}>
-                <Menu>
-                  <MenuItem
-                    as="a"
-                    renderMenuItem={() => <VersionContextMenuItem release={release} />}
-                  />
-                </Menu>
+              <Card padding={4} radius={2} shadow={2}>
+                <VersionContextMenuItem release={release} />
               </Card>
             </VStack>
           ))}

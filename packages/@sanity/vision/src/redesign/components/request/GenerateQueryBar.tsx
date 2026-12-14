@@ -1,9 +1,15 @@
 import {type SanityClient} from '@sanity/client'
-import {Card, Stack} from '@sanity/ui'
 import {useCallback, useEffect, useState} from 'react'
 import {type Schema, useSchema} from 'sanity'
+import {
+  Button,
+  Card,
+  Code,
+  Flex,
+  Stack,
+  Text,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Code, Text, Flex, Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -184,6 +190,7 @@ export function GenerateQueryBar(props: GenerateQueryBarProps) {
                   </Code>
                   <Flex>
                     <Button
+                      padding={2}
                       data-testid={`vision-${mode}-open-anyway`}
                       // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                       level="secondary"

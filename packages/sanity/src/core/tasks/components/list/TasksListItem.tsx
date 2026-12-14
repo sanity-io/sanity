@@ -1,20 +1,30 @@
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button as UIButton,
-  Card,
-} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {isThisISOWeek} from 'date-fns/isThisISOWeek'
 import {isToday} from 'date-fns/isToday'
 import {useMemo} from 'react'
-import {Text, Box, Flex, VStack} from 'ui5'
 
+import {Box, Button, Card, Flex, Text, VStack} from '../../../../kit'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useDateTimeFormat, type UseDateTimeFormatOptions} from '../../../hooks/useDateTimeFormat'
 import {type TaskDocument} from '../../types'
 import {TasksUserAvatar} from '../TasksUserAvatar'
 import {DocumentPreview} from './DocumentPreview'
-import {taskDetailsRoot, titleButton} from './TasksListItem.css'
 import {TasksStatus} from './TasksStatus'
+
+const styles = stylex.create({
+  titleButton: {
+    width: '100%',
+    maxWidth: '100%',
+  },
+  // Lets the title shrink and show its ellipsis in a narrow sidebar
+  titleText: {
+    minWidth: 0,
+  },
+  taskDetailsRoot: {
+    /* Checkbox width is 17px and first row gap is 12px. */
+    marginLeft: 29,
+  },
+})
 
 interface TasksListItemProps extends Pick<
   TaskDocument,
@@ -92,22 +102,35 @@ export function TasksListItem(props: TasksListItemProps) {
     <VStack gap={3} data-testid="tasks-list-item">
       <Flex alignItems="center" gap={1}>
         <Box>
-          <TasksStatus documentId={documentId} status={status} />
+          <TasksStatus documentId={documentId} status={status} title={title} />
         </Box>
 
         <Flex flexBasis="0%" flexGrow={1}>
-          <UIButton className={titleButton} onClick={onSelect} mode="bleed" padding={2}>
-            <Text size={1} truncate={1} weight="semibold" as="div" trim={true}>
+          <Button
+            xstyle={styles.titleButton}
+            onClick={onSelect}
+            mode="bleed"
+            padding={2}
+            justify="flex-start"
+          >
+            <Text
+              size={1}
+              truncate={1}
+              weight="semibold"
+              as="div"
+              trim={true}
+              xstyle={styles.titleText}
+            >
               {title || 'Untitled'}
             </Text>
-          </UIButton>
+          </Button>
         </Flex>
 
         <TasksUserAvatar user={assignedTo ? {id: assignedTo} : undefined} withTooltip />
       </Flex>
 
       {(dueBy || targetDocument) && (
-        <Flex className={taskDetailsRoot} alignItems="center" gap={2} paddingX={0}>
+        <Flex xstyle={styles.taskDetailsRoot} alignItems="center" gap={2} paddingX={0}>
           {dueBy && <TaskDueDate dueBy={dueBy} />}
 
           {targetDocument && (

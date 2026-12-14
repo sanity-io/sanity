@@ -1,18 +1,50 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {CloseIcon} from '@sanity/icons/Close'
-import {type ButtonTone, Card} from '@sanity/ui'
-import {clsx} from 'clsx'
+import * as stylex from '@stylexjs/stylex'
 import {type ComponentProps, type MouseEvent, useCallback} from 'react'
 import {useTranslation} from 'sanity/i18n'
 
+import {ClearPerspectiveIcon} from '../../../../../../core/perspective/navbar/ClearPerspectiveIcon'
 import {truncateString} from '../../../../../../core/util/unicodeString'
+import {type ButtonTone, Card} from '../../../../../../kit'
 import {Button, type ButtonProps} from '../../../../../../ui-components/button/Button'
-import {
-  dropdownButtonCard,
-  dropdownButtonClear,
-  dropdownButtonDivider,
-  dropdownButtonTrigger,
-} from './DropdownButton.css'
+
+/** Large enough that the controls become a pill whatever their height. */
+const PILL_RADIUS = 9999
+
+const HAS_SELECTION_CHILD = ':is([data-has-selection] > *, [data-has-selection] > * > *)'
+
+const styles = stylex.create({
+  /**
+   * Lines the trigger and the clear control up in the pill and clips their hover fill to it. The
+   * chip stays as wide as its controls, including when it is not a flex item.
+   */
+  dropdownButtonCard: {
+    overflow: 'hidden',
+    width: 'fit-content',
+    alignItems: 'center',
+  },
+  /**
+   * The corners follow the pill. While something is selected the clear control sits beside the
+   * trigger, so the trigger's right edge is square. Keyed off the card's `data-has-selection` (a
+   * v4 Card sets its own `data-selected`), not `:only-child`: a tooltip on a cut label wraps the
+   * trigger, which made it an only child.
+   */
+  dropdownButtonTrigger: {
+    borderTopLeftRadius: PILL_RADIUS,
+    borderBottomLeftRadius: PILL_RADIUS,
+    borderTopRightRadius: {default: PILL_RADIUS, [HAS_SELECTION_CHILD]: 0},
+    borderBottomRightRadius: {default: PILL_RADIUS, [HAS_SELECTION_CHILD]: 0},
+    zIndex: 1,
+  },
+  dropdownButtonClear: {
+    borderTopLeftRadius: 0,
+    borderBottomLeftRadius: 0,
+    borderTopRightRadius: PILL_RADIUS,
+    borderBottomRightRadius: PILL_RADIUS,
+    marginLeft: -1,
+    zIndex: {'default': null, ':hover': 2},
+  },
+})
 
 /**
  * The longest label a pill shows, in characters, the same limit as the navbar perspective chips. A
@@ -71,7 +103,7 @@ export function DropdownButton(props: DropdownButtonProps) {
 
   return (
     <Card
-      className={dropdownButtonCard}
+      xstyle={styles.dropdownButtonCard}
       data-has-selection={hasSelection ? '' : undefined}
       data-ui="DropdownButton"
       display="flex"
@@ -80,7 +112,8 @@ export function DropdownButton(props: DropdownButtonProps) {
     >
       <Button
         {...triggerProps}
-        className={clsx(dropdownButtonTrigger, className)}
+        className={className}
+        xstyle={styles.dropdownButtonTrigger}
         // The v4 button does not expose its tone; this keeps it readable in tests and devtools
         data-tone={hasSelection ? tone : 'default'}
         icon={icon}
@@ -99,9 +132,9 @@ export function DropdownButton(props: DropdownButtonProps) {
         <>
           <Button
             aria-label={clearLabel}
-            className={dropdownButtonClear}
+            xstyle={styles.dropdownButtonClear}
             data-testid="dropdown-button-clear"
-            icon={CloseIcon}
+            icon={ClearPerspectiveIcon}
             mode="ghost"
             onClick={handleClear}
             onMouseDown={handleClearMouseDown}

@@ -1,10 +1,23 @@
+import * as stylex from '@stylexjs/stylex'
 import {lazy, Suspense} from 'react'
-import {Container, Flex} from 'ui5'
 
+import {Container, Flex} from '../../../../kit'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {FallbackErrorScreen} from '../../../studio/screens/FallbackErrorScreen'
-import {panel} from './DocumentLimitsUpsellPanel.css'
 import {useDocumentLimitsUpsellContext} from './DocumentLimitUpsellProvider'
+
+const enter = stylex.keyframes({
+  from: {opacity: 0, scale: '0.95'},
+  to: {opacity: 1, scale: '1'},
+})
+
+const styles = stylex.create({
+  panel: {
+    animationName: enter,
+    animationDuration: '0.2s',
+    animationTimingFunction: 'ease-out',
+  },
+})
 
 // The studio layout renders this panel only once a tool fails on the document limit
 const UpsellPanel = lazy(() => import('../../../studio/upsell/UpsellPanel.lazy'))
@@ -27,7 +40,7 @@ export function DocumentLimitsUpsellPanel({error, onReset}: DocumentLimitsUpsell
   return (
     <Suspense fallback={<LoadingBlock title="Loading documents limit" showText />}>
       <Flex height="100%" justifyContent="center" alignItems="center" padding={4}>
-        <div className={panel}>
+        <div {...stylex.props(styles.panel)}>
           <Container size={0}>
             <UpsellPanel
               upsell={upsell}

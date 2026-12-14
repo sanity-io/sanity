@@ -136,7 +136,9 @@ describe('CommentsStudioLayout', () => {
       await userEvent.click(screen.getByRole('button', {name: 'open upsell'}))
     })
 
-    expect(await screen.findByRole('dialog')).toHaveTextContent('Comments need a bigger plan')
+    // The kit dialog opens at once with the loading content, and the upsell content follows
+    await screen.findByText('Comments need a bigger plan')
+    expect(screen.getByRole('dialog')).toHaveTextContent('Comments need a bigger plan')
   })
 
   it('never shows the upsell dialog on a plan with comments, whatever asks for it', async () => {
@@ -177,6 +179,8 @@ describe('CommentsStudioLayout', () => {
 
     await settleMode('upsell')
 
-    expect(await screen.findByRole('dialog')).toHaveTextContent('Comments need a bigger plan')
+    // The kit dialog opens at once with the loading content, and the upsell content follows
+    await screen.findByText('Comments need a bigger plan')
+    expect(screen.getByRole('dialog')).toHaveTextContent('Comments need a bigger plan')
   })
 })

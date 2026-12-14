@@ -1,9 +1,8 @@
 import {type AssetSource} from '@sanity/types'
-import {useGlobalKeyDown} from '@sanity/ui'
 import {useCallback} from 'react'
 import {isValidElementType} from 'react-is'
-import {Text, Box, Flex, VStack} from 'ui5'
 
+import {useGlobalKeyDown, Text, Box, Flex, VStack} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'

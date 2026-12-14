@@ -1,10 +1,7 @@
 import {useTelemetry} from '@sanity/telemetry/react'
 import {isKeySegment, type Path, type SchemaType} from '@sanity/types'
-// oxlint-disable-next-line no-restricted-imports
-import {Badge, Button, Inline, useElementSize} from '@sanity/ui'
-// oxlint-disable-next-line no-restricted-imports
-import {MenuItem} from '@sanity/ui/menu'
 import {isEqual} from '@sanity/util/paths'
+import * as stylex from '@stylexjs/stylex'
 import {
   type PropsWithChildren,
   useCallback,
@@ -14,10 +11,20 @@ import {
   type RefAttributes,
 } from 'react'
 import {EnhancedObjectDialogScrollContext} from 'sanity/_singletons'
-import {Text, Box, Flex, PressArea} from 'ui5'
 
-import {Menu} from '../../../../ui-components/menu/Menu'
-import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
+import {
+  Badge,
+  Box,
+  Button,
+  Flex,
+  Inline,
+  Menu,
+  MenuButton,
+  MenuItem,
+  PressArea,
+  Text,
+  useElementSize,
+} from '../../../../kit'
 import {useFormValue} from '../../contexts/FormValue'
 import {useBreadcrumbPreview} from '../../hooks/useBreadcrumbPreview'
 import {useBreadcrumbSiblingInfo} from '../../hooks/useBreadcrumbSiblingInfo'
@@ -25,29 +32,38 @@ import {useFormCallbacks} from '../../studio/contexts/FormCallbacks'
 import {NestedObjectOpened} from '../../studio/tree-editing/__telemetry__/nestedObjects.telemetry'
 import {shouldBeInBreadcrumb} from '../../studio/tree-editing/utils/build-tree-editing-state/utils'
 import {useFormBuilder} from '../../useFormBuilder'
-import {breadcrumbItem, breadcrumbSurface} from './DialogBreadcrumbs.css'
+import {breadcrumbStyles} from './DialogBreadcrumbs.styles'
+import {pressAreaMarker} from './DialogBreadcrumbs.stylex'
 
 const MAX_LENGTH = 5
 const SEPARATOR = '/'
 
-// Inline styles to replace styled-components
-const rootInlineStyle: React.CSSProperties = {
-  flexWrap: 'nowrap',
-  overflow: 'hidden',
-  minWidth: 0,
-  width: '100%',
-}
-
-const overflowButtonStyle: React.CSSProperties = {
-  maxHeight: '1rem',
-  overflow: 'hidden',
-  minWidth: '2ch',
-}
-
-const overflowTextStyle: React.CSSProperties = {
-  overflow: 'hidden',
-  padding: '8px 0',
-}
+const styles = stylex.create({
+  root: {
+    flexWrap: 'nowrap',
+    overflow: 'hidden',
+    minWidth: 0,
+    width: '100%',
+  },
+  overflowButton: {
+    maxHeight: '1rem',
+    overflow: 'hidden',
+    minWidth: '2ch',
+  },
+  overflowText: {
+    overflow: 'hidden',
+    padding: '8px 0',
+  },
+  menuItemContent: {
+    maxWidth: 250,
+  },
+  nowrap: {
+    whiteSpace: 'nowrap',
+  },
+  capitalize: {
+    textTransform: 'capitalize',
+  },
+})
 
 interface DialogBreadcrumbsProps {
   currentPath?: Path
@@ -93,26 +109,20 @@ export function BreadcrumbItemContent({
   capitalize?: boolean
 }) {
   return (
-    <Box className={breadcrumbSurface} padding={1} radius={2}>
-      <Flex alignItems="center" style={{minWidth: 0}}>
+    <Box xstyle={breadcrumbStyles.surface} padding={1} radius={2}>
+      <Flex alignItems="center" minWidth="0">
         {index !== undefined && (
           <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
             <Badge>#{index}</Badge>
           </Box>
         )}
-        <Box
-          padding={1}
-          style={{
-            minWidth: 0,
-            overflow: 'hidden',
-          }}
-        >
+        <Box padding={1} minWidth="0" overflow="hidden">
           <Text
             muted={!isSelected}
             size={1}
             weight={isSelected ? 'bold' : 'medium'}
             truncate={1}
-            style={{whiteSpace: 'nowrap', textTransform: capitalize ? 'capitalize' : undefined}}
+            xstyle={[styles.nowrap, capitalize && styles.capitalize]}
             as="div"
             trim={true}
           >
@@ -155,8 +165,9 @@ function BreadcrumbButton({
   }, [onPathSelect, itemPath, telemetry])
 
   return (
-    <Box className={breadcrumbItem} width="fit-content" minWidth="0">
+    <Box xstyle={breadcrumbStyles.item} width="fit-content" minWidth="0">
       <PressArea
+        className={stylex.props(pressAreaMarker).className}
         type="button"
         onClick={handleClick}
         title={title}
@@ -195,30 +206,27 @@ function BreadcrumbMenuItem({
   }, [onPathSelect, itemPath])
 
   return (
-    <MenuItem padding={1} onClick={handleClick}>
-      <Flex alignItems="center" style={{minWidth: 0, maxWidth: '250px'}}>
-        {siblingInfo && <Badge>#{siblingInfo.index}</Badge>}
-        <Box
-          paddingLeft={siblingInfo?.index ? 1 : 0}
-          paddingY={1}
-          style={{
-            minWidth: 0,
-            overflow: 'hidden',
-          }}
-        >
-          <Text
-            size={1}
-            truncate={1}
-            style={{whiteSpace: 'nowrap', textTransform: 'capitalize'}}
-            title={title}
-            as="div"
-            trim={true}
-          >
-            {title}
-          </Text>
-        </Box>
-      </Flex>
-    </MenuItem>
+    <MenuItem
+      padding={1}
+      onClick={handleClick}
+      text={
+        <Flex alignItems="center" minWidth="0" xstyle={styles.menuItemContent}>
+          {siblingInfo && <Badge>#{siblingInfo.index}</Badge>}
+          <Box paddingLeft={siblingInfo?.index ? 1 : 0} paddingY={1} minWidth="0" overflow="hidden">
+            <Text
+              size={1}
+              truncate={1}
+              xstyle={[styles.nowrap, styles.capitalize]}
+              title={title}
+              as="div"
+              trim={true}
+            >
+              {title}
+            </Text>
+          </Box>
+        </Flex>
+      }
+    />
   )
 }
 
@@ -341,13 +349,13 @@ export function DialogBreadcrumbs({
           <MenuButton
             id="breadcrumb-overflow-menu-button"
             button={
-              <Button mode="bleed" padding={1} style={overflowButtonStyle}>
+              <Button mode="bleed" padding={1} xstyle={styles.overflowButton}>
                 <Flex overflow="hidden">
                   <Text
                     size={1}
                     weight="medium"
                     truncate={1}
-                    style={overflowTextStyle}
+                    xstyle={styles.overflowText}
                     aria-label="More breadcrumb items"
                     as="div"
                     trim={true}
@@ -390,13 +398,7 @@ export function DialogBreadcrumbs({
     const isLast = index === items.length - 1
 
     return (
-      <Inline
-        key={key}
-        flex={isLast ? 1 : undefined}
-        style={{
-          minWidth: 0,
-        }}
-      >
+      <Inline key={key} flex={isLast ? 1 : undefined} minWidth="0">
         <BreadcrumbButton
           itemPath={item.path}
           documentSchemaType={documentSchemaType}
@@ -411,7 +413,7 @@ export function DialogBreadcrumbs({
   })
 
   return (
-    <Inline ref={setRootElement} style={rootInlineStyle}>
+    <Inline ref={setRootElement} xstyle={styles.root}>
       {nodes}
     </Inline>
   )

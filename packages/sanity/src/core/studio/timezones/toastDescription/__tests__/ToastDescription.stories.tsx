@@ -1,7 +1,6 @@
-import {Card, Text} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {VStack} from 'ui5'
 
+import {Card, Text, VStack} from '../../../../../kit'
 import ToastDescription from '../ToastDescription'
 
 /**

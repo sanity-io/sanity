@@ -1,45 +1,62 @@
-import {Card} from '@sanity/ui'
-import {styled} from 'styled-components'
-import {Flex} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
+import {type ComponentProps} from 'react'
 
-export const RatioBox = styled(Card)`
-  position: relative;
-  width: 100%;
-  min-height: 3.75rem;
-  max-height: min(calc(var(--image-height) * 1px), 30vh);
-  aspect-ratio: var(--image-width) / var(--image-height);
+import {Card, Flex} from '../../../../../kit'
+import {sx} from '../../../../../kit/sx'
 
-  & img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: scale-down;
-    object-position: center;
-  }
-`
+const styles = stylex.create({
+  ratioBox: {
+    position: 'relative',
+    width: {'default': '100%', ':is(*) img': '100%'},
+    minHeight: '3.75rem',
+    maxHeight: 'min(calc(var(--image-height) * 1px), 30vh)',
+    aspectRatio: 'var(--image-width) / var(--image-height)',
+    height: {'default': null, ':is(*) img': '100%'},
+    display: {'default': null, ':is(*) img': 'block'},
+    objectFit: {'default': null, ':is(*) img': 'scale-down'},
+    objectPosition: {'default': null, ':is(*) img': 'center'},
+  },
+  overlay: {
+    display: 'flex',
+    justifyContent: 'flex-end',
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backdropFilter: 'blur(10px)',
+    backgroundColor: 'color-mix(in srgb, transparent, var(--card-bg-color) 80%)',
+  },
+  flexOverlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    bottom: 0,
+    right: 0,
+  },
+  errorIconWrapper: {
+    alignItems: 'center',
+    display: 'flex',
+    justifyContent: 'center',
+  },
+})
 
-export const Overlay = styled(Card)`
-  display: flex;
-  justify-content: flex-end;
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  backdrop-filter: blur(10px);
-  background-color: color-mix(in srgb, transparent, var(--card-bg-color) 80%);
-`
+export function RatioBox(props: ComponentProps<typeof Card>) {
+  const {xstyle, ...rest} = props
+  return <Card {...rest} xstyle={[styles.ratioBox, xstyle]} />
+}
 
-export const FlexOverlay = styled(Flex)`
-  position: absolute;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  right: 0;
-`
+export function Overlay(props: ComponentProps<typeof Card>) {
+  const {xstyle, ...rest} = props
+  return <Card {...rest} xstyle={[styles.overlay, xstyle]} />
+}
 
-export const ErrorIconWrapper = styled.div`
-  align-items: center;
-  display: flex;
-  justify-content: center;
-`
+export function FlexOverlay(props: ComponentProps<typeof Flex>) {
+  const {xstyle, ...rest} = props
+  return <Flex {...rest} xstyle={[styles.flexOverlay, xstyle]} />
+}
+
+export function ErrorIconWrapper(props: ComponentProps<'div'>) {
+  const {className, style, ...rest} = props
+  return <div {...rest} {...sx(styles.errorIconWrapper, className, style)} />
+}

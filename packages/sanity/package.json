@@ -41,14 +41,12 @@
     "./lib/bundle.css",
     "./lib/cli.js",
     "./lib/index.js",
+    "./lib/media-library-island-runtime.js",
     "./lib/media-library.js",
     "./lib/presentation.js",
     "./lib/structure.js"
   ],
   "types": "./lib/index.d.ts",
-  "imports": {
-    "#styled-system/*": "./styled-system/*/index.js"
-  },
   "exports": {
     ".": {
       "monorepo": "./src/_exports/index.ts",
@@ -232,7 +230,10 @@
     "@sanity/uuid": "^3.0.3",
     "@sanity/validation": "workspace:*",
     "@sentry/react": "^11.23.0",
+    "@stylexjs/stylex": "catalog:",
     "@tanstack/react-virtual": "^3.14.32",
+    "@ui-sdk/core": "catalog:",
+    "@ui-sdk/react": "catalog:",
     "@xstate/react": "^6.1.0",
     "clsx": "^2.1.1",
     "color2k": "^2.2.0",
@@ -285,8 +286,10 @@
     "@chromatic-com/vitest": "^1.1.0",
     "@pandacss/dev": "catalog:",
     "@pandacss/vite": "catalog:",
+    "@repo/eval-sanity-theme": "workspace:*",
     "@repo/package.bundle": "workspace:*",
     "@repo/pandacss": "workspace:*",
+    "@repo/stylex": "workspace:*",
     "@repo/test-config": "workspace:*",
     "@repo/tsconfig": "workspace:*",
     "@repo/tsdown.config": "workspace:*",
@@ -295,6 +298,7 @@
     "@sanity/tsdown-config": "catalog:",
     "@sanity/visual-editing-csm": "^3.0.19",
     "@storybook/react-vite": "^11.0.2",
+    "@stylexjs/unplugin": "catalog:",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.14",

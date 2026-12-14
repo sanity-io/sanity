@@ -1,4 +1,3 @@
-import {type ButtonTone} from '@sanity/ui'
 import {type ComponentType} from 'react'
 
 /** @hidden @beta */
@@ -23,9 +22,9 @@ export interface DocumentInspectorMenuItem {
   hotkeys?: string[]
   icon?: ComponentType
   showAsAction?: boolean
-  status?: ButtonTone
+  status?: 'default' | 'neutral' | 'primary' | 'suggest' | 'positive' | 'caution' | 'critical'
   title: string
-  tone?: ButtonTone
+  tone?: 'default' | 'neutral' | 'primary' | 'suggest' | 'positive' | 'caution' | 'critical'
 }
 
 /** @hidden @beta */

@@ -1,5 +1,4 @@
 import {ResetIcon} from '@sanity/icons/Reset'
-import {TextInput, type TextInputClearButtonProps} from '@sanity/ui'
 import {
   type ChangeEvent,
   type KeyboardEvent,
@@ -13,6 +12,7 @@ import {
 import {useTranslation} from 'sanity/i18n'
 
 import {useActiveWorkspace} from '../../core/studio/activeWorkspaceMatcher/useActiveWorkspace'
+import {TextInput, type TextInputClearButtonProps} from '../../kit'
 import {presentationLocaleNamespace} from '../i18n'
 import {type PreviewUrlRef} from '../machines/preview-url'
 import {useAllowPatterns} from '../useAllowPatterns'

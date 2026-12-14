@@ -1,14 +1,22 @@
 import {AccessDeniedIcon} from '@sanity/icons/AccessDenied'
 import {UploadIcon} from '@sanity/icons/Upload'
 import {type SchemaType} from '@sanity/types'
-import {Inline} from '@sanity/ui'
-import {Text, Box, Icon} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
+import {Inline, Text, Box, Icon} from '../../../../../kit'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {resolveUploadAssetSources} from '../../../studio/uploads/resolveUploadAssetSources'
 import {type FileLike} from '../../../studio/uploads/types'
 import {useFormBuilder} from '../../../useFormBuilder'
-import {sticky} from './DropMessage.css'
+
+const styles = stylex.create({
+  sticky: {
+    position: 'sticky',
+    top: 0,
+    bottom: 0,
+    margin: 'auto',
+  },
+})
 
 interface Props {
   hoveringFiles: FileLike[]
@@ -26,7 +34,7 @@ export function DropMessage(props: Props) {
   const {t} = useTranslation()
   return (
     <Box
-      className={sticky}
+      xstyle={styles.sticky}
       data-testid="upload-target-drop-message"
       paddingBottom={3}
       paddingTop={3}

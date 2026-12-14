@@ -12,7 +12,6 @@
     // The generated adapters import stack packages the base does not install. These typed stubs let
     // the base type-check them; an arm deletes the entry once it installs the real package.
     "paths": {
-      "@stylexjs/stylex": ["./stubs/stylex.d.ts"],
       "@astryxdesign/core/theme": ["./stubs/astryx-theme.d.ts"]
     }
   }

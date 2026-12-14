@@ -1,6 +1,7 @@
+import * as stylex from '@stylexjs/stylex'
 import {type ComponentType, type ReactNode} from 'react'
-import {styled} from 'styled-components'
-import {Text, Box, Flex, Icon, type IconProps} from 'ui5'
+
+import {Box, Flex, Icon, type IconProps, Text} from '../../../../kit'
 
 /** @internal */
 export interface MetaInfoProps {
@@ -11,9 +12,11 @@ export interface MetaInfoProps {
   markRemoved?: boolean
 }
 
-const MetaText = styled(Text)`
-  color: inherit;
-`
+const styles = stylex.create({
+  metaText: {
+    color: 'inherit',
+  },
+})
 
 /** @internal */
 export function MetaInfo(props: MetaInfoProps) {
@@ -28,21 +31,22 @@ export function MetaInfo(props: MetaInfoProps) {
       )}
 
       <Flex gap={2} paddingLeft={2} flexDirection="column">
-        <MetaText
+        <Text
           size={1}
           weight="medium"
-          forwardedAs={markRemoved ? 'del' : 'h3'}
+          as={markRemoved ? 'del' : 'h3'}
           truncate={1}
           trim={true}
+          xstyle={styles.metaText}
         >
           {title}
-        </MetaText>
+        </Text>
 
         {action && <div>{action}</div>}
 
-        <MetaText size={0} truncate={1} forwardedAs="div" trim={true}>
+        <Text size={0} truncate={1} as="div" trim={true} xstyle={styles.metaText}>
           {children}
-        </MetaText>
+        </Text>
       </Flex>
     </Flex>
   )

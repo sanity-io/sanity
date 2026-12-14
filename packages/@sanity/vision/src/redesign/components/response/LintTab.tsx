@@ -1,7 +1,13 @@
-import {Badge, Card, Stack} from '@sanity/ui'
 import {type ReactNode} from 'react'
+import {
+  Badge,
+  Box,
+  Card,
+  Flex,
+  Stack,
+  Text,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {InlineCode, useTranslation, type TFunction} from 'sanity/i18n'
-import {Text, Box, Flex} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {type LintSeverity, type QueryLintFinding, splitMessage} from '../../util/groqLint'

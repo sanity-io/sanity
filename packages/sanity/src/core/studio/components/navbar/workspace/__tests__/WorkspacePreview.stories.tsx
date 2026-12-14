@@ -1,9 +1,8 @@
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {EarthGlobeIcon} from '@sanity/icons/EarthGlobe'
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, VStack} from 'ui5'
 
+import {Card, Text, VStack} from '../../../../../../kit'
 import {WorkspacePreview} from '../WorkspacePreview'
 
 /**

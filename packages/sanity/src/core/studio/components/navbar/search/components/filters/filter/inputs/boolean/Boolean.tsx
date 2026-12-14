@@ -1,6 +1,6 @@
-import {Select} from '@sanity/ui'
 import {type ChangeEvent, useCallback} from 'react'
 
+import {Select} from '../../../../../../../../../../kit'
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'
 import {type OperatorInputComponentProps} from '../../../../../definitions/operators/operatorTypes'

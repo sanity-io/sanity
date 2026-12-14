@@ -3,8 +3,6 @@ import {AddIcon} from '@sanity/icons/Add'
 import {CloseIcon} from '@sanity/icons/Close'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Card, Stack, Switch, TextArea, TextInput} from '@sanity/ui'
-import {Autocomplete} from '@sanity/ui/autocomplete'
 import {dequal} from 'dequal/lite'
 import JSON5 from 'json5'
 import {
@@ -20,23 +18,34 @@ import {
   useRef,
   useState,
 } from 'react'
+import {
+  Autocomplete,
+  Box,
+  Button,
+  Card,
+  Flex,
+  Icon,
+  IconButton,
+  Stack,
+  Switch,
+  Text,
+  TextArea,
+  KitTextInput as TextInput,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {InlineCode, useTranslation, type TFunction} from 'sanity/i18n'
-import {Text, Box, Flex, Icon, IconButton, Button} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {type Params} from '../../../util/parseParams'
 import {stringifyParams} from '../../../util/stringifyParams'
 import {useParamsInference} from '../../hooks/useParamsInference'
-import {cx} from '../../util/cx'
 import {GROQ_PARAMETERS_DOCS_URL} from '../../util/docsUrls'
 import {splitMessage} from '../../util/groqLint'
 import {isObjectParam} from '../../util/objectParams'
 import {type InferredParam, type ParamKind, type ParamType} from '../../util/paramInference'
 import {type ParamLintFinding, withParamSuggestion} from '../../util/paramLint'
+import {popupScrollRef} from '../../util/popupScroll'
 import * as fieldGrid from '../fieldGrid.module.css'
 import {HelpPopover} from '../HelpPopover'
-import * as styles from '../redesign.module.css'
-import * as themeStyles from '../themeTokens.module.css'
 import {VisionTooltip, VisionTooltipTarget} from '../VisionTooltip'
 import {DateTimePickerButton} from './DateTimePickerButton'
 import {DocumentIdInput, DocumentIdSearchClient} from './DocumentIdInput'
@@ -65,14 +74,19 @@ export interface ParamsFormProps {
 /**
  * Enter in a field that does not take it as input. The fetch shortcut (mod+Enter) is left to the
  * tool-wide handler, Enter that ends an IME composition stays with the composition, and a
- * multiline field or a button keeps its own Enter
+ * multiline field or a button, a switch apart, keeps its own Enter
  */
 function isSubmitKey(event: KeyboardEvent<HTMLElement>): boolean {
   if (event.key !== 'Enter' || event.metaKey || event.ctrlKey || event.altKey) return false
   // oxlint-disable-next-line typescript/no-deprecated -- Safari reports the Enter that ends an IME composition with keyCode 229 and isComposing false
   if (event.nativeEvent.isComposing || event.keyCode === 229) return false
   const {target} = event
-  return target instanceof HTMLSelectElement || target instanceof HTMLInputElement
+  // A switch is a button that Enter would press, which fetches instead
+  return (
+    target instanceof HTMLSelectElement ||
+    target instanceof HTMLInputElement ||
+    (target instanceof HTMLElement && target.getAttribute('role') === 'switch')
+  )
 }
 
 function preview(value: unknown): string {
@@ -211,7 +225,7 @@ interface DocumentTypeInputProps {
 function renderDocumentTypeOption(option: DocumentTypeOption) {
   return (
     <Card data-as="button" padding={2} radius={2} tone="inherit">
-      <Text size={1} style={{color: 'var(--card-fg-color)'}} truncate={1} weight="medium">
+      <Text as="span" size={1} style={{color: 'var(--card-fg-color)'}} truncate={1} weight="medium">
         {option.value}
       </Text>
     </Card>
@@ -277,11 +291,7 @@ function DocumentTypeInput(props: DocumentTypeInputProps) {
       openButton
       options={options}
       placeholder={placeholder}
-      popover={{
-        className: cx(styles.popoverScroll, themeStyles.themeTokens),
-        constrainSize: true,
-        portal: true,
-      }}
+      popupRef={popupScrollRef}
       renderOption={renderDocumentTypeOption}
       value={heldValue ?? text}
     />
@@ -523,8 +533,8 @@ function BooleanInput(props: {
   disabled: boolean
   invalid: string | undefined
   onChange: (value: unknown) => void
-  onFocus?: FocusEventHandler<HTMLInputElement>
-  onBlur?: FocusEventHandler<HTMLInputElement>
+  onFocus?: FocusEventHandler<HTMLButtonElement>
+  onBlur?: FocusEventHandler<HTMLButtonElement>
 }) {
   const {id, value, disabled, invalid, onChange, onFocus, onBlur} = props
   const {t} = useTranslation(visionLocaleNamespace)
@@ -616,6 +626,7 @@ function ListInput(props: {
       )}
       <Flex>
         <Button
+          padding={2}
           data-testid={`vision-params-form-${param.name}-add`}
           disabled={disabled || truncated}
           iconStart={AddIcon}
@@ -857,6 +868,7 @@ function ParamField(props: {
               </Box>
               {suggestion !== undefined && (
                 <Button
+                  padding={2}
                   data-testid={`vision-params-form-${param.name}-lint-fix`}
                   disabled={disabled}
                   // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
@@ -1000,6 +1012,7 @@ export function ParamsForm({
               )}
               <Box flexGrow={1} />
               <Button
+                padding={2}
                 data-testid="vision-params-form-remove-all"
                 // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                 level="tertiary"
@@ -1018,6 +1031,7 @@ export function ParamsForm({
                   </Text>
                 </Box>
                 <Button
+                  padding={2}
                   // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                   level="tertiary"
                   onClick={() => setValue(name, undefined)}

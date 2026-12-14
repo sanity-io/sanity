@@ -1,8 +1,6 @@
 import {type SanityClient} from '@sanity/client'
 import {ResourceProvider} from '@sanity/sdk-react'
-import {Card, LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme, type RootTheme} from '@sanity/ui/theme'
-import {ToastProvider} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {clsx} from 'clsx'
 import memoize from 'lodash-es/memoize.js'
 import noop from 'lodash-es/noop.js'
@@ -25,13 +23,19 @@ import {ResourceCacheProvider} from '../../src/core/store/ResourceCacheProvider'
 import {WorkspaceProvider} from '../../src/core/studio/workspace'
 import {UserColorManagerProvider} from '../../src/core/user-color/provider'
 import {EMPTY_ARRAY} from '../../src/core/util/empty'
+import {
+  Card,
+  KitRoot,
+  LayerProvider as KitLayerProvider,
+  ToastProvider as KitToastProvider,
+} from '../../src/kit'
 import {route} from '../../src/router/route'
 import {RouterProvider} from '../../src/router/RouterProvider'
 import {Pane} from '../../src/structure/components/pane/Pane'
 import {PaneContent} from '../../src/structure/components/pane/PaneContent'
 import {PaneLayout} from '../../src/structure/components/pane/PaneLayout'
 import {structureUsEnglishLocaleBundle} from '../../src/structure/i18n'
-import {changeConnectorRoot} from '../../src/structure/panes/document/document-layout/DocumentLayout.css'
+import {documentLayoutStyles} from '../../src/structure/panes/document/document-layout/DocumentLayout.styles'
 import {createMockSanityClient} from '../../test/mocks/mockSanityClient'
 import {getMockWorkspace} from '../../test/testUtils/getMockWorkspaceFromConfig'
 
@@ -53,12 +57,16 @@ interface TestWrapperProps {
   /** Root options for the mock workspace, e.g. `tools` or a root-only flag such as `tasks` */
   workspaceOptions?: Partial<WorkspaceOptions>
 }
-const studioThemeConfig: RootTheme = buildTheme()
 
 function StyledChangeConnectorRoot(props: ComponentProps<typeof ChangeConnectorRoot>) {
   const {className, ...restProps} = props
 
-  return <ChangeConnectorRoot {...restProps} className={clsx(changeConnectorRoot, className)} />
+  return (
+    <ChangeConnectorRoot
+      {...restProps}
+      className={clsx(stylex.props(documentLayoutStyles.changeConnectorRoot).className, className)}
+    />
+  )
 }
 
 // Include intent routes so always-mounted Menu content (e.g. reference
@@ -141,9 +149,9 @@ const TestWrapperContents = (
 
   return (
     <RouterProvider router={router} state={{}} onNavigate={noop}>
-      <ThemeProvider theme={studioThemeConfig}>
-        <ToastProvider>
-          <LayerProvider>
+      <KitRoot style={{display: 'contents'}}>
+        <KitToastProvider>
+          <KitLayerProvider>
             <WorkspaceProvider workspace={mockWorkspace}>
               {/* The App SDK instance WorkspaceLoader mounts for the Studio's primary workspace */}
               <ResourceProvider
@@ -182,9 +190,9 @@ const TestWrapperContents = (
                 </ResourceCacheProvider>
               </ResourceProvider>
             </WorkspaceProvider>
-          </LayerProvider>
-        </ToastProvider>
-      </ThemeProvider>
+          </KitLayerProvider>
+        </KitToastProvider>
+      </KitRoot>
     </RouterProvider>
   )
 }

@@ -1,5 +1,4 @@
-import {Text, VStack} from 'ui5'
-
+import {Text, VStack} from '../../../../kit'
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type useRemoveTask} from '../../hooks/useRemoveTask'

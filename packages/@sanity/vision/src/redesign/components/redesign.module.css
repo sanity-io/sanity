@@ -222,7 +222,9 @@
  * hang into the margin
  */
 .queryEndButton {
-  margin-left: -6px;
+  margin-left: -6px !important;
+  /* The kit's button is an inline box, which the line it sits on would otherwise make taller */
+  vertical-align: top;
 }
 
 /* The result's JSON view fills the result pane, its editor scrolling on its own */
@@ -338,7 +340,7 @@
  * would not allow: it pushes the overflow out past the start, where it cannot be scrolled to.
  */
 .actionRailChips > :first-child {
-  margin-inline-start: auto;
+  margin-inline-start: auto !important;
 }
 
 /* The query editor fills the main area of the request column, and never less than this */
@@ -347,7 +349,7 @@
   display: flex;
   flex-direction: column;
   flex: 1 1 0%;
-  min-height: 120px;
+  min-height: 120px !important;
 }
 
 /*
@@ -569,7 +571,7 @@
 .tab {
   position: relative;
   flex-shrink: 0;
-  min-width: 64px;
+  min-width: 64px !important;
   max-width: 240px;
   padding-right: 6px;
   border-right: 1px solid var(--card-border-color);
@@ -654,7 +656,7 @@
   flex: 1 1 auto;
   align-items: center;
   align-self: stretch;
-  gap: var(--sui-space-2, 8px);
+  gap: 8px;
   min-width: 0;
   margin: 0;
   padding: 0 8px 0 12px;
@@ -802,17 +804,15 @@
 }
 
 .tooltipTarget {
-  display: inline-flex;
+  display: inline-flex !important;
   align-items: center;
-  width: auto;
+  width: auto !important;
   border-radius: 3px;
-  cursor: default;
+  cursor: default !important;
 }
 
 .tooltipTargetCritical {
-  --sui-press-area-color: light-dark(var(--sui-red-600), var(--sui-red-400));
-  --sui-press-area-color-muted: light-dark(var(--sui-red-600), var(--sui-red-400));
-  color: var(--sui-press-area-color);
+  color: var(--card-badge-critical-fg-color) !important;
 }
 
 /* Every text of a `StableLabel` shares one cell, so the widest sets the width */
@@ -829,53 +829,28 @@
 }
 
 /*
- * A button that is unavailable but keeps focus and its tooltip, which says why: it looks like
- * Sanity UI 5's disabled button
+ * A button that is unavailable but keeps focus and its tooltip, which says why: it looks like a
+ * disabled button
  */
 .unavailableButton[aria-disabled='true'],
 .unavailableButton[aria-disabled='true']:hover {
-  background: var(--sui-inert-background);
-  color: var(--sui-inert-foreground);
+  background: var(--card-badge-neutral-bg-color);
+  color: var(--card-muted-fg-color);
   cursor: default;
   transform: none;
 }
 
 /*
- * A menu's popover is `fullBleed`, so ui5 adds no padding: this is the menu's inset, the tight one
- * Vision uses. A menu taller than the viewport scrolls inside its popover.
+ * The menu's items sit flush, as in the rest of the redesign: the divider keeps the space between
+ * groups. The kit's own rules are one class and an id's worth of specificity, so these win with
+ * `!important`.
  */
 .visionMenuPopover {
-  max-height: calc(100dvh - 24px);
-  min-width: calc(160px + 2 * var(--sui-space-1));
-  overflow-y: auto;
-}
-
-/* Items sit flush, as in the rest of the redesign; the divider keeps the space between groups */
-.visionMenuPopover > [role='menu'] {
-  gap: 0;
+  min-width: 168px !important;
 }
 
 .visionMenuDivider {
-  margin-block: var(--sui-space-1);
-}
-
-.visionMenuItemCritical {
-  --sui-list-color: light-dark(var(--sui-red-800), var(--sui-red-200));
-  --sui-list-color-muted: light-dark(var(--sui-red-600), var(--sui-red-400));
-}
-
-/* A disabled item that explains why in a tooltip: focusable, but looks and acts disabled */
-.visionMenuItemInert {
-  --sui-list-color: var(--sui-inert-foreground);
-  --sui-list-color-muted: var(--sui-inert-foreground);
-  cursor: default;
-}
-
-/* `Menu.Button` fills a focused item, and focuses the item under the pointer; the focus ring alone
- * marks a disabled one */
-.visionMenuItemInert:hover,
-.visionMenuItemInert:focus {
-  --sui-background-color: transparent;
+  margin-block: 4px !important;
 }
 
 /* The reason a CSV file cannot be built, under the label of its disabled item. The label is one

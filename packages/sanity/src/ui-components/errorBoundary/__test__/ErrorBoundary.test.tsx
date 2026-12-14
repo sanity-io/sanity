@@ -1,4 +1,3 @@
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render} from '@testing-library/react'
 import {type SanityClient} from 'sanity'
 import {beforeAll, describe, expect, it, vi} from 'vitest'
@@ -8,6 +7,7 @@ import {createTestProvider} from '../../../../test/testUtils/TestProvider'
 import {LocaleProviderBase} from '../../../core/i18n/components/LocaleProvider'
 import {prepareI18n} from '../../../core/i18n/i18nConfig'
 import {usEnglishLocale} from '../../../core/i18n/locales'
+import {KitRoot} from '../../../kit'
 import {ErrorBoundary} from '../ErrorBoundary'
 
 describe('ErrorBoundary', () => {
@@ -62,8 +62,7 @@ describe('ErrorBoundary', () => {
       })
 
       return (
-        // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-        <ThemeProvider theme={studioTheme}>
+        <KitRoot>
           <LocaleProviderBase
             projectId={'test'}
             workspaceName={'test'}
@@ -72,7 +71,7 @@ describe('ErrorBoundary', () => {
           >
             {children}
           </LocaleProviderBase>
-        </ThemeProvider>
+        </KitRoot>
       )
     }
 

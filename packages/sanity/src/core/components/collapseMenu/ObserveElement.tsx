@@ -1,6 +1,7 @@
+import {type StyleXStyles} from '@stylexjs/stylex'
 import {useLayoutEffect, useRef} from 'react'
-import {Flex} from 'ui5'
 
+import {Flex} from '../../../kit'
 import {measureIntersection, reachesThreshold} from './measureIntersection'
 
 /**
@@ -13,6 +14,8 @@ export type ObservedIntersection = Pick<IntersectionObserverEntry, 'isIntersecti
 interface ObserveElementProps {
   children: React.JSX.Element
   className?: string
+  /** StyleX styles for the wrapping `Flex`, applied last. */
+  xstyle?: StyleXStyles
   options?: IntersectionObserverInit
   /**
    * Called with the current intersection of the wrapping `Flex` with `options.root`: once from

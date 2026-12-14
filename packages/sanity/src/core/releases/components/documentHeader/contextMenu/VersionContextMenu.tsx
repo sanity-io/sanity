@@ -1,6 +1,7 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {memo, useEffect, useRef, useState} from 'react'
 
+import {type MenuProps} from '../../../../../ui-components/menu/Menu'
 import {
   getDiscardDocumentActionId,
   getVersionContextMenuActionsContext,
@@ -18,6 +19,8 @@ import {CanonicalReleaseContextMenu} from './CanonicalReleaseContextMenu'
 import {ScheduledDraftContextMenu} from './ScheduledDraftContextMenu'
 
 interface VersionContextMenuProps {
+  /** How the menu opens: it is the popup of the context menu, so it takes `open`, `anchor` and so on. */
+  menuProps?: MenuProps
   documentGroupId: string
   /** Where the menu is opened, reported when "View release" is followed */
   releaseLinkLocation: Extract<ReleaseDetailLinkLocation, 'document_inspector' | 'document_header'>
@@ -63,6 +66,7 @@ export const VersionContextMenu = memo(function VersionContextMenu(props: Versio
     scheduledDraftMenuActions,
     isDiscardable = true,
     releaseLinkLocation,
+    menuProps,
   } = props
   const isPublished = isPublishedId(versionId)
   const versionName = getVersionFromId(versionId)
@@ -117,6 +121,7 @@ export const VersionContextMenu = memo(function VersionContextMenu(props: Versio
   if (isScheduledDraft && versionName && release && scheduledDraftMenuActions) {
     return (
       <ScheduledDraftContextMenu
+        menuProps={menuProps}
         releases={releases}
         bundleId={fromRelease}
         release={release}
@@ -138,6 +143,7 @@ export const VersionContextMenu = memo(function VersionContextMenu(props: Versio
 
   return (
     <CanonicalReleaseContextMenu
+      menuProps={menuProps}
       releaseLinkLocation={releaseLinkLocation}
       releases={releases}
       releasesLoading={releasesLoading}

@@ -1,3 +1,7 @@
+// The shared theme's fonts (Inter, IBM Plex Mono). The `sanity` library doesn't ship them: the theme
+// package is private, so a studio that renders with the theme loads them itself.
+import '@repo/eval-sanity-theme/css/fonts.css'
+
 import {debugSecrets} from '@sanity/debug-preview-url-secret-plugin'
 import {BookIcon} from '@sanity/icons/Book'
 import {EnvelopeIcon} from '@sanity/icons/Envelope'

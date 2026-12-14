@@ -8,16 +8,14 @@ import {
   enablePreviewAccessSharing,
 } from '@sanity/preview-url-secret/toggle-preview-access-sharing'
 import {setSecretSearchParams} from '@sanity/preview-url-secret/without-secret-search-params'
-import {Card, Switch} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {AnimatePresence, motion} from 'motion/react'
 import {lazy, Suspense, useCallback, useEffect, useMemo, useState} from 'react'
 import {useClient, useCurrentUser} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Spinner, Text, Grid, Box, VStack} from 'ui5'
 
 import {pauseWhileDocumentHidden} from '../../core/store/listenerGate/listenerGate'
+import {Box, Card, Grid, MenuDivider, Spinner, Switch, Text, useToast, VStack} from '../../kit'
 import {Button} from '../../ui-components/button/Button'
 import {Menu} from '../../ui-components/menu/Menu'
 import {MenuButton} from '../../ui-components/menuButton/MenuButton'
@@ -27,7 +25,28 @@ import {API_VERSION} from '../constants'
 import {presentationLocaleNamespace} from '../i18n'
 import {encodeStudioPerspective} from '../util/encodeStudioPerspective'
 import {type PreviewProps} from './Preview'
-import {styledSanityMonogram} from './SharePreviewMenu.css'
+
+const styles = stylex.create({
+  styledSanityMonogram: {
+    position: 'absolute',
+    top: '50%',
+    left: '50%',
+    transform: 'translate(-50%, -50%)',
+    height: 24, // QrCodeLogoSize
+    width: 24, // QrCodeLogoSize
+  },
+  menu: {maxWidth: 248},
+  toggleLabel: {cursor: 'pointer'},
+  qrCard: {
+    position: 'relative',
+    aspectRatio: '1 / 1',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  qrPlaceholder: {maxWidth: 100, textWrap: 'pretty', textAlign: 'center'},
+  wrapPretty: {textWrap: 'pretty'},
+})
 
 const QRCodeSVG = lazy(() => import('./QRCodeSVG'))
 
@@ -40,7 +59,7 @@ export interface SharePreviewMenuProps {
   variant: string | undefined
 }
 
-// Keep in sync with the `height`/`width` in `SharePreviewMenu.css.ts`
+// Keep in sync with the `height`/`width` of `styles.styledSanityMonogram`
 const QrCodeLogoSize = 24
 const QrCodeLogoPadding = 16
 const QrSize = 224
@@ -215,21 +234,17 @@ export function SharePreviewMenu(props: SharePreviewMenuProps): React.JSX.Elemen
       }
       id="share-menu"
       menu={
-        <Menu style={{maxWidth: 248}} padding={canUseSharedPreviewAccess ? undefined : 0}>
+        <Menu xstyle={styles.menu} padding={canUseSharedPreviewAccess ? undefined : 0}>
           {canUseSharedPreviewAccess ? (
             <>
-              <label style={{cursor: 'pointer'}}>
+              <label {...stylex.props(styles.toggleLabel)}>
                 <Grid
-                  gridTemplateColumns="repeat(2, minmax(0, 1fr))"
-                  gridTemplateRows="repeat(2, minmax(0, 1fr))"
+                  gridTemplateColumns="min-content 1fr"
+                  gridTemplateRows="min-content"
                   columnGap={3}
                   rowGap={1}
-                  style={{
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                    gridTemplateColumns: 'min-content 1fr',
-                    gridTemplateRows: 'min-content',
-                  }}
+                  alignItems="center"
+                  justifyContent="center"
                   paddingTop={3}
                   paddingX={3}
                 >
@@ -270,27 +285,19 @@ export function SharePreviewMenu(props: SharePreviewMenuProps): React.JSX.Elemen
               </label>
               <Box padding={3} paddingTop={2}>
                 <VStack gap={3}>
-                  <Card
-                    tone={busy || !url ? 'transparent' : undefined}
-                    style={{
-                      position: 'relative',
-                      aspectRatio: '1 / 1',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}
-                  >
+                  <Card tone={busy || !url ? 'transparent' : undefined} xstyle={styles.qrCard}>
                     <AnimatePresence>
                       {busy ? (
                         <MotionSpinner
-                          style={{color: 'var(--sui-foreground-low)'}}
+                          muted
+                          size={2}
                           initial={{opacity: 0}}
                           animate={{opacity: 1}}
                           exit={{opacity: 0}}
                         />
                       ) : url ? (
                         <>
-                          <Suspense fallback={<Spinner />}>
+                          <Suspense fallback={<Spinner size={2} />}>
                             <QRCodeSVG
                               title={t('share-preview-menu.qr-code.title', {url: url.toString()})}
                               value={url.toString()}
@@ -299,7 +306,7 @@ export function SharePreviewMenu(props: SharePreviewMenuProps): React.JSX.Elemen
                               logoSize={QrCodeLogoSize + QrCodeLogoPadding}
                             />
                             <MotionMonogram
-                              className={styledSanityMonogram}
+                              className={stylex.props(styles.styledSanityMonogram).className}
                               initial={{opacity: -0.5}}
                               animate={{opacity: 1.5}}
                               exit={{opacity: 0}}
@@ -310,7 +317,7 @@ export function SharePreviewMenu(props: SharePreviewMenuProps): React.JSX.Elemen
                         <MotionText
                           muted
                           size={1}
-                          style={{maxWidth: '100px', textWrap: 'pretty', textAlign: 'center'}}
+                          xstyle={styles.qrPlaceholder}
                           initial={{opacity: 0}}
                           animate={{opacity: 1}}
                           exit={{opacity: 0}}
@@ -337,7 +344,7 @@ export function SharePreviewMenu(props: SharePreviewMenuProps): React.JSX.Elemen
             </>
           ) : (
             <Card padding={2} tone="caution" radius={3}>
-              <Text style={{textWrap: 'pretty'}} as="div" trim={true} tone="caution">
+              <Text xstyle={styles.wrapPretty} as="div" trim={true} tone="caution">
                 {t('share-preview-menu.error', {context: 'missing-grants'})}
               </Text>
             </Card>

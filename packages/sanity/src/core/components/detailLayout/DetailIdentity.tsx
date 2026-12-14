@@ -1,8 +1,8 @@
-import {getTheme_v2} from '@sanity/ui/theme'
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {type ElementType} from 'react'
-import {css, styled} from 'styled-components'
-import {Text, Flex, Box, VStack} from 'ui5'
 
+import {Box, Flex, Text, VStack} from '../../../kit'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 
 const DESCRIPTION_TOOLTIP_MAX_WIDTH = 360
@@ -12,23 +12,23 @@ const DESCRIPTION_TOOLTIP_MAX_WIDTH = 360
 // Full text lives in the hover tooltip; maxWidth keeps the line length fixed rather than stretching
 // across the whole pane.
 //
-// This is a plain styled.div rather than @sanity/ui <Text> on purpose: <Text> forces its own
-// `display` (flow-root), which defeats `-webkit-line-clamp` (that needs display:-webkit-box) and
-// collapses the box, clipping the first line. Owning the element lets the clamp work correctly.
-const ClampedDescription = styled.div((props) => {
-  const {font} = getTheme_v2(props.theme)
-  return css`
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
-    overflow: hidden;
-    max-width: 560px;
-    margin: 0;
-    font-family: ${font.text.family};
-    font-size: ${font.text.sizes[2].fontSize}px;
-    line-height: ${font.text.sizes[2].lineHeight}px;
-    color: var(--card-muted-fg-color);
-  `
+// This is a plain div rather than the kit's `Text` on purpose: `Text` forces its own `display`
+// (flow-root), which defeats `-webkit-line-clamp` (that needs display:-webkit-box) and collapses the
+// box, clipping the first line. Owning the element lets the clamp work correctly.
+const styles = stylex.create({
+  clampedDescription: {
+    display: '-webkit-box',
+    WebkitBoxOrient: 'vertical',
+    WebkitLineClamp: 4,
+    overflow: 'hidden',
+    maxWidth: 560,
+    margin: 0,
+    fontFamily: primitives['--sanity-font-family-sans'],
+    fontSize: primitives['--sanity-font-text-2-font-size'],
+    lineHeight: primitives['--sanity-font-text-2-line-height'],
+    color: 'var(--card-muted-fg-color)',
+  },
+  tooltipContent: {maxWidth: DESCRIPTION_TOOLTIP_MAX_WIDTH},
 })
 
 /**
@@ -74,14 +74,16 @@ export function DetailIdentity(props: {
         <Tooltip
           placement="bottom-start"
           content={
-            <Box padding={2} style={{maxWidth: DESCRIPTION_TOOLTIP_MAX_WIDTH}}>
+            <Box padding={2} xstyle={styles.tooltipContent}>
               <Text muted size={1} style={{whiteSpace: 'pre-wrap'}} as="div" trim={true}>
                 {description}
               </Text>
             </Box>
           }
         >
-          <ClampedDescription data-testid={descriptionTestId}>{description}</ClampedDescription>
+          <div {...stylex.props(styles.clampedDescription)} data-testid={descriptionTestId}>
+            {description}
+          </div>
         </Tooltip>
       )}
     </VStack>

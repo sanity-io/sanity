@@ -1,7 +1,13 @@
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode} from 'react'
-import {Text, Box} from 'ui5'
 
-import {normalText} from './DescriptionInputBlock.css'
+import {Box, Text} from '../../../../../../../kit'
+
+const styles = stylex.create({
+  normalText: {
+    wordBreak: 'break-word',
+  },
+})
 
 interface NormalBlockProps {
   children: ReactNode
@@ -12,7 +18,7 @@ export function DescriptionInputBlock(props: NormalBlockProps) {
 
   return (
     <Box paddingTop={2} paddingBottom={3}>
-      <Text className={normalText} size={1} as="div" trim={true}>
+      <Text xstyle={styles.normalText} size={1} as="div" trim={true}>
         {children}
       </Text>
     </Box>

@@ -1,7 +1,6 @@
-import {BoundaryElementProvider, type ResponsiveWidthProps} from '@sanity/ui'
 import {type DragEvent, type ReactNode, useRef, useState} from 'react'
-import {Box} from 'ui5'
 
+import {BoundaryElementProvider, Box, type DialogProps as KitDialogProps} from '../../../kit'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {PopoverDialog} from '../../components/popoverDialog/PopoverDialog'
 import {PresenceOverlay} from '../../presence/overlay/PresenceOverlay'
@@ -9,10 +8,12 @@ import {VirtualizerScrollInstanceProvider} from '../inputs/arrays/ArrayOfObjects
 
 const PRESENCE_MARGINS: [number, number, number, number] = [0, 0, 1, 0]
 
+type DialogWidth = KitDialogProps['width']
+
 interface SharedProps {
   children?: ReactNode
   header: string
-  width: ResponsiveWidthProps['width']
+  width: DialogWidth
 }
 export interface DialogProps extends SharedProps {
   type: 'dialog'
