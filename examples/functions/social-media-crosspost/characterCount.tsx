@@ -1,6 +1,9 @@
-import {Badge, Card} from '@sanity/ui'
+import {Badge} from '@astryxdesign/core/Badge'
+import {Card} from '@astryxdesign/core/Card'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {useFormValue} from 'sanity'
-import {Text, Flex, VStack} from 'ui5'
 
 import {platformConfig, type Platform} from '../schemaTypes/documents/socialPost'
 
@@ -24,9 +27,9 @@ export function CharacterCount(props: any) {
   }
 
   return (
-    <Card shadow={1} padding={3} radius={2}>
+    <Card padding={3} elevation="low">
       <VStack gap={3}>
-        <Flex gap={3} flexDirection="row" alignItems="center" flexWrap="wrap">
+        <HStack gap={3} align="center" wrap="wrap">
           {platformsToDisplay.map((platform: Platform) => {
             const platformSetting = Array.isArray(doc.platformOverrides)
               ? doc.platformOverrides.find((setting: any) => setting.platform === platform)
@@ -37,18 +40,19 @@ export function CharacterCount(props: any) {
             const isOverLimit = text.length > limit
 
             return (
-              <Flex key={platform} gap={2} flexDirection="row" alignItems="center">
-                <Text size={1} weight="medium" as="div" trim={true}>
+              <HStack key={platform} gap={2} align="center">
+                <Text type="label" weight="medium" as="div">
                   {label}
                 </Text>
-                <Badge tone={isOverLimit ? 'critical' : 'default'}>
-                  {text.length}/{limit}
-                </Badge>
-                {platformSetting?.body && <Badge tone="primary">Overridden</Badge>}
-              </Flex>
+                <Badge
+                  variant={isOverLimit ? 'error' : 'neutral'}
+                  label={`${text.length}/${limit}`}
+                />
+                {platformSetting?.body && <Badge variant="info" label="Overridden" />}
+              </HStack>
             )
           })}
-        </Flex>
+        </HStack>
       </VStack>
     </Card>
   )

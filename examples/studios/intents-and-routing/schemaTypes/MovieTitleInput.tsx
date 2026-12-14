@@ -1,14 +1,15 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
 import {IntentLink} from 'sanity/router'
-import {Flex, VStack} from 'ui5'
 
 export function MovieTitleInput(props) {
   return (
-    <VStack gap={4}>
-      <Flex>
+    <VStack gap={5}>
+      <HStack>
         <IntentLink intent="approve" params={{foo: 'bar'}}>
           Approve
         </IntentLink>
-      </Flex>
+      </HStack>
 
       {props.renderDefault(props)}
     </VStack>
