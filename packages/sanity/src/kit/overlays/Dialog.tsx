@@ -272,6 +272,7 @@ export function Dialog(props: DialogProps) {
           <PortalProvider
             boundaryElement={parentPortal.boundaryElement}
             element={portalHost}
+            outer={parentPortal}
             __unstable_elements={parentPortal.elements}
           >
             <LegacyPortalBridge element={portalHost}>

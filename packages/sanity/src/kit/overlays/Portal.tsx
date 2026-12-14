@@ -16,6 +16,12 @@ export interface PortalContextValue {
   boundaryElement: HTMLElement | null
   element: HTMLElement | null
   elements?: Record<string, HTMLElement | null | undefined>
+  /**
+   * The portal this one sits inside: a `Dialog` provides its own, so the portal of the surface the
+   * dialog opened from is reachable from the code inside the dialog.
+   * @internal
+   */
+  outer?: PortalContextValue
 }
 
 const DEFAULT_PORTAL: PortalContextValue = {
@@ -33,14 +39,16 @@ export interface PortalProviderProps {
   element?: HTMLElement | null
   /** @beta */
   __unstable_elements?: Record<string, HTMLElement | null | undefined>
+  /** @internal The portal this one sits inside, set by `Dialog`. */
+  outer?: PortalContextValue
 }
 
 /** Where `Portal` renders its children, for the code that portals outside of a popup. */
 export function PortalProvider(props: PortalProviderProps) {
-  const {boundaryElement = null, children, element = null, __unstable_elements} = props
+  const {boundaryElement = null, children, element = null, __unstable_elements, outer} = props
   const value = useMemo<PortalContextValue>(
-    () => ({boundaryElement, element, elements: __unstable_elements, version: 0.0}),
-    [__unstable_elements, boundaryElement, element],
+    () => ({boundaryElement, element, elements: __unstable_elements, outer, version: 0.0}),
+    [__unstable_elements, boundaryElement, element, outer],
   )
   return (
     <PortalContext value={value}>

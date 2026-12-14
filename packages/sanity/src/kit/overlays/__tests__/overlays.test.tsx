@@ -399,4 +399,30 @@ describe('Portal', () => {
     expect(document.body).toContainElement(screen.getByText('Body portal'))
     target.remove()
   })
+
+  it('reaches the portal a Dialog opened from, through outer', () => {
+    const target = document.createElement('div')
+    document.body.append(target)
+
+    function Where() {
+      const {element, outer} = usePortal()
+      return (
+        <span>
+          {element === target ? 'surface' : 'dialog host'}, outer{' '}
+          {outer?.element === target ? 'surface' : 'none'}
+        </span>
+      )
+    }
+
+    render(
+      <PortalProvider element={target}>
+        <Dialog header="Title" id="outer-dialog" onClose={vi.fn()}>
+          <Where />
+        </Dialog>
+      </PortalProvider>,
+    )
+
+    expect(screen.getByText('dialog host, outer surface')).toBeInTheDocument()
+    target.remove()
+  })
 })
