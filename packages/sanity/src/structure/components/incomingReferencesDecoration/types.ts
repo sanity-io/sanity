@@ -1,4 +1,3 @@
-import {type SelectableTone} from '@sanity/ui'
 import {
   type ActionComponent,
   type DocumentActionDialogProps,
@@ -18,7 +17,7 @@ export type IncomingReferenceActionsContext = {
 export type IncomingReferenceActionDescription = {
   label: string
   icon?: React.ElementType
-  tone?: SelectableTone
+  tone?: 'default' | 'primary' | 'positive' | 'caution' | 'critical' | 'suggest'
   disabled?: boolean
   onHandle: (() => Promise<void>) | (() => void)
   dialog?: DocumentActionDialogProps | false | null

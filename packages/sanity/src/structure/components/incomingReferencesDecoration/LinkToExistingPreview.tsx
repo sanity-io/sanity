@@ -1,10 +1,9 @@
+import {Text} from '@astryxdesign/core/Text'
 import {type SchemaType} from '@sanity/types'
-import {type BadgeTone} from '@sanity/ui'
 import {useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {type DocumentPreviewStore} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text} from 'ui5'
 
 import {PreviewCard} from '../../../core/components/previewCard/PreviewCard'
 import {SanityDefaultPreview} from '../../../core/preview/components/SanityDefaultPreview'
@@ -21,6 +20,8 @@ import {
   isPublishedId,
   isVersionId,
 } from '../../../core/util/draftUtils'
+
+type BadgeTone = ReturnType<typeof getReleaseTone>
 
 export interface LinkToExistingPreviewProps {
   documentPreviewStore: DocumentPreviewStore
@@ -102,7 +103,7 @@ export function LinkToExistingPreview(props: LinkToExistingPreviewProps) {
    */
   if (!snapshot && !isLoading) return null
   return (
-    <PreviewCard __unstable_focusRing onClick={onLinkToDocument} as="button" radius={2}>
+    <PreviewCard focusRing onClick={onLinkToDocument} as="button" radius={2}>
       <SanityDefaultPreview
         {...getPreviewValueWithFallback({snapshot, original, fallback: value})}
         isPlaceholder={isLoading}
@@ -110,7 +111,7 @@ export function LinkToExistingPreview(props: LinkToExistingPreviewProps) {
         layout="default"
         status={
           badgeProps ? (
-            <Text size={0} as="div" trim={true}>
+            <Text as="div" hasCapsize size="xsm">
               {badgeProps.kind === 'release' ? (
                 <ReleaseTitle title={badgeProps.releaseTitle} fallback={badgeProps.releaseFallback}>
                   {({displayTitle}) => (

@@ -1,4 +1,3 @@
-import {type BadgeTone} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
 import {type TargetPerspective, usePerspective, useWorkspace} from 'sanity'
 
@@ -10,7 +9,10 @@ import {type VersionInfoDocumentStub} from '../../core/releases/store/types'
 import {isGoingToUnpublish} from '../../core/releases/util/isGoingToUnpublish'
 import {isPublishedPerspective} from '../../core/releases/util/util'
 import {useSingleDocRelease} from '../../core/singleDocRelease/context/SingleDocReleaseProvider'
-import {useAgentVersionDisplay} from '../../core/store/agent/useAgentVersionDisplay'
+import {
+  type AgentVersionDisplay,
+  useAgentVersionDisplay,
+} from '../../core/store/agent/useAgentVersionDisplay'
 import {getVersionFromId, isDraftId, isPublishedId, isVersionId} from '../../core/util/draftUtils'
 import {getDocumentVersionVariantId} from '../../core/util/getDocumentVersionVariant'
 import {useAllVariants} from '../../core/variants/store/useAllVariants'
@@ -28,10 +30,7 @@ interface DocumentPerspectiveList {
    * Returns display overrides for a version document ID if it's the current
    * user's agent bundle, or `null` for all other versions.
    */
-  getVersionDisplay: (version: VersionInfoDocumentStub) => {
-    displayName: string
-    tone: BadgeTone
-  } | null
+  getVersionDisplay: (version: VersionInfoDocumentStub) => AgentVersionDisplay | null
   /** Returns the chip selection/disabled state for a given release id. */
   getReleaseChipState: (releaseId: string) => {selected: boolean; disabled?: boolean}
   /**

@@ -1,10 +1,12 @@
-import {Card} from '@sanity/ui'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {motion, type Variants} from 'motion/react'
 import {useState} from 'react'
 import {type SanityDocument} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box} from 'ui5'
 
+import {StudioCard} from '../../../core/astryx'
 import {useSchema} from '../../../core/hooks/useSchema'
 import {SanityDefaultPreview} from '../../../core/preview/components/SanityDefaultPreview'
 import {getReferencePaths} from '../../../core/util/getReferencePaths'
@@ -13,7 +15,21 @@ import {IncomingReferenceDocumentActions} from './IncomingReferenceDocumentActio
 import {IncomingReferencePreview} from './IncomingReferencePreview'
 import {type IncomingReferencesOptions} from './types'
 
-const Root = motion.create(Flex)
+const styles = stylex.create({
+  root: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: primitives['--sanity-space-1'],
+  },
+  grow: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  error: {
+    paddingBlock: primitives['--sanity-space-4'],
+    paddingInline: primitives['--sanity-space-3'],
+  },
+})
 
 const variants: Variants = {
   initial: {opacity: 0},
@@ -28,13 +44,13 @@ const variants: Variants = {
   },
 }
 const ErrorCard = ({message}: {message: string}) => (
-  <Card border radius={2} padding={1} tone="critical">
-    <Box paddingY={4} paddingX={3}>
-      <Text size={1} as="div" trim={true} tone="critical">
+  <StudioCard border padding={1} radius={2} tone="critical">
+    <div {...stylex.props(styles.error)}>
+      <Text as="div" color="inherit" hasCapsize type="supporting">
         {message}
       </Text>
-    </Box>
-  </Card>
+    </div>
+  </StudioCard>
 )
 
 export const IncomingReferenceDocument = (props: {
@@ -55,14 +71,13 @@ export const IncomingReferenceDocument = (props: {
     return <ErrorCard message={t('incoming-references-input.schema-type-not-found', {type})} />
 
   return (
-    <Root
+    <motion.div
+      {...stylex.props(styles.root)}
       initial="initial"
       animate={isExecutingAction ? 'actionInProgress' : 'animate'}
-      gap={1}
-      alignItems="center"
       variants={variants}
     >
-      <Box flexBasis="0%" flexGrow={1}>
+      <div {...stylex.props(styles.grow)}>
         {/* In some cases when the document has been recently linked the value we get
           in the listener is not the latest, but a previous value with the document not yet linked, this handles that */}
         {referencePaths.length > 0 ? (
@@ -70,7 +85,7 @@ export const IncomingReferenceDocument = (props: {
         ) : (
           <SanityDefaultPreview icon={schemaType.icon} layout={'default'} isPlaceholder />
         )}
-      </Box>
+      </div>
 
       {actions && actions?.length > 0 && (
         <IncomingReferenceDocumentActions
@@ -80,6 +95,6 @@ export const IncomingReferenceDocument = (props: {
           setIsExecutingAction={setIsExecutingAction}
         />
       )}
-    </Root>
+    </motion.div>
   )
 }

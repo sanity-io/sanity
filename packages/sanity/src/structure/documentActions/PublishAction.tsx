@@ -1,12 +1,12 @@
+import {Text} from '@astryxdesign/core/Text'
 import {PublishIcon} from '@sanity/icons/Publish'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {isValidationErrorMarker} from '@sanity/types'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {type DocumentActionComponent, useCurrentUser, usePerspective} from 'sanity'
 import {useTranslation, type TFunction} from 'sanity/i18n'
-import {Text} from 'ui5'
 
+import {useStudioToast} from '../../core/astryx'
 import {InsufficientPermissionsMessage} from '../../core/components/InsufficientPermissionsMessage'
 import {useDocumentOperation} from '../../core/hooks/useDocumentOperation'
 import {useEditState} from '../../core/hooks/useEditState'
@@ -49,7 +49,7 @@ function AlreadyPublished({publishedAt}: {publishedAt: string}) {
   const {t} = useTranslation(structureLocaleNamespace)
   const timeSincePublished = useRelativeTime(publishedAt, {useTemporalPhrase: true})
   return (
-    <Text as="div" trim={true}>
+    <Text as="div" hasCapsize type="body">
       {t('action.publish.already-published.tooltip', {timeSincePublished})}
     </Text>
   )
@@ -90,7 +90,7 @@ export const usePublishAction: DocumentActionComponent = (props) => {
   const {t} = useTranslation(structureLocaleNamespace)
 
   const revision = (editState?.version || editState?.draft || editState?.published || {})._rev
-  const toast = useToast()
+  const toast = useStudioToast()
 
   const hasValidationErrors = validationStatus.validation.some(isValidationErrorMarker)
 

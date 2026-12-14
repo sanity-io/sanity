@@ -1,6 +1,7 @@
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useId, useMemo} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex} from 'ui5'
 
 import {LoadingBlock} from '../../../core/components/loadingBlock/LoadingBlock'
 import {useDocumentVersions} from '../../../core/releases/hooks/useDocumentVersions'
@@ -8,9 +9,17 @@ import {getPublishedId} from '../../../core/util/draftUtils'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {structureLocaleNamespace} from '../../i18n'
 import {DocTitle} from '../DocTitle'
-import {dialogBody, loadingContainer} from './ConfirmDeleteDialog.css'
 import {ConfirmDeleteDialogBody} from './ConfirmDeleteDialogBody'
 import {useReferringDocuments} from './useReferringDocuments'
+
+const styles = stylex.create({
+  dialogBody: {
+    boxSizing: 'border-box',
+  },
+  loadingContainer: {
+    height: 110,
+  },
+})
 
 /**
  * The reference counts known at the point a delete is confirmed, surfaced so
@@ -123,7 +132,7 @@ export function ConfirmDeleteDialog({
       onClose={onCancel}
       onClickOutside={onCancel}
     >
-      <Box className={dialogBody}>
+      <div {...stylex.props(styles.dialogBody)}>
         {crossDatasetReferences && internalReferences && !isLoading && !versionsLoading ? (
           <ConfirmDeleteDialogBody
             crossDatasetReferences={crossDatasetReferences}
@@ -141,17 +150,16 @@ export function ConfirmDeleteDialog({
             documentVersions={documentVersions}
           />
         ) : (
-          <Flex
-            alignItems="center"
-            flexDirection="column"
-            justifyContent="center"
-            className={loadingContainer}
+          <VStack
+            align="center"
             data-testid="loading-container"
+            justify="center"
+            xstyle={styles.loadingContainer}
           >
             <LoadingBlock showText title={t('confirm-delete-dialog.loading.text')} />
-          </Flex>
+          </VStack>
         )}
-      </Box>
+      </div>
     </Dialog>
   )
 }

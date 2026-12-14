@@ -1,11 +1,15 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type SchemaType} from '@sanity/types'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {Suspense, use, useCallback, useMemo} from 'react'
 import {type ObservablePromise, useObservablePromise} from 'react-rx'
 import {useClient} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box} from 'ui5'
 
+import {StudioCard} from '../../../../core/astryx'
 import {CommandList} from '../../../../core/components/commandList/CommandList'
 import {type CommandListRenderItemCallback} from '../../../../core/components/commandList/types'
 import {LoadingBlock} from '../../../../core/components/loadingBlock/LoadingBlock'
@@ -20,6 +24,19 @@ import {
   type CrossDatasetIncomingReferenceDocument,
   getCrossDatasetIncomingReferences,
 } from './getCrossDatasetIncomingReferences'
+
+const styles = stylex.create({
+  root: {
+    marginBottom: primitives['--sanity-space-2'],
+  },
+  title: {
+    paddingBlock: primitives['--sanity-space-2'],
+    paddingInline: 0,
+  },
+  empty: {
+    padding: primitives['--sanity-space-2'],
+  },
+})
 
 export function CrossDatasetIncomingReferenceType({
   type,
@@ -90,17 +107,17 @@ function CrossDatasetIncomingReferenceTypeList({
   )
 
   return (
-    <Flex gap={2} marginBottom={2} flexDirection="column">
+    <VStack gap={2} xstyle={styles.root}>
       {shouldRenderTitle && (
-        <Box paddingY={2} paddingX={0}>
-          <Text size={1} weight="medium" as="div" trim={true}>
+        <div {...stylex.props(styles.title)}>
+          <Text as="div" hasCapsize type="label">
             {type.title || schemaType?.title}
           </Text>
-        </Box>
+        </div>
       )}
-      <Card radius={2} padding={1} border tone="default">
+      <StudioCard border padding={1} radius={2} tone="default">
         {documents && documents.length > 0 ? (
-          <IncomingReferencesListContainer $itemCount={documents.length}>
+          <IncomingReferencesListContainer itemCount={documents.length}>
             <CommandList
               activeItemDataAttr="data-hovered"
               ariaLabel={t('incoming-references-input.list-label', {
@@ -118,15 +135,13 @@ function CrossDatasetIncomingReferenceTypeList({
             />
           </IncomingReferencesListContainer>
         ) : (
-          <>
-            <Flex alignItems="center" justifyContent="center" padding={2}>
-              <Text size={1} muted as="div" trim={true}>
-                {t('incoming-references-input.no-items')}
-              </Text>
-            </Flex>
-          </>
+          <HStack align="center" justify="center" xstyle={styles.empty}>
+            <Text as="div" color="secondary" hasCapsize type="supporting">
+              {t('incoming-references-input.no-items')}
+            </Text>
+          </HStack>
         )}
-      </Card>
-    </Flex>
+      </StudioCard>
+    </VStack>
   )
 }

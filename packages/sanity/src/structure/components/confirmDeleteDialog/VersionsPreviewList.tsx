@@ -1,10 +1,14 @@
-import {type BadgeTone, Card} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {type SchemaType, type TargetPerspective} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, VStack, type TextProps} from 'ui5'
 
+import {StudioCard} from '../../../core/astryx'
 import {getReleasePerspective} from '../../../core/components/documentStatus/getReleasePerspective'
 import {useDocumentVersionTitle} from '../../../core/hooks/useDocumentVersionTitle'
 import {useSchema} from '../../../core/hooks/useSchema'
@@ -29,7 +33,32 @@ import {getDocumentVariantType} from '../../../core/util/getDocumentVariantType'
 import {getDocumentVersionVariantId} from '../../../core/util/getDocumentVersionVariant'
 import {getVariantId} from '../../../core/variants/tool/util'
 import {type VariantId} from '../../../core/variants/types'
-import {ellipsisText, variantEllipsisText} from './VersionsPreviewList.css'
+
+type BadgeTone = ReturnType<typeof getReleaseTone>
+
+const styles = stylex.create({
+  pill: {
+    borderRadius: 9999,
+  },
+  pillInner: {
+    backgroundColor: 'transparent',
+  },
+  pillContent: {
+    paddingBlock: primitives['--sanity-space-2'],
+    paddingRight: primitives['--sanity-space-3'],
+    paddingLeft: primitives['--sanity-space-2'],
+  },
+  ellipsisText: {
+    maxWidth: 120,
+  },
+  // A variant version's badge names the variant and the bundle, so it gets more room.
+  variantEllipsisText: {
+    maxWidth: 220,
+  },
+  badgeText: {
+    color: 'var(--card-fg-color)',
+  },
+})
 
 const INITIAL_PREVIEW_STATE: PreviewState = {snapshot: null, isLoading: true, original: null}
 
@@ -43,35 +72,34 @@ function VersionBadge({
   children: ReactNode
 }) {
   return (
-    <Card border radius="full">
-      <Card radius={'full'} tone={tone} style={{backgroundColor: 'transparent'}}>
-        <Flex alignItems="center" gap={2} paddingY={2} paddingRight={3} paddingLeft={2}>
+    <StudioCard border xstyle={styles.pill}>
+      <StudioCard tone={tone} xstyle={[styles.pill, styles.pillInner]}>
+        <HStack align="center" gap={2} xstyle={styles.pillContent}>
           <ReleaseAvatarIcon release={avatar} />
           {children}
-        </Flex>
-      </Card>
-    </Card>
+        </HStack>
+      </StudioCard>
+    </StudioCard>
   )
 }
 
 function VersionBadgeText({
-  tone,
-  className = ellipsisText,
+  variant = false,
   children,
 }: {
-  tone: BadgeTone
-  className?: string
+  /** A variant version's badge names the variant and the bundle, so it gets more room. */
+  variant?: boolean
   children: ReactNode
 }) {
   return (
     <Text
-      className={className}
-      size={1}
-      weight="medium"
-      truncate={1}
       as="div"
-      trim={true}
-      tone={tone as TextProps['tone']}
+      color="inherit"
+      hasCapsize
+      hasTruncateTooltip={false}
+      maxLines={1}
+      type="label"
+      xstyle={[styles.badgeText, variant ? styles.variantEllipsisText : styles.ellipsisText]}
     >
       {children}
     </Text>
@@ -155,10 +183,10 @@ const BundleVersionItemPreview = ({
               title={release?.metadata?.title}
               fallback={getVersionFromId(versionId) as string}
             >
-              {({displayTitle}) => <VersionBadgeText tone={tone}>{displayTitle}</VersionBadgeText>}
+              {({displayTitle}) => <VersionBadgeText>{displayTitle}</VersionBadgeText>}
             </ReleaseTitle>
           ) : (
-            <VersionBadgeText tone={tone}>{systemTitle}</VersionBadgeText>
+            <VersionBadgeText>{systemTitle}</VersionBadgeText>
           )}
         </VersionBadge>
       }
@@ -224,9 +252,7 @@ const VariantVersionItemPreview = ({
       layout={'default'}
       status={
         <VersionBadge avatar={perspective} tone={tone}>
-          <VersionBadgeText tone={tone} className={variantEllipsisText}>
-            {title}
-          </VersionBadgeText>
+          <VersionBadgeText variant>{title}</VersionBadgeText>
         </VersionBadge>
       }
     />
@@ -277,12 +303,12 @@ export const VersionsPreviewList = ({
   }
 
   return (
-    <Card border padding={1} radius={2}>
+    <StudioCard border padding={1} radius={2}>
       <VStack>
         {documentVersions?.map((version) => (
           <VersionItemPreview key={version} versionId={version} schemaType={schemaType} />
         ))}
       </VStack>
-    </Card>
+    </StudioCard>
   )
 }
