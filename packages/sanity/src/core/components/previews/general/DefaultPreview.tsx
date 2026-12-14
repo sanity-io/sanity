@@ -1,12 +1,16 @@
-import {rem, Skeleton, TextSkeleton} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Skeleton} from '@astryxdesign/core/Skeleton'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {clsx} from 'clsx'
-import {styled} from 'styled-components'
-import {Text, Flex, Box} from 'ui5'
 import {getDevicePixelRatio} from 'use-device-pixel-ratio'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {LinearProgress} from '../../progress/LinearProgress'
 import {Media} from '../_common/Media'
+import {TextLineSkeleton} from '../_common/TextLineSkeleton'
 import {PREVIEW_SIZES} from '../constants'
 import {renderPreviewNode} from '../helpers'
 import {type PreviewMediaDimensions, type PreviewProps} from '../types'
@@ -37,35 +41,62 @@ const DEFAULT_MEDIA_DIMENSIONS: PreviewMediaDimensions = {
   dpr: getDevicePixelRatio(),
 }
 
-const Root = styled(Flex)`
-  height: ${rem(PREVIEW_SIZES.default.media.height)};
-  box-sizing: content-box;
-`
+// `PREVIEW_SIZES.default.media.height` (33px) in rem: StyleX needs a value it can read at build time
+const MEDIA_SIZE = '2.0625rem'
 
-const TitleSkeleton = styled(TextSkeleton).attrs({animated: true, radius: 1, size: 1})`
-  max-width: ${rem(160)};
-  width: 80%;
-`
+const styles = stylex.create({
+  root: {
+    boxSizing: 'content-box',
+    height: MEDIA_SIZE,
+  },
+  row: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  // The media, status and children keep their own size
+  fixed: {
+    flexBasis: 'auto',
+    flexGrow: 0,
+    flexShrink: 0,
+  },
+  status: {
+    padding: primitives['--sanity-space-1'],
+  },
+  heading: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  muted: {
+    color: 'var(--card-muted-fg-color)',
+  },
+})
 
-const SubtitleSkeleton = styled(TextSkeleton).attrs({animated: true, radius: 1, size: 1})`
-  max-width: ${rem(120)};
-  width: 60%;
-`
 const SKELETON_DELAY = 300
 /**
  * @hidden
  * @beta
  */
 export function DefaultPreview(props: DefaultPreviewProps) {
-  const {title, subtitle, media, status, isPlaceholder, children, styles, progress} = props
+  const {
+    title,
+    subtitle,
+    media,
+    status,
+    isPlaceholder,
+    children,
+    styles: classNames,
+    progress,
+  } = props
   const {t} = useTranslation()
-  const rootClassName = clsx(styles?.root, Boolean(subtitle) && styles?.hasSubtitle)
+  const rootClassName = clsx(classNames?.root, Boolean(subtitle) && classNames?.hasSubtitle)
   const isUploading = typeof progress === 'number' && progress > -1
 
   const statusNode = status && (
-    <Box className={styles?.status} data-testid="default-preview__status">
+    <div className={classNames?.status} data-testid="default-preview__status">
       {renderPreviewNode(status, 'default')}
-    </Box>
+    </div>
   )
 
   if (isPlaceholder) {
@@ -75,115 +106,103 @@ export function DefaultPreview(props: DefaultPreviewProps) {
     const showSubtitleSkeleton = subtitle === undefined || Boolean(subtitle)
 
     return (
-      <Root
-        alignItems="center"
-        className={styles?.placeholder}
+      <HStack
+        align="center"
+        className={classNames?.placeholder}
         data-testid="default-preview"
         padding={2}
-        paddingLeft={media ? 2 : 3}
+        paddingInlineStart={media ? 2 : 3}
+        xstyle={styles.root}
       >
-        <Flex alignItems="center" flexBasis="0%" flexGrow={1} gap={2}>
+        <HStack align="center" gap={2} xstyle={styles.row}>
           {media && (
-            <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
+            <div {...stylex.props(styles.fixed)}>
               <Skeleton
-                animated
-                delay={SKELETON_DELAY}
+                height={PREVIEW_SIZES.default.media.height}
                 radius={1}
-                style={PREVIEW_SIZES.default.media}
+                width={PREVIEW_SIZES.default.media.width}
               />
-            </Box>
+            </div>
           )}
 
-          <Flex
-            data-testid="default-preview__heading"
-            flexBasis="0%"
-            flexGrow={1}
-            gap={2}
-            flexDirection="column"
-          >
-            <TitleSkeleton delay={SKELETON_DELAY} />
-            {showSubtitleSkeleton && <SubtitleSkeleton delay={SKELETON_DELAY} />}
-          </Flex>
+          <VStack data-testid="default-preview__heading" gap={2} xstyle={styles.heading}>
+            <TextLineSkeleton maxWidth={160} width="80%" />
+            {showSubtitleSkeleton && <TextLineSkeleton maxWidth={120} width="60%" />}
+          </VStack>
 
-          <Box flexBasis="auto" flexGrow={0} flexShrink={0} padding={1}>
-            {statusNode}
-          </Box>
-        </Flex>
-      </Root>
+          <div {...stylex.props(styles.fixed, styles.status)}>{statusNode}</div>
+        </HStack>
+      </HStack>
     )
   }
 
   return (
-    <Root
-      alignItems="center"
+    <HStack
+      align="center"
       className={rootClassName}
       data-testid="default-preview"
       padding={2}
-      paddingLeft={media ? 2 : 3}
+      paddingInlineStart={media ? 2 : 3}
+      xstyle={styles.root}
     >
-      <Flex alignItems="center" flexBasis="0%" flexGrow={1} gap={2}>
+      <HStack align="center" gap={2} xstyle={styles.row}>
         {media && (
-          <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
+          <div {...stylex.props(styles.fixed)}>
             <Media
               dimensions={DEFAULT_MEDIA_DIMENSIONS}
               layout="default"
               media={media as any}
-              styles={styles}
+              styles={classNames}
             />
-          </Box>
+          </div>
         )}
 
-        <Flex
-          className={styles?.heading}
+        <VStack
+          className={classNames?.heading}
           data-testid="default-preview__header"
-          flexBasis="0%"
-          flexGrow={1}
           gap={2}
-          flexDirection="column"
+          xstyle={styles.heading}
         >
           {isUploading && <LinearProgress value={progress} />}
           {!isUploading && (
             <>
               <Text
-                className={styles?.title}
-                size={1}
-                style={{color: 'inherit'}}
-                truncate={1}
-                weight="medium"
                 as="div"
-                trim={true}
+                className={classNames?.title}
+                color="inherit"
+                hasCapsize
+                hasTruncateTooltip={false}
+                maxLines={1}
+                type="label"
               >
                 {title && renderPreviewNode(title, 'default')}
                 {!title && (
-                  <span style={{color: 'var(--card-muted-fg-color)'}}>
-                    {t('preview.default.title-fallback')}
-                  </span>
+                  <span {...stylex.props(styles.muted)}>{t('preview.default.title-fallback')}</span>
                 )}
               </Text>
 
               {subtitle && (
                 <Text
-                  muted
-                  size={1}
-                  truncate={1}
-                  className={styles?.subtitle}
                   as="div"
-                  trim={true}
-                  style={{color: 'var(--card-muted-fg-color)'}}
+                  className={classNames?.subtitle}
+                  color="inherit"
+                  hasCapsize
+                  hasTruncateTooltip={false}
+                  maxLines={1}
+                  type="supporting"
+                  xstyle={styles.muted}
                 >
                   {renderPreviewNode(subtitle, 'default')}
                 </Text>
               )}
             </>
           )}
-        </Flex>
+        </VStack>
 
-        <Box flexBasis="auto" flexGrow={0} flexShrink={0} padding={1}>
-          {statusNode}
-        </Box>
+        <div {...stylex.props(styles.fixed, styles.status)}>{statusNode}</div>
 
-        {children && <div className={styles?.children}>{children}</div>}
-      </Flex>
-    </Root>
+        {children && <div className={classNames?.children}>{children}</div>}
+      </HStack>
+    </HStack>
   )
 }

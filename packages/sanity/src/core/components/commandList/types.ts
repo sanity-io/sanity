@@ -1,7 +1,6 @@
-import {type ResponsivePaddingProps} from '@sanity/ui'
+import type * as stylex from '@stylexjs/stylex'
 import {type ScrollToOptions} from '@tanstack/react-virtual'
 import {type ReactNode} from 'react'
-import {type PaddingProps} from 'ui5'
 
 /** @internal */
 export type CommandListElementType = 'input' | 'list'
@@ -37,8 +36,23 @@ export interface CommandListHandle {
   scrollToIndex: (index: number) => void
 }
 
+/**
+ * The padding of a command list, as theme space indices (0 to 9).
+ *
+ * @internal
+ */
+export interface CommandListPaddingProps {
+  padding?: number
+  paddingX?: number
+  paddingY?: number
+  paddingTop?: number
+  paddingRight?: number
+  paddingBottom?: number
+  paddingLeft?: number
+}
+
 /** @internal */
-export interface CommandListProps<T = any> extends PaddingProps {
+export interface CommandListProps<T = any> extends CommandListPaddingProps {
   /** The data attribute to apply to any active virtual list items */
   activeItemDataAttr?: string
   /** `aria-label` to apply to the virtual list container element */
@@ -49,8 +63,13 @@ export interface CommandListProps<T = any> extends PaddingProps {
   autoFocus?: CommandListElementType
   /** Whether the virtual list can receive focus */
   canReceiveFocus?: boolean
-  /** Class name to apply to the virtual list container (scroller) element */
+  /**
+   * Class name to apply to the virtual list container (scroller) element. Its `overflow-y` wins
+   * over the one of the list.
+   */
   className?: string
+  /** StyleX styles of the virtual list container (scroller) element. They win over its own. */
+  xstyle?: stylex.StyleXStyles
   /** Pixel offset of the virtual list focus ring. Negative values will cause the focus ring to appear inset */
   focusRingOffset?: number
   /** Force a fixed height for all virtual list children and skip measurement (faster). */

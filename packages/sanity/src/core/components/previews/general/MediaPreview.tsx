@@ -1,5 +1,9 @@
+import {Skeleton} from '@astryxdesign/core/Skeleton'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
-import {Text, Box} from 'ui5'
 import {getDevicePixelRatio} from 'use-device-pixel-ratio'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
@@ -8,13 +12,6 @@ import {Media} from '../_common/Media'
 import {PREVIEW_SIZES} from '../constants'
 import {renderPreviewNode} from '../helpers'
 import {type PreviewMediaDimensions, type PreviewProps} from '../types'
-import {
-  MediaFlex,
-  MediaSkeleton,
-  ProgressFlex,
-  RootBox,
-  TooltipContentStack,
-} from './MediaPreview.styled'
 
 /**
  * @hidden
@@ -28,6 +25,50 @@ const DEFAULT_MEDIA_DIMENSIONS: PreviewMediaDimensions = {
   fit: 'crop',
   dpr: getDevicePixelRatio(),
 }
+
+const styles = stylex.create({
+  padding: {
+    padding: primitives['--sanity-space-2'],
+  },
+  root: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    overflow: 'hidden',
+    position: 'relative',
+  },
+  fill: {
+    alignItems: 'center',
+    bottom: 0,
+    display: 'flex',
+    justifyContent: 'center',
+    left: 0,
+    position: 'absolute',
+    right: 0,
+    top: 0,
+  },
+  progressVeil: {
+    '::before': {
+      backgroundColor: 'var(--card-bg-color)',
+      bottom: 0,
+      content: '',
+      display: 'block',
+      left: 0,
+      opacity: 0.75,
+      position: 'absolute',
+      right: 0,
+      top: 0,
+    },
+  },
+  progress: {
+    position: 'relative',
+    zIndex: 2,
+  },
+  tooltipContent: {
+    // 200px
+    maxWidth: '12.5rem',
+  },
+  paddingBottom: (value: string) => ({paddingBottom: value}),
+})
 
 /**
  * @hidden
@@ -48,39 +89,37 @@ export function MediaPreview(props: MediaPreviewProps) {
 
   const aspect = mediaDimensions.aspect || 1
 
-  const STYLES_PADDER = useMemo(() => ({paddingBottom: `${100 / aspect}%`}), [aspect])
-
   const tooltipContent = useMemo(() => {
     if (!title || !subtitle) {
       return null
     }
 
     return (
-      <TooltipContentStack>
+      <VStack gap={2} xstyle={styles.tooltipContent}>
         {title && (
-          <Text align="center" size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="inherit" hasCapsize justify="center" type="label">
             {renderPreviewNode(title, 'media')}
           </Text>
         )}
 
         {subtitle && (
-          <Text align="center" muted size={1} as="div" trim={true}>
+          <Text as="div" color="secondary" hasCapsize justify="center" type="supporting">
             {renderPreviewNode(subtitle, 'media')}
           </Text>
         )}
-      </TooltipContentStack>
+      </VStack>
     )
   }, [subtitle, title])
 
   return (
-    <Box padding={2}>
-      <RootBox data-testid="media-preview" flexBasis="0%" flexGrow={1} overflow="hidden">
-        <div style={STYLES_PADDER} />
+    <div {...stylex.props(styles.padding)}>
+      <div data-testid="media-preview" {...stylex.props(styles.root)}>
+        <div {...stylex.props(styles.paddingBottom(`${100 / aspect}%`))} />
 
         <Tooltip content={tooltipContent} disabled={!tooltipContent} placement="top" portal>
-          <MediaFlex>
+          <div {...stylex.props(styles.fill)}>
             {isPlaceholder ? (
-              <MediaSkeleton />
+              <Skeleton height="100%" radius={2} width="100%" />
             ) : (
               <Media
                 border={withBorder}
@@ -93,15 +132,17 @@ export function MediaPreview(props: MediaPreviewProps) {
             )}
 
             {typeof progress === 'number' && progress > -1 && (
-              <ProgressFlex>
-                <CircularProgress value={progress} />
-              </ProgressFlex>
+              <div {...stylex.props(styles.fill, styles.progressVeil)}>
+                <div {...stylex.props(styles.progress)}>
+                  <CircularProgress value={progress} />
+                </div>
+              </div>
             )}
-          </MediaFlex>
+          </div>
         </Tooltip>
 
         {children}
-      </RootBox>
-    </Box>
+      </div>
+    </div>
   )
 }

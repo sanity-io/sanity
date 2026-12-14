@@ -1,6 +1,7 @@
+import * as stylex from '@stylexjs/stylex'
 import {type HTMLProps, type ReactNode, useMemo, type RefAttributes} from 'react'
-import {styled} from 'styled-components'
 
+import {themeTone} from '../../ui-components/_shared/tones'
 import {Button, type ButtonProps} from '../../ui-components/button/Button'
 
 /**
@@ -15,22 +16,22 @@ export type StatusButtonProps = ButtonProps & {
   iconRight?: undefined
 }
 
-const StyledButton = styled(Button)`
-  position: relative;
-  /* The children in button is rendered inside a span, we need to absolutely position it. */
-  & > span:nth-child(2) {
-    position: absolute;
-    top: 6px;
-    right: 6px;
-    padding: 0;
-  }
-`
-
-const Dot = styled.div({
-  width: 4,
-  height: 4,
-  borderRadius: 3,
-  boxShadow: '0 0 0 1px var(--card-bg-color)',
+const styles = stylex.create({
+  root: {
+    display: 'inline-flex',
+    flexShrink: 0,
+    position: 'relative',
+  },
+  dot: {
+    borderRadius: 3,
+    boxShadow: '0 0 0 1px var(--card-bg-color)',
+    height: 4,
+    pointerEvents: 'none',
+    position: 'absolute',
+    right: 6,
+    top: 6,
+    width: 4,
+  },
 })
 
 /**
@@ -53,19 +54,24 @@ export function StatusButton(
     ...restProps
   } = props
 
-  const dotStyle = useMemo(() => ({backgroundColor: `var(--card-badge-${tone}-dot-color)`}), [tone])
+  const dotStyle = useMemo(
+    () =>
+      tone ? {backgroundColor: `var(--sanity-color-badge-${themeTone(tone)}-dot)`} : undefined,
+    [tone],
+  )
   const disabled = Boolean(disabledProp)
 
   return (
-    <StyledButton
-      data-ui="StatusButton"
-      {...restProps}
-      aria-label={label}
-      disabled={disabled}
-      mode={mode}
-      ref={ref}
-    >
-      {tone && <Dot style={dotStyle} />}
-    </StyledButton>
+    <span {...stylex.props(styles.root)}>
+      <Button
+        data-ui="StatusButton"
+        {...restProps}
+        aria-label={label}
+        disabled={disabled}
+        mode={mode}
+        ref={ref}
+      />
+      {tone && <span {...stylex.props(styles.dot)} style={dotStyle} />}
+    </span>
   )
 }

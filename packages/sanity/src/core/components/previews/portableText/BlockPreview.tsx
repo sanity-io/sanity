@@ -1,6 +1,8 @@
-import {rem} from '@sanity/ui'
-import {styled} from 'styled-components'
-import {Text, Flex, Box, VStack} from 'ui5'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {getDevicePixelRatio} from 'use-device-pixel-ratio'
 
 import {LinearProgress} from '../../progress/LinearProgress'
@@ -16,9 +18,24 @@ const DEFAULT_MEDIA_DIMENSIONS: PreviewMediaDimensions = {
   dpr: getDevicePixelRatio(),
 }
 
-const HeaderFlex = styled(Flex).attrs({alignItems: 'center'})`
-  min-height: ${rem(PREVIEW_SIZES.block.media.height)};
-`
+const styles = stylex.create({
+  // `PREVIEW_SIZES.block.media.height` (33px) in rem: StyleX needs a value it can read at build time
+  header: {
+    minHeight: '2.0625rem',
+  },
+  body: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  statusBox: {
+    paddingBlock: primitives['--sanity-space-3'],
+    paddingInline: primitives['--sanity-space-2'],
+  },
+  muted: {
+    color: 'var(--card-muted-fg-color)',
+  },
+})
 
 /**
  * @hidden
@@ -41,68 +58,62 @@ export function BlockPreview(props: Omit<PreviewProps<'block'>, 'renderDefault'>
 
   return (
     <VStack data-testid="block-preview" gap={1}>
-      <HeaderFlex data-testid="block-preview__header">
+      <HStack align="center" data-testid="block-preview__header" xstyle={styles.header}>
         {media && <Media dimensions={mediaDimensions} layout="block" media={media as any} />}
 
-        <Flex
-          flexBasis="0%"
-          flexGrow={1}
-          paddingLeft={media ? 2 : 1}
-          flexDirection="column"
-          gap={3}
-        >
-          <Flex flexDirection="column" gap={2}>
+        <VStack gap={3} paddingInlineStart={media ? 2 : 1} xstyle={styles.body}>
+          <VStack gap={2}>
             <Text
-              size={1}
-              truncate={1}
-              weight="medium"
               as="div"
-              trim={true}
-              style={{color: 'var(--card-fg-color)'}}
+              color="inherit"
+              hasCapsize
+              hasTruncateTooltip={false}
+              maxLines={1}
+              type="label"
             >
               {title ? renderPreviewNode(title, 'block') : 'Untitled'}
             </Text>
 
             {subtitle && (
               <Text
-                muted
-                size={1}
-                truncate={1}
                 as="div"
-                trim={true}
-                style={{color: 'var(--card-muted-fg-color)'}}
+                color="inherit"
+                hasCapsize
+                hasTruncateTooltip={false}
+                maxLines={1}
+                type="supporting"
+                xstyle={styles.muted}
               >
                 {renderPreviewNode(subtitle, 'block')}
               </Text>
             )}
-          </Flex>
+          </VStack>
 
           {description && (
             <Text
-              muted
-              size={1}
-              truncate={1}
               as="div"
-              trim={true}
-              style={{color: 'var(--card-muted-fg-color)'}}
+              color="inherit"
+              hasCapsize
+              hasTruncateTooltip={false}
+              maxLines={1}
+              type="supporting"
+              xstyle={styles.muted}
             >
               {renderPreviewNode(description, 'block')}
             </Text>
           )}
 
           {isUploading && <LinearProgress value={progress} />}
-        </Flex>
+        </VStack>
 
-        <Flex gap={1} paddingLeft={1}>
+        <HStack gap={1} paddingInlineStart={1}>
           {status && (
-            <Box paddingX={2} paddingY={3}>
-              {renderPreviewNode(status, 'block')}
-            </Box>
+            <div {...stylex.props(styles.statusBox)}>{renderPreviewNode(status, 'block')}</div>
           )}
 
           {actions as any}
-        </Flex>
-      </HeaderFlex>
+        </HStack>
+      </HStack>
 
       {children && <div data-testid="block-preview__children">{children}</div>}
     </VStack>

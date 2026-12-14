@@ -1,9 +1,11 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {AccessDeniedIcon} from '@sanity/icons/AccessDenied'
 import {type CurrentUser} from '@sanity/types'
-import {Inline} from '@sanity/ui'
 import startCase from 'lodash-es/startCase.js'
 import {Fragment, useMemo} from 'react'
-import {Text, Box, Icon} from 'ui5'
 
 import {useListFormat} from '../hooks/useListFormat'
 import {useTranslation} from '../i18n/hooks/useTranslation'
@@ -65,24 +67,22 @@ export function InsufficientPermissionsMessage({
   )
 
   return (
-    <Box>
-      <Inline gap={2}>
-        <Icon size={0} icon={AccessDeniedIcon} style={{margin: '-0.3125rem'}} />
-        <Text size={1} weight="medium" as="div" trim={true}>
+    <VStack gap={5}>
+      <HStack align="center" gap={2}>
+        <Icon icon={AccessDeniedIcon} size="sm" />
+        <Text as="div" color="inherit" hasCapsize type="label">
           {t('insufficient-permissions-message.title')}
         </Text>
-      </Inline>
-      <Inline marginTop={4}>
-        <Text size={1} as="div" trim={true}>
-          <Translate
-            i18nKey="insufficient-permissions-message.not-authorized-explanation"
-            t={t}
-            context={context}
-          />
-        </Text>
-      </Inline>
-      <Inline marginTop={4} marginBottom={1}>
-        <Text size={1} as="div" trim={true}>
+      </HStack>
+      <Text as="div" hasCapsize type="supporting" color="inherit">
+        <Translate
+          i18nKey="insufficient-permissions-message.not-authorized-explanation"
+          t={t}
+          context={context}
+        />
+      </Text>
+      <VStack paddingBlockEnd={1}>
+        <Text as="div" hasCapsize type="supporting" color="inherit">
           <Translate
             i18nKey="insufficient-permissions-message.roles"
             t={t}
@@ -90,7 +90,7 @@ export function InsufficientPermissionsMessage({
             componentProps={{parts: roleParts}}
           />
         </Text>
-      </Inline>
-    </Box>
+      </VStack>
+    </VStack>
   )
 }
