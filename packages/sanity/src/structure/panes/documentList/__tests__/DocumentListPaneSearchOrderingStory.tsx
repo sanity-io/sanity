@@ -1,8 +1,7 @@
-import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {Card, Text, VStack} from '../../../../kit'
 import {
   DocumentListPaneSearchOrdering,
   RELEVANCE_ORDERING_ID,

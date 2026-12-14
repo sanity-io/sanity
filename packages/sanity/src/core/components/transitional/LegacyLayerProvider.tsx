@@ -1,6 +1,6 @@
-import {LayerProvider} from '@sanity/ui'
 import {type ReactNode} from 'react'
 
+import {LayerProvider} from '../../../kit'
 import {type ZIndexContextValue} from '../zOffsets/types'
 import {useZIndex} from '../zOffsets/useZIndex'
 

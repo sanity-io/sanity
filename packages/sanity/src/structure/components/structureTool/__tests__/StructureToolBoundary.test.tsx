@@ -6,6 +6,7 @@ import {RouterProvider, type RouterState} from 'sanity/router'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
+import {withKitToasts} from '../../../__tests__/withKitToasts'
 import {structureUsEnglishLocaleBundle} from '../../../i18n'
 import {router} from '../../../router'
 import {type StructureResolver, type StructureToolOptions} from '../../../types'
@@ -33,10 +34,12 @@ describe('StructureToolBoundary', {timeout: 20_000}, () => {
       component: () => null,
       options: {structure},
     }
-    TestProvider = await createTestProvider({
-      config: defineConfig({projectId: 'test', dataset: 'test'}),
-      resources: [structureUsEnglishLocaleBundle],
-    })
+    TestProvider = withKitToasts(
+      await createTestProvider({
+        config: defineConfig({projectId: 'test', dataset: 'test'}),
+        resources: [structureUsEnglishLocaleBundle],
+      }),
+    )
   })
 
   const onNavigate = vi.fn<(navigation: {path: string; replace?: boolean}) => void>()

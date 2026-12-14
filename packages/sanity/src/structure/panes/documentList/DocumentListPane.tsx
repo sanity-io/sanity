@@ -1,12 +1,10 @@
 import {SearchIcon} from '@sanity/icons/Search'
 import {SpinnerIcon} from '@sanity/icons/Spinner'
-import {TextInput} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useActorRef, useSelector} from '@xstate/react'
-import {Activity, memo, useCallback, useEffect, useMemo, useState} from 'react'
+import {Activity, type ComponentProps, memo, useCallback, useEffect, useMemo, useState} from 'react'
 import {type GeneralPreviewLayoutKey, useClient, usePerspective} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {keyframes, styled} from 'styled-components'
-import {Box, VStack} from 'ui5'
 
 import {useReconnectingToast} from '../../../core/hooks/useReconnectingToast'
 import {useSchema} from '../../../core/hooks/useSchema'
@@ -17,6 +15,7 @@ import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../core/studioClient'
 import {EMPTY_ARRAY} from '../../../core/util/empty'
 import {useShallowUnique} from '../../../core/util/useShallowUnique'
 import {useUnique} from '../../../core/util/useUnique'
+import {Box, sx, TextInput, VStack} from '../../../kit'
 import {usePane} from '../../components/pane/usePane'
 import {structureLocaleNamespace} from '../../i18n'
 import {type BaseStructureToolPaneProps} from '../types'
@@ -41,47 +40,60 @@ export type DocumentListPaneProps = BaseStructureToolPaneProps<'documentList'> &
   layout?: GeneralPreviewLayoutKey
 }
 
-const rotate = keyframes`
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-`
+const rotate = stylex.keyframes({
+  from: {transform: 'rotate(0deg)'},
+  to: {transform: 'rotate(360deg)'},
+})
 
-const fadeIn = keyframes`
-  0% {
-    opacity: 0;
-  }
-  50% {
-    opacity: 0.1;
-  }
-  100% {
-    opacity: 0.4;
-  }
-`
+const fadeIn = stylex.keyframes({
+  '0%': {opacity: 0},
+  '50%': {opacity: 0.1},
+  '100%': {opacity: 0.4},
+})
 
-const SizedSpinnerIcon = styled(SpinnerIcon)`
-  height: round(1em, 2px);
-  width: round(1em, 2px);
-`
+const styles = stylex.create({
+  spinner: {
+    height: 'round(1em, 2px)',
+    width: 'round(1em, 2px)',
+  },
+  animated: {
+    animationName: rotate,
+    animationDuration: '500ms',
+    animationTimingFunction: 'linear',
+    animationIterationCount: 'infinite',
+  },
+  subtle: {
+    animationName: rotate,
+    animationDuration: '1500ms',
+    animationTimingFunction: 'linear',
+    animationIterationCount: 'infinite',
+    opacity: 0.4,
+  },
+  delayedSubtle: {
+    animationName: `${rotate}, ${fadeIn}`,
+    animationDuration: '1500ms, 1000ms',
+    animationTimingFunction: 'linear, linear',
+    animationIterationCount: 'infinite, 1',
+    opacity: 0.4,
+  },
+})
 
-const AnimatedSpinnerIcon = styled(SizedSpinnerIcon)`
-  animation: ${rotate} 500ms linear infinite;
-`
+type SpinnerIconProps = ComponentProps<typeof SpinnerIcon>
 
-const SubtleSpinnerIcon = styled(SizedSpinnerIcon)`
-  animation: ${rotate} 1500ms linear infinite;
-  opacity: 0.4;
-`
+function AnimatedSpinnerIcon(props: SpinnerIconProps) {
+  const {className, style, ...rest} = props
+  return <SpinnerIcon {...rest} {...sx([styles.spinner, styles.animated], className, style)} />
+}
 
-const DelayedSubtleSpinnerIcon = styled(SizedSpinnerIcon)`
-  animation:
-    ${rotate} 1500ms linear infinite,
-    ${fadeIn} 1000ms linear;
-  opacity: 0.4;
-`
+function SubtleSpinnerIcon(props: SpinnerIconProps) {
+  const {className, style, ...rest} = props
+  return <SpinnerIcon {...rest} {...sx([styles.spinner, styles.subtle], className, style)} />
+}
+
+function DelayedSubtleSpinnerIcon(props: SpinnerIconProps) {
+  const {className, style, ...rest} = props
+  return <SpinnerIcon {...rest} {...sx([styles.spinner, styles.delayedSubtle], className, style)} />
+}
 
 /**
  * @internal
@@ -280,7 +292,11 @@ export const DocumentListPane = memo(function DocumentListPane(props: DocumentLi
             aria-label={t('panes.document-list-pane.search-input.aria-label')}
             autoComplete="off"
             border={false}
-            clearButton={Boolean(searchQuery)}
+            clearButton={
+              searchQuery
+                ? {'aria-label': t('panes.document-list-pane.search-input.clear-button.aria-label')}
+                : false
+            }
             fontSize={[2, 2, 1]}
             icon={textInputIcon}
             iconRight={

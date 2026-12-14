@@ -18,6 +18,7 @@ import {type TargetDocumentState} from '../../../core/hooks/useTargetDocumentSta
 import {useValidationStatus} from '../../../core/hooks/useValidationStatus'
 import {type VersionInfoDocumentStub} from '../../../core/releases/store/types'
 import {useDocumentPairPermissions} from '../../../core/store/grants/documentPairPermissions'
+import {withKitToasts} from '../../__tests__/withKitToasts'
 import {structureUsEnglishLocaleBundle} from '../../i18n'
 import {useDocumentPane} from '../../panes/document/useDocumentPane'
 import {usePublishAction} from '../PublishAction'
@@ -207,7 +208,7 @@ let wrapper: React.ComponentType<{children: React.ReactNode}>
 let operations: {publish: {disabled: false; execute: Mock}}
 
 beforeAll(async () => {
-  wrapper = await createTestProvider({resources: [structureUsEnglishLocaleBundle]})
+  wrapper = withKitToasts(await createTestProvider({resources: [structureUsEnglishLocaleBundle]}))
 })
 
 function documentPublishedEvents() {

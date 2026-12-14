@@ -1,6 +1,6 @@
 import startCase from 'lodash-es/startCase.js'
-import {Text, Flex, Box, VStack} from 'ui5'
 
+import {Text, Flex, Box, VStack} from '../../../kit'
 import {IncomingReferencesList} from './IncomingReferencesList'
 import {type IncomingReferencesOptions} from './types'
 

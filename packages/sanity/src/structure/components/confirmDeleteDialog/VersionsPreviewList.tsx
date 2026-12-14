@@ -1,10 +1,9 @@
-import {type BadgeTone, Card} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
+import {type StyleXStyles} from '@stylexjs/stylex'
 import {type ReactNode, useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {type SchemaType, type TargetPerspective} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, VStack, type TextProps} from 'ui5'
 
 import {getReleasePerspective} from '../../../core/components/documentStatus/getReleasePerspective'
 import {useDocumentVersionTitle} from '../../../core/hooks/useDocumentVersionTitle'
@@ -30,6 +29,7 @@ import {getDocumentVariantType} from '../../../core/util/getDocumentVariantType'
 import {getDocumentVersionVariantId} from '../../../core/util/getDocumentVersionVariant'
 import {getVariantId} from '../../../core/variants/tool/util'
 import {type VariantId} from '../../../core/variants/types'
+import {type BadgeTone, Card, Text, Flex, VStack, type TextProps} from '../../../kit'
 
 const styles = stylex.create({
   ellipsisText: {
@@ -64,20 +64,18 @@ function VersionBadge({
   )
 }
 
-const ELLIPSIS_TEXT_CLASS_NAME = stylex.props(styles.ellipsisText).className
-
 function VersionBadgeText({
   tone,
-  className = ELLIPSIS_TEXT_CLASS_NAME,
+  xstyle = styles.ellipsisText,
   children,
 }: {
   tone: BadgeTone
-  className?: string
+  xstyle?: StyleXStyles
   children: ReactNode
 }) {
   return (
     <Text
-      className={className}
+      xstyle={xstyle}
       size={1}
       weight="medium"
       truncate={1}
@@ -236,10 +234,7 @@ const VariantVersionItemPreview = ({
       layout={'default'}
       status={
         <VersionBadge avatar={perspective} tone={tone}>
-          <VersionBadgeText
-            tone={tone}
-            className={stylex.props(styles.variantEllipsisText).className}
-          >
+          <VersionBadgeText tone={tone} xstyle={styles.variantEllipsisText}>
             {title}
           </VersionBadgeText>
         </VersionBadge>

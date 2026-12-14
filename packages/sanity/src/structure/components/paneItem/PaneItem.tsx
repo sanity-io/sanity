@@ -8,7 +8,6 @@ import {
   type SchemaType,
   type SortOrdering,
 } from '@sanity/types'
-import {Badge, type CardProps} from '@sanity/ui'
 import {
   type ComponentType,
   type MouseEvent,
@@ -20,7 +19,6 @@ import {
   useState,
 } from 'react'
 import {type GeneralPreviewLayoutKey, useNumberFormat} from 'sanity'
-import {Text, Box, Flex, Icon} from 'ui5'
 
 import {DocumentVersionsStatusIndicator} from '../../../core/components/documentStatusIndicator/DocumentVersionsStatusIndicator'
 import {PreviewCard} from '../../../core/components/previewCard/PreviewCard'
@@ -32,6 +30,7 @@ import {useDocumentVersions} from '../../../core/releases/hooks/useDocumentVersi
 import {useDocumentPreviewStore} from '../../../core/store/datastores'
 import {useDocumentPresence} from '../../../core/store/presence/useDocumentPresence'
 import {getPublishedId} from '../../../core/util/draftUtils'
+import {Badge, Box, Flex, Icon} from '../../../kit'
 import {DOCUMENT_GROUP_INSPECTOR_NAME} from '../../panes/document/constants'
 import {MissingSchemaType} from '../MissingSchemaType'
 import {usePaneRouter} from '../paneRouter/usePaneRouter'
@@ -49,9 +48,9 @@ interface PaneItemProps {
   title?: string
   value?: PreviewValue | SanityDocument
   schemaType?: SchemaType
-  margin?: CardProps['margin']
-  marginBottom?: CardProps['marginBottom']
-  marginTop?: CardProps['marginTop']
+  margin?: number | number[]
+  marginBottom?: number | number[]
+  marginTop?: number | number[]
 }
 
 /**

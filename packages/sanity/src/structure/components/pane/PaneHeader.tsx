@@ -1,9 +1,18 @@
-import {Card, LayerProvider, useElementSize} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, type RefAttributes, useCallback, useMemo} from 'react'
-import {Flex, Box} from 'ui5'
 
 import {LegacyLayerProvider} from '../../../core/components/transitional/LegacyLayerProvider'
-import {Layout, Root, TitleCard, TitleText, TitleTextSkeleton} from './PaneHeader.styles'
+import {
+  Box,
+  Card,
+  Flex,
+  Layer,
+  LayerProvider,
+  Text,
+  TextSkeleton,
+  useElementSize,
+} from '../../../kit'
+import {paneHeaderStyles} from './PaneHeader.styles'
 import {usePane} from './usePane'
 
 /**
@@ -65,20 +74,21 @@ export function PaneHeader(props: PaneHeaderProps & RefAttributes<HTMLDivElement
 
   return (
     <LayerProvider zOffset={100}>
-      <Root
-        $border={border}
+      <Layer
         data-collapsed={collapsed ? '' : undefined}
         data-testid="pane-header"
         ref={ref}
+        xstyle={paneHeaderStyles.root}
       >
         <LegacyLayerProvider zOffset="paneHeader">
           <Card data-collapsed={collapsed ? '' : undefined} tone="inherit">
-            <Layout
+            <Flex
               flexDirection="column"
               gap={3}
               onClick={handleLayoutClick}
               padding={3}
               style={layoutStyle}
+              xstyle={[paneHeaderStyles.layout, collapsed && paneHeaderStyles.layoutCollapsed]}
             >
               <Flex alignItems="center" gap={3}>
                 {backButton && (
@@ -87,34 +97,41 @@ export function PaneHeader(props: PaneHeaderProps & RefAttributes<HTMLDivElement
                   </Box>
                 )}
 
-                <TitleCard
+                <Card
                   __unstable_focusRing
                   flex={1}
                   onClick={handleTitleClick}
                   paddingLeft={backButton ? 1 : 2}
                   padding={2}
                   tabIndex={tabIndex}
+                  xstyle={paneHeaderStyles.titleCard}
                 >
                   {loading && (
                     <Box>
-                      <TitleTextSkeleton animated radius={1} size={1} />
+                      <TextSkeleton
+                        animated
+                        radius={1}
+                        size={1}
+                        xstyle={paneHeaderStyles.titleSkeleton}
+                      />
                     </Box>
                   )}
                   {!loading && (
                     <Flex alignItems="center" gap={1}>
-                      <TitleText
+                      <Text
+                        as="div"
                         size={1}
                         truncate={1}
                         weight="semibold"
-                        forwardedAs="div"
                         trim={true}
+                        xstyle={paneHeaderStyles.titleText}
                       >
                         {title}
-                      </TitleText>
+                      </Text>
                       {appendTitle}
                     </Flex>
                   )}
-                </TitleCard>
+                </Card>
 
                 {actions && (
                   <Box hidden={collapsed}>
@@ -132,12 +149,13 @@ export function PaneHeader(props: PaneHeaderProps & RefAttributes<HTMLDivElement
                   {subActions}
                 </Flex>
               )}
-            </Layout>
+            </Flex>
 
             {!collapsed && contentAfter}
           </Card>
         </LegacyLayerProvider>
-      </Root>
+        {border && !collapsed ? <div {...stylex.props(paneHeaderStyles.borderLine)} /> : null}
+      </Layer>
     </LayerProvider>
   )
 }

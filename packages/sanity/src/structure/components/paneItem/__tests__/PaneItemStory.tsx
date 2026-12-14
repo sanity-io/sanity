@@ -1,8 +1,6 @@
-import {Card, Stack} from '@sanity/ui'
-import {Text} from 'ui5'
-
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {LocaleProvider} from '../../../../core/i18n/components/LocaleProvider'
+import {Card, Stack, Text} from '../../../../kit'
 import {type PaneRouterContextValue} from '../../paneRouter/types'
 import {PaneRouterContext} from '../../paneRouter/usePaneRouter'
 import {PaneItem} from '../PaneItem'

@@ -1,8 +1,8 @@
-import {type CardProps, useElementSize} from '@sanity/ui'
 import {type HTMLProps, useEffect, useMemo, useState} from 'react'
 import {PaneLayoutContext} from 'sanity/_singletons'
 
-import {Root} from './PaneLayout.styles'
+import {Card, type CardProps, useElementSize} from '../../../kit'
+import {paneLayoutStyles} from './PaneLayout.styles'
 import {createPaneLayoutController, type PaneLayoutState} from './paneLayoutController'
 import {type PaneLayoutContextValue} from './types'
 
@@ -25,10 +25,10 @@ export interface PaneLayoutProps {
  */
 export function PaneLayout(
   props: PaneLayoutProps &
-    CardProps &
+    Omit<CardProps, 'minWidth'> &
     Omit<HTMLProps<HTMLDivElement>, 'as' | 'height' | 'ref' | 'wrap'>,
 ) {
-  const {children, minWidth, onCollapse, onExpand, ...restProps} = props
+  const {children, minWidth, onCollapse, onExpand, xstyle, ...restProps} = props
   const [controller] = useState(() => createPaneLayoutController())
   const [rootElement, setRootElement] = useState<HTMLDivElement | null>(null)
   const rootSize = useElementSize(rootElement)
@@ -73,7 +73,7 @@ export function PaneLayout(
 
   return (
     <PaneLayoutContext.Provider value={paneLayout}>
-      <Root
+      <Card
         data-ui="PaneLayout"
         {...restProps}
         data-collapsed={collapsed ? '' : undefined}
@@ -83,9 +83,17 @@ export function PaneLayout(
         // non-collapsed panes
         data-mounted={width ? '' : undefined}
         ref={setRootElement}
+        xstyle={[
+          paneLayoutStyles.root,
+          paneLayoutStyles.flex,
+          !collapsed && paneLayoutStyles.scrollable,
+          width ? paneLayoutStyles.mounted : null,
+          state.resizing ? paneLayoutStyles.resizing : null,
+          xstyle,
+        ]}
       >
         {children}
-      </Root>
+      </Card>
     </PaneLayoutContext.Provider>
   )
 }
