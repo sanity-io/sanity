@@ -153,4 +153,30 @@ describe('useStudioToast', () => {
 
     await waitFor(() => expect(inToasts('Pushed early')).toHaveLength(1))
   })
+
+  test('a toast pushed, removed and pushed again before the host has loaded shows once', async () => {
+    const {result} = renderHook(() => useStudioToast())
+    act(() => {
+      result.current.push({id: 'churn', title: 'Churning', duration: Infinity})
+      result.current.push({id: 'churn', duration: 0.01})
+      result.current.push({id: 'churn', title: 'Churning', duration: Infinity})
+    })
+
+    render(<StudioToastHost />)
+
+    await waitFor(() => expect(inToasts('Churning')).toHaveLength(1))
+  })
+
+  test('a toast pushed and removed before the host has loaded never shows', async () => {
+    const {result} = renderHook(() => useStudioToast())
+    act(() => {
+      result.current.push({id: 'gone', title: 'Gone before it showed', duration: Infinity})
+      result.current.push({id: 'gone', duration: 0.01})
+    })
+
+    render(<StudioToastHost />)
+    await new Promise((resolve) => setTimeout(resolve, 100))
+
+    expect(inToasts('Gone before it showed')).toHaveLength(0)
+  })
 })

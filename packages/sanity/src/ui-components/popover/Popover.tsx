@@ -7,6 +7,7 @@ import {
   type HTMLProps,
   type ReactNode,
   type RefAttributes,
+  useCallback,
   useEffectEvent,
   useLayoutEffect,
   useRef,
@@ -245,11 +246,17 @@ export function Popover(
 
   const {className: styleClassName, style: styleProps} = stylex.props(styles.content)
 
-  const handleBodyRef = (element: HTMLDivElement | null) => {
-    setBodyElement(element)
-    if (typeof ref === 'function') ref(element)
-    else if (ref) ref.current = element
-  }
+  // Keeps its identity while `ref` does, so a ref callback of the caller (a motion component's)
+  // is not detached and attached again on every render
+  const handleBodyRef = useCallback(
+    (element: HTMLDivElement | null) => {
+      setBodyElement(element)
+      if (typeof ref === 'function') return ref(element)
+      if (ref) ref.current = element
+      return undefined
+    },
+    [ref],
+  )
 
   const body = (
     <div

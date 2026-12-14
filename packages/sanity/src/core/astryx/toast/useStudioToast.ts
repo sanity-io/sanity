@@ -27,11 +27,11 @@ const STUDIO_TOAST: StudioToast = {
     const id = params.id || createToastId()
 
     if (params.duration === DISMISS_DURATION) {
-      withToastHost(() => dismissers.get(id)?.())
+      withToastHost(id, () => dismissers.get(id)?.())
       return id
     }
 
-    withToastHost((showToast) => {
+    withToastHost(id, (showToast) => {
       const dismiss = showToast(
         toToastOptions(params, id, () => {
           if (dismissers.get(id) === dismiss) dismissers.delete(id)
