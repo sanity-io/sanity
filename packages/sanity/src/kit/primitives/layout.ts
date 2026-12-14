@@ -128,7 +128,7 @@ const asString = (value: CssValue): string => String(value)
 const asSpace = (value: CssValue): string =>
   typeof value === 'number' ? spaceVar(value) : String(value)
 const asHeight = (value: CssValue): string =>
-  value === 'stretch' ? '100%' : value === 'fill' ? 'stretch' : String(value)
+  value === 'fill' ? '100%' : value === 'stretch' ? 'stretch' : String(value)
 const asRadius = (value: CssValue): string => radiusVar(value === 'full' ? 'full' : Number(value))
 const asElevation = (value: CssValue): string => elevationVar(Number(value))
 const asBoxSizing = (value: CssValue): string =>

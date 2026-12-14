@@ -162,9 +162,9 @@ channel({
   css: 'height',
   keys: ['100%', 'auto', 'fit-content', 'stretch', 'fill'],
   value: (k) =>
-    k === 'stretch'
+    k === 'fill'
       ? q('100%')
-      : k === 'fill'
+      : k === 'stretch'
         ? "stylex.firstThatWorks('stretch', '-webkit-fill-available', '100%')"
         : q(k),
 })
