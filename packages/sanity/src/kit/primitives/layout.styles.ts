@@ -1145,12 +1145,16 @@ const shadowDyn = stylex.create({
 })
 
 const borderStatic = stylex.create({
-  ktrue: {'--kit-bs-border': 'inset 0 0 0 1px var(--card-border-color)'},
-  kfalse: {'--kit-bs-border': '0 0 #0000'},
+  ktrue: {
+    borderWidth: primitives['--sanity-size-border-width'],
+    borderStyle: 'solid',
+    borderColor: 'var(--card-border-color)',
+  },
+  kfalse: {borderWidth: 0},
 })
 const borderDyn = stylex.create({
   r: (v0: string, v1: string, v2: string, v3: string, v4: string, v5: string, v6: string) => ({
-    '--kit-bs-border': {
+    borderWidth: {
       default: v0,
       [media.media0]: v1,
       [media.media1]: v2,
@@ -1159,16 +1163,22 @@ const borderDyn = stylex.create({
       [media.media4]: v5,
       [media.media5]: v6,
     },
+    borderStyle: 'solid',
+    borderColor: 'var(--card-border-color)',
   }),
 })
 
 const borderTopStatic = stylex.create({
-  ktrue: {'--kit-bs-top': 'inset 0 1px 0 0 var(--card-border-color)'},
-  kfalse: {'--kit-bs-top': '0 0 #0000'},
+  ktrue: {
+    borderTopWidth: primitives['--sanity-size-border-width'],
+    borderTopStyle: 'solid',
+    borderTopColor: 'var(--card-border-color)',
+  },
+  kfalse: {borderTopWidth: 0},
 })
 const borderTopDyn = stylex.create({
   r: (v0: string, v1: string, v2: string, v3: string, v4: string, v5: string, v6: string) => ({
-    '--kit-bs-top': {
+    borderTopWidth: {
       default: v0,
       [media.media0]: v1,
       [media.media1]: v2,
@@ -1177,16 +1187,22 @@ const borderTopDyn = stylex.create({
       [media.media4]: v5,
       [media.media5]: v6,
     },
+    borderTopStyle: 'solid',
+    borderTopColor: 'var(--card-border-color)',
   }),
 })
 
 const borderRightStatic = stylex.create({
-  ktrue: {'--kit-bs-right': 'inset -1px 0 0 0 var(--card-border-color)'},
-  kfalse: {'--kit-bs-right': '0 0 #0000'},
+  ktrue: {
+    borderRightWidth: primitives['--sanity-size-border-width'],
+    borderRightStyle: 'solid',
+    borderRightColor: 'var(--card-border-color)',
+  },
+  kfalse: {borderRightWidth: 0},
 })
 const borderRightDyn = stylex.create({
   r: (v0: string, v1: string, v2: string, v3: string, v4: string, v5: string, v6: string) => ({
-    '--kit-bs-right': {
+    borderRightWidth: {
       default: v0,
       [media.media0]: v1,
       [media.media1]: v2,
@@ -1195,16 +1211,22 @@ const borderRightDyn = stylex.create({
       [media.media4]: v5,
       [media.media5]: v6,
     },
+    borderRightStyle: 'solid',
+    borderRightColor: 'var(--card-border-color)',
   }),
 })
 
 const borderBottomStatic = stylex.create({
-  ktrue: {'--kit-bs-bottom': 'inset 0 -1px 0 0 var(--card-border-color)'},
-  kfalse: {'--kit-bs-bottom': '0 0 #0000'},
+  ktrue: {
+    borderBottomWidth: primitives['--sanity-size-border-width'],
+    borderBottomStyle: 'solid',
+    borderBottomColor: 'var(--card-border-color)',
+  },
+  kfalse: {borderBottomWidth: 0},
 })
 const borderBottomDyn = stylex.create({
   r: (v0: string, v1: string, v2: string, v3: string, v4: string, v5: string, v6: string) => ({
-    '--kit-bs-bottom': {
+    borderBottomWidth: {
       default: v0,
       [media.media0]: v1,
       [media.media1]: v2,
@@ -1213,16 +1235,22 @@ const borderBottomDyn = stylex.create({
       [media.media4]: v5,
       [media.media5]: v6,
     },
+    borderBottomStyle: 'solid',
+    borderBottomColor: 'var(--card-border-color)',
   }),
 })
 
 const borderLeftStatic = stylex.create({
-  ktrue: {'--kit-bs-left': 'inset 1px 0 0 0 var(--card-border-color)'},
-  kfalse: {'--kit-bs-left': '0 0 #0000'},
+  ktrue: {
+    borderLeftWidth: primitives['--sanity-size-border-width'],
+    borderLeftStyle: 'solid',
+    borderLeftColor: 'var(--card-border-color)',
+  },
+  kfalse: {borderLeftWidth: 0},
 })
 const borderLeftDyn = stylex.create({
   r: (v0: string, v1: string, v2: string, v3: string, v4: string, v5: string, v6: string) => ({
-    '--kit-bs-left': {
+    borderLeftWidth: {
       default: v0,
       [media.media0]: v1,
       [media.media1]: v2,
@@ -1231,6 +1259,8 @@ const borderLeftDyn = stylex.create({
       [media.media4]: v5,
       [media.media5]: v6,
     },
+    borderLeftStyle: 'solid',
+    borderLeftColor: 'var(--card-border-color)',
   }),
 })
 
@@ -1438,6 +1468,34 @@ const zIndexDyn = stylex.create({
 const fontSizeDyn = stylex.create({
   r: (v0: string, v1: string, v2: string, v3: string, v4: string, v5: string, v6: string) => ({
     fontSize: {
+      default: v0,
+      [media.media0]: v1,
+      [media.media1]: v2,
+      [media.media2]: v3,
+      [media.media3]: v4,
+      [media.media4]: v5,
+      [media.media5]: v6,
+    },
+  }),
+})
+
+const fieldIconSizeDyn = stylex.create({
+  r: (v0: string, v1: string, v2: string, v3: string, v4: string, v5: string, v6: string) => ({
+    '--field-icon-size': {
+      default: v0,
+      [media.media0]: v1,
+      [media.media1]: v2,
+      [media.media2]: v3,
+      [media.media3]: v4,
+      [media.media4]: v5,
+      [media.media5]: v6,
+    },
+  }),
+})
+
+const fieldIconTrimDyn = stylex.create({
+  r: (v0: string, v1: string, v2: string, v3: string, v4: string, v5: string, v6: string) => ({
+    '--field-icon-trim': {
       default: v0,
       [media.media0]: v1,
       [media.media1]: v2,
@@ -2179,6 +2237,8 @@ export const channels = {
   gridRowEnd: {styles: {}, dyn: gridRowEndDyn.r},
   zIndex: {styles: {}, dyn: zIndexDyn.r},
   fontSize: {styles: {}, dyn: fontSizeDyn.r},
+  fieldIconSize: {styles: {}, dyn: fieldIconSizeDyn.r},
+  fieldIconTrim: {styles: {}, dyn: fieldIconTrimDyn.r},
   lineHeight: {styles: {}, dyn: lineHeightDyn.r},
   ascender: {styles: {}, dyn: ascenderDyn.r},
   descender: {styles: {}, dyn: descenderDyn.r},

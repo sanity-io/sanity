@@ -12,10 +12,10 @@ import {renderIcon, stateStyles} from '../interactive/helpers'
 import {fontSizeStyles, gapStyles, radiusStyles, type Radius} from '../interactive/responsive'
 import {shared} from '../interactive/styles'
 import {
-  bleedDisabledStyle,
-  bleedHighlightedStyle,
-  bleedItemStyle,
-  bleedSelectedStyle,
+  selectableDisabledStyle,
+  selectableItemStyle,
+  selectablePressedStyle,
+  selectableSelectedStyle,
   type SelectableTone,
 } from '../interactive/tone'
 import {Hotkeys} from '../primitives/Kbd'
@@ -107,14 +107,22 @@ export function MenuItem<E extends ElementType = 'button'>(props: MenuItemProps<
   const tone = toneProp === 'neutral' ? 'default' : toneProp
   const items = use(KitMenuItemsContext)
 
+  // As in v4, a row is pressed when it is a link or other element that is `pressed`, or a button
+  // that says so with `aria-pressed`
+  const isPressed = Boolean(
+    (pressed && As && As !== 'button') ||
+    (rest as {'aria-pressed'?: unknown})['aria-pressed'] === true,
+  )
+
   const itemStyles = stateStyles<{highlighted: boolean; disabled: boolean}>(
     (state) => [
       menuStyles.item,
       shared.text,
-      bleedItemStyle(tone),
-      (selected || pressed) && bleedSelectedStyle(tone),
-      state.highlighted && !state.disabled && bleedHighlightedStyle(tone),
-      state.disabled && [menuStyles.itemDisabled, bleedDisabledStyle(tone)],
+      menuStyles.itemSurface,
+      selectableItemStyle(tone),
+      isPressed && selectablePressedStyle(tone),
+      (selected || state.highlighted) && !state.disabled && selectableSelectedStyle(tone),
+      state.disabled && [menuStyles.itemDisabled, selectableDisabledStyle(tone)],
       layoutStyles({
         padding,
         paddingBottom,

@@ -183,20 +183,26 @@ channel({
   keys: range(0, 5),
   value: (k) => (k === 0 ? q('0 0 #0000') : `semantic['--sanity-elevation-${k}']`),
 })
-const BORDER_LAYERS = {
-  '': ['border', 'inset 0 0 0 1px'],
-  'Top': ['top', 'inset 0 1px 0 0'],
-  'Right': ['right', 'inset -1px 0 0 0'],
-  'Bottom': ['bottom', 'inset 0 -1px 0 0'],
-  'Left': ['left', 'inset 1px 0 0 0'],
-}
-for (const [side, [layer, shadow]] of Object.entries(BORDER_LAYERS)) {
+const BORDER_SIDES = ['', 'Top', 'Right', 'Bottom', 'Left']
+for (const side of BORDER_SIDES) {
+  // As in v4, a border is a real one: it takes room from the content, and children cannot cover
+  // it as they do an inset ring. StyleX drops the `border` shorthand, so it is its longhands.
   channel({
     name: `border${side}`,
-    css: `--kit-bs-${layer}`,
-    customProperty: true,
+    css: `border${side}Width`,
     keys: ['true', 'false'],
-    value: (k) => (k === 'true' ? q(`${shadow} var(--card-border-color)`) : q('0 0 #0000')),
+    value: (k) => (k === 'true' ? "primitives['--sanity-size-border-width']" : '0'),
+    extra: (k) =>
+      k === 'true'
+        ? {
+            [`border${side}Style`]: q('solid'),
+            [`border${side}Color`]: q('var(--card-border-color)'),
+          }
+        : {},
+    dynExtra: {
+      [`border${side}Style`]: q('solid'),
+      [`border${side}Color`]: q('var(--card-border-color)'),
+    },
   })
 }
 channel({
@@ -236,6 +242,20 @@ for (const name of [
   channel({name, css: name, keys: [], value: literal()})
 }
 channel({name: 'fontSize', css: 'fontSize', keys: [], value: literal()})
+channel({
+  name: 'fieldIconSize',
+  css: '--field-icon-size',
+  customProperty: true,
+  keys: [],
+  value: literal(),
+})
+channel({
+  name: 'fieldIconTrim',
+  css: '--field-icon-trim',
+  customProperty: true,
+  keys: [],
+  value: literal(),
+})
 channel({name: 'lineHeight', css: 'lineHeight', keys: [], value: literal()})
 channel({name: 'ascender', css: 'marginTop', pseudo: '::before', keys: [], value: literal()})
 channel({name: 'descender', css: 'marginBottom', pseudo: '::after', keys: [], value: literal()})
@@ -246,15 +266,14 @@ const argNames = Array.from({length: BREAKPOINTS}, (_, i) => `v${i}`)
 function declaration(c) {
   const {name, css, pseudo} = c
   const conditional = `{default: v0, ${mediaKeys.map((m, i) => `[media.${m}]: v${i + 1}`).join(', ')}}`
-  const dynBody = pseudo
-    ? `{${q(pseudo)}: {${q(css)}: ${conditional}}}`
-    : `{${q(css)}: ${conditional}}`
+  const object = (entries) => `{${entries.map(([k, v]) => `${q(k)}: ${v}`).join(', ')}}`
+  const dynEntries = [[css, conditional], ...Object.entries(c.dynExtra ?? {})]
+  const dynBody = pseudo ? `{${q(pseudo)}: ${object(dynEntries)}}` : object(dynEntries)
   const lines = []
   if (c.keys.length > 0) {
     const entries = c.keys.map((k) => {
-      const body = pseudo
-        ? `{${q(pseudo)}: {${q(css)}: ${c.value(k)}}}`
-        : `{${q(css)}: ${c.value(k)}}`
+      const inner = object([[css, c.value(k)], ...Object.entries(c.extra?.(k) ?? {})])
+      const body = pseudo ? `{${q(pseudo)}: ${inner}}` : inner
       return `  ${sn(k)}: ${body},`
     })
     lines.push(`const ${name}Static = stylex.create({\n${entries.join('\n')}\n})`)
@@ -646,11 +665,15 @@ tonesParts.push(`export const textIcon = stylex.create({
 ${range(0, 4)
   .map((s) => {
     const margin = `\`calc((\${${prim(`font-text-${s}-line-height`)}} - \${${prim(`font-text-${s}-icon-size`)}}) / 2)\``
+    // v4 trims an icon in `Text` on every side, so the icon box is narrower than the icon
+    const trim = `\`calc(\${${prim(`font-text-${s}-ascender`)}} * -1 - 1px)\``
     return block(`s${s}`, [
       ['width', prim(`font-text-${s}-icon-size`)],
       ['height', prim(`font-text-${s}-icon-size`)],
       ['marginTop', margin],
       ['marginBottom', margin],
+      ['marginLeft', trim],
+      ['marginRight', trim],
     ])
   })
   .join('\n')}

@@ -4,6 +4,10 @@ import {
   bleedItem,
   bleedMuted,
   bleedSelected,
+  cardDisabled,
+  cardInteractive,
+  cardPressed,
+  cardSelected,
   surfaceTone,
 } from '../primitives/tones.styles'
 import {type CardTone} from '../primitives/types'
@@ -50,4 +54,27 @@ export function bleedHighlightedStyle(tone: SelectableTone = 'default') {
 /** The colours of a disabled list item, in its tone. */
 export function bleedDisabledStyle(tone: SelectableTone = 'default') {
   return bleedDisabled[tone]
+}
+
+/**
+ * The `--card-*` colours of a list item at rest, hovered and pressed, in its tone: the tone's
+ * selectable colours, which is what v4's menu item is.
+ */
+export function selectableItemStyle(tone: SelectableTone = 'default') {
+  return cardInteractive[tone]
+}
+
+/** The `--card-*` colours of a list item the keyboard or pointer is on, or that is selected. */
+export function selectableSelectedStyle(tone: SelectableTone = 'default') {
+  return cardSelected[tone]
+}
+
+/** The `--card-*` colours of a list item that is pressed, in its tone. */
+export function selectablePressedStyle(tone: SelectableTone = 'default') {
+  return cardPressed[tone]
+}
+
+/** The `--card-*` colours of a disabled list item, in its tone. */
+export function selectableDisabledStyle(tone: SelectableTone = 'default') {
+  return cardDisabled[tone]
 }

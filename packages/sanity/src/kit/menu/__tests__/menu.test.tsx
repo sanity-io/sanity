@@ -8,6 +8,8 @@ import {popupWidthStyles, radiusStyles} from '../../interactive/responsive'
 import {LayerProvider, PortalProvider, useLayer} from '../../overlays'
 import {classesOf} from '../../primitives/__tests__/testUtils'
 import {Button} from '../../primitives/Button'
+import {cardInteractive, cardPressed, cardSelected} from '../../primitives/tones.styles'
+import {menuStyles} from '../menuStyles'
 
 const darkScheme = stylex.create({dark: {colorScheme: 'dark'}})
 
@@ -161,6 +163,67 @@ describe('MenuItem', () => {
     const docs = screen.getByRole('menuitem', {hidden: true, name: 'Docs'})
     expect(docs.tagName).toBe('A')
     expect(docs).toHaveAttribute('href', '/docs')
+  })
+})
+
+describe('MenuItem colours', () => {
+  async function items(menu: React.JSX.Element) {
+    render(<MenuButton button={<button type="button">Actions</button>} id="actions" menu={menu} />)
+    await userEvent.click(screen.getByRole('button', {name: 'Actions'}))
+    return (name: string) =>
+      Array.from(screen.getByRole('menuitem', {hidden: true, name}).classList)
+  }
+
+  it('are the --card-* colours of the tone, so what is inside the row follows them', async () => {
+    const classesOfItem = await items(
+      <Menu>
+        <MenuItem text="Plain" />
+        <MenuItem text="Danger" tone="critical" />
+      </Menu>,
+    )
+    for (const [name, tone] of [
+      ['Plain', 'default'],
+      ['Danger', 'critical'],
+    ] as const) {
+      expect(classesOfItem(name)).toEqual(
+        expect.arrayContaining([
+          ...classesOf(menuStyles.itemSurface),
+          ...classesOf(cardInteractive[tone]),
+        ]),
+      )
+    }
+  })
+
+  it('a selected row has the selected fill of its tone, as the row the keyboard is on has in v4', async () => {
+    const classesOfItem = await items(
+      <Menu>
+        <MenuItem text="Chosen" selected />
+        <MenuItem text="Other" />
+        <MenuItem text="Chosen primary" selected tone="primary" />
+      </Menu>,
+    )
+    expect(classesOfItem('Chosen')).toEqual(expect.arrayContaining(classesOf(cardSelected.default)))
+    expect(classesOfItem('Chosen primary')).toEqual(
+      expect.arrayContaining(classesOf(cardSelected.primary)),
+    )
+    expect(classesOfItem('Other')).not.toEqual(
+      expect.arrayContaining(classesOf(cardSelected.default)),
+    )
+  })
+
+  it('a pressed link has the pressed fill, and a pressed button has none, as in v4', async () => {
+    const classesOfItem = await items(
+      <Menu>
+        <MenuItem as="a" href="/docs" text="Docs" pressed />
+        <MenuItem text="Button" pressed />
+        <MenuItem text="Toggle" aria-pressed />
+      </Menu>,
+    )
+    expect(classesOfItem('Docs')).toEqual(expect.arrayContaining(classesOf(cardPressed.default)))
+    expect(classesOfItem('Button')).not.toEqual(
+      expect.arrayContaining(classesOf(cardPressed.default)),
+    )
+    expect(classesOfItem('Toggle')).toEqual(expect.arrayContaining(classesOf(cardPressed.default)))
   })
 })
 
