@@ -2337,9 +2337,6 @@ importers:
       '@sanity/telemetry':
         specifier: 'catalog:'
         version: 1.1.0(react@19.3.1)
-      '@sanity/ui':
-        specifier: 'catalog:'
-        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@sanity/uuid':
         specifier: ^3.0.3
         version: 3.0.3
@@ -2391,9 +2388,6 @@ importers:
       rxjs:
         specifier: ^7.8.2
         version: 7.8.2
-      ui5:
-        specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)'
       xstate:
         specifier: ^5.33.5
         version: 5.33.5
@@ -2470,9 +2464,6 @@ importers:
       storybook:
         specifier: 'catalog:'
         version: 11.0.3(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
       tsdown:
         specifier: 'catalog:'
         version: 0.23.8(@tsdown/css@0.23.8)(@vitejs/devtools@0.9.1)(oxc-resolver@11.24.2)(publint@0.3.25)(tsx@4.23.15)(typescript@7.0.2)

@@ -89,7 +89,6 @@
     "@sanity/lezer-groq": "^1.0.4",
     "@sanity/schema": "workspace:*",
     "@sanity/telemetry": "catalog:",
-    "@sanity/ui": "catalog:",
     "@sanity/uuid": "^3.0.3",
     "@stylexjs/stylex": "catalog:",
     "@tanstack/react-virtual": "^3.14.32",
@@ -107,7 +106,6 @@
     "react-focus-lock": "catalog:",
     "react-rx": "catalog:",
     "rxjs": "^7.8.2",
-    "ui5": "catalog:",
     "xstate": "^5.33.5"
   },
   "devDependencies": {
@@ -135,7 +133,6 @@
     "react-dom": "catalog:",
     "sanity": "workspace:*",
     "storybook": "catalog:",
-    "styled-components": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
