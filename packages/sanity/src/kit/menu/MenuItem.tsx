@@ -26,12 +26,14 @@ import {menuStyles} from './menuStyles'
 /** @public */
 export interface MenuItemProps extends Omit<
   ComponentProps<typeof UiMenuItem>,
-  'children' | 'onSelect' | 'value'
+  'onSelect' | 'value'
 > {
   /** StyleX styles from the caller, applied last. */
   xstyle?: StyleXStyles
   /** Renders the item as another element or component, like `as="a"` for a link. */
   as?: ElementType
+  /** Custom content for the item. It replaces what `icon`, `text`, `hotkeys` and `iconRight` render. */
+  children?: ReactNode
   fontSize?: Responsive<number>
   gap?: Responsive<number>
   hotkeys?: string[]
@@ -56,6 +58,7 @@ export interface MenuItemProps extends Omit<
 export function MenuItem(props: MenuItemProps) {
   const {
     as: As,
+    children,
     className,
     disabled,
     fontSize = 1,
@@ -106,18 +109,24 @@ export function MenuItem(props: MenuItemProps) {
       }}
       render={As ? <As /> : undefined}
     >
-      {icon ? <span {...sx(menuStyles.icon)}>{renderIcon(icon)}</span> : null}
-      {text === undefined ? null : <span {...sx(menuStyles.text)}>{text}</span>}
-      {hotkeys?.length ? (
-        <span {...sx(menuStyles.hotkeys)}>
-          {hotkeys.map((hotkey) => (
-            <kbd key={hotkey} {...sx(menuStyles.kbd)}>
-              {hotkey}
-            </kbd>
-          ))}
-        </span>
-      ) : null}
-      {iconRight ? <span {...sx(menuStyles.icon)}>{renderIcon(iconRight)}</span> : null}
+      {children === undefined ? (
+        <>
+          {icon ? <span {...sx(menuStyles.icon)}>{renderIcon(icon)}</span> : null}
+          {text === undefined ? null : <span {...sx(menuStyles.text)}>{text}</span>}
+          {hotkeys?.length ? (
+            <span {...sx(menuStyles.hotkeys)}>
+              {hotkeys.map((hotkey) => (
+                <kbd key={hotkey} {...sx(menuStyles.kbd)}>
+                  {hotkey}
+                </kbd>
+              ))}
+            </span>
+          ) : null}
+          {iconRight ? <span {...sx(menuStyles.icon)}>{renderIcon(iconRight)}</span> : null}
+        </>
+      ) : (
+        children
+      )}
     </UiMenuItem>
   )
 }

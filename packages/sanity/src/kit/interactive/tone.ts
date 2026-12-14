@@ -149,6 +149,9 @@ const bleedStyles = stylex.create({
     'backgroundColor': bg,
     'color': fg,
   }),
+  muted: (fg: string, hoveredFg: string, pressedFg: string) => ({
+    color: {'default': fg, ':hover': hoveredFg, ':active': pressedFg},
+  }),
   highlighted: (bg: string, fg: string) => ({
     backgroundColor: bg,
     color: fg,
@@ -178,6 +181,15 @@ export function bleedItemStyle(tone: SelectableTone = 'default') {
     pressed.bg,
     pressed.fg,
     disabled.fg,
+  )
+}
+
+/** The muted text colours of a list item, in its tone. Apply it after `bleedItemStyle`. */
+export function bleedMutedStyle(tone: SelectableTone = 'default') {
+  return bleedStyles.muted(
+    bleed(tone, 'enabled').mutedFg,
+    bleed(tone, 'hovered').mutedFg,
+    bleed(tone, 'pressed').mutedFg,
   )
 }
 

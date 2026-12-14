@@ -111,6 +111,26 @@ describe('TabList and Tab', () => {
   })
 })
 
+describe('Tab extras', () => {
+  it('renders iconRight after the label', () => {
+    render(
+      <TabList aria-label="Icons">
+        <Tab
+          aria-controls="a"
+          iconRight={<svg data-testid="icon-right" />}
+          id="a"
+          label="A"
+          muted
+          selected
+        />
+      </TabList>,
+    )
+    const tab = screen.getByRole('tab', {name: 'A'})
+    expect(tab.lastElementChild).toContainElement(screen.getByTestId('icon-right'))
+    expect(tab).not.toHaveAttribute('muted')
+  })
+})
+
 describe('TabPanel', () => {
   it('is a tabpanel paired to its tab by id, hidden with the hidden prop', () => {
     render(<Example />)
