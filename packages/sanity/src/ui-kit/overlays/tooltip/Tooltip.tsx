@@ -8,6 +8,7 @@ import {
   type ReactNode,
   use,
   useEffect,
+  useLayoutEffect,
   useState,
 } from 'react'
 import {KitTooltipDelayGroupContext} from 'sanity/_singletons'
@@ -30,6 +31,7 @@ import {
 } from '../placement'
 import {animated, arrow as arrowClass, surface} from '../popup.css'
 import {arrowStyle, PopupArrowGraphic} from '../PopupArrow'
+import {getReferenceSlot} from '../referenceRef'
 import {useOverlayVisibility} from '../useOverlayVisibility'
 import {useReferenceChild} from '../useReference'
 import {useSuppressedFocus} from './focusSuppression'
@@ -109,7 +111,7 @@ export function Tooltip(
     placement = 'bottom',
     portal,
     radius = 2,
-    ref,
+    ref: refProp,
     scheme,
     shadow = 2,
     style,
@@ -117,6 +119,10 @@ export function Tooltip(
     ...rest
   } = props
 
+  // A popover whose child is this tooltip hands it a `ref` that wants the element of the child, not
+  // the tooltip popup (see `referenceRef.ts`)
+  const referenceSlot = getReferenceSlot(props)
+  const ref = referenceSlot ? referenceSlot.own : refProp
   const inGroup = use(KitTooltipDelayGroupContext)
   const boundaryElementFromContext = useBoundaryElement().element
   const boundaryElement = boundaryElementProp ?? boundaryElementFromContext
@@ -126,6 +132,12 @@ export function Tooltip(
   const [open, setOpen] = useState(false)
   const visibility = useOverlayVisibility(open)
   const handleFocus = useSuppressedFocus()
+
+  useLayoutEffect(() => {
+    if (!referenceSlot) return undefined
+    referenceSlot.set(referenceElement)
+    return () => referenceSlot.set(null)
+  }, [referenceElement, referenceSlot])
 
   // A tooltip that is disabled while open closes: Base UI sees no pointer events from a disabled
   // trigger, so the open state would otherwise outlive the pointer and show the tooltip again when
