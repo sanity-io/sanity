@@ -1,3 +1,42 @@
 // The Studio UI kit of the Studio UI stack eval (arm 3, Panda CSS on Base UI); see README.md.
-// Each area adds `export * from './<area>'` here, in alphabetical order.
+// Each area adds `export * from './<area>'` here, in alphabetical order. Once the `export *` lines
+// load more than 100 modules oxlint's `no-barrel-file` fails, so `display` is re-exported by name.
+export {
+  Avatar,
+  type AvatarColor,
+  AvatarCounter,
+  type AvatarCounterProps,
+  type AvatarOwnProps,
+  type AvatarPosition,
+  type AvatarProps,
+  AvatarStack,
+  type AvatarStackProps,
+  type AvatarSize,
+  type AvatarStatus,
+  Badge,
+  type BadgeOwnProps,
+  type BadgeProps,
+  type BadgeTone,
+  Breadcrumbs,
+  type BreadcrumbsProps,
+  CodeSkeleton,
+  type CodeSkeletonProps,
+  HeadingSkeleton,
+  type HeadingSkeletonProps,
+  Icon,
+  type IconComponent,
+  type IconProps,
+  LabelSkeleton,
+  type LabelSkeletonProps,
+  Skeleton,
+  type SkeletonProps,
+  Spinner,
+  type SpinnerProps,
+  TextSkeleton,
+  type TextSkeletonProps,
+  VisuallyHidden,
+  type VisuallyHiddenOwnProps,
+  type VisuallyHiddenProps,
+} from './display'
 export * from './props'
+export * from './typography'
