@@ -81,10 +81,7 @@ export function usePortal(): PortalContextValue {
  *
  * @internal
  */
-export function resolvePortalElement(
-  portal: PortalContextValue,
-  name?: string,
-): HTMLElement | null {
+function resolvePortalElement(portal: PortalContextValue, name?: string): HTMLElement | null {
   return (name ? portal.elements?.[name] : portal.element) || portal.elements?.default || null
 }
 
@@ -94,7 +91,7 @@ export function resolvePortalElement(
  *
  * @internal
  */
-export function usePortalContainer(portalProp?: boolean | string): HTMLElement | null {
+function usePortalContainer(portalProp?: boolean | string): HTMLElement | null {
   const portal = usePortal()
   return resolvePortalElement(portal, typeof portalProp === 'string' ? portalProp : undefined)
 }

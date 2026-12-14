@@ -80,7 +80,7 @@ function createElementSizeObserver(): ElementSizeObserver {
 }
 
 /** @internal */
-export const _elementSizeObserver: ElementSizeObserver = createElementSizeObserver()
+const _elementSizeObserver: ElementSizeObserver = createElementSizeObserver()
 
 /**
  * Subscribes to the size of a DOM element. `null` until the element has been measured, and while
