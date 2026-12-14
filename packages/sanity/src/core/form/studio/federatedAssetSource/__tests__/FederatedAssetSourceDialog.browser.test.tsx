@@ -147,6 +147,35 @@ describe('FederatedAssetSourceDialog', () => {
     await settleChromaticEndState()
   })
 
+  describe('opening', () => {
+    test('opens as a modal dialog named by its heading', async () => {
+      mockView()
+
+      void render(<DialogHarness />)
+
+      const dialog = page.getByRole('dialog', {name: 'Stock photos'})
+      await expect.element(dialog).toBeVisible()
+      const element = dialog.element() as HTMLDialogElement
+      expect(element.isConnected).toBe(true)
+      expect(element.matches(':modal')).toBe(true)
+    })
+
+    test('opens again after it was closed', async () => {
+      mockView()
+      const first = await render(<DialogHarness />)
+      await expect.element(page.getByRole('dialog', {name: 'Stock photos'})).toBeVisible()
+
+      await first.unmount()
+      expect(document.querySelector('.media-library-portal')).toBeNull()
+
+      void render(<DialogHarness />)
+
+      const dialog = page.getByRole('dialog', {name: 'Stock photos'})
+      await expect.element(dialog).toBeVisible()
+      expect((dialog.element() as HTMLDialogElement).matches(':modal')).toBe(true)
+    })
+  })
+
   describe('closing', () => {
     test('leaves Escape to the view', async () => {
       mockView()

@@ -182,6 +182,8 @@ export function FederatedAssetSourceDialog(props: {
     )
   }
 
+  if (!portalElement) return null
+
   return (
     <PortalProvider element={portalElement}>
       <FullSurfaceAppDialog
@@ -189,6 +191,7 @@ export function FederatedAssetSourceDialog(props: {
         // as it would close on every Escape inside it, so it renders its own header and close
         // button instead.
         id={DIALOG_ID}
+        labelledBy={`${DIALOG_ID}_label`}
         onClickOutside={sourceProps.onClose}
         open
         ref={ref ?? null}

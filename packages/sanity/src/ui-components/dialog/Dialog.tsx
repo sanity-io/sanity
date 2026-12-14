@@ -94,6 +94,11 @@ export type DialogProps = {
   contentRef?: Ref<HTMLDivElement>
   header?: ReactNode
   id: string
+  /**
+   * The id of the element that names the dialog, for a dialog whose heading is not its `header`
+   * (a `header` names the dialog by itself).
+   */
+  labelledBy?: string
   /** Called when the dialog becomes the topmost one. */
   onActivate?: () => void
   onClickOutside?: () => void
@@ -152,6 +157,7 @@ export function Dialog({
   footer,
   header,
   id,
+  labelledBy,
   onActivate,
   onClickOutside,
   onClose,
@@ -212,6 +218,7 @@ export function Dialog({
 
   const dialog = (
     <AstryxDialog
+      aria-labelledby={labelledBy}
       className={className}
       data-testid={testId}
       id={id}
