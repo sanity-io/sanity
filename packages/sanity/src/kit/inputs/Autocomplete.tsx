@@ -339,20 +339,35 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
     if (event.key === 'Escape') dismissQuery()
   }
   const blurTimeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-  useEffect(() => () => clearTimeout(blurTimeoutRef.current), [])
+  const checkFocusAfterBlur = () => {
+    blurTimeoutRef.current = undefined
+    const active = document.activeElement
+    if (
+      active &&
+      (rootRef.current?.contains(active) || popupElementRef.current?.contains(active))
+    ) {
+      return
+    }
+    dismissQuery()
+  }
+  const checkFocusRef = useRef(checkFocusAfterBlur)
+  useEffect(() => {
+    checkFocusRef.current = checkFocusAfterBlur
+  })
+  // A hidden `<Activity>` runs this cleanup too and keeps the state, so a pending check runs now
+  // instead of being dropped: the field had already lost focus
+  useEffect(
+    () => () => {
+      if (blurTimeoutRef.current === undefined) return
+      clearTimeout(blurTimeoutRef.current)
+      checkFocusRef.current()
+    },
+    [],
+  )
   const handleRootBlur = () => {
-    // Focus moves after `blur`; check where it landed once it has, unless the field unmounts first
+    // Focus moves after `blur`; check where it landed once it has
     clearTimeout(blurTimeoutRef.current)
-    blurTimeoutRef.current = setTimeout(() => {
-      const active = document.activeElement
-      if (
-        active &&
-        (rootRef.current?.contains(active) || popupElementRef.current?.contains(active))
-      ) {
-        return
-      }
-      dismissQuery()
-    }, 0)
+    blurTimeoutRef.current = setTimeout(() => checkFocusRef.current(), 0)
   }
 
   const handleValueChange = (

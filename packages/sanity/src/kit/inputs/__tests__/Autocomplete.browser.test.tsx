@@ -1,4 +1,4 @@
-import {useState} from 'react'
+import {Activity, useState} from 'react'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
@@ -105,6 +105,43 @@ describe('Autocomplete dismissal', () => {
     await userEvent.keyboard('pe')
 
     await userEvent.click(page.getByRole('button', {name: 'Elsewhere'}))
+    await expect.element(input).toHaveValue('apple')
+    expect(queries.at(-1)).toBeNull()
+  })
+
+  test('a field hidden right after losing focus drops the query too', async () => {
+    const queries: (string | null)[] = []
+    function Hideable() {
+      const [hidden, setHidden] = useState(false)
+      return (
+        <KitRoot>
+          <Activity mode={hidden ? 'hidden' : 'visible'}>
+            <Autocomplete
+              aria-label="Fruit"
+              id="fruit"
+              onQueryChange={(query) => queries.push(query)}
+              options={FRUIT}
+              value="apple"
+            />
+          </Activity>
+          <button
+            onClick={() => setHidden((current) => !current)}
+            style={{bottom: 8, position: 'fixed', right: 8}}
+            type="button"
+          >
+            Toggle
+          </button>
+        </KitRoot>
+      )
+    }
+    await render(<Hideable />)
+    const input = page.getByRole('combobox', {name: 'Fruit'})
+    await userEvent.clear(input)
+    await userEvent.keyboard('pe')
+
+    // The click blurs the field and hides it in the same task, before the blur check runs
+    await userEvent.click(page.getByRole('button', {name: 'Toggle'}))
+    await userEvent.click(page.getByRole('button', {name: 'Toggle'}))
     await expect.element(input).toHaveValue('apple')
     expect(queries.at(-1)).toBeNull()
   })
