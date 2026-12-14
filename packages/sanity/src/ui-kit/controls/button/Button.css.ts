@@ -46,7 +46,8 @@ export const buttonFill = css({width: '100%'})
 /** The content row (icon, text, icon) in the padded inner box */
 export const buttonRow = css({display: 'flex'})
 
-export const buttonTextBox = css({display: 'block'})
+/** The label: it may shrink below its text, which then truncates with an ellipsis, as in v4 */
+export const buttonTextBox = css({display: 'block', minWidth: 0})
 
 /** Covers the button while it is loading */
 export const buttonLoading = css({

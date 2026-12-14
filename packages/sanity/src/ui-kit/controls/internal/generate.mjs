@@ -194,31 +194,69 @@ function neutralSolidVars(state) {
   return vars
 }
 
+// What a button takes from the surface it is on. The theme has a button colour per tone, and none for
+// the `transparent` (neutral) card: there, a ghost button is a step darker than the card and a
+// bleed button is the card, as `@sanity/ui` v4 paints them.
+const TRANSPARENT_SURFACE = {
+  ghost: {
+    enabled: '{colors.surface.transparent.muted-bg}',
+    disabled: '{colors.surface.transparent.muted-bg}',
+    hovered: '{colors.ghost.default.pressed.bg}',
+  },
+  bleed: {
+    enabled: '{colors.surface.transparent.bg}',
+    disabled: '{colors.surface.transparent.bg}',
+    hovered: '{colors.ghost.default.hovered.bg}',
+  },
+}
+
+function transparentSurfaceVars(mode, state) {
+  const vars = buttonStateVars(mode, 'default', state)
+  const bg = TRANSPARENT_SURFACE[mode]?.[state]
+  if (bg) vars['--card-bg-color'] = bg
+  // The border of a bleed button is its background, fully transparent
+  if (bg && mode === 'bleed') vars['--card-border-color'] = `${bg}00`
+  return vars
+}
+
 function buttonColor(mode, tone) {
   // The state rules exclude each other, so that none of them has to beat another by specificity:
-  // selected, then pressed, then hovered, then enabled. A call site's `&&` rule is then not met by
-  // a kit rule it has to outweigh
-  const enabled = "&:not([data-disabled='true'])"
+  // selected, then pressed, then hovered, then enabled. And none is more specific than one class
+  // (the state conditions sit in `:where()`, the enabled state in `:where(&)`), so that a call
+  // site's `&&` rule overrides every state, hovered ones too, without being met by a kit rule it
+  // has to outweigh
+  const enabled = ":not([data-disabled='true'])"
   const notSelected = ':not([data-selected])'
-  const vars = (state) =>
-    tone === 'neutral' ? neutralSolidVars(state) : buttonStateVars(mode, tone, state)
+  const vars = (state) => {
+    if (tone === 'neutral') return neutralSolidVars(state)
+    if (tone === 'transparent') return transparentSurfaceVars(mode, state)
+    return buttonStateVars(mode, tone, state)
+  }
   return {
-    ...vars('enabled'),
-    '&:disabled, &[data-disabled="true"]': vars('disabled'),
+    ':where(&)': vars('enabled'),
+    '&:where(:disabled, [data-disabled="true"])': vars('disabled'),
     '@media (hover: hover)': {
-      [`${enabled}${notSelected}:not(:active):hover`]: vars('hovered'),
+      [`&:where(${enabled}${notSelected}:not(:active):hover)`]: vars('hovered'),
     },
-    [`${enabled}${notSelected}:not(:active)[data-hovered]`]: vars('hovered'),
-    [`${enabled}${notSelected}:active`]: vars('pressed'),
-    [`${enabled}[data-selected]`]: vars('selected'),
+    [`&:where(${enabled}${notSelected}:not(:active)[data-hovered])`]: vars('hovered'),
+    [`&:where(${enabled}${notSelected}:active)`]: vars('pressed'),
+    [`&:where(${enabled}[data-selected])`]: vars('selected'),
   }
 }
 
+// A key `:where(&)` is not one Panda's selector type accepts, so each tone's style is a constant of
+// type `object`, which the extraction resolves like a literal
+const capitalize = (word) => word[0].toUpperCase() + word.slice(1)
+const buttonStyles = []
 const buttonColors = Object.entries(MODES)
   .map(([modeKey, mode]) => {
-    const tones = (mode === 'solid' ? [...TONES, 'neutral'] : TONES).map(
-      (tone) => `    ${JSON.stringify(tone)}: css(${literal(buttonColor(mode, tone), 2)}),`,
-    )
+    const tones = (
+      mode === 'solid' ? [...TONES, 'neutral', 'transparent'] : [...TONES, 'transparent']
+    ).map((tone) => {
+      const name = `${modeKey}${capitalize(tone)}`
+      buttonStyles.push(`const ${name}: object = ${literal(buttonColor(mode, tone), 0)}\n`)
+      return `    ${JSON.stringify(tone)}: css({...${name}}),`
+    })
     return `  ${JSON.stringify(modeKey)}: {\n${tones.join('\n')}\n  },`
   })
   .join('\n')
@@ -226,7 +264,8 @@ const buttonColors = Object.entries(MODES)
 fs.writeFileSync(
   path.join(controlsDir, 'button/buttonColors.css.ts'),
   header() +
-    `/**\n * The colors of a button per \`mode\` and \`tone\`: its \`--card-*\` variables for the enabled, hovered,\n * pressed, selected and disabled state, from \`colors.solid|ghost|bleed.<tone>.<state>.*\`.\n */\nexport const buttonColors = {\n${buttonColors}\n} as const\n`,
+    buttonStyles.join('\n') +
+    `\n/**\n * The colors of a button per \`mode\` and \`tone\`: its \`--card-*\` variables for the enabled, hovered,\n * pressed, selected and disabled state, from \`colors.solid|ghost|bleed.<tone>.<state>.*\`.\n */\nexport const buttonColors = {\n${buttonColors}\n} as const\n`,
 )
 
 process.stdout.write(`Generated the controls classes in ${controlsDir}\n`)

@@ -46,10 +46,22 @@ function readExport(file: string, name: string): Record<string, unknown> {
 
 const tones = readExport('../tones.css.ts', 'tone') as Record<string, Style>
 const interactiveTone = readExport('../tones.css.ts', 'interactiveTone') as Record<string, Style>
-const buttonColors = readExport(
-  '../../controls/button/buttonColors.css.ts',
-  'buttonColors',
-) as Record<string, Record<string, Style>>
+
+/** `buttonColors.css.ts` keeps each style in a constant of type `object`, that `css()` reads */
+function readButtonColors(): Record<string, Record<string, Style>> {
+  // Not an inline `new URL('…', import.meta.url)`: Vite would turn that into an asset
+  const file = '../../controls/button/buttonColors.css.ts'
+  const source = readFileSync(new URL(file, import.meta.url), 'utf8')
+  const script = source
+    .replace(/^import .*$/m, '')
+    .replaceAll('export const ', 'const ')
+    .replaceAll(': object = ', ' = ')
+    .replaceAll(' as const', '')
+    .replaceAll('css(', '(')
+  return runInNewContext(`${script}\nbuttonColors`)
+}
+
+const buttonColors = readButtonColors()
 
 function parse(value: string): Rgba {
   const match = /^#([0-9a-f]{6})([0-9a-f]{2})?$/i.exec(value)
@@ -193,11 +205,11 @@ describe('the text colours of a Button state', () => {
         'the %s tone is readable when pressed and selected',
         (tone) => {
           const style = buttonColors[mode][tone]
-          const base = declarationsOf(style)
+          const base = {...declarationsOf(style), ...declarationsOf(style[':where(&)'] as Style)}
           const surface = resolveColor('{colors.surface.default.bg}', scheme, {})
 
           for (const [state, matches] of [
-            ['pressed', (selector: string) => selector.endsWith(':active')],
+            ['pressed', (selector: string) => /:active\)?$/.test(selector)],
             [
               'selected',
               (selector: string) =>
