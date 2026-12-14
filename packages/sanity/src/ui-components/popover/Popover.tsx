@@ -18,6 +18,7 @@ import {type Placement, toAstryxPlacement} from '../_shared/placement'
 import {spacePx} from '../_shared/space'
 import {type StateTone, themeTone} from '../_shared/tones'
 import {withElementRef} from '../_shared/withElementRef'
+import {useBoundaryFit} from './useBoundaryFit'
 
 const styles = stylex.create({
   content: {
@@ -65,10 +66,18 @@ export type PopoverProps = {
   children?: React.JSX.Element
   content?: ReactNode
   disabled?: boolean
-  /** Astryx flips a popover that does not fit by itself, so the list is not needed. */
+  /**
+   * Placements to try, in order, when the content does not fit beside the anchor inside
+   * `floatingBoundary`. Without a boundary Astryx flips a popover that does not fit the viewport by
+   * itself.
+   */
   fallbackPlacements?: Placement[]
-  /** Astryx keeps a popover inside the viewport, so a boundary has no effect. */
+  /**
+   * The popover stays inside this element: it takes the first placement with room for its content
+   * and its height is capped to that room. Astryx alone only keeps a popover inside the viewport.
+   */
   floatingBoundary?: HTMLElement | null
+  /** The popover hides while its anchor is scrolled out of this element. */
   referenceBoundary?: HTMLElement | null
   /** The popover grows no wider than its reference element. */
   matchReferenceWidth?: boolean
@@ -136,9 +145,9 @@ export function Popover(
     style,
     // Props with no Astryx counterpart, taken out so they do not reach the DOM
     autoFocus: _autoFocus,
-    fallbackPlacements: _fallbackPlacements,
-    floatingBoundary: _floatingBoundary,
-    referenceBoundary: _referenceBoundary,
+    fallbackPlacements,
+    floatingBoundary,
+    referenceBoundary,
     constrainSize: _constrainSize,
     preventOverflow: _preventOverflow,
     modal: _modal,
@@ -163,7 +172,8 @@ export function Popover(
     : null
   const anchorRef = useRef<Element | null>(null)
   const [childElement, setChildElement] = useState<HTMLElement | null>(null)
-  const {placement, alignment} = toAstryxPlacement(placementProp)
+  const [bodyElement, setBodyElement] = useState<HTMLDivElement | null>(null)
+  const isShown = Boolean(open) && !disabled
   const width = Array.isArray(widthProp) ? (widthProp.at(-1) ?? 'auto') : widthProp
 
   const {
@@ -187,20 +197,31 @@ export function Popover(
   const show = useEffectEvent(() => showPopover({skipAutoFocus: true}))
   const hide = useEffectEvent(() => hidePopover())
 
+  const fit = useBoundaryFit({
+    anchor: referenceElement ?? childElement,
+    body: bodyElement,
+    fallbackPlacements,
+    floatingBoundary,
+    isShown,
+    placement: placementProp,
+    referenceBoundary,
+  })
+  const {placement, alignment} = toAstryxPlacement(fit.placement)
+  const isVisible = isShown && !fit.hidden
+
   useLayoutEffect(() => {
     const standIn =
       referenceElement && isVirtualElement(referenceElement)
         ? createStandIn(referenceElement)
         : null
     anchorRef.current = standIn ?? referenceElement ?? childElement
-    const isShown = open && !disabled
-    if (isShown) show()
+    if (isVisible) show()
     else hide()
 
     // A virtual element's rectangle moves with scrolling and editing, and nothing tells the
     // stand-in: it follows the rectangle every frame while the popover is open
     let frame = 0
-    if (standIn && referenceElement && isShown) {
+    if (standIn && referenceElement && isVisible) {
       const follow = () => {
         placeStandIn(standIn, referenceElement)
         frame = requestAnimationFrame(follow)
@@ -211,7 +232,7 @@ export function Popover(
       cancelAnimationFrame(frame)
       standIn?.remove()
     }
-  }, [childElement, disabled, open, referenceElement])
+  }, [childElement, isVisible, referenceElement])
 
   const surfaceTone = tone && tone !== 'default' ? themeTone(tone as StateTone) : undefined
   const surface: CSSProperties | undefined =
@@ -224,17 +245,24 @@ export function Popover(
 
   const {className: styleClassName, style: styleProps} = stylex.props(styles.content)
 
+  const handleBodyRef = (element: HTMLDivElement | null) => {
+    setBodyElement(element)
+    if (typeof ref === 'function') ref(element)
+    else if (ref) ref.current = element
+  }
+
   const body = (
     <div
       {...rest}
       className={[styleClassName, className].filter(Boolean).join(' ')}
       data-ui="Popover"
-      ref={ref}
+      ref={handleBodyRef}
       style={{
         ...styleProps,
         ...surface,
         padding: padding ? spacePx(padding) : undefined,
-        overflow,
+        maxHeight: fit.maxHeight,
+        overflow: overflow ?? (fit.maxHeight === undefined ? undefined : 'auto'),
         width: width === 'auto' ? undefined : `var(--sanity-container-${width})`,
         maxWidth: matchReferenceWidth ? 'anchor-size(width)' : undefined,
         ...style,
@@ -242,7 +270,7 @@ export function Popover(
     >
       {/* Closed content stays mounted with its state but runs no effects, as v4's popovers did:
           effects inside a closed menu (permission checks, subscriptions) wait until it opens */}
-      <Activity mode={open && !disabled ? 'visible' : 'hidden'}>{content}</Activity>
+      <Activity mode={isVisible ? 'visible' : 'hidden'}>{content}</Activity>
     </div>
   )
 
