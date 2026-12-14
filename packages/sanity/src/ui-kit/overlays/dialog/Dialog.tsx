@@ -174,6 +174,13 @@ function DialogLayer(props: DialogProps & Omit<HTMLProps<HTMLDivElement>, 'as' |
 
   const rootRef = useRef<HTMLDivElement | null>(null)
   const [rootElement, setRootElement] = useState<HTMLDivElement | null>(null)
+  // What had the focus before the dialog moved it, for Base UI to give it back on close: the
+  // focus moves into the dialog before Base UI looks, so it would otherwise find an element of
+  // the dialog itself
+  const [opener] = useState(() => {
+    const active = typeof document === 'undefined' ? null : document.activeElement
+    return active instanceof HTMLElement && active !== document.body ? active : null
+  })
   const cardRef = useRef<HTMLDivElement | null>(null)
   const contentRef = useRef<HTMLDivElement | null>(null)
   // The elements mount a render after the dialog does (Base UI portals in an effect), so a handle
@@ -291,6 +298,7 @@ function DialogLayer(props: DialogProps & Omit<HTMLProps<HTMLDivElement>, 'as' |
               className,
             )}
             id={id}
+            finalFocus={() => (opener?.isConnected ? opener : true)}
             initialFocus={
               autoFocus
                 ? () => {

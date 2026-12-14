@@ -2,7 +2,8 @@ import {
   Card as V4Card,
   Checkbox as V4Checkbox,
   Radio as V4Radio,
-  Switch as V4Switch,ThemeProvider
+  Switch as V4Switch,
+  ThemeProvider,
 } from '@sanity/ui'
 import {buildTheme} from '@sanity/ui/theme'
 import {type ReactNode} from 'react'
