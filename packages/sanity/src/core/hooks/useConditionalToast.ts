@@ -1,14 +1,16 @@
-import {type ToastParams, useToast} from '@sanity/ui/toast'
 import {startTransition, useEffect, useState} from 'react'
+
+import {type StudioToastParams, useStudioToast} from '../astryx/toast/useStudioToast'
+
 /**
  * Workaround to support conditional toast (e.g. a toast that is visible as long as a condition holds true)
  * @hidden
  * @internal
  */
 export function useConditionalToast(
-  params: ToastParams & {id: string; enabled?: boolean; delay?: number},
+  params: StudioToastParams & {id: string; enabled?: boolean; delay?: number},
 ) {
-  const toast = useToast()
+  const toast = useStudioToast()
 
   const [enabledAt, setEnabledAt] = useState<Date | undefined>()
   useEffect(() => {
@@ -28,7 +30,7 @@ export function useConditionalToast(
       return () => {
         toast.push({
           ...params,
-          // Note: @sanity/ui fallbacks to the default duration of 4s in case of falsey values
+          // Note: `useStudioToast` treats a duration of 0.01 as "remove the toast with this id"
           duration: 0.01,
         })
       }

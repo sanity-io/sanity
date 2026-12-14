@@ -1,7 +1,7 @@
 import {useTelemetry} from '@sanity/telemetry/react'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useEffect, useMemo} from 'react'
 
+import {useStudioToast} from '../astryx/toast/useStudioToast'
 import {useClient} from '../hooks/useClient'
 import {useSchema} from '../hooks/useSchema'
 import {useTemplates} from '../hooks/useTemplates'
@@ -219,7 +219,7 @@ export function useDocumentStore(): DocumentStore {
   const documentPreviewStore = useDocumentPreviewStore()
   const workspace = useWorkspace()
   const telemetry = useTelemetry()
-  const toast = useToast()
+  const toast = useStudioToast()
   const {t} = useTranslation()
   const errorHandler = useStudioErrorHandler()
 
