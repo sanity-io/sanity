@@ -1,6 +1,6 @@
 // oxlint-disable-next-line no-restricted-imports -- variant rows lay out their own content (mark and title), which the ui-components MenuItem does not take
 import {MenuItem as UIMenuItem} from '@sanity/ui/menu'
-import {useCallback, useMemo, type JSX} from 'react'
+import {useCallback, useMemo, useState, type JSX} from 'react'
 import {Box, Flex, Text} from 'ui5'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -14,6 +14,9 @@ import {usePerspective} from '../../usePerspective'
 import {useSetVariant} from '../../useSetVariant'
 import {MenuSectionDivider} from '../MenuSectionDivider'
 import {AudienceMenuItemContent} from '../variants/VariantsMenu'
+
+/** Rows shown before "Show all": Default plus a handful, so the releases below stay in view. */
+const COLLAPSED_ROW_COUNT = 6
 
 function VariantRow(props: {
   id: string | undefined
@@ -86,6 +89,19 @@ export function VariantMenuSection(props: {
     [setVariant],
   )
 
+  const [expanded, setExpanded] = useState(false)
+  // Searching shows every match; otherwise the first rows, plus the picked one when it is further
+  // down, so the menu always shows what the studio shows
+  const isFiltering = normalizedQuery.length > 0
+  const collapsed = !isFiltering && !expanded && rows.length > COLLAPSED_ROW_COUNT
+  const visibleRows = collapsed
+    ? [
+        ...rows.slice(0, COLLAPSED_ROW_COUNT),
+        ...rows.slice(COLLAPSED_ROW_COUNT).filter((row) => row.id === selectedId),
+      ]
+    : rows
+  const hiddenCount = rows.length - visibleRows.length
+
   // Without variant definitions there is nothing to pick: Default is the only view
   if (variants.length === 0 || rows.length === 0) return null
 
@@ -99,7 +115,7 @@ export function VariantMenuSection(props: {
           </Text>
         </Flex>
       </Box>
-      {rows.map((row) => (
+      {visibleRows.map((row) => (
         <VariantRow
           documentId={row.documentId}
           id={row.id}
@@ -110,6 +126,24 @@ export function VariantMenuSection(props: {
           title={row.title}
         />
       ))}
+      {collapsed && hiddenCount > 0 && (
+        <UIMenuItem
+          data-testid="navbar-variant-show-all"
+          onClick={(event) => {
+            // Keep the menu open: this only reveals more rows
+            event.preventDefault()
+            event.stopPropagation()
+            setExpanded(true)
+          }}
+          padding={1}
+        >
+          <Box paddingX={3} paddingY={2}>
+            <Text muted size={1} as="div" trim style={{color: 'var(--card-muted-fg-color)'}}>
+              {t('navbar.variant.menu.show-all-variants', {count: hiddenCount})}
+            </Text>
+          </Box>
+        </UIMenuItem>
+      )}
       {withDividerBelow && <MenuSectionDivider placement="end" />}
     </Box>
   )

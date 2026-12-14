@@ -1751,6 +1751,12 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   'navbar.variant.menu.view-variant-definitions': 'View variant definitions',
   /** Heading of the Variant section in the navbar perspective menu: the variant the whole studio shows */
   'navbar.variant.menu.section-variant': 'Variant',
+  /** Row below the first variants in the navbar perspective menu; shows the rest. `count` is how many more */
+  'navbar.variant.menu.show-all-variants': 'Show {{count}} more',
+  /** Tooltip label of the navbar chip when it names a version or release and a variant */
+  'release.navbar.chip-label.version-and-variant': 'Version · Variant',
+  /** Tooltip label of the navbar chip when it names a release and a variant */
+  'release.navbar.chip-label.release-and-variant': 'Release · Variant',
   /** Item at the foot of the navbar releases menu that creates a variant definition, while the navbar has no variants menu */
   'navbar.variant.menu.new-variant-definition': 'New variant definition',
   /** Tooltip for the link that opens an audience's page from the variants selection menu. */

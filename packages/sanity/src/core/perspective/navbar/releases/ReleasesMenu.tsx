@@ -82,8 +82,16 @@ function ReleasesMenuChip({
   // The tooltip names what kind of value the chip shows, as the variants chip names its type:
   // a release, or a version of the document (Drafts, Published)
   const pickerLabel = isReleaseDocument(selectedPerspective)
-    ? t('release.navbar.chip-label.release')
-    : t('release.navbar.chip-label.version')
+    ? t(
+        variantTitle
+          ? 'release.navbar.chip-label.release-and-variant'
+          : 'release.navbar.chip-label.release',
+      )
+    : t(
+        variantTitle
+          ? 'release.navbar.chip-label.version-and-variant'
+          : 'release.navbar.chip-label.version',
+      )
 
   const setVariant = useSetVariant()
   const handleClearPerspective = useCallback(() => {
