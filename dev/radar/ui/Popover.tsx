@@ -86,7 +86,8 @@ export function Popover(props: PopoverProps) {
             .filter(Boolean)
             .join(' ')}
           flexDirection="column"
-          overflow="hidden"
+          // Capped to the viewport in the top layer, where scrolling the page reveals nothing
+          overflow="auto"
           popover="manual"
           radius={3}
           ref={showOnMount}
