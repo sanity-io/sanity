@@ -1,12 +1,6 @@
-import {
-  // oxlint-disable-next-line eslint/no-restricted-imports -- the kit is imported relatively into the one `sanity` bundle, so its contexts cannot be duplicated
-  createContext,
-  type ReactNode,
-  type ReactPortal,
-  use,
-  useMemo,
-} from 'react'
+import {type ReactNode, type ReactPortal, use, useMemo} from 'react'
 import {createPortal} from 'react-dom'
+import {KitPortalContext} from 'sanity/_singletons'
 
 import {BridgePortalProvider} from '../legacyBridge'
 
@@ -17,14 +11,6 @@ export interface PortalContextValue {
   element: HTMLElement | null
   elements?: Record<string, HTMLElement | null | undefined>
 }
-
-const DEFAULT_PORTAL: PortalContextValue = {
-  boundaryElement: null,
-  element: null,
-  version: 0.0,
-}
-
-const PortalContext = createContext<PortalContextValue>(DEFAULT_PORTAL)
 
 /** @public */
 export interface PortalProviderProps {
@@ -43,17 +29,17 @@ export function PortalProvider(props: PortalProviderProps) {
     [__unstable_elements, boundaryElement, element],
   )
   return (
-    <PortalContext value={value}>
+    <KitPortalContext value={value}>
       <BridgePortalProvider element={element} elements={__unstable_elements}>
         {children}
       </BridgePortalProvider>
-    </PortalContext>
+    </KitPortalContext>
   )
 }
 
 /** @public */
 export function usePortal(): PortalContextValue {
-  return use(PortalContext)
+  return use(KitPortalContext)
 }
 
 /** @public */

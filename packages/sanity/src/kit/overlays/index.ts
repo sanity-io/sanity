@@ -1,6 +1,5 @@
 export {
   Dialog,
-  DialogContext,
   type DialogContextValue,
   type DialogPosition,
   type DialogProps,
@@ -35,10 +34,13 @@ export {
 export {
   type Delay,
   Tooltip,
-  TooltipDelayGroupContext,
   type TooltipDelayGroupContextValue,
   TooltipDelayGroupProvider,
   type TooltipDelayGroupProviderProps,
   type TooltipProps,
   useTooltipDelayGroup,
 } from './Tooltip'
+export {
+  KitDialogContext as DialogContext,
+  KitTooltipDelayGroupContext as TooltipDelayGroupContext,
+} from 'sanity/_singletons'

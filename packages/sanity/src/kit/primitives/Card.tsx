@@ -1,7 +1,8 @@
 import * as stylex from '@stylexjs/stylex'
 import {type ElementType, type ReactNode, use} from 'react'
+import {KitCardToneContext} from 'sanity/_singletons'
 
-import {CardToneContext, toStateTone} from './context'
+import {toStateTone} from './context'
 import {baseStyles, type LayoutProps} from './layout'
 import {layoutElement} from './layoutElement'
 import {type StyleXArg} from './responsive'
@@ -86,7 +87,7 @@ export function Card<E extends ElementType = 'div'>(props: CardProps<E>) {
     ...rest
   } = props as CardOwnProps & {as?: ElementType; children?: ReactNode} & Record<string, unknown>
 
-  const inherited = use(CardToneContext)
+  const inherited = use(KitCardToneContext)
   const stateTone = toInteractiveTone(toStateTone(tone, inherited))
   const interactive = isInteractive(as)
   const nativeDisabled = typeof as === 'string' && FORM_TAGS.has(as)
@@ -121,7 +122,7 @@ export function Card<E extends ElementType = 'div'>(props: CardProps<E>) {
   return tone === 'inherit' ? (
     element
   ) : (
-    <CardToneContext value={stateTone}>{element}</CardToneContext>
+    <KitCardToneContext value={stateTone}>{element}</KitCardToneContext>
   )
 }
 

@@ -1,9 +1,10 @@
 import * as stylex from '@stylexjs/stylex'
 import {Tabs, TabsList} from '@ui-sdk/react/tabs'
 import {type HTMLProps, type ReactNode, use, useCallback, useMemo, useState} from 'react'
+import {KitTabSelectionContext} from 'sanity/_singletons'
 
 import {gapStyles, type Responsive} from '../interactive/responsive'
-import {TabSelectionContext, type TabSelectionValue} from '../primitives/context'
+import {type TabSelectionValue} from '../primitives/context'
 import {sx} from '../sx'
 
 const MANUAL = 'manual'
@@ -55,7 +56,7 @@ export function TabList(props: TabListProps) {
         {...sx([styles.list, gapStyles(gap), xstyle], className, style)}
         data-ui="TabList"
       >
-        <TabSelectionContext value={context}>{children}</TabSelectionContext>
+        <KitTabSelectionContext value={context}>{children}</KitTabSelectionContext>
       </TabsList>
     </Tabs>
   )

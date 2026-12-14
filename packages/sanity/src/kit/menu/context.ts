@@ -1,8 +1,3 @@
-import {
-  // oxlint-disable-next-line eslint/no-restricted-imports -- the kit is imported relatively into the one `sanity` bundle, so its contexts cannot be duplicated
-  createContext,
-} from 'react'
-
 import {type Placement} from '../interactive/placement'
 import {type Radius, type Responsive} from '../interactive/responsive'
 
@@ -40,11 +35,7 @@ export interface MenuHostValue {
   popover?: MenuPopoverOptions
 }
 
-export const MenuHostContext = createContext<MenuHostValue | null>(null)
-
 /** Set by `Menu` for the items inside it. */
 export interface MenuItemsValue {
   onItemClick?: () => void
 }
-
-export const MenuItemsContext = createContext<MenuItemsValue | null>(null)

@@ -92,6 +92,16 @@ export {
   type HoveredFieldContextValue,
 } from '../_singletons/context/HoveredFieldContext'
 export {IsLastPaneContext} from '../_singletons/context/IsLastPaneContext'
+export {KitCardToneContext} from '../_singletons/context/KitCardToneContext'
+export {KitDialogContext} from '../_singletons/context/KitDialogContext'
+export {KitLayerContext} from '../_singletons/context/KitLayerContext'
+export {KitMenuHostContext} from '../_singletons/context/KitMenuHostContext'
+export {KitMenuItemsContext} from '../_singletons/context/KitMenuItemsContext'
+export {KitPortalContext} from '../_singletons/context/KitPortalContext'
+export {KitRootContext} from '../_singletons/context/KitRootContext'
+export {KitTabSelectionContext} from '../_singletons/context/KitTabSelectionContext'
+export {KitToastContext} from '../_singletons/context/KitToastContext'
+export {KitTooltipDelayGroupContext} from '../_singletons/context/KitTooltipDelayGroupContext'
 export {
   LiveUserApplicationContext,
   type LiveUserApplicationContextValue,

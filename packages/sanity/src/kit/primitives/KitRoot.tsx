@@ -1,9 +1,10 @@
 import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
 import {useEffect, useMemo, type CSSProperties, type ReactNode} from 'react'
+import {KitCardToneContext, KitRootContext} from 'sanity/_singletons'
 
 import {sx} from '../sx'
-import {CardToneContext, KitRootContext, toStateTone} from './context'
+import {toStateTone} from './context'
 import {cardConstants, cardTone} from './tones.styles'
 import {type CardTone, type ColorScheme, type KitOwnProps} from './types'
 
@@ -73,7 +74,7 @@ export function KitRoot(props: KitRootProps) {
 
   return (
     <KitRootContext value={value}>
-      <CardToneContext value={toStateTone(tone, 'default')}>
+      <KitCardToneContext value={toStateTone(tone, 'default')}>
         <div
           data-ui="KitRoot"
           data-scheme={scheme}
@@ -86,7 +87,7 @@ export function KitRoot(props: KitRootProps) {
         >
           {children}
         </div>
-      </CardToneContext>
+      </KitCardToneContext>
     </KitRootContext>
   )
 }

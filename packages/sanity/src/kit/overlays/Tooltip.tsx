@@ -6,14 +6,8 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@ui-sdk/react/tooltip'
-import {
-  // oxlint-disable-next-line eslint/no-restricted-imports -- the kit is imported relatively into the one `sanity` bundle, so its contexts cannot be duplicated
-  createContext,
-  type HTMLProps,
-  type ReactNode,
-  type Ref,
-  use,
-} from 'react'
+import {type HTMLProps, type ReactNode, type Ref, use} from 'react'
+import {KitTooltipDelayGroupContext} from 'sanity/_singletons'
 
 import {parsePlacement, type Placement} from '../interactive/placement'
 import {paddingStyles, type Responsive} from '../interactive/responsive'
@@ -166,9 +160,6 @@ export interface TooltipDelayGroupContextValue {
 }
 
 /** @public */
-export const TooltipDelayGroupContext = createContext<TooltipDelayGroupContextValue | null>(null)
-
-/** @public */
 export interface TooltipDelayGroupProviderProps {
   children?: ReactNode
   delay: Delay
@@ -184,5 +175,5 @@ export function TooltipDelayGroupProvider(props: TooltipDelayGroupProviderProps)
 
 /** @public */
 export function useTooltipDelayGroup(): TooltipDelayGroupContextValue | null {
-  return use(TooltipDelayGroupContext)
+  return use(KitTooltipDelayGroupContext)
 }

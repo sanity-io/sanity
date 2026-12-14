@@ -9,16 +9,8 @@ import {
   ToastRegion,
   ToastTitle,
 } from '@ui-sdk/react/toast'
-import {
-  // oxlint-disable-next-line eslint/no-restricted-imports -- the kit is imported relatively into the one `sanity` bundle, so its contexts cannot be duplicated
-  createContext,
-  type ReactNode,
-  useCallback,
-  use,
-  useEffect,
-  useMemo,
-  useState,
-} from 'react'
+import {type ReactNode, useCallback, use, useEffect, useMemo, useState} from 'react'
+import {KitToastContext} from 'sanity/_singletons'
 
 import {stateStyles} from '../interactive/helpers'
 import {shared} from '../interactive/styles'
@@ -112,11 +104,9 @@ export interface ToastContextValue {
   push: (params: ToastParams) => string
 }
 
-const ToastContext = createContext<ToastContextValue | null>(null)
-
 /** @public */
 export function useToast(): ToastContextValue {
-  const value = use(ToastContext)
+  const value = use(KitToastContext)
   if (!value) throw new Error('useToast(): missing context value')
   return value
 }
@@ -168,7 +158,7 @@ export function ToastProvider(props: ToastProviderProps) {
   const value = useMemo<ToastContextValue>(() => ({push, version: 0.0}), [push])
 
   return (
-    <ToastContext value={value}>
+    <KitToastContext value={value}>
       {children}
       <ToastRegion {...sx(styles.region)} align="center" side="bottom" toaster={toaster}>
         {() => (
@@ -192,6 +182,6 @@ export function ToastProvider(props: ToastProviderProps) {
           </UiToast>
         )}
       </ToastRegion>
-    </ToastContext>
+    </KitToastContext>
   )
 }

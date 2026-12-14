@@ -9,6 +9,7 @@ import {
   use,
   useLayoutEffect,
 } from 'react'
+import {KitTabSelectionContext} from 'sanity/_singletons'
 
 import {renderIcon, stateStyles} from '../interactive/helpers'
 import {fontSizeStyles, paddingStyles, type Responsive} from '../interactive/responsive'
@@ -20,7 +21,6 @@ import {
   bleedSelectedStyle,
   type SelectableTone,
 } from '../interactive/tone'
-import {TabSelectionContext} from '../primitives/context'
 import {sx} from '../sx'
 
 const styles = stylex.create({
@@ -98,7 +98,7 @@ export function Tab(props: TabProps) {
     ...rest
   } = props
 
-  const list = use(TabSelectionContext)
+  const list = use(KitTabSelectionContext)
   useLayoutEffect(() => (selected ? list?.select(id) : undefined), [id, list, selected])
 
   const tabStyles = stateStyles<{disabled: boolean}>(

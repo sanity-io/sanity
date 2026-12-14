@@ -1,6 +1,7 @@
 import {type StyleXStyles} from '@stylexjs/stylex'
 import {Menu as UiMenu, MenuContent} from '@ui-sdk/react/menu'
 import {type HTMLProps, type ReactNode, use, useMemo} from 'react'
+import {KitMenuHostContext, KitMenuItemsContext} from 'sanity/_singletons'
 
 import {parsePlacement} from '../interactive/placement'
 import {
@@ -13,7 +14,7 @@ import {
 import {shared} from '../interactive/styles'
 import {Layer} from '../overlays/Layer'
 import {sx} from '../sx'
-import {MenuHostContext, MenuItemsContext, type MenuItemsValue} from './context'
+import {type MenuItemsValue} from './context'
 import {menuStyles} from './menuStyles'
 
 /** @public */
@@ -50,13 +51,13 @@ export function Menu(props: MenuProps) {
     xstyle,
     ...rest
   } = props
-  const host = use(MenuHostContext)
+  const host = use(KitMenuHostContext)
   const items = useMemo<MenuItemsValue>(() => ({onItemClick}), [onItemClick])
   const popover = host?.popover
   const {align, side} = parsePlacement(popover?.placement)
 
   const content = (
-    <MenuItemsContext value={items}>
+    <KitMenuItemsContext value={items}>
       <MenuContent
         {...rest}
         {...sx(
@@ -89,7 +90,7 @@ export function Menu(props: MenuProps) {
           </Layer>
         )}
       </MenuContent>
-    </MenuItemsContext>
+    </KitMenuItemsContext>
   )
 
   if (host) return content

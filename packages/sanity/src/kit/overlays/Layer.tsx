@@ -1,7 +1,5 @@
 import {type StyleXStyles} from '@stylexjs/stylex'
 import {
-  // oxlint-disable-next-line eslint/no-restricted-imports -- the kit is imported relatively into the one `sanity` bundle, so its contexts cannot be duplicated
-  createContext,
   type ElementType,
   type HTMLProps,
   type ReactNode,
@@ -12,6 +10,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import {KitLayerContext} from 'sanity/_singletons'
 
 import {sx} from '../sx'
 
@@ -26,8 +25,6 @@ export interface LayerContextValue {
 }
 
 const NOOP_UNREGISTER = () => {}
-
-const LayerContext = createContext<LayerContextValue | null>(null)
 
 function firstOffset(zOffset: number | readonly number[] | undefined): number {
   if (zOffset === undefined) return 0
@@ -47,7 +44,7 @@ export interface LayerProviderProps {
  */
 export function LayerProvider(props: LayerProviderProps) {
   const {children, zOffset} = props
-  const parent = use(LayerContext)
+  const parent = use(KitLayerContext)
   const [size, setSize] = useState(0)
   const level = parent ? (parent.level ?? 0) + 1 : 0
   const zIndex = (parent?.zIndex ?? 0) + (parent ? 1 : 0) + firstOffset(zOffset)
@@ -70,12 +67,12 @@ export function LayerProvider(props: LayerProviderProps) {
     [level, registerChild, size, zIndex],
   )
 
-  return <LayerContext value={value}>{children}</LayerContext>
+  return <KitLayerContext value={value}>{children}</KitLayerContext>
 }
 
 /** @public */
 export function useLayer(): LayerContextValue {
-  const value = use(LayerContext)
+  const value = use(KitLayerContext)
   if (!value) throw new Error('useLayer(): missing context value')
   return value
 }
@@ -127,7 +124,7 @@ export function Layer(props: LayerProps) {
     zOffset,
     ...rest
   } = props
-  const parent = use(LayerContext)
+  const parent = use(KitLayerContext)
   const registerWithParent = parent?.registerChild
   const zIndex = (parent?.zIndex ?? 0) + 1 + firstOffset(zOffset)
 

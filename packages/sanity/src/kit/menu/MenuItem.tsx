@@ -6,6 +6,7 @@ import {
   type ReactNode,
   use,
 } from 'react'
+import {KitMenuItemsContext} from 'sanity/_singletons'
 
 import {renderIcon, stateStyles} from '../interactive/helpers'
 import {fontSizeStyles, gapStyles, radiusStyles, type Radius} from '../interactive/responsive'
@@ -22,7 +23,6 @@ import {layoutStyles, type LayoutProps} from '../primitives/layout'
 import {type Responsive} from '../primitives/responsive'
 import {type KitOwnProps} from '../primitives/types'
 import {sx} from '../sx'
-import {MenuItemsContext} from './context'
 import {menuStyles} from './menuStyles'
 
 type PaddingProps = Pick<
@@ -104,7 +104,7 @@ export function MenuItem<E extends ElementType = 'button'>(props: MenuItemProps<
     ...rest
   } = props as MenuItemProps<ElementType> & {className?: string; style?: React.CSSProperties}
   const tone = toneProp === 'neutral' ? 'default' : toneProp
-  const items = use(MenuItemsContext)
+  const items = use(KitMenuItemsContext)
 
   const itemStyles = stateStyles<{highlighted: boolean; disabled: boolean}>(
     (state) => [
