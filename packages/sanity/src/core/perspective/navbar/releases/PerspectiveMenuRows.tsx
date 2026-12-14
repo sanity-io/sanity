@@ -17,12 +17,14 @@ import {Box, Flex, Icon, Text} from 'ui5'
  */
 export function PerspectiveMenuSummaryRow(props: {
   icon?: ReactNode
+  /** The dimension's mark, leading the row; the full list's back row repeats it. */
+  mark: ReactNode
   label: string
   onOpen: () => void
   testId: string
   value: string
 }): JSX.Element {
-  const {icon, label, onOpen, testId, value} = props
+  const {icon, label, mark, onOpen, testId, value} = props
   return (
     <Card
       as="button"
@@ -34,7 +36,10 @@ export function PerspectiveMenuSummaryRow(props: {
       type="button"
     >
       <Flex alignItems="center" gap={1}>
-        <Box flexShrink={0} paddingX={3} paddingY={2} style={{width: 92}}>
+        <Flex flexShrink={0} justifyContent="center" padding={2} style={{width: 33}}>
+          {mark}
+        </Flex>
+        <Box flexShrink={0} paddingY={2} style={{width: 72}}>
           <Text as="div" muted size={1} trim style={{color: 'var(--card-muted-fg-color)'}}>
             {label}
           </Text>
@@ -66,11 +71,13 @@ export function PerspectiveMenuSummaryRow(props: {
  * @internal
  */
 export function PerspectiveMenuBackRow(props: {
+  /** The dimension's mark, as on its row in the first view. */
+  mark: ReactNode
   label: string
   onBack: () => void
   testId: string
 }): JSX.Element {
-  const {label, onBack, testId} = props
+  const {label, mark, onBack, testId} = props
   return (
     <Card
       as="button"
@@ -81,10 +88,11 @@ export function PerspectiveMenuBackRow(props: {
       style={{width: '100%', textAlign: 'left'}}
       type="button"
     >
-      <Flex alignItems="center" gap={1}>
-        <Box flexShrink={0} padding={2}>
+      <Flex alignItems="center" gap={2}>
+        <Box flexShrink={0} padding={2} paddingRight={0}>
           <Icon icon={ChevronLeftIcon} size={1} style={{color: 'var(--card-muted-fg-color)'}} />
         </Box>
+        {mark}
         <Text as="div" size={1} trim weight="medium" style={{color: 'var(--card-fg-color)'}}>
           {label}
         </Text>

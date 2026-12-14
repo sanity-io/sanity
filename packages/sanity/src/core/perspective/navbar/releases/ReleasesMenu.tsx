@@ -1,3 +1,4 @@
+import {CalendarIcon} from '@sanity/icons/Calendar'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {SearchIcon} from '@sanity/icons/Search'
 // oxlint-disable-next-line no-restricted-imports -- the chevron trigger needs the hit-area style only @sanity/ui Button accepts
@@ -5,7 +6,7 @@ import {Button, TextInput} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ChangeEvent, lazy, Suspense, useCallback, useState} from 'react'
 import {styled} from 'styled-components'
-import {Box, Flex} from 'ui5'
+import {Box, Flex, Icon} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
@@ -249,6 +250,12 @@ export function ReleasesMenu({
   const selectedReleaseTitle = isReleaseDocument(selectedPerspective) ? perspectiveTitle : undefined
   const variantMatchCount = useVariantRows(view === 'root' ? filterQuery : '').length
   const isFiltering = filterQuery.trim().length > 0
+  // Each dimension keeps one mark on its row and on its full list's back row, so the two read as
+  // one place: the variant mark, and the calendar the release links in the footer use
+  const variantMark = <VariantMark size="row" />
+  const releaseMark = (
+    <Icon icon={CalendarIcon} size={1} style={{color: 'var(--card-muted-fg-color)'}} />
+  )
   // With variants, the first view shows Published and Drafts and puts the releases behind their
   // row; a search lists every match
   const listSection: 'all' | 'system' | 'releases' = !variantsEnabled
@@ -326,6 +333,7 @@ export function ReleasesMenu({
             {variantsEnabled && view !== 'root' && (
               <Box flexShrink={0} paddingX={2} paddingBottom={1}>
                 <PerspectiveMenuBackRow
+                  mark={view === 'variant' ? variantMark : releaseMark}
                   label={
                     view === 'variant'
                       ? t('navbar.variant.menu.section-variant')
@@ -364,7 +372,7 @@ export function ReleasesMenu({
                 <Box paddingX={2} paddingBottom={1}>
                   <MenuSectionDivider placement="start" />
                   <PerspectiveMenuSummaryRow
-                    icon={variantTitle ? <VariantMark size="inline" /> : undefined}
+                    mark={variantMark}
                     label={t('navbar.variant.menu.section-variant')}
                     onOpen={() => openView('variant')}
                     testId="perspective-menu-variant-row"
@@ -372,6 +380,7 @@ export function ReleasesMenu({
                   />
                   {areReleasesEnabled && (
                     <PerspectiveMenuSummaryRow
+                      mark={releaseMark}
                       label={t('release.navbar.section-release')}
                       onOpen={() => openView('release')}
                       testId="perspective-menu-release-row"
