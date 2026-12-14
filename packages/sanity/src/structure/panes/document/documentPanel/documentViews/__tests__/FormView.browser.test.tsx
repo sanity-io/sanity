@@ -234,8 +234,11 @@ describe('form view', () => {
       </TestWrapper>,
     )
 
-    await expect.element(page.getByText('Syncing document…')).toBeVisible()
-    await expect.element(page.getByText("Your changes still aren't saving")).toBeVisible()
+    // The toaster's live region repeats the toast text, so match the visible toast exactly
+    await expect.element(page.getByText('Syncing document…', {exact: true})).toBeVisible()
+    await expect
+      .element(page.getByText("Your changes still aren't saving", {exact: true}))
+      .toBeVisible()
     await settleChromaticEndState()
   })
 })

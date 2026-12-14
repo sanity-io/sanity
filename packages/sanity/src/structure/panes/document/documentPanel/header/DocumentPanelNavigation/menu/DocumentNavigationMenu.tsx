@@ -85,7 +85,7 @@ export function DocumentNavigationMenu(props: DocumentNavigationMenuProps) {
       onClose={handleClose}
       onOpen={scrollListToSelection}
       menu={
-        <Menu className={documentNavigationMenu} data-testid={testId} padding={1}>
+        <Menu className={documentNavigationMenu} data-testid={testId} gap={0} padding={1}>
           <Box flexShrink={0} padding={1}>
             <TextInput
               aria-label={filterPlaceholder}

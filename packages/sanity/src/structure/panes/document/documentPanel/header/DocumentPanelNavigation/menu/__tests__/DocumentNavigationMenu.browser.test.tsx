@@ -122,7 +122,7 @@ describe('DocumentNavigationMenu: inset around the rows', () => {
 
     const geometry = () => {
       const menuElement = menu.element()
-      const rows = [...menuElement.querySelectorAll('[data-ui="MenuItem"]')]
+      const rows = [...menuElement.querySelectorAll('[role="menuitem"]')]
       const first = rows[0].getBoundingClientRect()
       const last = rows[rows.length - 1]
       const box = menuElement.getBoundingClientRect()
@@ -197,7 +197,7 @@ describe('DocumentNavigationMenu: reopening a scrolled list', () => {
   function geometry() {
     const field = fieldOf(menu()).getBoundingClientRect()
     const box = list().getBoundingClientRect()
-    const rows = [...list().querySelectorAll('[data-ui="MenuItem"]')].map((row) =>
+    const rows = [...list().querySelectorAll('[role="menuitem"]')].map((row) =>
       row.getBoundingClientRect(),
     )
     const visible = rows.filter((row) => row.bottom > box.top + 0.5 && row.top < box.bottom - 0.5)
@@ -223,7 +223,7 @@ describe('DocumentNavigationMenu: reopening a scrolled list', () => {
 
   /** Leaves the list scrolled so a row is cut in half at its top. */
   function scrollToHalfRow() {
-    const row = list().querySelector('[data-ui="MenuItem"]')!.getBoundingClientRect()
+    const row = list().querySelector('[role="menuitem"]')!.getBoundingClientRect()
     list().scrollTop = row.height * 3 + row.height / 2
   }
 
