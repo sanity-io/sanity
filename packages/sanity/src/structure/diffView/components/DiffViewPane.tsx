@@ -1,11 +1,5 @@
 import {type Path, type SanityDocument} from '@sanity/types'
-import {
-  BoundaryElementProvider,
-  Card,
-  Container as UiContainer,
-  DialogProvider,
-  PortalProvider,
-} from '@sanity/ui'
+import {BoundaryElementProvider, Card, Container as UiContainer, DialogProvider} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {
   type ComponentType,
@@ -27,6 +21,7 @@ import {Text} from 'ui5'
 import {ChangeIndicatorsTracker} from '../../../core/changeIndicators/tracker'
 import {LoadingBlock} from '../../../core/components/loadingBlock/LoadingBlock'
 import {PortalBoundaryProvider} from '../../../core/components/portalBoundary/PortalBoundaryProvider'
+import {BridgedPortalProvider} from '../../../core/components/transitional/BridgedPortalProvider'
 import {useMiddlewareComponents} from '../../../core/config/components/useMiddlewareComponents'
 import {VirtualizerScrollInstanceProvider} from '../../../core/form/inputs/arrays/ArrayOfObjectsInput/List/VirtualizerScrollInstanceProvider'
 import {createPatchChannel} from '../../../core/form/patch/PatchChannel'
@@ -142,7 +137,7 @@ export function DiffViewPane({
                 {/* The pane is the visible region for everything portaled into it: popovers that
                     escape dialogs use it as their boundary, see PortalBoundaryProvider. */}
                 <PortalBoundaryProvider element={boundaryElement} portalElement={portalElement}>
-                  <PortalProvider element={portalElement}>
+                  <BridgedPortalProvider element={portalElement}>
                     <DialogProvider position="absolute">
                       <Container ref={containerElement} padding={4} width={1}>
                         {/* Each pane renders exactly the document its URL id points at — a variant
@@ -160,7 +155,7 @@ export function DiffViewPane({
                         </PerspectiveProvider>
                       </Container>
                     </DialogProvider>
-                  </PortalProvider>
+                  </BridgedPortalProvider>
                 </PortalBoundaryProvider>
               </Scroller>
               <div data-testid="diffView-document-panel-portal" ref={setPortalElement} />

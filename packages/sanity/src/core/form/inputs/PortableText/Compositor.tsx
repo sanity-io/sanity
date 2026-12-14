@@ -32,6 +32,7 @@ import {toString as pathToString} from '@sanity/util/paths'
 import {type ReactNode, Suspense, useCallback, useMemo, useRef, useState} from 'react'
 import {Box} from 'ui5'
 
+import {PortalProvider as KitPortalProvider, usePortal as useKitPortal} from '../../../../ui-kit'
 import {ChangeIndicator} from '../../../changeIndicators/ChangeIndicator'
 import {PortalBoundaryProvider} from '../../../components/portalBoundary/PortalBoundaryProvider'
 import {usePortalBoundary} from '../../../components/portalBoundary/usePortalBoundary'
@@ -711,6 +712,18 @@ export function Compositor(props: Omit<InputProps, 'schemaType' | 'arrayFunction
 
     [portal.element, portalElement, wrapperElement],
   )
+  // The editor is still on `@sanity/ui` v4, but what renders inside it (object popovers, tooltips,
+  // reference autocompletes) is on the kit, which takes the same named portal targets
+  const kitPortal = useKitPortal()
+  const kitPortalElements = useMemo(
+    () => ({
+      collapsed: wrapperElement,
+      default: kitPortal.element,
+      editor: portalElement,
+      expanded: kitPortal.element,
+    }),
+    [kitPortal.element, portalElement, wrapperElement],
+  )
 
   // Scroll to the DOM element of the "opened" portable text member when relevant.
   useTrackFocusPath({
@@ -731,40 +744,46 @@ export function Compositor(props: Omit<InputProps, 'schemaType' | 'arrayFunction
         <ListIndexProvider>
           <NodePlugin nodes={catchAllNodes} />
           <PortalProvider __unstable_elements={portalElements} element={portal.element}>
-            <PortalBoundaryProvider element={portalBoundary} portalElement={portal.element}>
-              <BoundaryElementProvider element={floatingBoundary}>
-                <ActivateOnFocus onActivate={onActivate} isOverlayActive={!isActive}>
-                  <ChangeIndicator
-                    disabled={isFullscreen}
-                    hasFocus={Boolean(focused)}
-                    isChanged={changed}
-                    path={path}
-                  >
-                    <Root
-                      data-focused={editorFocused ? '' : undefined}
-                      data-read-only={readOnly ? '' : undefined}
+            <KitPortalProvider __unstable_elements={kitPortalElements} element={kitPortal.element}>
+              <PortalBoundaryProvider element={portalBoundary} portalElement={kitPortal.element}>
+                <BoundaryElementProvider element={floatingBoundary}>
+                  <ActivateOnFocus onActivate={onActivate} isOverlayActive={!isActive}>
+                    <ChangeIndicator
+                      disabled={isFullscreen}
+                      hasFocus={Boolean(focused)}
+                      isChanged={changed}
+                      path={path}
                     >
-                      <Box data-wrapper="" ref={setWrapperRef}>
-                        <Portal __unstable_name={isFullscreen ? 'expanded' : 'collapsed'}>
-                          {isFullscreen ? <ExpandedLayer>{editorNode}</ExpandedLayer> : editorNode}
-                          <AnnotationObjectEditModal
-                            annotationOpeningRef={annotationOpeningRef}
-                            focused={focused}
-                            onItemClose={handleItemClose}
-                            referenceBoundary={scrollElement}
-                          />
-                          <CombinedAnnotationPopover
-                            annotationOpeningRef={annotationOpeningRef}
-                            referenceBoundary={scrollElement}
-                          />
-                        </Portal>
-                      </Box>
-                      <div data-border="" />
-                    </Root>
-                  </ChangeIndicator>
-                </ActivateOnFocus>
-              </BoundaryElementProvider>
-            </PortalBoundaryProvider>
+                      <Root
+                        data-focused={editorFocused ? '' : undefined}
+                        data-read-only={readOnly ? '' : undefined}
+                      >
+                        <Box data-wrapper="" ref={setWrapperRef}>
+                          <Portal __unstable_name={isFullscreen ? 'expanded' : 'collapsed'}>
+                            {isFullscreen ? (
+                              <ExpandedLayer>{editorNode}</ExpandedLayer>
+                            ) : (
+                              editorNode
+                            )}
+                            <AnnotationObjectEditModal
+                              annotationOpeningRef={annotationOpeningRef}
+                              focused={focused}
+                              onItemClose={handleItemClose}
+                              referenceBoundary={scrollElement}
+                            />
+                            <CombinedAnnotationPopover
+                              annotationOpeningRef={annotationOpeningRef}
+                              referenceBoundary={scrollElement}
+                            />
+                          </Portal>
+                        </Box>
+                        <div data-border="" />
+                      </Root>
+                    </ChangeIndicator>
+                  </ActivateOnFocus>
+                </BoundaryElementProvider>
+              </PortalBoundaryProvider>
+            </KitPortalProvider>
           </PortalProvider>
         </ListIndexProvider>
       </DndProvider>
