@@ -38,8 +38,12 @@ StyleX, while the studio looks and behaves the same. Read `.agents/skills/astryx
    an id prefix unique to you (your branch suffix, e.g. `drafts.ui-eval-astryx-b12-<name>`), record
    the ids in your report, and clean up by deleting only those exact ids. Never delete by type,
    query or time window: other workers share these datasets.
-9. **e2e toast assertions:** a page-wide toast-text locator chains `.filter({visible: true})`,
-   because live regions copy toast text (Astryx's included). Never `.first()` or a weaker matcher.
+9. **Never edit `e2e/` specs**, with one exception: a page-wide toast-text locator may chain
+   `.filter({visible: true})`, because live regions copy toast text (Astryx's included); never
+   `.first()` or a weaker matcher. Fix a failing spec in product code (for example, map Astryx's
+   built-in strings to the studio locale so a dialog's close button reads "Close dialog"), or
+   report it as a failure. If a spec depends on v4-only markup (`data-ui`, v4 classes), name the
+   spec and selector in your report: the fix goes on the shared base, identical for every arm.
 
 ## Styling: StyleX
 
