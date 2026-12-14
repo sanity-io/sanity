@@ -2,7 +2,7 @@ import {useSyncExternalStore} from 'react'
 
 /**
  * The viewport widths, in px, at which the theme's breakpoints start. They are `media.0` to
- * `media.5` of `@repo/eval-sanity-theme`, and the `media0` to `media5` queries of
+ * `media.5` of the shared Sanity theme, and the `media0` to `media5` queries of
  * `tokens.stylex.ts`.
  *
  * @internal
