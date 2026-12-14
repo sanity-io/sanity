@@ -16,7 +16,7 @@ export interface Rectangular {
 
 const OPPOSITE: Record<Side, Side> = {top: 'bottom', bottom: 'top', left: 'right', right: 'left'}
 
-export function sideOf(placement: Placement): Side {
+function sideOf(placement: Placement): Side {
   return placement.split('-')[0] as Side
 }
 
@@ -48,7 +48,7 @@ function clamp(value: number, min: number, max: number): number {
 }
 
 /** The viewport, less a gutter on every edge. */
-export function viewportRect(gutter = 0): Rect {
+function viewportRect(gutter = 0): Rect {
   return {
     top: gutter,
     left: gutter,
@@ -61,7 +61,7 @@ export function viewportRect(gutter = 0): Rect {
  * The part of the element's box that is on screen. The page body stands for the viewport, as
  * floating-ui's `document.body` boundary did.
  */
-export function visibleRect(element: HTMLElement): Rect {
+function visibleRect(element: HTMLElement): Rect {
   const viewport = viewportRect()
   if (element === document.body || element === document.documentElement) return viewport
   const rect = element.getBoundingClientRect()
@@ -73,7 +73,7 @@ export function visibleRect(element: HTMLElement): Rect {
   }
 }
 
-export function isOutside(anchor: Rect, boundary: Rect): boolean {
+function isOutside(anchor: Rect, boundary: Rect): boolean {
   return (
     anchor.bottom <= boundary.top ||
     anchor.top >= boundary.bottom ||
@@ -104,7 +104,7 @@ export interface AnchoredPosition {
  *
  * Placements are physical: `left` is the left side in either writing direction, as in v4.
  */
-export function computeAnchoredPosition(options: {
+function computeAnchoredPosition(options: {
   anchor: Rect
   boundary: Rect
   size: {width: number; height: number}

@@ -159,6 +159,13 @@ describe('Create variant form: info buttons', () => {
 
       // Studio's standard tooltip, above the button, so it never covers the select under it
       const select = page.getByTestId(`${field.testId}-button`).element().getBoundingClientRect()
+      // The entrance animation scales the tooltip and moves it towards its button
+      await Promise.all(
+        tooltip
+          .element()
+          .getAnimations()
+          .map((animation) => animation.finished),
+      )
       const box = tooltip.element().getBoundingClientRect()
       // Layout rounds the anchored position to 1/64px
       expect(box.bottom).toBeLessThanOrEqual(button.element().getBoundingClientRect().top + 0.05)
