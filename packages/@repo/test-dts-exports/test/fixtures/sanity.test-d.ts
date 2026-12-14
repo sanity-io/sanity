@@ -1471,7 +1471,7 @@ describe('sanity', () => {
     expectTypeOf<AvailabilityResponse>().toBeObject()
   })
   test('AvatarSkeleton', () => {
-    expectTypeOf<typeof AvatarSkeleton>().not.toBeNever()
+    expectTypeOf<typeof AvatarSkeleton>().toBeFunction()
   })
   test('BaseActionDescription', () => {
     expectTypeOf<BaseActionDescription>().toBeObject()

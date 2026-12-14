@@ -12,6 +12,8 @@ import type {
   AssetLimitUpsellContext,
   AssetLimitUpsellContextValue,
   BaseVariantComparisonContext,
+  BoundaryElementContext,
+  BoundaryElementContextValue,
   CalendarContext,
   ChangeIndicatorTrackerContextGetSnapshot,
   ChangeIndicatorTrackerContextStore,
@@ -76,6 +78,8 @@ import type {
   HoveredFieldContext,
   HoveredFieldContextValue,
   IsLastPaneContext,
+  LayerContext,
+  LayerContextValue,
   LiveUserApplicationContext,
   LiveUserApplicationContextValue,
   LocaleContext,
@@ -84,6 +88,7 @@ import type {
   LoggedOutReasonContext,
   MediaLibraryIdsContext,
   MentionUserContext,
+  MenuContentContext,
   MountedToolsContext,
   NavbarContext,
   PackageVersionInfoContext,
@@ -100,6 +105,8 @@ import type {
   PortableTextMemberSchemaTypesContext,
   PortalBoundaryContext,
   PortalBoundaryContextValue,
+  PortalContext,
+  PortalContextValue,
   PresenceContext,
   PresenceTrackerContextGetSnapshot,
   PresenceTrackerContextStore,
@@ -145,6 +152,11 @@ import type {
   TasksModePromiseContext,
   TasksNavigationContext,
   TasksUpsellContext,
+  ToastContext,
+  ToastContextValue,
+  ToastParams,
+  TooltipDelayGroupContext,
+  TooltipDelayGroupContextValue,
   UnclaimedProjectContext,
   UnclaimedProjectContextValue,
   UpsellDescriptionSerializerContext,
@@ -189,6 +201,12 @@ describe('sanity/_singletons', () => {
   })
   test('BaseVariantComparisonContext', () => {
     expectTypeOf<typeof BaseVariantComparisonContext>().not.toBeNever()
+  })
+  test('BoundaryElementContext', () => {
+    expectTypeOf<typeof BoundaryElementContext>().not.toBeNever()
+  })
+  test('BoundaryElementContextValue', () => {
+    expectTypeOf<BoundaryElementContextValue>().toBeObject()
   })
   test('CalendarContext', () => {
     expectTypeOf<typeof CalendarContext>().not.toBeNever()
@@ -382,6 +400,12 @@ describe('sanity/_singletons', () => {
   test('IsLastPaneContext', () => {
     expectTypeOf<typeof IsLastPaneContext>().not.toBeNever()
   })
+  test('LayerContext', () => {
+    expectTypeOf<typeof LayerContext>().not.toBeNever()
+  })
+  test('LayerContextValue', () => {
+    expectTypeOf<LayerContextValue>().toBeObject()
+  })
   test('LiveUserApplicationContext', () => {
     expectTypeOf<typeof LiveUserApplicationContext>().not.toBeNever()
   })
@@ -405,6 +429,9 @@ describe('sanity/_singletons', () => {
   })
   test('MentionUserContext', () => {
     expectTypeOf<typeof MentionUserContext>().not.toBeNever()
+  })
+  test('MenuContentContext', () => {
+    expectTypeOf<typeof MenuContentContext>().not.toBeNever()
   })
   test('MountedToolsContext', () => {
     expectTypeOf<typeof MountedToolsContext>().not.toBeNever()
@@ -453,6 +480,12 @@ describe('sanity/_singletons', () => {
   })
   test('PortalBoundaryContextValue', () => {
     expectTypeOf<PortalBoundaryContextValue>().toBeObject()
+  })
+  test('PortalContext', () => {
+    expectTypeOf<typeof PortalContext>().not.toBeNever()
+  })
+  test('PortalContextValue', () => {
+    expectTypeOf<PortalContextValue>().toBeObject()
   })
   test('PresenceContext', () => {
     expectTypeOf<typeof PresenceContext>().not.toBeNever()
@@ -588,6 +621,21 @@ describe('sanity/_singletons', () => {
   })
   test('TasksUpsellContext', () => {
     expectTypeOf<typeof TasksUpsellContext>().not.toBeNever()
+  })
+  test('ToastContext', () => {
+    expectTypeOf<typeof ToastContext>().not.toBeNever()
+  })
+  test('ToastContextValue', () => {
+    expectTypeOf<ToastContextValue>().toBeObject()
+  })
+  test('ToastParams', () => {
+    expectTypeOf<ToastParams>().toBeObject()
+  })
+  test('TooltipDelayGroupContext', () => {
+    expectTypeOf<typeof TooltipDelayGroupContext>().not.toBeNever()
+  })
+  test('TooltipDelayGroupContextValue', () => {
+    expectTypeOf<TooltipDelayGroupContextValue>().toBeObject()
   })
   test('UnclaimedProjectContext', () => {
     expectTypeOf<typeof UnclaimedProjectContext>().not.toBeNever()

@@ -72,6 +72,18 @@ const filteredErrors = errors.filter((d) => {
     return false
   }
 
+  // Temporary workaround for the side-effect imports of the shared Sanity theme's style sheets
+  // (`@repo/eval-sanity-theme/*.css`) that the `sanity` and `sanity/_unstable-embedded` entries keep
+  // in their declaration output. A style sheet has no declarations, which TypeScript reports as
+  // TS2882 under skipLibCheck: false. Remove once the theme styles are bundled into the package.
+  if (
+    code === 2882 &&
+    file.fileName.includes('/packages/sanity/lib/') &&
+    ts.flattenDiagnosticMessageText(d.messageText, ' ').includes('@repo/eval-sanity-theme/')
+  ) {
+    return false
+  }
+
   // Temporary workaround for @module-federation/sdk declarations importing the optional "webpack"
   // peer dependency types. This originates in node_modules and does not affect runtime behavior.
   if (
