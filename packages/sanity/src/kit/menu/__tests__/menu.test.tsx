@@ -271,6 +271,56 @@ describe('MenuItem children', () => {
   })
 })
 
+describe('MenuItem role', () => {
+  it('takes the role of its caller, for the rows of a single choice', () => {
+    render(
+      <Menu>
+        <MenuItem aria-checked role="menuitemradio" text="Chosen" />
+        <MenuItem text="Plain" />
+      </Menu>,
+    )
+    expect(screen.getByRole('menuitemradio', {hidden: true, checked: true})).toHaveTextContent(
+      'Chosen',
+    )
+    expect(screen.getByRole('menuitem', {hidden: true})).toHaveTextContent('Plain')
+  })
+})
+
+describe('Menu with a header, a list and a footer', () => {
+  it('pins the header and footer around a list region that holds the items', () => {
+    const listRef = vi.fn()
+    render(
+      <Menu
+        footer={<span>Footer</span>}
+        header={<input aria-label="Filter" />}
+        list={{ref: listRef}}
+      >
+        <MenuItem text="One" />
+      </Menu>,
+    )
+    const menu = screen.getByRole('menu', {hidden: true})
+    const list = menu.querySelector('[data-ui="MenuList"]')
+    expect(list).toContainElement(screen.getByRole('menuitem', {hidden: true}))
+    expect(list).not.toContainElement(screen.getByLabelText('Filter', {selector: 'input'}))
+    expect(menu.querySelector('[data-ui="MenuHeader"]')).toContainElement(
+      screen.getByLabelText('Filter', {selector: 'input'}),
+    )
+    expect(menu.querySelector('[data-ui="MenuFooter"]')).toHaveTextContent('Footer')
+    expect(listRef).toHaveBeenCalledWith(list)
+  })
+
+  it('leaves the items directly in the menu without them', () => {
+    render(
+      <Menu>
+        <MenuItem text="One" />
+      </Menu>,
+    )
+    expect(
+      screen.getByRole('menu', {hidden: true}).querySelector('[data-ui="MenuList"]'),
+    ).toBeNull()
+  })
+})
+
 describe('Menu on its own', () => {
   it('renders its items open in place', () => {
     render(

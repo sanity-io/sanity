@@ -3,7 +3,6 @@ import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 // oxlint-disable-next-line no-restricted-imports -- the select is a ghost Button holding its own layout (glyph, value, chevron); Studio's Button only takes text and icons
 import {Button as UIButton, Label, TextInput} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
 import * as stylex from '@stylexjs/stylex'
 import {
   type ComponentProps,
@@ -21,7 +20,7 @@ import {
 import {CreateVariantInfoTooltipContext} from 'sanity/_singletons'
 import {Box, Flex, Text} from 'ui5'
 
-import {sx} from '../../../../kit/sx'
+import {MenuDivider} from '../../../../kit'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowStyles} from '../../../../ui-components/menuButton/menuOverflow.styles'
@@ -111,32 +110,10 @@ const styles = stylex.create({
   },
 
   // The menu: as wide as its select, never narrower than `MIN_MENU_WIDTH` (set inline). The search
-  // field stays pinned above the list, which scrolls as in every other studio menu. Long names end
-  // in an ellipsis instead of widening the menu.
+  // field is the menu's header, pinned above the list, which scrolls as in every other studio menu.
+  // Long names end in an ellipsis instead of widening the menu.
   menu: {
     maxWidth: `calc(100vw - 2 * ${primitives['--sanity-space-3']})`,
-    display: 'flex',
-    flexDirection: 'column',
-    flexGrow: 1,
-    flexShrink: 1,
-    flexBasis: '0%',
-    minHeight: 0,
-    overflow: 'hidden',
-  },
-
-  // The `display` of the `@sanity/ui` Stack is set with two classes, so this beats it with more
-  menuStack: {
-    display: {
-      'default': null,
-      ':not([hidden]):not([hidden]):not([hidden])': 'flex',
-    },
-    flexDirection: 'column',
-    flexGrow: 1,
-    flexShrink: 1,
-    flexBasis: '0%',
-    minHeight: 0,
-    gap: 0,
-    overflow: 'hidden',
   },
 
   menuItem: {
@@ -170,36 +147,6 @@ export interface CreateVariantPickerOption {
 }
 
 const NO_OPTIONS: CreateVariantPickerOption[] = []
-
-/**
- * The menu does not move the focus to an item when it opens (not even for a keyboard open): the
- * search field takes it, see `useFocusSearchOnOpen`.
- */
-const FilterMenu: ComponentType<ComponentProps<typeof Menu>> = ({ref, ...props}) => {
-  // The `Stack` inside the menu is rendered by `@sanity/ui` and takes no props, so it gets its
-  // StyleX class here: the search field stays pinned above the list, which scrolls
-  const handleRef = useCallback(
-    (element: HTMLDivElement | null) => {
-      const stack = element?.querySelector(':scope > [data-ui="Stack"]')
-      const classNames = stylex.props(styles.menuStack).className?.split(' ') ?? []
-      stack?.classList.add(...classNames)
-
-      if (typeof ref === 'function') return ref(element)
-      if (ref) ref.current = element
-      return undefined
-    },
-    [ref],
-  )
-
-  return (
-    <Menu
-      {...props}
-      {...sx(styles.menu, props.className, props.style)}
-      ref={handleRef}
-      shouldFocus={null}
-    />
-  )
-}
 
 /**
  * A Sanity icon in a box as wide as the ink it paints, so its left edge is the ink's left edge.
@@ -304,9 +251,9 @@ export const CreateVariantPicker: ComponentType<{
   const [filterQuery, setFilterQuery] = useState('')
   const [menuWidth, setMenuWidth] = useState<number | undefined>(undefined)
   const focusSearchField = useFocusSearchOnOpen()
-  const {scrollerRef: overflowRef, onOpen: scrollListToSelection} = useMenuOverflow()
-  // The list stays mounted while the menu is closed, so it keeps its scroll position. Each change
-  // to the search starts it at the top again; each open is handled by `useMenuOverflow`.
+  const {scrollerRef: overflowRef} = useMenuOverflow()
+  // The list mounts with each open, and `useMenuOverflow` starts it at the top or the selection. Each
+  // change to the search starts it at the top again.
   const listElement = useRef<HTMLDivElement | null>(null)
   const scrollListToTop = useCallback(() => {
     if (listElement.current) listElement.current.scrollTop = 0
@@ -368,8 +315,6 @@ export const CreateVariantPicker: ComponentType<{
           // The menu is as wide as its select, and never narrower than MIN_MENU_WIDTH.
           const trigger = document.getElementById(id)
           setMenuWidth(trigger ? trigger.getBoundingClientRect().width : undefined)
-          // The top of the list, or the selected option
-          scrollListToSelection()
         }}
         button={
           <UIButton
@@ -419,34 +364,39 @@ export const CreateVariantPicker: ComponentType<{
           </UIButton>
         }
         menu={
-          <FilterMenu
+          <Menu
             data-testid={testId}
+            header={
+              <Box padding={1}>
+                <TextInput
+                  // Named by the same text it shows, so a field with its own placeholder (the variant
+                  // search) is not announced as the generic "Search…".
+                  aria-label={
+                    filterPlaceholder ?? t('document-group.create-variant.filter-placeholder')
+                  }
+                  ref={focusSearchField}
+                  fontSize={1}
+                  onChange={(event) => {
+                    setFilterQuery(event.currentTarget.value)
+                    scrollListToTop()
+                  }}
+                  placeholder={
+                    filterPlaceholder ?? t('document-group.create-variant.filter-placeholder')
+                  }
+                  radius={2}
+                  value={filterQuery}
+                />
+              </Box>
+            }
+            list={{ref: scrollerRef, xstyle: menuOverflowStyles.scroller}}
+            gap={0}
             padding={1}
             style={{
               minWidth: `min(${MIN_MENU_WIDTH}, calc(100vw - 2 * var(--sui-space-3)))`,
               width: menuWidth,
             }}
+            xstyle={styles.menu}
           >
-            <Box flexShrink={0} padding={1}>
-              <TextInput
-                // Named by the same text it shows, so a field with its own placeholder (the variant
-                // search) is not announced as the generic "Search…".
-                aria-label={
-                  filterPlaceholder ?? t('document-group.create-variant.filter-placeholder')
-                }
-                ref={focusSearchField}
-                fontSize={1}
-                onChange={(event) => {
-                  setFilterQuery(event.currentTarget.value)
-                  scrollListToTop()
-                }}
-                placeholder={
-                  filterPlaceholder ?? t('document-group.create-variant.filter-placeholder')
-                }
-                radius={2}
-                value={filterQuery}
-              />
-            </Box>
             {sections.length === 0 ? (
               <Box data-testid={`${testId}-no-matches`} paddingX={3} paddingY={3}>
                 <Text muted size={1}>
@@ -454,42 +404,32 @@ export const CreateVariantPicker: ComponentType<{
                 </Text>
               </Box>
             ) : (
-              <Flex
-                className={stylex.props(menuOverflowStyles.scroller).className}
-                flexDirection="column"
-                flexGrow={1}
-                flexShrink={1}
-                minHeight="0"
-                overflowY="auto"
-                ref={scrollerRef}
-              >
-                {/* The 4px top, with the search field's 4px, puts the first row 8px below the field.
-                The 4px bottom, with the menu's own 4px, puts the last row 8px above the menu's
-                edge. */}
-                <Flex flexDirection="column" flexShrink={0} gap={1} paddingX={1} paddingY={1}>
-                  {sections.flatMap((section, index) => [
-                    ...(index > 0 ? [<MenuDivider key={`${section.key}-divider`} />] : []),
-                    ...(section.label
-                      ? [
-                          <Box
-                            key={`${section.key}-label`}
-                            paddingX={3}
-                            // The column's 4px top already sits above the first heading
-                            paddingTop={index === 0 ? 2 : 3}
-                            paddingBottom={2}
-                          >
-                            <Label muted size={1} style={{textTransform: 'uppercase'}}>
-                              {section.label}
-                            </Label>
-                          </Box>,
-                        ]
-                      : []),
-                    ...section.options.map(renderOption),
-                  ])}
-                </Flex>
+              /* The 4px top, with the search field's 4px, puts the first row 8px below the field.
+              The 4px bottom, with the menu's own 4px, puts the last row 8px above the menu's
+              edge. */
+              <Flex flexDirection="column" flexShrink={0} gap={1} paddingX={1} paddingY={1}>
+                {sections.flatMap((section, index) => [
+                  ...(index > 0 ? [<MenuDivider key={`${section.key}-divider`} />] : []),
+                  ...(section.label
+                    ? [
+                        <Box
+                          key={`${section.key}-label`}
+                          paddingX={3}
+                          // The column's 4px top already sits above the first heading
+                          paddingTop={index === 0 ? 2 : 3}
+                          paddingBottom={2}
+                        >
+                          <Label muted size={1} style={{textTransform: 'uppercase'}}>
+                            {section.label}
+                          </Label>
+                        </Box>,
+                      ]
+                    : []),
+                  ...section.options.map(renderOption),
+                ])}
               </Flex>
             )}
-          </FilterMenu>
+          </Menu>
         }
         popover={{
           constrainSize: true,

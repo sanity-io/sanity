@@ -104,6 +104,7 @@ export function MenuItem<E extends ElementType = 'button'>(props: MenuItemProps<
     ...rest
   } = props as MenuItemProps<ElementType> & {className?: string; style?: React.CSSProperties}
   const tone = toneProp === 'neutral' ? 'default' : toneProp
+  const itemRole = (rest as {role?: string}).role
   const items = use(KitMenuItemsContext)
 
   const itemStyles = stateStyles<{highlighted: boolean; disabled: boolean}>(
@@ -144,7 +145,7 @@ export function MenuItem<E extends ElementType = 'button'>(props: MenuItemProps<
         onClick?.(event)
         if (!event.defaultPrevented) items?.onItemClick?.()
       }}
-      render={As ? <As /> : undefined}
+      render={itemRole ? renderWithRole(As, itemRole) : As ? <As /> : undefined}
     >
       {icon ? <span {...sx(menuStyles.icon)}>{renderIcon(icon)}</span> : null}
       {text === undefined ? null : <span {...sx(menuStyles.text)}>{text}</span>}
@@ -155,6 +156,17 @@ export function MenuItem<E extends ElementType = 'button'>(props: MenuItemProps<
       {children}
     </UiMenuItem>
   )
+}
+
+/**
+ * The UI SDK item sets its own `role` after the props it is given, so a caller's role (v4 call
+ * sites give `menuitemradio` to the rows of a single choice) goes on the rendered element.
+ */
+function renderWithRole(As: ElementType | undefined, role: string) {
+  return function RenderWithRole(elementProps: Record<string, unknown>) {
+    const Element = As ?? 'div'
+    return <Element {...elementProps} role={role} />
+  }
 }
 
 function fontSizeBelow(fontSize: Responsive<number>): Responsive<number> {

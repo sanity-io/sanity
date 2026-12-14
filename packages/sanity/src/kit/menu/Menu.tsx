@@ -1,6 +1,6 @@
 import {type StyleXStyles} from '@stylexjs/stylex'
 import {Menu as UiMenu, MenuContent} from '@ui-sdk/react/menu'
-import {type HTMLProps, type ReactNode, use, useMemo} from 'react'
+import {type HTMLProps, type ReactNode, type Ref, use, useMemo} from 'react'
 import {KitMenuHostContext, KitMenuItemsContext} from 'sanity/_singletons'
 
 import {parsePlacement} from '../interactive/placement'
@@ -13,19 +13,34 @@ import {
 } from '../interactive/responsive'
 import {shared} from '../interactive/styles'
 import {Layer} from '../overlays/Layer'
-import {sx} from '../sx'
+import {sx, type StyleXArg} from '../sx'
 import {type MenuItemsValue} from './context'
 import {menuStyles} from './menuStyles'
 
 /** @public */
 export interface MenuProps extends Omit<
   HTMLProps<HTMLDivElement>,
-  'as' | 'height' | 'role' | 'tabIndex' | 'ref'
+  'as' | 'height' | 'list' | 'role' | 'tabIndex' | 'ref'
 > {
   /** StyleX styles from the caller, applied last. */
   xstyle?: StyleXStyles
   children?: ReactNode
   gap?: Responsive<number>
+  /**
+   * Pinned above the list, so a filter field stays in view while the list scrolls. With a
+   * `header`, a `footer`, or a `list`, the items sit in a list region of their
+   * own, `[data-ui="MenuList"]`, and that region scrolls when the popup is too short for them.
+   * Otherwise the popup itself scrolls.
+   */
+  header?: ReactNode
+  /** Pinned below the list, like the actions under a long list of choices. */
+  footer?: ReactNode
+  /** The list region that scrolls the items. It mounts each time the menu opens. */
+  list?: {
+    ref?: Ref<HTMLDivElement>
+    /** StyleX styles for the list, such as a `maxHeight`. */
+    xstyle?: StyleXArg
+  }
   /** Runs when an item is clicked, before the menu closes. */
   onItemClick?: () => void
   padding?: Responsive<number>
@@ -43,7 +58,10 @@ export function Menu(props: MenuProps) {
   const {
     children,
     className,
+    footer,
     gap = 1,
+    header,
+    list,
     onItemClick,
     padding = 1,
     shouldFocus: _shouldFocus,
@@ -54,6 +72,7 @@ export function Menu(props: MenuProps) {
   const host = use(KitMenuHostContext)
   const items = useMemo<MenuItemsValue>(() => ({onItemClick}), [onItemClick])
   const popover = host?.popover
+  const sectioned = Boolean(header || footer || list)
   const {align, side} = parsePlacement(popover?.placement)
 
   const content = (
@@ -66,6 +85,7 @@ export function Menu(props: MenuProps) {
             shared.surfaceVars,
             shared.popupMotion,
             menuStyles.content,
+            sectioned && menuStyles.sectioned,
             popover?.scheme === 'dark' && menuStyles.dark,
             popover?.scheme === 'light' && menuStyles.light,
             popover?.matchReferenceWidth && menuStyles.matchWidth,
@@ -86,7 +106,29 @@ export function Menu(props: MenuProps) {
       >
         {(state) => (
           <Layer {...sx(menuStyles.contents)} open={state.open}>
-            {children}
+            {sectioned ? (
+              <>
+                {header ? (
+                  <div data-ui="MenuHeader" {...sx(menuStyles.pinned)}>
+                    {header}
+                  </div>
+                ) : null}
+                <div
+                  data-ui="MenuList"
+                  ref={list?.ref}
+                  {...sx([menuStyles.list, gapStyles(gap), list?.xstyle])}
+                >
+                  {children}
+                </div>
+                {footer ? (
+                  <div data-ui="MenuFooter" {...sx(menuStyles.pinned)}>
+                    {footer}
+                  </div>
+                ) : null}
+              </>
+            ) : (
+              children
+            )}
           </Layer>
         )}
       </MenuContent>
