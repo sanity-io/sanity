@@ -51,7 +51,12 @@ import {audienceMarkSlot, variantMenuItemRow, variantsMenu} from './VariantsMenu
  * (`ReleasesMenuItem`) so both pickers have the same row height and title inset: a leading
  * column for the mark, then the title, then any trailing icon.
  */
-function AudienceMenuItemContent(props: {mark?: ReactNode; title: string; trailing?: ReactNode}) {
+/** @internal */
+export function AudienceMenuItemContent(props: {
+  mark?: ReactNode
+  title: string
+  trailing?: ReactNode
+}) {
   const {mark, title, trailing} = props
 
   return (

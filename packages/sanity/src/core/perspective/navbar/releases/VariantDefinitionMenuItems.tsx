@@ -1,5 +1,5 @@
 import {AddIcon} from '@sanity/icons/Add'
-import {Suspense, use} from 'react'
+import {type ComponentProps, Suspense, use} from 'react'
 import {VariantsModePromiseContext} from 'sanity/_singletons'
 import {useIntentLink} from 'sanity/router'
 
@@ -54,7 +54,14 @@ export function NewVariantDefinitionMenuItem(props: {onCreate: () => void}) {
  *
  * @internal
  */
-export function ViewVariantDefinitionsMenuItem() {
+export function ViewVariantDefinitionsMenuItem(
+  props: {
+    text?: string
+    /** Replaces the rhombus; `null` drops it, when a heading above already names the dimension. */
+    icon?: ComponentProps<typeof MenuItem>['icon'] | null
+    iconRight?: ComponentProps<typeof MenuItem>['iconRight']
+  } = {},
+) {
   const {t} = useTranslation()
   const {href, onClick} = useIntentLink({intent: VARIANTS_INTENT})
 
@@ -63,9 +70,10 @@ export function ViewVariantDefinitionsMenuItem() {
       as="a"
       data-testid="view-variant-definitions-menu-item"
       href={href}
-      icon={<VariantMark size="row" />}
+      icon={props.icon === null ? undefined : (props.icon ?? <VariantMark size="row" />)}
+      iconRight={props.iconRight}
       onClick={onClick}
-      text={t('navbar.variant.menu.view-variant-definitions')}
+      text={props.text ?? t('navbar.variant.menu.view-variant-definitions')}
     />
   )
 }

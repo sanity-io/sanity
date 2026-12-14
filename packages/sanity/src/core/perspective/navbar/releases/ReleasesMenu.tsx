@@ -1,11 +1,13 @@
+import {ArrowTopRightIcon} from '@sanity/icons/ArrowTopRight'
+import {CalendarIcon} from '@sanity/icons/Calendar'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {SearchIcon} from '@sanity/icons/Search'
 // oxlint-disable-next-line no-restricted-imports -- the chevron trigger needs the hit-area style only @sanity/ui Button accepts
 import {Button, TextInput} from '@sanity/ui'
 import {clsx} from 'clsx'
-import {type ChangeEvent, lazy, Suspense, useCallback, useState} from 'react'
+import {type ChangeEvent, lazy, Suspense, useCallback, useRef, useState} from 'react'
 import {styled} from 'styled-components'
-import {Box, Flex} from 'ui5'
+import {Box, Flex, VStack} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
@@ -13,9 +15,14 @@ import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOve
 import {useMenuOverflow} from '../../../../ui-components/menuButton/useMenuOverflow'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {ReleaseDetailLinkClicked} from '../../../releases/__telemetry__/releases.telemetry'
+import {CreateReleaseMenuItem} from '../../../releases/components/CreateReleaseMenuItem'
 import {ReleaseAvatarIcon} from '../../../releases/components/ReleaseAvatar'
 import {useReleasesUpsell} from '../../../releases/contexts/upsell/useReleasesUpsell'
 import {isReleaseDocument} from '../../../releases/store/types'
+import {useActiveReleases} from '../../../releases/store/useActiveReleases'
+import {isCardinalityOneRelease} from '../../../util/releaseUtils'
+import {VariantMark} from '../../../variants/components/VariantMark'
+import {VariantRowIcon, VariantsMark} from '../../../variants/components/VariantsMark'
 import {isVariantId} from '../../../variants/types'
 import {DEFAULT_VARIANT_TYPE_KEY} from '../../../variants/util/variantType'
 import {oversizedButtonStyle} from '../../styles'
@@ -27,7 +34,13 @@ import {GlobalPerspectiveButton} from '../GlobalPerspectiveButton'
 import {MenuSectionDivider} from '../MenuSectionDivider'
 import {usePerspectiveDetailLinkTrigger} from '../PerspectiveDetailLink'
 import {useStableMenuWidth} from '../useStableMenuWidth'
-import {ReleasesList, ReleasesMenuFooter} from './ReleasesList'
+import {
+  NoReleaseMark,
+  PerspectiveMenuGroupHeading,
+  PerspectiveMenuSummaryRow,
+  PerspectiveMenuViewHeader,
+} from './PerspectiveMenuRows'
+import {ReleasesList} from './ReleasesList'
 import {
   globalPerspectiveMenu,
   releasesMenuItemIcon,
@@ -36,6 +49,12 @@ import {
 } from './ReleasesMenu.css'
 import {useReleasesLabel} from './useReleasesLabel'
 import {useScrollIndicatorVisibility} from './useScrollIndicatorVisibility'
+import {
+  NewVariantDefinitionMenuItem,
+  ViewVariantDefinitionsMenuItem,
+} from './VariantDefinitionMenuItems'
+import {useSelectedVariantTitle, useVariantRows, VariantMenuSection} from './VariantMenuSection'
+import {ViewContentReleasesMenuItem} from './ViewContentReleasesMenuItem'
 
 const OversizedButton = styled(Button)`
   ${oversizedButtonStyle}
@@ -44,6 +63,11 @@ const OversizedButton = styled(Button)`
 // Opened from the menu, so the dialog (form, date handling) is fetched on first use rather
 // than with the navbar. Opening the menu starts the fetch, so the chunk is normally there by
 // the time the item is clicked and the dialog opens without a wait.
+/** The variant colour, as `VariantMark` paints it. */
+const VARIANT_MARK_COLOR = 'var(--card-badge-suggest-icon-color)'
+/** Default and No release: real but neutral (Default) or absent (No release), so muted. */
+const MUTED_MARK_COLOR = 'var(--card-muted-fg-color)'
+
 const importCreateReleaseDialog = () =>
   import('../../../releases/components/dialog/CreateReleaseDialog.lazy')
 
@@ -70,18 +94,36 @@ function ReleasesMenuChip({
   const setPerspective = useSetPerspective()
   const defaultPerspective = useGetDefaultPerspective()
   const {displayTitle, fullTitle, selectedPerspective} = useReleasesLabel()
+  // The chip names the whole view: the version or release, then the variant when one is picked
+  const variantTitle = useSelectedVariantTitle()
+  // The variant follows the version or release in the chip, led by its mark rather than a dot
   // Drafts disabled coerces the default name to `published`, so a truthy name
   // is not enough to tell a selection from the default perspective.
-  const canClearPerspective = selectedPerspective !== defaultPerspective
+  // Clearing resets the variant too, so the chip's × always returns to the default view
+  const canClearPerspective = selectedPerspective !== defaultPerspective || Boolean(variantTitle)
   // The tooltip names what kind of value the chip shows, as the variants chip names its type:
   // a release, or a version of the document (Drafts, Published)
   const pickerLabel = isReleaseDocument(selectedPerspective)
-    ? t('release.navbar.chip-label.release')
-    : t('release.navbar.chip-label.version')
+    ? t(
+        variantTitle
+          ? 'release.navbar.chip-label.release-and-variant'
+          : 'release.navbar.chip-label.release',
+      )
+    : t(
+        variantTitle
+          ? 'release.navbar.chip-label.version-and-variant'
+          : 'release.navbar.chip-label.version',
+      )
 
+  const setVariant = useSetVariant()
   const handleClearPerspective = useCallback(() => {
-    setPerspective(undefined)
-  }, [setPerspective])
+    if (variantTitle) {
+      // One navigation for both, so the studio never shows the release without its variant
+      setVariant({variantId: undefined, perspective: defaultPerspective})
+    } else {
+      setPerspective(undefined)
+    }
+  }, [defaultPerspective, setPerspective, setVariant, variantTitle])
 
   return (
     <GlobalPerspectiveButton
@@ -97,6 +139,9 @@ function ReleasesMenuChip({
         />
       }
       text={displayTitle}
+      secondary={
+        variantTitle ? {icon: <VariantMark size="inline" />, text: variantTitle} : undefined
+      }
       pickerLabel={pickerLabel}
       {...rest}
     />
@@ -137,6 +182,9 @@ export function ReleasesMenu({
       : t('release.navbar.filter-placeholder-no-releases')
   const [createBundleDialogOpen, setCreateBundleDialogOpen] = useState(false)
   const [filterQuery, setFilterQuery] = useState('')
+  // With variants the menu shows one dimension per row and opens a dimension's full list in place:
+  // 'root' is the first view, 'variant' and 'release' the full lists
+  const [view, setView] = useState<'root' | 'variant' | 'release'>('root')
   const {handleOpenDialog: handleOpenReleasesUpsellDialog, mode: releasesUpsellMode} =
     useReleasesUpsell()
   const {menuRef, menuStyle, lockMenuWidth, resetMenuWidth} = useStableMenuWidth()
@@ -210,7 +258,54 @@ export function ReleasesMenu({
     resetRangeVisibility()
     resetMenuWidth()
     setFilterQuery('')
+    setView('root')
   }, [resetMenuWidth, resetRangeVisibility])
+
+  // The row or back button that switched the view unmounts with it, which would drop focus to the
+  // page: the search field takes it, in every view, so typing filters the list in view
+  const searchRef = useRef<HTMLInputElement | null>(null)
+  const openView = useCallback((next: 'root' | 'variant' | 'release') => {
+    setFilterQuery('')
+    setView(next)
+    requestAnimationFrame(() => searchRef.current?.focus())
+  }, [])
+  const variantTitle = useSelectedVariantTitle()
+  const {displayTitle: perspectiveTitle, selectedPerspective} = useReleasesLabel()
+  const selectedReleaseTitle = isReleaseDocument(selectedPerspective) ? perspectiveTitle : undefined
+  const variantMatchCount = useVariantRows(view === 'root' ? filterQuery : '').length
+  // Counts for the full lists' title bars: variant definitions (Default aside) and releases
+  const variantDefinitionCount = Math.max(useVariantRows('').length - 1, 0)
+  const {data: activeReleases} = useActiveReleases()
+  const releaseCount = activeReleases.filter((release) => !isCardinalityOneRelease(release)).length
+  const isFiltering = filterQuery.trim().length > 0
+  // Each dimension keeps one mark on its row and on its full list's back row, so the two read as
+  // one place: the variant mark, and the calendar the release links in the footer use
+  // Marks as icon components, so they sit in the menu's icon column like every other icon
+  const variantMark = VariantRowIcon
+  // A picked release shows its own type icon, as a picked variant shows its rhombus; with none
+  // picked, an empty ring says nothing is applied
+  const releaseMark = isReleaseDocument(selectedPerspective) ? (
+    <ReleaseAvatarIcon release={selectedPerspective} size="small" />
+  ) : (
+    NoReleaseMark
+  )
+  // With variants, the first view shows Published and Drafts and puts the releases behind their
+  // row; a search lists every match
+  const listSection: 'all' | 'system' | 'releases' = !variantsEnabled
+    ? 'all'
+    : view === 'release'
+      ? 'releases'
+      : isFiltering
+        ? 'all'
+        : 'system'
+  const viewPlaceholder =
+    view === 'variant'
+      ? t('navbar.variant.menu.search-variants')
+      : view === 'release'
+        ? t('release.navbar.search-releases')
+        : areReleasesEnabled
+          ? t('release.navbar.filter-placeholder-with-variants')
+          : filterPlaceholder
 
   const {triggerRef, handleNavigate: handleNavigateToRelease} = usePerspectiveDetailLinkTrigger(
     ReleaseDetailLinkClicked,
@@ -244,10 +339,31 @@ export function ReleasesMenu({
             data-testid="release-menu"
             ref={menuRef}
             padding={0}
-            style={menuStyle}
+            // Wide enough for a release title and its date on one line each
+            style={variantsEnabled ? {minWidth: 320, ...menuStyle} : menuStyle}
           >
             {/* With variants: 4px below the field, the rule, then the first section's 4px top
             padding, an 8px gap to the first row */}
+            {variantsEnabled && view !== 'root' && (
+              // The list's title bar, above its search: it names where you are and how to go back
+              <Box flexShrink={0} paddingX={2} paddingTop={2}>
+                <PerspectiveMenuViewHeader
+                  backLabel={t('release.navbar.back')}
+                  count={view === 'variant' ? variantDefinitionCount : releaseCount}
+                  icon={view === 'variant' ? <VariantsMark /> : CalendarIcon}
+                  iconColor={
+                    view === 'variant' ? 'var(--card-badge-suggest-icon-color)' : undefined
+                  }
+                  label={
+                    view === 'variant'
+                      ? t('navbar.variant.menu.section-variant')
+                      : t('release.navbar.section-release')
+                  }
+                  onBack={() => openView('root')}
+                  testId={`perspective-menu-header-${view}`}
+                />
+              </Box>
+            )}
             <Box
               flexShrink={0}
               borderBottom={!variantsEnabled}
@@ -262,7 +378,8 @@ export function ReleasesMenu({
                 fontSize={1}
                 icon={SearchIcon}
                 onChange={handleFilterChange}
-                placeholder={filterPlaceholder}
+                placeholder={variantsEnabled ? viewPlaceholder : filterPlaceholder}
+                ref={searchRef}
                 radius={2}
                 value={filterQuery}
               />
@@ -276,26 +393,95 @@ export function ReleasesMenu({
               overflowY="auto"
               ref={variantsEnabled ? menuScrollerRef : undefined}
             >
-              <ReleasesList
-                areReleasesEnabled={areReleasesEnabled}
-                filterQuery={filterQuery}
-                setScrollContainer={setScrollContainer}
-                isRangeVisible={isRangeVisible}
-                scrollElementRef={scrollElementRef}
-                selectedPerspectiveName={selectedPerspectiveName}
-                handleOpenBundleDialog={handleOpenBundleDialog}
-                menuItemProps={menuItemProps}
-                onNavigateToRelease={showDetailLinks ? handleNavigateToRelease : undefined}
-                variantsEnabled={variantsEnabled}
-              />
+              {(!variantsEnabled || view !== 'variant') && (
+                <ReleasesList
+                  areReleasesEnabled={areReleasesEnabled}
+                  filterQuery={filterQuery}
+                  setScrollContainer={setScrollContainer}
+                  isRangeVisible={isRangeVisible}
+                  scrollElementRef={scrollElementRef}
+                  selectedPerspectiveName={selectedPerspectiveName}
+                  handleOpenBundleDialog={handleOpenBundleDialog}
+                  menuItemProps={menuItemProps}
+                  onNavigateToRelease={showDetailLinks ? handleNavigateToRelease : undefined}
+                  variantsEnabled={variantsEnabled}
+                  section={listSection}
+                  hideNoMatches={variantsEnabled && view === 'root' && variantMatchCount > 0}
+                />
+              )}
+              {variantsEnabled && view === 'root' && !isFiltering && (
+                // Option B: one group per dimension, each with its heading, its current value
+                // (opens the full list in place), its links and its create action. Each group is
+                // padded like the menu's other groups, with its rule first, so the space above
+                // and below every rule is the same.
+                <>
+                  <Box paddingX={2} paddingY={1}>
+                    <MenuSectionDivider placement="start" />
+                    <VStack gap={1}>
+                      <PerspectiveMenuGroupHeading
+                        icon={<VariantsMark />}
+                        iconColor="var(--card-badge-suggest-icon-color)"
+                        label={t('navbar.variant.menu.section-variant')}
+                        testId="perspective-menu-variant-group"
+                      />
+                      <PerspectiveMenuSummaryRow
+                        mark={variantMark}
+                        markColor={variantTitle ? VARIANT_MARK_COLOR : MUTED_MARK_COLOR}
+                        onOpen={() => openView('variant')}
+                        testId="perspective-menu-variant-row"
+                        value={variantTitle ?? t('navbar.variant.default')}
+                      />
+                      <ViewVariantDefinitionsMenuItem
+                        icon={ArrowTopRightIcon}
+                        text={t('navbar.variant.menu.view-all-variant-definitions')}
+                      />
+                      <NewVariantDefinitionMenuItem onCreate={handleCreateVariantDefinition} />
+                    </VStack>
+                  </Box>
+                  {areReleasesEnabled && (
+                    <Box paddingX={2} paddingTop={1} paddingBottom={2}>
+                      <MenuSectionDivider placement="start" />
+                      <VStack gap={1}>
+                        <PerspectiveMenuGroupHeading
+                          icon={CalendarIcon}
+                          label={t('release.navbar.section-release')}
+                          testId="perspective-menu-release-group"
+                        />
+                        <PerspectiveMenuSummaryRow
+                          mark={releaseMark}
+                          markColor={selectedReleaseTitle ? undefined : MUTED_MARK_COLOR}
+                          onOpen={() => openView('release')}
+                          testId="perspective-menu-release-row"
+                          value={selectedReleaseTitle ?? t('release.navbar.no-release')}
+                        />
+                        {/* One link to the Releases page, whose tabs hold releases and scheduled
+                        drafts */}
+                        <ViewContentReleasesMenuItem
+                          icon={ArrowTopRightIcon}
+                          text={t('release.menu.view-all-scheduled-content')}
+                        />
+                        <CreateReleaseMenuItem onCreateRelease={handleOpenBundleDialog} />
+                      </VStack>
+                    </Box>
+                  )}
+                </>
+              )}
+              {variantsEnabled && view === 'root' && isFiltering && (
+                <VariantMenuSection
+                  filterQuery={filterQuery}
+                  withDividerAbove
+                  withDividerBelow={false}
+                />
+              )}
+              {variantsEnabled && view === 'variant' && (
+                <VariantMenuSection
+                  filterQuery={filterQuery}
+                  showHeading={false}
+                  withDividerAbove={false}
+                  withDividerBelow={false}
+                />
+              )}
             </Flex>
-            {variantsEnabled && filterQuery.trim().length === 0 && (
-              <ReleasesMenuFooter
-                areReleasesEnabled={areReleasesEnabled}
-                handleOpenBundleDialog={handleOpenBundleDialog}
-                onCreateVariantDefinition={handleCreateVariantDefinition}
-              />
-            )}
           </Menu>
         }
         popover={{

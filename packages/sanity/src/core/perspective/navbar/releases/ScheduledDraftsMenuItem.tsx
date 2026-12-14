@@ -1,6 +1,6 @@
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {type ComponentType, useCallback} from 'react'
+import {type ComponentProps, type ComponentType, useCallback} from 'react'
 import {useIntentLink} from 'sanity/router'
 
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
@@ -14,7 +14,11 @@ import {useWorkspace} from '../../../studio/workspace'
 export const ScheduledDraftsMenuItem: ComponentType<{
   /** Replaces the default label. The variants beta's menu uses its own copy. */
   text?: string
-}> = ({text}) => {
+  /** Trailing icon, such as the arrow that says the link leaves the menu for another page. */
+  iconRight?: ComponentProps<typeof MenuItem>['iconRight']
+  /** Replaces the calendar; `null` drops it, when a heading above already names the dimension. */
+  icon?: ComponentProps<typeof MenuItem>['icon'] | null
+}> = ({icon, iconRight, text}) => {
   const {t} = useTranslation()
   const telemetry = useTelemetry()
   const isScheduledDraftsEnabled = useScheduledDraftsEnabled()
@@ -42,7 +46,8 @@ export const ScheduledDraftsMenuItem: ComponentType<{
       as="a"
       href={href}
       onClick={onClick}
-      icon={CalendarIcon}
+      icon={icon === null ? undefined : (icon ?? CalendarIcon)}
+      iconRight={iconRight}
       text={text ?? t('release.menu.scheduled-drafts')}
       data-testid="scheduled-drafts-menu-item"
     />

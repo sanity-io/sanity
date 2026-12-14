@@ -1749,6 +1749,30 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   'navbar.variant.menu.view-all': 'View all variant definitions',
   /** Link at the foot of the navbar releases menu to the Variants tool, while the navbar has no variants menu */
   'navbar.variant.menu.view-variant-definitions': 'View variant definitions',
+  /** Heading of the Variant section in the navbar perspective menu: the variant the whole studio shows */
+  'navbar.variant.menu.section-variant': 'Variant',
+  /** Link in the navbar menu's Variant group to the Variants tool, which leaves the menu */
+  'navbar.variant.menu.view-all-variant-definitions': 'View all variant definitions',
+  /** Placeholder of the search field in the navbar menu's full list of variants */
+  'navbar.variant.menu.search-variants': 'Search variants…',
+  /** Row below the first variants in the navbar perspective menu; shows the rest. `count` is how many more */
+  'navbar.variant.menu.show-all-variants': 'Show {{count}} more',
+  /** Tooltip label of the navbar chip when it names a version or release and a variant */
+  'release.navbar.chip-label.version-and-variant': 'Version · Variant',
+  /** Label of the Release row in the navbar perspective menu, and heading of its full list */
+  'release.navbar.section-release': 'Release',
+  /** Value of the Release row in the navbar perspective menu when no release is picked */
+  'release.navbar.no-release': 'No release',
+  /** Back button in the title bar of the navbar menu's full lists */
+  'release.navbar.back': 'Back',
+  /** Placeholder of the navbar menu's search when it finds versions, variants and releases */
+  'release.navbar.filter-placeholder-with-variants': 'Search versions, variants and releases…',
+  /** Link in the navbar menu's Release group to the Releases page (releases and scheduled drafts), which leaves the menu */
+  'release.menu.view-all-scheduled-content': 'View all scheduled content',
+  /** Placeholder of the search field in the navbar menu's full list of releases */
+  'release.navbar.search-releases': 'Search releases…',
+  /** Tooltip label of the navbar chip when it names a release and a variant */
+  'release.navbar.chip-label.release-and-variant': 'Release · Variant',
   /** Item at the foot of the navbar releases menu that creates a variant definition, while the navbar has no variants menu */
   'navbar.variant.menu.new-variant-definition': 'New variant definition',
   /** Tooltip for the link that opens an audience's page from the variants selection menu. */
