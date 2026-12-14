@@ -156,7 +156,7 @@ export function TextInput(props: TextInputProps) {
     ref,
     style,
     suffix,
-    type,
+    type = 'text',
     value,
     weight = 'regular',
     xstyle,
