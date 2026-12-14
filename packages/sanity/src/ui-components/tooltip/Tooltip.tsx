@@ -1,34 +1,80 @@
-import {type HotkeysProps} from '@sanity/ui'
+import {clsx} from 'clsx'
 import {
-  // oxlint-disable-next-line no-restricted-imports
-  Tooltip as UITooltip,
-  // oxlint-disable-next-line no-restricted-imports
-  type TooltipProps as UITooltipProps,
-} from '@sanity/ui/tooltip'
-import {type RefAttributes} from 'react'
-import {Text, Flex, Box} from 'ui5'
+  cloneElement,
+  type ComponentProps,
+  type FocusEvent,
+  isValidElement,
+  type PointerEvent,
+  type ReactElement,
+  type ReactNode,
+  type RefAttributes,
+  type SyntheticEvent,
+  use,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useState,
+} from 'react'
+import {createPortal} from 'react-dom'
+import {TooltipDelayGroupContext} from 'sanity/_singletons'
+import {Box, Flex, type Placement, Text} from 'ui5'
 
 import {Hotkeys} from '../../core/components/Hotkeys'
-import {TOOLTIP_DELAY_PROPS} from './constants'
+import {composeRefs} from '../hooks/composeRefs'
+import {usePortal} from '../portal/usePortal'
+import {toneClassName} from '../tones/tones'
+import {TOOLTIP_OPEN_DELAY} from './constants'
+import {tooltip} from './Tooltip.css'
 
 /** @internal */
+export type TooltipProps = {
+  /** The element the tooltip describes. It must take event handler props. */
+  children?: ReactElement<Record<string, unknown>>
+  content?: ReactNode
+  /** Keys shown as keycaps after a `string` `content`. */
+  hotkeys?: string[]
+  /** Keeps the tooltip from opening, without remounting the trigger. */
+  disabled?: boolean
+  /** Where the tooltip sits relative to the trigger. The browser flips it when it would overflow. */
+  placement?: Placement
+  /** No effect. The tooltip renders in the browser's top layer. */
+  portal?: boolean | string
+  /** No effect. CSS `position-try-fallbacks` flips the tooltip. */
+  fallbackPlacements?: Placement[]
+  /** No effect. The tooltip always fades in. */
+  animate?: boolean
+  /** No effect. The viewport is the boundary. */
+  boundaryElement?: HTMLElement | null
+  /** No effect. Every tooltip waits the shared open delay, or none in a delay group. */
+  delay?: number | {open?: number; close?: number}
+  /** No effect. A tooltip never takes the pointer. */
+  modal?: boolean
+  /** No effect. */
+  zOffset?: number
+  /** No effect. */
+  scheme?: string
+} & Omit<ComponentProps<'div'>, 'children' | 'content' | 'ref'>
 
-export type TooltipProps = Omit<UITooltipProps, 'arrow' | 'padding' | 'shadow'> & {
-  hotkeys?: HotkeysProps['keys']
-}
+const POPOVER_HINT = 'hint'
 
-const TOOLTIP_SHARED_PROPS: UITooltipProps = {
-  animate: true,
-  arrow: false,
-  boundaryElement: null,
-  delay: TOOLTIP_DELAY_PROPS,
-  fallbackPlacements: ['bottom-start', 'bottom-end', 'top-start', 'top-end'],
-  placement: 'bottom',
-  portal: true,
+/** Runs `own` after the handler the trigger element already had, if any. */
+function chain<E extends SyntheticEvent<HTMLElement>>(
+  own: (event: E) => void,
+  existing: unknown,
+): (event: E) => void {
+  if (typeof existing !== 'function') return own
+  return (event) => {
+    existing(event)
+    own(event)
+  }
 }
 
 /**
- * Customized Sanity UI <Tooltip> with limited layout options and support for showing hotkeys.
+ * Customized tooltip with limited layout options and support for showing hotkeys. It opens on
+ * hover (after a shared delay) and on keyboard focus, over the native `popover="hint"` element
+ * and CSS anchor positioning, and works on any trigger element. `@sanity/ui` 5's own `Tooltip`
+ * opens through `interestfor`, which only a `<button>` or `<a href>` can take.
  *
  * In just about all cases, its strongly recommended that you pass a string to the `content` prop.
  * This helps simplify i18n and encourages short and concise.
@@ -38,34 +84,142 @@ const TOOLTIP_SHARED_PROPS: UITooltipProps = {
  * @internal
  */
 export function Tooltip(props: TooltipProps & RefAttributes<HTMLDivElement>) {
-  const {ref, content, hotkeys, ...rest} = props
+  const {
+    children,
+    className,
+    content,
+    disabled,
+    hotkeys,
+    placement = 'bottom',
+    ref,
+    style,
+    // Props with no effect on the native tooltip, kept so existing call sites still type-check
+    animate: _animate,
+    boundaryElement: _boundaryElement,
+    delay: _delay,
+    fallbackPlacements: _fallbackPlacements,
+    modal: _modal,
+    portal: _portal,
+    scheme: _scheme,
+    zOffset: _zOffset,
+    ...rest
+  } = props
 
-  if (typeof content === 'string') {
-    return (
-      <UITooltip
-        {...TOOLTIP_SHARED_PROPS}
-        content={
-          <Flex alignItems="center">
-            {content && (
-              <Box flexBasis="0%" flexGrow={1} padding={1}>
-                <Text size={1} as="div" trim={true}>
-                  {content}
-                </Text>
-              </Box>
-            )}
-            {hotkeys && (
-              <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
-                <Hotkeys keys={hotkeys} />
-              </Box>
-            )}
-          </Flex>
+  const id = useId()
+  const anchorName = `--sanity-tooltip-${id.replaceAll(/[^\w-]/g, '')}`
+  const group = use(TooltipDelayGroupContext)
+  const {element: portalElement} = usePortal()
+  /** The trigger element the pointer or keyboard focus is on, until it leaves or is pressed. */
+  const [engaged, setEngaged] = useState<HTMLElement | null>(null)
+  const [open, setOpen] = useState(false)
+  const canOpen = Boolean(content) && !disabled
+  const trigger = canOpen ? engaged : null
+  const visible = open && trigger !== null
+
+  useEffect(() => {
+    if (!trigger) return undefined
+    const timer = setTimeout(() => setOpen(true), group?.getOpenDelay() ?? TOOLTIP_OPEN_DELAY)
+    return () => clearTimeout(timer)
+  }, [group, trigger])
+
+  useEffect(() => {
+    if (!visible) return undefined
+    group?.notifyOpen()
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setEngaged(null)
+      setOpen(false)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      group?.notifyClose()
+    }
+  }, [group, visible])
+
+  useLayoutEffect(() => {
+    if (!visible) return undefined
+    trigger.style.setProperty('anchor-name', anchorName)
+    return () => {
+      trigger.style.removeProperty('anchor-name')
+    }
+  }, [anchorName, trigger, visible])
+
+  const tooltipRef = useMemo(
+    () =>
+      composeRefs<HTMLDivElement>((node) => {
+        // jsdom has no Popover API; there the element is simply displayed
+        if (node && typeof node.showPopover === 'function' && !node.matches(':popover-open')) {
+          node.showPopover()
         }
-        padding={1}
-        ref={ref}
-        {...rest}
-      />
-    )
+      }, ref),
+    [ref],
+  )
+
+  if (!isValidElement(children)) return null
+
+  const disengage = () => {
+    setEngaged(null)
+    setOpen(false)
   }
 
-  return <UITooltip {...TOOLTIP_SHARED_PROPS} content={content} ref={ref} {...rest} />
+  const childProps = children.props
+  const triggerProps: Record<string, unknown> = {
+    'aria-describedby': visible ? id : childProps['aria-describedby'],
+    'onPointerEnter': chain((event: PointerEvent<HTMLElement>) => {
+      if (event.pointerType !== 'touch') setEngaged(event.currentTarget)
+    }, childProps.onPointerEnter),
+    'onPointerLeave': chain(disengage, childProps.onPointerLeave),
+    'onPointerDown': chain(disengage, childProps.onPointerDown),
+    'onFocus': chain((event: FocusEvent<HTMLElement>) => {
+      if (event.currentTarget.matches(':focus-visible')) setEngaged(event.currentTarget)
+    }, childProps.onFocus),
+    'onBlur': chain(disengage, childProps.onBlur),
+  }
+
+  return (
+    <>
+      {cloneElement(children, triggerProps)}
+      {visible &&
+        portalElement &&
+        createPortal(
+          <Box
+            data-ui="Tooltip"
+            {...rest}
+            className={clsx(
+              tooltip,
+              toneClassName('default'),
+              `sui-placement-${placement}`,
+              className,
+            )}
+            id={id}
+            padding={typeof content === 'string' ? 1 : 2}
+            popover={POPOVER_HINT}
+            radius={2}
+            ref={tooltipRef}
+            role="tooltip"
+            shadow={2}
+            style={{...style, positionAnchor: anchorName}}
+          >
+            {typeof content === 'string' ? (
+              <Flex alignItems="center">
+                <Box flexBasis="0%" flexGrow={1} padding={1}>
+                  <Text size={1} as="div" trim={true}>
+                    {content}
+                  </Text>
+                </Box>
+                {hotkeys && (
+                  <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
+                    <Hotkeys keys={hotkeys} />
+                  </Box>
+                )}
+              </Flex>
+            ) : (
+              content
+            )}
+          </Box>,
+          portalElement,
+        )}
+    </>
+  )
 }

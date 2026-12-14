@@ -1,23 +1,43 @@
-/* oxlint-disable no-restricted-imports */
-import {
-  TooltipDelayGroupProvider as UITooltipDelayGroupProvider,
-  type TooltipDelayGroupProviderProps as UITooltipDelayGroupProviderProps,
-} from '@sanity/ui/tooltip'
+import {type ReactNode, useMemo, useRef} from 'react'
+import {TooltipDelayGroupContext, type TooltipDelayGroupContextValue} from 'sanity/_singletons'
 
-import {TOOLTIP_DELAY_PROPS} from '../tooltip/constants'
+import {TOOLTIP_GROUP_WARM_MS, TOOLTIP_OPEN_DELAY} from '../tooltip/constants'
 
 /** @internal */
-export type TooltipDelayGroupProviderProps = Omit<UITooltipDelayGroupProviderProps, 'delay'>
+export interface TooltipDelayGroupProviderProps {
+  children?: ReactNode
+}
 
 /**
- * Opinionated Sanity UI <TooltipDelayGroupProvider> which forces the same delay to all tooltips.
+ * Groups the tooltips below it: the first still waits the shared open delay, but while one is
+ * showing, and for a moment after it closes, the others open at once.
  *
  * @internal
  */
 export const TooltipDelayGroupProvider = (props: TooltipDelayGroupProviderProps) => {
+  const openCount = useRef(0)
+  const lastClosedAt = useRef(Number.NEGATIVE_INFINITY)
+
+  const value = useMemo(
+    (): TooltipDelayGroupContextValue => ({
+      getOpenDelay: () =>
+        openCount.current > 0 || performance.now() - lastClosedAt.current < TOOLTIP_GROUP_WARM_MS
+          ? 0
+          : TOOLTIP_OPEN_DELAY,
+      notifyOpen: () => {
+        openCount.current += 1
+      },
+      notifyClose: () => {
+        openCount.current = Math.max(0, openCount.current - 1)
+        lastClosedAt.current = performance.now()
+      },
+    }),
+    [],
+  )
+
   return (
-    <UITooltipDelayGroupProvider delay={TOOLTIP_DELAY_PROPS}>
+    <TooltipDelayGroupContext.Provider value={value}>
       {props.children}
-    </UITooltipDelayGroupProvider>
+    </TooltipDelayGroupContext.Provider>
   )
 }
