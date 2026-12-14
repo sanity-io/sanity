@@ -27,6 +27,11 @@ export const diffCard = css({
       textDecoration: 'none',
     },
 
+    // The kit Card is a block unless told otherwise: an `ins`, a `del` or a `span` flows with the text
+    '&:not(div)': {
+      display: 'inline',
+    },
+
     '&[data-hover]': {
       '&::after': {
         content: '""',
