@@ -1,6 +1,5 @@
 import {render, screen, waitFor, within} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
-import {createRef} from 'react'
 import {beforeAll, describe, expect, it, vi} from 'vitest'
 
 import {Menu, MenuButton, MenuDivider, MenuGroup, MenuItem} from '..'
@@ -199,8 +198,8 @@ describe('MenuItem contract', () => {
   })
 
   it('forwards the ref to the element it renders as', async () => {
-    const buttonRef = createRef<HTMLButtonElement>()
-    const linkRef = createRef<HTMLAnchorElement>()
+    const buttonRef = {current: null as HTMLButtonElement | null}
+    const linkRef = {current: null as HTMLAnchorElement | null}
     await open(
       <Menu>
         <MenuItem ref={buttonRef} text="Button" />
