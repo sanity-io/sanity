@@ -80,6 +80,73 @@ function parsePlacement(placement: MenuPopoverPlacement) {
 }
 
 /**
+ * The props of a Base UI positioner and popup for a popover of `MenuPopoverProps`: the same
+ * surface for the popup of a menu and the popup of an autocomplete.
+ *
+ * @internal
+ */
+export function usePopoverParts(popover: MenuPopoverProps, defaultPlacement: MenuPopoverPlacement) {
+  const {
+    className,
+    constrainSize,
+    disabled,
+    floatingBoundary,
+    matchReferenceWidth,
+    overflow = 'auto',
+    placement = defaultPlacement,
+    preventOverflow,
+    radius,
+    referenceElement,
+    scheme,
+    shadow,
+    style,
+    tone = 'default',
+    width,
+    'data-testid': dataTestId,
+    'data-ui': dataUi,
+  } = popover
+  const layer = useLayer()
+  const portal = usePortal()
+  const boundary = useBoundaryElement()
+  const {side, align} = parsePlacement(placement)
+
+  return {
+    disabled,
+    anchorElement: referenceElement,
+    portalContainer: portal.element ?? undefined,
+    positioner: {
+      side,
+      align,
+      sideOffset: 4,
+      collisionPadding: 4,
+      collisionAvoidance: {
+        side: 'flip' as const,
+        align:
+          preventOverflow || constrainSize || matchReferenceWidth
+            ? ('shift' as const)
+            : ('flip' as const),
+      },
+      collisionBoundary: floatingBoundary ?? boundary.element ?? undefined,
+      className: menuPositioner,
+      style: {zIndex: layer.zIndex},
+    },
+    popup: {
+      'data-ui': dataUi,
+      'data-testid': dataTestId,
+      'data-tone': tone,
+      'data-scheme': scheme,
+      'data-overflow': overflow,
+      'data-constrain-size': constrainSize || matchReferenceWidth ? '' : undefined,
+      'data-match-width': matchReferenceWidth ? '' : undefined,
+      'data-radius': baseValue(radius),
+      'data-shadow': baseValue(shadow),
+      'className': clsx(surfaceTone[tone], menuPopup, className),
+      'style': typeof width === 'number' ? {...style, width} : style,
+    },
+  }
+}
+
+/**
  * The surface a menu opens in: a Base UI popover (portal, positioner and popup) anchored to
  * `anchorElement`. Dismissal is not Base UI's: the `Menu` inside owns Escape, clicks outside and
  * focus leaving, because its callbacks are part of the `Menu` API.
@@ -94,68 +161,19 @@ export function MenuPopover(props: {
   popover?: MenuPopoverProps
 }) {
   const {anchorElement, children, defaultPlacement = 'bottom', open, popover = {}} = props
-  const {
-    className,
-    constrainSize,
-    disabled,
-    floatingBoundary,
-    matchReferenceWidth,
-    overflow = 'auto',
-    placement = defaultPlacement,
-    preventOverflow,
-    radius,
-    referenceBoundary,
-    referenceElement,
-    scheme,
-    shadow,
-    style,
-    tone = 'default',
-    width,
-    ...rest
-  } = popover
-  const layer = useLayer()
-  const portal = usePortal()
-  const boundary = useBoundaryElement()
-  const {side, align} = parsePlacement(placement)
-  const collisionBoundary = floatingBoundary ?? boundary.element ?? undefined
-  const anchor = referenceElement ?? anchorElement
-  const dataTestId = rest['data-testid']
-  const dataUi = rest['data-ui']
+  const parts = usePopoverParts(popover, defaultPlacement)
 
-  if (disabled) return null
+  if (parts.disabled) return null
 
   return (
     <BasePopover.Root open={open} modal={false} onOpenChange={keepOpenState}>
-      <BasePopover.Portal container={portal.element ?? undefined}>
-        <BasePopover.Positioner
-          anchor={anchor}
-          side={side}
-          align={align}
-          sideOffset={4}
-          collisionPadding={4}
-          collisionAvoidance={{
-            side: 'flip',
-            align: preventOverflow || constrainSize || matchReferenceWidth ? 'shift' : 'flip',
-          }}
-          collisionBoundary={collisionBoundary}
-          className={menuPositioner}
-          style={{zIndex: layer.zIndex}}
-        >
+      <BasePopover.Portal container={parts.portalContainer}>
+        <BasePopover.Positioner anchor={parts.anchorElement ?? anchorElement} {...parts.positioner}>
           <BasePopover.Popup
             initialFocus={false}
             finalFocus={false}
             role="presentation"
-            data-ui={dataUi}
-            data-testid={dataTestId}
-            data-tone={tone}
-            data-scheme={scheme}
-            data-overflow={overflow}
-            data-constrain-size={constrainSize || matchReferenceWidth ? '' : undefined}
-            data-match-width={matchReferenceWidth ? '' : undefined}
-            data-radius={baseValue(radius)}
-            data-shadow={baseValue(shadow)}
-            className={clsx(surfaceTone[tone], menuPopup, className)}
-            style={typeof width === 'number' ? {...style, width} : style}
+            {...parts.popup}
           >
             {children}
           </BasePopover.Popup>
