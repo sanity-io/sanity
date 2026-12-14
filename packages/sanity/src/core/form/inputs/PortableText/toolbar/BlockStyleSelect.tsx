@@ -2,13 +2,11 @@ import {useEditor} from '@portabletext/editor'
 import {isActiveStyle} from '@portabletext/editor/selectors'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {memo, type MouseEvent, type ReactNode, useCallback, useMemo} from 'react'
-import {styled} from 'styled-components'
-import {Text} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuButton, type MenuButtonProps} from '../../../../../ui-components/menuButton/MenuButton'
-import {MenuItem} from '../../../../../ui-kit'
+import {MenuItem, Text} from '../../../../../ui-kit'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {usePortableTextMemberSchemaTypes} from '../contexts/PortableTextMemberSchemaTypes'
 import {
@@ -21,6 +19,7 @@ import {
   Heading6,
   Normal,
 } from '../text/textStyles'
+import {menuItem} from './BlockStyleSelect.css'
 import {useActiveStyleKeys, useFocusBlock} from './hooks'
 import {type BlockStyleItem} from './types'
 import {useApplicableSchema} from './useApplicableSchema'
@@ -32,16 +31,6 @@ interface BlockStyleSelectProps {
   items: BlockStyleItem[]
   boundaryElement: HTMLDivElement | null
 }
-
-const StyledMenuItem = styled(MenuItem)`
-  /* Change the border color variable used by BlockQuote
-  to make the border visible when the MenuItem is selected */
-  &[data-selected] {
-    [data-option='blockquote'] {
-      --card-border-color: var(--card-muted-fg-color);
-    }
-  }
-`
 
 const MENU_POPOVER_PROPS: MenuButtonProps['popover'] = {
   constrainSize: true,
@@ -183,14 +172,15 @@ export const BlockStyleSelect = memo(function BlockStyleSelect(
         {items.map((item) => {
           const itemDisabled = _disabled || !applicable.styles.has(item.style)
           return (
-            <StyledMenuItem
+            <MenuItem
+              className={menuItem}
               disabled={itemDisabled}
               key={item.key}
               pressed={activeItems.includes(item)}
               onClick={itemDisabled ? undefined : () => handleChange(item)}
             >
               {renderOption(item)}
-            </StyledMenuItem>
+            </MenuItem>
           )
         })}
       </Menu>

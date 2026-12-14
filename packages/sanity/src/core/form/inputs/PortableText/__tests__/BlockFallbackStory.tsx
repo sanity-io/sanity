@@ -1,6 +1,4 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
-
+import {Card, Text, VStack} from '../../../../../ui-kit'
 import {BlockObjectFallback, TextBlockFallback} from '../BlockFallback'
 
 const DEFAULT_GUTTER = {hasBlockActions: false, isFullscreen: false, nested: false}

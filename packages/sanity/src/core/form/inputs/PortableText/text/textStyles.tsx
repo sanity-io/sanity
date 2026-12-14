@@ -1,6 +1,8 @@
+import {clsx} from 'clsx'
 import {type ComponentProps, type ComponentType, type HTMLProps} from 'react'
-import {styled} from 'styled-components'
-import {Heading, Text} from 'ui5'
+
+import {Heading, Text} from '../../../../../ui-kit'
+import {blockQuote, textContainer} from './textStyles.css'
 
 type TextStyleProps = Omit<HTMLProps<HTMLDivElement>, 'as' | 'ref'>
 type BlockQuoteStyleProps = Omit<HTMLProps<HTMLQuoteElement>, 'as' | 'ref'>
@@ -9,9 +11,9 @@ type HeadingStyleProps = Omit<ComponentProps<typeof Heading>, 'as'>
 /**
  * Without this container, editing with Android breaks due to how Text is styled via `responsiveFont` in `@sanity/ui`
  */
-export const TextContainer = styled.div`
-  display: block;
-`
+export function TextContainer({className, ...rest}: ComponentProps<'div'>) {
+  return <div {...rest} className={clsx(textContainer, className)} />
+}
 
 /**
  * Portable Text Input built in style
@@ -81,32 +83,19 @@ export const Heading6 = ({children, ...rest}: TextStyleProps) => (
   </Heading>
 )
 
-const BlockQuoteRoot = styled.blockquote`
-  position: relative;
-  display: block;
-  margin: 0;
-  padding-left: ${({theme}) => theme.sanity.space[3] /* oxlint-disable-line no-deprecated -- will fix in follow up PR */}px;
-
-  &::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: -4px;
-    bottom: -4px;
-    width: 3px;
-    background: var(--card-border-color);
-  }
-`
-
 /**
  * Styled component for Portable Text 'blockquote' style
  */
 export const BlockQuote = ({children, ...rest}: TextStyleProps) => (
-  <BlockQuoteRoot data-testid="text-style--blockquote" {...(rest as BlockQuoteStyleProps)}>
+  <blockquote
+    data-testid="text-style--blockquote"
+    {...(rest as BlockQuoteStyleProps)}
+    className={clsx(blockQuote, (rest as BlockQuoteStyleProps).className)}
+  >
     <Text as="p" trim={true}>
       {children}
     </Text>
-  </BlockQuoteRoot>
+  </blockquote>
 )
 
 /**

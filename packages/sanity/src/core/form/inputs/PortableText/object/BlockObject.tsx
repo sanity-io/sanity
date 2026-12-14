@@ -7,6 +7,7 @@ import {
   type UploadState,
 } from '@sanity/types'
 import {isEqual} from '@sanity/util/paths'
+import {clsx} from 'clsx'
 import {
   type MouseEvent,
   type PropsWithChildren,
@@ -16,9 +17,10 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Flex, Box, type PaddingProps} from 'ui5'
 
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
+import {Box, Card, Flex, type PaddingProps} from '../../../../../ui-kit'
+import {DEBUG} from '../../../../changeIndicators/constants'
 import {useHoveredChange} from '../../../../changeIndicators/useHoveredChange'
 import {pathToString} from '../../../../field/paths/helpers'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -50,13 +52,15 @@ import {useMemberValidation} from '../hooks/useMemberValidation'
 import {usePortableTextMarkers} from '../hooks/usePortableTextMarkers'
 import {usePortableTextMemberItem} from '../hooks/usePortableTextMembers'
 import {
-  BlockActionsInner,
-  BlockActionsOuter,
-  ChangeIndicatorWrapper,
-  PreviewContainer,
-  Root,
-  TooltipBox,
-} from './BlockObject.styles'
+  blockActionsInner,
+  blockActionsOuter,
+  changeIndicatorWrapper,
+  changeIndicatorWrapperDebug,
+  changeIndicatorWrapperHidden,
+  previewContainer,
+  root,
+  tooltipBox,
+} from './BlockObject.css'
 import {BlockObjectActionsMenu} from './BlockObjectActionsMenu'
 import {ObjectEditModal} from './modals/ObjectEditModal'
 
@@ -225,13 +229,13 @@ export function BlockObject(props: BlockObjectProps) {
   const toolTipContent = useMemo(
     () =>
       (tooltipEnabled && (
-        <TooltipBox>
+        <Box className={tooltipBox}>
           <Markers
             markers={markers}
             validation={validation}
             renderCustomMarkers={renderCustomMarkers}
           />
-        </TooltipBox>
+        </Box>
       )) ||
       null,
     [Markers, markers, renderCustomMarkers, tooltipEnabled, validation],
@@ -320,7 +324,7 @@ export function BlockObject(props: BlockObjectProps) {
   return (
     <Box ref={setRef} contentEditable={false}>
       <Flex paddingBottom={1} marginY={3} style={debugRender()}>
-        <PreviewContainer {...innerPaddingProps}>
+        <Box className={previewContainer} {...innerPaddingProps}>
           <Box flexBasis="0%" flexGrow={1}>
             <Tooltip
               placement="top"
@@ -336,8 +340,8 @@ export function BlockObject(props: BlockObjectProps) {
           </Box>
 
           {blockActionsEnabled && (
-            <BlockActionsOuter contentEditable={false} marginRight={3}>
-              <BlockActionsInner>
+            <Box className={blockActionsOuter} contentEditable={false} marginRight={3}>
+              <Flex className={blockActionsInner}>
                 {focused && (
                   <BlockActions
                     block={value}
@@ -345,13 +349,17 @@ export function BlockObject(props: BlockObjectProps) {
                     renderBlockActions={renderBlockActions}
                   />
                 )}
-              </BlockActionsInner>
-            </BlockActionsOuter>
+              </Flex>
+            </Box>
           )}
 
           {changeIndicatorVisible && (
-            <ChangeIndicatorWrapper
-              $hasChanges={memberItem.member.item.changed}
+            <div
+              className={clsx(
+                changeIndicatorWrapper,
+                DEBUG && changeIndicatorWrapperDebug,
+                !memberItem.member.item.changed && changeIndicatorWrapperHidden,
+              )}
               contentEditable={false}
             >
               <StyledChangeIndicatorWithProvidedFullPath
@@ -360,10 +368,10 @@ export function BlockObject(props: BlockObjectProps) {
                 path={memberItem.member.item.path}
                 withHoverEffect={false}
               />
-            </ChangeIndicatorWrapper>
+            </div>
           )}
           {changeHovered && <ReviewChangesHighlightBlock $fullScreen={Boolean(isFullscreen)} />}
-        </PreviewContainer>
+        </Box>
       </Flex>
     </Box>
   )
@@ -421,8 +429,9 @@ export const DefaultBlockObjectComponent = (props: BlockProps) => {
 
   return (
     <>
-      <Root
+      <Card
         aria-label={t('inputs.portable-text.block.aria-label')}
+        className={root}
         data-focused={focused ? '' : undefined}
         data-image-preview={isImagePreview ? '' : undefined}
         data-invalid={hasError ? '' : undefined}
@@ -434,6 +443,7 @@ export const DefaultBlockObjectComponent = (props: BlockProps) => {
         flex={1}
         onDoubleClick={handleDoubleClickToOpen}
         padding={isImagePreview ? 0 : 1}
+        radius={1}
         tone={tone}
       >
         {renderPreview({
@@ -454,7 +464,7 @@ export const DefaultBlockObjectComponent = (props: BlockProps) => {
           skipVisibilityCheck: true,
           value,
         })}
-      </Root>
+      </Card>
       {open && (
         <ObjectEditModal
           floatingBoundary={__unstable_floatingBoundary}

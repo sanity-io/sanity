@@ -1,40 +1,24 @@
 import {type DecoratorRenderProps, useEditor} from '@portabletext/editor'
 import {getSanitySubSchema} from '@portabletext/sanity-bridge'
 import {type Path} from '@sanity/types'
-import {type Theme} from '@sanity/ui'
 import {toString as pathToString} from '@sanity/util/paths'
-import {useCallback, useMemo} from 'react'
-import {css, styled} from 'styled-components'
+import {type ElementType, type ReactNode, useCallback, useMemo} from 'react'
 
 import {type BlockDecoratorProps} from '../../../types/blockProps'
 import {usePortableTextMemberSchemaTypes} from '../contexts/PortableTextMemberSchemaTypes'
 import {warnOnce} from '../warnOnce'
 import {TEXT_DECORATOR_TAGS} from './constants'
+import {root} from './Decorator.css'
 
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const Root = styled.span(({theme}: {theme: Theme}) => {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const isDark = theme.sanity.color.dark
+function DecoratorMark(props: {children: ReactNode; decorator: string; tag?: ElementType}) {
+  const {children, decorator, tag: Component = 'span'} = props
 
-  return css`
-    /*
-     * GlobalStyle pins every strong and b to the medium text weight so studio
-     * chrome stays quiet. In the editor that leaves this decorator at 500
-     * against body text at 400, which is hard to tell apart, especially in
-     * dark mode. bolder is the user-agent step: 700 on regular text, and 900
-     * on headings that are already 700, so a strong heading does not get lighter.
-     */
-    &[data-mark='strong'] {
-      font-weight: bolder;
-    }
-
-    /* Make sure the annotation styling is visible */
-    &[data-mark='code'] {
-      color: inherit;
-      mix-blend-mode: ${isDark ? 'screen' : 'multiply'};
-    }
-  `
-})
+  return (
+    <Component className={root} data-mark={decorator}>
+      {children}
+    </Component>
+  )
+}
 
 type DecoratorProps = DecoratorRenderProps & {portableTextPath: Path}
 
@@ -55,9 +39,9 @@ export function Decorator(props: DecoratorProps) {
   const DefaultComponent = useCallback(
     (defaultComponentProps: BlockDecoratorProps) => {
       return (
-        <Root as={tag} data-mark={decorator}>
+        <DecoratorMark decorator={decorator} tag={tag}>
           {defaultComponentProps.children}
-        </Root>
+        </DecoratorMark>
       )
     },
     [tag, decorator],

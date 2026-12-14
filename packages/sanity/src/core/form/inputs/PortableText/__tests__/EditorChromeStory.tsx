@@ -8,15 +8,14 @@ import {
   type ObjectSchemaType,
   type PortableTextBlock,
 } from '@sanity/types'
-import {Card, PortalProvider, TextInput, usePortal} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {useMemo, useState} from 'react'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Card, PortalProvider, Text, TextInput, usePortal, VStack} from '../../../../../ui-kit'
 import {useSchema} from '../../../../hooks/useSchema'
 import {PortableTextMemberSchemaTypesProvider} from '../contexts/PortableTextMemberSchemaTypes'
-import {ToolbarCard} from '../Editor.styles'
+import {toolbarCard} from '../Editor.css'
 import {type PortableTextInputHotkeys} from '../hooks/useHotKeys'
 import {PopoverEditDialog} from '../object/modals/PopoverModal'
 import {Toolbar} from '../toolbar/Toolbar'
@@ -67,7 +66,7 @@ function Toolbars({schemaType}: {schemaType: ArraySchemaType<PortableTextBlock>}
               toolbar (wide)
             </Text>
             <Card border radius={1}>
-              <ToolbarCard shadow={1}>
+              <Card className={toolbarCard} shadow={1} tone="inherit">
                 <Toolbar
                   collapsible
                   hotkeys={NO_HOTKEYS}
@@ -75,7 +74,7 @@ function Toolbars({schemaType}: {schemaType: ArraySchemaType<PortableTextBlock>}
                   onMemberOpen={noop}
                   onToggleFullscreen={noop}
                 />
-              </ToolbarCard>
+              </Card>
             </Card>
           </VStack>
           <VStack gap={2}>
@@ -84,7 +83,7 @@ function Toolbars({schemaType}: {schemaType: ArraySchemaType<PortableTextBlock>}
             </Text>
             <div style={{maxWidth: 360}}>
               <Card border radius={1}>
-                <ToolbarCard shadow={1}>
+                <Card className={toolbarCard} shadow={1} tone="inherit">
                   <Toolbar
                     collapsible
                     hotkeys={NO_HOTKEYS}
@@ -92,7 +91,7 @@ function Toolbars({schemaType}: {schemaType: ArraySchemaType<PortableTextBlock>}
                     onMemberOpen={noop}
                     onToggleFullscreen={noop}
                   />
-                </ToolbarCard>
+                </Card>
               </Card>
             </div>
           </VStack>

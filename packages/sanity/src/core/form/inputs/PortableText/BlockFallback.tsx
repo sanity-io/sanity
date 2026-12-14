@@ -1,6 +1,4 @@
-import {Card, Skeleton, TextSkeleton} from '@sanity/ui'
-import {Box, Flex, type PaddingProps} from 'ui5'
-
+import {Box, Card, Flex, type PaddingProps, Skeleton, TextSkeleton} from '../../../../ui-kit'
 import {PREVIEW_SIZES} from '../../../components/previews/constants'
 import {TEXT_STYLE_PADDING} from './text/constants'
 
@@ -48,7 +46,7 @@ export function BlockObjectFallback(props: BlockFallbackProps): React.JSX.Elemen
     <Box contentEditable={false} data-testid="block-object-fallback">
       <Flex marginY={3} paddingBottom={1}>
         <Box flexBasis="0%" flexGrow={1} {...gutter(props)}>
-          <Card border padding={1} radius={1}>
+          <Card border padding={1} radius={1} tone="inherit">
             <Flex alignItems="center" gap={2} padding={2}>
               <Skeleton animated radius={1} style={PREVIEW_SIZES.block.media} />
               <TextSkeleton animated radius={1} size={1} style={{width: 160}} />
