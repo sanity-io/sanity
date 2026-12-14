@@ -344,8 +344,25 @@ function getPointerPark(): HTMLElement {
  */
 export async function parkPointer(): Promise<HTMLElement> {
   const park = getPointerPark()
+  if (park.parentElement === window.document.body) raiseToTopLayer(park)
   await userEvent.hover(park)
   return park
+}
+
+/**
+ * Menus, selects and popovers render in the browser's top layer, which no z-index outranks, so a
+ * `<body>` park would sit under one that covers the corner. Showing the park as a popover puts it
+ * last in the top layer, above every popup open at that moment. (With a modal open the park is a
+ * child of the modal instead, see `getPointerPark`.)
+ */
+function raiseToTopLayer(park: HTMLElement): void {
+  if (!park.hasAttribute('popover')) {
+    park.setAttribute('popover', 'manual')
+    park.style.cssText +=
+      ';inset:auto;right:8px;bottom:8px;margin:0;padding:0;border:0;background:transparent;overflow:visible'
+  }
+  if (park.matches(':popover-open')) park.hidePopover()
+  park.showPopover()
 }
 
 export function removePointerPark(): void {
