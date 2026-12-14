@@ -19,6 +19,7 @@
   },
   "devDependencies": {
     "@repo/pandacss": "workspace:*",
+    "@repo/stylex": "workspace:*",
     "rimraf": "catalog:",
     "vite": "catalog:"
   }

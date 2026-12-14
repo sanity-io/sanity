@@ -1,6 +1,7 @@
 import {fileURLToPath} from 'node:url'
 
 import {sanityPandaCss} from '@repo/pandacss/vite'
+import {sanityStylex} from '@repo/stylex/vite'
 import viteReact from '@vitejs/plugin-react'
 import {defaultClientConditions, defineConfig, normalizePath} from 'vite'
 
@@ -18,7 +19,10 @@ export default defineConfig(({command}) => ({
     // stylesheet from the app entry, the counterpart of the built package's `sanity/bundle.css`
     // import; the build resolves the built package, so none of this runs there
     ...(command === 'serve'
-      ? sanityPandaCss({entry: new RegExp(`^${escapeRegExp(ENTRY_ID)}(?:\\?|$)`)})
+      ? [
+          ...sanityPandaCss({entry: new RegExp(`^${escapeRegExp(ENTRY_ID)}(?:\\?|$)`)}),
+          ...sanityStylex(),
+        ]
       : []),
   ],
   // Dev resolves the sanity package to workspace sources (same trick as the

@@ -66,9 +66,8 @@ package's `node_modules`.
 ## Lint safety
 
 This package depends on no stack runtime: no `@sanity/ui`, `ui5`, `styled-components`, StyleX,
-Astryx or Panda. The two generated files that import a stack (`@stylexjs/stylex` and
-`@astryxdesign/core/theme`) type-check against the minimal declarations in `stubs/`, mapped through
-`paths` in `tsconfig.json`. An arm that installs the real package resolves the real types instead.
+Astryx or Panda at runtime. On the Astryx arm, `@stylexjs/stylex` and `@astryxdesign/core` are
+devDependencies, so the generated files that import them type-check against the real packages.
 The Panda preset is a plain object and imports nothing.
 
 The wordmark and logo are not part of the theme. Take them from `@sanity/logos`.

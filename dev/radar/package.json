@@ -37,6 +37,7 @@
   },
   "devDependencies": {
     "@repo/pandacss": "workspace:*",
+    "@repo/stylex": "workspace:*",
     "@repo/test-config": "workspace:*",
     "@types/react": "catalog:",
     "rimraf": "catalog:",

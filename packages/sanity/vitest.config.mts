@@ -1,4 +1,5 @@
 import {pandacss} from '@pandacss/vite'
+import {sanityStylex} from '@repo/stylex/vite'
 import {defineConfig} from '@repo/test-config/vitest'
 import viteReact from '@vitejs/plugin-react'
 
@@ -49,6 +50,8 @@ export default defineConfig({
     // on computed styles or class names. `cwd` is explicit because the root `pnpm test` runs this
     // project from the repository root.
     pandacss({cwd: import.meta.dirname, transform: true}),
+    // Studio UI stack eval (Astryx arm): StyleX, injected at runtime
+    ...sanityStylex(),
     // `compiler` runs React Compiler through `oxc-transform-react`, in the same native pass
     // as the TypeScript/JSX transform (no babel in the pipeline)
     ...viteReact({compiler: {target: '19'}}),

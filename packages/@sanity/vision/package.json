@@ -113,6 +113,7 @@
     "@repo/css-modules-kit": "workspace:*",
     "@repo/package.bundle": "workspace:*",
     "@repo/pandacss": "workspace:*",
+    "@repo/stylex": "workspace:*",
     "@repo/test-config": "workspace:*",
     "@repo/tsconfig": "workspace:*",
     "@repo/tsdown.config": "workspace:*",

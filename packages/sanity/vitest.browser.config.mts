@@ -3,6 +3,7 @@ import {dirname} from 'node:path'
 
 import {chromaticPlugin} from '@chromatic-com/vitest/plugin'
 import {sanityPandaCss} from '@repo/pandacss/vite'
+import {sanityStylex} from '@repo/stylex/vite'
 import viteReact from '@vitejs/plugin-react'
 import {playwright} from '@vitest/browser-playwright'
 import {defaultClientConditions, defineConfig} from 'vite'
@@ -98,6 +99,7 @@ export default defineConfig({
     // test/setup/browser.ts loads — without Panda's cascade layers, like the published
     // `bundle.css`
     ...sanityPandaCss(),
+    ...sanityStylex(),
     // `compiler` runs React Compiler through `oxc-transform-react`, in the same native pass
     // as the TypeScript/JSX transform (no babel in the pipeline)
     viteReact({compiler: {target: '19'}}),

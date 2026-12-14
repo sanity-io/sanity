@@ -1,3 +1,5 @@
+import {Theme} from '@astryxdesign/core/theme'
+import {sanityTheme} from '@repo/eval-sanity-theme/astryx/sanity.theme.ts'
 import {LayerProvider, ThemeProvider} from '@sanity/ui'
 import {type RootTheme} from '@sanity/ui/theme'
 import {type ReactNode} from 'react'
@@ -5,6 +7,7 @@ import {ColorSchemeSetValueContext, ColorSchemeValueContext} from 'sanity/_singl
 
 import {getDefaultTheme, type StudioTheme} from '../theme'
 import {useActiveWorkspace} from './activeWorkspaceMatcher/useActiveWorkspace'
+import {useColorSchemeValue} from './colorScheme'
 
 interface StudioThemeProviderProps {
   children: ReactNode
@@ -41,7 +44,9 @@ export function StudioThemeProvider({children}: StudioThemeProviderProps) {
       <ColorSchemeSetValueContext.Provider value={false}>
         <ColorSchemeValueContext.Provider value={scheme}>
           <ThemeProvider scheme={scheme} theme={getThemeValues(theme)}>
-            <LayerProvider>{children}</LayerProvider>
+            <Theme theme={sanityTheme} mode={scheme}>
+              <LayerProvider>{children}</LayerProvider>
+            </Theme>
           </ThemeProvider>
         </ColorSchemeValueContext.Provider>
       </ColorSchemeSetValueContext.Provider>
@@ -50,7 +55,23 @@ export function StudioThemeProvider({children}: StudioThemeProviderProps) {
 
   return (
     <ThemeProvider theme={getThemeValues(theme)}>
-      <LayerProvider>{children}</LayerProvider>
+      <AstryxTheme>
+        <LayerProvider>{children}</LayerProvider>
+      </AstryxTheme>
     </ThemeProvider>
+  )
+}
+
+/**
+ * The shared Sanity theme for Astryx components. Astryx's root `<Theme>` writes `data-theme` and
+ * `color-scheme` on `<html>`, so it gets the studio's resolved scheme rather than its own `system`
+ * default, or the two would disagree.
+ */
+function AstryxTheme({children}: {children: ReactNode}) {
+  const scheme = useColorSchemeValue()
+  return (
+    <Theme theme={sanityTheme} mode={scheme}>
+      {children}
+    </Theme>
   )
 }

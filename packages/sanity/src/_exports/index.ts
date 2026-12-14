@@ -1,5 +1,15 @@
 import 'ui5/styles.css'
 import '@sanity/ui/styles.css'
+// Studio UI stack eval (Astryx arm): Astryx's reset and prebuilt component styles (cascade layers
+// `reset` and `astryx-base`; the theme tokens go into `astryx-theme` at runtime, see
+// `StudioThemeProvider`), and the shared Sanity theme's self-hosted fonts
+import '@astryxdesign/core/reset.css'
+import '@astryxdesign/core/astryx.css'
+import '@fontsource-variable/inter/index.css'
+import '@fontsource/ibm-plex-mono/400.css'
+import '@fontsource/ibm-plex-mono/500.css'
+import '@fontsource/ibm-plex-mono/600.css'
+import '@fontsource/ibm-plex-mono/700.css'
 // oxlint-disable-next-line import/no-unassigned-import -- side effect: keeps the module augmentations declared by this module on the public type surface
 import '../core/form/types/definitionExtensions'
 
