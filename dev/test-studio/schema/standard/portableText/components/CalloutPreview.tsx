@@ -1,7 +1,8 @@
-import {Card, type CardTone} from '@sanity/ui'
 import {type ReactNode} from 'react'
 import {type PreviewProps} from 'sanity'
 import {Text, Flex, Box} from 'ui5'
+
+import {type CardTone, toneClassName} from '../../../../ui/tones'
 
 type CalloutPreviewProps = PreviewProps & {
   tone?: CardTone | string
@@ -11,7 +12,7 @@ export function CalloutPreview(props: CalloutPreviewProps) {
   const tone = (props.tone || 'default') as CardTone
 
   return (
-    <Card tone={tone}>
+    <Box className={toneClassName(tone)}>
       <Flex alignItems="flex-start">
         <Box flexBasis="0%" flexGrow={1} padding={3}>
           <Text
@@ -31,6 +32,6 @@ export function CalloutPreview(props: CalloutPreviewProps) {
         </Box>
         <div>{props.actions as ReactNode}</div>
       </Flex>
-    </Card>
+    </Box>
   )
 }

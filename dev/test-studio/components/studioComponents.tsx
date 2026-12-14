@@ -1,4 +1,3 @@
-import {Card} from '@sanity/ui'
 import {createContext, use} from 'react'
 import {
   definePlugin,
@@ -8,6 +7,8 @@ import {
   type ToolMenuProps,
 } from 'sanity'
 import {Text, Flex, Box, VStack} from 'ui5'
+
+import {toneProps} from '../ui/tones'
 
 export const studioComponentsPlugin = definePlugin({
   name: 'studio-components-plugin',
@@ -55,7 +56,7 @@ export function CustomLogo(props: LogoProps) {
 export function CustomNavbar(props: NavbarProps) {
   return (
     <VStack data-testid="test-navbar-config">
-      <Card padding={4} tone="primary" data-testid="test-navbar-banner-config">
+      <Box padding={4} {...toneProps('primary')} data-testid="test-navbar-banner-config">
         <Flex alignItems="center" gap={4}>
           <Text
             weight="semibold"
@@ -68,7 +69,7 @@ export function CustomNavbar(props: NavbarProps) {
             <code>{`defineConfig`}</code>
           </Text>
         </Flex>
-      </Card>
+      </Box>
 
       {props.renderDefault(props)}
     </VStack>
@@ -78,16 +79,15 @@ export function CustomNavbar(props: NavbarProps) {
 // ToolMenu
 export function CustomToolMenu(props: ToolMenuProps) {
   return (
-    <Card
+    <Box
       data-testid="test-tool-menu-config"
       paddingX={1}
       paddingY={props.context === 'sidebar' ? 1 : undefined}
       radius={2}
       shadow={1}
-      sizing="border"
-      tone="primary"
+      {...toneProps('primary')}
     >
       {props.renderDefault(props)}
-    </Card>
+    </Box>
   )
 }

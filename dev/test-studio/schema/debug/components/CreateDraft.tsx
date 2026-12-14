@@ -1,4 +1,3 @@
-import {Button} from '@sanity/ui'
 import {useCallback, useState} from 'react'
 import {useClient, usePerspective} from 'sanity'
 import {
@@ -11,6 +10,8 @@ import {
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 import {Text, VStack} from 'ui5'
+
+import {Button} from '../../../ui/Button'
 
 export function CreateDraft() {
   const {documentId, documentType, value, targetDocumentState} = useDocumentPane()

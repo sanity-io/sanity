@@ -1,5 +1,4 @@
 import {type ObjectSchemaType, type Path} from '@sanity/types'
-import {Button, Dialog} from '@sanity/ui'
 import {
   type FocusEvent,
   Fragment,
@@ -12,6 +11,9 @@ import {
   FieldPresence,
   PresenceOverlay,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+
+import {Button} from '../../../ui/Button'
+import {Dialog} from '../../../ui/Dialog'
 
 export function CustomInputWithDialogOverlay(
   props: {

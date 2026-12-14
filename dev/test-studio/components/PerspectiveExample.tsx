@@ -1,4 +1,3 @@
-import {Card} from '@sanity/ui'
 import {useObservable} from 'react-rx'
 import {type Observable} from 'rxjs'
 import {Text, Box, Container, Flex} from 'ui5'
@@ -18,10 +17,10 @@ export const PerspectiveExample = (props: {options: {doc$: Observable<Document>}
       <Text size={4} weight="bold" as="div" trim={true}>
         PerspectiveExample
       </Text>
-      <Card paddingTop={2}>
+      <Box tone="default" paddingTop={2}>
         This will show what the document with the _id === validation has for a "title" (string) and
         "number" (number) based on the perspective stack from the structure file.
-      </Card>
+      </Box>
       <Flex marginTop={4}>
         <Box width="50%">
           <Text size={3} weight="bold" as="div" trim={true}>

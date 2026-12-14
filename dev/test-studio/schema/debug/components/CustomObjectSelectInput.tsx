@@ -1,7 +1,7 @@
 import {isValidationError} from '@sanity/types'
-import {Select} from '@sanity/ui'
 import {useCallback, useState, type RefAttributes} from 'react'
 import {type ObjectInputProps, type ObjectSchemaType, set, unset} from 'sanity'
+import {Select, Text, VStack} from 'ui5'
 
 type Value = {title: string; value: string}
 
@@ -37,19 +37,26 @@ export function CustomObjectSelectInput(
   )
 
   return (
-    <Select
-      onChange={handleChange}
-      id={inputId}
-      ref={forwardedRef}
-      readOnly={readOnly}
-      customValidity={errors?.[0]?.message}
-      value={value?.value || ''}
-    >
-      {[{title: '', value: undefined}, ...items].map((item) => (
-        <option key={item.value} value={item.value}>
-          {item.title}
-        </option>
-      ))}
-    </Select>
+    <VStack gap={2}>
+      <Select
+        onChange={handleChange}
+        id={inputId}
+        ref={forwardedRef}
+        disabled={readOnly}
+        hasError={errors.length > 0}
+        value={value?.value || ''}
+      >
+        {[{title: '', value: undefined}, ...items].map((item) => (
+          <option key={item.value} value={item.value}>
+            {item.title}
+          </option>
+        ))}
+      </Select>
+      {errors[0] && (
+        <Text size={1} as="div" trim={true} tone="critical">
+          {errors[0].message}
+        </Text>
+      )}
+    </VStack>
   )
 }

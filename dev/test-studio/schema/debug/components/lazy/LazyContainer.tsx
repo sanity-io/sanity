@@ -1,6 +1,7 @@
-import {Badge} from '@sanity/ui'
 import {type ComponentType, type PropsWithChildren} from 'react'
-import {Box, VStack} from 'ui5'
+import {Badge, Box, VStack} from 'ui5'
+
+import {badgeToneProps} from '../../../../ui/tones'
 
 type Props = PropsWithChildren<{
   name: string
@@ -9,7 +10,7 @@ type Props = PropsWithChildren<{
 export const LazyContainer: ComponentType<Props> = ({name, children}) => (
   <VStack gap={2}>
     <Box>
-      <Badge tone="primary">{name}</Badge>
+      <Badge {...badgeToneProps('primary')} text={name} />
     </Box>
     {children}
   </VStack>

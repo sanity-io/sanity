@@ -1,9 +1,11 @@
 import {AddDocumentIcon} from '@sanity/icons/AddDocument'
-import {Button, Card} from '@sanity/ui'
 import {useActiveWorkspace} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {usePresentationNavigate, usePresentationParams} from 'sanity/presentation'
 import {useIntentLink} from 'sanity/router'
-import {Text, Flex, VStack} from 'ui5'
+import {Box, Flex, Text, VStack} from 'ui5'
+
+import {Button} from '../../ui/Button'
+import {SelectableRow} from '../../ui/SelectableRow'
 
 export function CustomNavigator(): React.JSX.Element {
   const navigate = usePresentationNavigate()
@@ -17,7 +19,7 @@ export function CustomNavigator(): React.JSX.Element {
   })
 
   return (
-    <Card flex={1} height="fill">
+    <Box tone="default" flexGrow={1} height="100%">
       <Flex
         height="100%"
         flexDirection="column"
@@ -26,12 +28,9 @@ export function CustomNavigator(): React.JSX.Element {
         flexGrow={1}
       >
         <Flex padding={2} gap={1} flexDirection="column">
-          <Card
-            as="button"
+          <SelectableRow
             onClick={() => navigate('https://preview-kit-next-app-router.sanity.dev/')}
-            padding={3}
             pressed={preview?.startsWith('https://preview-kit-next-app-router')}
-            radius={2}
           >
             <VStack gap={2}>
               <Text size={0} muted as="div" trim={true}>
@@ -41,13 +40,10 @@ export function CustomNavigator(): React.JSX.Element {
                 App Router
               </Text>
             </VStack>
-          </Card>
-          <Card
-            as="button"
+          </SelectableRow>
+          <SelectableRow
             onClick={() => navigate('https://preview-kit-next-pages-router.sanity.dev/')}
-            padding={3}
             pressed={preview?.startsWith('https://preview-kit-next-pages-router')}
-            radius={2}
           >
             <VStack gap={2}>
               <Text size={0} muted as="div" trim={true}>
@@ -57,31 +53,24 @@ export function CustomNavigator(): React.JSX.Element {
                 Pages Router
               </Text>
             </VStack>
-          </Card>
-          <Card
-            as="button"
+          </SelectableRow>
+          <SelectableRow
             onClick={() => navigate('https://preview-kit-remix.sanity.dev/')}
-            padding={3}
             pressed={preview?.startsWith('https://preview-kit-remix')}
-            radius={2}
           >
             <Text as="div" trim={true}>
               Remix
             </Text>
-          </Card>
-          <Card
-            as="button"
+          </SelectableRow>
+          <SelectableRow
             onClick={() => navigate('https://next.sanity.build/blog?q=2025')}
-            padding={3}
             pressed={preview?.startsWith('https://next.sanity.build')}
-            radius={2}
           >
             <Text as="div" trim={true}>
               Blocked test
             </Text>
-          </Card>
-          <Card
-            as="button"
+          </SelectableRow>
+          <SelectableRow
             onClick={() => {
               const level1 = new URL(
                 `${studioBasePath === '/' ? '' : studioBasePath}/presentation`,
@@ -94,14 +83,12 @@ export function CustomNavigator(): React.JSX.Element {
 
               navigate(level3.toString())
             }}
-            padding={3}
             pressed={preview?.startsWith(`${location.origin}${studioBasePath}`)}
-            radius={2}
           >
             <Text as="div" trim={true}>
               Recursion test
             </Text>
-          </Card>
+          </SelectableRow>
         </Flex>
         <Flex padding={2} gap={1} flexDirection="column">
           <Button
@@ -114,6 +101,6 @@ export function CustomNavigator(): React.JSX.Element {
           />
         </Flex>
       </Flex>
-    </Card>
+    </Box>
   )
 }

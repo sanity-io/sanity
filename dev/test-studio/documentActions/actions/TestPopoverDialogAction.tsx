@@ -1,9 +1,10 @@
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Button} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {useState} from 'react'
 import {type DocumentActionComponent, type DocumentActionDescription} from 'sanity'
 import {Text, Flex} from 'ui5'
+
+import {Button} from '../../ui/Button'
+import {useToast} from '../../ui/useToast'
 
 export const useTestPopoverDialogAction: DocumentActionComponent = () => {
   const [dialogOpen, setDialogOpen] = useState(false)

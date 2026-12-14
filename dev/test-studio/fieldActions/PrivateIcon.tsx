@@ -1,20 +1,13 @@
 import {LockIcon} from '@sanity/icons/Lock'
-import {Tooltip} from '@sanity/ui/tooltip'
-import {Text} from 'ui5'
 
+/**
+ * Sits inside a field action row, which is interactive itself, so the hint is a native tooltip:
+ * `@sanity/ui` 5's `Tooltip` needs a button or link of its own to hang on.
+ */
 export function PrivateIcon() {
   return (
-    <Tooltip
-      content={
-        <Text size={1} style={{whiteSpace: 'nowrap'}} as="div" trim={true}>
-          Only visible to you
-        </Text>
-      }
-      padding={2}
-      placement="top"
-      portal
-    >
+    <span aria-label="Only visible to you" role="img" title="Only visible to you">
       <LockIcon />
-    </Tooltip>
+    </span>
   )
 }

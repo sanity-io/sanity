@@ -1,7 +1,8 @@
-import {Button} from '@sanity/ui'
 import {useCallback, useEffect, useRef} from 'react'
 import {defineField, type ObjectInputProps, type Path, set, unset} from 'sanity'
 import {Grid} from 'ui5'
+
+import {Button} from '../../ui/Button'
 
 /**
  * This document renders a custom input component which patches `testValue.b` whenever the value

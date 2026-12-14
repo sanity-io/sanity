@@ -1,14 +1,13 @@
-import {Inline} from '@sanity/ui'
 import {useState, type RefAttributes} from 'react'
 import {set, type StringInputProps} from 'sanity'
-import {Text} from 'ui5'
+import {HStack, Text} from 'ui5'
 
 export function HooksBasedStringInput(props: StringInputProps & RefAttributes<any>) {
   const {ref, value, schemaType, onChange} = props
   const [isEditing, setIsEditing] = useState(false)
 
   return (
-    <Inline>
+    <HStack>
       {isEditing ? (
         <input
           type="text"
@@ -26,6 +25,6 @@ export function HooksBasedStringInput(props: StringInputProps & RefAttributes<an
       <button type="button" onClick={() => setIsEditing(!isEditing)}>
         {isEditing ? 'Stop editing' : 'Start editing'}
       </button>
-    </Inline>
+    </HStack>
   )
 }

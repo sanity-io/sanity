@@ -1,4 +1,3 @@
-import {Card} from '@sanity/ui'
 import {useMemo, useState} from 'react'
 import {FormBuilder} from 'sanity'
 import {
@@ -6,7 +5,7 @@ import {
   ChangeIndicatorsTracker,
   useDocumentForm,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
-import {Heading, Text, VStack} from 'ui5'
+import {Box, Heading, Text, VStack} from 'ui5'
 
 export const FORM_BUILDER_REPRO_TYPE = 'formBuilderReproDoc'
 
@@ -65,16 +64,16 @@ export function FormBuilderRepro() {
 
   if (formState === null || !ready) {
     return (
-      <Card padding={5}>
+      <Box tone="default" padding={5}>
         <Text muted as="div" trim={true}>
           Loading form...
         </Text>
-      </Card>
+      </Box>
     )
   }
 
   return (
-    <Card padding={5}>
+    <Box tone="default" padding={5}>
       <VStack gap={4}>
         <Heading as="h2" trim>
           FormBuilder repro
@@ -84,7 +83,7 @@ export function FormBuilderRepro() {
           DivergencesProvider fix, this throws `useDocumentDivergences must be used within a
           DocumentDivergencesContext`.
         </Text>
-        <Card border padding={4} radius={2}>
+        <Box tone="default" border padding={4} radius={2}>
           <ChangeIndicatorsTracker>
             <FormBuilder
               __internal_patchChannel={patchChannel}
@@ -110,8 +109,8 @@ export function FormBuilderRepro() {
               hasUpstreamVersion={false}
             />
           </ChangeIndicatorsTracker>
-        </Card>
+        </Box>
       </VStack>
-    </Card>
+    </Box>
   )
 }

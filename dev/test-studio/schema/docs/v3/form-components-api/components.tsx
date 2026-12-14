@@ -1,5 +1,4 @@
 import {hues} from '@sanity/color'
-import {Button, Inline} from '@sanity/ui'
 import {useCallback} from 'react'
 import {
   type ArrayInputFunctionsProps,
@@ -11,7 +10,9 @@ import {
   type PreviewProps,
   ArrayOfPrimitivesFunctions,
 } from 'sanity'
-import {Heading, Text, Box, Flex, Grid, VStack} from 'ui5'
+import {Heading, Text, Box, Flex, Grid, HStack, VStack} from 'ui5'
+
+import {Button} from '../../../../ui/Button'
 
 const COMPONENT_COLORS = {
   input: hues.blue[400].hex,
@@ -36,12 +37,12 @@ export function FormInput(props: InputProps) {
 
         <Flex alignItems="center" gap={4}>
           {Object.entries(COMPONENT_COLORS).map(([key, value]) => (
-            <Inline key={key} gap={2}>
+            <HStack key={key} gap={2}>
               <div style={{width: '1em', height: '1em', background: value, borderRadius: '50%'}} />
               <Text size={1} weight="semibold" as="div" trim={true}>
                 {key.charAt(0).toUpperCase() + key.slice(1)}
               </Text>
-            </Inline>
+            </HStack>
           ))}
         </Flex>
       </VStack>

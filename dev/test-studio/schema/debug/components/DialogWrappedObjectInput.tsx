@@ -1,9 +1,12 @@
 'use client'
 import {EditIcon} from '@sanity/icons/Edit'
-import {Button, Card, Dialog} from '@sanity/ui'
 import {useState} from 'react'
 import {type InputProps} from 'sanity'
-import {Text, Box, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
+
+import {Button} from '../../../ui/Button'
+import {Dialog} from '../../../ui/Dialog'
+import {toneProps} from '../../../ui/tones'
 
 export function ModalObjectInput(props: InputProps) {
   const {value, renderDefault, schemaType, readOnly} = props
@@ -15,7 +18,7 @@ export function ModalObjectInput(props: InputProps) {
 
   return (
     <VStack gap={3}>
-      <Card padding={3} radius={2} shadow={1} tone="transparent">
+      <Box padding={3} radius={2} shadow={1} {...toneProps('transparent')}>
         <VStack gap={3}>
           <Box>
             {hasValue && (
@@ -32,17 +35,11 @@ export function ModalObjectInput(props: InputProps) {
             disabled={readOnly}
           />
         </VStack>
-      </Card>
+      </Box>
 
       {open && (
-        <Dialog
-          open
-          id={'modal-object-input'}
-          header={_title}
-          onClose={() => setOpen(false)}
-          width={4}
-        >
-          <Box padding={4}>{renderDefault(props)}</Box>
+        <Dialog id={'modal-object-input'} header={_title} onClose={() => setOpen(false)} width={4}>
+          {renderDefault(props)}
         </Dialog>
       )}
     </VStack>

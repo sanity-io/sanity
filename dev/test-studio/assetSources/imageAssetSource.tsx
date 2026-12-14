@@ -1,8 +1,10 @@
 import {ImagesIcon} from '@sanity/icons/Images'
 import {type AssetSource, type AssetSourceComponentProps} from '@sanity/types'
-import {Button, Dialog} from '@sanity/ui'
 import {useCallback} from 'react'
-import {Text, Box} from 'ui5'
+import {Text, VStack} from 'ui5'
+
+import {Button} from '../ui/Button'
+import {Dialog} from '../ui/Dialog'
 
 function ImageAssetSource(props: AssetSourceComponentProps) {
   const {dialogHeaderTitle, onClose, onSelect} = props
@@ -19,19 +21,17 @@ function ImageAssetSource(props: AssetSourceComponentProps) {
 
   return (
     <Dialog
-      header={dialogHeaderTitle || 'Custom: browse images'}
+      header={typeof dialogHeaderTitle === 'string' ? dialogHeaderTitle : 'Custom: browse images'}
       id="test"
       onClose={onClose}
       width={1}
     >
-      <Box padding={4}>
+      <VStack gap={4}>
         <Text muted size={1} weight="medium" as="div" trim={true}>
           (custom image asset source)
         </Text>
-      </Box>
-      <Box padding={4}>
         <Button onClick={handleSelect} text="Select image file" />
-      </Box>
+      </VStack>
     </Dialog>
   )
 }

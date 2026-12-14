@@ -1,4 +1,3 @@
-import {Box, Button, Card, Dialog} from '@sanity/ui'
 import {useCallback, useMemo, useState} from 'react'
 import {
   pathToString,
@@ -8,8 +7,11 @@ import {
   UserAvatar,
   usePresenceStore,
 } from 'sanity'
-import {Spinner, Text, Flex, VStack} from 'ui5'
+import {Box, Spinner, Text, Flex, VStack} from 'ui5'
 
+import {Button} from '../../ui/Button'
+import {Dialog} from '../../ui/Dialog'
+import {toneProps} from '../../ui/tones'
 import {type PresenceDebugTarget} from './context'
 
 interface PresenceDebugDialogProps {
@@ -66,21 +68,21 @@ export function PresenceDebugDialog(props: PresenceDebugDialogProps) {
       onClose={onClose}
       width={0}
       footer={
-        <Flex justifyContent="space-between" padding={2}>
-          <Button fontSize={1} mode="ghost" text="Remove all" onClick={clearAll} />
-          <Button fontSize={1} text="Done" tone="primary" onClick={onClose} />
+        <Flex justifyContent="space-between">
+          <Button mode="ghost" text="Remove all" onClick={clearAll} />
+          <Button text="Done" tone="primary" onClick={onClose} />
         </Flex>
       }
     >
-      <Flex padding={3} gap={3} flexDirection="column">
-        <Card padding={2} radius={2} tone="transparent" border>
+      <Flex gap={3} flexDirection="column">
+        <Box padding={2} radius={2} {...toneProps('transparent')} border>
           <Text size={1} muted as="div" trim={true}>
             Present at{' '}
             <Text as="span" size={1} style={{fontFamily: 'monospace'}} trim={true}>
               {where}
             </Text>
           </Text>
-        </Card>
+        </Box>
 
         {loading && (
           <Flex justifyContent="center" padding={3}>
@@ -104,11 +106,10 @@ export function PresenceDebugDialog(props: PresenceDebugDialogProps) {
                   mode={isPlaced ? 'default' : 'bleed'}
                   tone={isPlaced ? 'positive' : 'default'}
                   onClick={() => place(user.id)}
-                  padding={1}
                 >
                   <Flex alignItems="center" gap={2}>
                     <UserAvatar user={user} size={0} />
-                    <Box flex={1}>
+                    <Box flexGrow={1} flexBasis="0%">
                       <Text size={1} truncate={1} as="div" trim={true}>
                         {user.displayName}
                         {isMe ? ' (you)' : ''}
