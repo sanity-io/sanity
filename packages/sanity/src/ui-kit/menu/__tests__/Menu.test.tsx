@@ -20,6 +20,18 @@ function rowNames() {
 }
 
 describe('Menu', () => {
+  it('renders its rows in a stack that call sites can select, as v4 does', () => {
+    renderInLayer(
+      <Menu>
+        <MenuItem text="First" />
+      </Menu>,
+    )
+    const menu = screen.getByRole('menu')
+    expect(menu.querySelector(':scope > [data-ui="Stack"]')).toContainElement(
+      screen.getByRole('menuitem', {name: 'First'}),
+    )
+  })
+
   it('moves the active item with the arrow keys, Home and End, and skips disabled items', async () => {
     const user = userEvent.setup()
     renderInLayer(

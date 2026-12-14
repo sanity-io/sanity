@@ -12,8 +12,7 @@ export type PolymorphicProps<Own, E extends ElementType> = Own & {as?: E} & Omit
   >
 
 /**
- * The tones a menu row can have. `neutral` is painted as `default`, as the Sanity theme has no
- * separate neutral surface.
+ * The tones a menu row can have. `neutral` is painted as `default`, as `@sanity/ui` v4 does.
  *
  * @public
  */
