@@ -68,6 +68,9 @@ type BaseButtonProps = {
   width?: 'fill'
   size?: 'default' | 'large'
   radius?: 'full'
+  /** Not used: Astryx sets the space between the icon and the text. */
+  gap?: number
+  space?: number
 }
 
 type ButtonWithText = {
@@ -137,6 +140,8 @@ export function Button({
   text,
   width,
   radius,
+  gap: _gap,
+  space: _space,
   disabled,
   style,
   className,

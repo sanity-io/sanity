@@ -50,8 +50,13 @@ export type PopoverProps = {
   portal?: boolean | string
   referenceElement?: HTMLElement | null
   tone?: StateTone | 'transparent'
-  /** A container width index (`0` to `5`), or `auto`. */
-  width?: 'auto' | 0 | 1 | 2 | 3 | 4 | 5
+  /**
+   * A container width index (`0` to `5`), or `auto`. A list of them, one for each breakpoint, takes
+   * the last one.
+   */
+  width?: 'auto' | number | ('auto' | number)[]
+  /** Not used: the popover leaves the focus where it is, as the caller moves it. */
+  autoFocus?: boolean
   animate?: boolean
   arrow?: boolean
   zOffset?: number | number[]
@@ -86,11 +91,12 @@ export function Popover(
     placement: placementProp = 'bottom',
     referenceElement,
     tone,
-    width = 'auto',
+    width: widthProp = 'auto',
     matchReferenceWidth,
     className,
     style,
     // Props with no Astryx counterpart, taken out so they do not reach the DOM
+    autoFocus: _autoFocus,
     fallbackPlacements: _fallbackPlacements,
     floatingBoundary: _floatingBoundary,
     referenceBoundary: _referenceBoundary,
@@ -110,6 +116,7 @@ export function Popover(
   const anchorRef = useRef<Element | null>(null)
   const [childElement, setChildElement] = useState<HTMLElement | null>(null)
   const {placement, alignment} = toAstryxPlacement(placementProp)
+  const width = Array.isArray(widthProp) ? (widthProp.at(-1) ?? 'auto') : widthProp
 
   const {
     render: renderPopover,

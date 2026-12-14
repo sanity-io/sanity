@@ -26,6 +26,11 @@ export type TooltipProps = {
   /** Astryx keeps a tooltip inside the viewport, so a boundary element has no effect. */
   boundaryElement?: HTMLElement | null
   animate?: boolean
+  /** Not used: a tooltip follows the colour scheme of the page. */
+  scheme?: 'light' | 'dark'
+  /** Not used: Astryx paints the tooltip's own radius. */
+  radius?: number | number[]
+  zOffset?: number | number[]
   hotkeys?: string[]
 }
 

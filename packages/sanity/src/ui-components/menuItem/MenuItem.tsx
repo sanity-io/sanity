@@ -6,6 +6,7 @@ import {
   type ComponentPropsWithoutRef,
   type CSSProperties,
   type ElementType,
+  type MouseEventHandler,
   type ReactNode,
   type Ref,
   useMemo,
@@ -122,8 +123,9 @@ function preventDefault(event: {preventDefault: () => void}) {
 }
 
 /** @internal */
-export type MenuItemOwnProps = {
-  as?: ElementType
+export type MenuItemOwnProps<E extends ElementType = 'button'> = {
+  /** The element or component the row renders as, such as `'a'` or a router link. */
+  as?: E
   badgeText?: string
   /**
    * Usage of `children` is not supported: render your own row instead.
@@ -133,6 +135,7 @@ export type MenuItemOwnProps = {
   hotkeys?: string[]
   icon?: IconLike
   iconRight?: IconLike
+  onClick?: MouseEventHandler<HTMLElement>
   /** `@sanity/ui` 4 spacing indices for the padding of the row. */
   padding?: number
   paddingRight?: number
@@ -163,7 +166,7 @@ export type MenuItemOwnProps = {
 }
 
 /** @internal */
-export type MenuItemProps<E extends ElementType = 'button'> = MenuItemOwnProps &
+export type MenuItemProps<E extends ElementType = 'button'> = MenuItemOwnProps<E> &
   Omit<ComponentPropsWithoutRef<E>, keyof MenuItemOwnProps>
 
 /**
@@ -186,6 +189,7 @@ export function MenuItem<E extends ElementType = 'button'>({
   hotkeys,
   icon: IconComponent,
   iconRight: IconRightComponent,
+  onClick,
   padding,
   paddingRight,
   pressed,
@@ -307,7 +311,7 @@ export function MenuItem<E extends ElementType = 'button'>({
       tabIndex={-1}
       type={Element === 'button' ? 'button' : undefined}
       {...rest}
-      onClick={disabled ? preventDefault : (rest as {onClick?: () => void}).onClick}
+      onClick={disabled ? preventDefault : onClick}
       className={[rowClassName, className].filter(Boolean).join(' ')}
       ref={ref}
       style={{

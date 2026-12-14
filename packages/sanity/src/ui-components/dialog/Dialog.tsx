@@ -48,7 +48,7 @@ const styles = stylex.create({
   },
 })
 
-type DialogWidth = 'auto' | 0 | 1 | 2 | 3 | 4 | 5
+type DialogWidth = 'auto' | number | ('auto' | number)[]
 
 /** @internal */
 export type DialogProps = {
@@ -68,7 +68,10 @@ export type DialogProps = {
   portal?: string
   position?: 'absolute' | 'fixed'
   scheme?: 'light' | 'dark'
-  /** A container width index (`0` to `5`), or `auto`. */
+  /**
+   * A container width index (`0` to `5`), or `auto`. A list of them, one for each breakpoint, takes
+   * the last one: Astryx keeps a dialog inside a narrow viewport by itself.
+   */
   width?: DialogWidth
   /**
    * Dialog body height.
@@ -93,8 +96,9 @@ export type DialogProps = {
 }
 
 function toDialogWidth(width: DialogWidth | undefined): string | undefined {
-  if (width === undefined) return undefined
-  return width === 'auto' ? 'auto' : `var(--sanity-container-${width})`
+  const single = Array.isArray(width) ? width.at(-1) : width
+  if (single === undefined) return undefined
+  return single === 'auto' ? 'auto' : `var(--sanity-container-${single})`
 }
 
 /**
