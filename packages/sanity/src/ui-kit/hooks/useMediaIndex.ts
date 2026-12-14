@@ -35,18 +35,42 @@ function getSnapshot(): number {
   return 0
 }
 
+const subscribers = new Set<() => void>()
+let disposeQueries: (() => void) | undefined
+
+/**
+ * One `change` listener per breakpoint query for the whole page, however many components read the
+ * index: they all subscribe to this store. A page holds a closed tooltip for every button, and
+ * each of those has a layer.
+ */
 function subscribe(onStoreChange: () => void): () => void {
-  const disposeFns: (() => void)[] = []
-  for (const {mq} of getSizes()) {
-    const handleChange = () => {
-      if (mq.matches) onStoreChange()
+  subscribers.add(onStoreChange)
+  if (!disposeQueries) {
+    const disposeFns: (() => void)[] = []
+    for (const {mq} of getSizes()) {
+      const handleChange = () => {
+        if (!mq.matches) return
+        for (const subscriber of subscribers) subscriber()
+      }
+      mq.addEventListener('change', handleChange)
+      disposeFns.push(() => mq.removeEventListener('change', handleChange))
     }
-    mq.addEventListener('change', handleChange)
-    disposeFns.push(() => mq.removeEventListener('change', handleChange))
+    disposeQueries = () => {
+      for (const disposeFn of disposeFns) disposeFn()
+    }
   }
+
   return () => {
-    for (const disposeFn of disposeFns) disposeFn()
+    subscribers.delete(onStoreChange)
+    if (subscribers.size === 0) {
+      disposeQueries?.()
+      disposeQueries = undefined
+    }
   }
+}
+
+function subscribeNever(): () => void {
+  return () => {}
 }
 
 function getServerSnapshot(): number {
@@ -63,7 +87,25 @@ export function useMediaIndex(): number {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
 }
 
+/**
+ * `useMediaIndex()` that only listens for changes while `subscribed`. Otherwise it reads the index
+ * at render and subscribes no listener, for a component that needs the breakpoint only when it
+ * is configured per breakpoint.
+ *
+ * @internal
+ */
+export function useMediaIndexWhen(subscribed: boolean): number {
+  return useSyncExternalStore(
+    subscribed ? subscribe : subscribeNever,
+    getSnapshot,
+    getServerSnapshot,
+  )
+}
+
 /** Forgets the cached `MediaQueryList`s. For tests that replace `window.matchMedia`. @internal */
 export function _resetMediaIndexStore(): void {
+  disposeQueries?.()
+  disposeQueries = undefined
+  subscribers.clear()
   sizes = undefined
 }

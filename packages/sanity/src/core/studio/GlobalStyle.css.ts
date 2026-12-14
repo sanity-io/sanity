@@ -7,6 +7,15 @@ const resizeHandle = `url("data:image/svg+xml,%3Csvg width='9' height='9' viewBo
 const scrollbarThumb = 'var(--card-border-color, {colors.surface.default.border})'
 const scrollbarThumbHover = 'var(--card-muted-fg-color, {colors.surface.default.muted-fg})'
 
+/**
+ * `color-scheme` of the scheme the studio is showing, for the `<html>` element: its scrollbars
+ * and `light-dark()` follow a scheme the workspace forces, not only the one the user prefers.
+ */
+export const documentScheme = {
+  light: css({'&[data-scheme=light]': {colorScheme: 'light'}}),
+  dark: css({'&[data-scheme=dark]': {colorScheme: 'dark'}}),
+}
+
 /** The class list for `<html>`, which carries every document-wide rule of the studio */
 export const globalStyle = css({
   'backgroundColor': '{colors.surface.default.bg}',

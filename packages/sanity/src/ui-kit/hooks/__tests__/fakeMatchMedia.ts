@@ -12,6 +12,7 @@ interface FakeMediaQueryList {
     listener: (event: {matches: boolean; media: string}) => void,
   ) => void
   evaluate: () => void
+  listenerCount: () => number
 }
 
 /**
@@ -58,6 +59,7 @@ export function installFakeMatchMedia(initial: {
       removeEventListener: (_type, listener) => {
         listeners.delete(listener)
       },
+      listenerCount: () => listeners.size,
       evaluate() {
         const next = matches(query)
         if (next === current) return
@@ -75,6 +77,12 @@ export function installFakeMatchMedia(initial: {
   })
 
   return {
+    /** The `change` listeners that are attached to the queries, across all of them */
+    listenerCount() {
+      let count = 0
+      for (const list of lists) count += list.listenerCount()
+      return count
+    },
     set(next: Partial<typeof settings>) {
       Object.assign(settings, next)
       for (const list of lists) list.evaluate()

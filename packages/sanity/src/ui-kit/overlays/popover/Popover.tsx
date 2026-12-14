@@ -108,8 +108,11 @@ export interface PopoverProps extends Omit<LayerProps, 'as'> {
    */
   placementStrategy?: 'flip' | 'autoPlacement'
   /**
-   * Where the popover renders: the default portal element, the portal element of that name, or,
-   * for `false`, in place, next to the reference.
+   * Where the popover renders: in place, next to the reference, unless `portal` is set, as in
+   * `@sanity/ui`. `true` renders it into the default portal element, a string into the portal
+   * element of that name.
+   *
+   * @defaultValue false
    */
   portal?: boolean | string
   preventOverflow?: boolean
@@ -192,7 +195,7 @@ export function Popover(
 
   const boundaryElement = useBoundaryElement().element
   const floatingBoundary = floatingBoundaryProp ?? boundaryElement
-  const {container, inline} = usePopupContainer(portal)
+  const {container, inline} = usePopupContainer(portal || false)
   const {element: childElement, child} = useReferenceChild(referenceElement ? undefined : children)
   const anchor = referenceElement ?? childElement
   const isOpen = !!open && !disabled
@@ -344,7 +347,7 @@ export function Popover(
     <>
       {referenceElement ? children : child}
       {inline}
-      {portal === false && !container ? null : popover}
+      {!portal && !container ? null : popover}
     </>
   )
 }

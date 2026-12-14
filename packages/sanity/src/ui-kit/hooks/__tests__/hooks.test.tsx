@@ -11,7 +11,7 @@ import {
   usePrefersDark,
   usePrefersReducedMotion,
 } from '..'
-import {_resetMediaIndexStore} from '../useMediaIndex'
+import {_resetMediaIndexStore, useMediaIndexWhen} from '../useMediaIndex'
 import {installFakeMatchMedia} from './fakeMatchMedia'
 
 describe('useClickOutsideEvent', () => {
@@ -202,6 +202,41 @@ describe('useMediaIndex', () => {
 
     act(() => media.set({width: 300}))
     expect(result.current).toBe(0)
+  })
+
+  test('listens once per breakpoint query for the whole page, however many components read it', () => {
+    const media = installFakeMatchMedia({width: 700})
+    const hooks = Array.from({length: 10}, () => renderHook(() => useMediaIndex()))
+    const queries = media.listenerCount()
+
+    expect(queries).toBeGreaterThan(0)
+    expect(queries).toBeLessThanOrEqual(7)
+
+    act(() => media.set({width: 1300}))
+    for (const {result} of hooks) expect(result.current).toBe(4)
+
+    hooks.slice(1).forEach(({unmount}) => unmount())
+    expect(media.listenerCount()).toBe(queries)
+    act(() => media.set({width: 300}))
+    expect(hooks[0].result.current).toBe(0)
+
+    hooks[0].unmount()
+    expect(media.listenerCount()).toBe(0)
+  })
+
+  test('listens for nothing while the caller does not need the changes', () => {
+    const media = installFakeMatchMedia({width: 700})
+    const {result, rerender} = renderHook(({subscribed}) => useMediaIndexWhen(subscribed), {
+      initialProps: {subscribed: false},
+    })
+
+    expect(result.current).toBe(2)
+    expect(media.listenerCount()).toBe(0)
+
+    rerender({subscribed: true})
+    expect(media.listenerCount()).toBeGreaterThan(0)
+    act(() => media.set({width: 1300}))
+    expect(result.current).toBe(4)
   })
 })
 

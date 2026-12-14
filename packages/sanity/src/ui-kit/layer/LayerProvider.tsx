@@ -1,7 +1,7 @@
 import {type ReactNode, use, useCallback, useEffect, useMemo, useReducer} from 'react'
 import {KitLayerContext, type LayerContextValue} from 'sanity/_singletons'
 
-import {useMediaIndex} from '../hooks/useMediaIndex'
+import {useMediaIndexWhen} from '../hooks/useMediaIndex'
 
 /** @internal */
 export type {LayerContextValue}
@@ -80,7 +80,9 @@ export function LayerProvider(props: LayerProviderProps): React.JSX.Element {
   const level = (parent?.level ?? 0) + 1
 
   const zOffset = toArray(zOffsetProp)
-  const mediaIndex = Math.min(useMediaIndex(), zOffset.length - 1)
+  // Only an offset per breakpoint depends on the viewport, and only a layer that is on top of its
+  // parent needs to follow it: the closed overlays of a page are all inactive layers
+  const mediaIndex = Math.min(useMediaIndexWhen(active && zOffset.length > 1), zOffset.length - 1)
   const offset = zOffset[mediaIndex] ?? 0
   const zIndex = parent ? parent.zIndex + offset : offset
 

@@ -1,10 +1,11 @@
-import {Card, useGlobalKeyDown, useLayer} from '@sanity/ui'
+import {Card} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {isHotkey} from 'is-hotkey-esm'
 import {type ComponentProps, type ReactNode, useCallback, useEffect, useState} from 'react'
 import FocusLock from 'react-focus-lock'
 import {Flex} from 'ui5'
 
+import {useGlobalKeyDown, useLayer} from '../../../../../../../../ui-kit'
 import {POPOVER_INPUT_PADDING, POPOVER_RADIUS, POPOVER_VERTICAL_MARGIN} from '../../../constants'
 import {hiddenOverlay} from './FilterPopoverWrapper.css'
 

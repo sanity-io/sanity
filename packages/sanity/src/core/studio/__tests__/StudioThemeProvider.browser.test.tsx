@@ -90,5 +90,31 @@ describe('StudioThemeProvider with buildLegacyTheme', () => {
     expect(getComputedStyle(document.documentElement).backgroundColor).toBe(
       getComputedStyle(screen.getByTestId('card').element()).backgroundColor,
     )
+    expect(getComputedStyle(document.documentElement).backgroundColor).not.toBe('rgb(255, 0, 0)')
   })
+
+  test.each([
+    {legacy: 'light', theme: LIGHT_THEME, userScheme: 'dark'},
+    {legacy: 'dark', theme: DARK_THEME, userScheme: 'light'},
+  ] as const)(
+    'paints the page in the $legacy scheme a workspace forces against a $userScheme preference',
+    async ({legacy, theme, userScheme}) => {
+      const screen = await renderStudioTheme(theme, userScheme)
+      await expect.element(screen.getByTestId('card')).toBeVisible()
+
+      const card = getComputedStyle(screen.getByTestId('card').element()).backgroundColor
+      expect(getComputedStyle(document.documentElement).backgroundColor).toBe(card)
+      expect(document.documentElement.dataset.scheme).toBe(legacy)
+
+      const reference = await renderStudioTheme(theme, legacy)
+      await expect.element(reference.getByTestId('card').first()).toBeVisible()
+      expect(card).toBe(
+        getComputedStyle(reference.getByTestId('card').first().element()).backgroundColor,
+      )
+
+      await reference.unmount()
+      await screen.unmount()
+      expect(document.documentElement.dataset.scheme).toBeUndefined()
+    },
+  )
 })
