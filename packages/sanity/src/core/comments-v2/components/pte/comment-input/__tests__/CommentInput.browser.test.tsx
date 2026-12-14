@@ -163,8 +163,7 @@ describe('Comments', () => {
       // `takeSnapshot` serialized the DOM synchronously above, so nothing from
       // here on reaches that archive.
       await userEvent.keyboard('{Enter}')
-      // A closed popover keeps its content mounted, hidden
-      await expect.element($mentionsMenu).not.toBeVisible()
+      await expect.element($mentionsMenu).not.toBeInTheDocument()
       await expect.element(page.getByTestId('comment-mentions-loading-skeleton')).toBeVisible()
       await expect.element($editable).toHaveFocus()
     })
