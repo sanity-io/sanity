@@ -1,9 +1,11 @@
-import '@astryxdesign/core/reset.css'
 import '@astryxdesign/core/astryx.css'
 import '@repo/eval-sanity-theme/css/sanity-theme.css'
 
 import {Theme} from '@astryxdesign/core/theme'
 import {sanityTheme} from '@repo/eval-sanity-theme/astryx/sanity.theme.ts'
+import {LayerProvider, ThemeProvider} from '@sanity/ui'
+import {buildTheme} from '@sanity/ui/theme'
+import {type ReactNode} from 'react'
 import {beforeEach, describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
@@ -15,10 +17,23 @@ import {PaneLayout} from '../PaneLayout'
 
 const {settleChromaticEndState} = testHelpers()
 
+const legacyTheme = buildTheme()
+
+/** Astryx's root, and the `@sanity/ui` stack the studio still mounts next to it */
+function Providers({children}: {children: ReactNode}) {
+  return (
+    <Theme theme={sanityTheme} mode="light">
+      <ThemeProvider theme={legacyTheme}>
+        <LayerProvider>{children}</LayerProvider>
+      </ThemeProvider>
+    </Theme>
+  )
+}
+
 // Width props of the built-in list panes (ListPane) and document panes (DocumentLayout)
 function Harness({documents}: {documents: number}) {
   return (
-    <Theme theme={sanityTheme} mode="light">
+    <Providers>
       <PaneLayout data-testid="pane-layout">
         <Pane id="content" currentMaxWidth={350} maxWidth={640} minWidth={320}>
           <PaneHeader title="Content" />
@@ -38,7 +53,7 @@ function Harness({documents}: {documents: number}) {
           </Pane>
         ))}
       </PaneLayout>
-    </Theme>
+    </Providers>
   )
 }
 
@@ -154,7 +169,7 @@ describe('PaneLayout', () => {
   it('scrolls its content when collapsed inside a clipped container', async () => {
     await page.viewport(390, 664)
     await render(
-      <Theme theme={sanityTheme} mode="light">
+      <Providers>
         <div style={{display: 'flex', height: 400, overflow: 'hidden'}}>
           {/* Stands in for the studio's tool frame, which scrolls the active tool */}
           <div data-testid="tool-frame" style={{flex: 1, overflow: 'auto'}}>
@@ -166,7 +181,7 @@ describe('PaneLayout', () => {
             </PaneLayout>
           </div>
         </div>
-      </Theme>,
+      </Providers>,
     )
 
     const frame = window.document.querySelector<HTMLElement>('[data-testid="tool-frame"]')!

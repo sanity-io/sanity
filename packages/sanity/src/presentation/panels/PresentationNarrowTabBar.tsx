@@ -1,4 +1,5 @@
-import {Card, TabList} from '@sanity/ui'
+import {TabList} from '@astryxdesign/core/TabList'
+import {Card} from '@sanity/ui'
 import {type FunctionComponent, useMemo} from 'react'
 import {useTranslation} from 'sanity/i18n'
 import {Flex} from 'ui5'
@@ -6,6 +7,8 @@ import {Flex} from 'ui5'
 import {Tab} from '../../ui-components/tab/Tab'
 import {presentationLocaleNamespace} from '../i18n'
 import {getPresentationPanelHtmlId, type PresentationLayoutTab} from './presentationLayoutTab'
+
+const NOOP = () => {}
 
 interface PresentationNarrowTabBarProps {
   activeTab: PresentationLayoutTab
@@ -41,7 +44,8 @@ export const PresentationNarrowTabBar: FunctionComponent<PresentationNarrowTabBa
       <Card borderBottom paddingX={2} paddingY={1}>
         {/* Center the tab group within the bar rather than letting it sit against the left edge. */}
         <Flex justifyContent="center">
-          <TabList gap={1}>
+          {/* Each tab switches the panel through its own `onClick` */}
+          <TabList role="tablist" value={`presentation-narrow-tab-${activeTab}`} onChange={NOOP}>
             {tabs.map((tab) => (
               <Tab
                 key={tab.id}

@@ -52,6 +52,15 @@ export async function expectNotShown(locator: Locator): Promise<void> {
     .toBe(true)
 }
 
+/**
+ * Resolves once an element with `text` is shown. A tooltip keeps a hidden copy of its text as its
+ * trigger's description, and a closed popover keeps its content mounted, so the first match of a
+ * text is not always the one on screen and a strict locator can match several.
+ */
+export function expectTextShown(text: string): Promise<void> {
+  return expect.poll(() => page.getByText(text).elements().some(isShown)).toBe(true)
+}
+
 /** The tooltips that are open now. */
 export const visibleTooltips = (): HTMLElement[] =>
   Array.from(window.document.querySelectorAll(TOOLTIP_SELECTOR)).filter(isShown)

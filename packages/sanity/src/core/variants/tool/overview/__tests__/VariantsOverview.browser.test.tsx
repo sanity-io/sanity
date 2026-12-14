@@ -157,9 +157,10 @@ describe('VariantsOverview open beta feedback', () => {
     await expectRowsSettled(2)
 
     const banner = page.getByTestId('variants-beta-banner')
+    // The text of the dismiss button's tooltip is in the banner too, hidden
     await expect
       .element(banner)
-      .toHaveTextContent('Content Variants is in open beta. Share feedback with Sanity')
+      .toMatchTextContent('Content Variants is in open beta. Share feedback with Sanity')
     await expect.element(page.getByTestId('variants-feedback-button')).not.toBeInTheDocument()
 
     await userEvent.click(banner.getByRole('button', {name: 'Share feedback with Sanity'}))

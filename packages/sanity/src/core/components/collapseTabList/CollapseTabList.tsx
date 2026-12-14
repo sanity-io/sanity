@@ -19,6 +19,9 @@ import {ContextMenuButton} from '../contextMenuButton/ContextMenuButton'
 
 const styles = stylex.create({
   root: {
+    // A flex item shrinks to the room it is given: the hidden row measures against that, not
+    // against the width the tabs would take
+    minWidth: 0,
     position: 'relative',
   },
   row: {

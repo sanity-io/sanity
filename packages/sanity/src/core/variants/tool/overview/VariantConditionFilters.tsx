@@ -61,8 +61,17 @@ function AddFilterMenu({
 
   useClickOutsideEvent(close, () => [buttonEl, popoverEl])
 
+  // The popover shows after its content mounts, and a field that is not shown cannot take the focus
   useEffect(() => {
-    if (open) searchInputRef.current?.focus()
+    if (!open) return undefined
+    let secondFrame: number | undefined
+    const firstFrame = requestAnimationFrame(() => {
+      secondFrame = requestAnimationFrame(() => searchInputRef.current?.focus())
+    })
+    return () => {
+      cancelAnimationFrame(firstFrame)
+      if (secondFrame !== undefined) cancelAnimationFrame(secondFrame)
+    }
   }, [open])
 
   const handleKeyDown = useCallback(
