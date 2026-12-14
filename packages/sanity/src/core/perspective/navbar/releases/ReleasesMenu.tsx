@@ -14,10 +14,12 @@ import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOve
 import {useMenuOverflow} from '../../../../ui-components/menuButton/useMenuOverflow'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {ReleaseDetailLinkClicked} from '../../../releases/__telemetry__/releases.telemetry'
+import {CreateReleaseMenuItem} from '../../../releases/components/CreateReleaseMenuItem'
 import {ReleaseAvatarIcon} from '../../../releases/components/ReleaseAvatar'
 import {useReleasesUpsell} from '../../../releases/contexts/upsell/useReleasesUpsell'
 import {isReleaseDocument} from '../../../releases/store/types'
 import {VariantMark} from '../../../variants/components/VariantMark'
+import {VariantsMark} from '../../../variants/components/VariantsMark'
 import {isVariantId} from '../../../variants/types'
 import {DEFAULT_VARIANT_TYPE_KEY} from '../../../variants/util/variantType'
 import {oversizedButtonStyle} from '../../styles'
@@ -29,17 +31,27 @@ import {GlobalPerspectiveButton} from '../GlobalPerspectiveButton'
 import {MenuSectionDivider} from '../MenuSectionDivider'
 import {usePerspectiveDetailLinkTrigger} from '../PerspectiveDetailLink'
 import {useStableMenuWidth} from '../useStableMenuWidth'
-import {PerspectiveMenuBackRow, PerspectiveMenuSummaryRow} from './PerspectiveMenuRows'
-import {ReleasesList, ReleasesMenuFooter} from './ReleasesList'
+import {
+  PerspectiveMenuBackRow,
+  PerspectiveMenuGroupHeading,
+  PerspectiveMenuSummaryRow,
+} from './PerspectiveMenuRows'
+import {ReleasesList} from './ReleasesList'
 import {
   globalPerspectiveMenu,
   releasesMenuItemIcon,
   releasesMenuScroller,
   releasesMenuVariantsLayout,
 } from './ReleasesMenu.css'
+import {ScheduledDraftsMenuItem} from './ScheduledDraftsMenuItem'
 import {useReleasesLabel} from './useReleasesLabel'
 import {useScrollIndicatorVisibility} from './useScrollIndicatorVisibility'
+import {
+  NewVariantDefinitionMenuItem,
+  ViewVariantDefinitionsMenuItem,
+} from './VariantDefinitionMenuItems'
 import {useSelectedVariantTitle, useVariantRows, VariantMenuSection} from './VariantMenuSection'
+import {ViewContentReleasesMenuItem} from './ViewContentReleasesMenuItem'
 
 const OversizedButton = styled(Button)`
   ${oversizedButtonStyle}
@@ -268,7 +280,9 @@ export function ReleasesMenu({
       ? t('navbar.variant.menu.search-variants')
       : view === 'release'
         ? t('release.navbar.search-releases')
-        : filterPlaceholder
+        : areReleasesEnabled
+          ? t('release.navbar.filter-placeholder-with-variants')
+          : filterPlaceholder
 
   const {triggerRef, handleNavigate: handleNavigateToRelease} = usePerspectiveDetailLinkTrigger(
     ReleaseDetailLinkClicked,
@@ -331,7 +345,7 @@ export function ReleasesMenu({
             {variantsEnabled && view !== 'root' && (
               <Box flexShrink={0} paddingX={2} paddingBottom={1}>
                 <PerspectiveMenuBackRow
-                  mark={view === 'variant' ? variantMark : releaseMark}
+                  mark={view === 'variant' ? <VariantsMark /> : CalendarIcon}
                   label={
                     view === 'variant'
                       ? t('navbar.variant.menu.section-variant')
@@ -367,23 +381,45 @@ export function ReleasesMenu({
                 />
               )}
               {variantsEnabled && view === 'root' && !isFiltering && (
-                <Box paddingX={2} paddingBottom={1}>
+                // Option B: one group per dimension, each with its heading, its current value
+                // (opens the full list in place), its links and its create action
+                <Box paddingX={2} paddingBottom={2}>
                   <MenuSectionDivider placement="start" />
+                  <PerspectiveMenuGroupHeading
+                    icon={<VariantsMark />}
+                    label={t('navbar.variant.menu.section-variant')}
+                    testId="perspective-menu-variant-group"
+                  />
                   <PerspectiveMenuSummaryRow
                     mark={variantMark}
-                    label={t('navbar.variant.menu.section-variant')}
+                    markHidden={!variantTitle}
                     onOpen={() => openView('variant')}
                     testId="perspective-menu-variant-row"
                     value={variantTitle ?? t('navbar.variant.default')}
                   />
+                  <ViewVariantDefinitionsMenuItem
+                    text={t('navbar.variant.menu.all-variant-definitions')}
+                  />
+                  <NewVariantDefinitionMenuItem onCreate={handleCreateVariantDefinition} />
                   {areReleasesEnabled && (
-                    <PerspectiveMenuSummaryRow
-                      mark={releaseMark}
-                      label={t('release.navbar.section-release')}
-                      onOpen={() => openView('release')}
-                      testId="perspective-menu-release-row"
-                      value={selectedReleaseTitle ?? t('release.navbar.no-release')}
-                    />
+                    <>
+                      <MenuSectionDivider placement="start" />
+                      <PerspectiveMenuGroupHeading
+                        icon={CalendarIcon}
+                        label={t('release.navbar.section-release')}
+                        testId="perspective-menu-release-group"
+                      />
+                      <PerspectiveMenuSummaryRow
+                        mark={releaseMark}
+                        markHidden={!selectedReleaseTitle}
+                        onOpen={() => openView('release')}
+                        testId="perspective-menu-release-row"
+                        value={selectedReleaseTitle ?? t('release.navbar.no-release')}
+                      />
+                      <ViewContentReleasesMenuItem text={t('release.menu.all-releases')} />
+                      <ScheduledDraftsMenuItem text={t('release.menu.scheduled-drafts-short')} />
+                      <CreateReleaseMenuItem onCreateRelease={handleOpenBundleDialog} />
+                    </>
                   )}
                 </Box>
               )}
@@ -403,13 +439,6 @@ export function ReleasesMenu({
                 />
               )}
             </Flex>
-            {variantsEnabled && view === 'root' && filterQuery.trim().length === 0 && (
-              <ReleasesMenuFooter
-                areReleasesEnabled={areReleasesEnabled}
-                handleOpenBundleDialog={handleOpenBundleDialog}
-                onCreateVariantDefinition={handleCreateVariantDefinition}
-              />
-            )}
           </Menu>
         }
         popover={{

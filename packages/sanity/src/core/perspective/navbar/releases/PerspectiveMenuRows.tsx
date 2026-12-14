@@ -30,12 +30,15 @@ export const MENU_ICON_STYLE = {
 export function PerspectiveMenuSummaryRow(props: {
   /** The dimension's mark, leading the row; the full list's back row repeats it. */
   mark: IconProps['icon']
-  label: string
+  /** Shown before the value. Omitted inside a group, whose heading names the dimension. */
+  label?: string
+  /** Keeps the mark's column empty, so the value stays in the title column. */
+  markHidden?: boolean
   onOpen: () => void
   testId: string
   value: string
 }): JSX.Element {
-  const {label, mark, onOpen, testId, value} = props
+  const {label, mark, markHidden, onOpen, testId, value} = props
   return (
     <Card
       as="button"
@@ -50,13 +53,20 @@ export function PerspectiveMenuSummaryRow(props: {
     >
       <Flex alignItems="center" gap={2}>
         <Box paddingRight={1}>
-          <Icon icon={mark} size={1} style={MENU_ICON_STYLE} />
+          <Icon
+            aria-hidden={markHidden}
+            icon={mark}
+            size={1}
+            style={markHidden ? {...MENU_ICON_STYLE, visibility: 'hidden'} : MENU_ICON_STYLE}
+          />
         </Box>
-        <Box flexShrink={0} style={{width: 64}}>
-          <Text as="div" size={1} trim style={{color: 'var(--card-muted-fg-color)'}}>
-            {label}
-          </Text>
-        </Box>
+        {label && (
+          <Box flexShrink={0} style={{width: 64}}>
+            <Text as="div" size={1} trim style={{color: 'var(--card-muted-fg-color)'}}>
+              {label}
+            </Text>
+          </Box>
+        )}
         <Box flexBasis="0%" flexGrow={1} minWidth="0">
           <Text
             as="div"
@@ -113,5 +123,45 @@ export function PerspectiveMenuBackRow(props: {
         </Text>
       </Flex>
     </Card>
+  )
+}
+
+/**
+ * A dimension's heading in the menu's first view: its icon and name, over the group of its current
+ * value, its links and its create action. The icon is the dimension's (the calendar for releases,
+ * two rhombi for variants), not one value's.
+ *
+ * @internal
+ */
+export function PerspectiveMenuGroupHeading(props: {
+  icon: IconProps['icon']
+  label: string
+  testId: string
+}): JSX.Element {
+  const {icon, label, testId} = props
+  return (
+    <Flex
+      alignItems="center"
+      data-testid={testId}
+      gap={2}
+      paddingLeft={3}
+      paddingRight={3}
+      paddingTop={3}
+      paddingBottom={2}
+    >
+      <Box paddingRight={1}>
+        <Icon icon={icon} size={1} style={MENU_ICON_STYLE} />
+      </Box>
+      <Text
+        as="div"
+        muted
+        size={1}
+        trim
+        weight="medium"
+        style={{color: 'var(--card-muted-fg-color)'}}
+      >
+        {label}
+      </Text>
+    </Flex>
   )
 }
