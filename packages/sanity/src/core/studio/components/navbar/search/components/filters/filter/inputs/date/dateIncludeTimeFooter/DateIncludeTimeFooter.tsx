@@ -1,5 +1,4 @@
-import {Switch} from '@sanity/ui'
-import {Text, Flex, VStack} from 'ui5'
+import {Text, Flex, Switch, VStack} from 'ui5'
 
 import {useTranslation} from '../../../../../../../../../../i18n/hooks/useTranslation'
 import {timeLabelText} from './DateIncludeTimeFooter.css'
@@ -26,7 +25,11 @@ export function DateIncludeTimeFooter({onChange, value}: DateIncludeTimeFooterPr
           {t('calendar.action.include-time-label')}
         </Text>
       </VStack>
-      <Switch checked={value} label={t('calendar.action.include-time-label')} onChange={onChange} />
+      <Switch
+        aria-label={t('calendar.action.include-time-label')}
+        checked={value}
+        onChange={onChange}
+      />
     </Flex>
   )
 }

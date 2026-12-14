@@ -1,11 +1,11 @@
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Card} from '@sanity/ui'
 import {type ErrorInfo, Suspense, useCallback, useState} from 'react'
 import FocusLock, {MoveFocusInside} from 'react-focus-lock'
 import {Text, Box, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../../../../../ui-components/button/Button'
 import {ErrorBoundary} from '../../../../../../../../ui-components/errorBoundary/ErrorBoundary'
+import {toneProps} from '../../../../../../../../ui-components/tones/tones'
 import {LoadingBlock} from '../../../../../../../components/loadingBlock/LoadingBlock'
 import {supportsTouch} from '../../../../../../../util/supportsTouch'
 import {useSearchState} from '../../../contexts/search/useSearchState'
@@ -86,7 +86,7 @@ export function FilterForm({filter}: FilterFormProps) {
         >
           {/* Value */}
           {Component && (
-            <Card borderTop padding={3}>
+            <Box borderTop padding={3}>
               {/* Operator input components are code-split (see definitions/operators/lazyInputComponents).
                   FocusLock autofocuses when it mounts, before the input has loaded, so once the input
                   is in the DOM focus is moved into it; the wrapper sits outside the operator-keyed input
@@ -102,11 +102,11 @@ export function FilterForm({filter}: FilterFormProps) {
                   />
                 </MoveFocusInside>
               </Suspense>
-            </Card>
+            </Box>
           )}
 
           {/* Title, description and operator */}
-          <Card padding={3}>
+          <Box padding={3}>
             <VStack gap={3}>
               <Flex alignItems="flex-start" gap={3} justifyContent="space-between">
                 <Box paddingLeft={1} paddingRight={2} paddingY={1}>
@@ -124,15 +124,15 @@ export function FilterForm({filter}: FilterFormProps) {
                 )}
               </Flex>
               {filterDefinition?.description && (
-                <Card border padding={3} radius={2} tone="transparent">
+                <Box {...toneProps('transparent')} border padding={3} radius={2}>
                   <Text muted size={1} as="div" trim={true}>
                     {filterDefinition.description}
                   </Text>
-                </Card>
+                </Box>
               )}
               <OperatorsMenuButton filter={filter} operator={operator} />
             </VStack>
-          </Card>
+          </Box>
         </Flex>
       </FocusLock>
     </ErrorBoundary>

@@ -87,23 +87,21 @@ export function CommonDateRangeInput({
           {/* Start date */}
           <ParsedDateTextInput
             aria-label={t('search.filter-date-range-start-date-aria-label')}
-            fontSize={fullscreen ? 2 : 1}
+            density={fullscreen ? 'loose' : undefined}
             isDateTime={isDateTime}
             isDateTimeFormat={isDateTime && value?.includeTime}
             onChange={handleTextStartDateChange}
             placeholderDate={placeholderStartDate}
-            radius={2}
             value={value?.from}
           />
           {/* End date */}
           <ParsedDateTextInput
             aria-label={t('search.filter-date-range-end-date-aria-label')}
-            fontSize={fullscreen ? 2 : 1}
+            density={fullscreen ? 'loose' : undefined}
             isDateTime={isDateTime}
             isDateTimeFormat={isDateTime && value?.includeTime}
             onChange={handleTextEndDateChange}
             placeholderDate={placeholderEndDate}
-            radius={2}
             value={value?.to}
           />
         </Flex>

@@ -1,6 +1,6 @@
-import {TextInput} from '@sanity/ui'
 import {type ChangeEvent, useCallback, useState} from 'react'
 
+import {TextInput} from '../../../../../../../../../../ui-components/textInput/TextInput'
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'
 import {type OperatorInputComponentProps} from '../../../../../definitions/operators/operatorTypes'
@@ -24,10 +24,9 @@ export function SearchFilterNumberInput({value, onChange}: OperatorInputComponen
 
   return (
     <TextInput
-      fontSize={fullscreen ? 2 : 1}
+      density={fullscreen ? 'loose' : undefined}
       onChange={handleChange}
       placeholder={t('search.filter-number-value-placeholder')}
-      radius={2}
       step="any"
       type="number"
       value={uncontrolledValue}

@@ -1,5 +1,4 @@
 import {type ReactNode} from 'react'
-import {styled} from 'styled-components'
 import {Flex, Box, type TextProps} from 'ui5'
 
 import {TextWithTone} from '../../../../../../components/textWithTone/TextWithTone'
@@ -18,10 +17,6 @@ interface FilterLabelProps {
   showContent?: boolean
 }
 
-const CustomBox = styled(Box)<{$flexShrink?: number}>`
-  flex-shrink: ${({$flexShrink = 0}) => $flexShrink};
-`
-
 interface FilterLabelComponentProps {
   children?: ReactNode
   buttonValueComponent?: SearchOperatorDefinition['buttonValueComponent']
@@ -34,22 +29,22 @@ interface FilterLabelComponentProps {
 
 function Field({filter, fontSize, fullscreen}: FilterLabelComponentProps) {
   return (
-    <CustomBox $flexShrink={fullscreen ? 1 : 0}>
+    <Box flexShrink={fullscreen ? 1 : 0}>
       <TextWithTone tone="default" size={fontSize} truncate={1} weight="medium">
         <FilterTitle filter={filter} maxLength={fullscreen ? 25 : 40} />
       </TextWithTone>
-    </CustomBox>
+    </Box>
   )
 }
 
 function Operator({children, fontSize, showContent}: FilterLabelComponentProps) {
   if (!showContent) return null
   return (
-    <CustomBox $flexShrink={0}>
+    <Box flexShrink={0}>
       <TextWithTone tone="default" size={fontSize} truncate={1} weight="regular">
         {children}
       </TextWithTone>
-    </CustomBox>
+    </Box>
   )
 }
 
@@ -62,11 +57,11 @@ function Value({
 }: FilterLabelComponentProps) {
   if (!showContent) return null
   return (
-    <CustomBox $flexShrink={1}>
+    <Box flexShrink={1}>
       <TextWithTone tone="default" size={fontSize} truncate={1} weight="medium">
         {ButtonValue ? <ButtonValue value={filterValue} /> : children}
       </TextWithTone>
-    </CustomBox>
+    </Box>
   )
 }
 

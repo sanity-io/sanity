@@ -1,6 +1,6 @@
-import {TextInput} from '@sanity/ui'
 import {type ChangeEvent, useCallback} from 'react'
 
+import {TextInput} from '../../../../../../../../../../ui-components/textInput/TextInput'
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'
 import {type OperatorInputComponentProps} from '../../../../../definitions/operators/operatorTypes'
@@ -21,10 +21,9 @@ export function SearchFilterStringInput({
 
   return (
     <TextInput
-      fontSize={fullscreen ? 2 : 1}
+      density={fullscreen ? 'loose' : undefined}
       onChange={handleChange}
       placeholder={t('search.filter-string-value-placeholder')}
-      radius={2}
       value={value || ''}
     />
   )

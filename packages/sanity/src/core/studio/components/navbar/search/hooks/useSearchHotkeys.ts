@@ -1,7 +1,8 @@
-import {useGlobalKeyDown, useLayer} from '@sanity/ui'
 import {isHotkey} from 'is-hotkey-esm'
 import {useCallback} from 'react'
 
+import {useGlobalKeyDown} from '../../../../../../ui-components/hooks/useGlobalKeyDown'
+import {useLayer} from '../../../../../../ui-components/layer/useLayer'
 import {GLOBAL_SEARCH_KEY} from '../constants'
 
 const isSearchHotKey = isHotkey(`mod+${GLOBAL_SEARCH_KEY}`)

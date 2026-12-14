@@ -1,10 +1,11 @@
-import {Card, useGlobalKeyDown, useLayer} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {isHotkey} from 'is-hotkey-esm'
 import {type ComponentProps, type ReactNode, useCallback, useEffect, useState} from 'react'
 import FocusLock from 'react-focus-lock'
 import {Flex} from 'ui5'
 
+import {useGlobalKeyDown} from '../../../../../../../../ui-components/hooks/useGlobalKeyDown'
+import {useLayer} from '../../../../../../../../ui-components/layer/useLayer'
 import {POPOVER_INPUT_PADDING, POPOVER_RADIUS, POPOVER_VERTICAL_MARGIN} from '../../../constants'
 import {hiddenOverlay} from './FilterPopoverWrapper.css'
 
@@ -47,17 +48,17 @@ export function FilterPopoverWrapper({
     <>
       <HiddenOverlay onClick={onClose} />
       <FocusLock autoFocus={false} returnFocus>
-        <Card
-          display="flex"
+        <Flex
           overflow="hidden"
           radius={POPOVER_RADIUS}
+          tone="default"
           style={{
             maxHeight: `min(calc(100vh - ${popoverOffset}px - ${POPOVER_VERTICAL_MARGIN}px - ${POPOVER_INPUT_PADDING}px), ${MAX_HEIGHT}px`,
             zIndex: 1,
           }}
         >
           <Flex>{children}</Flex>
-        </Card>
+        </Flex>
       </FocusLock>
     </>
   )

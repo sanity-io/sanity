@@ -1,9 +1,12 @@
-import {TextInput} from '@sanity/ui'
-import {type ComponentProps, type RefAttributes} from 'react'
+import {type RefAttributes} from 'react'
 
+import {
+  TextInput,
+  type TextInputProps,
+} from '../../../../../../../ui-components/textInput/TextInput'
 import {CustomTextInputBox} from './CustomTextInputBox'
 
-interface CustomTextInputProps extends ComponentProps<typeof TextInput> {
+interface CustomTextInputProps extends TextInputProps {
   $background?: boolean
   $smallClearButton?: boolean
 }

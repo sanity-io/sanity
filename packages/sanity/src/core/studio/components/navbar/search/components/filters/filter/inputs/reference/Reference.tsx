@@ -4,7 +4,6 @@ import {
   type ReferenceValue,
   type SchemaType,
 } from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
 import {Box, VStack} from 'ui5'
 
@@ -73,14 +72,14 @@ export function SearchFilterReferenceInput({
     <Box style={{width: 'min(calc(100vw - 40px), 420px)'}}>
       {value?._ref && value?._type ? (
         <VStack gap={3}>
-          <Card padding={1} radius={1} shadow={1}>
+          <Box padding={1} radius={1} shadow={1} tone="default">
             <SearchResultItem
               documentId={value._ref}
               documentType={value._type}
               layout="compact"
               onClick={handleClick}
             />
-          </Card>
+          </Box>
           <Button
             mode="ghost"
             onClick={handleClear}

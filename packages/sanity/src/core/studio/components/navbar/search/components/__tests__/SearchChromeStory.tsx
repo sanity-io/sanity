@@ -1,5 +1,4 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../../test/browser/TestWrapper'
 import {SearchProvider} from '../../contexts/search/SearchProvider'
@@ -24,7 +23,7 @@ const NOOP = () => undefined
 export function SearchChromeStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 420}}>
+      <Box padding={4} tone="default" style={{maxWidth: 420}}>
         <VStack gap={5}>
           <VStack gap={2}>
             <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -78,11 +77,9 @@ export function SearchChromeStory() {
                 $smallClearButton
                 border={false}
                 clearButton
-                fontSize={2}
                 onChange={NOOP}
                 onClear={NOOP}
                 placeholder="Search"
-                radius={2}
                 value="Acme"
               />
             </CustomTextInputBox>
@@ -104,7 +101,7 @@ export function SearchChromeStory() {
             </SearchProvider>
           </VStack>
         </VStack>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

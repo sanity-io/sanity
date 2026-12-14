@@ -1,27 +1,26 @@
-import {css, styled} from 'styled-components'
+import {clsx} from 'clsx'
+import {type ComponentProps} from 'react'
 import {Box} from 'ui5'
 
-export const CustomTextInputBox = styled(Box)<{
+import {customTextInputBox} from './CustomTextInputBox.css'
+
+type CustomTextInputBoxProps = ComponentProps<typeof Box> & {
   $background?: boolean
   $smallClearButton?: boolean
-}>(({$background, $smallClearButton}) => {
-  return css`
-    width: 100%;
+}
 
-    input + span {
-      background: ${({theme}) =>
-        // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-        $background ? theme.sanity.color.card.disabled.bg2 : 'transparent'};
-    }
-
-    [data-qa='clear-button'] {
-      background: none;
-      box-shadow: none;
-      display: flex; /* TODO: hack, currently used to vertically center <TextInput>'s clearButton */
-      transform: ${$smallClearButton ? 'scale(0.8)' : 'scale(1)'};
-      &:hover {
-        opacity: 0.5;
-      }
-    }
-  `
-})
+export function CustomTextInputBox({
+  $background,
+  $smallClearButton,
+  className,
+  ...rest
+}: CustomTextInputBoxProps) {
+  return (
+    <Box
+      {...rest}
+      className={clsx(customTextInputBox, className)}
+      data-background={$background ? '' : undefined}
+      data-small-clear-button={$smallClearButton ? '' : undefined}
+    />
+  )
+}

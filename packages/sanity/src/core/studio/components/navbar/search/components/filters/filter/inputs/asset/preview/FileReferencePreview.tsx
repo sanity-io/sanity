@@ -1,9 +1,10 @@
 import {BinaryDocumentIcon} from '@sanity/icons/BinaryDocument'
 import {type FileAsset, type ReferenceValue} from '@sanity/types'
-import {Card, TextSkeleton} from '@sanity/ui'
 import {useCallback} from 'react'
-import {Text, Flex, Icon} from 'ui5'
+import {Box, Text, Flex, Icon} from 'ui5'
 
+import {TextSkeleton} from '../../../../../../../../../../../ui-components/skeleton/TextSkeleton'
+import {toneProps} from '../../../../../../../../../../../ui-components/tones/tones'
 import {formatBytes} from '../../../../../../../../../../form/inputs/common/helper'
 import {observeFileAsset} from '../../../../../../../../../../form/studio/inputs/client-adapters/assets'
 import {WithReferencedAsset} from '../../../../../../../../../../form/utils/WithReferencedAsset'
@@ -33,11 +34,11 @@ export function FileReferencePreview({reference}: FileReferencePreviewProps) {
 function FilePreview({asset}: {asset: FileAsset}) {
   // todo: consider replacing with <SanityDefaultPreview>
   return (
-    <Card padding={2} shadow={1}>
+    <Box padding={2} shadow={1} tone="default">
       <Flex alignItems="center" justifyContent="space-between" flexWrap="nowrap">
-        <Card padding={3} radius={1} shadow={1} tone="transparent">
+        <Box {...toneProps('transparent')} padding={3} radius={1} shadow={1}>
           <Icon icon={BinaryDocumentIcon} style={{margin: '-0.4375rem', display: 'block'}} />
-        </Card>
+        </Box>
         <Flex flexBasis="0%" flexGrow={1} gap={2} marginLeft={3} flexDirection="column">
           <Text muted size={1} truncate={1} weight="medium" as="div" trim={true}>
             {asset?.originalFilename || asset._id}
@@ -47,22 +48,22 @@ function FilePreview({asset}: {asset: FileAsset}) {
           </Text>
         </Flex>
       </Flex>
-    </Card>
+    </Box>
   )
 }
 
 function FileSkeleton() {
   return (
-    <Card padding={2} shadow={1}>
+    <Box padding={2} shadow={1} tone="default">
       <Flex alignItems="center" justifyContent="flex-start">
-        <Card padding={3} radius={1} shadow={1} tone="transparent">
+        <Box {...toneProps('transparent')} padding={3} radius={1} shadow={1}>
           <Icon icon={BinaryDocumentIcon} style={{margin: '-0.4375rem', display: 'block'}} />
-        </Card>
+        </Box>
         <Flex flexBasis="0%" flexGrow={1} gap={2} marginLeft={3} flexDirection="column">
           <TextSkeleton animated style={{width: '100%'}} radius={1} />
           <TextSkeleton animated style={{width: '100%'}} radius={1} />
         </Flex>
       </Flex>
-    </Card>
+    </Box>
   )
 }

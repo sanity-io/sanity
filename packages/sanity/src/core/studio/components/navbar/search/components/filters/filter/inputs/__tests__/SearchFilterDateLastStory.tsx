@@ -1,5 +1,4 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../../../../../test/browser/TestWrapper'
 import {SearchProvider} from '../../../../../contexts/search/SearchProvider'
@@ -17,7 +16,7 @@ const NOOP = () => undefined
 export function SearchFilterDateLastStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 420}}>
+      <Box padding={4} tone="default" style={{maxWidth: 420}}>
         <VStack gap={5}>
           <SearchProvider>
             <VStack gap={2}>
@@ -42,7 +41,7 @@ export function SearchFilterDateLastStory() {
             </VStack>
           </SearchProvider>
         </VStack>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

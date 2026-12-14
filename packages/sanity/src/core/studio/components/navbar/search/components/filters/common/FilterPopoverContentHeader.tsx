@@ -36,21 +36,18 @@ export function FilterPopoverContentHeader({
         padding={1}
       >
         <CustomTextInput
-          __unstable_disableFocusRing
           $smallClearButton
           aria-label={ariaInputLabel}
           autoComplete="off"
           border={false}
           clearButton={!!typeFilter}
-          fontSize={fullscreen ? 2 : 1}
+          density={fullscreen ? 'loose' : undefined}
           icon={SearchIcon}
-          muted
           onChange={onChange}
           onClear={onClear}
           placeholder={t('search.filter-placeholder')}
           ref={ref}
           spellCheck={false}
-          radius={2}
           value={typeFilter}
         />
       </Flex>
