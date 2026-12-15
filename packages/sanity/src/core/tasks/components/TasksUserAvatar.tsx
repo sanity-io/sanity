@@ -1,32 +1,45 @@
 import {UserIcon} from '@sanity/icons/User'
 import {type User} from '@sanity/types'
-import {type AvatarSize} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
-import {css, styled} from 'styled-components'
+import {type AvatarSize, useTheme_v2 as useThemeV2} from '@sanity/ui'
+import {clsx} from 'clsx'
+import {type ComponentPropsWithRef, type CSSProperties} from 'react'
 import {Icon} from 'ui5'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {AvatarSkeleton, UserAvatar} from '../../components/userAvatar/UserAvatar'
 import {useUser} from '../../store/user/hooks'
+import {
+  avatarRoot,
+  avatarRootBorder,
+  avatarRootRemoveBg,
+  avatarSizeVar,
+} from './TasksUserAvatar.css'
 
-const AvatarRoot = styled.div<{$size: AvatarSize; $border?: boolean; $removeBg?: boolean}>(
-  (props) => {
-    const theme = getTheme_v2(props.theme)
-    return css`
-      min-height: ${theme.avatar.sizes[props.$size]?.size}px;
-      min-width: ${theme.avatar.sizes[props.$size]?.size}px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      ${props.$border ? 'box-shadow: inset 0 0 0 1px var(--card-border-color);' : ''};
-      ${props.$removeBg ? '--card-avatar-gray-bg-color: transparent;' : ''}
-      [data-as='button'][data-selected] & [data-ui='Icon'] {
-        --sui-icon-color-muted: light-dark(var(--sui-blue-200), var(--sui-blue-800));
-      }
-    `
+function AvatarRoot(
+  props: ComponentPropsWithRef<'div'> & {
+    size: AvatarSize
+    border?: boolean
+    removeBg?: boolean
   },
-)
+) {
+  const {size, border, removeBg, className, style, children, ...rest} = props
+  const {avatar} = useThemeV2()
+
+  return (
+    <div
+      {...rest}
+      className={clsx(
+        avatarRoot,
+        border && avatarRootBorder,
+        removeBg && avatarRootRemoveBg,
+        className,
+      )}
+      style={{[avatarSizeVar]: `${avatar.sizes[size]?.size}px`, ...style} as CSSProperties}
+    >
+      {children}
+    </div>
+  )
+}
 
 export function TasksUserAvatar(props: {
   user?: User
@@ -43,7 +56,7 @@ export function TasksUserAvatar(props: {
 
   if (!user || !loadedUser) {
     return (
-      <AvatarRoot $size={size} $border={border}>
+      <AvatarRoot size={size} border={border}>
         <Icon icon={UserIcon} size={size} muted />
       </AvatarRoot>
     )
@@ -57,7 +70,7 @@ export function TasksUserAvatar(props: {
       fallbackPlacements={['top', 'top-start']}
       placement="top-end"
     >
-      <AvatarRoot $size={size} $removeBg={!!loadedUser?.imageUrl}>
+      <AvatarRoot size={size} removeBg={!!loadedUser?.imageUrl}>
         <UserAvatar
           user={loadedUser}
           size={size}
