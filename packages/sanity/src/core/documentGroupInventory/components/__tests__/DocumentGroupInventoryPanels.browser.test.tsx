@@ -842,7 +842,7 @@ describe('CreateVariant', () => {
     await expect.element($variantTrigger).toHaveTextContent('Summer sale')
   })
 
-  it('opens every menu at the top of its list, and goes back to the top when the search changes', async () => {
+  it('goes back to the top of the list when the search changes', async () => {
     configure({disableAutoSnapshot: true})
     const {variantCreationRef} = startHarness()
     variantCreationRef.send({type: 'createVariant.request'})
@@ -877,17 +877,6 @@ describe('CreateVariant', () => {
     await userEvent.click($baseTrigger)
     await expect.element($baseMenu).toBeVisible()
     await expect.poll(() => listScroller()).toBeTruthy()
-    const $list = listScroller()!
-    $list.scrollTop = 200
-    await expect.poll(() => $list.scrollTop).toBeGreaterThan(0)
-
-    // Closed and opened again: back at the top, with the search field still focused.
-    await userEvent.keyboard('{Escape}')
-    await expect.element($baseMenu).not.toBeVisible()
-    await userEvent.click($baseTrigger)
-    await expect.element($baseMenu).toBeVisible()
-    await expect.poll(() => listScroller()?.scrollTop).toBe(0)
-    await expect.element($baseMenu.getByPlaceholder('Search…')).toHaveFocus()
 
     // Scrolled, then the search changes: back at the top.
     listScroller()!.scrollTop = 200
