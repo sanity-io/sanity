@@ -12,7 +12,6 @@ import {
   merge,
   type Observable,
   of,
-  retry,
   timer,
 } from 'rxjs'
 import {
@@ -32,6 +31,7 @@ import {RELEASES_STUDIO_CLIENT_OPTIONS} from '../releases/util/releasesClient'
 import {versionedClient} from '../studioClient'
 import {MAX_DOCUMENT_ID_CHUNK_SIZE} from '../util/const'
 import {getPublishedId, idMatchesPerspective, isVersionId} from '../util/draftUtils'
+import {retryTransientFetch} from '../util/fetchErrors'
 import {variantApiVersion} from '../variants/util/variantApiVersion'
 import {INCLUDE_FIELDS} from './constants'
 import {
@@ -171,9 +171,7 @@ export function createObserveFields(options: {
         apiClient.observable
           .fetch(toQuery(chunk), {}, {tag: 'preview.document-paths', perspective, variant})
           .pipe(
-            retry({
-              delay: (_: unknown, attempt) => timer(Math.min(30_000, attempt * 1000)),
-            }),
+            retryTransientFetch(),
             map((result: any) => reassemble(result, chunk)),
           )
 

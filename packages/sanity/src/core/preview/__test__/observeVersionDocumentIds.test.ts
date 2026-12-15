@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import {ClientError, createClient, type SanityClient, ServerError} from '@sanity/client'
 import {firstValueFrom, from, of, Subject} from 'rxjs'
 import {take, toArray} from 'rxjs/operators'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
@@ -197,5 +197,80 @@ describe('observeVersionDocumentIds', () => {
 
     expect(observe('article-1')).toBe(observe('article-1'))
     expect(observe('article-1')).not.toBe(observe('article-2'))
+  })
+
+  it('does not retry on 401 expired session errors', async () => {
+    const expiredSessionError = new ClientError({
+      statusCode: 401,
+      headers: {},
+      body: {error: 'Unauthorized', errorCode: 'SIO-401-AEX', message: 'Session expired'},
+      url: 'https://test.api.sanity.io/v2021-06-07/data/query/test',
+      method: 'GET',
+    } as never)
+
+    let fetchCount = 0
+    const client = createClient({
+      projectId: 'test',
+      dataset: 'test',
+      apiVersion: '2024-08-27',
+      useCdn: false,
+      requestHandler: async () => {
+        fetchCount++
+        throw expiredSessionError
+      },
+    })
+
+    const invalidationChannel = new Subject<InvalidationChannelEvent>()
+    const observe = createObserveVersionDocumentIds({client, invalidationChannel})
+
+    const errors: unknown[] = []
+    const sub = observe('article-1').subscribe({
+      error: (err) => errors.push(err),
+    })
+
+    invalidationChannel.next({type: 'connected'})
+    await vi.advanceTimersByTimeAsync(60_000)
+
+    expect(fetchCount).toBe(1)
+    expect(errors).toEqual([expiredSessionError])
+    sub.unsubscribe()
+  })
+
+  it('retries transient 5xx fetch errors until the query succeeds', async () => {
+    const serverError = new ServerError({
+      statusCode: 503,
+      headers: {},
+      body: {error: 'Service Unavailable'},
+      url: 'https://test.api.sanity.io/v2021-06-07/data/query/test',
+      method: 'GET',
+    } as never)
+
+    let fetchCount = 0
+    const client = createClient({
+      projectId: 'test',
+      dataset: 'test',
+      apiVersion: '2024-08-27',
+      useCdn: false,
+      requestHandler: async () => {
+        fetchCount++
+        if (fetchCount === 1) {
+          throw serverError
+        }
+        return {result: [['drafts.article-1']]}
+      },
+    })
+
+    const invalidationChannel = new Subject<InvalidationChannelEvent>()
+    const observe = createObserveVersionDocumentIds({client, invalidationChannel})
+
+    const emissions: string[][] = []
+    const sub = observe('article-1').subscribe((ids) => emissions.push(ids))
+
+    invalidationChannel.next({type: 'connected'})
+    await vi.advanceTimersByTimeAsync(2_000)
+
+    expect(fetchCount).toBe(2)
+    expect(emissions).toEqual([['drafts.article-1']])
+    sub.unsubscribe()
   })
 })
