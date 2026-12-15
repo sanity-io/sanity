@@ -1,6 +1,8 @@
+import {PortalProvider} from '@sanity/ui'
 import {getTheme_v2, rgba} from '@sanity/ui/theme'
-import {type ComponentType} from 'react'
-import {createGlobalStyle, css} from 'styled-components'
+import {type ComponentType, type ReactNode, useState, useSyncExternalStore} from 'react'
+import {createPortal} from 'react-dom'
+import {createGlobalStyle, css, styled} from 'styled-components'
 
 import {useWorkspace} from './workspace'
 
@@ -27,42 +29,9 @@ interface Props {
 }
 
 const GlobalStyleSheet = createGlobalStyle<Props>(({theme, $documentEditorGutterEnabled}) => {
-  const {color, font} = getTheme_v2(theme)
+  const {color} = getTheme_v2(theme)
 
   return css`
-    ::-webkit-resizer {
-      background-image: ${buildResizeHandleDataUri(color.icon)};
-      background-repeat: no-repeat;
-      background-position: bottom right;
-    }
-
-    ::-webkit-scrollbar {
-      width: ${SCROLLBAR_SIZE}px;
-      height: ${SCROLLBAR_SIZE}px;
-    }
-
-    ::-webkit-scrollbar-corner {
-      background-color: transparent;
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background-clip: content-box;
-      background-color: var(--card-border-color, ${color.border});
-      border: ${SCROLLBAR_BORDER_SIZE}px solid transparent;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-      background-color: var(--card-muted-fg-color, ${color.muted.fg});
-    }
-
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
-    *::selection {
-      background-color: ${rgba(color.focusRing, 0.3)};
-    }
-
     html {
       background-color: ${color.bg};
     }
@@ -70,17 +39,75 @@ const GlobalStyleSheet = createGlobalStyle<Props>(({theme, $documentEditorGutter
     body {
       scrollbar-gutter: stable;
     }
+  `
+})
 
-    #sanity {
-      font-family: ${font.text.family};
+// `:where()` keeps each rule as specific as it is unscoped, so editor and plugin rules still win.
+const Scope = styled.div(({theme}) => {
+  const {color, font} = getTheme_v2(theme)
+
+  return css`
+    display: contents;
+    font-family: ${font.text.family};
+
+    :where(&) *::-webkit-resizer {
+      background-image: ${buildResizeHandleDataUri(color.icon)};
+      background-repeat: no-repeat;
+      background-position: bottom right;
     }
 
-    b {
-      font-weight: ${font.text.weights.medium};
+    :where(&) *::-webkit-scrollbar {
+      width: ${SCROLLBAR_SIZE}px;
+      height: ${SCROLLBAR_SIZE}px;
     }
 
-    strong {
+    :where(&) *::-webkit-scrollbar-corner {
+      background-color: transparent;
+    }
+
+    :where(&) *::-webkit-scrollbar-thumb {
+      background-clip: content-box;
+      background-color: var(--card-border-color, ${color.border});
+      border: ${SCROLLBAR_BORDER_SIZE}px solid transparent;
+    }
+
+    :where(&) *::-webkit-scrollbar-thumb:hover {
+      background-color: var(--card-muted-fg-color, ${color.muted.fg});
+    }
+
+    :where(&) *::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    :where(&) *::selection {
+      background-color: ${rgba(color.focusRing, 0.3)};
+    }
+
+    :where(&) b,
+    :where(&) strong {
       font-weight: ${font.text.weights.medium};
     }
   `
 })
+
+const emptySubscribe = () => () => {}
+
+/**
+ * Applies the studio's base styles to its own tree, and to what it portals into `document.body`.
+ * @internal
+ */
+export function StudioStyleScope({children}: {children: ReactNode}): React.JSX.Element {
+  const body = useSyncExternalStore(
+    emptySubscribe,
+    () => document.body,
+    () => null,
+  )
+  const [portalElement, setPortalElement] = useState<HTMLDivElement | null>(null)
+
+  return (
+    <Scope>
+      {body && createPortal(<Scope ref={setPortalElement} />, body)}
+      <PortalProvider element={portalElement}>{children}</PortalProvider>
+    </Scope>
+  )
+}
