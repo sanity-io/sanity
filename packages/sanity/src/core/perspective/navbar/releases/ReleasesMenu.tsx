@@ -9,6 +9,7 @@ import {Box, Flex} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
+import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow.css'
 import {useFocusSearchOnOpen} from '../../../../ui-components/menuButton/useFocusSearchOnOpen'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {ReleaseDetailLinkClicked} from '../../../releases/__telemetry__/releases.telemetry'
@@ -220,7 +221,11 @@ export function ReleasesMenu({
               />
               {variantsEnabled && <MenuSectionDivider placement="end" />}
             </Box>
-            <Flex flexDirection="column" overflowY="auto">
+            <Flex
+              className={variantsEnabled ? menuOverflowScroller : undefined}
+              flexDirection="column"
+              overflowY="auto"
+            >
               <ReleasesList
                 areReleasesEnabled={areReleasesEnabled}
                 filterQuery={filterQuery}

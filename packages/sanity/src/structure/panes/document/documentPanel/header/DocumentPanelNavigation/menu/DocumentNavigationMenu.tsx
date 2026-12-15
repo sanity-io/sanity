@@ -5,6 +5,7 @@ import {Box, Flex, Eyebrow} from 'ui5'
 
 import {Menu} from '../../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../../ui-components/menuButton/MenuButton'
+import {menuOverflowScroller} from '../../../../../../../ui-components/menuButton/menuOverflow.css'
 import {useFocusSearchOnOpen} from '../../../../../../../ui-components/menuButton/useFocusSearchOnOpen'
 import {documentNavigationMenu, menuSectionLabel} from './DocumentNavigationMenu.css'
 
@@ -94,7 +95,14 @@ export function DocumentNavigationMenu(props: DocumentNavigationMenuProps) {
             />
           </Box>
           {hasMatches ? (
-            <Flex flexDirection="column" flexGrow={1} flexShrink={1} minHeight="0" overflowY="auto">
+            <Flex
+              className={menuOverflowScroller}
+              flexDirection="column"
+              flexGrow={1}
+              flexShrink={1}
+              minHeight="0"
+              overflowY="auto"
+            >
               {/* Menu items are flex children with min-height: 0, so they collapse when they sit
               directly in this scroller. Keep them in a column that sizes to its content. The 4px
               top, with the search field's 4px, puts the first row 8px below the field. The 4px
