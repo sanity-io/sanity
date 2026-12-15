@@ -1,34 +1,18 @@
-import {Card} from '@sanity/ui'
-import {getTheme_v2 as getThemeV2} from '@sanity/ui/theme'
-import {styled} from 'styled-components'
+import {Card, useTheme_v2 as useThemeV2} from '@sanity/ui'
+import {clsx} from 'clsx'
+import {type ComponentProps, type CSSProperties} from 'react'
 
-import {inventoryContainerName} from '../CreateVariant/CreateVariant.css'
-import {SELECTION} from './selectionTokens'
+import {
+  borderColorVar,
+  MARK_COLUMN_WIDTH,
+  PRESENCE_COLUMN_WIDTH,
+  space2Var,
+  space3Var,
+  variantSet,
+  variantSetRows,
+} from './VariantSet.css'
 
-/**
- * The width of the selection checkbox, the size of a `@sanity/ui` checkbox.
- *
- * @internal
- */
-const CHECKBOX_COLUMN_WIDTH = 17
-
-/**
- * The status mark column at the row's right edge, for group marks (the Published disc, the Draft
- * ring, a release bolt or clock) and row marks (the variant diamond) alike, so they line up down the
- * panel. The 21px slot of the navbar menus' icon column.
- *
- * @internal
- */
-export const MARK_COLUMN_WIDTH = 21
-
-/**
- * The presence column, just before the mark column, for the avatars of the people who have a
- * version open. It is as wide as the most it holds: two size 0 avatars, or the count of the rest
- * and one avatar. It is reserved on every row, so a row does not move when someone opens it.
- *
- * @internal
- */
-export const PRESENCE_COLUMN_WIDTH = 40
+export {MARK_COLUMN_WIDTH, PRESENCE_COLUMN_WIDTH}
 
 /**
  * One grid for a set's header and its rows, which are subgrids of it: the row padding, the
@@ -42,67 +26,25 @@ export const PRESENCE_COLUMN_WIDTH = 40
  * padding would eat into its edge tracks, and a column gap would also open between the padding and
  * the checkbox.
  */
-export const VariantSet = styled(Card)(({theme}) => {
-  const {color, space} = getThemeV2(theme)
+export function VariantSet(props: ComponentProps<typeof Card>) {
+  const {className, style, ...rest} = props
+  const {color, space} = useThemeV2()
 
-  return `
-  --inventory-row-padding: ${space[3]}px;
-  --inventory-column-gap: ${space[2]}px;
-
-  display: grid !important;
-
-  /*
-   * A Draft set that exists only for the ghost row of a draft not created yet: one dashed outline
-   * around its header and the ghost row together, drawn over them (the sticky header would paint
-   * over an outline on the set itself). The header and row drop their own outlines inside it.
-   */
-  &[data-ghost-set] {
-    position: relative;
-  }
-
-  &[data-ghost-set]::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    border: 1px dashed ${SELECTION.openBackground};
-    pointer-events: none;
-  }
-  grid-template-columns:
-    [row-start] var(--inventory-row-padding)
-    [check-start] ${CHECKBOX_COLUMN_WIDTH}px
-    [check-end] var(--inventory-column-gap)
-    [text-start] minmax(0, 1fr)
-    [text-end] var(--inventory-column-gap)
-    [presence-start] ${PRESENCE_COLUMN_WIDTH}px
-    [presence-end mark-start] ${MARK_COLUMN_WIDTH}px
-    [mark-end] var(--inventory-row-padding)
-    [row-end];
-
-  &[data-selectable='false'] {
-    grid-template-columns:
-      [row-start] var(--inventory-row-padding)
-      [text-start] minmax(0, 1fr)
-      [text-end] var(--inventory-column-gap)
-      [presence-start] ${PRESENCE_COLUMN_WIDTH}px
-      [presence-end mark-start] ${MARK_COLUMN_WIDTH}px
-      [mark-end] var(--inventory-row-padding)
-      [row-end];
-  }
-
-  /*
-   * Below this the row's own padding would leave the text column less than its 140px, so the row
-   * gives up some of its padding before the text gives up any width.
-   */
-  @container ${inventoryContainerName} (width < 240px) {
-    --inventory-row-padding: ${space[2]}px;
-  }
-
-  * + & {
-    border-block-start: 1px solid ${color.border};
-  }
-`
-})
+  return (
+    <Card
+      {...rest}
+      className={clsx(variantSet, className)}
+      style={
+        {
+          [space2Var]: `${space[2]}px`,
+          [space3Var]: `${space[3]}px`,
+          [borderColorVar]: color.border,
+          ...style,
+        } as CSSProperties
+      }
+    />
+  )
+}
 
 /**
  * A group's rows, as one element so the header's toggle can point at them (aria-controls)
@@ -110,10 +52,8 @@ export const VariantSet = styled(Card)(({theme}) => {
  *
  * @internal
  */
-export const VariantSetRows = styled.div`
-  display: contents;
+export function VariantSetRows(props: ComponentProps<'div'>) {
+  const {className, ...rest} = props
 
-  &[hidden] {
-    display: none;
-  }
-`
+  return <div {...rest} className={clsx(variantSetRows, className)} />
+}
