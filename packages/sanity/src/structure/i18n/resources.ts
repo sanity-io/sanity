@@ -830,13 +830,19 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /** The help text saying that we'll retry fetching the document list */
   'panes.document-list-pane.error.will-retry-automatically_one': 'Retrying…',
   'panes.document-list-pane.error.will-retry-automatically_other': 'Retrying… (#{{count}}).',
+  /** Instead of the sections, when no listed document has the selected variant. `type` is the list's schema type title in the singular, or "document" */
+  'panes.document-list-pane.variant-split.none-have':
+    'No {{type}} has a <Variant>{{variant}}</Variant> variant yet',
+  /** Instead of the sections, when every listed document has the selected variant */
+  'panes.document-list-pane.variant-split.all-have':
+    'Every {{type}} has a <Variant>{{variant}}</Variant> variant',
+  /** The type word in the notes above, when the list holds more than one schema type */
+  'panes.document-list-pane.variant-split.type-fallback': 'document',
   /** Line above the variant split's sections, before the selected variant's chip */
   'panes.document-list-pane.variant-split.grouped-by': 'Grouped by',
   /** @deprecated no longer in use */
   // oxlint-disable-next-line no-deprecated -- the key stays defined for older studios and locale packages
   'panes.document-list-pane.variant-split.with': 'With',
-  /** Muted note on the With variant heading when no listed document has a version for the selected variant */
-  'panes.document-list-pane.variant-split.with-empty': 'None have this variant yet',
   /** Heading over the documents in the list that have a version for the selected variant, after the filled variant mark */
   'panes.document-list-pane.variant-split.with-variant-heading': 'With variant',
   /** @deprecated no longer in use */
@@ -845,8 +851,6 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /** @deprecated no longer in use */
   // oxlint-disable-next-line no-deprecated -- the key stays defined for older studios and locale packages
   'panes.document-list-pane.variant-split.without': 'Without',
-  /** Muted note on the Without variant heading when every listed document has a version for the selected variant */
-  'panes.document-list-pane.variant-split.without-empty': 'All have this variant',
   /** Heading over the documents in the list that have no version for the selected variant (they show their Default version), after the outline variant mark */
   'panes.document-list-pane.variant-split.without-variant-heading': 'Without variant',
   /** @deprecated no longer in use */

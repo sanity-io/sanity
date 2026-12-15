@@ -31,6 +31,8 @@ import {type DocumentListSectionItem, isDocumentListSectionItem} from './variant
 interface DocumentListPaneContentProps {
   /** The selected variant's document id: the list splits into documents with and without it. */
   splitVariantDocumentId?: string
+  /** The list's schema type title, for the variant split's note; undefined when the list mixes types. */
+  typeTitle?: string
   childItemId?: string
   error: {message: string} | null
   filterIsSimpleTypeConstraint: boolean
@@ -95,6 +97,7 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
     showIcons,
     sortOrder,
     splitVariantDocumentId,
+    typeTitle,
   } = props
   const {items, onToggleSection} = useVariantSplit(props.items, splitVariantDocumentId)
 
@@ -131,6 +134,7 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
           <DocumentListSectionHeading
             item={item as DocumentListSectionItem}
             onToggle={onToggleSection}
+            typeTitle={typeTitle}
             variantDocumentId={splitVariantDocumentId}
           />
         )
@@ -175,6 +179,7 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
       items.length,
       layout,
       splitVariantDocumentId,
+      typeTitle,
       schema,
       showIcons,
       sortOrder,

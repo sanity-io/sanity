@@ -14,6 +14,11 @@ export interface DocumentListSectionItem extends DocumentListPaneItem {
   count: number
   /** The section's rows are left out of the list. */
   collapsed: boolean
+  /**
+   * Set when one side would be empty, so the list is not split: a single line says that none, or
+   * every one, of the listed documents has the variant, and the rows follow as they are.
+   */
+  note?: 'none-have' | 'all-have'
 }
 
 /** @internal */
@@ -58,11 +63,18 @@ function sectionItem(
   }
 }
 
+function noteItem(note: 'none-have' | 'all-have', count: number): DocumentListSectionItem {
+  return {...sectionItem('with-variant', count, false), _id: '__section-note', note}
+}
+
 /**
  * With a variant selected, the list in two sections: the documents that have a version for the
  * variant (a published or draft variant version, whichever version the list resolved), then the
  * ones that don't. Each section starts with a heading row; a collapsed section's rows are left
  * out, and an empty section can't collapse.
+ *
+ * When one side would be empty, grouping says nothing: the list is not split, and a single line
+ * says that none, or all, of its documents have the variant.
  *
  * Membership is by base document, not by the id the list resolved: in the Published perspective a
  * document whose variant version is only a draft resolves to its Default, yet it has a version for
@@ -80,6 +92,8 @@ export function splitByVariant(
       item,
     )
   }
+  if (withVariant.length === 0) return [noteItem('none-have', 0), ...items]
+  if (withoutVariant.length === 0) return [noteItem('all-have', items.length), ...items]
   const withCollapsed = collapsed['with-variant'] && withVariant.length > 0
   const withoutCollapsed = collapsed['without-variant'] && withoutVariant.length > 0
   return [

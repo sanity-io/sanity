@@ -63,11 +63,18 @@ describe('splitByVariant', () => {
     expect(isDocumentListSectionItem(heading) && heading.collapsed).toBe(true)
   })
 
-  it('never collapses an empty section', () => {
-    const rows = splitByVariant([B], new Set(), {'with-variant': true, 'without-variant': false})
-    const [withHeading] = rows
-    expect(isDocumentListSectionItem(withHeading) && withHeading.count).toBe(0)
-    expect(isDocumentListSectionItem(withHeading) && withHeading.collapsed).toBe(false)
+  it('does not split when no listed document has the variant: one note, then the rows', () => {
+    const rows = splitByVariant([B, A], new Set(), OPEN)
+    expect(rows.map((row) => row._id)).toEqual(['__section-note', 'b', 'a'])
+    const [note] = rows
+    expect(isDocumentListSectionItem(note) && note.note).toBe('none-have')
+  })
+
+  it('does not split when every listed document has the variant', () => {
+    const rows = splitByVariant([A, C], new Set(['a', 'c']), OPEN)
+    expect(rows.map((row) => row._id)).toEqual(['__section-note', 'a', 'c'])
+    const [note] = rows
+    expect(isDocumentListSectionItem(note) && note.note).toBe('all-have')
   })
 })
 

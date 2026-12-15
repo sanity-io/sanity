@@ -344,6 +344,7 @@ export const DocumentListPane = memo(function DocumentListPane(props: DocumentLi
         isConnected={connected}
         items={orderedItems}
         splitVariantDocumentId={splitVariantDocumentId}
+        typeTitle={typeName ? schema.get(typeName)?.title : undefined}
         layout={layout}
         muted={loadingVariant === 'subtle'}
         loadingVariant={loadingVariant}

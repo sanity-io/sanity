@@ -1,6 +1,6 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
-import {useTranslation} from 'sanity/i18n'
+import {Translate, useTranslation} from 'sanity/i18n'
 import {Box, Flex, Text} from 'ui5'
 
 import {VersionInlineBadge} from '../../../core/releases/components/VersionInlineBadge'
@@ -16,6 +16,21 @@ import {
 } from './DocumentListSectionHeading.css'
 import {type DocumentListSectionItem} from './variantSplit'
 
+/** The variant's chip inside the one-line note, as `<Variant>` in the string. */
+function VariantChip(props: {children?: React.ReactNode}) {
+  return (
+    <VersionInlineBadge
+      $tone="suggest"
+      data-testid="document-list-note-variant"
+      icon={<VariantMark className={variantChipMark} size="inline" />}
+    >
+      {props.children}
+    </VersionInlineBadge>
+  )
+}
+
+const NOTE_COMPONENTS = {Variant: VariantChip}
+
 /**
  * A heading row of the variant split. The variant is named once, in a "Grouped by" line above the
  * first heading; the headings are then short, "With variant" and "Without variant", each led by the
@@ -30,23 +45,38 @@ export function DocumentListSectionHeading(props: {
   onToggle: (section: DocumentListSectionItem['section']) => void
   /** The selected variant's document id, which names the variant in the "Grouped by" line. */
   variantDocumentId: string | undefined
+  /** The list's schema type title, for the one-line note; undefined when the list mixes types. */
+  typeTitle: string | undefined
 }) {
-  const {item, onToggle, variantDocumentId} = props
+  const {item, onToggle, typeTitle, variantDocumentId} = props
   const {t} = useTranslation(structureLocaleNamespace)
   const {byId} = useAllVariants()
   const variant = variantDocumentId ? byId.get(variantDocumentId) : undefined
   const variantTitle = variant ? getVariantTitle(variant) : undefined
+  if (item.note) {
+    // One side would be empty, so the list is not split: say so in one line, the type in the singular
+    return (
+      <Box data-testid={`document-list-note-${item.note}`} paddingX={2} paddingY={2}>
+        <Text muted size={1}>
+          <Translate
+            components={NOTE_COMPONENTS}
+            i18nKey={`panes.document-list-pane.variant-split.${item.note}`}
+            t={t}
+            values={{
+              type: typeTitle ?? t('panes.document-list-pane.variant-split.type-fallback'),
+              variant: variantTitle ?? '',
+            }}
+          />
+        </Text>
+      </Box>
+    )
+  }
   const isWith = item.section === 'with-variant'
   const isEmpty = item.count === 0
   const label = t(
     isWith
       ? 'panes.document-list-pane.variant-split.with-variant-heading'
       : 'panes.document-list-pane.variant-split.without-variant-heading',
-  )
-  const emptyNote = t(
-    isWith
-      ? 'panes.document-list-pane.variant-split.with-empty'
-      : 'panes.document-list-pane.variant-split.without-empty',
   )
   const markFill = isWith ? 'filled' : 'outline'
   const chipTestId = 'document-list-grouped-by-variant'
@@ -70,14 +100,7 @@ export function DocumentListSectionHeading(props: {
       <Text muted size={1} weight="medium">
         {label}
       </Text>
-      {isEmpty && (
-        <Box flexBasis="0%" flexGrow={1} minWidth="0">
-          <Text muted size={1} truncate={1}>
-            {emptyNote}
-          </Text>
-        </Box>
-      )}
-      {!isEmpty && <Box flexGrow={1} />}
+      <Box flexGrow={1} />
       <Text muted size={1}>
         {item.count}
       </Text>
