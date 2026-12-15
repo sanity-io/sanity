@@ -101,9 +101,6 @@ minimumReleaseAgeExclude:
   - '@portabletext/*'
   # Fresh Storybook patches; remove once they pass the release-age gate
   - '@storybook/addon-vitest@11.0.3'
-  - '@storybook/builder-vite@11.0.3'
-  - '@storybook/react-vite@11.0.3'
-  - '@storybook/react@11.0.3'
   - '@sanity/*'
   - '@sanity-labs/*'
   - '@yuku-codegen/*'
@@ -161,7 +158,6 @@ minimumReleaseAgeExclude:
   - 'sanity-plugin-media'
   - 'sanity-plugin-asset-source-unsplash'
   - 'sanity-plugin-utils'
-  - 'storybook@11.0.3'
   # Fresh patches; exclude so 3.14.32 can install before the age gate (react-virtual pins virtual-core exactly)
   - '@tanstack/react-virtual@3.14.32'
   - '@tanstack/virtual-core@3.19.17'
