@@ -1,4 +1,4 @@
-import {act, render, screen} from '@testing-library/react'
+import {act, render, screen, waitFor} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {of} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
@@ -85,7 +85,9 @@ describe('ReleasesUpsellProvider', () => {
       await userEvent.click(screen.getByRole('button', {name: 'reached'}))
     })
 
-    expect(await screen.findByRole('dialog')).toHaveTextContent('You can have 4 active releases')
+    await waitFor(() => {
+      expect(screen.getByRole('dialog')).toHaveTextContent('You can have 4 active releases')
+    })
     expect(telemetryLogs.dialogViewed).toHaveBeenCalledWith('navbar')
   })
 })
