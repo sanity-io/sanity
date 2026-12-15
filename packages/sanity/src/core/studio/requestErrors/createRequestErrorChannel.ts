@@ -104,6 +104,15 @@ export function createRequestErrorChannel(): RequestErrorChannel {
     }
   }
 
+  function clearUnauthorized(claim: RequestErrorClaim): void {
+    if (claim.type !== 'unauthorized' || claimSubject.getValue() !== claim) return
+    // The requests held back by the claim were sent with the session that ended. Re-running them
+    // would send that session's credential again, so they are dropped. Whatever waited for them is
+    // gone: the login screen unmounted it, or a new client replaced the client that sent them.
+    parked = []
+    claimSubject.next(undefined)
+  }
+
   async function handle(err: unknown, owner?: {authStore?: AuthStore}): Promise<never> {
     // A rejection handler can't re-run the request (it already happened),
     // so handled errors are never retryable.
@@ -140,6 +149,7 @@ export function createRequestErrorChannel(): RequestErrorChannel {
     attempt,
     handle,
     retry,
+    clearUnauthorized,
     claim$: claimSubject.asObservable(),
   }
 }
