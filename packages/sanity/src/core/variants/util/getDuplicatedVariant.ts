@@ -16,7 +16,7 @@ export function getDuplicatedVariant(variant: SystemVariant, title: string): Edi
   return {
     _id: createVariantId(),
     _type: variant._type,
-    conditions: {...variant.conditions},
+    conditions: variant.conditions.map((condition) => ({...condition})),
     priority: variant.priority,
     metadata: {
       ...variant.metadata,

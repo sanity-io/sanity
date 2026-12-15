@@ -32,7 +32,10 @@ describe('getDuplicatedVariant', () => {
     expect(duplicate).toEqual({
       _id: duplicate._id,
       _type: 'system.variant',
-      conditions: {audience: 'alpha', locale: 'en-US'},
+      conditions: [
+        {_key: 'audience', name: 'audience', value: 'alpha'},
+        {_key: 'locale', name: 'locale', value: 'en-US'},
+      ],
       priority: 7,
       metadata: {
         title: 'Copy',
@@ -43,10 +46,11 @@ describe('getDuplicatedVariant', () => {
     })
   })
 
-  it('does not share the conditions object with the original', () => {
+  it('does not share the conditions with the original', () => {
     const duplicate = getDuplicatedVariant(source, 'Copy')
 
     expect(duplicate.conditions).not.toBe(source.conditions)
+    expect(duplicate.conditions[0]).not.toBe(source.conditions[0])
   })
 
   it('writes the default type when the original has none', () => {

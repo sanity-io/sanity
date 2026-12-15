@@ -241,7 +241,10 @@ describe('DuplicateVariantDialog', () => {
     expect(duplicate).toEqual({
       _id: expect.stringMatching(/^_\.variants\./),
       _type: 'system.variant',
-      conditions: {audience: 'beta', locale: 'en-US'},
+      conditions: [
+        {_key: 'audience', _type: 'condition', name: 'audience', value: 'beta'},
+        {_key: 'locale', _type: 'condition', name: 'locale', value: 'en-US'},
+      ],
       priority: variantAlphaAudience.priority,
       metadata: {title: 'Alpha audience (duplicated)', description: [], type: 'variant'},
     })

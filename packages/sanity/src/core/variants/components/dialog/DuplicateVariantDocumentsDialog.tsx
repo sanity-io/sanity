@@ -1,5 +1,5 @@
-import {Card, Spinner} from '@sanity/ui'
-import {Box, Flex, Text, VStack} from 'ui5'
+import {Card} from '@sanity/ui'
+import {Box, Flex, Spinner, Text, VStack} from 'ui5'
 
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -124,7 +124,7 @@ export function DuplicateVariantDocumentsDialog({
     >
       {loading ? (
         <Flex alignItems="center" gap={3} data-testid="duplicate-variant-documents-loading">
-          <Spinner muted size={1} />
+          <Spinner size={1} />
           <Text muted size={1} as="div" trim={true}>
             {t('dialog.duplicate-documents.loading')}
           </Text>
