@@ -1,8 +1,10 @@
 import {EarthAmericasIcon} from '@sanity/icons/EarthAmericas'
 import {HighlightIcon} from '@sanity/icons/Highlight'
+import {TransferIcon} from '@sanity/icons/Transfer'
 import {type DocumentInspector, type DocumentInspectorMenuItem} from 'sanity'
 import {type TFunction} from 'sanity/i18n'
 
+import {type DiffViewContextValue} from '../../../core/diffView/types/diffViewContext'
 import {type PaneMenuItem, type StructureToolFeatures} from '../../types'
 import {INSPECT_ACTION_PREFIX} from './constants'
 
@@ -15,6 +17,10 @@ interface GetMenuItemsParams {
   inspectorMenuItems: DocumentInspectorMenuItem[]
   t: TFunction
   displayInlineChanges: boolean
+  /**
+   * The document's diff view, from `useDiffView()`. Without one, there is no "Compare versions".
+   */
+  diffView: DiffViewContextValue | null
 }
 
 function getInspectorItems({
@@ -42,6 +48,22 @@ function getInspectorItems({
       }
     })
     .filter(Boolean) as PaneMenuItem[]
+}
+
+function getCompareVersionsItem({diffView, t}: GetMenuItemsParams): PaneMenuItem | null {
+  if (diffView === null) return null
+
+  const {compareVersions} = diffView
+
+  return {
+    action: () => compareVersions?.(),
+    group: 'inspectors',
+    title: t('compare-versions.menu-item.title'),
+    icon: TransferIcon,
+    disabled: typeof compareVersions === 'undefined' && {
+      reason: t('compare-versions.menu-item.disabled-reason'),
+    },
+  }
 }
 
 function getInlineChangesItem({displayInlineChanges, t}: GetMenuItemsParams): PaneMenuItem {
@@ -72,6 +94,7 @@ export function getMenuItems(params: GetMenuItemsParams): PaneMenuItem[] {
   const items = [
     // Get production preview item
     getProductionPreviewItem(params),
+    getCompareVersionsItem(params),
     getInlineChangesItem(params),
   ].filter(Boolean) as PaneMenuItem[]
 

@@ -18,9 +18,6 @@ const diffViewLocaleStrings = {
   'compare-version.error.loadReleases.title': 'Failed to load releases',
   /** The error message shown when document versions or variants failed to load */
   'compare-version.error.loadVersions.title': 'Failed to load versions',
-  /** The text for the tooltip when the "Compare versions" action for a document is disabled */
-  'compare-versions.menu-item.disabled-reason':
-    'There are no other versions of this document to compare.',
   /** The text for the "Compare versions" action for a document */
   'compare-versions.menu-item.title': 'Compare versions',
   /** The string used to label draft documents */

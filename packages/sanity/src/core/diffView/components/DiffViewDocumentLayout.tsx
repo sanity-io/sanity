@@ -126,9 +126,9 @@ function DiffViewDocumentLayoutProvider(props: DocumentLayoutProps) {
 }
 
 /**
- * Builds a context value whose functions keep their identity, so the field action and the other
- * openers that read it re-render only when "Compare versions" becomes available or unavailable,
- * not on every router state change.
+ * Builds a context value whose functions keep their identity, so the openers that read it (the
+ * document menu among them) re-render only when "Compare versions" becomes available or
+ * unavailable, not on every router state change.
  */
 function useDiffViewContextValue({
   documentId,

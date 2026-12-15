@@ -422,6 +422,11 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
 
   const handleMenuAction = useCallback(
     async (item: PaneMenuItem) => {
+      if (typeof item.action === 'function') {
+        item.action(item.params)
+        return true
+      }
+
       if (item.action === 'production-preview' && previewUrl) {
         window.open(previewUrl)
         return true
