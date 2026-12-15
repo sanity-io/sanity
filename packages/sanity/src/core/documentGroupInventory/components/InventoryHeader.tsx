@@ -80,7 +80,7 @@ export function InventoryHeader({
         </div>
         {selectedCount === 0 ? (
           <div className="atom">
-            {components && <CompareVersionsAction />}
+            <CompareVersionsAction />
             {canCreateVariant && (
               <Button
                 // One filled button per view: filled, unless the banner's Add to release is the

@@ -28,6 +28,7 @@ import {
   statusMarkGeometry,
 } from '../../../../ui-components/statusMark/statusMarkGeometry'
 import {type WorkspaceOptions} from '../../../config/types'
+import {type DiffViewContextValue} from '../../../diffView/types/diffViewContext'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../../i18n/localeNamespaces'
 import {type PerspectiveContextValue} from '../../../perspective/types'
@@ -1030,15 +1031,17 @@ const noop = () => {}
 /** The diff view the `sanity/diff-view` plugin's document layout provides around a document */
 const DIFF_VIEW = {navigateDiffView: noop, compareVersions: noop}
 
-function InventoryHeaderHarness(
-  props: ReturnType<typeof startHarness> & {
-    components: DocumentGroupInventoryComponents | undefined
-    createVariantSecondary?: boolean
-  },
-) {
+function InventoryHeaderHarness({
+  diffView = DIFF_VIEW,
+  ...props
+}: ReturnType<typeof startHarness> & {
+  components: DocumentGroupInventoryComponents | undefined
+  createVariantSecondary?: boolean
+  diffView?: DiffViewContextValue | null
+}) {
   return (
     <PanelFrame>
-      <DiffViewContext value={DIFF_VIEW}>
+      <DiffViewContext value={diffView}>
         <InventoryHeader {...props} />
       </DiffViewContext>
     </PanelFrame>
@@ -1226,11 +1229,11 @@ describe('InventoryHeader', () => {
     expect(page.getByRole('button').elements()).toHaveLength(2)
   })
 
-  it('renders no compare versions action without the consumer components of manage mode', async () => {
+  it('renders no compare versions action when the diff view is disabled, as in its own picker', async () => {
     const {settleChromaticEndState} = testHelpers()
     const refs = startHarness()
 
-    void render(<InventoryHeaderHarness {...refs} components={undefined} />)
+    void render(<InventoryHeaderHarness {...refs} components={undefined} diffView={null} />)
 
     await expect.element(page.getByRole('button', {name: 'Create variant'})).toBeVisible()
     await expect
