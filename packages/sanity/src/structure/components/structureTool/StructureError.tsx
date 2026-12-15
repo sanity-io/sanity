@@ -2,20 +2,13 @@ import {generateHelpUrl} from '@sanity/generate-help-url'
 import {SyncIcon} from '@sanity/icons/Sync'
 import {Card, Container} from '@sanity/ui'
 import {useTranslation} from 'sanity/i18n'
-import {styled} from 'styled-components'
-import {Heading, Code, Text, Box, Flex, VStack, Link} from 'ui5'
+import {Box, Code, Flex, Heading, Link, Text, VStack} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {structureLocaleNamespace} from '../../i18n'
 import {SerializeError} from '../../structureBuilder/SerializeError'
 import {PaneResolutionError} from '../../structureResolvers/PaneResolutionError'
-
-const PathSegment = styled.span`
-  &:not(:last-child)::after {
-    content: ' ➝ ';
-    opacity: 0.5;
-  }
-`
+import {pathSegment} from './StructureError.css'
 
 function formatStack(stack: string) {
   return (
@@ -70,7 +63,9 @@ export function StructureError({error, onReload}: StructureErrorProps) {
                 {/* TODO: it seems like the path is off by one and includes */}
                 {/* `root` twice  */}
                 {path.slice(1).map((segment, i) => (
-                  <PathSegment key={`${segment}-${i}`}>{segment}</PathSegment>
+                  <span className={pathSegment} key={`${segment}-${i}`}>
+                    {segment}
+                  </span>
                 ))}
               </Code>
             </VStack>

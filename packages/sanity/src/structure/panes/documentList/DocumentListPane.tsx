@@ -2,10 +2,10 @@ import {SearchIcon} from '@sanity/icons/Search'
 import {SpinnerIcon} from '@sanity/icons/Spinner'
 import {TextInput} from '@sanity/ui'
 import {useActorRef, useSelector} from '@xstate/react'
-import {Activity, memo, useCallback, useEffect, useMemo, useState} from 'react'
+import {clsx} from 'clsx'
+import {Activity, type ComponentProps, memo, useCallback, useEffect, useMemo, useState} from 'react'
 import {type GeneralPreviewLayoutKey, useClient, usePerspective} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {keyframes, styled} from 'styled-components'
 import {Box, VStack} from 'ui5'
 
 import {useReconnectingToast} from '../../../core/hooks/useReconnectingToast'
@@ -21,6 +21,11 @@ import {usePane} from '../../components/pane/usePane'
 import {structureLocaleNamespace} from '../../i18n'
 import {type BaseStructureToolPaneProps} from '../types'
 import {DEFAULT_ORDERING, EMPTY_RECORD, FULL_LIST_LIMIT} from './constants'
+import {
+  animatedSpinnerIcon,
+  delayedSubtleSpinnerIcon,
+  subtleSpinnerIcon,
+} from './DocumentListPane.css'
 import {DocumentListPaneContent} from './DocumentListPaneContent'
 import {
   DocumentListPaneSearchOrdering,
@@ -41,47 +46,20 @@ export type DocumentListPaneProps = BaseStructureToolPaneProps<'documentList'> &
   layout?: GeneralPreviewLayoutKey
 }
 
-const rotate = keyframes`
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-`
+function AnimatedSpinnerIcon(props: ComponentProps<typeof SpinnerIcon>) {
+  const {className, ...rest} = props
+  return <SpinnerIcon {...rest} className={clsx(animatedSpinnerIcon, className)} />
+}
 
-const fadeIn = keyframes`
-  0% {
-    opacity: 0;
-  }
-  50% {
-    opacity: 0.1;
-  }
-  100% {
-    opacity: 0.4;
-  }
-`
+function SubtleSpinnerIcon(props: ComponentProps<typeof SpinnerIcon>) {
+  const {className, ...rest} = props
+  return <SpinnerIcon {...rest} className={clsx(subtleSpinnerIcon, className)} />
+}
 
-const SizedSpinnerIcon = styled(SpinnerIcon)`
-  height: round(1em, 2px);
-  width: round(1em, 2px);
-`
-
-const AnimatedSpinnerIcon = styled(SizedSpinnerIcon)`
-  animation: ${rotate} 500ms linear infinite;
-`
-
-const SubtleSpinnerIcon = styled(SizedSpinnerIcon)`
-  animation: ${rotate} 1500ms linear infinite;
-  opacity: 0.4;
-`
-
-const DelayedSubtleSpinnerIcon = styled(SizedSpinnerIcon)`
-  animation:
-    ${rotate} 1500ms linear infinite,
-    ${fadeIn} 1000ms linear;
-  opacity: 0.4;
-`
+function DelayedSubtleSpinnerIcon(props: ComponentProps<typeof SpinnerIcon>) {
+  const {className, ...rest} = props
+  return <SpinnerIcon {...rest} className={clsx(delayedSubtleSpinnerIcon, className)} />
+}
 
 /**
  * @internal
