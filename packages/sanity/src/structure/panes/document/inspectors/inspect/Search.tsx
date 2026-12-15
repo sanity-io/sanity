@@ -3,7 +3,7 @@ import {TextInput} from '@sanity/ui'
 import {type ChangeEvent, useCallback, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
 
-import {structureLocaleNamespace} from '../../../i18n'
+import {structureLocaleNamespace} from '../../../../i18n'
 
 interface SearchProps {
   onChange: (q: string) => void

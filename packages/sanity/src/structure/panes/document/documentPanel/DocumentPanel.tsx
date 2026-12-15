@@ -37,7 +37,6 @@ import {hasObsoleteDraft} from '../../../hasObsoleteDraft'
 import {mustChooseNewDocumentDestination} from '../../../mustChooseNewDocumentDestination'
 import {useStructureTool} from '../../../useStructureTool'
 import {DocumentInspectorPanel} from '../documentInspector/DocumentInspectorPanel'
-import {InspectDialog} from '../inspectDialog/InspectDialog'
 import {useDocumentPane} from '../useDocumentPane'
 import {ArchivedReleaseDocumentBanner} from './banners/ArchivedReleaseDocumentBanner'
 import {CanvasLinkedBanner} from './banners/CanvasLinkedBanner'
@@ -66,21 +65,13 @@ import {DocumentPanelSubHeader} from './header/DocumentPanelSubHeader'
 interface DocumentPanelProps {
   footerHeight: number | null
   headerHeight: number | null
-  isInspectOpen: boolean
   rootElement: HTMLDivElement | null
   setDocumentPanelPortalElement: (el: HTMLElement | null) => void
   footer: React.ReactNode
 }
 
 export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
-  const {
-    footerHeight,
-    headerHeight,
-    isInspectOpen,
-    rootElement,
-    setDocumentPanelPortalElement,
-    footer,
-  } = props
+  const {footerHeight, headerHeight, rootElement, setDocumentPanelPortalElement, footer} = props
   const {
     activeViewId,
     displayed,
@@ -183,14 +174,6 @@ export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
       setDocumentPanelPortalElement(portalElement)
     }
   }, [portalElement, setDocumentPanelPortalElement])
-
-  const inspectDialog = useMemo(() => {
-    return isInspectOpen ? (
-      <LegacyLayerProvider zOffset="inspectorDialog">
-        <InspectDialog value={displayed || value} />
-      </LegacyLayerProvider>
-    ) : null
-  }, [isInspectOpen, displayed, value])
 
   const {selectedReleaseId, selectedPerspectiveName, selectedPerspective} = usePerspective()
 
@@ -484,8 +467,6 @@ export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
                         />
                         {activeViewNode}
                       </ScrollContainer>
-
-                      {inspectDialog}
 
                       <div data-testid="document-panel-portal" ref={setPortalElement} />
                     </VirtualizerScrollInstanceProvider>

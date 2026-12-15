@@ -30,7 +30,6 @@ import {
   NestedDialogOpened,
   NestedObjectOpened,
 } from '../studio/tree-editing/__telemetry__/nestedObjects.telemetry'
-import {useFormBuilder} from '../useFormBuilder'
 import {DialogBreadcrumbs} from './breadcrumbs/DialogBreadcrumbs'
 
 /**
@@ -98,9 +97,6 @@ export function EnhancedObjectDialog(props: EnhancedObjectDialogProps): React.JS
   const [documentScrollElement, setDocumentScrollElement] = useState<HTMLDivElement | null>(null)
   const containerElement = useRef<HTMLDivElement | null>(null)
   const telemetry = useTelemetry()
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {__internal} = useFormBuilder()
-  const isInspectOpen = Boolean(__internal.inspectOpen)
   const {absolutePath, path} = (children as React.ReactElement)?.props as {
     absolutePath?: Path
     path?: Path
@@ -224,11 +220,9 @@ export function EnhancedObjectDialog(props: EnhancedObjectDialogProps): React.JS
   )
 
   const handleCompleteDialogClose = useCallback(() => {
-    if (isInspectOpen) return
-
     telemetry.log(NestedDialogClosed)
     close()
-  }, [close, isInspectOpen, telemetry])
+  }, [close, telemetry])
 
   useGlobalKeyDown(handleGlobalKeyDown)
 

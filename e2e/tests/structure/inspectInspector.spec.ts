@@ -24,7 +24,7 @@ test('clicking inspect mode sets value in storage', async ({
   await createDraftDocument('/content/book')
   await page.waitForLoadState('load', WAIT_OPTIONS)
 
-  // Open inspect dialog
+  // Open the inspect inspector
   const contextMenuButton = page
     .getByTestId('document-pane')
     .getByTestId('pane-context-menu-button')
@@ -35,8 +35,11 @@ test('clicking inspect mode sets value in storage', async ({
   await inspectMenuItem.waitFor({state: 'visible', ...WAIT_OPTIONS})
   await inspectMenuItem.click()
 
-  // Wait for inspect dialog to be visible
-  const rawJsonTab = page.getByRole('tab', {name: 'Raw JSON'})
+  const inspectorPanel = page.locator('aside[data-ui="DocumentInspectorPanel"]')
+  await expect(inspectorPanel.locator('h1')).toHaveText('Inspect', WAIT_OPTIONS)
+
+  // Wait for the inspector's tabs to be visible
+  const rawJsonTab = inspectorPanel.getByRole('tab', {name: 'Raw JSON'})
   await rawJsonTab.waitFor({state: 'visible', ...WAIT_OPTIONS})
 
   // Set up listener for the first network request before clicking
@@ -70,7 +73,7 @@ test('clicking inspect mode sets value in storage', async ({
   })
 
   // Click Parsed tab
-  const parsedTab = page.getByRole('tab', {name: 'Parsed'})
+  const parsedTab = inspectorPanel.getByRole('tab', {name: 'Parsed'})
   await parsedTab.waitFor({state: 'visible', ...WAIT_OPTIONS})
   await parsedTab.click()
 
@@ -81,4 +84,26 @@ test('clicking inspect mode sets value in storage', async ({
     key: INSPECT_KEY,
     value: 'parsed',
   })
+})
+
+test('Ctrl+Alt+I toggles the inspect inspector', async ({
+  page,
+  createDraftDocument,
+  browserName,
+}) => {
+  test.slow(browserName === 'firefox')
+
+  await createDraftDocument('/content/book')
+  await page.waitForLoadState('load', WAIT_OPTIONS)
+
+  // The shortcut is handled by the document pane, so it needs focus inside it
+  await page.getByTestId('document-pane').getByRole('textbox').first().focus()
+
+  const inspectorPanel = page.locator('aside[data-ui="DocumentInspectorPanel"]')
+
+  await page.keyboard.press('Control+Alt+KeyI')
+  await expect(inspectorPanel.locator('h1')).toHaveText('Inspect', WAIT_OPTIONS)
+
+  await page.keyboard.press('Control+Alt+KeyI')
+  await expect(inspectorPanel).toHaveCount(0, WAIT_OPTIONS)
 })

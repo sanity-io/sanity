@@ -15,6 +15,7 @@ import {structureUsEnglishLocaleBundle} from './i18n'
 import {changesInspector} from './panes/document/inspectors/changes'
 import {documentGroupInspector} from './panes/document/inspectors/documentGroup'
 import {incomingReferencesInspector} from './panes/document/inspectors/incomingReferences'
+import {inspectInspector} from './panes/document/inspectors/inspect'
 import {validationInspector} from './panes/document/inspectors/validation'
 import {router} from './router'
 import {StructureToolPreloader} from './StructureToolPreloader'
@@ -122,11 +123,14 @@ export const structureTool = definePlugin<StructureToolOptions | void>((options)
         return Array.from(new Set([...prevBadges, ...documentBadges, ...singletonBadge]))
       },
       inspectors: (prevInspectors, context) => {
-        const structureInspectors = context.beta?.documentGroupInventory?.enabled
-          ? // The inventory leads the inspectors in the document menu: it is the overview of every
-            // version of the document, and History and Incoming references read one of them.
-            [documentGroupInspector, ...inspectors]
-          : inspectors
+        const structureInspectors = [
+          // The inventory leads the inspectors in the document menu: it is the overview of every
+          // version of the document, and History and Incoming references read one of them.
+          ...(context.beta?.documentGroupInventory?.enabled ? [documentGroupInspector] : []),
+          ...inspectors,
+          // Last, so that "Inspect" is the last of the inspectors in the document pane menu
+          inspectInspector,
+        ]
 
         // NOTE: since it's possible to have several structure tools in one Studio,
         // we need to check whether the inspectors already exist in the Studio config

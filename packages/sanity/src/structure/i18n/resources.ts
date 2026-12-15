@@ -584,11 +584,21 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /** The text shown if a document's title via a preview value cannot be determined due to an unknown schema type */
   'doc-title.unknown-schema-type.text': 'Unknown schema type: {{schemaType}}',
 
+  /** Accessibility label for the close button of the "Inspect" inspector */
+  'document-inspector.close-button.aria-label': 'Close inspector',
   /** Tooltip text shown for the close button of the document inspector */
   'document-inspector.close-button.tooltip': 'Close',
-  /** The title shown in the dialog header, when inspecting a valid document */
+  /**
+   * The title shown in the dialog header, when inspecting a valid document
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-inspector.dialog.title': 'Inspecting <DocumentTitle/>',
-  /** The title shown in the dialog header, when the document being inspected is not created yet/has no value */
+  /**
+   * The title shown in the dialog header, when the document being inspected is not created yet/has no value
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-inspector.dialog.title-no-value': 'No value',
   /** Accessibility label for the close button shown when an inspector panel failed to render */
   'document-inspector.error.close-button.aria-label': 'Close panel',
@@ -598,9 +608,9 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   'document-inspector.error.retry-button.text': 'Retry',
   /** The title shown in the inspector panel header when the panel failed to render */
   'document-inspector.error.title': 'Something went wrong',
-  /** Title shown for menu item that opens the "Inspect" dialog */
+  /** Title of the "Inspect" inspector, shown in its header and in the menu item that opens it */
   'document-inspector.menu-item.title': 'Inspect',
-  /** the placeholder text for the search input on the inspect dialog */
+  /** the placeholder text for the search input of the "Inspect" inspector */
   'document-inspector.search.placeholder': 'Search',
   /** The "parsed" view mode, meaning the JSON is searchable, collapsible etc */
   'document-inspector.view-mode.parsed': 'Parsed',

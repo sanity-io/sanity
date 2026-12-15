@@ -67,7 +67,6 @@ export function DocumentLayout() {
     editState,
     fieldActions,
     focusPath,
-    inspectOpen,
     inspector,
     inspectors,
     onFocus,
@@ -252,7 +251,6 @@ export function DocumentLayout() {
                   <DocumentPanel
                     footerHeight={footerHeight || null}
                     headerHeight={headerHeight || null}
-                    isInspectOpen={inspectOpen}
                     rootElement={rootElement}
                     setDocumentPanelPortalElement={setDocumentPanelPortalElement}
                     footer={
