@@ -6,15 +6,19 @@ import {type MouseEvent, use, useEffect, useState} from 'react'
 import {InspectInspectorValueContext} from 'sanity/_singletons'
 import {useTranslation} from 'sanity/i18n'
 
+import {useSchema} from '../../../../../core/hooks/useSchema'
 import {useCopyToClipboard} from '../../../../../core/studio/hooks/useCopyToClipboard'
+import {isRecord} from '../../../../../core/util/isRecord'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {structureLocaleNamespace} from '../../../../i18n'
-import {copyValueActions, copyValueButton} from './CopyValueLabel.css'
+import {FieldPathMarker} from './FieldLinks'
+import {getFormPath} from './getFormPath'
+import {copyValueActions, copyValueButton} from './InspectLineLabel.css'
 
 /** How long the button shows a checkmark after a copy */
 const COPIED_FEEDBACK_MS = 2000
 
-interface CopyValueLabelProps {
+interface InspectLineLabelProps {
   value: string
   originalValue: unknown
   isKey: boolean
@@ -24,19 +28,30 @@ interface CopyValueLabelProps {
 /**
  * The JSON tree renders this after a line's key, and after its value when the value is a
  * primitive. A primitive's value gets the Copy button, and so does an object's or array's key, as
- * nothing is rendered after its summary. On the root line it copies the whole document.
+ * nothing is rendered after its summary. On the root line it copies the whole document. The key of
+ * a form field also gets the field's path, for `FieldLinks`.
  */
-export function CopyValueLabel(props: CopyValueLabelProps) {
+export function InspectLineLabel(props: InspectLineLabelProps) {
   const {originalValue, isKey, keypath} = props
   const data = use(InspectInspectorValueContext)
+  const schema = useSchema()
   if (!isKey) {
     return keypath ? <CopyValueButton isDocument={false} value={originalValue} /> : null
   }
 
   // The root line's keypath is empty, which is not a path `get` can parse
   const value = keypath ? get(data, keypath) : data
-  if (typeof value !== 'object' || value === null) return null
-  return <CopyValueButton isDocument={keypath === ''} value={value} />
+  const composite = typeof value === 'object' && value !== null
+  const documentType =
+    isRecord(data) && typeof data._type === 'string' ? schema.get(data._type) : undefined
+  const fieldPath = getFormPath(documentType, data, keypath)
+
+  return (
+    <>
+      {fieldPath && <FieldPathMarker path={fieldPath} />}
+      {composite && <CopyValueButton isDocument={keypath === ''} value={value} />}
+    </>
+  )
 }
 
 function CopyValueButton(props: {isDocument: boolean; value: unknown}) {
