@@ -130,7 +130,7 @@ export function DetailPreview(props: DetailPreviewProps) {
 
             {description && (
               <Box marginTop={1}>
-                <DescriptionText muted size={1} forwardedAs="div" trim={true} truncate={2}>
+                <DescriptionText muted size={1} as="div" trim={true} truncate={2}>
                   {renderPreviewNode(description, 'detail')}
                 </DescriptionText>
               </Box>
