@@ -1,13 +1,14 @@
 import {LayerProvider, ThemeProvider} from '@sanity/ui'
 import {buildTheme} from '@sanity/ui/theme'
-import {act, render, screen} from '@testing-library/react'
+import {act, fireEvent, render, screen} from '@testing-library/react'
 import {type ReactNode} from 'react'
 import {type ObservablePromise, preloadObservablePromise} from 'react-rx'
 import {of, Subject} from 'rxjs'
 import semver from 'semver'
-import {describe, expect, it, vi} from 'vitest'
+import {afterEach, describe, expect, it, vi} from 'vitest'
 
 import {Menu} from '../../../../../ui-components/menu/Menu'
+import {type ProjectGrants} from '../../../../store/project/types'
 import {type ResourcesResponse} from './helper-functions/types'
 import {ResourcesMenuItems} from './ResourcesMenuItems'
 
@@ -21,13 +22,38 @@ vi.mock('../../../../components/loadingBlock/LoadingBlock', () => ({LoadingBlock
 vi.mock('../../../../i18n/hooks/useTranslation', () => ({
   useTranslation: () => ({t: (key: string) => key}),
 }))
-vi.mock('../../../hooks/useEnvAwareSanityWebsiteUrl', () => ({
-  useEnvAwareSanityWebsiteUrl: () => 'https://www.sanity.io',
+const {environment, projectGrants} = vi.hoisted(() => ({
+  // Studio hides "Register studio" in development, which is what tests run as
+  environment: {isDev: true},
+  projectGrants: {current: {} as ProjectGrants},
 }))
-vi.mock('../../../workspaces/useWorkspaces', () => ({useWorkspaces: () => []}))
-vi.mock('../../../../store/datastores', () => ({
-  useProjectStore: () => ({getGrants: () => of([])}),
+vi.mock('../../../../environment', () => ({
+  get isDev() {
+    return environment.isDev
+  },
+  get isProd() {
+    return !environment.isDev
+  },
 }))
+// One store for every render, as the studio has: a new one would rebuild the grants observable
+vi.mock('../../../../store/datastores', () => {
+  const projectStore = {getGrants: () => of(projectGrants.current)}
+  return {useProjectStore: () => projectStore}
+})
+
+const DEPLOY_STUDIO_GRANTS: ProjectGrants = {
+  'sanity.project': [
+    {
+      id: 'deploy-studio',
+      name: 'deploy-studio',
+      title: 'Deploy studio',
+      description: null,
+      isCustom: false,
+      config: {},
+      grants: [{name: 'deployStudio', params: {}}],
+    },
+  ],
+}
 
 const theme = buildTheme()
 const wrapper = ({children}: {children: ReactNode}) => (
@@ -56,7 +82,10 @@ const response: ResourcesResponse = {
   },
 }
 
-async function renderMenuItems(resourcesPromise: ObservablePromise<ResourcesResponse | undefined>) {
+async function renderMenuItems(
+  resourcesPromise: ObservablePromise<ResourcesResponse | undefined>,
+  onOpenRegisterStudioDialog = () => {},
+) {
   // oxlint-disable-next-line testing-library/no-unnecessary-act -- the menu tree is big enough for React to yield mid-render, and a sync act then reports the use() read as an unflushed suspension even when the promise is settled
   await act(async () => {
     render(
@@ -64,6 +93,7 @@ async function renderMenuItems(resourcesPromise: ObservablePromise<ResourcesResp
         currentVersion={semver.parse('3.0.0')!}
         resourcesPromise={resourcesPromise}
         onOpenStudioVersionDialog={() => {}}
+        onOpenRegisterStudioDialog={onOpenRegisterStudioDialog}
       />,
       {wrapper},
     )
@@ -110,5 +140,35 @@ describe('ResourcesMenuItems', () => {
     expect(screen.getByText('help-resources.action.help-and-support')).toBeInTheDocument()
     expect(screen.getByText('help-resources.action.contact-sales')).toBeInTheDocument()
     expect(screen.getByTestId('menu-item-studio-version')).toBeInTheDocument()
+  })
+})
+
+describe('the "Register studio" item of an unregistered studio', () => {
+  afterEach(() => {
+    environment.isDev = true
+    projectGrants.current = {}
+  })
+
+  it('opens the register dialog for a user who can deploy studios', async () => {
+    environment.isDev = false
+    projectGrants.current = DEPLOY_STUDIO_GRANTS
+    const onOpenRegisterStudioDialog = vi.fn()
+
+    await renderMenuItems(preloadObservablePromise(of(response)), onOpenRegisterStudioDialog)
+    // oxlint-disable-next-line testing-library/prefer-user-event -- matches the menu's other clicks
+    fireEvent.click(screen.getByText('help-resources.register-studio'))
+
+    expect(onOpenRegisterStudioDialog).toHaveBeenCalledTimes(1)
+  })
+
+  it("is disabled for a user who can't deploy studios", async () => {
+    environment.isDev = false
+    const onOpenRegisterStudioDialog = vi.fn()
+
+    await renderMenuItems(preloadObservablePromise(of(response)), onOpenRegisterStudioDialog)
+    // oxlint-disable-next-line testing-library/prefer-user-event -- matches the menu's other clicks
+    fireEvent.click(screen.getByText('help-resources.register-studio'))
+
+    expect(onOpenRegisterStudioDialog).not.toHaveBeenCalled()
   })
 })

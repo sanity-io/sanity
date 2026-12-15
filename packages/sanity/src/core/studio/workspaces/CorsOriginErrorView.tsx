@@ -34,6 +34,8 @@ export interface CorsErrorEvent {
 interface CorsOriginErrorViewProps {
   event: CorsErrorEvent
   primaryProjectId?: string
+  /** The path the Studio is served under, such as `/studio` */
+  basePath: string
   /** Called when the recheck confirms CORS is no longer misconfigured. */
   onResolved: () => void
 }
@@ -52,7 +54,7 @@ interface CorsOriginErrorViewProps {
  * @internal
  */
 export function CorsOriginErrorView(props: CorsOriginErrorViewProps): React.ReactElement {
-  const {event, primaryProjectId, onResolved} = props
+  const {event, primaryProjectId, basePath, onResolved} = props
   const {recheck} = event
 
   useEffect(() => {
@@ -129,6 +131,7 @@ export function CorsOriginErrorView(props: CorsOriginErrorViewProps): React.Reac
       allowed={event.allowed}
       withCredentials={event.withCredentials}
       origin={window.location.origin}
+      basePath={basePath}
     />
   )
 }

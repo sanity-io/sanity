@@ -26,16 +26,19 @@ const importDiagnosticsDialog = () => import('./DiagnosticsDialog.lazy')
 const importStudioFeedbackDialog = () =>
   import('../../../../feedback/components/StudioFeedbackDialog.lazy')
 const importStudioInfoDialog = () => import('./StudioInfoDialog.lazy')
+const importRegisterStudioDialog = () => import('./RegisterStudioDialog.lazy')
 
 const DiagnosticsDialog = lazy(importDiagnosticsDialog)
 const StudioFeedbackDialog = lazy(importStudioFeedbackDialog)
 const StudioInfoDialog = lazy(importStudioInfoDialog)
+const RegisterStudioDialog = lazy(importRegisterStudioDialog)
 
 function preloadResourcesDialogs() {
   Promise.all([
     importDiagnosticsDialog(),
     importStudioFeedbackDialog(),
     importStudioInfoDialog(),
+    importRegisterStudioDialog(),
   ]).catch(() => {
     // Ignored: rendering the lazy dialog surfaces load failures through the error boundary.
   })
@@ -99,11 +102,16 @@ export function ResourcesButton() {
   const handleOpenDiagnostics = useCallback(() => setDiagnosticsDialogOpen(true), [])
   const handleCloseDiagnostics = useCallback(() => setDiagnosticsDialogOpen(false), [])
 
+  const [registerStudioDialogOpen, setRegisterStudioDialogOpen] = useState(false)
+  const handleOpenRegisterStudio = useCallback(() => setRegisterStudioDialogOpen(true), [])
+  const handleCloseRegisterStudio = useCallback(() => setRegisterStudioDialogOpen(false), [])
+
   return (
     <>
       <Suspense fallback={null}>
         {studioInfoDialogOpen && <StudioInfoDialog onClose={handleStudioInfoDialogClose} />}
         {diagnosticsDialogOpen && <DiagnosticsDialog onClose={handleCloseDiagnostics} />}
+        {registerStudioDialogOpen && <RegisterStudioDialog onClose={handleCloseRegisterStudio} />}
         {feedbackDialogOpen && (
           <StudioFeedbackDialog
             dsn={STUDIO_DSN}
@@ -140,6 +148,7 @@ export function ResourcesButton() {
               deprecatedVersion={versionDeprecation?.version}
               resourcesPromise={resourcesPromise}
               onOpenStudioVersionDialog={handleOpenVersionDialog}
+              onOpenRegisterStudioDialog={handleOpenRegisterStudio}
             />
           </StyledMenu>
         }
