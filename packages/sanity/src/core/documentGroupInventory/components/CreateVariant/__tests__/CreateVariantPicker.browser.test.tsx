@@ -23,9 +23,6 @@ const toOption = (text: string) => ({
 
 const OPTIONS = ['German', 'Swedish', 'Norwegian'].map(toOption)
 
-/** Enough options to fill the list to its whole-row cap and scroll. */
-const MANY_OPTIONS = Array.from({length: 20}, (_, index) => toOption(`Option ${index + 1}`))
-
 function PickerHarness({options = OPTIONS}: {options?: typeof OPTIONS}) {
   const [value, setValue] = useState<string | undefined>()
   return (
@@ -90,89 +87,6 @@ describe('CreateVariantPicker menu', () => {
     expect(Math.abs(left - 8)).toBeLessThanOrEqual(1)
     expect(Math.abs(right - 8)).toBeLessThanOrEqual(1)
     expect(Math.abs(below - 8)).toBeLessThanOrEqual(1)
-  })
-})
-
-describe('CreateVariantPicker menu: reopening a scrolled list', () => {
-  const menu = () => page.getByTestId('picker').element() as HTMLElement
-  const list = () =>
-    [...menu().querySelectorAll<HTMLElement>('*')].find(
-      (element) => getComputedStyle(element).overflowY === 'auto',
-    )!
-
-  function geometry() {
-    const field = menu().querySelector('[data-ui="TextInput"]')!.getBoundingClientRect()
-    const box = list().getBoundingClientRect()
-    const rows = [...list().querySelectorAll('[data-ui="MenuItem"]')].map((row) =>
-      row.getBoundingClientRect(),
-    )
-    const visible = rows.filter((row) => row.bottom > box.top + 0.5 && row.top < box.bottom - 0.5)
-    const lastVisible = visible[visible.length - 1]
-    return {
-      fieldBottom: field.bottom,
-      firstVisibleTop: visible[0].top,
-      lastVisibleTop: lastVisible.top,
-      lastVisibleBottom: lastVisible.bottom,
-      lastVisibleHeight: lastVisible.height,
-      listBottom: box.bottom,
-    }
-  }
-
-  /** Waits past the opening animation, after which the list is fitted for the last time. */
-  async function open() {
-    await page.getByTestId('picker-field').getByRole('button').click()
-    await expect.element(page.getByTestId('picker')).toBeVisible()
-    await new Promise((resolve) => setTimeout(resolve, 400))
-    await expectStable(() => `${list().scrollTop}|${JSON.stringify(geometry())}`)
-  }
-
-  async function close() {
-    await userEvent.keyboard('{Escape}')
-    await expect.element(page.getByTestId('picker')).not.toBeVisible()
-  }
-
-  /** Leaves the list scrolled so a row is cut in half at its top. */
-  function scrollToHalfRow() {
-    const row = list().querySelector('[data-ui="MenuItem"]')!.getBoundingClientRect()
-    list().scrollTop = row.height * 3 + row.height / 2
-  }
-
-  /** The first row starts below the search field, and the list ends part way through a row: it scrolls. */
-  function expectCutRow() {
-    const {fieldBottom, firstVisibleTop, lastVisibleBottom, listBottom} = geometry()
-    expect(firstVisibleTop).toBeGreaterThanOrEqual(fieldBottom)
-    expect(lastVisibleBottom).toBeGreaterThan(listBottom + 1)
-  }
-
-  it('reopens at the top with nothing selected, with a cut row showing the list scrolls', async () => {
-    void render(<PickerHarness options={MANY_OPTIONS} />)
-    await open()
-    scrollToHalfRow()
-    await close()
-    await open()
-
-    expect(list().scrollTop).toBe(0)
-    expectCutRow()
-  })
-
-  it('reopens with the last option, when selected, whole inside the list', async () => {
-    void render(<PickerHarness options={MANY_OPTIONS} />)
-    await open()
-    list().scrollTop = list().scrollHeight
-    await page.getByRole('menuitemradio', {name: 'Option 20'}).click()
-    await expect.element(page.getByTestId('picker')).not.toBeVisible()
-    await open()
-    scrollToHalfRow()
-    await close()
-    await open()
-
-    const selected = page
-      .getByRole('menuitemradio', {name: 'Option 20'})
-      .element()
-      .getBoundingClientRect()
-    const box = list().getBoundingClientRect()
-    expect(selected.top).toBeGreaterThanOrEqual(box.top - 1)
-    expect(selected.bottom).toBeLessThanOrEqual(box.bottom + 1)
   })
 })
 

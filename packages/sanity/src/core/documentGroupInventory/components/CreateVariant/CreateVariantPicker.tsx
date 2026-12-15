@@ -23,7 +23,6 @@ import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow.css'
 import {useFocusSearchOnOpen} from '../../../../ui-components/menuButton/useFocusSearchOnOpen'
-import {useMenuOverflow} from '../../../../ui-components/menuButton/useMenuOverflow'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {Popover} from '../../../../ui-components/popover/Popover'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
@@ -178,24 +177,12 @@ export const CreateVariantPicker: ComponentType<{
   const [filterQuery, setFilterQuery] = useState('')
   const [menuWidth, setMenuWidth] = useState<number | undefined>(undefined)
   const focusSearchField = useFocusSearchOnOpen()
-  const {scrollerRef: overflowRef, onOpen: scrollListToSelection} = useMenuOverflow()
   // The list stays mounted while the menu is closed, so it keeps its scroll position. Each change
-  // to the search starts it at the top again; each open is handled by `useMenuOverflow`.
+  // to the search starts it at the top again.
   const listElement = useRef<HTMLDivElement | null>(null)
   const scrollListToTop = useCallback(() => {
     if (listElement.current) listElement.current.scrollTop = 0
   }, [])
-  const scrollerRef = useCallback(
-    (element: HTMLDivElement | null) => {
-      listElement.current = element
-      const cleanup = overflowRef(element)
-      return () => {
-        listElement.current = null
-        cleanup?.()
-      }
-    },
-    [overflowRef],
-  )
 
   const query = filterQuery.trim().toLowerCase()
 
@@ -241,8 +228,6 @@ export const CreateVariantPicker: ComponentType<{
           // The menu is as wide as its select, and never narrower than MIN_MENU_WIDTH.
           const trigger = document.getElementById(id)
           setMenuWidth(trigger ? trigger.getBoundingClientRect().width : undefined)
-          // The top of the list, or the selected option
-          scrollListToSelection()
         }}
         button={
           <UIButton
@@ -333,7 +318,7 @@ export const CreateVariantPicker: ComponentType<{
                 flexShrink={1}
                 minHeight="0"
                 overflowY="auto"
-                ref={scrollerRef}
+                ref={listElement}
               >
                 {/* The 4px top, with the search field's 4px, puts the first row 8px below the field.
                 The 4px bottom, with the menu's own 4px, puts the last row 8px above the menu's

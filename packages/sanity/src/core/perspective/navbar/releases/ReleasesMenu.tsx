@@ -11,7 +11,6 @@ import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow.css'
 import {useFocusSearchOnOpen} from '../../../../ui-components/menuButton/useFocusSearchOnOpen'
-import {useMenuOverflow} from '../../../../ui-components/menuButton/useMenuOverflow'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {ReleaseDetailLinkClicked} from '../../../releases/__telemetry__/releases.telemetry'
 import {ReleaseAvatarIcon} from '../../../releases/components/ReleaseAvatar'
@@ -134,38 +133,12 @@ export function ReleasesMenu({
   const {handleOpenDialog: handleOpenReleasesUpsellDialog, mode: releasesUpsellMode} =
     useReleasesUpsell()
   const {menuRef, menuStyle, lockMenuWidth, resetMenuWidth} = useStableMenuWidth()
-  const {scrollerRef, onOpen: scrollListToSelection} = useMenuOverflow()
   // The same focus-on-open as every searchable perspective menu (the document header's too)
   const focusSearchField = useFocusSearchOnOpen()
-  // The list pins Published and Drafts to its top and the actions to its bottom. Its scroll padding
-  // is their height plus the list's 4px, so a row scrolled into view (the selected release when
-  // the menu opens, or by the keyboard) stops clear of them instead of under them.
-  const menuScrollerRef = useCallback(
-    (element: HTMLDivElement | null) => {
-      const releaseOverflow = scrollerRef(element)
-      if (!element) return releaseOverflow
-      const pinnedHeight = (edge: 'top' | 'bottom') =>
-        element.querySelector<HTMLElement>(`[data-menu-pinned="${edge}"]`)?.offsetHeight ?? 0
-      const updateScrollPadding = () => {
-        element.style.scrollPaddingTop = `${pinnedHeight('top') + 4}px`
-        element.style.scrollPaddingBottom = `${pinnedHeight('bottom') + 4}px`
-      }
-      const resizeObserver = new ResizeObserver(updateScrollPadding)
-      resizeObserver.observe(element)
-      for (const child of Array.from(element.children)) resizeObserver.observe(child)
-      updateScrollPadding()
-      return () => {
-        resizeObserver.disconnect()
-        releaseOverflow?.()
-      }
-    },
-    [scrollerRef],
-  )
   const handleOpen = useCallback(() => {
     lockMenuWidth()
     preloadCreateReleaseDialog()
-    if (variantsEnabled) scrollListToSelection()
-  }, [lockMenuWidth, scrollListToSelection, variantsEnabled])
+  }, [lockMenuWidth])
 
   const {isRangeVisible, resetRangeVisibility, setScrollContainer, scrollElementRef} =
     useScrollIndicatorVisibility()
@@ -252,7 +225,6 @@ export function ReleasesMenu({
               className={variantsEnabled ? menuOverflowScroller : undefined}
               flexDirection="column"
               overflowY="auto"
-              ref={variantsEnabled ? menuScrollerRef : undefined}
             >
               <ReleasesList
                 areReleasesEnabled={areReleasesEnabled}

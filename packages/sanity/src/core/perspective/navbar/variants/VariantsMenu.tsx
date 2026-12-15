@@ -13,7 +13,6 @@ import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow.css'
 import {useFocusSearchOnOpen} from '../../../../ui-components/menuButton/useFocusSearchOnOpen'
-import {useMenuOverflow} from '../../../../ui-components/menuButton/useMenuOverflow'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {ToneIcon} from '../../../../ui-components/toneIcon/ToneIcon'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
@@ -166,13 +165,8 @@ export function VariantsMenu({
   const {data: variants} = useAllVariants()
   const [filterQuery, setFilterQuery] = useState('')
   const {menuRef, menuStyle, lockMenuWidth, resetMenuWidth} = useStableMenuWidth()
-  const {scrollerRef, onOpen: scrollListToSelection} = useMenuOverflow()
   // The same focus-on-open as every searchable perspective menu (the document header's too)
   const focusSearchField = useFocusSearchOnOpen()
-  const handleOpen = useCallback(() => {
-    lockMenuWidth()
-    scrollListToSelection()
-  }, [lockMenuWidth, scrollListToSelection])
   const {selectedVariants} = usePerspective()
   const typeVariants = useMemo(
     () => variants.filter((variant) => getVariantType(variant) === typeKey),
@@ -252,7 +246,7 @@ export function VariantsMenu({
         button={trigger}
         id={`variants-nav-menu-${typeKey}`}
         onClose={handleMenuClose}
-        onOpen={handleOpen}
+        onOpen={lockMenuWidth}
         ref={triggerRef}
         menu={
           <Menu
@@ -289,7 +283,6 @@ export function VariantsMenu({
                 flexShrink={1}
                 minHeight="0"
                 overflowY="auto"
-                ref={scrollerRef}
               >
                 {/* Menu items are flex children with min-height: 0, so they collapse
                 when they sit directly in this scroller. Keep them in a column
