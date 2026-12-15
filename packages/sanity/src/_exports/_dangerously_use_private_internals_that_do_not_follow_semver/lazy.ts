@@ -112,10 +112,6 @@ export {
   useConfigContextFromWorkspace,
 } from '../../core/config/useConfigContextFromWorkspace'
 export {useDivergenceNavigator} from '../../core/divergence/divergenceNavigator'
-export {
-  type CompareVersionsMenuItem,
-  useCompareVersionsMenuItem,
-} from '../../core/diffView/hooks/useCompareVersionsMenuItem'
 export {DocumentGroupInventory} from '../../core/documentGroupInventory/components/DocumentGroupInventory'
 export {DocumentGroupInventoryFeedbackAction} from '../../core/documentGroupInventory/components/DocumentGroupInventoryFeedbackAction'
 export {FeedbackDialog} from '../../core/feedback/components/FeedbackDialog'

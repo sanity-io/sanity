@@ -631,7 +631,6 @@ exports[`exports snapshot 1`] = `
     "useCommentsModeV2": "function",
     "useCommentsSelectedPath": "function",
     "useCommentsTelemetry": "function",
-    "useCompareVersionsMenuItem": "function",
     "useConditionalToast": "function",
     "useConfigContextFromWorkspace": "function",
     "useConnectionState": "function",
