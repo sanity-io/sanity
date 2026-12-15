@@ -35,6 +35,7 @@ interface SegmentProps {
 export const DeletedSegment: ComponentType<SegmentProps> = ({segment}) => (
   <Segment
     as="del"
+    data-string-diff-segment=""
     data-text={segment.text}
     contentEditable={false}
     aria-hidden
@@ -48,7 +49,7 @@ export const InsertedSegment: ComponentType<PropsWithChildren<SegmentProps>> = (
   segment,
 }) => {
   return (
-    <Segment as="ins" $tone={segmentTone(segment)}>
+    <Segment as="ins" data-string-diff-segment="" $tone={segmentTone(segment)}>
       {children}
     </Segment>
   )
