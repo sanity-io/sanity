@@ -5,10 +5,22 @@ import {
   type RangeDecoration,
 } from '@portabletext/editor'
 import {type Path} from '@sanity/types'
-import {BoundaryElementProvider, useBoundaryElement, useGlobalKeyDown, useLayer} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
-import {type ReactNode, useCallback, useMemo, useState} from 'react'
-import {css, styled} from 'styled-components'
+import {
+  BoundaryElementProvider,
+  useBoundaryElement,
+  useGlobalKeyDown,
+  useLayer,
+  useTheme_v2 as useThemeV2,
+} from '@sanity/ui'
+import {clsx} from 'clsx'
+import {
+  type ComponentProps,
+  type CSSProperties,
+  type ReactNode,
+  useCallback,
+  useMemo,
+  useState,
+} from 'react'
 
 import {TooltipDelayGroupProvider} from '../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -16,6 +28,7 @@ import {PresenceOverlay} from '../../../presence/overlay/PresenceOverlay'
 import {type OnPasteFn, type PortableTextInputProps} from '../../types/inputProps'
 import {useFormBuilder} from '../../useFormBuilder'
 import {usePortableTextMemberSchemaTypes} from './contexts/PortableTextMemberSchemaTypes'
+import {placeholderColorVar, placeholderWrapper} from './Editor.css'
 import {
   EditableCard,
   EditableContent,
@@ -36,12 +49,23 @@ const noOutlineStyle = {outline: 'none'} as const
 // This is used to determine whether this editor should apply document pane specific styling.
 const FORM_BUILDER_DEFAULT_ID = 'root'
 
-const PlaceholderWrapper = styled.span((props) => {
-  const {color} = getTheme_v2(props.theme)
-  return css`
-    color: ${color.input.default.enabled.placeholder};
-  `
-})
+function PlaceholderWrapper(props: ComponentProps<'span'>) {
+  const {className, style, ...rest} = props
+  const {color} = useThemeV2()
+
+  return (
+    <span
+      {...rest}
+      className={clsx(placeholderWrapper, className)}
+      style={
+        {
+          [placeholderColorVar]: color.input.default.enabled.placeholder,
+          ...style,
+        } as CSSProperties
+      }
+    />
+  )
+}
 
 interface EditorProps {
   elementRef: React.RefObject<HTMLDivElement | null>
