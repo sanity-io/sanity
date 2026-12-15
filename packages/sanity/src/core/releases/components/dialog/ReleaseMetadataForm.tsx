@@ -8,7 +8,6 @@ import {
 } from '@sanity/types'
 import {validateItem} from '@sanity/validation/_internal'
 import {useEffect, useMemo, useRef, useState, useEffectEvent} from 'react'
-import {styled} from 'styled-components'
 
 import {ChangeIndicatorsTracker} from '../../../changeIndicators/tracker'
 import {SuppressFormRowGutter} from '../../../form/components/layout/FormRow'
@@ -39,6 +38,7 @@ import {
 import {RELEASE_METADATA_FORM_ID} from '../../metadata/releaseMetadataFormType'
 import {useReleaseCustomMetadataFields} from '../../metadata/useReleaseCustomMetadataFields'
 import {RELEASE_METADATA_TYPE_NAME} from '../../schema/releaseMetadata'
+import {metadataFormAlign} from './ReleaseMetadataForm.css'
 
 const NO_MARKERS: ValidationMarker[] = []
 const VALIDATION_FAILED_MESSAGE = 'Release metadata validation failed'
@@ -94,17 +94,6 @@ function sameConfiguredFields(
 function isSeedableInitialValue(value: unknown): boolean {
   return value !== undefined && value !== null && value !== ''
 }
-
-// Title and Description use the dialog gap. The gutter is off for these rows
-// (see SuppressFormRowGutter), so the stack only has to match that gap. A field
-// header already pads its label by --sui-space-2, so that pad counts as part of it.
-const MetadataFormAlign = styled.div`
-  margin-block-start: calc(var(--sui-space-2) * -1);
-
-  & > [data-ui='VStack'] {
-    gap: calc(var(--sui-space-5) - var(--sui-space-2));
-  }
-`
 
 function ReleaseMetadataFieldsForm(
   props: ReleaseMetadataFieldsFormProps,
@@ -291,7 +280,7 @@ function ReleaseMetadataFieldsForm(
   return (
     <ChangeIndicatorsTracker>
       <SuppressFormRowGutter>
-        <MetadataFormAlign data-testid="release-metadata-form-align">
+        <div className={metadataFormAlign} data-testid="release-metadata-form-align">
           <FormBuilder
             __internal_patchChannel={patchChannel}
             id="root"
@@ -319,7 +308,7 @@ function ReleaseMetadataFieldsForm(
             hasBaseVariant={false}
             changesOpen={false}
           />
-        </MetadataFormAlign>
+        </div>
       </SuppressFormRowGutter>
     </ChangeIndicatorsTracker>
   )
