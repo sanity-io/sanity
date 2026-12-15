@@ -1,23 +1,21 @@
-import {css, styled} from 'styled-components'
-import {Flex, Box} from 'ui5'
+import {clsx} from 'clsx'
+import {type CSSProperties} from 'react'
+import {Box, type BoxProps, Flex, type FlexProps} from 'ui5'
 
-export const ListWrapper = styled(Flex)<{$maxHeight: string}>`
-  max-height: ${(props) => props.$maxHeight};
-  min-width: 244px;
-`
+import {listWrapper, listWrapperMaxHeightVar, root, rootVisible} from './timeline.css'
 
-export const Root = styled(Box)<{$visible?: boolean}>(({$visible}) => {
-  return css`
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s;
+export function ListWrapper(props: FlexProps & {$maxHeight: string}) {
+  const {$maxHeight, className, style, ...rest} = props
+  return (
+    <Flex
+      {...rest}
+      className={clsx(listWrapper, className)}
+      style={{[listWrapperMaxHeightVar]: $maxHeight, ...style} as CSSProperties}
+    />
+  )
+}
 
-    ${
-      $visible &&
-      css`
-        opacity: 1;
-        pointer-events: auto;
-      `
-    }
-  `
-})
+export function Root(props: BoxProps & {$visible?: boolean}) {
+  const {$visible, className, ...rest} = props
+  return <Box {...rest} className={clsx(root, $visible && rootVisible, className)} />
+}
