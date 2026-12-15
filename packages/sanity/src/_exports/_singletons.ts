@@ -91,6 +91,7 @@ export {
   HoveredFieldContext,
   type HoveredFieldContextValue,
 } from '../_singletons/context/HoveredFieldContext'
+export {InspectInspectorValueContext} from '../_singletons/context/InspectInspectorValueContext'
 export {IsLastPaneContext} from '../_singletons/context/IsLastPaneContext'
 export {
   LiveUserApplicationContext,

@@ -24,10 +24,6 @@ export const JSONInspectorWrapper = styled.div(({theme}: {theme: Theme}) => {
       padding-left: 0;
     }
 
-    & .json-inspector > .json-inspector__leaf_root > .json-inspector__line > .json-inspector__key {
-      display: none;
-    }
-
     & .json-inspector .json-inspector__line {
       display: block;
       position: relative;

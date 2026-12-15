@@ -75,6 +75,7 @@ import type {
   GetFormValueContextValue,
   HoveredFieldContext,
   HoveredFieldContextValue,
+  InspectInspectorValueContext,
   IsLastPaneContext,
   LiveUserApplicationContext,
   LiveUserApplicationContextValue,
@@ -378,6 +379,9 @@ describe('sanity/_singletons', () => {
   })
   test('HoveredFieldContextValue', () => {
     expectTypeOf<HoveredFieldContextValue>().toBeObject()
+  })
+  test('InspectInspectorValueContext', () => {
+    expectTypeOf<typeof InspectInspectorValueContext>().not.toBeNever()
   })
   test('IsLastPaneContext', () => {
     expectTypeOf<typeof IsLastPaneContext>().not.toBeNever()
