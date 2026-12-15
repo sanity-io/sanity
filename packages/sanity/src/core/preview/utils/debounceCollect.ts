@@ -12,6 +12,7 @@ interface QueueItem {
 
 interface Batch {
   items: QueueItem[]
+  activeCount: number
   subscription?: Subscription
 }
 
@@ -40,11 +41,14 @@ export function debounceCollect(fn: any, wait: number) {
       const id = idx++
       queue[id] = queueItem
       return () => {
+        if (queueItem.completed) {
+          return
+        }
         queueItem.completed = true
         // A batch that no caller is waiting for any more is unsubscribed, which cancels its
         // request, and any retry of it.
         const batch = queueItem.batch
-        if (batch && batch.items.every((item) => item.completed)) {
+        if (batch && --batch.activeCount === 0) {
           batch.subscription?.unsubscribe()
         }
       }
@@ -79,8 +83,10 @@ export function debounceCollect(fn: any, wait: number) {
         return queueItem && queueItem.args
       })
       .filter(isNonNullable)
+    const items = queueItemIds.map((id) => currentlyFlushingQueue[id]).filter(isNonNullable)
     const batch: Batch = {
-      items: queueItemIds.map((id) => currentlyFlushingQueue[id]).filter(isNonNullable),
+      items,
+      activeCount: items.length,
     }
     for (const item of batch.items) {
       item.batch = batch
