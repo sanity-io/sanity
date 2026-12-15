@@ -468,10 +468,18 @@ const structureLocaleStrings = defineLocalesResources('structure', {
    */
   // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'compare-version.error.loadVersions.title': 'Failed to load versions',
-  /** The text for the tooltip when the "Compare versions" action for a document is disabled */
+  /**
+   * The text for the tooltip when the "Compare versions" action for a document is disabled
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'compare-versions.menu-item.disabled-reason':
     'There are no other versions of this document to compare.',
-  /** The text for the "Compare versions" action for a document */
+  /**
+   * The text for the "Compare versions" action for a document
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'compare-versions.menu-item.title': 'Compare versions',
   /** The string used to label draft documents */
   'compare-versions.status.draft': 'Draft',

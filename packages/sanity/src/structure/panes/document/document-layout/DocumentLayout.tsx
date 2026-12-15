@@ -9,7 +9,7 @@ import {Flex} from 'ui5'
 
 import {ChangeConnectorRoot} from '../../../../core/changeIndicators/overlay/ChangeConnectorRoot'
 import {useZIndex} from '../../../../core/components/zOffsets/useZIndex'
-import {useDiffView} from '../../../../core/diffView/hooks/useDiffView'
+import {useCompareVersionsMenuItem} from '../../../../core/diffView/hooks/useCompareVersionsMenuItem'
 import {GetFormValueProvider} from '../../../../core/form/contexts/GetFormValue'
 import {FieldActionsProvider} from '../../../../core/form/field/actions/FieldActionsProvider'
 import {FieldActionsResolver} from '../../../../core/form/field/actions/FieldActionsResolver'
@@ -112,7 +112,7 @@ export function DocumentLayout() {
   )
 
   const hasValue = Boolean(value)
-  const diffView = useDiffView()
+  const compareVersionsItem = useCompareVersionsMenuItem()
 
   const menuItems = useMemo(
     () =>
@@ -125,10 +125,10 @@ export function DocumentLayout() {
         previewUrl,
         t,
         displayInlineChanges: stickyParams.displayInlineChanges === 'true',
-        diffView,
+        compareVersionsItem,
       }),
     [
-      diffView,
+      compareVersionsItem,
       currentInspector,
       features,
       hasValue,

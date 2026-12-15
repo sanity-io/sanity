@@ -54,6 +54,7 @@ import type {
   CommentsProviderV2,
   CommentsSelectedPathProvider,
   CompactPreview,
+  CompareVersionsMenuItem,
   compileFieldPath,
   ConcreteRuleClass,
   ConfigErrorGate,
@@ -394,6 +395,7 @@ import type {
   useCommentsModeV2,
   useCommentsSelectedPath,
   useCommentsTelemetry,
+  useCompareVersionsMenuItem,
   useConditionalToast,
   useConfigContextFromWorkspace,
   useConnectionState,
@@ -662,6 +664,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   })
   test('CompactPreview', () => {
     expectTypeOf<typeof CompactPreview>().toBeFunction()
+  })
+  test('CompareVersionsMenuItem', () => {
+    expectTypeOf<CompareVersionsMenuItem>().toBeObject()
   })
   test('compileFieldPath', () => {
     expectTypeOf<typeof compileFieldPath>().toBeFunction()
@@ -1682,6 +1687,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   })
   test('useCommentsTelemetry', () => {
     expectTypeOf<typeof useCommentsTelemetry>().toBeFunction()
+  })
+  test('useCompareVersionsMenuItem', () => {
+    expectTypeOf<typeof useCompareVersionsMenuItem>().toBeFunction()
   })
   test('useConditionalToast', () => {
     expectTypeOf<typeof useConditionalToast>().toBeFunction()
