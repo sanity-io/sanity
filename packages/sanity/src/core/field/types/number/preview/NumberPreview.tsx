@@ -1,5 +1,4 @@
-import {Box} from 'ui5'
-
+import {Box} from '../../../../../ui-kit'
 import {type FieldPreviewComponent} from '../../../preview/types'
 import {numberWrapper} from './NumberPreview.css'
 

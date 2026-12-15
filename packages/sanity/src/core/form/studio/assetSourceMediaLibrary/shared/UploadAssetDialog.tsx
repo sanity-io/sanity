@@ -4,9 +4,9 @@ import {
   type FileSchemaType,
   type ImageSchemaType,
 } from '@sanity/types'
-import {useToast} from '@sanity/ui/toast'
 import {type ReactNode, useCallback, useEffect, useRef, useState} from 'react'
 
+import {useToast} from '../../../../../ui-kit'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useAuthType} from '../hooks/useAuthType'
 import {useLinkAssets} from '../hooks/useLinkAssets'

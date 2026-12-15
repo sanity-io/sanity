@@ -1,7 +1,5 @@
 import {BoldIcon} from '@sanity/icons/Bold'
 import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {cloneElement, type ReactElement, type ReactNode, type Ref} from 'react'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -9,10 +7,9 @@ import {page} from 'vitest/browser'
 
 import {expectStable, withSilentIntersectionObserver} from '../../../../../test/browser/testHelpers'
 import {Button} from '../../../../ui-components/button/Button'
+import {KitProvider} from '../../../../ui-kit'
 import {CollapseMenu} from '../CollapseMenu'
 import {CollapseMenuButton} from '../CollapseMenuButton'
-
-const theme = buildTheme()
 
 const overflowButton = (
   <Button
@@ -57,7 +54,7 @@ function TestMenu(props: {
 }) {
   const {children, collapseText, menuButton = overflowButton, ref, width} = props
   return (
-    <ThemeProvider theme={theme}>
+    <KitProvider>
       <div style={{width}}>
         <CollapseMenu
           collapseText={collapseText}
@@ -69,7 +66,7 @@ function TestMenu(props: {
           {children}
         </CollapseMenu>
       </div>
-    </ThemeProvider>
+    </KitProvider>
   )
 }
 
@@ -84,11 +81,11 @@ function paintedWidth(name: string) {
 /** The width the buttons take in a row with the menu's 4px gap, measured and unmounted again */
 async function naturalRowWidth(children: ReactNode) {
   const probe = await render(
-    <ThemeProvider theme={theme}>
+    <KitProvider>
       <div data-testid="probe" style={{display: 'flex', gap: 4, width: 'max-content'}}>
         {children}
       </div>
-    </ThemeProvider>,
+    </KitProvider>,
   )
   const width = document.querySelector('[data-testid="probe"]')!.getBoundingClientRect().width
   await probe.unmount()

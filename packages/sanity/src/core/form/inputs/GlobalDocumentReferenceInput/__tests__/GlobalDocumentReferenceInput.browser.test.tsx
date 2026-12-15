@@ -5,17 +5,16 @@ import {
   type GlobalDocumentReferenceSchemaType,
   type ObjectSchemaType,
 } from '@sanity/types'
-import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {type ComponentProps, useCallback, useState} from 'react'
 import {of} from 'rxjs'
-import {VStack} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Card, VStack} from '../../../../../ui-kit'
 import {useSchema} from '../../../../hooks/useSchema'
 import {GlobalDocumentReferenceInput} from '../GlobalDocumentReferenceInput'
 import {OptionPreview} from '../OptionPreview'

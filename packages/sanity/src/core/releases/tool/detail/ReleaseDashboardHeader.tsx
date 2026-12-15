@@ -1,14 +1,10 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {RestoreIcon} from '@sanity/icons/Restore'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button, // Custom button with a different textWeight, consider adding textWeight to the shared
-} from '@sanity/ui'
 import {type Dispatch, type SetStateAction, useCallback} from 'react'
 import {useRouter} from 'sanity/router'
-import {Box, Container, Flex, Icon, Text} from 'ui5'
 
+import {Box, Button, Container, Flex, Icon, Text} from '../../../../ui-kit'
 import {DetailBackButton} from '../../../components/detailLayout'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useWorkspace} from '../../../studio/workspace'

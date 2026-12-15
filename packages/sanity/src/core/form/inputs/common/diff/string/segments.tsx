@@ -1,32 +1,35 @@
 import {type StringDiffSegment} from '@sanity/diff'
-import {type BadgeTone, type ButtonTone} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
-import {type ComponentType, type PropsWithChildren} from 'react'
-import {styled} from 'styled-components'
+import {clsx} from 'clsx'
+import {
+  type ComponentProps,
+  type ComponentType,
+  type ElementType,
+  type PropsWithChildren,
+} from 'react'
 
+import {type BadgeTone, type ButtonTone} from '../../../../../../ui-kit'
 import {RELEASE_TYPES_TONES} from '../../../../../releases/util/const'
 import {getReleaseTone} from '../../../../../releases/util/getReleaseTone'
 import {type ProvenanceDiffAnnotation} from '../../../../store/types/diff'
+import {segmentToneClass} from './segments.css'
 
-interface StyledSegmentProps {
+interface StyledSegmentProps extends ComponentProps<'span'> {
+  as?: 'del' | 'ins'
   $tone?: ButtonTone
 }
 
-export const Segment = styled.span<StyledSegmentProps>`
-  ${({theme, $tone}) => {
-    if (typeof $tone === 'undefined') {
-      return undefined
-    }
+function Segment(props: StyledSegmentProps) {
+  const {as, $tone, className, ...rest} = props
+  const Component = (as ?? 'span') as ElementType
 
-    const {color} = getTheme_v2(theme)
-
-    return {
-      backgroundColor: color.button.bleed[$tone]?.pressed?.bg,
-      color: color.button.bleed[$tone]?.pressed?.fg,
-      textDecoration: 'none',
-    }
-  }}
-`
+  return (
+    <Component
+      data-diff-segment=""
+      {...rest}
+      className={clsx($tone && segmentToneClass[$tone], className)}
+    />
+  )
+}
 
 interface SegmentProps {
   segment: StringDiffSegment<ProvenanceDiffAnnotation>

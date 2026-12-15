@@ -1,11 +1,10 @@
 import {CogIcon} from '@sanity/icons/Cog'
 import {PublishIcon} from '@sanity/icons/Publish'
-import {type ButtonTone, Stack, TabList} from '@sanity/ui'
-import {Text} from 'ui5'
 
+import {type MenuTone, Stack, TabList, Text} from '../../../ui-kit'
 import {Tab} from '../Tab'
 
-const TONES: ButtonTone[] = ['default', 'primary', 'positive', 'caution', 'critical']
+const TONES: MenuTone[] = ['default', 'primary', 'positive', 'caution', 'critical']
 
 /**
  * Tone / icon / iconRight variants of the studio Tab wrapper. Padding and

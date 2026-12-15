@@ -9,6 +9,7 @@ import {isEqual} from '@sanity/util/paths'
 import {useCallback, useMemo, useState} from 'react'
 
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
+import {Box, Card} from '../../../../../ui-kit'
 import {pathToString} from '../../../../field/paths/helpers'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {EMPTY_ARRAY} from '../../../../util/empty'
@@ -29,7 +30,7 @@ import {usePortableTextMemberSchemaTypes} from '../contexts/PortableTextMemberSc
 import {useMemberValidation} from '../hooks/useMemberValidation'
 import {usePortableTextMarkers} from '../hooks/usePortableTextMarkers'
 import {usePortableTextMemberItem} from '../hooks/usePortableTextMembers'
-import {PreviewSpan, Root, TooltipBox} from './InlineObject.styles'
+import {previewSpan, root, tooltipBox} from './InlineObject.css'
 import {InlineObjectToolbarPopover} from './InlineObjectToolbarPopover'
 import {ObjectEditModal} from './modals/ObjectEditModal'
 
@@ -204,13 +205,13 @@ export const InlineObject = (props: InlineObjectProps): React.JSX.Element => {
   const toolTipContent = useMemo(
     () =>
       (tooltipEnabled && (
-        <TooltipBox>
+        <Box className={tooltipBox}>
           <Markers
             markers={markers}
             validation={validation}
             renderCustomMarkers={renderCustomMarkers}
           />
-        </TooltipBox>
+        </Box>
       )) ||
       null,
     [Markers, markers, renderCustomMarkers, tooltipEnabled, validation],
@@ -291,7 +292,11 @@ export const DefaultInlineObjectComponent = (props: BlockProps): React.JSX.Eleme
 
   return (
     <>
-      <Root
+      <Card
+        as="span"
+        className={root}
+        display="inline-flex"
+        radius={2}
         aria-label={t('inputs.portable-text.inline-block.aria-label')}
         data-focused={focused || undefined}
         data-invalid={hasError || undefined}
@@ -299,12 +304,11 @@ export const DefaultInlineObjectComponent = (props: BlockProps): React.JSX.Eleme
         data-read-only={readOnly || undefined}
         data-selected={selected || undefined}
         data-warning={hasWarning || undefined}
-        forwardedAs="span"
         onClick={readOnly ? onOpen : undefined}
         onDoubleClick={onOpen}
         tone={tone}
       >
-        <PreviewSpan>
+        <span className={previewSpan}>
           {renderPreview({
             changed,
             layout: 'inline',
@@ -313,8 +317,8 @@ export const DefaultInlineObjectComponent = (props: BlockProps): React.JSX.Eleme
             value,
             fallbackTitle: 'Click to edit',
           })}
-        </PreviewSpan>
-      </Root>
+        </span>
+      </Card>
       {referenceElement && (
         <InlineObjectToolbarPopover
           floatingBoundary={floatingBoundary}

@@ -1,31 +1,16 @@
-import {styled} from 'styled-components'
-import {Box} from 'ui5'
+import {clsx} from 'clsx'
 
-export const InlineBox = styled(Box)`
-  &:not([hidden]) {
-    display: inline;
-    align-items: center;
+import {Box, type BoxProps} from '../../../../../../ui-kit'
+import {inlineBox, popoverContainer, previewContainer} from './styledComponents.css'
 
-    &[data-changed] {
-      cursor: pointer;
-    }
-  }
-`
+export function InlineBox({className, ...props}: BoxProps) {
+  return <Box data-inline-box="" {...props} className={clsx(inlineBox, className)} />
+}
 
-export const PreviewContainer = styled(Box)`
-  &:not([hidden]) {
-    display: inline-flex;
-    align-items: center;
+export function PreviewContainer({className, ...props}: BoxProps) {
+  return <Box data-preview-container="" {...props} className={clsx(previewContainer, className)} />
+}
 
-    ${InlineBox} [data-ui='Text'],
-    ${InlineBox} [data-ui="Icon"] {
-      opacity: 0.5;
-    }
-  }
-`
-
-export const PopoverContainer = styled(Box)`
-  min-width: 160px;
-  max-height: 40vh;
-  overflow-y: auto;
-`
+export function PopoverContainer({className, ...props}: BoxProps) {
+  return <Box {...props} className={clsx(popoverContainer, className)} />
+}

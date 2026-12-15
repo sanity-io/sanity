@@ -2,7 +2,7 @@ import {DesktopIcon} from '@sanity/icons/Desktop'
 import {MoonIcon} from '@sanity/icons/Moon'
 import {SunIcon} from '@sanity/icons/Sun'
 import {type MessageBusConnection} from '@sanity/sdk/dashboard'
-import {studioTheme, type ThemeColorSchemeKey, ThemeProvider} from '@sanity/ui'
+import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {
   type ComponentType,
   type ReactNode,
@@ -21,6 +21,7 @@ import {
   ColorSchemeValueContext,
 } from 'sanity/_singletons'
 
+import {KitProvider, type KitScheme} from '../../ui-kit'
 import {type TFunction} from '../i18n/types'
 import {getMessageBusConnection} from '../store/messageBus/getMessageBusConnection'
 import {type StudioThemeColorSchemeKey} from '../theme/types'
@@ -245,8 +246,10 @@ function ColorSchemeStateProvider({
             {/* that may render before the StudioThemeProvider renders. this is */}
             {/* required because the StudioThemeProvider has a dependence on the */}
             {/* active workspace provided via the ActiveWorkspaceMatcher */}
-            {children}
-            {state.transitioning && <ColorSchemeTransitionMarker />}
+            <KitProvider scheme={resolveScheme(scheme, state.systemScheme)}>
+              {children}
+              {state.transitioning && <ColorSchemeTransitionMarker />}
+            </KitProvider>
           </ThemeProvider>
         </ColorSchemeSystemValueContext.Provider>
       </ColorSchemeValueContext.Provider>
@@ -273,8 +276,7 @@ export function useColorSchemeInternalValue(): StudioThemeColorSchemeKey {
 }
 
 /** @alpha */
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-export function useColorSchemeValue(): ThemeColorSchemeKey {
+export function useColorSchemeValue(): KitScheme {
   const scheme = useColorSchemeInternalValue()
   if (scheme !== 'system') return scheme
   const systemScheme = use(ColorSchemeSystemValueContext)

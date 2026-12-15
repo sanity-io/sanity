@@ -1,9 +1,8 @@
 import {type StackablePerspective} from '@sanity/client'
-import {Card, Portal} from '@sanity/ui'
 import {useState} from 'react'
 import FocusLock from 'react-focus-lock'
-import {Box} from 'ui5'
 
+import {Box, Card, Portal} from '../../../../../ui-kit'
 import {supportsTouch} from '../../../../util/supportsTouch'
 import {useColorSchemeValue} from '../../../colorScheme'
 import {Filters} from './components/filters/Filters'

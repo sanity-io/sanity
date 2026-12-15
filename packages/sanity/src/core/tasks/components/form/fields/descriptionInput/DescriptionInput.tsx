@@ -1,7 +1,5 @@
 import {type PortableTextBlock} from '@sanity/types'
-import {getTheme_v2} from '@sanity/ui/theme'
-import {startTransition, useCallback, useEffect, useState} from 'react'
-import {css, styled} from 'styled-components'
+import {startTransition, useCallback, useEffect, useState, type CSSProperties} from 'react'
 
 import {CommentInput} from '../../../../../comments/components/pte/comment-input/CommentInput'
 import {set} from '../../../../../form/patch/patch'
@@ -11,31 +9,8 @@ import {useCurrentUser} from '../../../../../store/user/hooks'
 import {useMentionUser} from '../../../../context/mentionUser/useMentionUser'
 import {tasksLocaleNamespace} from '../../../../i18n'
 import {type FormMode} from '../../../../types'
+import {descriptionInputRoot, MIN_HEIGHT_VAR} from './DescriptionInput.css'
 import {renderBlock} from './render/renderBlock'
-
-const DescriptionInputRoot = styled.div<{$mode: FormMode; $minHeight: number}>((props) => {
-  const theme = getTheme_v2(props.theme)
-  const verticalPadding = props.$mode === 'edit' ? theme.space[1] : theme.space[3]
-  const minHeight = props.$mode === 'edit' ? 120 : 200
-  return css`
-    /* select CommentInputEditableWrap and change the padding */
-    [data-ui='CommentInputEditableWrap'] {
-      overflow: hidden;
-      padding: ${
-        props.$mode === 'edit'
-          ? `${verticalPadding}px 0px`
-          : `${verticalPadding}px ${theme.space[2]}px`
-      };
-      min-height: ${Math.max(props.$minHeight + verticalPadding, minHeight)}px !important;
-    }
-    #comment-input-root {
-      box-shadow: ${props.$mode === 'edit' ? 'none' : ''};
-    }
-    [data-ui='CommentInputActions'] {
-      display: none !important;
-    }
-  `
-})
 
 export function DescriptionInput(props: ArrayFieldProps & {mode: FormMode}) {
   const {
@@ -77,7 +52,12 @@ export function DescriptionInput(props: ArrayFieldProps & {mode: FormMode}) {
 
   if (!currentUser) return null
   return (
-    <DescriptionInputRoot $mode={mode} ref={handleSetRootRef} $minHeight={textBoxScrollHeight}>
+    <div
+      className={descriptionInputRoot}
+      data-mode={mode}
+      ref={handleSetRootRef}
+      style={{[MIN_HEIGHT_VAR]: `${textBoxScrollHeight}px`} as CSSProperties}
+    >
       <CommentInput
         expandOnFocus={false}
         currentUser={currentUser}
@@ -89,6 +69,6 @@ export function DescriptionInput(props: ArrayFieldProps & {mode: FormMode}) {
         onDiscardConfirm={() => null}
         renderBlock={renderBlock}
       />
-    </DescriptionInputRoot>
+    </div>
   )
 }

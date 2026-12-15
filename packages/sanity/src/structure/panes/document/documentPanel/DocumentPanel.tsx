@@ -1,11 +1,10 @@
-import {BoundaryElementProvider, PortalProvider, usePortal} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {useEffect, useMemo, useRef, useState} from 'react'
 import {type ReleaseDocument, usePerspective, useWorkspace} from 'sanity'
-import {Flex, Box} from 'ui5'
 
 import {PortalBoundaryProvider} from '../../../../core/components/portalBoundary/PortalBoundaryProvider'
 import {ScrollContainer} from '../../../../core/components/scroll/scrollContainer'
+import {BridgedPortalProvider} from '../../../../core/components/transitional/BridgedPortalProvider'
 import {LegacyLayerProvider} from '../../../../core/components/transitional/LegacyLayerProvider'
 import {VirtualizerScrollInstanceProvider} from '../../../../core/form/inputs/arrays/ArrayOfObjectsInput/List/VirtualizerScrollInstanceProvider'
 import {useFilteredReleases} from '../../../../core/hooks/useFilteredReleases'
@@ -28,6 +27,7 @@ import {
   isPausedCardinalityOneRelease,
 } from '../../../../core/util/releaseUtils'
 import {isDraftVersion} from '../../../../core/util/versionsUtils'
+import {BoundaryElementProvider, Box, Flex, PortalProvider, usePortal} from '../../../../ui-kit'
 import {PaneContent} from '../../../components/pane/PaneContent'
 import {usePane} from '../../../components/pane/usePane'
 import {usePaneLayout} from '../../../components/pane/usePaneLayout'
@@ -466,7 +466,7 @@ export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
                   (between the sticky header and footer): popovers that escape dialogs use it as
                   their boundary, see PortalBoundaryProvider. */}
               <PortalBoundaryProvider element={documentScrollElement} portalElement={portalElement}>
-                <PortalProvider element={portalElement} __unstable_elements={portalElements}>
+                <BridgedPortalProvider element={portalElement} elements={portalElements}>
                   <BoundaryElementProvider element={documentScrollElement}>
                     <VirtualizerScrollInstanceProvider
                       scrollElement={documentScrollElement}
@@ -490,7 +490,7 @@ export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
                       <div data-testid="document-panel-portal" ref={setPortalElement} />
                     </VirtualizerScrollInstanceProvider>
                   </BoundaryElementProvider>
-                </PortalProvider>
+                </BridgedPortalProvider>
               </PortalBoundaryProvider>
             </Box>
 

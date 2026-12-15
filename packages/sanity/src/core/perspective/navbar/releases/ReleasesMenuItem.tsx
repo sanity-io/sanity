@@ -3,17 +3,13 @@ import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {EyeClosedIcon} from '@sanity/icons/EyeClosed'
 import {EyeOpenIcon} from '@sanity/icons/EyeOpen'
 import {LockIcon} from '@sanity/icons/Lock'
-// oxlint-disable-next-line no-restricted-imports -- custom use for Button not supported by ui-components
-import {Button} from '@sanity/ui'
-// oxlint-disable-next-line no-restricted-imports -- custom use for MenuItem not supported by ui-components
-import {MenuItem} from '@sanity/ui/menu'
+import {clsx} from 'clsx'
 import {type MouseEvent, useCallback, useMemo, type RefAttributes} from 'react'
-import {css, styled} from 'styled-components'
-import {Text, Box, Flex, Icon} from 'ui5'
 
 import {MenuLeadingColumn} from '../../../../ui-components/menuLeadingColumn/MenuLeadingColumn'
 import {ToneIcon} from '../../../../ui-components/toneIcon/ToneIcon'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
+import {Box, Button, Flex, Icon, MenuItem, Text} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {ReleaseAvatarIcon} from '../../../releases/components/ReleaseAvatar'
 import {ReleaseTitle} from '../../../releases/components/ReleaseTitle'
@@ -35,6 +31,13 @@ import {
 } from '../PerspectiveDetailLink'
 import {ReleasesMenuItemIndicator} from './ReleasesLayerIndicator'
 import {releasesMenuLockIcon} from './ReleasesMenu.css'
+import {
+  iconWrapper,
+  iconWrapperExcluded,
+  iconWrapperVariantsLayout,
+  toggleLayerButton,
+  toggleLayerButtonRestHidden,
+} from './ReleasesMenuItem.css'
 
 export interface LayerRange {
   lastIndex: number
@@ -45,54 +48,7 @@ export interface LayerRange {
   }
 }
 
-const ToggleLayerButton = styled(Button)<{$visible: boolean}>(
-  ({$visible}) => css`
-    --card-fg-color: inherit;
-    --card-icon-color: inherit;
-
-    background-color: inherit;
-    opacity: ${$visible ? 0 : 1};
-
-    @media (hover: hover) {
-      &:not([data-disabled='true']):hover {
-        --card-fg-color: inherit;
-        --card-icon-color: inherit;
-      }
-    }
-
-    [data-ui='MenuItem']:hover &,
-    [data-ui='MenuItem'][data-hovered] & {
-      opacity: 1;
-    }
-  `,
-)
-
 type rangePosition = 'first' | 'within' | 'last' | undefined
-const IconWrapperBox = styled(Box)<{$isExcluded: boolean; $variantsLayout: boolean}>(
-  ({$isExcluded, $variantsLayout}) => css`
-    position: relative;
-    z-index: 1;
-    border-radius: 50%;
-    /* background-color: var(--card-background-color);  */
-    opacity: ${$isExcluded ? 0 : 1};
-    // The icon needs a white background to visually sit on top of the line indicator
-    & svg {
-      background-color: var(--card-bg-color);
-    }
-    /* In the variants beta's menu, on the selected fill (the selected release, or the row under
-       the pointer or keyboard focus) the release icon takes the row's text colour, like the row's
-       other icons. The avatar sets its colour inline on the svg, so only !important beats it. */
-    ${
-      $variantsLayout &&
-      css`
-        [data-ui='MenuItem'][data-selected] & svg {
-          --card-icon-color: var(--card-fg-color) !important;
-          --icon-color: var(--card-fg-color) !important;
-        }
-      `
-    }
-  `,
-)
 
 export function getRangePosition(range: LayerRange, index: number): rangePosition {
   const {lastIndex} = range
@@ -177,12 +133,16 @@ export function ReleasesMenuItem(
   const menuItemContent = (
     <Flex alignItems="flex-start" gap={1}>
       {variantsEnabled ? (
-        <IconWrapperBox
-          $isExcluded={isReleasePerspectiveExcluded}
-          $variantsLayout
+        <Box
+          className={clsx(
+            iconWrapper,
+            isReleasePerspectiveExcluded && iconWrapperExcluded,
+            iconWrapperVariantsLayout,
+          )}
           flexBasis="auto"
           flexGrow={0}
           flexShrink={0}
+          data-excluded={isReleasePerspectiveExcluded ? '' : undefined}
           data-testid="release-indicator-icon"
           // The column starts 6px from the row's edge, where the icon column of every other menu
           // row starts (the menu item's 4px padding and 2px here), and its centre is where the
@@ -193,20 +153,20 @@ export function ReleasesMenuItem(
           <MenuLeadingColumn>
             <ReleaseAvatarIcon size="small" release={release} />
           </MenuLeadingColumn>
-        </IconWrapperBox>
+        </Box>
       ) : (
-        <IconWrapperBox
-          $isExcluded={isReleasePerspectiveExcluded}
-          $variantsLayout={false}
+        <Box
+          className={clsx(iconWrapper, isReleasePerspectiveExcluded && iconWrapperExcluded)}
           flexBasis="auto"
           flexGrow={0}
           flexShrink={0}
+          data-excluded={isReleasePerspectiveExcluded ? '' : undefined}
           data-testid="release-indicator-icon"
           paddingX={3}
           paddingY={2}
         >
           <ReleaseAvatarIcon size="small" release={release} fontSize={2} />
-        </IconWrapperBox>
+        </Box>
       )}
       <Flex
         flexBasis="0%"
@@ -271,9 +231,12 @@ export function ReleasesMenuItem(
       >
         {canReleaseBeExcluded && (
           <Tooltip portal content={t('release.layer.hide')} placement="bottom">
-            <ToggleLayerButton
-              $visible={!isReleasePerspectiveExcluded}
-              forwardedAs="div"
+            <Button
+              as="div"
+              className={clsx(
+                toggleLayerButton,
+                !isReleasePerspectiveExcluded && toggleLayerButtonRestHidden,
+              )}
               icon={isReleasePerspectiveExcluded ? EyeClosedIcon : EyeOpenIcon}
               mode="bleed"
               onClick={handleToggleReleaseVisibility}

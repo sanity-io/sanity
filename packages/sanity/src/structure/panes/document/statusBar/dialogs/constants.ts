@@ -1,6 +1,5 @@
-import {type Placement} from '@sanity/ui'
-
 import {type DialogProps} from '../../../../../ui-components/dialog/Dialog'
+import {type Placement} from '../../../../../ui-kit'
 
 export const POPOVER_FALLBACK_PLACEMENTS: Placement[] = ['left', 'bottom']
 

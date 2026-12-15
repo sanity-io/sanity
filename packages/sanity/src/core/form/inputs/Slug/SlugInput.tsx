@@ -7,12 +7,11 @@ import {
   type SlugSourceFn,
   type SlugValue,
 } from '@sanity/types'
-import {Card, TextInput} from '@sanity/ui'
 import * as PathUtils from '@sanity/util/paths'
 import {type FormEvent, useCallback, useImperativeHandle, useMemo, useRef} from 'react'
-import {Box, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {Box, Card, Flex, TextInput, VStack} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useGetFormValue} from '../../contexts/GetFormValue'
 import {useDidUpdate} from '../../hooks/useDidUpdate'

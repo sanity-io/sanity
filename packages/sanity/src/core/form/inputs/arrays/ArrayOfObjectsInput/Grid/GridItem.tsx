@@ -2,14 +2,12 @@ import {AddDocumentIcon} from '@sanity/icons/AddDocument'
 import {CopyIcon} from '@sanity/icons/Copy'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {type SchemaType, type UploadState} from '@sanity/types'
-import {Card, type CardTone} from '@sanity/ui'
 import {useCallback, useImperativeHandle, useMemo, useRef, useState} from 'react'
-import {styled} from 'styled-components'
-import {Box} from 'ui5'
 
 import {Menu} from '../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../../../ui-components/menuItem/MenuItem'
+import {Box, Card, type CardTone} from '../../../../../../ui-kit'
 import {ChangeIndicator} from '../../../../../changeIndicators/ChangeIndicator'
 import {ContextMenuButton} from '../../../../../components/contextMenuButton/ContextMenuButton'
 import {LoadingBlock} from '../../../../../components/loadingBlock/LoadingBlock'
@@ -33,25 +31,9 @@ import {useArrayValidation} from '../../common/ArrayValidationContext'
 import {CellLayout} from '../../layouts/CellLayout'
 import {createProtoArrayValue} from '../createProtoArrayValue'
 import {useInsertMenuMenuItems} from '../InsertMenuMenuItems'
+import {previewCard} from './GridItem.css'
 
 type GridItemProps<Item extends ObjectItem> = Omit<ObjectItemProps<Item>, 'renderDefault'>
-
-const PreviewCard = styled(Card)`
-  border-top-right-radius: inherit;
-  border-top-left-radius: inherit;
-  height: 100%;
-  position: relative;
-
-  @media (hover: hover) {
-    &:hover {
-      filter: brightness(95%);
-    }
-  }
-
-  &:focus:focus-visible {
-    box-shadow: 0 0 0 2px var(--card-focus-ring-color);
-  }
-`
 
 function getTone({
   readOnly,
@@ -283,10 +265,11 @@ export function GridItem<Item extends ObjectItem = ObjectItem>(props: GridItemPr
       selected={openPortal}
       readOnly={readOnly}
     >
-      <PreviewCard
+      <Card
+        className={previewCard}
         tone="inherit"
         overflow="auto"
-        forwardedAs="button"
+        as="button"
         data-ui="PreviewCard"
         data-as="button"
         type="button"
@@ -314,7 +297,7 @@ export function GridItem<Item extends ObjectItem = ObjectItem>(props: GridItemPr
         })}
 
         {resolvingInitialValue && <LoadingBlock fill />}
-      </PreviewCard>
+      </Card>
     </CellLayout>
   )
 

@@ -1,9 +1,8 @@
 import {CommentIcon} from '@sanity/icons/Comment'
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {Button} from '../../../../../ui-components/button/Button'
+import {Card, Text, VStack} from '../../../../../ui-kit'
 import {DocumentInspectorHeader} from '../DocumentInspectorHeader'
 
 const NOOP = () => undefined

@@ -1,15 +1,14 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
 import {useMemo} from 'react'
 import {Translate, useTranslation} from 'sanity/i18n'
 import {StateLink} from 'sanity/router'
-import {Text, Flex, Box, Icon} from 'ui5'
 
 import {PreviewCard} from '../../core/components/previewCard/PreviewCard'
 import {useSchema} from '../../core/hooks/useSchema'
 import {SanityDefaultPreview} from '../../core/preview/components/SanityDefaultPreview'
 import {getPreviewValueWithFallback} from '../../core/preview/utils/getPreviewValueWithFallback'
 import {getPublishedId} from '../../core/util/draftUtils'
+import {Box, Card, Flex, Icon, Text} from '../../ui-kit'
 import {presentationLocaleNamespace} from '../i18n'
 import {
   type MainDocumentState,

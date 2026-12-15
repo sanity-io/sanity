@@ -1,12 +1,11 @@
-import {Card} from '@sanity/ui'
 import {type Ref, useCallback, useMemo, useState} from 'react'
 import {usePerspective, useWorkspace} from 'sanity'
-import {Flex} from 'ui5'
 
 import {getCreatableVariantTarget} from '../../../../core/hooks/useTargetDocumentState'
 import {getDefaultVariant} from '../../../../core/perspective/getDefaultVariant'
 import {isReleaseDocument} from '../../../../core/releases/store/types'
 import {isPublishedPerspective} from '../../../../core/releases/util/util'
+import {Card, Flex} from '../../../../ui-kit'
 import {usePaneRouter} from '../../../components/paneRouter/usePaneRouter'
 import {SpacerButton} from '../../../components/spacerButton/SpacerButton'
 import {EMPTY_PARAMS} from '../constants'

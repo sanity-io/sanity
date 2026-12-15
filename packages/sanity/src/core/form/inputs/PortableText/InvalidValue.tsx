@@ -1,13 +1,8 @@
 import {type InvalidValueResolution} from '@portabletext/editor'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button,
-  Card,
-} from '@sanity/ui'
 import {useCallback} from 'react'
-import {Code, Text, Box, Flex, Grid, VStack} from 'ui5'
 
+import {Box, Button, Card, Code, Flex, Grid, Text, VStack} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
 import {

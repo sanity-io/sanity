@@ -1,7 +1,6 @@
 import {type ReleaseDocument} from '@sanity/client'
-import {Card} from '@sanity/ui'
-import {Text, Flex, VStack} from 'ui5'
 
+import {Card, Flex, Text, VStack} from '../../../../../ui-kit'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {ReleaseAvatar} from '../../../components/ReleaseAvatar'
 import {ReleaseTitle} from '../../../components/ReleaseTitle'

@@ -13,8 +13,8 @@ import {
   useState,
 } from 'react'
 import {CalendarContext} from 'sanity/_singletons'
-import {Flex, Box} from 'ui5'
 
+import {Box, Flex} from '../../../../../../../../../../../../ui-kit'
 import {useCurrentLocale} from '../../../../../../../../../../../i18n/hooks/useLocale'
 import {CalendarHeader} from './CalendarHeader'
 import {CalendarMonth} from './CalendarMonth'

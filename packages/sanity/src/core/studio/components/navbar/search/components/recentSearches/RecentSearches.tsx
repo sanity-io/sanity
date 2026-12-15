@@ -1,8 +1,7 @@
-import {Card, useMediaIndex} from '@sanity/ui'
 import {useCallback, useMemo, useRef} from 'react'
-import {Text, Box} from 'ui5'
 
 import {Button} from '../../../../../../../ui-components/button/Button'
+import {Box, Card, Text, useMediaIndex} from '../../../../../../../ui-kit'
 import {CommandList} from '../../../../../../components/commandList/CommandList'
 import {
   type CommandListHandle,

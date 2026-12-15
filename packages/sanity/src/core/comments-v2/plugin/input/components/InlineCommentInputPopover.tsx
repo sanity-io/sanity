@@ -1,9 +1,8 @@
 import {type CurrentUser} from '@sanity/types'
-import {BoundaryElementProvider, useClickOutsideEvent, usePortal} from '@sanity/ui'
 import {useCallback, useRef} from 'react'
-import {Flex} from 'ui5'
 
 import {Popover, type PopoverProps} from '../../../../../ui-components/popover/Popover'
+import {BoundaryElementProvider, Flex, useClickOutsideEvent, usePortal} from '../../../../../ui-kit'
 import {
   CommentInput,
   type CommentInputHandle,

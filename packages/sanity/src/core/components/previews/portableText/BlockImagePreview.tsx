@@ -1,6 +1,6 @@
-import {Text, Flex, Box, VStack} from 'ui5'
 import {getDevicePixelRatio} from 'use-device-pixel-ratio'
 
+import {Box, Flex, Text, VStack} from '../../../../ui-kit'
 import {Media} from '../_common/Media'
 import {PREVIEW_SIZES} from '../constants'
 import {renderPreviewNode} from '../helpers'

@@ -1,7 +1,6 @@
 import {type ReactNode} from 'react'
-import {styled} from 'styled-components'
-import {Flex, Icon} from 'ui5'
 
+import {Flex, Icon} from '../../../ui-kit'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {getDefaultVariant} from '../../perspective/getDefaultVariant'
 import {type TargetPerspective} from '../../perspective/types'
@@ -12,6 +11,7 @@ import {VariantMark} from '../../variants/components/VariantMark'
 import {getVariantTitle} from '../../variants/tool/util'
 import {CircleSmallIcon} from '../temporary-icons/CircleSmall'
 import {RingIcon} from '../temporary-icons/Ring'
+import {iconSlot, variantCluster} from './DocumentVersionsStatusIndicator.css'
 import {type DocumentStatusIconKind, resolveDocumentStatusIcons} from './resolveDocumentStatusIcons'
 
 interface DocumentStatusProps {
@@ -26,58 +26,11 @@ interface DocumentStatusProps {
 
 const VARIANT_MARKS: ReadonlySet<DocumentStatusIconKind> = new Set(['variant', 'variant-empty'])
 
-const ICON_SLOT_WIDTH = 15
-
-const IconSlotRoot = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: ${ICON_SLOT_WIDTH}px;
-  flex-shrink: 0;
-
-  &[data-status='published'] {
-    --card-icon-color: var(--card-badge-positive-dot-color);
-  }
-  &[data-status='published'] svg {
-    --sui-icon-color: var(--card-badge-positive-dot-color);
-  }
-  &[data-status='draft'] {
-    --card-icon-color: var(--card-badge-caution-dot-color);
-  }
-  &[data-status='draft'] svg {
-    --sui-icon-color: var(--card-badge-caution-dot-color);
-  }
-  &[data-status='variant'] {
-    --card-icon-color: var(--card-badge-suggest-dot-color);
-  }
-  &[data-status='variant'] svg {
-    --sui-icon-color: var(--card-badge-suggest-dot-color);
-  }
-
-  & svg {
-    flex-shrink: 0;
-  }
-`
-
 /**
- * The cluster when a variant is selected: room for three slots, packed to the right. Every row ends
- * with the filled or outline diamond, so the diamond sits at one x down a list and the status marks
- * sit directly before it.
- */
-const VariantClusterRoot = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  width: ${ICON_SLOT_WIDTH * 3}px;
-  flex-shrink: 0;
-`
-
-/**
- * Centers a status glyph in a fixed 15px column. Draft, published, and variant slots set
- * `--sui-icon-color` on the svg (ui5 `Icon` re-declares that variable on the element, shadowing an
- * ancestor) and `--card-icon-color` on the root for v4 call sites. Release uses
- * `ReleaseAvatarIcon`, which sets both variables inline on its `Icon`. Glyphs use ui5
- * `Icon size={2}` (or `ReleaseAvatarIcon` with `fontSize={2}`), not v4 `Text` descendant rules.
+ * Centers a status glyph in a fixed 15px column. Draft and published slots set `color` on the svg
+ * (the kit `Icon` paints its own `color`, which an ancestor's value would not reach) and
+ * `--card-icon-color` on the root. Release uses `ReleaseAvatarIcon`, which sets the colour inline
+ * on its `Icon`. Glyphs use kit `Icon size={2}` (or `ReleaseAvatarIcon` with `fontSize={2}`).
  */
 function IconSlot({
   status,
@@ -90,9 +43,14 @@ function IconSlot({
   children: ReactNode
 }) {
   return (
-    <IconSlotRoot data-status={status} role={label ? 'img' : undefined} aria-label={label}>
+    <div
+      className={iconSlot}
+      data-status={status}
+      role={label ? 'img' : undefined}
+      aria-label={label}
+    >
       {children}
-    </IconSlotRoot>
+    </div>
   )
 }
 
@@ -188,7 +146,7 @@ export function DocumentVersionsStatusIndicator({
   if (selectedVariant && variantMarks) {
     const variant = getVariantTitle(selectedVariant)
     return (
-      <VariantClusterRoot data-testid="document-status-indicator">
+      <div className={variantCluster} data-testid="document-status-indicator">
         {icons.map((icon) => {
           let label: string | undefined
           if (icon === 'variant') {
@@ -205,7 +163,7 @@ export function DocumentVersionsStatusIndicator({
             />
           )
         })}
-      </VariantClusterRoot>
+      </div>
     )
   }
 

@@ -1,13 +1,9 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {SearchIcon} from '@sanity/icons/Search'
-import {TextInput} from '@sanity/ui'
-// oxlint-disable-next-line no-restricted-imports -- audience rows lay out their own content, which the ui-components MenuItem does not take
-import {MenuItem as UIMenuItem} from '@sanity/ui/menu'
 import {type ReactNode, Suspense, use, useCallback, useMemo, useState, type JSX} from 'react'
 import {VariantsModePromiseContext} from 'sanity/_singletons'
 import {useIntentLink} from 'sanity/router'
-import {Text, Flex, Box, Icon} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
@@ -17,6 +13,7 @@ import {useMenuOverflow} from '../../../../ui-components/menuButton/useMenuOverf
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {ToneIcon} from '../../../../ui-components/toneIcon/ToneIcon'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
+import {Box, Flex, Icon, MenuItem as UIMenuItem, Text, TextInput} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {VariantDetailLinkClicked} from '../../../variants/__telemetry__/variants.telemetry'
 import {getConditionMismatchMessage} from '../../../variants/components/ConditionMismatchIndicator'
@@ -362,8 +359,7 @@ export function VariantsMenu({
           overflow: 'hidden',
           placement: 'bottom-end',
           portal: true,
-          // @ts-expect-error PopoverProps doesn't include `style`, but the Popover implementation accepts it via React.HTMLProps<HTMLDivElement>
-          style: {overflow: 'hidden'} as React.CSSProperties,
+          style: {overflow: 'hidden'},
           tone: 'default',
           zOffset: 3000,
         }}

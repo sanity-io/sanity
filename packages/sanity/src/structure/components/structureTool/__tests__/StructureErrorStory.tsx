@@ -1,7 +1,5 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
-
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {Card, KitProvider, Text, VStack} from '../../../../ui-kit'
 import {HELP_URL, SerializeError} from '../../../structureBuilder/SerializeError'
 import {PaneResolutionError} from '../../../structureResolvers/PaneResolutionError'
 import {StructureError} from '../StructureError'
@@ -41,26 +39,28 @@ function serializeErrorMessageOnly(): PaneResolutionError {
 export function StructureErrorStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4}>
-        <VStack gap={5}>
-          <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
-              serialize error with path
-            </Text>
-            <div style={FRAME_STYLE}>
-              <StructureError error={serializeErrorWithPath()} onReload={NOOP} />
-            </div>
+      <KitProvider>
+        <Card padding={4}>
+          <VStack gap={5}>
+            <VStack gap={2}>
+              <Text muted size={1} weight="medium" as="div" trim={true}>
+                serialize error with path
+              </Text>
+              <div style={FRAME_STYLE}>
+                <StructureError error={serializeErrorWithPath()} onReload={NOOP} />
+              </div>
+            </VStack>
+            <VStack gap={2}>
+              <Text muted size={1} weight="medium" as="div" trim={true}>
+                serialize error message only
+              </Text>
+              <div style={FRAME_STYLE}>
+                <StructureError error={serializeErrorMessageOnly()} onReload={NOOP} />
+              </div>
+            </VStack>
           </VStack>
-          <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
-              serialize error message only
-            </Text>
-            <div style={FRAME_STYLE}>
-              <StructureError error={serializeErrorMessageOnly()} onReload={NOOP} />
-            </div>
-          </VStack>
-        </VStack>
-      </Card>
+        </Card>
+      </KitProvider>
     </TestWrapper>
   )
 }

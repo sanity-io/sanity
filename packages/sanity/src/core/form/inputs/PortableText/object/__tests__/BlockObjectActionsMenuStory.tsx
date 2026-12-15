@@ -1,10 +1,9 @@
 import {type PortableTextBlock} from '@sanity/types'
-import {Card, PortalProvider, usePortal} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {type ReactNode, useMemo} from 'react'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {Card, PortalProvider, Text, usePortal, VStack} from '../../../../../../ui-kit'
 import {BlockObjectActionsMenu} from '../BlockObjectActionsMenu'
 
 const IMAGE_BLOCK: PortableTextBlock = {_type: 'image', _key: 'img1'}

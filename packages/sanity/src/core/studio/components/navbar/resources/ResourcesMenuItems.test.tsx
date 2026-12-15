@@ -1,5 +1,3 @@
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, render, screen} from '@testing-library/react'
 import {type ReactNode} from 'react'
 import {type ObservablePromise, preloadObservablePromise} from 'react-rx'
@@ -8,6 +6,7 @@ import semver from 'semver'
 import {describe, expect, it, vi} from 'vitest'
 
 import {Menu} from '../../../../../ui-components/menu/Menu'
+import {LayerProvider, KitProvider} from '../../../../../ui-kit'
 import {type ResourcesResponse} from './helper-functions/types'
 import {ResourcesMenuItems} from './ResourcesMenuItems'
 
@@ -29,13 +28,12 @@ vi.mock('../../../../store/datastores', () => ({
   useProjectStore: () => ({getGrants: () => of([])}),
 }))
 
-const theme = buildTheme()
 const wrapper = ({children}: {children: ReactNode}) => (
-  <ThemeProvider theme={theme}>
+  <KitProvider>
     <LayerProvider>
       <Menu>{children}</Menu>
     </LayerProvider>
-  </ThemeProvider>
+  </KitProvider>
 )
 
 const response: ResourcesResponse = {

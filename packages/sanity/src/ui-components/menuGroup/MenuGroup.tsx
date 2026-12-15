@@ -1,7 +1,6 @@
-/* oxlint-disable no-restricted-imports */
-import {MenuGroup as UIMenuGroup, type MenuGroupProps as UIMenuGroupProps} from '@sanity/ui/menu'
 import {type ComponentProps} from 'react'
 
+import {MenuGroup as UIMenuGroup, type MenuGroupProps as UIMenuGroupProps} from '../../ui-kit'
 import {Tooltip, type TooltipProps} from '../tooltip/Tooltip'
 
 /** @internal */

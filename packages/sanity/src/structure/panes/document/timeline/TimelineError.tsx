@@ -1,8 +1,8 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, Icon, VStack} from 'ui5'
 
 import {TextWithTone} from '../../../../core/components/textWithTone/TextWithTone'
+import {Box, Flex, Icon, VStack} from '../../../../ui-kit'
 
 export function TimelineError({versionError}: {versionError?: boolean}) {
   const {t} = useTranslation('studio')

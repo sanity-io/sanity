@@ -1,8 +1,5 @@
-import {Card} from '@sanity/ui'
 import {type ErrorInfo, useCallback, useEffect, useMemo, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {styled} from 'styled-components'
-import {Code, Flex, VStack, Eyebrow} from 'ui5'
 
 import {getPublishedId} from '../../core/util/draftUtils'
 import {PaneLayout} from '../../structure/components/pane/PaneLayout'
@@ -11,6 +8,7 @@ import {PaneContainer as StructureDocumentListPane} from '../../structure/panes/
 import {StructureToolProvider} from '../../structure/StructureToolProvider'
 import {type PaneNode} from '../../structure/types'
 import {ErrorBoundary} from '../../ui-components/errorBoundary/ErrorBoundary'
+import {Card, Code, Eyebrow, Flex, VStack} from '../../ui-kit'
 import {ErrorCard} from '../components/ErrorCard'
 import {presentationLocaleNamespace} from '../i18n'
 import {PresentationPaneRouterProvider} from '../paneRouter/PresentationPaneRouterProvider'
@@ -21,21 +19,7 @@ import {
   type StructureDocumentPaneParams,
 } from '../types'
 import {usePresentationTool} from '../usePresentationTool'
-
-const RootLayout = styled(PaneLayout)`
-  height: 100%;
-`
-
-const Root = styled(Flex)`
-  & > div {
-    min-width: none !important;
-    max-width: none !important;
-  }
-`
-
-const WrappedCode = styled(Code)`
-  white-space: pre-wrap;
-`
+import {rootLayout, wrappedCode} from './DocumentListPane.css'
 
 /**
  * Visual page order seeds the list; `refs` then appends any documents visual
@@ -108,6 +92,9 @@ export function DocumentListPane(props: {
       schemaTypeName: '',
       title: t('document-list-pane.document-list.title'),
       type: 'documentList',
+      // The structure list caps its pane at 350px; the pane drops an infinite cap, so the list fills
+      // the Presentation split
+      currentMaxWidth: Infinity,
       menuItemGroups: [{id: 'sorting'}],
       menuItems: [
         {
@@ -165,9 +152,9 @@ export function DocumentListPane(props: {
               <Eyebrow muted size={0} tone="critical" as="div" trim>
                 {t('presentation-error.label')}
               </Eyebrow>
-              <WrappedCode size={1} trim>
+              <Code className={wrappedCode} size={1} trim>
                 {errorParams.error.message}
-              </WrappedCode>
+              </Code>
             </VStack>
           </Card>
         )}
@@ -177,7 +164,7 @@ export function DocumentListPane(props: {
 
   return (
     <ErrorBoundary onCatch={setErrorParams}>
-      <RootLayout>
+      <PaneLayout className={rootLayout}>
         <StructureToolProvider>
           <PresentationPaneRouterProvider
             onEditReference={onEditReference}
@@ -186,7 +173,7 @@ export function DocumentListPane(props: {
             searchParams={searchParams}
             refs={refs}
           >
-            <Root flexDirection="column" flexBasis="0%" flexGrow={1}>
+            <Flex flexDirection="column" flexBasis="0%" flexGrow={1}>
               <StructureDocumentListPane
                 index={0}
                 itemId="$root"
@@ -194,10 +181,10 @@ export function DocumentListPane(props: {
                 // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals
                 paneKey="$root"
               />
-            </Root>
+            </Flex>
           </PresentationPaneRouterProvider>
         </StructureToolProvider>
-      </RootLayout>
+      </PaneLayout>
     </ErrorBoundary>
   )
 }

@@ -1,15 +1,18 @@
-import {styled} from 'styled-components'
-import {Box} from 'ui5'
+import {clsx} from 'clsx'
+import {type ComponentProps, type CSSProperties} from 'react'
 
-export const RatioBox = styled(Box)<{$ratio?: number}>`
-  position: relative;
-  padding-bottom: calc(${({$ratio = 3 / 2}) => 1 / $ratio} * 100%);
+import {Box} from '../../../../../ui-kit'
+import {ratioBox, ratioVar} from './RatioBox.css'
 
-  & > div {
-    position: absolute;
-    top: ${({padding = 0}) => padding}px;
-    left: ${({padding = 0}) => padding}px;
-    right: ${({padding = 0}) => padding}px;
-    bottom: ${({padding = 0}) => padding}px;
-  }
-`
+const DEFAULT_RATIO = 3 / 2
+
+export function RatioBox(props: ComponentProps<typeof Box> & {$ratio?: number}) {
+  const {$ratio = DEFAULT_RATIO, className, style, ...rest} = props
+  return (
+    <Box
+      {...rest}
+      className={clsx(ratioBox, className)}
+      style={{...style, [ratioVar]: 1 / $ratio} as CSSProperties}
+    />
+  )
+}

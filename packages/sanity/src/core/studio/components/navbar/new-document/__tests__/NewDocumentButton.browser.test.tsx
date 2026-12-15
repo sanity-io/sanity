@@ -1,13 +1,13 @@
 import {DocumentIcon} from '@sanity/icons/Document'
 import {UserIcon} from '@sanity/icons/User'
 import {defineField, defineType} from '@sanity/types'
-import {BoundaryElementProvider, Flex} from '@sanity/ui'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {BoundaryElementProvider, Flex} from '../../../../../../ui-kit'
 import {NewDocumentButton} from '../NewDocumentButton'
 import {type NewDocumentOption} from '../types'
 

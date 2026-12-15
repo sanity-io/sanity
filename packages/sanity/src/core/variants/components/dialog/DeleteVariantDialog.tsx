@@ -1,6 +1,5 @@
-import {Text} from 'ui5'
-
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
+import {Text} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {variantsLocaleNamespace} from '../../i18n'
 

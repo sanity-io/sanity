@@ -1,10 +1,9 @@
 import {type PluginPayload} from '@sanity/media-library-types/plugin'
 import {type Asset} from '@sanity/types'
-import {Card, useTheme} from '@sanity/ui'
 import {type ReactNode, useCallback, useMemo} from 'react'
-import {Flex, Box} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {Box, Card, Flex, useKitTheme} from '../../../../../ui-kit'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useAuthType} from '../hooks/useAuthType'
 import {usePluginFrameUrl} from '../hooks/usePluginFrameUrl'
@@ -36,10 +35,9 @@ export function OpenInSourceDialog(props: OpenInSourceDialogProps): ReactNode {
     selectNewAssetButtonLabel,
     pickerPersistenceKey,
   } = props
-  const theme = useTheme()
+  const {scheme} = useKitTheme()
   const {t} = useTranslation()
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {dark} = theme.sanity.color
+  const dark = scheme === 'dark'
   const mediaLibraryConfig = useSanityMediaLibraryConfig()
   const appHost = mediaLibraryConfig.__internal.hosts.app
   const authType = useAuthType()

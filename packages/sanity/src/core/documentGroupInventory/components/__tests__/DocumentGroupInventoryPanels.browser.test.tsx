@@ -1,12 +1,10 @@
 import {configure, takeSnapshot} from '@chromatic-com/vitest'
 import {type ReleaseDocument} from '@sanity/client'
 import {defineField, defineType} from '@sanity/types'
-import {Card, PortalProvider} from '@sanity/ui'
 import {useSelector} from '@xstate/react'
 import {type ComponentType, useMemo, useRef, useState} from 'react'
 import {BehaviorSubject} from 'rxjs'
 import {PerspectiveContext} from 'sanity/_singletons'
-import {Text} from 'ui5'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
@@ -27,6 +25,7 @@ import {
   type StatusMarkName,
   statusMarkGeometry,
 } from '../../../../ui-components/statusMark/statusMarkGeometry'
+import {Card, PortalProvider, Text} from '../../../../ui-kit'
 import {type WorkspaceOptions} from '../../../config/types'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../../i18n/localeNamespaces'

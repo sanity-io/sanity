@@ -1,0 +1,84 @@
+/*
+ * The base styles the Studio UI kit takes over from the `ui5` and `@sanity/ui` stylesheets
+ * (`ui5/styles.css`, `@sanity/ui/styles.css`), for when the entry stops importing them. Not
+ * imported yet.
+ *
+ * `ui5` ships its reset in `@layer sui.global`, so that any unlayered rule of the studio beats
+ * it whatever its specificity; this file keeps that property in `@layer kit.global`. `@sanity/ui`
+ * v4 ships no global styles: its components set `box-sizing` and `margin` themselves, which is
+ * why a kit `Box` relies on the reset below.
+ *
+ * Left out on purpose, as they need theme colours that a plain stylesheet cannot reference:
+ * the `body` background (the studio's root `Card` paints it) and the `code` font family
+ * (`KitProvider` and `Code` set it from `{fonts.mono}`). The Inter and IBM Plex Mono
+ * `@font-face` rules come from `bundle.css` and `@repo/pandacss/panda.css`, not from here.
+ */
+@layer kit.global {
+  /* Default to border-box sizing */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* Zero out default margins, padding and borders */
+  * {
+    margin: 0;
+    padding: 0;
+    border: 0 solid transparent;
+  }
+
+  :root {
+    color-scheme: light dark;
+  }
+
+  /* Prevent adjustments of font size after orientation changes in iOS */
+  :where(html) {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  :where(body) {
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Display multimedia as block by default */
+  :where(audio, canvas, embed, iframe, img, object, picture, video) {
+    display: block;
+    max-width: 100%;
+  }
+
+  :where(img, picture, video) {
+    block-size: auto;
+  }
+
+  /* Inherit typography in form controls */
+  :where(button, input, select, textarea) {
+    appearance: none;
+    color: inherit;
+    font: inherit;
+    line-height: inherit;
+  }
+
+  /* Remove the user agent's reduced opacity on disabled form elements */
+  :where(button, input, select, textarea):disabled {
+    opacity: 1;
+  }
+
+  /* Remove excess space for table borders */
+  :where(table) {
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+
+  /* Enforce no animations for users that prefer reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

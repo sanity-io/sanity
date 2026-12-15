@@ -1,8 +1,8 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {useCallback} from 'react'
-import {Text} from 'ui5'
 
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
+import {Text} from '../../../../ui-kit'
 import {TooltipOfDisabled} from '../../../components/TooltipOfDisabled'
 import {type DocumentFieldActionItem} from '../../../config/document/fieldActions/types'
 import {useI18nText} from '../../../i18n/hooks/useI18nText'

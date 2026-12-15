@@ -1,16 +1,15 @@
 import {FilterIcon} from '@sanity/icons/Filter'
-// oxlint-disable-next-line no-restricted-imports
-import {Button, useClickOutsideEvent} from '@sanity/ui'
 import {type ReactNode, useRef, useState} from 'react'
 
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
 import {Popover} from '../../../../ui-components/popover/Popover'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
+import {Button, useClickOutsideEvent} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {releasesLocaleNamespace} from '../../i18n'
 
 export function CalendarPopover({content, asDialog}: {content: ReactNode; asDialog?: boolean}) {
-  const buttonRef = useRef<HTMLButtonElement | null>(null)
+  const [buttonElement, setButtonElement] = useState<HTMLButtonElement | null>(null)
   const popoverRef = useRef<HTMLDivElement | null>(null)
   const [isCalendarOpen, setIsCalendarOpen] = useState(false)
   const {t} = useTranslation(releasesLocaleNamespace)
@@ -19,7 +18,7 @@ export function CalendarPopover({content, asDialog}: {content: ReactNode; asDial
     () => {
       if (!asDialog) setIsCalendarOpen(false)
     },
-    () => [buttonRef.current, popoverRef.current],
+    () => [buttonElement, popoverRef.current],
   )
 
   const triggerButton = (
@@ -33,7 +32,7 @@ export function CalendarPopover({content, asDialog}: {content: ReactNode; asDial
         radius="full"
         selected={isCalendarOpen}
         onClick={() => setIsCalendarOpen((prev) => !prev)}
-        ref={buttonRef}
+        ref={setButtonElement}
         gap={2}
       />
     </Tooltip>
@@ -60,8 +59,15 @@ export function CalendarPopover({content, asDialog}: {content: ReactNode; asDial
   }
 
   return (
-    <Popover content={content} placement="bottom" open={isCalendarOpen} ref={popoverRef}>
+    <>
       {triggerButton}
-    </Popover>
+      <Popover
+        content={content}
+        placement="bottom"
+        open={isCalendarOpen}
+        ref={popoverRef}
+        referenceElement={buttonElement}
+      />
+    </>
   )
 }

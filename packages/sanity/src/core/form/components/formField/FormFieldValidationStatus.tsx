@@ -1,8 +1,7 @@
 import {type FormNodeValidation} from '@sanity/types'
-import {type Placement} from '@sanity/ui'
-import {Text, Box, Flex, VStack, type TextProps, Icon} from 'ui5'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
+import {Box, Flex, Icon, type Placement, Text, type TextProps, VStack} from '../../../../ui-kit'
 import {useListFormat} from '../../../hooks/useListFormat'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {statusIconWrapper, styledStack} from './FormFieldValidationStatus.css'

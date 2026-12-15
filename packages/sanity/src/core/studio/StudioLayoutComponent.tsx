@@ -1,6 +1,5 @@
 /* oxlint-disable @sanity/i18n/no-attribute-template-literals */
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
 import startCase from 'lodash-es/startCase.js'
 import {
   Activity,
@@ -17,9 +16,8 @@ import {
 } from 'react'
 import {MountedToolsContext, NavbarContext, RouterContext} from 'sanity/_singletons'
 import {RouteScope, useRouterState} from 'sanity/router'
-import {styled} from 'styled-components'
-import {Box, Flex} from 'ui5'
 
+import {Box, Card, Flex} from '../../ui-kit'
 import {LoadingBlock} from '../components/loadingBlock/LoadingBlock'
 import {isDefaultRouteTool} from '../config/isDefaultRouteTool'
 import {type ActiveToolLayoutProps} from '../config/studio/types'
@@ -34,6 +32,7 @@ import {ToolNotFoundScreen} from './screens/ToolNotFoundScreen'
 import {useActiveToolLayoutComponent} from './studio-components-hooks/useActiveToolLayoutComponent'
 import {useNavbarComponent} from './studio-components-hooks/useNavbarComponent'
 import {StudioErrorBoundary} from './StudioErrorBoundary'
+import {searchFullscreenPortalCard} from './StudioLayoutComponent.css'
 import {getPageVisibilitySnapshot} from './telemetry/pageVisibility'
 import {ToolMountTimer} from './ToolMountTimer'
 import {UnclaimedProjectNudge} from './unclaimedProject/UnclaimedProjectNudge'
@@ -43,17 +42,6 @@ import {useWorkspace} from './workspace'
 const DetectViteDevServerStopped = lazy(() => import('./ViteDevServerStopped'))
 
 const detectViteDevServerStopped = import.meta.hot && process.env.NODE_ENV === 'development'
-
-const SearchFullscreenPortalCard = styled(Card)`
-  height: 100%;
-  left: 0;
-  overflow: hidden;
-  overflow: clip;
-  position: fixed;
-  top: 0;
-  width: 100%;
-  z-index: 200;
-`
 
 // Module-level one-shot guard so the event fires once per page load, not
 // per-mount (StrictMode double-mounts in dev; re-mounting Studio shouldn't
@@ -235,7 +223,11 @@ export function StudioLayoutComponent() {
           <ToolNotFoundScreen toolName={activeToolName} />
         )}
         {searchFullscreenOpen && (
-          <SearchFullscreenPortalCard ref={setSearchFullscreenPortalEl} overflow="auto" />
+          <Card
+            ref={setSearchFullscreenPortalEl}
+            className={searchFullscreenPortalCard}
+            overflow="auto"
+          />
         )}
         {reactActivityModeEnabled ? (
           <StudioErrorBoundary>

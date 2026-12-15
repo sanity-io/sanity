@@ -1,6 +1,6 @@
 import {useLayoutEffect, useRef} from 'react'
-import {Flex} from 'ui5'
 
+import {Flex} from '../../../ui-kit'
 import {measureIntersection, reachesThreshold} from './measureIntersection'
 
 /**

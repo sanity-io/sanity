@@ -1,14 +1,13 @@
 import {SortIcon} from '@sanity/icons/Sort'
-import {MenuDivider} from '@sanity/ui/menu'
 import {memo, useId} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box} from 'ui5'
 
 import {useGetI18nText} from '../../../core/i18n/hooks/useGetI18nText'
 import {Button} from '../../../ui-components/button/Button'
 import {Menu} from '../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../ui-components/menuItem/MenuItem'
+import {Box, MenuDivider, Text} from '../../../ui-kit'
 import {structureLocaleNamespace} from '../../i18n'
 import {type PaneMenuItem} from '../../types'
 

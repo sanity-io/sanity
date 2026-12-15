@@ -2,24 +2,11 @@ import {ArrowRightIcon} from '@sanity/icons/ArrowRight'
 import {CloseIcon} from '@sanity/icons/Close'
 import {LockIcon} from '@sanity/icons/Lock'
 import {TransferIcon} from '@sanity/icons/Transfer'
-import {
-  Badge,
-  // oxlint-disable-next-line no-restricted-imports -- we need more control over how the `Button` component is rendered
-  Button,
-  // oxlint-disable-next-line no-restricted-imports -- the resolved menu button props are spread onto the `@sanity/ui` Button above
-  type ButtonProps,
-  type ButtonTone,
-} from '@sanity/ui'
-import {
-  // oxlint-disable-next-line no-restricted-imports -- the `VersionModeHeader` component needs more control over how the `MenuItem` component is rendered
-  MenuItem,
-} from '@sanity/ui/menu'
 // oxlint-disable-next-line @sanity/i18n/no-i18next-import -- figure out how to have the linter be fine with importing types-only
 import {type TFunction} from 'i18next'
 import {type ComponentType, useMemo} from 'react'
 import {type ReleaseDocument, type TargetPerspective, useWorkspace} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Icon} from 'ui5'
 
 import {type DocumentLayoutProps} from '../../../../core/config/types'
 import {useEditState} from '../../../../core/hooks/useEditState'
@@ -42,6 +29,17 @@ import {
 } from '../../../../core/util/draftUtils'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
+import {
+  Badge,
+  Box,
+  Button,
+  type ButtonProps,
+  type ButtonTone,
+  Flex,
+  Icon,
+  MenuItem,
+  Text,
+} from '../../../../ui-kit'
 import {structureLocaleNamespace} from '../../../i18n'
 import {useDiffViewRouter} from '../../hooks/useDiffViewRouter'
 import {useDiffViewState} from '../../hooks/useDiffViewState'

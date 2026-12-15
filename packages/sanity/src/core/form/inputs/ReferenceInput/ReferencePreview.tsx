@@ -1,8 +1,7 @@
 import {type ObjectSchemaType} from '@sanity/types'
-import {Badge, Inline} from '@sanity/ui'
 import {useMemo} from 'react'
-import {Box} from 'ui5'
 
+import {Badge, Box, Inline} from '../../../../ui-kit'
 import {DocumentVersionsMarks} from '../../../components/documentStatus/DocumentVersionsMarks'
 import {DocumentVersionsStatus} from '../../../components/documentStatus/DocumentVersionsStatus'
 import {DocumentVersionsStatusIndicator} from '../../../components/documentStatusIndicator/DocumentVersionsStatusIndicator'

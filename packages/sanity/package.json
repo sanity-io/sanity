@@ -167,6 +167,7 @@
     "build:bundle": "vite build --configLoader runner --config package.bundle.ts",
     "check:release-tags": "node scripts/checkReleaseTags.mjs",
     "coverage": "vitest --coverage",
+    "generate:ui-kit-props": "node scripts/generateUiKitProps.mjs",
     "prepare": "panda codegen",
     "prepublishOnly": "turbo run build",
     "test": "vitest run",
@@ -176,6 +177,7 @@
   },
   "dependencies": {
     "@algorithm.ts/lcs": "^4.0.6",
+    "@base-ui/react": "1.9.0",
     "@date-fns/tz": "^1.5.0",
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/modifiers": "^9.0.0",
@@ -285,6 +287,7 @@
     "@chromatic-com/vitest": "^1.1.0",
     "@pandacss/dev": "catalog:",
     "@pandacss/vite": "catalog:",
+    "@repo/eval-sanity-theme": "workspace:*",
     "@repo/package.bundle": "workspace:*",
     "@repo/pandacss": "workspace:*",
     "@repo/test-config": "workspace:*",

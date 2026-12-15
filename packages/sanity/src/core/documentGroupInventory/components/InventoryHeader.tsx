@@ -1,8 +1,8 @@
 import {useSelector} from '@xstate/react'
-import {Text, Button as Ui5Button} from 'ui5'
 import {type ActorRefFromLogic} from 'xstate'
 
 import {Button} from '../../../ui-components/button/Button'
+import {Button as Ui5Button, Text} from '../../../ui-kit'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../i18n/localeNamespaces'
 import {type deletionMachine} from '../machines/deletionMachine'

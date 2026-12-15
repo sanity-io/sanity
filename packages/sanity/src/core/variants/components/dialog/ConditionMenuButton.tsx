@@ -1,16 +1,19 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {
-  BoundaryElementProvider,
-  // oxlint-disable-next-line no-restricted-imports -- the trigger lays out icon + title + chevron as custom children, which the studio Button wrapper does not support (same as WorkspaceMenuButton)
-  Button as UIButton,
-} from '@sanity/ui'
 import {type ComponentProps, type ComponentType, useId} from 'react'
-import {Spinner, Text, Box, Flex, Icon} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton, type MenuButtonProps} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
+import {
+  BoundaryElementProvider,
+  Box,
+  Button as UIButton,
+  Flex,
+  Icon,
+  Spinner,
+  Text,
+} from '../../../../ui-kit'
 import {menuButton} from './ConditionMenuButton.css.ts'
 /**
  * One entry in a condition dropdown: a configured condition key, or one of its values.
@@ -142,10 +145,7 @@ export function ConditionMenuButton(props: ConditionMenuButtonProps): React.JSX.
                 <Icon
                   icon={SelectedIcon}
                   size={1}
-                  style={{
-                    'margin': '-0.375rem',
-                    '--sui-icon-color': 'var(--card-icon-color)',
-                  }}
+                  style={{margin: '-0.375rem', color: 'var(--card-icon-color)'}}
                 />
               ) : null}
               <Box flexGrow={1}>
@@ -157,7 +157,6 @@ export function ConditionMenuButton(props: ConditionMenuButtonProps): React.JSX.
                   as="div"
                   trim={true}
                   tone={invalid ? 'critical' : undefined}
-                  style={disabled || loading ? {color: 'var(--sui-inert-foreground)'} : {}}
                 >
                   {selected ? selected.title : placeholder}
                 </Text>
@@ -168,10 +167,7 @@ export function ConditionMenuButton(props: ConditionMenuButtonProps): React.JSX.
                 <Icon
                   icon={ChevronDownIcon}
                   size={1}
-                  style={{
-                    'margin': '-0.375rem',
-                    '--sui-icon-color': 'var(--card-icon-color)',
-                  }}
+                  style={{margin: '-0.375rem', color: 'var(--card-icon-color)'}}
                 />
               )}
             </Flex>

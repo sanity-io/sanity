@@ -60,7 +60,7 @@ export const audienceTrailingSlot = css({
   flexShrink: 0,
   width: '21px',
   height: '21px',
-  marginInlineEnd: 'var(--sui-space-1)',
+  marginInlineEnd: '{spacing.1}',
 })
 
 /** Positions a variant's detail link over its menu item. */

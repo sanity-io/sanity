@@ -170,17 +170,6 @@ describe('ReleaseMetadataForm', () => {
     const reviewerFieldset = reviewer.closest('fieldset')
     expect(reviewerFieldset).toBeInstanceOf(HTMLFieldSetElement)
     expect(align).toContainElement(reviewerFieldset)
-
-    const cssText = [...document.styleSheets]
-      .flatMap((sheet) => [...sheet.cssRules])
-      .map((rule) => rule.cssText)
-      .join('\n')
-      .replaceAll(/\s+/g, '')
-    expect(cssText).not.toContain(
-      'margin-inline:calc((var(--formGutterSize)+var(--formGutterGap))*-1)',
-    )
-    expect(cssText).toContain('margin-block-start:calc(var(--sui-space-2)*-1)')
-    expect(cssText).toContain('gap:calc(var(--sui-space-5)-var(--sui-space-2))')
   })
 
   it('defaults a missing key once on create, then leaves a cleared value omitted', async () => {

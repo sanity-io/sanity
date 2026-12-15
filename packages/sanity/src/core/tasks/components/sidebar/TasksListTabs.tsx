@@ -1,8 +1,7 @@
-import {TabList} from '@sanity/ui'
 import {useCallback, useMemo, type CSSProperties} from 'react'
-import {Text} from 'ui5'
 
 import {Tab} from '../../../../ui-components/tab/Tab'
+import {TabList} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type SidebarTabsIds} from '../../context/navigation/types'
 import {tasksLocaleNamespace} from '../../i18n'
@@ -62,12 +61,9 @@ export function TasksListTabs({activeTabId, onChange}: TasksListTabsProps) {
           aria-controls={`${tab.id}-panel`}
           id={`${tab.id}-tab`}
           onClick={() => handleTabChange(tab)}
+          label={tab.label}
           selected={tab.id === activeTabId}
-        >
-          <Text size={1} weight="medium" as="div" trim={true}>
-            {tab.label}
-          </Text>
-        </Tab>
+        />
       ))}
     </TabList>
   )

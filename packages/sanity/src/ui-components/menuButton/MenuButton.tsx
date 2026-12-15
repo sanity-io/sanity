@@ -1,14 +1,10 @@
-/* oxlint-disable no-restricted-imports */
-import {
-  MenuButton as UIMenuButton,
-  type MenuButtonProps as UIMenuButtonProps,
-} from '@sanity/ui/menu'
-import {type PopoverProps} from '@sanity/ui/popover'
 import {type RefAttributes} from 'react'
+
+import {MenuButton as UIMenuButton, type MenuButtonProps as UIMenuButtonProps} from '../../ui-kit'
 
 /** @internal */
 export type MenuButtonProps = Omit<UIMenuButtonProps, 'popover'> & {
-  popover?: Omit<PopoverProps, 'animate' | 'content' | 'open'>
+  popover?: Omit<NonNullable<UIMenuButtonProps['popover']>, 'animate'>
 }
 
 /**
@@ -17,15 +13,6 @@ export type MenuButtonProps = Omit<UIMenuButtonProps, 'popover'> & {
  * @internal
  */
 export function MenuButton(props: MenuButtonProps & RefAttributes<HTMLButtonElement>) {
-  const {ref, ...rest} = props
-  return (
-    <UIMenuButton
-      {...rest}
-      ref={ref}
-      popover={{
-        ...props.popover,
-        animate: true,
-      }}
-    />
-  )
+  const {ref, popover, ...rest} = props
+  return <UIMenuButton {...rest} ref={ref} popover={{...popover, animate: true}} />
 }

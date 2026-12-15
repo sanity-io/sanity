@@ -1,8 +1,8 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {type KeyboardEvent, type MouseEventHandler, type ReactNode, type Ref, useId} from 'react'
-import {Text} from 'ui5'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
+import {Text} from '../../../ui-kit'
 import {getDocumentVersionStatusTimestampKey} from '../../components/documentStatus/getDocumentVersionStatusTimestampKey'
 import {useCompactTimeAgo} from '../../hooks/useRelativeTime'
 import {useSchema} from '../../hooks/useSchema'

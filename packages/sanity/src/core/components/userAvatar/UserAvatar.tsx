@@ -1,4 +1,10 @@
 import {type User} from '@sanity/types'
+import {clsx} from 'clsx'
+import {type ComponentProps, type RefAttributes, Suspense, use, useMemo} from 'react'
+import {type ObservablePromise, useObservablePromise} from 'react-rx'
+import {catchError, type Observable, of} from 'rxjs'
+
+import {LazyTooltip} from '../../../ui-components/tooltip/LazyTooltip'
 import {
   Avatar,
   type AvatarPosition,
@@ -6,20 +12,14 @@ import {
   type AvatarSize,
   type AvatarStatus,
   Skeleton,
-} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
-import {type RefAttributes, Suspense, use, useMemo} from 'react'
-import {type ObservablePromise, useObservablePromise} from 'react-rx'
-import {catchError, type Observable, of} from 'rxjs'
-import {css, styled} from 'styled-components'
-
-import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
+} from '../../../ui-kit'
 import {useUserStore} from '../../store/datastores'
 import {useCurrentUser} from '../../store/user/hooks'
 import {getUserFromCurrentUser, type UserStore} from '../../store/user/userStore'
 import {useUserColor} from '../../user-color/hooks'
 import {createObservableCache} from '../../util/createObservableCache'
 import {isRecord} from '../../util/isRecord'
+import {avatarSkeleton, avatarSkeletonSize} from './UserAvatar.css'
 
 interface AvatarSkeletonProps {
   $size?: AvatarSize
@@ -29,15 +29,18 @@ interface AvatarSkeletonProps {
  * A loading skeleton element representing a user avatar
  * @beta
  */
-export const AvatarSkeleton = styled(Skeleton)<AvatarSkeletonProps>((props) => {
-  const theme = getTheme_v2(props.theme)
-  const size = props.$size ?? 1
-  return css`
-    border-radius: 50%;
-    width: ${theme.avatar.sizes[size].size}px;
-    height: ${theme.avatar.sizes[size].size}px;
-  `
-})
+export function AvatarSkeleton(
+  props: Omit<ComponentProps<typeof Skeleton>, 'radius'> & AvatarSkeletonProps,
+) {
+  const {$size = 1, className, ...rest} = props
+  return (
+    <Skeleton
+      data-avatar-size={$size}
+      {...rest}
+      className={clsx(avatarSkeleton, avatarSkeletonSize[$size], className)}
+    />
+  )
+}
 
 /**
  * @hidden
@@ -105,11 +108,11 @@ function TooltipUserAvatar(props: Omit<UserAvatarProps, 'user'> & {user: User}) 
 
   // `Avatar` also renders its `title` as a native browser tooltip, so the wrapper carries the name
   return (
-    <Tooltip content={displayName} placement="top" portal>
+    <LazyTooltip content={displayName} placement="top" portal>
       <div role="img" aria-label={displayName} style={{display: 'inline-block'}}>
         <StaticUserAvatar {...props} hideTitle />
       </div>
-    </Tooltip>
+    </LazyTooltip>
   )
 }
 

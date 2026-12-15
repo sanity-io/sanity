@@ -1,9 +1,9 @@
 import startCase from 'lodash-es/startCase.js'
 import {useMemo, useState} from 'react'
-import {Flex} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {type MenuButtonProps} from '../../../../../ui-components/menuButton/MenuButton'
+import {Flex} from '../../../../../ui-kit'
 import {CollapseTabList} from '../../../../components/collapseTabList/CollapseTabList'
 import {useRovingFocus} from '../../../../components/rovingFocus/useRovingFocus'
 import {type Tool} from '../../../../config/types'

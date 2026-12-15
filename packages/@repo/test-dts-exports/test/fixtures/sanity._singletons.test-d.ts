@@ -12,6 +12,7 @@ import type {
   AssetLimitUpsellContext,
   AssetLimitUpsellContextValue,
   BaseVariantComparisonContext,
+  BoundaryElementContextValue,
   CalendarContext,
   ChangeIndicatorTrackerContextGetSnapshot,
   ChangeIndicatorTrackerContextStore,
@@ -37,6 +38,7 @@ import type {
   ConfigErrorValue,
   CopyPasteContext,
   CreateVariantInfoTooltipContext,
+  DialogContextValue,
   DialogStackContext,
   DialogStackContextValue,
   DialogStackEntry,
@@ -76,6 +78,16 @@ import type {
   HoveredFieldContext,
   HoveredFieldContextValue,
   IsLastPaneContext,
+  KitBoundaryElementContext,
+  KitDialogContext,
+  KitLayerContext,
+  KitMenuContext,
+  KitPortalContext,
+  KitTabListContext,
+  KitThemeContext,
+  KitToastContext,
+  KitTooltipDelayGroupContext,
+  LayerContextValue,
   LiveUserApplicationContext,
   LiveUserApplicationContextValue,
   LocaleContext,
@@ -84,6 +96,7 @@ import type {
   LoggedOutReasonContext,
   MediaLibraryIdsContext,
   MentionUserContext,
+  MenuContextValue,
   MountedToolsContext,
   NavbarContext,
   PackageVersionInfoContext,
@@ -100,6 +113,7 @@ import type {
   PortableTextMemberSchemaTypesContext,
   PortalBoundaryContext,
   PortalBoundaryContextValue,
+  PortalContextValue,
   PresenceContext,
   PresenceTrackerContextGetSnapshot,
   PresenceTrackerContextStore,
@@ -190,6 +204,9 @@ describe('sanity/_singletons', () => {
   test('BaseVariantComparisonContext', () => {
     expectTypeOf<typeof BaseVariantComparisonContext>().not.toBeNever()
   })
+  test('BoundaryElementContextValue', () => {
+    expectTypeOf<BoundaryElementContextValue>().toBeObject()
+  })
   test('CalendarContext', () => {
     expectTypeOf<typeof CalendarContext>().not.toBeNever()
   })
@@ -264,6 +281,9 @@ describe('sanity/_singletons', () => {
   })
   test('CreateVariantInfoTooltipContext', () => {
     expectTypeOf<typeof CreateVariantInfoTooltipContext>().not.toBeNever()
+  })
+  test('DialogContextValue', () => {
+    expectTypeOf<DialogContextValue>().toBeObject()
   })
   test('DialogStackContext', () => {
     expectTypeOf<typeof DialogStackContext>().not.toBeNever()
@@ -382,6 +402,36 @@ describe('sanity/_singletons', () => {
   test('IsLastPaneContext', () => {
     expectTypeOf<typeof IsLastPaneContext>().not.toBeNever()
   })
+  test('KitBoundaryElementContext', () => {
+    expectTypeOf<typeof KitBoundaryElementContext>().not.toBeNever()
+  })
+  test('KitDialogContext', () => {
+    expectTypeOf<typeof KitDialogContext>().not.toBeNever()
+  })
+  test('KitLayerContext', () => {
+    expectTypeOf<typeof KitLayerContext>().not.toBeNever()
+  })
+  test('KitMenuContext', () => {
+    expectTypeOf<typeof KitMenuContext>().not.toBeNever()
+  })
+  test('KitPortalContext', () => {
+    expectTypeOf<typeof KitPortalContext>().not.toBeNever()
+  })
+  test('KitTabListContext', () => {
+    expectTypeOf<typeof KitTabListContext>().not.toBeNever()
+  })
+  test('KitThemeContext', () => {
+    expectTypeOf<typeof KitThemeContext>().not.toBeNever()
+  })
+  test('KitToastContext', () => {
+    expectTypeOf<typeof KitToastContext>().not.toBeNever()
+  })
+  test('KitTooltipDelayGroupContext', () => {
+    expectTypeOf<typeof KitTooltipDelayGroupContext>().not.toBeNever()
+  })
+  test('LayerContextValue', () => {
+    expectTypeOf<LayerContextValue>().toBeObject()
+  })
   test('LiveUserApplicationContext', () => {
     expectTypeOf<typeof LiveUserApplicationContext>().not.toBeNever()
   })
@@ -405,6 +455,9 @@ describe('sanity/_singletons', () => {
   })
   test('MentionUserContext', () => {
     expectTypeOf<typeof MentionUserContext>().not.toBeNever()
+  })
+  test('MenuContextValue', () => {
+    expectTypeOf<MenuContextValue>().toBeObject()
   })
   test('MountedToolsContext', () => {
     expectTypeOf<typeof MountedToolsContext>().not.toBeNever()
@@ -453,6 +506,9 @@ describe('sanity/_singletons', () => {
   })
   test('PortalBoundaryContextValue', () => {
     expectTypeOf<PortalBoundaryContextValue>().toBeObject()
+  })
+  test('PortalContextValue', () => {
+    expectTypeOf<PortalContextValue>().toBeObject()
   })
   test('PresenceContext', () => {
     expectTypeOf<typeof PresenceContext>().not.toBeNever()

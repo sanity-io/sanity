@@ -1,7 +1,7 @@
-import {Card, Stack, Text} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import noop from 'lodash-es/noop.js'
 
+import {Card, Stack, Text} from '../../../../ui-kit'
 import {FallbackErrorScreen} from '../FallbackErrorScreen'
 import {ImportErrorScreen} from '../ImportErrorScreen'
 
@@ -45,7 +45,7 @@ export const States: Story = {
     <Card padding={4}>
       <Stack gap={5}>
         <Stack gap={2}>
-          <Text muted size={1} weight="medium">
+          <Text as="div" trim muted size={1} weight="medium">
             fallback (uncaught error, event ID)
           </Text>
           <div style={FRAME_STYLE}>
@@ -53,7 +53,7 @@ export const States: Story = {
           </div>
         </Stack>
         <Stack gap={2}>
-          <Text muted size={1} weight="medium">
+          <Text as="div" trim muted size={1} weight="medium">
             import error (manual reload)
           </Text>
           <div style={FRAME_STYLE}>

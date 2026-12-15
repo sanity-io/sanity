@@ -1,9 +1,8 @@
 import {type StackablePerspective} from '@sanity/client'
-import {Card} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type MouseEvent, useCallback, useDeferredValue} from 'react'
-import {Flex} from 'ui5'
 
+import {Card, Flex} from '../../../../../../../ui-kit'
 import {CommandList} from '../../../../../../components/commandList/CommandList'
 import {type CommandListRenderItemCallback} from '../../../../../../components/commandList/types'
 import {useTranslation} from '../../../../../../i18n/hooks/useTranslation'

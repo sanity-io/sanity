@@ -1,7 +1,7 @@
-import {Card, Stack} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Card, Stack} from '../../../../../ui-kit'
 import {type VariantConditionMap, type VariantConditions} from '../../../../config/types'
 import {variantsUsEnglishLocaleBundle} from '../../../i18n'
 import {type EditableSystemVariant} from '../../../types'

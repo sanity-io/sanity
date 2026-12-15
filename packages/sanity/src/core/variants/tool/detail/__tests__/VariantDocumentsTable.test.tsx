@@ -55,7 +55,7 @@ vi.mock('../../../../releases/store/useActiveReleases', () => ({
 }))
 
 // Pin a wide viewport so responsive rendering is deterministic across tests.
-vi.mock('@sanity/ui', async (importOriginal) => ({
+vi.mock('../../../../../ui-kit/hooks/useMediaIndex', async (importOriginal) => ({
   ...(await importOriginal()),
   useMediaIndex: vi.fn(() => 4),
 }))

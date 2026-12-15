@@ -1,57 +1,17 @@
-import {Card, type Theme} from '@sanity/ui'
 import {isAfter} from 'date-fns/isAfter'
 import {isBefore} from 'date-fns/isBefore'
 import {isSameDay} from 'date-fns/isSameDay'
 import {isSameMonth} from 'date-fns/isSameMonth'
 import {useCallback} from 'react'
-import {css, styled} from 'styled-components'
-import {Text} from 'ui5'
 
+import {Card, Text} from '../../../../../../../../../../../../ui-kit'
+import {circleSvg, customCard} from './CalendarDay.css'
 import {useCalendar} from './contexts/useDatePicker'
 
 interface CalendarDayProps {
   date: Date
   onSelect: (date: Date) => void
 }
-
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const CircleSvg = styled.svg(({theme}: {theme: Theme}) => {
-  return css`
-    bottom: 0;
-    left: 0;
-    position: absolute;
-    right: 0;
-    top: 0;
-
-    circle {
-      stroke: ${theme.sanity.color.card.enabled.border /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-      stroke-width: 3;
-      fill: none;
-    }
-  `
-})
-
-const CustomCard = styled(Card)`
-  position: relative;
-
-  &[data-focused='true'] {
-    z-index: 1;
-  }
-
-  &[data-start-date='true'] {
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
-  }
-
-  &[data-end-date='true'] {
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-  }
-
-  &[data-within-range='true'] {
-    border-radius: 0;
-  }
-`
 
 export function CalendarDay({date, onSelect}: CalendarDayProps) {
   const handleClick = useCallback(() => {
@@ -78,8 +38,9 @@ export function CalendarDay({date, onSelect}: CalendarDayProps) {
     isBefore(date, selectedEndDate)
 
   return (
-    <CustomCard
+    <Card
       __unstable_focusRing
+      as="button"
       aria-label={date.toDateString()}
       aria-pressed={isSelected}
       data-end-date={isEndDate ? true : undefined}
@@ -88,7 +49,7 @@ export function CalendarDay({date, onSelect}: CalendarDayProps) {
       aria-selected={isSelected}
       data-start-date={isStartDate ? true : undefined}
       data-within-range={isWithinRange ? true : undefined}
-      forwardedAs="button"
+      className={customCard}
       onClick={handleClick}
       paddingX={3}
       paddingY={2}
@@ -99,7 +60,8 @@ export function CalendarDay({date, onSelect}: CalendarDayProps) {
       tone={isWithinRange ? 'primary' : 'default'}
     >
       {isToday && (
-        <CircleSvg
+        <svg
+          className={circleSvg}
           height="100%"
           preserveAspectRatio="xMidYMid meet"
           vectorEffect="non-scaling-stroke"
@@ -107,7 +69,7 @@ export function CalendarDay({date, onSelect}: CalendarDayProps) {
           width="100%"
         >
           <circle cx="50" cy="50" r="40%" />
-        </CircleSvg>
+        </svg>
       )}
       <Text
         align="center"
@@ -120,6 +82,6 @@ export function CalendarDay({date, onSelect}: CalendarDayProps) {
       >
         {date.getDate()}
       </Text>
-    </CustomCard>
+    </Card>
   )
 }

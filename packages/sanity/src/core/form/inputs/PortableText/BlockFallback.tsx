@@ -1,6 +1,4 @@
-import {Card, Skeleton, TextSkeleton} from '@sanity/ui'
-import {Box, Flex, type PaddingProps} from 'ui5'
-
+import {Box, Card, Flex, type PaddingProps, Skeleton, TextSkeleton} from '../../../../ui-kit'
 import {PREVIEW_SIZES} from '../../../components/previews/constants'
 import {TEXT_STYLE_PADDING} from './text/constants'
 

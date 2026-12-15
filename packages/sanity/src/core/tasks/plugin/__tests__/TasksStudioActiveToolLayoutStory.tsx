@@ -1,8 +1,7 @@
-import {Card} from '@sanity/ui'
 import {TasksModePromiseContext, TasksNavigationContext} from 'sanity/_singletons'
-import {Text} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {Card, Text} from '../../../../ui-kit'
 import {type Tool} from '../../../config/types'
 import {type TasksMode} from '../../context/enabled/types'
 import {type TasksNavigationContextValue} from '../../context/navigation/types'

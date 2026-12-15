@@ -1,4 +1,5 @@
 import {render, screen} from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import {BaseVariantComparisonContext} from 'sanity/_singletons'
 import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
@@ -18,8 +19,11 @@ async function renderMark(compared: string | undefined) {
   )
 }
 
-function tooltipText(): string {
-  return screen.getAllByTestId('base-variant-diff-tooltip')[0].textContent ?? ''
+// The tooltip only mounts its content while it is open
+async function tooltipText(): Promise<string> {
+  await userEvent.hover(screen.getAllByTestId('base-variant-diff-mark')[0])
+  const tooltips = await screen.findAllByTestId('base-variant-diff-tooltip')
+  return tooltips[0].textContent ?? ''
 }
 
 describe('FormBaseVariantDiffIndicator tooltip', () => {
@@ -34,25 +38,27 @@ describe('FormBaseVariantDiffIndicator tooltip', () => {
 
   it('names the Draft when the draft was compared', async () => {
     await renderMark('drafts')
-    expect(tooltipText()).toContain('Draft')
+    expect(await tooltipText()).toContain('Draft')
   })
 
   it('names the Published version when it was compared', async () => {
     await renderMark('published')
-    expect(tooltipText()).toContain('Published')
+    expect(await tooltipText()).toContain('Published')
   })
 
   it('does not read Draft for a release that is not among the active releases', async () => {
     await renderMark('rUnknown')
-    expect(tooltipText()).toContain('rUnknown')
-    expect(tooltipText()).not.toContain('Draft')
+    const text = await tooltipText()
+    expect(text).toContain('rUnknown')
+    expect(text).not.toContain('Draft')
   })
 
   it('names the Reference, not the base variant, in the comparison view', async () => {
     await renderMark('reference')
-    expect(tooltipText()).toContain('Differs from')
-    expect(tooltipText()).toContain('Reference')
-    expect(tooltipText()).not.toContain('Default')
+    const text = await tooltipText()
+    expect(text).toContain('Differs from')
+    expect(text).toContain('Reference')
+    expect(text).not.toContain('Default')
     expect(screen.getAllByTestId('base-variant-diff-mark')[0].getAttribute('aria-label')).toBe(
       'Differs from Reference',
     )

@@ -8,14 +8,13 @@ import {
   type ObjectSchemaType,
   type UploadState,
 } from '@sanity/types'
-import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {type CSSProperties, useRef} from 'react'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {Button} from '../../../../../ui-components/button/Button'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
+import {Card, Text, VStack} from '../../../../../ui-kit'
 import {useSchema} from '../../../../hooks/useSchema'
 import {PlaceholderText} from '../common/PlaceholderText'
 import {UploadPlaceholder} from '../common/UploadPlaceholder'

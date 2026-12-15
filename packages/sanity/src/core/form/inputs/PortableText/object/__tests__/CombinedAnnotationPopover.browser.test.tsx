@@ -8,16 +8,15 @@ import {
   type ObjectSchemaType,
   type PortableTextBlock,
 } from '@sanity/types'
-import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {useEffect, useMemo, useRef, useState} from 'react'
-import {Text} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {Card, Text} from '../../../../../../ui-kit'
 import {useSchema} from '../../../../../hooks/useSchema'
 import {
   SelectedAnnotationsProvider,

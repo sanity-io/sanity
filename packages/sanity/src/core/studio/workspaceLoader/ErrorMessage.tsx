@@ -1,8 +1,8 @@
-/* oxlint-disable i18next/no-literal-string */
-import {Card} from '@sanity/ui'
 import startCase from 'lodash-es/startCase.js'
 import {useEffect} from 'react'
-import {Code, Text, Flex, Box} from 'ui5'
+
+/* oxlint-disable i18next/no-literal-string */
+import {Box, Card, Code, Flex, Text} from '../../../ui-kit'
 
 /**
  * @internal

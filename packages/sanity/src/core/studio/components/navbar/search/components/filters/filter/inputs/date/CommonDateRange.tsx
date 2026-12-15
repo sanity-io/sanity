@@ -1,7 +1,7 @@
 import {addDays} from 'date-fns/addDays'
 import {useCallback, useState} from 'react'
-import {Flex, VStack} from 'ui5'
 
+import {Flex, VStack} from '../../../../../../../../../../ui-kit'
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'
 import {type OperatorDateRangeValue} from '../../../../../definitions/operators/dateOperators'

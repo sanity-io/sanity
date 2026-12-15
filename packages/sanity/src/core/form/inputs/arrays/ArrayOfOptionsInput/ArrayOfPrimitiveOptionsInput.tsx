@@ -1,10 +1,9 @@
 import {type ArraySchemaType} from '@sanity/types'
-import {Checkbox} from '@sanity/ui'
 import {resolveTypeName} from '@sanity/util/content'
 import startCase from 'lodash-es/startCase.js'
 import {useMemo} from 'react'
-import {Text, Grid, Flex, Box} from 'ui5'
 
+import {Box, Checkbox, Flex, Grid, Text} from '../../../../../ui-kit'
 import {ChangeIndicator} from '../../../../changeIndicators/ChangeIndicator'
 import {set, unset} from '../../../patch/patch'
 import {type ArrayOfPrimitivesInputProps} from '../../../types/inputProps'

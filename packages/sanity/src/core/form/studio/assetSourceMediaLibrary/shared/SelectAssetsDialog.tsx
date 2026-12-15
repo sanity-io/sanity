@@ -10,13 +10,11 @@ import {
   type SanityDocument,
   type ValidationMarker,
 } from '@sanity/types'
-import {Card, useTheme} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {validateItem} from '@sanity/validation/_internal'
 import {type ReactNode, useCallback, useMemo, useState} from 'react'
-import {Flex, Box} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {Box, Card, Flex, useKitTheme, useToast} from '../../../../../ui-kit'
 import {useClient} from '../../../../hooks/useClient'
 import {useSchema} from '../../../../hooks/useSchema'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -49,10 +47,9 @@ export interface SelectAssetsDialogProps {
 }
 
 export function SelectAssetsDialog(props: SelectAssetsDialogProps): ReactNode {
-  const theme = useTheme()
+  const {scheme} = useKitTheme()
   const {t} = useTranslation()
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {dark} = theme.sanity.color
+  const dark = scheme === 'dark'
   const mediaLibraryIds = useMediaLibraryIds()
 
   const mediaLibraryConfig = useSanityMediaLibraryConfig()

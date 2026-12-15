@@ -136,6 +136,8 @@ interface ViewTransitionCall {
 function namedElements(): string[] {
   return Array.from(document.body.querySelectorAll<HTMLElement>('*'))
     .filter((element) => {
+      // The box Base UI wraps a portalled popup in has no box of its own to picture
+      if (element.hasAttribute('data-base-ui-portal')) return false
       const name = element.style.getPropertyValue('view-transition-name')
       return name !== '' && name !== 'none'
     })

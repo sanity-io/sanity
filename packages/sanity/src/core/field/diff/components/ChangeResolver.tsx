@@ -11,8 +11,8 @@ import {
   useState,
 } from 'react'
 import {DiffContext} from 'sanity/_singletons'
-import {Text, VStack, Box} from 'ui5'
 
+import {Box, Text, VStack} from '../../../../ui-kit'
 import {useDocumentOperation} from '../../../hooks/useDocumentOperation'
 import {
   getPairTarget,

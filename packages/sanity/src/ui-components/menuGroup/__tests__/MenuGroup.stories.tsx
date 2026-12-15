@@ -6,19 +6,25 @@ import {DocumentIcon} from '@sanity/icons/Document'
 import {EditIcon} from '@sanity/icons/Edit'
 import {PublishIcon} from '@sanity/icons/Publish'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {type ButtonTone, Card} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {expect, userEvent, waitFor, within} from 'storybook/test'
-import {Text, Flex} from 'ui5'
 
+import {
+  type MenuTone,
+  Card,
+  KitProvider,
+  LayerProvider,
+  Flex,
+  MenuDivider,
+  Text,
+} from '../../../ui-kit'
 import {Button} from '../../button/Button'
 import {Menu} from '../../menu/Menu'
 import {MenuButton} from '../../menuButton/MenuButton'
 import {MenuItem} from '../../menuItem/MenuItem'
 import {MenuGroup, type MenuGroupProps} from '../MenuGroup'
 
-const TONES: ButtonTone[] = ['default', 'primary', 'positive', 'caution', 'critical']
+const TONES: MenuTone[] = ['default', 'primary', 'positive', 'caution', 'critical']
 
 // @sanity/ui MenuGroup ships no default flyout placement, so an unconfigured
 // submenu inherits Popover's `placement="bottom"` and opens directly below its
@@ -47,6 +53,15 @@ const SUBMENU_POPOVER: MenuGroupProps['popover'] = {
 const meta = {
   title: 'UI Components/Menu Group',
   component: MenuGroup,
+  decorators: [
+    (Story) => (
+      <KitProvider>
+        <LayerProvider>
+          <Story />
+        </LayerProvider>
+      </KitProvider>
+    ),
+  ],
 } satisfies Meta<typeof MenuGroup>
 
 export default meta

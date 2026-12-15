@@ -1,9 +1,9 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {type SchemaType} from '@sanity/types'
 import {memo, useCallback} from 'react'
-import {Box, type MarginProps, type PaddingProps} from 'ui5'
 
 import {Button} from '../../../../../../../../../ui-components/button/Button'
+import {Box, type MarginProps, type PaddingProps} from '../../../../../../../../../ui-kit'
 import {useSearchState} from '../../../../contexts/search/useSearchState'
 
 interface DocumentTypeFilterItemProps extends MarginProps, PaddingProps {

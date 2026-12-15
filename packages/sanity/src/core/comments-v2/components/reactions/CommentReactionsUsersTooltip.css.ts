@@ -9,8 +9,7 @@ export const textGroup = css({
 })
 
 export const inlineText = css({
-  /** `!important` is carried over from the original rule. */
-  display: 'inline-block !important',
+  display: 'inline-block',
   whiteSpace: 'break-spaces',
 })
 

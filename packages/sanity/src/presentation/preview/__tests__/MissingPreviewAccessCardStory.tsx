@@ -1,10 +1,9 @@
 import {type Role} from '@sanity/types'
-import {Card, Stack} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
-import {Text} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
 import {LocaleProvider} from '../../../core/i18n/components/LocaleProvider'
+import {Card, Stack, Text} from '../../../ui-kit'
 import {presentationUsEnglishLocaleBundle} from '../../i18n'
 import {MissingPreviewAccessCard} from '../MissingPreviewAccessCard'
 

@@ -1,5 +1,4 @@
-import {Inline} from '@sanity/ui'
-
+import {Inline} from '../../../../../ui-kit'
 import {AccessPolicyBadge} from '../common/AccessPolicyBadge'
 import {type AssetAccessPolicy} from '../types'
 import {wrapper} from './ImageAccessPolicy.css'

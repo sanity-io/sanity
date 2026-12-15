@@ -5,8 +5,8 @@ import {
   format,
   parse,
 } from '@sanity/util/legacyDateFormat'
-import {Box} from 'ui5'
 
+import {Box} from '../../../../../ui-kit'
 import {type FieldPreviewComponent} from '../../../preview/types'
 import {datetimeWrapper} from './DatetimePreview.css'
 

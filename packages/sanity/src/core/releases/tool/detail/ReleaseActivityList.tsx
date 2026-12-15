@@ -1,8 +1,8 @@
 import {useVirtualizer} from '@tanstack/react-virtual'
 import {AnimatePresence} from 'motion/react'
 import {useEffect, useMemo, useRef} from 'react'
-import {Box} from 'ui5'
 
+import {Box} from '../../../../ui-kit'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {
   isAddDocumentToReleaseEvent,

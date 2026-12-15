@@ -35,22 +35,10 @@ import {
   type SortableItemHandleContextValue,
   SortableItemIdContext,
 } from 'sanity/_singletons'
-import {css, styled} from 'styled-components'
-import {Grid, Box, type BoxProps} from 'ui5'
 
+import {Box, type BoxProps, Grid} from '../../../../../ui-kit'
 import {restrictToParentElementWithMargins} from './dndkit-modifier/restrictToParentElementWithMargins'
-
-export const MOVING_ITEM_CLASS_NAME = 'moving'
-
-const ListItem = styled(Box)<ComponentProps<typeof Box> & {$moving?: boolean}>`
-  ${(props) =>
-    props.$moving &&
-    css`
-      z-index: 10000;
-      /* prevents hover-effects etc on the dragged element  */
-      pointer-events: none;
-    `}
-`
+import {movingItem} from './list.css'
 
 const AUTO_SCROLL_OPTIONS: AutoScrollOptions = {
   threshold: {
@@ -162,17 +150,17 @@ function SortableListItem(props: ItemProps & RefAttributes<HTMLDivElement>) {
   )
 
   return (
-    <ListItem
+    <Box
       ref={setRef}
       style={style}
-      $moving={isActive}
-      className={isActive ? MOVING_ITEM_CLASS_NAME : ''}
+      className={isActive ? movingItem : undefined}
+      data-array-item-moving={isActive ? '' : undefined}
       data-index={props['data-index']}
     >
       <SortableItemHandleContext.Provider value={handle}>
         {children}
       </SortableItemHandleContext.Provider>
-    </ListItem>
+    </Box>
   )
 }
 
@@ -247,7 +235,7 @@ export function Item(props: ItemProps & BoxProps & RefAttributes<HTMLDivElement>
         {sortable ? (
           <SortableListItem ref={setRootRef} disableTransition={disableTransition} {...rest} />
         ) : (
-          <ListItem ref={setRootRef} {...rest} />
+          <Box ref={setRootRef} {...rest} />
         )}
       </ArrayItemRootElementContext.Provider>
     </SortableItemIdContext.Provider>

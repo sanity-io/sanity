@@ -1,6 +1,5 @@
-import {Card} from '@sanity/ui'
-
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {Card} from '../../../../ui-kit'
 import {mediaLibraryUsEnglishLocaleBundle} from '../../i18n'
 import {InvalidVideoWarning} from '../InvalidVideoWarning'
 

@@ -1,4 +1,5 @@
 import {defineConfig, type Config} from '@pandacss/dev'
+import {sanityThemePreset} from '@repo/eval-sanity-theme/panda/preset.ts'
 
 // The static styles of the studio: `css()` calls in the `.css.ts` modules next to the
 // components, extracted at build time (`panda` in tsdown.config.ts) and shipped as
@@ -19,7 +20,9 @@ export default defineConfig({
   hash: true,
   prefix: 'sanity',
   preflight: false,
-  presets: [],
+  // The shared Sanity theme of the Studio UI stack eval: tokens, semantic tokens with light and
+  // dark values, and the `_light` / `_dark` conditions keyed on `[data-scheme]`
+  presets: [sanityThemePreset],
   // `styled` in this package is styled-components, not Panda's JSX factory.
   jsxStyleProps: 'none',
   shorthands: false,

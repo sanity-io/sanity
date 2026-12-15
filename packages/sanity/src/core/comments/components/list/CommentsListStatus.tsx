@@ -1,5 +1,4 @@
-import {Text, Container, Flex, VStack} from 'ui5'
-
+import {Container, Flex, Text, VStack} from '../../../../ui-kit'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type TFunction} from '../../../i18n/types'

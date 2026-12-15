@@ -21,17 +21,19 @@ import {DndProvider, useDropPosition} from '@portabletext/plugin-dnd'
 import {ListIndexProvider, useListIndex} from '@portabletext/plugin-list-index'
 import {getSanitySubSchema} from '@portabletext/sanity-bridge'
 import {type Path, type PortableTextBlock, type PortableTextTextBlock} from '@sanity/types'
+import {toString as pathToString} from '@sanity/util/paths'
+import {clsx} from 'clsx'
+import {type ReactNode, Suspense, useCallback, useMemo, useRef, useState} from 'react'
+
 import {
   BoundaryElementProvider,
+  Box,
+  Layer,
   Portal,
   PortalProvider,
   useBoundaryElement,
   usePortal,
-} from '@sanity/ui'
-import {toString as pathToString} from '@sanity/util/paths'
-import {type ReactNode, Suspense, useCallback, useMemo, useRef, useState} from 'react'
-import {Box} from 'ui5'
-
+} from '../../../../ui-kit'
 import {ChangeIndicator} from '../../../changeIndicators/ChangeIndicator'
 import {PortalBoundaryProvider} from '../../../components/portalBoundary/PortalBoundaryProvider'
 import {usePortalBoundary} from '../../../components/portalBoundary/usePortalBoundary'
@@ -45,9 +47,10 @@ import {
   type PortableTextInputProps,
 } from '../../types/inputProps'
 import {pathToAnchorIdent} from '../../utils/pathToAnchorIdent'
+import {stringDiffContainer} from '../common/diff/string/stringDiffContainer.css'
 import {UploadTargetCard} from '../files/common/uploadTarget/UploadTargetCard'
 import {BlockObjectFallback, TextBlockFallback} from './BlockFallback'
-import {ExpandedLayer, Root, StringDiffContainer} from './Compositor.styles'
+import {expandedLayer, root, stringDiffContainerRoot} from './Compositor.css'
 import {useSetPortableTextMemberItemElementRef} from './contexts/PortableTextMemberItemElementRefsProvider'
 import {usePortableTextMemberSchemaTypes} from './contexts/PortableTextMemberSchemaTypes'
 import {SelectedAnnotationsProvider} from './contexts/SelectedAnnotationsContext'
@@ -650,7 +653,7 @@ export function Compositor(props: Omit<InputProps, 'schemaType' | 'arrayFunction
         tabIndex={-1}
         types={schemaTypes.portableText.of}
       >
-        <StringDiffContainer>
+        <div className={clsx(stringDiffContainer, stringDiffContainerRoot)}>
           <Editor
             ariaDescribedBy={ariaDescribedBy}
             elementRef={elementRef}
@@ -671,7 +674,7 @@ export function Compositor(props: Omit<InputProps, 'schemaType' | 'arrayFunction
             scrollElement={scrollElement}
             setScrollElement={setScrollElement}
           />
-        </StringDiffContainer>
+        </div>
       </UploadTargetCard>
     ),
 
@@ -740,13 +743,18 @@ export function Compositor(props: Omit<InputProps, 'schemaType' | 'arrayFunction
                     isChanged={changed}
                     path={path}
                   >
-                    <Root
+                    <div
+                      className={root}
                       data-focused={editorFocused ? '' : undefined}
                       data-read-only={readOnly ? '' : undefined}
                     >
                       <Box data-wrapper="" ref={setWrapperRef}>
                         <Portal __unstable_name={isFullscreen ? 'expanded' : 'collapsed'}>
-                          {isFullscreen ? <ExpandedLayer>{editorNode}</ExpandedLayer> : editorNode}
+                          {isFullscreen ? (
+                            <Layer className={expandedLayer}>{editorNode}</Layer>
+                          ) : (
+                            editorNode
+                          )}
                           <AnnotationObjectEditModal
                             annotationOpeningRef={annotationOpeningRef}
                             focused={focused}
@@ -760,7 +768,7 @@ export function Compositor(props: Omit<InputProps, 'schemaType' | 'arrayFunction
                         </Portal>
                       </Box>
                       <div data-border="" />
-                    </Root>
+                    </div>
                   </ChangeIndicator>
                 </ActivateOnFocus>
               </BoundaryElementProvider>
@@ -772,16 +780,20 @@ export function Compositor(props: Omit<InputProps, 'schemaType' | 'arrayFunction
   )
 }
 
-function DropIndicator() {
+/** @internal */
+export function DropIndicator() {
   return (
     <div
       className="pt-drop-indicator"
       contentEditable={false}
       style={{
         position: 'absolute',
-        width: '100%',
-        height: 1,
-        borderBottom: '1px solid currentColor',
+        // The geometry lives here, not in Editor.css.ts: a class rule cannot beat inline styles
+        // without `!important`, which Panda does not emit. A nested block or a container sets
+        // `--pt-drop-indicator-width` instead.
+        width: 'var(--pt-drop-indicator-width, calc(100% - 2 * var(--pt-gutter) + 2px))',
+        height: 0,
+        border: '1px solid var(--card-focus-ring-color)',
         zIndex: 5,
       }}
     >

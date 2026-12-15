@@ -1,10 +1,8 @@
 import {type SchemaType} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {Suspense, use, useCallback, useMemo} from 'react'
 import {type ObservablePromise, useObservablePromise} from 'react-rx'
 import {useClient} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box} from 'ui5'
 
 import {CommandList} from '../../../../core/components/commandList/CommandList'
 import {type CommandListRenderItemCallback} from '../../../../core/components/commandList/types'
@@ -12,6 +10,7 @@ import {LoadingBlock} from '../../../../core/components/loadingBlock/LoadingBloc
 import {useSchema} from '../../../../core/hooks/useSchema'
 import {useDocumentPreviewStore} from '../../../../core/store/datastores'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../../core/studioClient'
+import {Box, Card, Flex, Text} from '../../../../ui-kit'
 import {structureLocaleNamespace} from '../../../i18n'
 import {INCOMING_REFERENCES_ITEM_HEIGHT, IncomingReferencesListContainer} from '../shared'
 import {type CrossDatasetIncomingReference} from '../types'

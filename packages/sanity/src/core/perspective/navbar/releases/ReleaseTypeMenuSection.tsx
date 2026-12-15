@@ -1,8 +1,7 @@
 import {type ReleaseDocument, type ReleaseType} from '@sanity/client'
-import {Card} from '@sanity/ui'
 import {useCallback} from 'react'
-import {Flex, VStack, Eyebrow} from 'ui5'
 
+import {Card, Eyebrow, Flex, VStack} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {getReleaseIdFromReleaseDocumentId} from '../../../releases/util/getReleaseIdFromReleaseDocumentId'
 import {type ReleaseId, type ReleasesNavMenuItemPropsGetter} from '../../types'

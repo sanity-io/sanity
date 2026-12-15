@@ -5,9 +5,9 @@ import {
   type PortableTextSpan,
   type PortableTextTextBlock,
 } from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 
+import {Card} from '../../../../../ui-kit'
 import {UpsellDescriptionSerializer} from '../UpsellDescriptionSerializer'
 
 function span(key: string, text: string, marks: string[] = []): PortableTextSpan {

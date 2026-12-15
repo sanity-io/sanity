@@ -4,11 +4,10 @@ import {
   type ReferenceValue,
   type SchemaType,
 } from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
-import {Box, VStack} from 'ui5'
 
 import {Button} from '../../../../../../../../../../ui-components/button/Button'
+import {Box, Card, VStack} from '../../../../../../../../../../ui-kit'
 import {useSchema} from '../../../../../../../../../hooks/useSchema'
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'

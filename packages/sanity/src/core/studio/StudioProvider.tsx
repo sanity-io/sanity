@@ -1,7 +1,8 @@
 import {DeferredTelemetryProvider} from '@sanity/telemetry/react'
-import {ToastProvider} from '@sanity/ui/toast'
+import {ToastProvider as LegacyToastProvider} from '@sanity/ui/toast'
 import {lazy, type ReactNode, Suspense, useEffect, useMemo} from 'react'
 
+import {ToastProvider} from '../../ui-kit'
 import {LoadingBlock} from '../components/loadingBlock/LoadingBlock'
 import {preloadWorkspaceResolver} from '../config/prepareConfig'
 import {errorReporter} from '../error/errorReporter'
@@ -84,44 +85,46 @@ export function StudioProvider({
     <DeferredTelemetryProvider>
       <ListenerStallTelemetry />
       <ColorSchemeProvider onSchemeChange={onSchemeChange} scheme={scheme}>
-        <ToastProvider paddingY={7} zOffset={Z_OFFSET.toast}>
-          <FallbackLocaleProvider>
-            <StudioErrorBoundary>
-              <StudioRootErrorHandler>
-                <WorkspacesProvider
-                  config={config}
-                  basePath={basePath}
-                  LoadingComponent={LoadingBlock}
-                  primaryProjectId={primaryProjectId}
-                >
-                  <VisibleWorkspacesProvider>
-                    <ActiveWorkspaceMatcher
-                      unstable_history={history}
-                      NotFoundComponent={NotFoundScreen}
-                      LoadingComponent={LoadingBlock}
-                    >
-                      <ActiveWorkspaceLocaleProvider>
-                        <StudioThemeProvider>
-                          <UserColorManagerProvider>
-                            <ConfigErrorGate>
-                              <AuthBoundary
-                                LoadingComponent={LoadingBlock}
-                                AuthenticateComponent={AuthenticateScreen}
-                                NotAuthenticatedComponent={NotAuthenticatedScreen}
-                              >
-                                {_children}
-                              </AuthBoundary>
-                            </ConfigErrorGate>
-                          </UserColorManagerProvider>
-                        </StudioThemeProvider>
-                      </ActiveWorkspaceLocaleProvider>
-                    </ActiveWorkspaceMatcher>
-                  </VisibleWorkspacesProvider>
-                </WorkspacesProvider>
-              </StudioRootErrorHandler>
-            </StudioErrorBoundary>
-          </FallbackLocaleProvider>
-        </ToastProvider>
+        <LegacyToastProvider paddingY={7} zOffset={Z_OFFSET.toast}>
+          <ToastProvider paddingY={7} zOffset={Z_OFFSET.toast}>
+            <FallbackLocaleProvider>
+              <StudioErrorBoundary>
+                <StudioRootErrorHandler>
+                  <WorkspacesProvider
+                    config={config}
+                    basePath={basePath}
+                    LoadingComponent={LoadingBlock}
+                    primaryProjectId={primaryProjectId}
+                  >
+                    <VisibleWorkspacesProvider>
+                      <ActiveWorkspaceMatcher
+                        unstable_history={history}
+                        NotFoundComponent={NotFoundScreen}
+                        LoadingComponent={LoadingBlock}
+                      >
+                        <ActiveWorkspaceLocaleProvider>
+                          <StudioThemeProvider>
+                            <UserColorManagerProvider>
+                              <ConfigErrorGate>
+                                <AuthBoundary
+                                  LoadingComponent={LoadingBlock}
+                                  AuthenticateComponent={AuthenticateScreen}
+                                  NotAuthenticatedComponent={NotAuthenticatedScreen}
+                                >
+                                  {_children}
+                                </AuthBoundary>
+                              </ConfigErrorGate>
+                            </UserColorManagerProvider>
+                          </StudioThemeProvider>
+                        </ActiveWorkspaceLocaleProvider>
+                      </ActiveWorkspaceMatcher>
+                    </VisibleWorkspacesProvider>
+                  </WorkspacesProvider>
+                </StudioRootErrorHandler>
+              </StudioErrorBoundary>
+            </FallbackLocaleProvider>
+          </ToastProvider>
+        </LegacyToastProvider>
       </ColorSchemeProvider>
     </DeferredTelemetryProvider>
   )

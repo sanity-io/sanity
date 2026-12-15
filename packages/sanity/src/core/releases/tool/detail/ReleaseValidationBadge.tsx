@@ -1,6 +1,4 @@
-import {Card} from '@sanity/ui'
-import {Text} from 'ui5'
-
+import {Card, Text} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {releasesLocaleNamespace} from '../../i18n'
 import {getDocumentValidationLoading} from '../../util/getDocumentValidationLoading'

@@ -1,10 +1,18 @@
 import {type Schema} from '@sanity/types'
-import {Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {useEffect} from 'react'
-import {Heading, Code, Text, Container, Flex, Grid, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {
+  Card,
+  Code,
+  Container,
+  Flex,
+  Grid,
+  Heading,
+  Text,
+  useToast,
+  VStack,
+} from '../../../../ui-kit'
 import {type SchemaErrorContext} from '../../../config/SchemaError'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useCopyToClipboard} from '../../hooks/useCopyToClipboard'

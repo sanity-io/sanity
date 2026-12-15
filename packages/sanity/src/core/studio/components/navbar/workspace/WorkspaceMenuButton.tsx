@@ -1,15 +1,12 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-// oxlint-disable-next-line no-restricted-imports
-import {Button as UIButton} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
 import {useCallback, useMemo, useState} from 'react'
 import {useObservablePromise} from 'react-rx'
 import {take} from 'rxjs/operators'
-import {Text, Box, Flex, VStack} from 'ui5'
 
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuButton, type MenuButtonProps} from '../../../../../ui-components/menuButton/MenuButton'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
+import {Box, Button as UIButton, Flex, MenuDivider, Text, VStack} from '../../../../../ui-kit'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useProjectStore} from '../../../../store/datastores'
 import {useActiveWorkspace} from '../../../activeWorkspaceMatcher/useActiveWorkspace'

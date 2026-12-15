@@ -1,7 +1,7 @@
-import {type BadgeTone} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type CSSProperties, type ReactNode, type RefAttributes, type SVGAttributes} from 'react'
 
+import {type BadgeTone} from '../../ui-kit'
 import {statusMark} from './StatusMark.css'
 import {
   STATUS_MARK_STROKE,

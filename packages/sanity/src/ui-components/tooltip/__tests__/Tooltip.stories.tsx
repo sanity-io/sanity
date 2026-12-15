@@ -1,7 +1,7 @@
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {expect, userEvent, waitFor, within} from 'storybook/test'
-import {Flex} from 'ui5'
 
+import {Flex} from '../../../ui-kit'
 import {Button} from '../../button/Button'
 import {Tooltip} from '../Tooltip'
 

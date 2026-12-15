@@ -1,10 +1,9 @@
 import {type ReleaseDocument} from '@sanity/client'
-import {Card, Text} from '@sanity/ui'
-import {VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
 import {Menu} from '../../../../../../ui-components/menu/Menu'
 import {MenuItem} from '../../../../../../ui-components/menuItem/MenuItem'
+import {Card, Text, VStack} from '../../../../../../ui-kit'
 import {
   activeASAPRelease,
   activeScheduledRelease,
@@ -46,7 +45,7 @@ export function VersionContextMenuItemStory() {
         <VStack gap={4}>
           {ROWS.map(({label, release}) => (
             <VStack key={label} gap={2}>
-              <Text muted size={1} weight="medium">
+              <Text muted size={1} weight="medium" as="div" trim>
                 {label}
               </Text>
               <Card padding={1} radius={2} shadow={2}>

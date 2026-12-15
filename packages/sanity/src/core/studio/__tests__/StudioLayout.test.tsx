@@ -43,7 +43,10 @@ vi.mock('sanity/router', () => ({
   useRouterState: vi.fn(),
 }))
 
-vi.mock('sanity/_singletons', () => ({
+vi.mock('sanity/_singletons', async () => ({
+  // The kit's `Card` reads its theme from this context
+  KitThemeContext: (await vi.importActual<{KitThemeContext: unknown}>('sanity/_singletons'))
+    .KitThemeContext,
   MountedToolsContext: {
     Provider: ({children}: {children: React.ReactNode}) => <>{children}</>,
   },

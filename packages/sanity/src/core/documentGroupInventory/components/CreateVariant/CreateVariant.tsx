@@ -1,12 +1,11 @@
 import {type ReleaseDocument} from '@sanity/client'
-import {Card} from '@sanity/ui'
 import {useSelector} from '@xstate/react'
 import {type ComponentType, type ReactNode, useCallback, useEffect, useId, useRef} from 'react'
 import {CreateVariantInfoTooltipContext} from 'sanity/_singletons'
-import {Box, Text} from 'ui5'
 import {type ActorRefFromLogic} from 'xstate'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {Box, Card, Text} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../../i18n/localeNamespaces'
 import {Translate} from '../../../i18n/Translate'

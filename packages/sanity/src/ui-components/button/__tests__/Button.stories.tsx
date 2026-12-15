@@ -1,9 +1,8 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {PublishIcon} from '@sanity/icons/Publish'
-import {type ButtonTone, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, Flex, Grid} from 'ui5'
 
+import {type ButtonTone, Flex, Grid, Stack, Text} from '../../../ui-kit'
 import {Button} from '../Button'
 
 // Card and tone-related coverage is prioritized while migrating from

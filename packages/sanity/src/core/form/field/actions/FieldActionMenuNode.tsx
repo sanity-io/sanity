@@ -1,7 +1,5 @@
-import {MenuDivider} from '@sanity/ui/menu'
-import {Text, Box} from 'ui5'
-
 import {MenuGroup, type MenuGroupProps} from '../../../../ui-components/menuGroup/MenuGroup'
+import {Box, MenuDivider, Text} from '../../../../ui-kit'
 import {
   type DocumentFieldActionGroup,
   type DocumentFieldActionNode,

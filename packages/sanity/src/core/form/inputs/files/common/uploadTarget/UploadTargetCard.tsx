@@ -1,12 +1,14 @@
-import {Card, type CardProps} from '@sanity/ui'
-import {type ComponentType} from 'react'
-import {styled} from 'styled-components'
+import {clsx} from 'clsx'
+import {type ComponentProps} from 'react'
 
+import {Card} from '../../../../../../ui-kit'
 import {withFocusRing} from '../../../../components/withFocusRing/withFocusRing'
 import {uploadTarget} from './uploadTarget'
+import {uploadTargetCard} from './uploadTarget.css'
 
-const StyledCard = styled(Card as ComponentType<CardProps>)`
-  height: 100%;
-`
+function StyledCard(props: ComponentProps<typeof Card>) {
+  const {className, ...rest} = props
+  return <Card {...rest} className={clsx(uploadTargetCard, className)} />
+}
 
 export const UploadTargetCard = withFocusRing(uploadTarget(StyledCard))

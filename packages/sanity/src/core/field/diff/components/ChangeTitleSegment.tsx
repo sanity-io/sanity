@@ -1,22 +1,16 @@
-import {rem} from '@sanity/ui'
-import {styled} from 'styled-components'
-import {Text, Box} from 'ui5'
+import {clsx} from 'clsx'
+import {type ComponentProps} from 'react'
 
+import {Box, Text} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type Annotation, type FieldChangeNode, type FromToIndex} from '../../types'
 import {getAnnotationAtPath} from '../annotations/helpers'
+import {annotationText, roundedCard} from './ChangeTitleSegment.css'
 import {DiffCard} from './DiffCard'
 
-const RoundedCard = styled.div`
-  border-radius: ${({theme}) => rem(theme.sanity.radius[2]) /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-  padding: ${({theme}) => rem(theme.sanity.space[1]) /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-`
-
-const AnnotationText = styled(Text)`
-  &:not([hidden]) {
-    color: inherit;
-  }
-`
+function RoundedCard({className, ...props}: ComponentProps<'div'>) {
+  return <div {...props} className={clsx(roundedCard, className)} />
+}
 
 /** @internal */
 export function ChangeTitleSegment(props: {
@@ -80,15 +74,16 @@ function CreatedTitleSegment(props: {
   if (annotation) {
     return (
       <DiffCard annotation={annotation} tooltip={{description}} as={RoundedCard}>
-        <AnnotationText
+        <Text
+          className={annotationText}
           size={1}
           weight="medium"
-          forwardedAs="ins"
+          as="ins"
           style={{textDecoration: 'none'}}
           trim={true}
         >
           {content}
-        </AnnotationText>
+        </Text>
       </DiffCard>
     )
   }
@@ -107,9 +102,9 @@ function DeletedTitleSegment(props: {annotation: Annotation | undefined; fromInd
   const description = t('changes.array.item-removed-from-position', {position: readableIndex})
   return (
     <DiffCard annotation={annotation || null} as={RoundedCard} tooltip={{description}}>
-      <AnnotationText size={1} weight="medium" forwardedAs="del" trim={true}>
+      <Text className={annotationText} size={1} weight="medium" as="del" trim={true}>
         #{readableIndex}
-      </AnnotationText>
+      </Text>
     </DiffCard>
   )
 }
@@ -133,15 +128,15 @@ function MovedTitleSegment(props: {
   return (
     <>
       <Box padding={1}>
-        <AnnotationText size={1} weight="medium" forwardedAs="div" trim={true}>
+        <Text className={annotationText} size={1} weight="medium" as="div" trim={true}>
           #{toIndex + 1}
-        </AnnotationText>
+        </Text>
       </Box>
       <DiffCard annotation={annotation} as={RoundedCard} tooltip={{description}}>
-        <AnnotationText size={1} weight="medium" forwardedAs="div" trim={true}>
+        <Text className={annotationText} size={1} weight="medium" as="div" trim={true}>
           {indexSymbol}
           {Math.abs(indexDiff)}
-        </AnnotationText>
+        </Text>
       </DiffCard>
     </>
   )

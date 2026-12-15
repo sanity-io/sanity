@@ -1,7 +1,6 @@
 import {type ReactNode} from 'react'
-import {styled} from 'styled-components'
-import {Flex, Box, type TextProps} from 'ui5'
 
+import {Box, Flex, type TextProps} from '../../../../../../../ui-kit'
 import {TextWithTone} from '../../../../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../../../../i18n/Translate'
@@ -10,6 +9,7 @@ import {isRecord} from '../../../../../../util/isRecord'
 import {useSearchState} from '../../contexts/search/useSearchState'
 import {getOperatorDefinition, type SearchOperatorDefinition} from '../../definitions/operators'
 import {type SearchFilter, type SearchFilterValues} from '../../types'
+import {flexShrink} from './FilterLabel.css'
 import {FilterTitle} from './FilterTitle'
 
 interface FilterLabelProps {
@@ -17,10 +17,6 @@ interface FilterLabelProps {
   fontSize?: TextProps['size']
   showContent?: boolean
 }
-
-const CustomBox = styled(Box)<{$flexShrink?: number}>`
-  flex-shrink: ${({$flexShrink = 0}) => $flexShrink};
-`
 
 interface FilterLabelComponentProps {
   children?: ReactNode
@@ -34,22 +30,22 @@ interface FilterLabelComponentProps {
 
 function Field({filter, fontSize, fullscreen}: FilterLabelComponentProps) {
   return (
-    <CustomBox $flexShrink={fullscreen ? 1 : 0}>
+    <Box className={flexShrink[fullscreen ? 1 : 0]}>
       <TextWithTone tone="default" size={fontSize} truncate={1} weight="medium">
         <FilterTitle filter={filter} maxLength={fullscreen ? 25 : 40} />
       </TextWithTone>
-    </CustomBox>
+    </Box>
   )
 }
 
 function Operator({children, fontSize, showContent}: FilterLabelComponentProps) {
   if (!showContent) return null
   return (
-    <CustomBox $flexShrink={0}>
+    <Box className={flexShrink[0]}>
       <TextWithTone tone="default" size={fontSize} truncate={1} weight="regular">
         {children}
       </TextWithTone>
-    </CustomBox>
+    </Box>
   )
 }
 
@@ -62,11 +58,11 @@ function Value({
 }: FilterLabelComponentProps) {
   if (!showContent) return null
   return (
-    <CustomBox $flexShrink={1}>
+    <Box className={flexShrink[1]}>
       <TextWithTone tone="default" size={fontSize} truncate={1} weight="medium">
         {ButtonValue ? <ButtonValue value={filterValue} /> : children}
       </TextWithTone>
-    </CustomBox>
+    </Box>
   )
 }
 

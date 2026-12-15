@@ -1,11 +1,10 @@
 import {CloseIcon} from '@sanity/icons/Close'
-import {Card, type CardProps} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ElementType, type HTMLProps, type ReactNode} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box, Icon, type IconProps} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {Box, Card, type CardProps, Flex, Icon, type IconProps, Text} from '../../../../ui-kit'
 import {structureLocaleNamespace} from '../../../i18n'
 import {root} from './DocumentInspectorHeader.css'
 

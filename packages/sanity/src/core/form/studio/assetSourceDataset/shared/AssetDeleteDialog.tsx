@@ -1,9 +1,9 @@
 import {TrashIcon} from '@sanity/icons/Trash'
 import {type Asset as AssetType} from '@sanity/types'
 import {useMemo} from 'react'
-import {Flex, Box} from 'ui5'
 
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
+import {Box, Flex} from '../../../../../ui-kit'
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
 import {useLegacyReferringDocuments} from '../../../../hooks/useReferringDocuments'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'

@@ -1,9 +1,8 @@
-import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {ActiveWorkspaceMatcherContext} from 'sanity/_singletons'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {Card, Text, VStack} from '../../../../../../ui-kit'
 import {createWorkspaceSummaries} from '../../__tests__/workspaceSummaryFixtures'
 import {HomeButton} from '../HomeButton'
 

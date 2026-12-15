@@ -1,11 +1,11 @@
 import {EditIcon} from '@sanity/icons/Edit'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {MenuDivider} from '@sanity/ui/menu'
 import {useState} from 'react'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
+import {MenuDivider} from '../../../../ui-kit'
 import {ContextMenuButton} from '../../../components/contextMenuButton/ContextMenuButton'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {DeleteVariantDialog} from '../../components/dialog/DeleteVariantDialog'

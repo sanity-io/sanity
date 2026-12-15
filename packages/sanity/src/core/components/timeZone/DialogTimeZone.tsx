@@ -1,44 +1,17 @@
 import {SearchIcon} from '@sanity/icons/Search'
-import {Card, Inline, type Theme} from '@sanity/ui'
-import {Autocomplete} from '@sanity/ui/autocomplete'
 import {useCallback, useMemo, useState} from 'react'
-import {css, styled} from 'styled-components'
-import {Text, Flex, VStack, Link} from 'ui5'
 
 import {Dialog} from '../../../ui-components/dialog/Dialog'
+import {Autocomplete, Card, Flex, Inline, Link, Text, VStack} from '../../../ui-kit'
 import {type TimeZoneScope, type TimeZoneScopeType, useTimeZone} from '../../hooks/useTimeZone'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {type NormalizedTimeZone} from '../../studio/timezones/types'
+import {timeZoneAlternativeName, timeZoneCity, timeZoneOffset} from './DialogTimeZone.css'
 
 export interface DialogTimeZoneProps {
   onClose?: () => void
   timeZoneScope: TimeZoneScope
 }
-
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const TimeZoneCitySpan = styled.span(({theme}: {theme: Theme}) => {
-  return css`
-    color: ${theme.sanity.color.base.fg /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-    font-weight: 500;
-    margin-left: 1em;
-  `
-})
-
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const TimeZoneOffsetSpan = styled.span(({theme}: {theme: Theme}) => {
-  return css`
-    color: ${theme.sanity.color.muted.default.enabled.fg /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-    font-weight: 500;
-  `
-})
-
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const TimeZoneAlternativeNameSpan = styled.span(({theme}: {theme: Theme}) => {
-  return css`
-    color: ${theme.sanity.color.input.default.readOnly.fg /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-    float: right;
-  `
-})
 
 const DialogTimeZone = (props: DialogTimeZoneProps) => {
   const {onClose, timeZoneScope} = props
@@ -100,14 +73,14 @@ const DialogTimeZone = (props: DialogTimeZoneProps) => {
     return (
       <Card as="button" padding={3}>
         <Text size={1} truncate={1} as="div" trim={true}>
-          <TimeZoneCitySpan>{option.city}</TimeZoneCitySpan>
-          <TimeZoneOffsetSpan>
+          <span className={timeZoneCity}>{option.city}</span>
+          <span className={timeZoneOffset}>
             {' '}
             ({'GMT'}
             {option.offset})
-          </TimeZoneOffsetSpan>
+          </span>
 
-          <TimeZoneAlternativeNameSpan>{option.alternativeName}</TimeZoneAlternativeNameSpan>
+          <span className={timeZoneAlternativeName}>{option.alternativeName}</span>
         </Text>
       </Card>
     )

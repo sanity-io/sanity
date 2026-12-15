@@ -5,6 +5,7 @@ import {type ReactNode, useCallback, useMemo, useState} from 'react'
 import {route, RouterProvider, useRouter, useRouterState} from 'sanity/router'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
+import {KitProvider} from '../../../ui-kit'
 import {type Tool} from '../../config/types'
 import {StudioToolMountTimeMeasured} from '../__telemetry__/tools.telemetry'
 import {ToolLink} from '../components/navbar/tools/ToolLink'
@@ -138,10 +139,12 @@ function TestRouter({
   return (
     // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
     <ThemeProvider theme={studioTheme}>
-      <RouterProvider router={router} state={state} onNavigate={handleNavigate}>
-        <span data-testid="location">{path}</span>
-        {children}
-      </RouterProvider>
+      <KitProvider>
+        <RouterProvider router={router} state={state} onNavigate={handleNavigate}>
+          <span data-testid="location">{path}</span>
+          {children}
+        </RouterProvider>
+      </KitProvider>
     </ThemeProvider>
   )
 }

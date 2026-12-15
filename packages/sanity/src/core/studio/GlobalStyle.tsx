@@ -1,86 +1,38 @@
-import {getTheme_v2, rgba} from '@sanity/ui/theme'
-import {type ComponentType} from 'react'
-import {createGlobalStyle, css} from 'styled-components'
+import {type ComponentType, useLayoutEffect} from 'react'
 
-import {useWorkspace} from './workspace'
+import {useColorSchemeValue} from './colorScheme'
+import {documentScheme, globalStyle} from './GlobalStyle.css'
 
-const SCROLLBAR_SIZE = 12 // px
-const SCROLLBAR_BORDER_SIZE = 4 // px
+const GLOBAL_STYLE_CLASSES = globalStyle.split(' ')
 
-// Construct a resize handle icon as a data URI, to be displayed in browsers that support the `::-webkit-resizer` selector.
-function buildResizeHandleDataUri(hexColor: string) {
-  const encodedStrokeColor = encodeURIComponent(hexColor)
-  const encodedSvg = `%3Csvg width='9' height='9' viewBox='0 0 9 9' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 8L8 1' stroke='${encodedStrokeColor}' stroke-linecap='round'/%3E%3Cpath d='M5 8L8 5' stroke='${encodedStrokeColor}' stroke-linecap='round'/%3E%3C/svg%3E%0A`
-  return `url("data:image/svg+xml,${encodedSvg}")`
-}
-
+/**
+ * The document-wide styles of the studio: scrollbars, the resize handle, text selection and the
+ * page background. They live on a class of the `<html>` element, as Panda CSS has no global rules.
+ *
+ * The page takes the scheme the studio shows, which a workspace can force against the preference
+ * of the user, so `<html>` carries `data-scheme` as the `KitProvider` does for the studio.
+ */
 export const GlobalStyle: ComponentType = () => {
-  const {
-    advancedVersionControl: {enabled: advancedVersionControlEnabled},
-  } = useWorkspace()
+  const scheme = useColorSchemeValue()
 
-  return <GlobalStyleSheet $documentEditorGutterEnabled={advancedVersionControlEnabled} />
+  useLayoutEffect(() => {
+    const root = document.documentElement
+    root.classList.add(...GLOBAL_STYLE_CLASSES)
+    return () => root.classList.remove(...GLOBAL_STYLE_CLASSES)
+  }, [])
+
+  useLayoutEffect(() => {
+    const root = document.documentElement
+    const classes = documentScheme[scheme].split(' ')
+    const previous = root.getAttribute('data-scheme')
+    root.setAttribute('data-scheme', scheme)
+    root.classList.add(...classes)
+    return () => {
+      root.classList.remove(...classes)
+      if (previous === null) root.removeAttribute('data-scheme')
+      else root.setAttribute('data-scheme', previous)
+    }
+  }, [scheme])
+
+  return null
 }
-
-interface Props {
-  $documentEditorGutterEnabled: boolean
-}
-
-const GlobalStyleSheet = createGlobalStyle<Props>(({theme, $documentEditorGutterEnabled}) => {
-  const {color, font} = getTheme_v2(theme)
-
-  return css`
-    ::-webkit-resizer {
-      background-image: ${buildResizeHandleDataUri(color.icon)};
-      background-repeat: no-repeat;
-      background-position: bottom right;
-    }
-
-    ::-webkit-scrollbar {
-      width: ${SCROLLBAR_SIZE}px;
-      height: ${SCROLLBAR_SIZE}px;
-    }
-
-    ::-webkit-scrollbar-corner {
-      background-color: transparent;
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background-clip: content-box;
-      background-color: var(--card-border-color, ${color.border});
-      border: ${SCROLLBAR_BORDER_SIZE}px solid transparent;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-      background-color: var(--card-muted-fg-color, ${color.muted.fg});
-    }
-
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
-    *::selection {
-      background-color: ${rgba(color.focusRing, 0.3)};
-    }
-
-    html {
-      background-color: ${color.bg};
-    }
-
-    body {
-      scrollbar-gutter: stable;
-    }
-
-    #sanity {
-      font-family: ${font.text.family};
-    }
-
-    b {
-      font-weight: ${font.text.weights.medium};
-    }
-
-    strong {
-      font-weight: ${font.text.weights.medium};
-    }
-  `
-})

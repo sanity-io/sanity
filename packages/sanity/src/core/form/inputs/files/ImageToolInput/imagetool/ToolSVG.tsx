@@ -1,5 +1,3 @@
-import {useTheme} from '@sanity/ui'
-import {getTheme_v2 as getThemeV2} from '@sanity/ui/theme'
 import {uuid} from '@sanity/uuid'
 import {
   memo,
@@ -11,6 +9,7 @@ import {
   type MouseEventHandler,
 } from 'react'
 
+import {useKitTheme} from '../../../../../../ui-kit'
 import {
   DEFAULT_CROP,
   DEFAULT_HOTSPOT,
@@ -63,8 +62,7 @@ function CropDimensionsBadge(props: {
   onMouseLeave?: MouseEventHandler
 }) {
   const {x, y, width, height, visible, onMouseEnter, onMouseLeave} = props
-  const theme = useTheme()
-  const {font} = getThemeV2(theme)
+  const {font} = useKitTheme()
   const fontSize = font.text.sizes[1].fontSize
   const text = `${width} × ${height}`
   const textWidth = text.length * (fontSize * BADGE_CHAR_WIDTH_RATIO)

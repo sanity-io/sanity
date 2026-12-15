@@ -1,5 +1,3 @@
-import {Card} from '@sanity/ui'
-import {Menu} from '@sanity/ui/menu'
 import noop from 'lodash-es/noop.js'
 import {preloadObservablePromise} from 'react-rx'
 import {of} from 'rxjs'
@@ -10,6 +8,7 @@ import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {Card, Menu} from '../../../../../../ui-kit'
 import {createWorkspaceSummaries} from '../../__tests__/workspaceSummaryFixtures'
 import {ManageMenu} from '../ManageMenu'
 

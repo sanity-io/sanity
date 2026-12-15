@@ -1,8 +1,8 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
-import {MenuDivider} from '@sanity/ui/menu'
 import {useCallback} from 'react'
 
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
+import {MenuDivider} from '../../../../../ui-kit'
 import {useLocale} from '../../../../i18n/hooks/useLocale'
 
 // TODO: re-enable locale selection once schema localization is available

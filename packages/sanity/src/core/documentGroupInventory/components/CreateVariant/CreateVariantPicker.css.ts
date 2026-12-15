@@ -4,14 +4,14 @@ import {css} from '#styled-system/css'
 export const createVariantPickerField = css({
   display: 'flex',
   flexDirection: 'column',
-  gap: 'var(--sui-space-2)',
+  gap: '{spacing.2}',
 })
 
 /** The title and its info button, on the title's text line. */
 export const createVariantPickerTitleRow = css({
   display: 'flex',
   alignItems: 'center',
-  gap: 'var(--sui-space-1)',
+  gap: '{spacing.1}',
 })
 
 /**
@@ -95,6 +95,9 @@ export const createVariantPickerMutedGlyph = css(glyphBox, {
   },
 })
 
+/** Set inline by the picker: the least width of its menu */
+export const minMenuWidthVar = '--create-variant-picker-min-menu-width'
+
 /**
  * The menu: as wide as its select, never narrower than `MIN_MENU_WIDTH` (set inline). The search
  * field stays pinned above the list, which scrolls as in every other studio menu. Long names end
@@ -102,7 +105,8 @@ export const createVariantPickerMutedGlyph = css(glyphBox, {
  */
 export const createVariantPickerMenu = css({
   '&&&': {
-    maxWidth: 'calc(100vw - 2 * var(--sui-space-3))',
+    minWidth: `min(var(${minMenuWidthVar}), calc(100vw - 2 * {spacing.3}))`,
+    maxWidth: 'calc(100vw - 2 * {spacing.3})',
     display: 'flex',
     flexDirection: 'column',
     flex: 1,

@@ -1,31 +1,6 @@
-/**
- * The island-mount runtime for Media Library config apps. The workbench CLI
- * exposes it from each config app's module-federation remote as
- * `./island-runtime`, bundled *into the remote* so custom inputs render in
- * their own React root with the remote's own React/`@sanity/ui`/`sanity`
- * copies — shipping inside the `sanity` package means whichever version a
- * config app installs brings a matching runtime. The Media Library host
- * drives it with plain-data prop pushes; the bridge contract (prop shapes,
- * absence of a manifest stamp = first dialect) is documented in the Media
- * Library repo's docs/ISLAND_FIELDS_ARCHITECTURE.md.
- *
- * The form-value providers and leaf inputs below reimplement Studio
- * internals that have no public export, on the same `sanity/_singletons`
- * contexts this bundle's hooks read.
- */
-// Islands deliberately render with the plain `@sanity/ui` bundled into the config app's remote;
-// `ui-components` would couple the runtime to Studio-only context the island does not synthesize.
 import {
-  // oxlint-disable-next-line no-restricted-imports -- see above
-  Button,
-  Card,
-  Checkbox,
-  LayerProvider,
-  Select,
-  Stack,
-  TextArea,
-  TextInput,
-  ThemeProvider,
+  LayerProvider as LegacyLayerProvider,
+  ThemeProvider as LegacyThemeProvider,
 } from '@sanity/ui'
 import {buildTheme} from '@sanity/ui/theme'
 import {
@@ -48,11 +23,41 @@ import {
   type LocaleContextValue,
 } from 'sanity/_singletons'
 import {type Locale} from 'sanity/i18n'
-import {Text} from 'ui5'
 
 import {ChangeIndicatorsTracker} from '../../core/changeIndicators/tracker'
 import {PatchEvent} from '../../core/form/patch/PatchEvent'
 import {defaultLocale} from '../../core/i18n/locales'
+/**
+ * The island-mount runtime for Media Library config apps. The workbench CLI
+ * exposes it from each config app's module-federation remote as
+ * `./island-runtime`, bundled *into the remote* so custom inputs render in
+ * their own React root with the remote's own React/`@sanity/ui`/`sanity`
+ * copies — shipping inside the `sanity` package means whichever version a
+ * config app installs brings a matching runtime. The Media Library host
+ * drives it with plain-data prop pushes; the bridge contract (prop shapes,
+ * absence of a manifest stamp = first dialect) is documented in the Media
+ * Library repo's docs/ISLAND_FIELDS_ARCHITECTURE.md.
+ *
+ * The form-value providers and leaf inputs below reimplement Studio
+ * internals that have no public export, on the same `sanity/_singletons`
+ * contexts this bundle's hooks read.
+ */
+// Islands deliberately render with the plain UI kit bundled into the config app's remote;
+// `ui-components` would couple the runtime to Studio-only context the island does not synthesize.
+// The only `@sanity/ui` (v4) imports are the two providers below: custom inputs are third-party code
+// that still reads `useTheme()` and `useLayer()`.
+import {
+  Button,
+  Card,
+  Checkbox,
+  LayerProvider,
+  KitProvider,
+  Select,
+  Stack,
+  Text,
+  TextArea,
+  TextInput,
+} from '../../ui-kit'
 
 /** Module-level so every mount shares one theme object (hosts push `scheme` as plain data). */
 const islandTheme = buildTheme()
@@ -517,26 +522,35 @@ export function mountIsland(
       : normalizedProps
     root.render(
       <RootErrorBoundary>
-        <ThemeProvider theme={islandTheme} scheme={current.scheme ?? 'light'}>
-          {/* Synthesized FormBuilder context: LayerProvider (useLayer),
-              ChangeIndicatorsTracker (useChangeIndicatorsReporter throws
-              without it), LocaleContext from the host-pushed locale,
-              DocumentIdContext from the snapshot's _id, and the form-value
-              contexts backing useFormValue. */}
-          <LayerProvider>
-            <ChangeIndicatorsTracker>
-              <LocaleContext.Provider value={buildLocaleContextValue(current.locale)}>
-                <DocumentIdContext.Provider value={documentIdContextValue(current.documentValue)}>
-                  <IslandFormValueProviders value={current.documentValue}>
-                    <IslandErrorBoundary>
-                      <Input {...inputProps} />
-                    </IslandErrorBoundary>
-                  </IslandFormValueProviders>
-                </DocumentIdContext.Provider>
-              </LocaleContext.Provider>
-            </ChangeIndicatorsTracker>
-          </LayerProvider>
-        </ThemeProvider>
+        {/* The external-input boundary: custom inputs are third-party code that still uses
+            `@sanity/ui` v4 hooks (`useTheme`, `useLayer`, Popover, …), so they get v4's providers.
+            The kit providers below serve the island's own rendering (error card, leaf inputs). */}
+        <LegacyThemeProvider theme={islandTheme} scheme={current.scheme ?? 'light'}>
+          <LegacyLayerProvider>
+            <KitProvider scheme={current.scheme ?? 'light'}>
+              {/* Synthesized FormBuilder context: LayerProvider (useLayer),
+                  ChangeIndicatorsTracker (useChangeIndicatorsReporter throws
+                  without it), LocaleContext from the host-pushed locale,
+                  DocumentIdContext from the snapshot's _id, and the form-value
+                  contexts backing useFormValue. */}
+              <LayerProvider>
+                <ChangeIndicatorsTracker>
+                  <LocaleContext.Provider value={buildLocaleContextValue(current.locale)}>
+                    <DocumentIdContext.Provider
+                      value={documentIdContextValue(current.documentValue)}
+                    >
+                      <IslandFormValueProviders value={current.documentValue}>
+                        <IslandErrorBoundary>
+                          <Input {...inputProps} />
+                        </IslandErrorBoundary>
+                      </IslandFormValueProviders>
+                    </DocumentIdContext.Provider>
+                  </LocaleContext.Provider>
+                </ChangeIndicatorsTracker>
+              </LayerProvider>
+            </KitProvider>
+          </LegacyLayerProvider>
+        </LegacyThemeProvider>
       </RootErrorBoundary>,
     )
   }

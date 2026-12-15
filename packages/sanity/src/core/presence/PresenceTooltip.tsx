@@ -1,7 +1,7 @@
 import {useMemo} from 'react'
-import {Text, Flex, VStack} from 'ui5'
 
 import {Tooltip} from '../../ui-components/tooltip/Tooltip'
+import {Flex, Text, VStack} from '../../ui-kit'
 import {UserAvatar} from '../components/userAvatar/UserAvatar'
 import {type FormNodePresence} from './types'
 

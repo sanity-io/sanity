@@ -8,8 +8,8 @@ import {
   type SchemaType,
   type SortOrdering,
 } from '@sanity/types'
-import {Badge, type CardProps} from '@sanity/ui'
 import {
+  type ComponentProps,
   type ComponentType,
   type MouseEvent,
   startTransition,
@@ -20,7 +20,6 @@ import {
   useState,
 } from 'react'
 import {type GeneralPreviewLayoutKey, useNumberFormat} from 'sanity'
-import {Text, Box, Flex, Icon} from 'ui5'
 
 import {DocumentVersionsStatusIndicator} from '../../../core/components/documentStatusIndicator/DocumentVersionsStatusIndicator'
 import {PreviewCard} from '../../../core/components/previewCard/PreviewCard'
@@ -32,6 +31,7 @@ import {useDocumentVersions} from '../../../core/releases/hooks/useDocumentVersi
 import {useDocumentPreviewStore} from '../../../core/store/datastores'
 import {useDocumentPresence} from '../../../core/store/presence/useDocumentPresence'
 import {getPublishedId} from '../../../core/util/draftUtils'
+import {Badge, Box, Flex, Icon, Text} from '../../../ui-kit'
 import {DOCUMENT_GROUP_INSPECTOR_NAME} from '../../panes/document/constants'
 import {MissingSchemaType} from '../MissingSchemaType'
 import {usePaneRouter} from '../paneRouter/usePaneRouter'
@@ -49,9 +49,9 @@ interface PaneItemProps {
   title?: string
   value?: PreviewValue | SanityDocument
   schemaType?: SchemaType
-  margin?: CardProps['margin']
-  marginBottom?: CardProps['marginBottom']
-  marginTop?: CardProps['marginTop']
+  margin?: ComponentProps<typeof PreviewCard>['margin']
+  marginBottom?: ComponentProps<typeof PreviewCard>['marginBottom']
+  marginTop?: ComponentProps<typeof PreviewCard>['marginTop']
 }
 
 /**

@@ -1,8 +1,7 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
-import {Card} from '@sanity/ui'
 import {Component, type ReactNode} from 'react'
-import {Text, Box, Flex, Icon} from 'ui5'
 
+import {Box, Card, Flex, Icon, Text} from '../../../../ui-kit'
 import {isDev} from '../../../environment'
 import {type TFunction} from '../../../i18n/types'
 

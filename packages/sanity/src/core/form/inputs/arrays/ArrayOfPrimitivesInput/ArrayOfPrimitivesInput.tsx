@@ -1,8 +1,7 @@
-import {Card, type CardTone} from '@sanity/ui'
 import get from 'lodash-es/get.js'
 import {PureComponent} from 'react'
-import {VStack} from 'ui5'
 
+import {Card, type CardTone, VStack} from '../../../../../ui-kit'
 import {ChangeIndicator} from '../../../../changeIndicators/ChangeIndicator'
 import {ArrayOfPrimitivesItem} from '../../../members/array/items/ArrayOfPrimitivesItem'
 import {type ArrayOfPrimitivesMember} from '../../../store/types/members'

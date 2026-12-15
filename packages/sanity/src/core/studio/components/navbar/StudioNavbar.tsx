@@ -1,20 +1,22 @@
 import {MenuIcon} from '@sanity/icons/Menu'
+import {clsx} from 'clsx'
+import {useCallback, use, useEffect, useMemo, useRef, useState} from 'react'
+import {NavbarContext} from 'sanity/_singletons'
+import {type RouterState, useRouterState} from 'sanity/router'
+
+import {Button} from '../../../../ui-components/button/Button'
+import {TooltipDelayGroupProvider} from '../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import {
   BoundaryElementProvider,
+  Box,
   Card,
+  Flex,
+  Grid,
   Layer,
   LayerProvider,
   PortalProvider,
   useMediaIndex,
-} from '@sanity/ui'
-import {useCallback, use, useEffect, useMemo, useRef, useState} from 'react'
-import {NavbarContext} from 'sanity/_singletons'
-import {type RouterState, useRouterState} from 'sanity/router'
-import {styled} from 'styled-components'
-import {Grid, Flex, Box} from 'ui5'
-
-import {Button} from '../../../../ui-components/button/Button'
-import {TooltipDelayGroupProvider} from '../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
+} from '../../../../ui-kit'
 import {CapabilityGate} from '../../../components/CapabilityGate'
 import {type NavbarProps} from '../../../config/studio/types'
 import {isDev} from '../../../environment'
@@ -38,25 +40,11 @@ import {SearchPopover} from './search/components/SearchPopover'
 import {SearchProvider} from './search/contexts/search/SearchProvider'
 import {SearchButton} from './search/SearchButton'
 import {SearchDialog} from './search/SearchDialog'
-import {navbar, navGrid, navTools} from './StudioNavbar.css'
+import {navbar, navGrid, navTools, rootCard, rootLayer} from './StudioNavbar.css'
 import {UserMenu} from './userMenu/UserMenu'
 import {WorkspaceMenuButton} from './workspace/WorkspaceMenuButton'
 
 const EMPTY_ARRAY: [] = []
-
-const RootLayer = styled(Layer)`
-  min-height: auto;
-  position: relative;
-
-  &[data-search-open='true'] {
-    top: 0;
-    position: sticky;
-  }
-`
-
-const RootCard = styled(Card)`
-  line-height: 0;
-`
 
 /**
  * @hidden
@@ -186,9 +174,9 @@ export function StudioNavbar(props: Omit<NavbarProps, 'renderDefault'>) {
 
   return (
     <FreeTrialProvider>
-      <RootLayer zOffset={100} data-search-open={searchFullscreenOpen}>
-        <RootCard
-          className={navbar}
+      <Layer className={rootLayer} zOffset={100} data-search-open={searchFullscreenOpen}>
+        <Card
+          className={clsx(navbar, rootCard)}
           tone={variantsEnabled ? 'default' : getReleaseTone(selectedPerspective)}
           data-testid="studio-navbar"
           data-ui="Navbar"
@@ -296,7 +284,7 @@ export function StudioNavbar(props: Omit<NavbarProps, 'renderDefault'>) {
               </Flex>
             </TooltipDelayGroupProvider>
           </Grid>
-        </RootCard>
+        </Card>
 
         {!shouldRender.tools && (
           <NavDrawer
@@ -308,7 +296,7 @@ export function StudioNavbar(props: Omit<NavbarProps, 'renderDefault'>) {
             tools={tools}
           />
         )}
-      </RootLayer>
+      </Layer>
     </FreeTrialProvider>
   )
 }

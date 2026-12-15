@@ -1,11 +1,10 @@
 import {EarthAmericasIcon} from '@sanity/icons/EarthAmericas'
-import {Inline} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {type ReactNode} from 'react'
-import {Text, Box, Icon} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
+import {Box, Icon, Inline, Text} from '../../../../ui-kit'
 import useDialogTimeZone from '../../../hooks/useDialogTimeZone'
 import {type TimeZoneScope, useTimeZone} from '../../../hooks/useTimeZone'
 

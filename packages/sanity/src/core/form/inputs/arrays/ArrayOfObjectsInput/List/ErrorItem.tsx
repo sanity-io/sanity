@@ -1,10 +1,10 @@
 import {TrashIcon} from '@sanity/icons/Trash'
 import {useId} from 'react'
-import {Box} from 'ui5'
 
 import {Menu} from '../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../../../ui-components/menuItem/MenuItem'
+import {Box} from '../../../../../../ui-kit'
 import {ContextMenuButton} from '../../../../../components/contextMenuButton/ContextMenuButton'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {type ArrayItemError} from '../../../../store/types/memberErrors'

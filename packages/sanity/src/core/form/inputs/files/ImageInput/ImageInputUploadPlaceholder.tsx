@@ -1,8 +1,7 @@
 import {type AssetSource} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {memo, useCallback} from 'react'
-import {Flex} from 'ui5'
 
+import {Card, Flex} from '../../../../../ui-kit'
 import {UploadPlaceholder} from '../common/UploadPlaceholder'
 import {type BaseImageInputProps} from './types'
 
@@ -42,7 +41,11 @@ function ImageInputUploadPlaceholderComponent(props: {
     <div style={{padding: 1}}>
       <Card tone={readOnly ? 'transparent' : 'inherit'} border paddingX={3} paddingY={2} radius={2}>
         {disableNew ? (
-          <Flex alignItems="center" justifyContent="flex-end">
+          <Flex
+            alignItems="center"
+            data-testid="upload-placeholder-browse-only"
+            justifyContent="flex-end"
+          >
             {renderBrowser()}
           </Flex>
         ) : (

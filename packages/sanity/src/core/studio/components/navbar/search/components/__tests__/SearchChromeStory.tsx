@@ -1,7 +1,5 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
-
 import {TestWrapper} from '../../../../../../../../test/browser/TestWrapper'
+import {Card, Text, VStack} from '../../../../../../../ui-kit'
 import {SearchProvider} from '../../contexts/search/SearchProvider'
 import {CustomTextInput} from '../common/CustomTextInput'
 import {CustomTextInputBox} from '../common/CustomTextInputBox'

@@ -1,9 +1,9 @@
 import {type CurrentUser} from '@sanity/types'
 import {clsx} from 'clsx'
 import {type ComponentPropsWithRef} from 'react'
-import {type TextProps, Text, Box, Flex} from 'ui5'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
+import {Box, Flex, Text, type TextProps} from '../../../../ui-kit'
 import {useListFormat} from '../../../hooks/useListFormat'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'

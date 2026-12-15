@@ -1,5 +1,4 @@
 import {defineArrayMember, defineField, defineType} from '@sanity/types'
-import {Text} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
@@ -7,6 +6,7 @@ import {page} from 'vitest/browser'
 import {TestForm} from '../../../../../../../test/browser/TestForm'
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {Text} from '../../../../../../ui-kit'
 import {type ArrayOfPrimitivesInputProps} from '../../../../types/inputProps'
 import {UploadTargetCard} from '../arrayOfPrimitiveUploadTarget'
 

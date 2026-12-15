@@ -1,9 +1,8 @@
 import {isFileSource} from '@sanity/asset-utils'
 import {type AssetSource} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
-import {Flex, Box} from 'ui5'
 
+import {Box, Card, Flex} from '../../../../../ui-kit'
 import {ChangeIndicator} from '../../../../changeIndicators/ChangeIndicator'
 import {AssetSourceBrowser} from '../common/AssetSourceBrowser'
 import {UploadPlaceholder} from '../common/UploadPlaceholder'
@@ -150,7 +149,11 @@ function FileUploadPlaceHolder(props: FileAssetProps & {disableNew?: boolean}) {
   return (
     <Card tone={readOnly ? 'transparent' : 'inherit'} border paddingX={3} paddingY={2} radius={2}>
       {disableNew ? (
-        <Flex alignItems="center" justifyContent="flex-end">
+        <Flex
+          alignItems="center"
+          data-testid="upload-placeholder-browse-only"
+          justifyContent="flex-end"
+        >
           {browseElement}
         </Flex>
       ) : (

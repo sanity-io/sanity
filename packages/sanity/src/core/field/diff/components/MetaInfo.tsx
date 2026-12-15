@@ -1,6 +1,7 @@
 import {type ComponentType, type ReactNode} from 'react'
-import {styled} from 'styled-components'
-import {Text, Box, Flex, Icon, type IconProps} from 'ui5'
+
+import {Box, Flex, Icon, type IconProps, Text} from '../../../../ui-kit'
+import {metaText} from './MetaInfo.css'
 
 /** @internal */
 export interface MetaInfoProps {
@@ -10,10 +11,6 @@ export interface MetaInfoProps {
   children?: ReactNode
   markRemoved?: boolean
 }
-
-const MetaText = styled(Text)`
-  color: inherit;
-`
 
 /** @internal */
 export function MetaInfo(props: MetaInfoProps) {
@@ -28,21 +25,22 @@ export function MetaInfo(props: MetaInfoProps) {
       )}
 
       <Flex gap={2} paddingLeft={2} flexDirection="column">
-        <MetaText
+        <Text
+          className={metaText}
           size={1}
           weight="medium"
-          forwardedAs={markRemoved ? 'del' : 'h3'}
+          as={markRemoved ? 'del' : 'h3'}
           truncate={1}
           trim={true}
         >
           {title}
-        </MetaText>
+        </Text>
 
         {action && <div>{action}</div>}
 
-        <MetaText size={0} truncate={1} forwardedAs="div" trim={true}>
+        <Text className={metaText} size={0} truncate={1} as="div" trim={true}>
           {children}
-        </MetaText>
+        </Text>
       </Flex>
     </Flex>
   )

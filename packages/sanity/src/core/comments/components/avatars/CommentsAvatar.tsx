@@ -1,13 +1,14 @@
 import {type User} from '@sanity/types'
-import {Avatar, type AvatarProps} from '@sanity/ui'
+import {clsx} from 'clsx'
 import {useMemo} from 'react'
-import {styled} from 'styled-components'
 
-const StyledAvatar = styled(Avatar)`
-  svg > ellipse {
-    stroke: transparent;
-  }
-`
+import {Avatar, type AvatarProps} from '../../../../ui-kit'
+import {commentsAvatar} from './CommentsAvatar.css'
+
+function StyledAvatar(props: AvatarProps) {
+  const {className, ...rest} = props
+  return <Avatar {...rest} className={clsx(commentsAvatar, className)} />
+}
 
 const SYMBOLS = /[^\p{Alpha}\p{White_Space}]/gu
 const WHITESPACE = /\p{White_Space}+/u

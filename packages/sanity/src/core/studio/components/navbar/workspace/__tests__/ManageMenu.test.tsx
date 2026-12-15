@@ -1,11 +1,10 @@
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, render, screen} from '@testing-library/react'
 import {type ReactNode} from 'react'
 import {preloadObservablePromise} from 'react-rx'
 import {of, Subject} from 'rxjs'
 import {describe, expect, it, vi} from 'vitest'
 
+import {LayerProvider, KitProvider} from '../../../../../../ui-kit'
 import {type WorkspaceSummary} from '../../../../../config/types'
 import {ManageMenu} from '../ManageMenu'
 
@@ -23,11 +22,10 @@ vi.mock('../../../../activeWorkspaceMatcher/useActiveWorkspace', () => ({
   }),
 }))
 
-const theme = buildTheme()
 const wrapper = ({children}: {children: ReactNode}) => (
-  <ThemeProvider theme={theme}>
+  <KitProvider>
     <LayerProvider>{children}</LayerProvider>
-  </ThemeProvider>
+  </KitProvider>
 )
 
 const projectNameSkeleton = () => document.querySelector('[data-ui="TextSkeleton"]')

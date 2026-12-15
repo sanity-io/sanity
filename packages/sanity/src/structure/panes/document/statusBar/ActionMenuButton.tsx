@@ -155,7 +155,7 @@ export function ActionMenuListItem(props: ActionMenuListItemProps) {
       icon={actionState.icon}
       onClick={handleClick}
       text={actionState.label}
-      tone={actionState.tone}
+      tone={actionState.tone === 'neutral' ? 'default' : actionState.tone}
       {...(actionState.disabled && {tooltipProps: {content: actionState.title}})}
     />
   )

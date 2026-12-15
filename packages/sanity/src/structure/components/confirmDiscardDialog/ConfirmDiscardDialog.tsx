@@ -1,8 +1,8 @@
 import {useId} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text} from 'ui5'
 
 import {Dialog} from '../../../ui-components/dialog/Dialog'
+import {Text} from '../../../ui-kit'
 import {structureLocaleNamespace} from '../../i18n'
 
 interface ConfirmDiscardDialogProps {

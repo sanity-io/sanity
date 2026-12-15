@@ -1,6 +1,6 @@
-import {TextInput} from '@sanity/ui'
 import {type ComponentProps, type RefAttributes} from 'react'
 
+import {TextInput} from '../../../../../../../ui-kit'
 import {CustomTextInputBox} from './CustomTextInputBox'
 
 interface CustomTextInputProps extends ComponentProps<typeof TextInput> {

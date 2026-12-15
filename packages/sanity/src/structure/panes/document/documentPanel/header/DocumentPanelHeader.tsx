@@ -4,8 +4,7 @@ import {CollapseIcon} from '@sanity/icons/Collapse'
 import {ExpandIcon} from '@sanity/icons/Expand'
 import {SplitVerticalIcon} from '@sanity/icons/SplitVertical'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
-import {getTheme_v2, rgba} from '@sanity/ui/theme'
+import {clsx} from 'clsx'
 import {
   memo,
   useCallback,
@@ -13,12 +12,11 @@ import {
   useMemo,
   useRef,
   useState,
+  type ReactNode,
   type RefAttributes,
 } from 'react'
 import {type DocumentActionDescription, useWorkspace} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {css, styled} from 'styled-components'
-import {Flex, Box} from 'ui5'
 
 import {useZIndex} from '../../../../../core/components/zOffsets/useZIndex'
 import {useFieldActions} from '../../../../../core/form/field/actions/useFieldActions'
@@ -26,6 +24,7 @@ import {FieldPresenceInner} from '../../../../../core/presence/FieldPresence'
 import {useDocumentPresence} from '../../../../../core/store/presence/useDocumentPresence'
 import {Button} from '../../../../../ui-components/button/Button'
 import {TooltipDelayGroupProvider} from '../../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
+import {Box, Card, Flex} from '../../../../../ui-kit'
 import {PaneContextMenuButton} from '../../../../components/pane/PaneContextMenuButton'
 import {PaneHeader} from '../../../../components/pane/PaneHeader'
 import {PaneHeaderActionButton} from '../../../../components/pane/PaneHeaderActionButton'
@@ -48,6 +47,7 @@ import {useDocumentPane} from '../../useDocumentPane'
 import {DocumentPaneCollapsed, DocumentPaneMaximized} from './__telemetry__/focus.telemetry'
 import {CopyDocumentActions} from './CopyDocumentActions'
 import {DocumentHeaderTitle} from './DocumentHeaderTitle'
+import {horizontalScroller, horizontalScrollerGradient} from './DocumentPanelHeader.css'
 import {DocumentPanelNavigation} from './DocumentPanelNavigation/DocumentPanelNavigation'
 import {getHeaderPresence} from './getHeaderPresence'
 import {useChipScrollPosition} from './hook/useChipScrollPosition'
@@ -57,41 +57,15 @@ export interface DocumentPanelHeaderProps {
   menuItems: PaneMenuItem[]
 }
 
-const HorizontalScroller = styled(Card)<{$showGradient: boolean}>((props) => {
-  const theme = getTheme_v2(props.theme)
+function HorizontalScroller(props: {showGradient: boolean; children: ReactNode}) {
+  const {showGradient, children} = props
 
-  return css`
-    z-index: 1;
-    flex: 1;
-    position: relative;
-    > div {
-      /* scrollbar-width is not inherited, so it has to be set on the element that scrolls */
-      scrollbar-width: none;
-      &::-webkit-scrollbar {
-        width: 0;
-        height: 0;
-      }
-    }
-
-    ${
-      props.$showGradient &&
-      css`
-        &::after {
-          content: '';
-          display: block;
-          position: absolute;
-          top: 0;
-          right: 0;
-          bottom: 0;
-          width: 150px;
-          background: linear-gradient(to right, ${rgba(theme.color.bg, 0)}, var(--card-bg-color));
-          transition: 'opacity 300ms ease-out';
-          pointer-events: none;
-        }
-      `
-    }
-  `
-})
+  return (
+    <Card className={clsx(horizontalScroller, showGradient && horizontalScrollerGradient)}>
+      {children}
+    </Card>
+  )
+}
 
 export const DocumentPanelHeader = memo(function DocumentPanelHeader(
   _props: DocumentPanelHeaderProps & RefAttributes<HTMLDivElement>,
@@ -229,7 +203,7 @@ export const DocumentPanelHeader = memo(function DocumentPanelHeader(
               // Variants switch the inventory on today; checking both keeps the navigation for variants if
               // that coupling is ever removed.
               beta?.variants?.enabled === true || hasDocumentGroupInventory ? (
-                <HorizontalScroller $showGradient={showGradient}>
+                <HorizontalScroller showGradient={showGradient}>
                   <Flex
                     flexBasis="0%"
                     flexGrow={1}
@@ -244,7 +218,7 @@ export const DocumentPanelHeader = memo(function DocumentPanelHeader(
                   </Flex>
                 </HorizontalScroller>
               ) : (
-                <HorizontalScroller $showGradient={showGradient}>
+                <HorizontalScroller showGradient={showGradient}>
                   <Flex
                     flexBasis="0%"
                     flexGrow={1}

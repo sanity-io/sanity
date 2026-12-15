@@ -1,7 +1,7 @@
 import {type ReactElement, type ReactNode} from 'react'
-import {Text, type TextProps, Box} from 'ui5'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
+import {Box, Text, type TextProps} from '../../../ui-kit'
 import {getReleaseTitleDetails} from '../util/getReleaseTitleDetails'
 
 /** @internal */

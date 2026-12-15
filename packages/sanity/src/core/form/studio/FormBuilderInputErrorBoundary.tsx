@@ -1,9 +1,8 @@
-import {Card} from '@sanity/ui'
 import {useState} from 'react'
-import {Code, Text, VStack, Box} from 'ui5'
 import {useHotModuleReload} from 'use-hot-module-reload'
 
 import {ErrorBoundary} from '../../../ui-components/errorBoundary/ErrorBoundary'
+import {Box, Card, Code, Text, VStack} from '../../../ui-kit'
 import {SchemaError} from '../../config/SchemaError'
 import {isDev} from '../../environment'
 import {useTranslation} from '../../i18n/hooks/useTranslation'

@@ -1,7 +1,6 @@
-import {Card} from '@sanity/ui'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, VStack} from 'ui5'
 
+import {Card, Flex, Text, VStack} from '../../../ui-kit'
 import {structureLocaleNamespace} from '../../i18n'
 import {useDocumentPane} from '../../panes/document/useDocumentPane'
 import {CrossDatasetIncomingReferenceType} from './CrossDatasetIncomingReference/CrossDatasetIncomingReferenceType'

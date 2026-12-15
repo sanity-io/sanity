@@ -1,9 +1,9 @@
 import {CropIcon} from '@sanity/icons/Crop'
-import {Skeleton} from '@sanity/ui'
 import {type MouseEventHandler, type ReactNode, type RefObject} from 'react'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {TooltipDelayGroupProvider} from '../../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
+import {Skeleton} from '../../../../../ui-kit'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {MenuActionsWrapper} from '../common/MenuActionsWrapper.styled'
 import {OptionsMenuPopover} from '../common/OptionsMenuPopover'

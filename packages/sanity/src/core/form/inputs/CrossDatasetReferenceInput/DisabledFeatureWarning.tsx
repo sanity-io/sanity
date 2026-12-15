@@ -1,11 +1,10 @@
 import {ResetIcon} from '@sanity/icons/Reset'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {type CrossDatasetReferenceValue} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {useMemo} from 'react'
-import {Text, Flex, VStack, Icon, Link, Box} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {Box, Card, Flex, Icon, Link, Text, VStack} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
 

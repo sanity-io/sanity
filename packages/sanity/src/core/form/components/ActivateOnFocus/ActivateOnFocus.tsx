@@ -1,14 +1,14 @@
 import {type KeyboardEvent, type ReactNode, useCallback, useMemo, useState} from 'react'
-// This is transitional in order to track usage of the ActivateOnFocusPart part from within the form-builder package
-import {Text} from 'ui5'
 
+// This is transitional in order to track usage of the ActivateOnFocusPart part from within the form-builder package
+import {Card, Flex, Text} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {
-  CardContainer,
-  ContentContainer,
-  FlexContainer,
-  OverlayContainer,
-} from './ActivateOnFocus.styles'
+  cardContainer,
+  contentContainer,
+  flexContainer,
+  overlayContainer,
+} from './ActivateOnFocus.css'
 
 const isTouchDevice = () =>
   (typeof window !== 'undefined' && 'ontouchstart' in window) ||
@@ -94,7 +94,8 @@ export function ActivateOnFocus(props: ActivateOnFocusProps) {
   }, [focused, message, t])
 
   return (
-    <OverlayContainer
+    <div
+      className={overlayContainer}
       onBlur={handleBlur}
       onClick={handleClick}
       onFocus={handleOnFocus}
@@ -102,22 +103,27 @@ export function ActivateOnFocus(props: ActivateOnFocusProps) {
       onDragEnter={handleDragEnter}
     >
       {isOverlayActive && (
-        <FlexContainer
+        <Flex
+          className={flexContainer}
           data-testid="activate-overlay"
           tabIndex={0}
           alignItems="center"
           justifyContent="center"
         >
-          <CardContainer
+          <Card
+            className={cardContainer}
+            data-activate-overlay-card=""
             // Almost all input elements have radius=1, and this component is
             // typically used for overlaying input elements.
             // @todo Consider making `radius` a component property of `ActivateOnFocus`.
             radius={2}
           />
-          <ContentContainer>{msg}</ContentContainer>
-        </FlexContainer>
+          <div className={contentContainer} data-activate-overlay-content="">
+            {msg}
+          </div>
+        </Flex>
       )}
       {children}
-    </OverlayContainer>
+    </div>
   )
 }

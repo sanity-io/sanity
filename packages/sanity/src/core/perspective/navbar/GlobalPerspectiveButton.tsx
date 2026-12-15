@@ -1,13 +1,17 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {CloseIcon} from '@sanity/icons/Close'
-// oxlint-disable-next-line no-restricted-imports -- the label is an animated node; the studio Button types `text` as a string
-import {Button as UIButton, Card, type ButtonProps as UIButtonProps} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type MouseEvent, useCallback} from 'react'
-import {Text, VStack} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
+import {
+  Button as UIButton,
+  type ButtonProps as UIButtonProps,
+  Card,
+  Text,
+  VStack,
+} from '../../../ui-kit'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {truncateString} from '../../util/unicodeString'
 import {AnimatedTextWidth} from './AnimatedTextWidth'

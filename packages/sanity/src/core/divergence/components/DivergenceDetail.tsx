@@ -2,13 +2,12 @@ import {diffInput, wrap} from '@sanity/diff'
 import {ArrowLeftIcon} from '@sanity/icons/ArrowLeft'
 import {ArrowRightIcon} from '@sanity/icons/ArrowRight'
 import {CloseIcon} from '@sanity/icons/Close'
-import {Card, Skeleton, useLayer} from '@sanity/ui'
 import {fromString} from '@sanity/util/paths'
 import {type RefObject, type ComponentType, Fragment} from 'react'
 import {DocumentChangeContext} from 'sanity/_singletons'
-import {Spinner, Text, Box, Flex, type Space} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
+import {Box, Card, Flex, Skeleton, type Space, Spinner, Text, useLayer} from '../../../ui-kit'
 import {type DiffComponent, type DiffComponentOptions} from '../../field/types'
 import {useVersionRelease} from '../../hooks/useVersionRelease'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
@@ -86,7 +85,6 @@ export const DivergenceDetail: ComponentType<DivergenceDetailProps> = ({
     >
       <div ref={containerElement}>
         <DivergenceOverlay
-          open
           border
           radius={3}
           shadow={2}

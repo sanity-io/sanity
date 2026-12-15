@@ -1,10 +1,9 @@
 import {type ReleaseDocument} from '@sanity/client'
-import {useToast} from '@sanity/ui/toast'
 import {type MouseEvent, useState} from 'react'
-import {Text} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
+import {Text, useToast} from '../../../ui-kit'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../i18n/localeNamespaces'
 import {useReleaseOperations} from '../../releases/store/useReleaseOperations'

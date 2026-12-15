@@ -1,11 +1,10 @@
-import {Card, Text} from '@sanity/ui'
-import {VStack} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Card, Text, VStack} from '../../../../../ui-kit'
 import {studioDefaultLocaleResources} from '../../../../i18n/bundles/studio'
 import {
   activeASAPRelease,
@@ -31,25 +30,25 @@ function ReleaseTimeHarness() {
       <Card padding={4}>
         <VStack gap={4}>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium">
+            <Text muted size={1} weight="medium" as="div" trim>
               asap
             </Text>
             <ReleaseTime release={activeASAPRelease} />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium">
+            <Text muted size={1} weight="medium" as="div" trim>
               undecided
             </Text>
             <ReleaseTime release={activeUndecidedRelease} />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium">
+            <Text muted size={1} weight="medium" as="div" trim>
               scheduled
             </Text>
             <ReleaseTime release={scheduledRelease} />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium">
+            <Text muted size={1} weight="medium" as="div" trim>
               archived
             </Text>
             <ReleaseTime release={archivedScheduledRelease} />

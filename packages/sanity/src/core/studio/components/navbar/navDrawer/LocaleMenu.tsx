@@ -1,9 +1,8 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
-import {Card} from '@sanity/ui'
 import {useCallback} from 'react'
-import {VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {Card, VStack} from '../../../../../ui-kit'
 import {useLocale} from '../../../../i18n/hooks/useLocale'
 
 // TODO: re-enable locale selection once schema localization is available

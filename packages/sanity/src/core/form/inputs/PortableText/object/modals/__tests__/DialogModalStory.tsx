@@ -1,9 +1,8 @@
-import {Card, PortalProvider, TextInput, usePortal} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {useMemo} from 'react'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../../test/browser/TestWrapper'
+import {Card, PortalProvider, Text, TextInput, usePortal, VStack} from '../../../../../../../ui-kit'
 import {DefaultEditDialog} from '../DialogModal'
 
 function ObjectEditDialog() {

@@ -1,8 +1,8 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Icon} from 'ui5'
 
 import {ToneIcon} from '../../../ui-components/toneIcon/ToneIcon'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
+import {Icon} from '../../../ui-kit'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {variantsLocaleNamespace} from '../i18n'
 

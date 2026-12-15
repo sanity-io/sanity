@@ -1,30 +1,12 @@
-import {readFileSync} from 'node:fs'
-import {createRequire} from 'node:module'
-import {dirname, join} from 'node:path'
-
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
-import {afterAll, beforeAll, describe, expect, it, vi} from 'vitest'
+import {describe, expect, it, vi} from 'vitest'
 
+import {KitProvider} from '../../../../ui-kit'
 import {TagInput} from './tagInput'
 
 vi.mock('../../../i18n/hooks/useTranslation', () => ({
   useTranslation: () => ({t: (key: string) => key}),
 }))
-
-// The paddings under test are `ui5` utility classes, and the jsdom suite loads no stylesheet, so
-// `getComputedStyle` would report `0px` on both sides and the assertions below would not
-// distinguish the regression from the fix. Load the stylesheet for this file; its `node` export
-// condition is a no-op shim, hence the path through the package manifest.
-const ui5Styles = document.createElement('style')
-beforeAll(() => {
-  const ui5Manifest = createRequire(import.meta.url).resolve('ui5/package.json')
-  ui5Styles.textContent = readFileSync(join(dirname(ui5Manifest), 'dist/styles.css'), 'utf8')
-  document.head.append(ui5Styles)
-})
-afterAll(() => {
-  ui5Styles.remove()
-})
 
 // Reproduces https://github.com/sanity-io/sanity/issues/13429
 //
@@ -40,10 +22,9 @@ afterAll(() => {
 // left-only padding, so the text sits flush against the left edge.
 function renderTag({readOnly}: {readOnly: boolean}) {
   return render(
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    <ThemeProvider theme={studioTheme}>
+    <KitProvider>
       <TagInput readOnly={readOnly} value={[{value: 'Robert De Niro'}]} />
-    </ThemeProvider>,
+    </KitProvider>,
   )
 }
 
@@ -63,15 +44,12 @@ describe('TagInput tag padding (regression: #13429)', () => {
     renderTag({readOnly: true})
 
     const box = getTagBox('Robert De Niro')
-    const style = window.getComputedStyle(box)
-    const left = style.paddingLeft
-    const right = style.paddingRight
+    const left = box.style.getPropertyValue('--kit-padding-left')
+    const right = box.style.getPropertyValue('--kit-padding-right')
 
-    // Both should be non-empty and non-zero. On `main` the readOnly Tag has
-    // `paddingLeft={2}` and no right-side padding, so `right` is empty/'0px'
-    // and the text is left-shifted inside the pill.
+    // Both should be set. On `main` the readOnly Tag has `paddingLeft={2}` and no right-side
+    // padding, so `right` is empty and the text is left-shifted inside the pill.
     expect(left).not.toBe('')
-    expect(left).not.toBe('0px')
 
     // The regression assertion: right padding must match left padding so the
     // pill text is visually centered when the remove button is not rendered.
@@ -83,14 +61,14 @@ describe('TagInput tag padding (regression: #13429)', () => {
     // structural issue as readOnly (remove button hidden, so the Box needs
     // its own right-side padding to keep the text centered).
     render(
-      // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-      <ThemeProvider theme={studioTheme}>
+      <KitProvider>
         <TagInput disabled value={[{value: 'Robert De Niro'}]} />
-      </ThemeProvider>,
+      </KitProvider>,
     )
 
     const box = getTagBox('Robert De Niro')
-    const style = window.getComputedStyle(box)
-    expect(style.paddingRight).toBe(style.paddingLeft)
+    const left = box.style.getPropertyValue('--kit-padding-left')
+    expect(left).not.toBe('')
+    expect(box.style.getPropertyValue('--kit-padding-right')).toBe(left)
   })
 })

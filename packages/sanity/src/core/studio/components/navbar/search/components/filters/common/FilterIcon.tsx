@@ -1,6 +1,6 @@
 import {UnknownIcon} from '@sanity/icons/Unknown'
-import {Icon} from 'ui5'
 
+import {Icon} from '../../../../../../../../ui-kit'
 import {useSearchState} from '../../../contexts/search/useSearchState'
 import {getFilterDefinition} from '../../../definitions/filters'
 import {type SearchFilter} from '../../../types'

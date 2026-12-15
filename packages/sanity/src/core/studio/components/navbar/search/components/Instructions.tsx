@@ -1,7 +1,6 @@
 import {ControlsIcon} from '@sanity/icons/Controls'
-import {Inline} from '@sanity/ui'
-import {Text, Flex, Icon} from 'ui5'
 
+import {Flex, Icon, Inline, Text} from '../../../../../../ui-kit'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../../../i18n/Translate'
 

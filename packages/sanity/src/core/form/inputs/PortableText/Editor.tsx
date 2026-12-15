@@ -5,25 +5,34 @@ import {
   type RangeDecoration,
 } from '@portabletext/editor'
 import {type Path} from '@sanity/types'
-import {BoundaryElementProvider, useBoundaryElement, useGlobalKeyDown, useLayer} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
+import {clsx} from 'clsx'
 import {type ReactNode, useCallback, useMemo, useState} from 'react'
-import {css, styled} from 'styled-components'
 
 import {TooltipDelayGroupProvider} from '../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
+import {
+  BoundaryElementProvider,
+  Card,
+  useBoundaryElement,
+  useGlobalKeyDown,
+  useLayer,
+} from '../../../../ui-kit'
+import {ScrollContainer} from '../../../components/scroll/scrollContainer'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {PresenceOverlay} from '../../../presence/overlay/PresenceOverlay'
 import {type OnPasteFn, type PortableTextInputProps} from '../../types/inputProps'
 import {useFormBuilder} from '../../useFormBuilder'
 import {usePortableTextMemberSchemaTypes} from './contexts/PortableTextMemberSchemaTypes'
 import {
-  EditableCard,
-  EditableContent,
-  EditableWrapper,
-  Root,
-  Scroller,
-  ToolbarCard,
-} from './Editor.styles'
+  editableCard,
+  editableContentFullscreen,
+  editableWrapper,
+  placeholder,
+  root,
+  rootMultiLine,
+  rootOneLine,
+  scroller,
+  toolbarCard,
+} from './Editor.css'
 import {type PortableTextInputHotkeys} from './hooks/useHotKeys'
 import {useInitialSelection} from './hooks/useInitialSelection'
 import {useScrollSelectionIntoView} from './hooks/useScrollSelectionIntoView'
@@ -35,13 +44,6 @@ const noOutlineStyle = {outline: 'none'} as const
 // The <FormBuilder> id that represents the default (document pane) form layout.
 // This is used to determine whether this editor should apply document pane specific styling.
 const FORM_BUILDER_DEFAULT_ID = 'root'
-
-const PlaceholderWrapper = styled.span((props) => {
-  const {color} = getTheme_v2(props.theme)
-  return css`
-    color: ${color.input.default.enabled.placeholder};
-  `
-})
 
 interface EditorProps {
   elementRef: React.RefObject<HTMLDivElement | null>
@@ -112,9 +114,9 @@ export function Editor(props: EditorProps): ReactNode {
 
   const renderPlaceholder = useCallback(
     () => (
-      <PlaceholderWrapper data-testid="pt-input-placeholder">
+      <span className={placeholder} data-testid="pt-input-placeholder">
         {t('inputs.portable-text.empty-placeholder')}
-      </PlaceholderWrapper>
+      </span>
     ),
     [t],
   )
@@ -168,30 +170,32 @@ export function Editor(props: EditorProps): ReactNode {
   const collapsibleToolbar = id === FORM_BUILDER_DEFAULT_ID
 
   const editableContent = (
-    <EditableContent $isFullscreen={isFullscreen}>
-      <EditableWrapper
-        $isFullscreen={isFullscreen}
-        $isOneLine={isOneLine}
+    <div className={isFullscreen ? editableContentFullscreen : undefined}>
+      <Card
+        className={editableWrapper}
+        data-fullscreen={isFullscreen}
+        data-one-line={isOneLine ? '' : undefined}
         tone={readOnly ? 'transparent' : 'default'}
       >
         <BoundaryElementProvider element={isFullscreen ? scrollElement : boundaryElement}>
           {editable}
         </BoundaryElementProvider>
-      </EditableWrapper>
-    </EditableContent>
+      </Card>
+    </div>
   )
 
   return (
-    <Root
+    <Card
+      className={clsx(root, isOneLine ? rootOneLine : rootMultiLine)}
       data-fullscreen={isFullscreen}
       data-testid="pt-editor"
+      display="flex"
       ref={setRootElement}
-      $isOneLine={isOneLine}
     >
       {isActive && !hideToolbar && (
         <BoundaryElementProvider element={isFullscreen ? rootElement : boundaryElement}>
           <TooltipDelayGroupProvider>
-            <ToolbarCard data-testid="pt-editor__toolbar-card" shadow={1}>
+            <Card className={toolbarCard} data-testid="pt-editor__toolbar-card" shadow={1}>
               <Toolbar
                 collapsible={collapsibleToolbar}
                 hotkeys={hotkeys}
@@ -200,13 +204,17 @@ export function Editor(props: EditorProps): ReactNode {
                 onToggleFullscreen={onToggleFullscreen}
                 readOnly={readOnly}
               />
-            </ToolbarCard>
+            </Card>
           </TooltipDelayGroupProvider>
         </BoundaryElementProvider>
       )}
 
-      <EditableCard flex={1} tone={readOnly ? 'transparent' : 'default'}>
-        <Scroller ref={setScrollElement} data-testid="pt-editor__scroller">
+      <Card className={editableCard} flex={1} tone={readOnly ? 'transparent' : 'default'}>
+        <ScrollContainer
+          className={scroller}
+          ref={setScrollElement}
+          data-testid="pt-editor__scroller"
+        >
           {/*
            * The presence cursors of other users register with the surrounding presence overlay
            * (the document pane's), which shows their avatar at the edge of this scroller when a
@@ -214,10 +222,10 @@ export function Editor(props: EditorProps): ReactNode {
            * it gets its own overlay inside the scroller instead.
            */}
           {isFullscreen ? <PresenceOverlay>{editableContent}</PresenceOverlay> : editableContent}
-        </Scroller>
+        </ScrollContainer>
 
         <div data-portal="" ref={setPortalElement} />
-      </EditableCard>
-    </Root>
+      </Card>
+    </Card>
   )
 }

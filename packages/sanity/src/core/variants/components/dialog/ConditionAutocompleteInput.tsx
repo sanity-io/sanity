@@ -1,6 +1,6 @@
-import {Autocomplete} from '@sanity/ui/autocomplete'
 import {useCallback, useId, useState} from 'react'
 
+import {Autocomplete} from '../../../../ui-kit'
 import {type ConditionSuggestionOption, filterConditionOption} from './conditionSuggestions'
 
 interface ConditionAutocompleteInputProps {

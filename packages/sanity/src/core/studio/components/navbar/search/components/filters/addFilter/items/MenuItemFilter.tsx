@@ -1,10 +1,6 @@
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button, // Button with specific styling and children.
-} from '@sanity/ui'
 import {memo, useCallback} from 'react'
-import {Box, type MarginProps, type PaddingProps} from 'ui5'
 
+import {Box, Button, type MarginProps, type PaddingProps} from '../../../../../../../../../ui-kit'
 import {useSearchState} from '../../../../contexts/search/useSearchState'
 import {type FilterMenuItemFilter} from '../../../../types'
 import {getFilterKey} from '../../../../utils/filterUtils'
