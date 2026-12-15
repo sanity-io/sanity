@@ -1,9 +1,12 @@
+import {defineLocalesResources} from '../../i18n/helpers'
+
 /**
  * Defined locale strings for the diff view, in US English.
  *
  * @internal
  */
-const diffViewLocaleStrings = {
+// oxlint-disable-next-line no-deprecated -- the locales repository finds namespaces through this helper
+const diffViewLocaleStrings = defineLocalesResources('diff-view', {
   /** The error message shown when the specified document comparison mode is not supported */
   'compare-version.error.invalidModeParam':
     '"{{input}}" is not a supported document comparison mode.',
@@ -43,7 +46,7 @@ const diffViewLocaleStrings = {
   'compare-versions.side.reference': 'Reference',
   /** The label before the right side's picker in Compare versions: the version whose changes are marked */
   'compare-versions.side.compared': 'Comparing with',
-}
+})
 
 /**
  * @internal
