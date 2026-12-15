@@ -127,22 +127,26 @@ gh pr ready
 
 ## Keep internal details out
 
-PR descriptions are public. Write them free of:
+This repository is public, so everything written to it is public: commit messages, PR titles and descriptions, review comments, issues, code comments, changesets, and docs. Write all of them free of:
 
-- Customer, client, and organization names
-- Project IDs, dataset names, domains, and URLs
+- Customer names. Never mention a customer by name, even when the customer is the reason for the change
+- Anything else that identifies a customer: client and organization names, project IDs, dataset names, domains and URLs, customer-specific schema or field names
 - People's names
-- Customer-specific schema or field names
 - Support tickets and support case details
-- Internal system, service, and architecture details
+- Internal ticket IDs and links
+- Private repositories, and their pull requests and issues
+- Internal services and how they work, and other internal system and architecture details
+- Restricted packages
+- Rollout order and deploy status
+- Internal discussions, such as Slack channels and threads
 - Long-term architecture direction, unreleased plans, roadmap, and company strategy
 - Any other sensitive internal information
 
-Describe the problem generically: "multi-region workspaces with role-based access" in place of a customer's name. Reference a ticket by its ID or link, or say it came from Slack. When a source (ticket, Slack thread, support case, conversation) contains such details, the description states the problem generically and the specifics go in the report to the user, never in the body.
+Describe the change in terms of the public package and its users: "multi-region workspaces with role-based access" in place of a customer's name. When the change depends on private work, say that it depends on a backend change, without names or links. When a source (ticket, Slack thread, support case, conversation) contains such details, state the problem generically and put the specifics in the report to the user, never in the repository.
 
 ## Release notes checklist
 
-- [ ] Description contains none of the details in "Keep internal details out": scrubbed or rewritten generically, with anything scrubbed flagged in the report to the user
+- [ ] Title, description, and commit messages contain none of the details in "Keep internal details out", and no customer names: scrubbed or rewritten generically, with anything scrubbed flagged in the report to the user
 - [ ] Written for end users, not internal engineers
 - [ ] Includes code snippets for new APIs or changed behavior
 - [ ] Mentions breaking changes prominently
