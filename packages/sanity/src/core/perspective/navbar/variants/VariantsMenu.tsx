@@ -4,7 +4,16 @@ import {SearchIcon} from '@sanity/icons/Search'
 import {TextInput} from '@sanity/ui'
 // oxlint-disable-next-line no-restricted-imports -- audience rows lay out their own content, which the ui-components MenuItem does not take
 import {MenuItem as UIMenuItem} from '@sanity/ui/menu'
-import {type ReactNode, Suspense, use, useCallback, useMemo, useState, type JSX} from 'react'
+import {
+  type ReactNode,
+  Suspense,
+  use,
+  useCallback,
+  useMemo,
+  useRef,
+  useState,
+  type JSX,
+} from 'react'
 import {VariantsModePromiseContext} from 'sanity/_singletons'
 import {useIntentLink} from 'sanity/router'
 import {Text, Flex, Box, Icon} from 'ui5'
@@ -200,7 +209,12 @@ export function VariantsMenu({
     [setVariant, typeKey],
   )
 
+  const listRef = useRef<HTMLDivElement>(null)
   const handleFilterChange = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
+    // Back to the top before the list shrinks: the browser clamps the scroll position of a list a
+    // filter leaves too short to scroll without updating its scroll timeline, so the fades would
+    // stay as they were
+    if (listRef.current) listRef.current.scrollTop = 0
     setFilterQuery(event.currentTarget.value)
   }, [])
 
@@ -283,6 +297,7 @@ export function VariantsMenu({
                 flexShrink={1}
                 minHeight="0"
                 overflowY="auto"
+                ref={listRef}
               >
                 {/* Menu items are flex children with min-height: 0, so they collapse
                 when they sit directly in this scroller. Keep them in a column

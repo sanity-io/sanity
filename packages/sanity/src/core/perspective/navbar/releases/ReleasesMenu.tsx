@@ -3,7 +3,7 @@ import {SearchIcon} from '@sanity/icons/Search'
 // oxlint-disable-next-line no-restricted-imports -- the chevron trigger needs the hit-area style only @sanity/ui Button accepts
 import {Button, TextInput} from '@sanity/ui'
 import {clsx} from 'clsx'
-import {type ChangeEvent, lazy, Suspense, useCallback, useState} from 'react'
+import {type ChangeEvent, lazy, Suspense, useCallback, useRef, useState} from 'react'
 import {styled} from 'styled-components'
 import {Box, Flex} from 'ui5'
 
@@ -154,7 +154,12 @@ export function ReleasesMenu({
     setCreateBundleDialogOpen(false)
   }, [])
 
+  const listRef = useRef<HTMLDivElement>(null)
   const handleFilterChange = useCallback((event: ChangeEvent<HTMLInputElement>) => {
+    // Back to the top before the list shrinks: the browser clamps the scroll position of a list a
+    // filter leaves too short to scroll without updating its scroll timeline, so the fades would
+    // stay as they were
+    if (listRef.current) listRef.current.scrollTop = 0
     setFilterQuery(event.currentTarget.value)
   }, [])
 
@@ -225,6 +230,7 @@ export function ReleasesMenu({
               className={variantsEnabled ? menuOverflowScroller : undefined}
               flexDirection="column"
               overflowY="auto"
+              ref={listRef}
             >
               <ReleasesList
                 areReleasesEnabled={areReleasesEnabled}

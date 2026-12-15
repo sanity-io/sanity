@@ -1,5 +1,12 @@
 import {Text, TextInput} from '@sanity/ui'
-import {type ChangeEvent, type ReactElement, type ReactNode, useCallback, useId} from 'react'
+import {
+  type ChangeEvent,
+  type ReactElement,
+  type ReactNode,
+  useCallback,
+  useId,
+  useRef,
+} from 'react'
 import {useTranslation} from 'sanity/i18n'
 import {Box, Flex, Eyebrow} from 'ui5'
 
@@ -70,8 +77,15 @@ export function DocumentNavigationMenu(props: DocumentNavigationMenuProps) {
   const visibleSections = sections.filter((section) => section.items.length > 0)
   const hasMatches = Boolean(leadingItems) || visibleSections.length > 0
 
+  const listRef = useRef<HTMLDivElement>(null)
   const handleFilterChange = useCallback(
-    (event: ChangeEvent<HTMLInputElement>) => onFilterChange(event.currentTarget.value),
+    (event: ChangeEvent<HTMLInputElement>) => {
+      // Back to the top before the list shrinks: the browser clamps the scroll position of a list a
+      // filter leaves too short to scroll without updating its scroll timeline, so the fades would
+      // stay as they were
+      if (listRef.current) listRef.current.scrollTop = 0
+      onFilterChange(event.currentTarget.value)
+    },
     [onFilterChange],
   )
   const handleClose = useCallback(() => onFilterChange(''), [onFilterChange])
@@ -102,6 +116,7 @@ export function DocumentNavigationMenu(props: DocumentNavigationMenuProps) {
               flexShrink={1}
               minHeight="0"
               overflowY="auto"
+              ref={listRef}
             >
               {/* Menu items are flex children with min-height: 0, so they collapse when they sit
               directly in this scroller. Keep them in a column that sizes to its content. The 4px
