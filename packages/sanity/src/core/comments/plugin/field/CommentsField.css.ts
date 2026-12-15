@@ -1,6 +1,6 @@
 import {css} from '#styled-system/css'
 
-// `COMMENTS_HIGHLIGHT_HUE_KEY` is 'yellow'
+// The comments highlight hue is yellow
 export const highlightDiv = css({
   mixBlendMode: 'multiply',
   borderRadius: '{radii.3}',

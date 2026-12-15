@@ -1,6 +1,6 @@
 import {css} from '#styled-system/css'
 
-// `COMMENTS_HIGHLIGHT_HUE_KEY` is 'yellow'
+// The comments highlight hue is yellow
 export const highlightSpan = css({
   'boxSizing': 'border-box',
   'transition': 'background-color 100ms ease, border-color 100ms ease',

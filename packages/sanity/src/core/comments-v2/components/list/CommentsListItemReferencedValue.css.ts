@@ -1,6 +1,6 @@
 import {css} from '#styled-system/css'
 
-// `COMMENTS_HIGHLIGHT_HUE_KEY` is 'yellow': an unlinked value is gray
+// The comments highlight hue is yellow: an unlinked value is gray
 export const blockQuoteStack = css({
   'wordBreak': 'break-word',
   'borderLeft': '2px solid {colors.palette.gray.300}',

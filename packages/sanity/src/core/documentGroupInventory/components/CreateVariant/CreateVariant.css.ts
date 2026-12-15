@@ -1,7 +1,5 @@
 import {css} from '#styled-system/css'
 
-export const inventoryContainerName = 'sanity-document-group-inventory'
-
 /** The inset card holding the form. Its padding is set by the Card. */
 export const createVariantCard = css({
   minWidth: 0,

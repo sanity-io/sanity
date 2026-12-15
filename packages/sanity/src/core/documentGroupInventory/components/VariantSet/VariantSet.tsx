@@ -2,10 +2,10 @@ import {clsx} from 'clsx'
 import {type ComponentProps} from 'react'
 
 import {Card} from '../../../../ui-kit'
-import {MARK_COLUMN_WIDTH, PRESENCE_COLUMN_WIDTH} from './columns'
+import {PRESENCE_COLUMN_WIDTH} from './columns'
 import {variantSet, variantSetRows} from './VariantSet.css'
 
-export {MARK_COLUMN_WIDTH, PRESENCE_COLUMN_WIDTH}
+export {PRESENCE_COLUMN_WIDTH}
 
 /**
  * One grid for a set's header and its rows, which are subgrids of it (see `VariantSet.css.ts`).
