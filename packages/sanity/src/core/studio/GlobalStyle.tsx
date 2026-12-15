@@ -1,13 +1,17 @@
-import {PortalProvider, usePortal} from '@sanity/ui'
-import {getTheme_v2, rgba} from '@sanity/ui/theme'
-import {type ComponentType, type ReactNode, useState} from 'react'
-import {createGlobalStyle, css} from 'styled-components'
+import {useTheme_v2 as useThemeV2} from '@sanity/ui'
+import {rgba} from '@sanity/ui/theme'
+import {useInsertionEffect, useState} from 'react'
 
-import {STUDIO_ROOT_PORTAL_ELEMENT} from './constants'
-import {useWorkspace} from './workspace'
-
-const SCROLLBAR_SIZE = 12 // px
-const SCROLLBAR_BORDER_SIZE = 4 // px
+import {
+  bgColorVar,
+  borderColorVar,
+  GLOBAL_STYLES_ATTRIBUTE,
+  mutedFgColorVar,
+  resizerImageVar,
+  selectionColorVar,
+  textFontFamilyVar,
+  textMediumWeightVar,
+} from './globalStyles'
 
 // Construct a resize handle icon as a data URI, to be displayed in browsers that support the `::-webkit-resizer` selector.
 function buildResizeHandleDataUri(hexColor: string) {
@@ -16,132 +20,80 @@ function buildResizeHandleDataUri(hexColor: string) {
   return `url("data:image/svg+xml,${encodedSvg}")`
 }
 
-export const GlobalStyle: ComponentType = () => {
-  const {
-    advancedVersionControl: {enabled: advancedVersionControlEnabled},
-  } = useWorkspace()
+type Vars = Record<string, string>
 
-  return <GlobalStyleSheet $documentEditorGutterEnabled={advancedVersionControlEnabled} />
-}
-
-interface Props {
-  $documentEditorGutterEnabled: boolean
-}
-
-const baseRules = css`
-  *::-webkit-resizer {
-    background-image: ${({theme}) => buildResizeHandleDataUri(getTheme_v2(theme).color.icon)};
-    background-repeat: no-repeat;
-    background-position: bottom right;
-  }
-
-  *::-webkit-scrollbar {
-    width: ${SCROLLBAR_SIZE}px;
-    height: ${SCROLLBAR_SIZE}px;
-  }
-
-  *::-webkit-scrollbar-corner {
-    background-color: transparent;
-  }
-
-  *::-webkit-scrollbar-thumb {
-    background-clip: content-box;
-    background-color: var(--card-border-color, ${({theme}) => getTheme_v2(theme).color.border});
-    border: ${SCROLLBAR_BORDER_SIZE}px solid transparent;
-  }
-
-  *::-webkit-scrollbar-thumb:hover {
-    background-color: var(--card-muted-fg-color, ${({theme}) => getTheme_v2(theme).color.muted.fg});
-  }
-
-  *::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  *::selection {
-    background-color: ${({theme}) => rgba(getTheme_v2(theme).color.focusRing, 0.3)};
-  }
-
-  b,
-  strong {
-    font-weight: ${({theme}) => getTheme_v2(theme).font.text.weights.medium};
-  }
-`
-
-// Also covers what portals outside the studio's root, such as plugin portals on `document.body`.
-const GlobalStyleSheet = createGlobalStyle<Props>(({theme, $documentEditorGutterEnabled}) => {
-  const {color, font} = getTheme_v2(theme)
-
-  return css`
-    ${baseRules}
-
-    html {
-      background-color: ${color.bg};
-    }
-
-    body {
-      scrollbar-gutter: stable;
-    }
-
-    #sanity {
-      font-family: ${font.text.family};
-    }
-  `
-})
-
-// `:where()` keeps each rule as specific as it is unscoped, so editor and plugin rules still win.
-const StudioStyleSheet = createGlobalStyle(({theme}) => {
-  const {font} = getTheme_v2(theme)
-
-  return css`
-    #sanity,
-    [data-sanity-studio] {
-      font-family: ${font.text.family};
-    }
-
-    :where(#sanity, [data-sanity-studio]) {
-      ${baseRules}
-    }
-  `
-})
+const VAR_NAMES = [
+  resizerImageVar,
+  borderColorVar,
+  mutedFgColorVar,
+  selectionColorVar,
+  bgColorVar,
+  textFontFamilyVar,
+  textMediumWeightVar,
+]
 
 /**
- * Applies the studio's base styles inside the host's `#sanity` or `data-sanity-studio` element, and
- * portals overlays into an element inside the studio.
- * @internal
+ * Studios mounted in the same document share `<html>`. The most recently mounted instance's
+ * values win, like the last injected global stylesheet did, a theme change keeps an instance's
+ * position, and unmounting one instance hands the root back to the remaining ones instead of
+ * stripping their values. `Map` preserves insertion order on `set` for an existing key.
  */
-export function StudioStyleScope({children}: {children: ReactNode}): React.JSX.Element {
-  const [portalElement, setPortalElement] = useState<HTMLDivElement | null>(null)
+const instances = new Map<symbol, Vars>()
 
-  return (
-    <>
-      <StudioStyleSheet />
-      <PortalProvider
-        element={portalElement}
-        __unstable_elements={{[STUDIO_ROOT_PORTAL_ELEMENT]: portalElement}}
-      >
-        {children}
-      </PortalProvider>
-      <div data-portal="" ref={setPortalElement} />
-    </>
-  )
+function applyLatest(html: HTMLElement) {
+  let latest: Vars | undefined
+  for (const vars of instances.values()) latest = vars
+  if (latest) {
+    html.setAttribute(GLOBAL_STYLES_ATTRIBUTE, '')
+    for (const [name, value] of Object.entries(latest)) html.style.setProperty(name, value)
+    return
+  }
+  html.removeAttribute(GLOBAL_STYLES_ATTRIBUTE)
+  for (const name of VAR_NAMES) html.style.removeProperty(name)
+}
+
+function mountInstance(html: HTMLElement, id: symbol): () => void {
+  instances.set(id, {})
+  return () => {
+    instances.delete(id)
+    applyLatest(html)
+  }
+}
+
+function updateInstance(html: HTMLElement, id: symbol, vars: Vars) {
+  if (!instances.has(id)) return
+  instances.set(id, vars)
+  applyLatest(html)
 }
 
 /**
- * Portals overlays in `children` to the studio's root portal element, outside any pane's portal.
- * Waits for that element, so an overlay open on mount is not remounted.
- * @internal
+ * Applies the studio's document-level styles (`globalStyles.ts`) by marking `<html>` and feeding
+ * it the theme values those rules read through CSS variables.
  */
-export function StudioRootPortal({children}: {children: ReactNode}): React.JSX.Element | null {
-  const rootPortalElement = usePortal().elements?.[STUDIO_ROOT_PORTAL_ELEMENT]
+export function GlobalStyle(): null {
+  const [id] = useState(() => Symbol('GlobalStyle'))
+  const {color, font} = useThemeV2()
+  const iconColor = color.icon
+  const borderColor = color.border
+  const mutedFgColor = color.muted.fg
+  const focusRingColor = color.focusRing
+  const bgColor = color.bg
+  const fontFamily = font.text.family
+  const mediumWeight = font.text.weights.medium
 
-  if (rootPortalElement === undefined) {
-    return <PortalProvider element={null}>{children}</PortalProvider>
-  }
+  useInsertionEffect(() => mountInstance(document.documentElement, id), [id])
 
-  if (rootPortalElement === null) {
-    return null
-  }
+  useInsertionEffect(() => {
+    updateInstance(document.documentElement, id, {
+      [resizerImageVar]: buildResizeHandleDataUri(iconColor),
+      [borderColorVar]: borderColor,
+      [mutedFgColorVar]: mutedFgColor,
+      [selectionColorVar]: rgba(focusRingColor, 0.3),
+      [bgColorVar]: bgColor,
+      [textFontFamilyVar]: fontFamily,
+      [textMediumWeightVar]: String(mediumWeight),
+    })
+  }, [id, iconColor, borderColor, mutedFgColor, focusRingColor, bgColor, fontFamily, mediumWeight])
 
-  return <PortalProvider element={rootPortalElement}>{children}</PortalProvider>
+  return null
 }
