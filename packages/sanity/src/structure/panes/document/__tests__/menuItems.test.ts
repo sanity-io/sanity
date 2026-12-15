@@ -1,4 +1,5 @@
 import {TransferIcon} from '@sanity/icons/Transfer'
+import {type DocumentInspector} from 'sanity'
 import {type TFunction} from 'sanity/i18n'
 import {describe, expect, test, vi} from 'vitest'
 
@@ -23,12 +24,14 @@ const COMPARE_VERSIONS_ITEM: CompareVersionsMenuItem = {
   title: 'Compare versions',
 }
 
+const INSPECT_INSPECTOR: DocumentInspector = {name: 'inspect', component: () => null}
+
 function menuItems(compareVersionsItem: CompareVersionsMenuItem | null) {
   return getMenuItems({
     features: FEATURES,
     hasValue: true,
-    inspectors: [],
-    inspectorMenuItems: [],
+    inspectors: [INSPECT_INSPECTOR],
+    inspectorMenuItems: [{title: 'Inspect'}],
     previewUrl: null,
     t,
     displayInlineChanges: false,
@@ -41,7 +44,7 @@ describe('getMenuItems', () => {
     const items = menuItems(COMPARE_VERSIONS_ITEM)
 
     expect(items.map((item) => item.title)).toEqual([
-      'document-inspector.menu-item.title',
+      'Inspect',
       'Compare versions',
       'toggle-inline-changes.menu-item.title',
     ])
