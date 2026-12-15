@@ -9,6 +9,7 @@ import {DateIncludeTimeFooter} from '../filters/filter/inputs/date/dateIncludeTi
 import {Instructions} from '../Instructions'
 import {NoResults} from '../NoResults'
 import {SearchHeader} from '../SearchHeader'
+import {SearchPopover} from '../SearchPopover'
 
 const NOOP = () => undefined
 
@@ -105,6 +106,9 @@ export function SearchChromeStory() {
           </VStack>
         </VStack>
       </Card>
+      <SearchProvider>
+        <SearchPopover disableFocusLock onClose={NOOP} open />
+      </SearchProvider>
     </TestWrapper>
   )
 }
