@@ -1,8 +1,10 @@
 import {Card, studioTheme, ThemeProvider} from '@sanity/ui'
 import {render} from '@testing-library/react'
-import {afterAll, beforeAll, describe, expect, it} from 'vitest'
+import {afterAll, beforeAll, describe, expect, it, vi} from 'vitest'
 
 import {ResultJson} from './ResultJson'
+
+vi.mock('sanity', () => ({useColorSchemeValue: () => 'light'}))
 
 function renderResult() {
   return render(
