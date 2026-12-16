@@ -4,7 +4,7 @@ import {UnpublishIcon} from '@sanity/icons/Unpublish'
 import {UsersIcon} from '@sanity/icons/Users'
 import {useCallback, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, IconButton, Text, Button} from 'ui5'
+import {Flex, IconButton, Text, Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -13,7 +13,6 @@ import {type ResolvedRequest} from '../../hooks/useResolvedRequest'
 import {useShareTab} from '../../hooks/useShareTab'
 import {type QueryRequest, type VisionTab} from '../../store/types'
 import {usePendingEdits} from '../../store/VisionActorContext'
-import * as themeStyles from '../themeTokens.module.css'
 import {VisionDialog} from '../VisionDialog'
 import {VisionMenu, VisionMenuButton, VisionMenuItem} from '../VisionMenu'
 import {ExportQueryDialog} from './ExportQueryDialog'
@@ -99,10 +98,9 @@ export function QueryActionsMenu(props: QueryActionsMenuProps) {
       )}
       {shareTab.confirming && (
         <VisionDialog
-          animate
           data-testid="vision-share-tab-dialog"
           footer={
-            <Flex gap={2} justifyContent="flex-end" padding={3}>
+            <Flex gap={2} justifyContent="flex-end">
               <Button
                 // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                 level="tertiary"
@@ -122,11 +120,9 @@ export function QueryActionsMenu(props: QueryActionsMenuProps) {
           onClose={shareTab.cancelShare}
           width={0}
         >
-          <Box className={themeStyles.themeTokens} padding={4}>
-            <Text size={1} as="div" trim={true}>
-              {t('save-query.share-warning')}
-            </Text>
-          </Box>
+          <Text size={1} as="div" trim={true}>
+            {t('save-query.share-warning')}
+          </Text>
         </VisionDialog>
       )}
     </>

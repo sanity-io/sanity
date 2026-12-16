@@ -2,7 +2,7 @@ import {Schema} from '@sanity/schema'
 import {LayerProvider, ThemeProvider} from '@sanity/ui'
 import {buildTheme} from '@sanity/ui/theme'
 import {act, cleanup, fireEvent, render, screen, within} from '@testing-library/react'
-import {type KeyboardEventHandler, type ReactNode, useState} from 'react'
+import {type ReactNode, useState} from 'react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
 import {type Params} from '../../../util/parseParams'
@@ -28,13 +28,8 @@ vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/laz
     ariaLabel: t('calendar.button.aria-label'),
     tooltipText: t('calendar.button.tooltip-text'),
   }),
-  DatePicker: (props: {
-    value?: Date
-    selectTime?: boolean
-    onChange: (date: Date) => void
-    onKeyUp: KeyboardEventHandler<HTMLDivElement>
-  }) => (
-    <div data-testid="date-picker" onKeyUp={props.onKeyUp}>
+  DatePicker: (props: {value?: Date; selectTime?: boolean; onChange: (date: Date) => void}) => (
+    <div data-testid="date-picker">
       <output data-testid="date-picker-value">{props.value?.toISOString() ?? 'none'}</output>
       <output data-testid="date-picker-select-time">{String(props.selectTime)}</output>
       <button onClick={() => props.onChange(new Date(PICKED))} type="button">
@@ -128,15 +123,17 @@ describe('the date and time param input', () => {
   })
 
   it('closes on Escape and on a click outside it', () => {
-    const {openButton} = renderForm()
+    const {openButton, input} = renderForm()
     fireEvent.click(openButton())
-    fireEvent.keyUp(screen.getByTestId('date-picker'), {key: 'Escape'})
+    // Cancelled, so the browser does not also close a dialog the picker is in
+    expect(fireEvent.keyDown(screen.getByTestId('date-picker'), {key: 'Escape'})).toBe(false)
     expect(screen.queryByTestId('date-picker')).toBeNull()
+    expect(document.activeElement).toBe(input)
 
     fireEvent.click(openButton())
     expect(screen.queryByTestId('date-picker')).not.toBeNull()
     act(() => {
-      fireEvent.mouseDown(document.body)
+      fireEvent.pointerDown(document.body)
     })
     expect(screen.queryByTestId('date-picker')).toBeNull()
   })

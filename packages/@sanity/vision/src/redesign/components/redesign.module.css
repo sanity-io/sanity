@@ -1065,6 +1065,14 @@
 }
 
 /*
+ * The date picker's popover holds the Sanity UI 4 tooltips of its calendar, which stick out past
+ * the edge of the popover. The calendar scrolls in a box of its own, so the popover does not.
+ */
+.datePickerPopover {
+  overflow: visible;
+}
+
+/*
  * A ui5 `Button` makes the icons in it take its text color, which turns a release icon, such as
  * the perspective chip's, grey. The element selector outranks that rule in either load order.
  */
