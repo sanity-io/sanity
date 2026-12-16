@@ -818,3 +818,106 @@ describe('fieldGroupState', () => {
     expect(prepareFormState._preparePrimitiveInputState).toHaveBeenCalledTimes(4)
   })
 })
+
+describe('array of objects keyed lookup indexing', () => {
+  test('matches comparisonValue, baseVariantValue, and validation markers by item _key', () => {
+    const items = Array.from({length: 50}, (_, i) => ({
+      _key: `item-${i}`,
+      _type: 'arrayObject',
+      objectTitle: i === 25 ? 'Edited 25' : `Item ${i}`,
+      objectValue: i,
+    }))
+    // Reversed comparison order to verify lookup is by _key, not index
+    const comparisonItems = Array.from({length: 50}, (_, i) => ({
+      _key: `item-${49 - i}`,
+      _type: 'arrayObject',
+      objectTitle: `Item ${49 - i}`,
+      objectValue: 49 - i,
+    }))
+    const baseVariantItems = [
+      {_key: 'item-10', _type: 'arrayObject', objectTitle: 'Base 10', objectValue: 10},
+      {_key: 'item-25', _type: 'arrayObject', objectTitle: 'Edited 25', objectValue: 25},
+    ]
+
+    const formState = prepareFormState({
+      ...defaultOptions,
+      documentValue: {
+        ...documentValue,
+        arrayOfObjects: items,
+      },
+      comparisonValue: {
+        ...documentValue,
+        arrayOfObjects: comparisonItems,
+      },
+      baseVariantValue: {
+        ...documentValue,
+        arrayOfObjects: baseVariantItems,
+      },
+      hasBaseVariant: true,
+      validation: [
+        {
+          level: 'error',
+          message: 'Item 25 error',
+          path: ['arrayOfObjects', {_key: 'item-25'}],
+        },
+        {
+          level: 'warning',
+          message: 'Item 10 title warning',
+          path: ['arrayOfObjects', {_key: 'item-10'}, 'objectTitle'],
+        },
+      ],
+    })
+
+    const arrayField = formState?.members.find(
+      (m) => m.kind === 'field' && m.name === 'arrayOfObjects',
+    )
+    expect(arrayField?.kind).toBe('field')
+    if (arrayField?.kind !== 'field') return
+
+    const arrayMembers = (arrayField.field as ArrayOfObjectsFormNode).members
+    expect(arrayMembers).toHaveLength(50)
+
+    const item0 = arrayMembers[0]
+    expect(item0.kind).toBe('item')
+    if (item0.kind !== 'item') return
+    expect(item0.item.changed).toBe(false)
+    expect(item0.item.compareValue).toEqual({
+      _key: 'item-0',
+      _type: 'arrayObject',
+      objectTitle: 'Item 0',
+      objectValue: 0,
+    })
+    expect(item0.item.validation).toEqual([])
+
+    const item10 = arrayMembers[10]
+    expect(item10.kind).toBe('item')
+    if (item10.kind !== 'item') return
+    expect(item10.item.changed).toBe(false)
+    expect(item10.item.changedFromBaseVariant).toBe(true)
+    expect(item10.item.baseVariantValue).toEqual({
+      _key: 'item-10',
+      _type: 'arrayObject',
+      objectTitle: 'Base 10',
+      objectValue: 10,
+    })
+
+    const item25 = arrayMembers[25]
+    expect(item25.kind).toBe('item')
+    if (item25.kind !== 'item') return
+    expect(item25.item.changed).toBe(true)
+    expect(item25.item.changedFromBaseVariant).toBe(false)
+    expect(item25.item.compareValue).toEqual({
+      _key: 'item-25',
+      _type: 'arrayObject',
+      objectTitle: 'Item 25',
+      objectValue: 25,
+    })
+    expect(item25.item.validation).toEqual([
+      {
+        level: 'error',
+        message: 'Item 25 error',
+        path: ['arrayOfObjects', {_key: 'item-25'}],
+      },
+    ])
+  })
+})
