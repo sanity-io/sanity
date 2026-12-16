@@ -1,7 +1,6 @@
 import {JsonIcon} from '@sanity/icons/Json'
 import {PlayIcon} from '@sanity/icons/Play'
 import {StopIcon} from '@sanity/icons/Stop'
-import {Badge, Button, Label} from '@sanity/ui'
 import {
   type RefObject,
   type SetStateAction,
@@ -15,7 +14,7 @@ import {
 import {createPortal} from 'react-dom'
 import {type Schema, useSchema} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex} from 'ui5'
+import {Box, Flex, Badge, Button, Eyebrow, Text} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {groqExtensions} from '../../../codemirror/extensions'
@@ -559,7 +558,7 @@ export function RequestPanel(props: RequestPanelProps) {
           functionCount > 0 ? (
             <Flex alignItems="center" as="span" gap={2}>
               {t('vision.panel.functions')}
-              <Badge fontSize={0}>{functionCount}</Badge>
+              <Badge density="compact" text={String(functionCount)} />
             </Flex>
           ) : (
             t('vision.panel.functions')
@@ -679,14 +678,15 @@ export function RequestPanel(props: RequestPanelProps) {
               aria-label={runDescription}
               data-testid="vision-fetch-button"
               disabled={!isFetching && !request}
-              gap={2}
-              icon={isFetching ? StopIcon : PlayIcon}
-              mode="default"
+              iconStart={isFetching ? StopIcon : PlayIcon}
+              level="primary"
               onClick={isFetching ? onCancel : onRun}
-              padding={2}
-              text={<StableLabel labels={[fetchLabel, stopLabel]} value={runLabel} />}
-              tone={isFetching ? 'critical' : 'primary'}
-            />
+              tone={isFetching ? 'critical' : 'neutral'}
+            >
+              <Text size={1} trim weight="medium">
+                <StableLabel labels={[fetchLabel, stopLabel]} value={runLabel} />
+              </Text>
+            </Button>
           </VisionTooltip>
           <LiveButton
             active={tab.autoRefetch}
@@ -745,9 +745,9 @@ export function RequestPanel(props: RequestPanelProps) {
                 data-testid="vision-query-toolbar"
               >
                 <Flex alignItems="center" className={styles.paneToolbarLabel} gap={2}>
-                  <Label aria-label={t('query.label')} muted size={1}>
+                  <Eyebrow aria-label={t('query.label')} muted size={1}>
                     {t('query.label')}
-                  </Label>
+                  </Eyebrow>
                   {sharedQueryId !== undefined && (
                     <SharedQueryPresence documentId={sharedQueryId} />
                   )}

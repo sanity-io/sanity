@@ -1,11 +1,10 @@
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Button, Card, Stack} from '@sanity/ui'
 import {Suspense, use, useCallback, useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {useNumberFormat} from 'sanity'
 import {useProjectStore} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Link} from 'ui5'
+import {Text, Flex, Link, Box, VStack, Button} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
 import {
@@ -145,8 +144,8 @@ function AiCreditsLimitCardContent({credits, apiHost, onUpgrade}: AiCreditsLimit
   }
 
   return (
-    <Card border data-testid="vision-ai-credits-limit" padding={3} radius={2}>
-      <Stack gap={3}>
+    <Box border data-testid="vision-ai-credits-limit" padding={3} radius={2}>
+      <VStack gap={3}>
         <Text size={1} weight="medium" as="div" trim={true}>
           {t('vision.ai-credits.limit.title')}
         </Text>
@@ -156,40 +155,35 @@ function AiCreditsLimitCardContent({credits, apiHost, onUpgrade}: AiCreditsLimit
         <Flex gap={2} justifyContent="flex-end">
           <Button
             as="a"
-            fontSize={1}
             href={AI_CREDITS_DOCS_URL}
-            iconRight={LaunchIcon}
-            mode="bleed"
-            padding={2}
+            iconEnd={LaunchIcon}
             rel="noreferrer"
             target="_blank"
             text={t('vision.ai-credits.limit.learn-more')}
+            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+            level="tertiary"
           />
           {onUpgrade ? (
             <Button
               data-testid="vision-ai-credits-upgrade"
-              fontSize={1}
+              level="primary"
               onClick={onUpgrade}
-              padding={2}
               text={t('vision.ai-credits.limit.upgrade')}
-              tone="primary"
             />
           ) : (
             <Button
               as="a"
               data-testid="vision-ai-credits-manage"
-              fontSize={1}
               href={aiSpendingLimitUrl(apiHost, organizationId)}
-              padding={2}
+              level="primary"
               rel="noreferrer"
               target="_blank"
               text={t('vision.ai-credits.limit.manage')}
-              tone="primary"
             />
           )}
         </Flex>
-      </Stack>
-    </Card>
+      </VStack>
+    </Box>
   )
 }
 

@@ -1,7 +1,6 @@
-import {Badge, Card, Stack} from '@sanity/ui'
 import {type ReactNode} from 'react'
 import {InlineCode, useTranslation, type TFunction} from 'sanity/i18n'
-import {Text, Box, Flex} from 'ui5'
+import {Text, Box, Flex, Badge, VStack} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {type LintSeverity, type QueryLintFinding, splitMessage} from '../../util/groqLint'
@@ -27,16 +26,16 @@ function severityLabel(severity: LintSeverity, t: TFunction<'vision'>): string {
 
 export function severityTone(
   severity: LintSeverity,
-): 'critical' | 'caution' | 'primary' | 'default' {
+): 'critical' | 'caution' | 'suggest' | 'neutral' {
   switch (severity) {
     case 'error':
       return 'critical'
     case 'warning':
       return 'caution'
     case 'info':
-      return 'primary'
+      return 'suggest'
     case 'hint':
-      return 'default'
+      return 'neutral'
     default: {
       const exhaustive: never = severity
       return exhaustive
@@ -70,47 +69,52 @@ export function LintTab({findings, onReveal, action}: LintTabProps) {
   }
 
   return (
-    <Stack data-testid="vision-lint">
+    <VStack data-testid="vision-lint">
       {action}
       {findings.map((finding) => (
-        <Card
-          as="button"
+        <Box
           borderBottom
-          className={styles.lintFindingButton}
-          data-param={finding.param ? paramLintLabel(finding.param) : undefined}
-          data-testid="vision-lint-finding"
           key={`${finding.from}:${finding.to}:${finding.source ?? ''}:${finding.message}`}
-          onClick={() => onReveal(finding)}
-          paddingX={3}
-          paddingY={3}
-          type="button"
         >
-          <Flex alignItems="flex-start" gap={3}>
-            <Box flexShrink={0} paddingTop={1}>
-              <Badge fontSize={0} tone={severityTone(finding.severity)}>
-                {severityLabel(finding.severity, t)}
-              </Badge>
-            </Box>
-            <Stack flex={1} gap={2}>
-              <Text size={1} as="div" trim={true}>
-                {splitMessage(finding.message).map((segment, index) =>
-                  segment.code ? (
-                    <InlineCode key={index}>{segment.text}</InlineCode>
-                  ) : (
-                    <span key={index}>{segment.text}</span>
-                  ),
-                )}
-              </Text>
-              <Text muted size={0} as="div" trim={true}>
-                {finding.param
-                  ? t('vision.lint.position-param', {param: paramLintLabel(finding.param)})
-                  : t('vision.lint.position', {line: finding.line, column: finding.column})}
-                {finding.source ? ` · ${finding.source}` : ''}
-              </Text>
-            </Stack>
-          </Flex>
-        </Card>
+          <Box
+            as="button"
+            className={styles.lintFindingButton}
+            data-param={finding.param ? paramLintLabel(finding.param) : undefined}
+            data-testid="vision-lint-finding"
+            onClick={() => onReveal(finding)}
+            paddingX={3}
+            paddingY={3}
+            type="button"
+          >
+            <Flex alignItems="flex-start" gap={3}>
+              <Box flexShrink={0} paddingTop={1}>
+                <Badge
+                  density="compact"
+                  tone={severityTone(finding.severity)}
+                  text={severityLabel(finding.severity, t)}
+                />
+              </Box>
+              <Flex flexDirection="column" flexBasis="0%" flexGrow={1} gap={2}>
+                <Text size={1} as="div" trim={true}>
+                  {splitMessage(finding.message).map((segment, index) =>
+                    segment.code ? (
+                      <InlineCode key={index}>{segment.text}</InlineCode>
+                    ) : (
+                      <span key={index}>{segment.text}</span>
+                    ),
+                  )}
+                </Text>
+                <Text muted size={0} as="div" trim={true}>
+                  {finding.param
+                    ? t('vision.lint.position-param', {param: paramLintLabel(finding.param)})
+                    : t('vision.lint.position', {line: finding.line, column: finding.column})}
+                  {finding.source ? ` · ${finding.source}` : ''}
+                </Text>
+              </Flex>
+            </Flex>
+          </Box>
+        </Box>
       ))}
-    </Stack>
+    </VStack>
   )
 }

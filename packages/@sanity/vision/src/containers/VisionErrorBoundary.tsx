@@ -1,8 +1,7 @@
 /* oxlint-disable @sanity/i18n/no-attribute-string-literals */
 /* oxlint-disable i18next/no-literal-string */
-import {Card} from '@sanity/ui'
 import {Component, type PropsWithChildren} from 'react'
-import {Heading, Code, Container, VStack, Button} from 'ui5'
+import {Box, Button, Code, Container, Heading, VStack} from 'ui5'
 
 import {clearLocalStorage} from '../util/localStorage'
 
@@ -54,18 +53,13 @@ export class VisionErrorBoundary extends Component<
     const withCacheClear = this.state.numRetries > 0
 
     return (
-      <Card
-        height="fill"
-        overflow="auto"
-        paddingY={[4, 5, 6, 7]}
-        paddingX={4}
-        sizing="border"
-        tone="critical"
-      >
+      <Box height="100%" overflow="auto" paddingX={4} paddingY={[4, 5, 6, 7]} tone="critical">
         <Container size={3}>
           <VStack gap={4}>
             <div>
               <Button
+                // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                level="secondary"
                 onClick={withCacheClear ? this.handleRetryWithCacheClear : this.handleRetryRender}
                 text={withCacheClear ? 'Clear cache and retry' : 'Retry'}
               />
@@ -75,7 +69,7 @@ export class VisionErrorBoundary extends Component<
               An error occurred
             </Heading>
 
-            <Card border radius={2} overflow="auto" padding={4} tone="inherit">
+            <Box border overflow="auto" padding={4} radius={2}>
               <VStack gap={4}>
                 {message && (
                   <Code size={1} trim>
@@ -83,10 +77,10 @@ export class VisionErrorBoundary extends Component<
                   </Code>
                 )}
               </VStack>
-            </Card>
+            </Box>
           </VStack>
         </Container>
-      </Card>
+      </Box>
     )
   }
 }

@@ -1,10 +1,9 @@
 import {type SyncTag} from '@sanity/client'
 import {CopyIcon} from '@sanity/icons/Copy'
-import {Badge, Stack, TextInput} from '@sanity/ui'
 import {type CSSProperties, type ReactNode, useMemo} from 'react'
 import {useNumberFormat} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Badge as Ui5Badge, Text, Box, Flex, Grid, IconButton} from 'ui5'
+import {Text, Box, Flex, Grid, IconButton, Badge, VStack, TextInput} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -184,7 +183,7 @@ function SyncTagsRow(props: {
         )
       }
     >
-      <Stack gap={2}>
+      <VStack gap={2}>
         <Flex
           aria-busy={state.status === 'loading' || undefined}
           data-testid="vision-meta-sync-tags"
@@ -216,7 +215,7 @@ function SyncTagsRow(props: {
                   key={tag}
                 >
                   <VisionTooltipTarget>
-                    <Ui5Badge
+                    <Badge
                       data-resolved={resolved ? meaning !== undefined : undefined}
                       data-wildcard=""
                       tone="critical"
@@ -224,13 +223,13 @@ function SyncTagsRow(props: {
                       <Text size={0} as="span" trim={true}>
                         {shown}
                       </Text>
-                    </Ui5Badge>
+                    </Badge>
                   </VisionTooltipTarget>
                 </VisionTooltip>
               )
             }
             return (
-              <Ui5Badge
+              <Badge
                 data-resolved={resolved ? meaning !== undefined : undefined}
                 key={tag}
                 title={
@@ -245,7 +244,7 @@ function SyncTagsRow(props: {
                 <Text size={0} as="span" trim={true}>
                   {shown}
                 </Text>
-              </Ui5Badge>
+              </Badge>
             )
           })}
         </Flex>
@@ -261,7 +260,7 @@ function SyncTagsRow(props: {
             {note}
           </Text>
         )}
-      </Stack>
+      </VStack>
     </MetaRow>
   )
 }
@@ -309,25 +308,19 @@ export function ResponseMetaTab(props: ResponseMetaTabProps) {
     <Box data-testid="vision-response-meta" padding={3}>
       <Flex alignItems="flex-start" flexWrap="wrap" gap={4}>
         {meta && (
-          <Stack gap={2}>
+          <VStack gap={2}>
             <NetworkGlobe api={region} local={isLocal} reachedApi={!cacheHit} you={globeLocation} />
             {/* For local answers the crab on the globe is you; it needs no label */}
             {!local && (
               <Flex alignItems="center" gap={2} justifyContent="center">
-                <Badge fontSize={0} tone="primary">
-                  {t('vision.network.you')}
-                </Badge>
-                {region && (
-                  <Badge fontSize={0} tone="caution">
-                    {region.id}
-                  </Badge>
-                )}
+                <Badge density="compact" tone="suggest" text={t('vision.network.you')} />
+                {region && <Badge density="compact" tone="caution" text={region.id} />}
               </Flex>
             )}
-          </Stack>
+          </VStack>
         )}
         <Box flexBasis="0%" flexGrow={1} style={DETAILS_MIN_WIDTH}>
-          <Stack gap={4}>
+          <VStack gap={4}>
             <Grid
               alignItems="baseline"
               columnGap={4}
@@ -337,7 +330,7 @@ export function ResponseMetaTab(props: ResponseMetaTabProps) {
             >
               {local && meta ? (
                 <MetaRow label={t('vision.network.end-to-end-time')}>
-                  <Stack gap={2}>
+                  <VStack gap={2}>
                     <Text data-testid="vision-network-timing" size={1} as="div" trim={true}>
                       {formatMeasuredDuration(meta.e2eMs)}
                     </Text>
@@ -359,7 +352,7 @@ export function ResponseMetaTab(props: ResponseMetaTabProps) {
                         </Box>
                       )
                     })}
-                  </Stack>
+                  </VStack>
                 </MetaRow>
               ) : (
                 <>
@@ -408,7 +401,7 @@ export function ResponseMetaTab(props: ResponseMetaTabProps) {
                     </Flex>
                   </MetaRow>
                   <MetaRow label={t('vision.network.cache')}>
-                    <Stack gap={2}>
+                    <VStack gap={2}>
                       <Text data-testid="vision-network-cache" size={1} as="div" trim={true}>
                         {cache}
                       </Text>
@@ -417,10 +410,10 @@ export function ResponseMetaTab(props: ResponseMetaTabProps) {
                           {`Cache-Control: ${network.cacheControl}`}
                         </Text>
                       )}
-                    </Stack>
+                    </VStack>
                   </MetaRow>
                   <MetaRow label={t('vision.network.method')}>
-                    <Stack gap={2}>
+                    <VStack gap={2}>
                       <Text data-testid="vision-network-method" size={1} as="div" trim={true}>
                         {meta.method === 'POST'
                           ? t('vision.network.method.post')
@@ -440,10 +433,10 @@ export function ResponseMetaTab(props: ResponseMetaTabProps) {
                           })}
                         </Text>
                       )}
-                    </Stack>
+                    </VStack>
                   </MetaRow>
                   <MetaRow label={t('vision.network.region')}>
-                    <Stack gap={2}>
+                    <VStack gap={2}>
                       <Text data-testid="vision-network-region" size={1} as="div" trim={true}>
                         {localRegionLabel(
                           local,
@@ -468,7 +461,7 @@ export function ResponseMetaTab(props: ResponseMetaTabProps) {
                           {network.shard}
                         </Text>
                       )}
-                    </Stack>
+                    </VStack>
                   </MetaRow>
                 </>
               )}
@@ -487,8 +480,6 @@ export function ResponseMetaTab(props: ResponseMetaTabProps) {
                       <TextInput
                         aria-label={t('query.url')}
                         data-testid="vision-query-url"
-                        fontSize={1}
-                        padding={2}
                         readOnly
                         type="url"
                         value={url}
@@ -529,7 +520,7 @@ export function ResponseMetaTab(props: ResponseMetaTabProps) {
                 testId="vision-network-cdn-blocked"
               />
             )}
-          </Stack>
+          </VStack>
         </Box>
       </Flex>
     </Box>

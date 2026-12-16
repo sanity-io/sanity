@@ -5,6 +5,7 @@
 .trigger {
   width: 100%;
   min-width: 0;
+  text-align: start;
 }
 
 .section:last-child {
