@@ -23,6 +23,8 @@ import {Banner} from './Banner'
 interface ObsoleteDraftBannerProps {
   displayed: Partial<SanityDocument> | null
   documentId: string
+  /** The leftover draft. */
+  draftId: string
   schemaType: ObjectSchemaType
   i18nKey: string
   /**
@@ -34,6 +36,7 @@ interface ObsoleteDraftBannerProps {
 export const ObsoleteDraftBanner: ComponentType<ObsoleteDraftBannerProps> = ({
   displayed,
   documentId,
+  draftId,
   schemaType,
   i18nKey,
   isEditBlocking,
@@ -49,9 +52,8 @@ export const ObsoleteDraftBanner: ComponentType<ObsoleteDraftBannerProps> = ({
   const {targetDocumentState} = useDocumentPane()
   const siblings = getTargetSiblings(targetDocumentState)
   const publishedId = siblings?.published?._id
-  const draftId = siblings?.draft?._id
-  const isPublishing = actionRequested === 'publish' && Boolean(draftId)
-  const isDiscarding = actionRequested === 'discard' && Boolean(draftId)
+  const isPublishing = actionRequested === 'publish'
+  const isDiscarding = actionRequested === 'discard'
   // Variant leftover drafts pass `pairTarget` so publish/discard hit the variant draft. Base
   // live-edit leftovers omit it and operate on the draft/published pair.
   const target = selectedVariant
@@ -94,9 +96,6 @@ export const ObsoleteDraftBanner: ComponentType<ObsoleteDraftBannerProps> = ({
   }, [discardChanges, telemetry])
 
   const diffView = useDiffView()
-  if (!draftId) {
-    return null
-  }
 
   const compareDraft = () => {
     if (!publishedId || diffView === null) {
@@ -149,7 +148,7 @@ export const ObsoleteDraftBanner: ComponentType<ObsoleteDraftBannerProps> = ({
           />
           <Button
             onClick={handleDiscard}
-            disabled={!draftId || Boolean(actionRequested) || Boolean(discardChanges.disabled)}
+            disabled={Boolean(actionRequested) || Boolean(discardChanges.disabled)}
             text={t('banners.obsolete-draft.actions.discard-draft.text')}
             tooltipProps={
               discardDisabledReason

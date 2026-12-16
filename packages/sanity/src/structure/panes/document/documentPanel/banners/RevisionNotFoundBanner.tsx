@@ -3,14 +3,11 @@ import {useTranslation} from 'sanity/i18n'
 import {Text} from 'ui5'
 
 import {structureLocaleNamespace} from '../../../../i18n'
-import {useDocumentPane} from '../../useDocumentPane'
 import {Banner} from './Banner'
 
+/** The revision in the URL was not found. */
 export function RevisionNotFoundBanner() {
-  const {revisionNotFound} = useDocumentPane()
   const {t} = useTranslation(structureLocaleNamespace)
-
-  if (!revisionNotFound) return null
 
   return (
     <Banner

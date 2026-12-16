@@ -6,14 +6,13 @@ import {useCallback, useMemo, useRef, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
 import {Heading, Text, Flex, Box, Icon} from 'ui5'
 
-import {useCanvasCompanionDoc} from '../../../../../core/canvas/actions/useCanvasCompanionDoc'
+import {type CompanionDoc} from '../../../../../core/canvas/types'
 import {useCanvasNavigate} from '../../../../../core/canvas/useCanvasNavigate'
 import {useNavigateToCanvasDoc} from '../../../../../core/canvas/useNavigateToCanvasDoc'
 import {getDocumentVariantType} from '../../../../../core/util/getDocumentVariantType'
 import {Button} from '../../../../../ui-components/button/Button'
 import {Popover} from '../../../../../ui-components/popover/Popover'
 import {structureLocaleNamespace} from '../../../../i18n'
-import {useDocumentPane} from '../../useDocumentPane'
 import {Banner} from './Banner'
 import {image} from './CanvasLinkedBanner.css'
 
@@ -80,11 +79,16 @@ const CanvasPopoverContent = ({
     </Card>
   )
 }
-const CanvasLinkedBannerContent = ({documentId}: {documentId: string}) => {
+const CanvasLinkedBannerContent = ({
+  documentId,
+  isLockedByCanvas,
+}: {
+  documentId: string
+  isLockedByCanvas: boolean
+}) => {
   const {t} = useTranslation(structureLocaleNamespace)
   const [open, setOpen] = useState(false)
   const documentVariantType = getDocumentVariantType(documentId)
-  const {isLockedByCanvas} = useCanvasCompanionDoc(documentId)
 
   const variantText = useMemo(() => {
     if (!isLockedByCanvas) {
@@ -129,22 +133,28 @@ const CanvasLinkedBannerContent = ({documentId}: {documentId: string}) => {
   )
 }
 
-export function CanvasLinkedBanner() {
-  const {documentId, displayed} = useDocumentPane()
+/** The displayed document is linked to the Canvas document `companionDoc` points at. */
+export function CanvasLinkedBanner({
+  documentId,
+  companionDoc,
+  isLockedByCanvas,
+}: {
+  documentId: string
+  companionDoc: CompanionDoc
+  isLockedByCanvas: boolean
+}) {
   const {t} = useTranslation(structureLocaleNamespace)
-  const id = displayed?._id || documentId
-  const {companionDoc} = useCanvasCompanionDoc(id)
-  const navigateToCanvas = useNavigateToCanvasDoc(companionDoc?.canvasDocumentId, 'banner')
+  const navigateToCanvas = useNavigateToCanvasDoc(companionDoc.canvasDocumentId, 'banner')
   const {isAvailable} = useCanvasNavigate()
-
-  if (!companionDoc) return null
 
   return (
     <Banner
       tone="neutral"
       data-test-id="canvas-linked-banner"
       paddingY={0}
-      content={<CanvasLinkedBannerContent documentId={id} />}
+      content={
+        <CanvasLinkedBannerContent documentId={documentId} isLockedByCanvas={isLockedByCanvas} />
+      }
       action={
         isAvailable
           ? {

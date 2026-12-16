@@ -1,4 +1,5 @@
-import {useCallback, useMemo} from 'react'
+import {type ReleaseDocument} from '@sanity/client'
+import {useCallback} from 'react'
 import {useWorkspace} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
 import {Text, Flex, type TextProps} from 'ui5'
@@ -6,41 +7,9 @@ import {Text, Flex, type TextProps} from 'ui5'
 import {useSetPerspective} from '../../../../../core/perspective/useSetPerspective'
 import {ReleaseTitle} from '../../../../../core/releases/components/ReleaseTitle'
 import {VersionInlineBadge} from '../../../../../core/releases/components/VersionInlineBadge'
-import {useDocumentVersions} from '../../../../../core/releases/hooks/useDocumentVersions'
-import {useOnlyHasVersions} from '../../../../../core/releases/hooks/useOnlyHasVersions'
-import {useActiveReleases} from '../../../../../core/releases/store/useActiveReleases'
-import {getReleaseIdFromReleaseDocumentId} from '../../../../../core/releases/util/getReleaseIdFromReleaseDocumentId'
 import {getReleaseTone} from '../../../../../core/releases/util/getReleaseTone'
-import {getVersionFromId, isVersionId} from '../../../../../core/util/draftUtils'
-import {isCardinalityOneRelease} from '../../../../../core/util/releaseUtils'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {Banner} from './Banner'
-
-export function OpenReleaseToEditBanner({
-  documentId,
-  isPinnedDraftOrPublished,
-}: {
-  documentId: string
-  isPinnedDraftOrPublished: boolean
-}): React.JSX.Element | null {
-  const onlyHasVersions = useOnlyHasVersions({documentId})
-
-  /** this banner should only be rendered in specific cases
-   * 1. when the document is not a draft or published
-   * 2. when the document only has version or versions
-   * 3. when the global perspective is not set (published or draft)
-   */
-
-  if (!isVersionId(documentId)) {
-    return null
-  }
-
-  if (!onlyHasVersions || !isPinnedDraftOrPublished) {
-    return null
-  }
-
-  return <OpenReleaseToEditBannerInner documentId={documentId} />
-}
 
 function VersionBadge({
   displayTitle,
@@ -51,30 +20,22 @@ function VersionBadge({
   return <VersionInlineBadge>{displayTitle}</VersionInlineBadge>
 }
 
-function OpenReleaseToEditBannerInner({documentId}: {documentId: string}) {
-  const {data: activeReleases} = useActiveReleases()
+/**
+ * The document only exists in releases (`releases`, never empty), viewed from the drafts or
+ * published perspective. Open in release switches to the release of the displayed version.
+ */
+export function OpenReleaseToEditBanner({
+  releaseId,
+  releases,
+  currentRelease,
+}: {
+  releaseId: string
+  releases: ReleaseDocument[]
+  currentRelease: ReleaseDocument | undefined
+}) {
   const setPerspective = useSetPerspective()
-  const releaseId = getVersionFromId(documentId) ?? ''
-  const currentVersion = useMemo(
-    () => activeReleases.find((version) => version._id.includes(releaseId)),
-    [activeReleases, releaseId],
-  )
   const {t: tCore} = useTranslation()
-
-  const {data: documentVersions} = useDocumentVersions({documentId})
-
-  const documentVersionReleases = useMemo(
-    () =>
-      activeReleases.filter((version) => {
-        const hasDocumentVersion = documentVersions.find((release) => {
-          const r = getVersionFromId(release) ?? ''
-          return getReleaseIdFromReleaseDocumentId(version._id) === r
-        })
-        return hasDocumentVersion && !isCardinalityOneRelease(version)
-      }),
-    [activeReleases, documentVersions],
-  )
-  const tone = currentVersion && getReleaseTone(currentVersion)
+  const tone = currentRelease && getReleaseTone(currentRelease)
   // With Variants off the action keeps the release's tone; with Variants on it is the neutral primary
   const variantsEnabled = Boolean(useWorkspace().beta?.variants?.enabled)
   const {t} = useTranslation(structureLocaleNamespace)
@@ -83,11 +44,7 @@ function OpenReleaseToEditBannerInner({documentId}: {documentId: string}) {
     setPerspective(releaseId)
   }, [releaseId, setPerspective])
 
-  if (documentVersionReleases.length === 0) {
-    return null
-  }
-
-  const firstRelease = documentVersionReleases[0]
+  const firstRelease = releases[0]
   const fallback = tCore('release.placeholder-untitled-release')
 
   return (
@@ -99,13 +56,13 @@ function OpenReleaseToEditBannerInner({documentId}: {documentId: string}) {
           <Flex flexDirection={'row'} gap={1} flexWrap="wrap">
             <ReleaseTitle title={firstRelease.metadata.title} fallback={fallback}>
               {({displayTitle}) =>
-                documentVersionReleases.length > 1 ? (
+                releases.length > 1 ? (
                   <Translate
                     t={t}
                     i18nKey="banners.release.navigate-to-edit-description-multiple"
                     components={{VersionBadge}}
                     componentProps={{displayTitle}}
-                    values={{count: documentVersionReleases.length - 1}}
+                    values={{count: releases.length - 1}}
                   />
                 ) : (
                   <Translate
@@ -120,16 +77,12 @@ function OpenReleaseToEditBannerInner({documentId}: {documentId: string}) {
           </Flex>
         </Text>
       }
-      action={
-        documentVersionReleases.length > 0
-          ? {
-              text: t('banners.release.action.open-to-edit'),
-              tone: variantsEnabled ? undefined : tone,
-              onClick: handleGoToEdit,
-              mode: 'default',
-            }
-          : undefined
-      }
+      action={{
+        text: t('banners.release.action.open-to-edit'),
+        tone: variantsEnabled ? undefined : tone,
+        onClick: handleGoToEdit,
+        mode: 'default',
+      }}
     />
   )
 }
