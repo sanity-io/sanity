@@ -1,6 +1,6 @@
-import {BoundaryElementProvider, PortalProvider, usePortal} from '@sanity/ui'
+import {BoundaryElementProvider, PortalProvider, useElementSize, usePortal} from '@sanity/ui'
 import {clsx} from 'clsx'
-import {useEffect, useMemo, useRef, useState} from 'react'
+import {type Dispatch, type SetStateAction, useEffect, useMemo, useRef, useState} from 'react'
 import {type ReleaseDocument, usePerspective, useWorkspace} from 'sanity'
 import {Flex, Box} from 'ui5'
 
@@ -36,6 +36,7 @@ import {DOCUMENT_PANEL_PORTAL_ELEMENT} from '../../../constants'
 import {hasObsoleteDraft} from '../../../hasObsoleteDraft'
 import {mustChooseNewDocumentDestination} from '../../../mustChooseNewDocumentDestination'
 import {useStructureTool} from '../../../useStructureTool'
+import {DocumentLayoutFooter} from '../document-layout/DocumentLayoutFooter'
 import {DocumentInspectorPanel} from '../documentInspector/DocumentInspectorPanel'
 import {useDocumentPane} from '../useDocumentPane'
 import {ArchivedReleaseDocumentBanner} from './banners/ArchivedReleaseDocumentBanner'
@@ -63,15 +64,13 @@ import {getNavigationBadges} from './header/DocumentPanelNavigation/badges/getNa
 import {DocumentPanelSubHeader} from './header/DocumentPanelSubHeader'
 
 interface DocumentPanelProps {
-  footerHeight: number | null
   headerHeight: number | null
   rootElement: HTMLDivElement | null
-  setDocumentPanelPortalElement: (el: HTMLElement | null) => void
-  footer: React.ReactNode
+  setActionsBoxElement: Dispatch<SetStateAction<HTMLDivElement | null>>
 }
 
 export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
-  const {footerHeight, headerHeight, rootElement, setDocumentPanelPortalElement, footer} = props
+  const {headerHeight, rootElement, setActionsBoxElement} = props
   const {
     activeViewId,
     displayed,
@@ -94,6 +93,8 @@ export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
   const {features} = useStructureTool()
   const [_portalElement, setPortalElement] = useState<HTMLDivElement | null>(null)
   const [documentScrollElement, setDocumentScrollElement] = useState<HTMLDivElement | null>(null)
+  const [footerElement, setFooterElement] = useState<HTMLDivElement | null>(null)
+  const footerHeight = useElementSize(footerElement)?.border.height
   const formContainerElement = useRef<HTMLFormElement | null>(null)
   const workspace = useWorkspace()
   // The variant-not-found banner names a deleted variant by the title it had earlier this session.
@@ -167,13 +168,6 @@ export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
       prevDocumentIdRef.current = documentId
     }
   }, [documentId, documentScrollElement])
-
-  // Pass portal element to `DocumentPane`
-  useEffect(() => {
-    if (portalElement) {
-      setDocumentPanelPortalElement(portalElement)
-    }
-  }, [portalElement, setDocumentPanelPortalElement])
 
   const {selectedReleaseId, selectedPerspectiveName, selectedPerspective} = usePerspective()
 
@@ -475,7 +469,11 @@ export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
               </PortalBoundaryProvider>
             </Box>
 
-            {footer}
+            <DocumentLayoutFooter
+              documentPanelPortalElement={portalElement}
+              setFooterElement={setFooterElement}
+              setActionsBoxElement={setActionsBoxElement}
+            />
           </Flex>
         </div>
         {showInspector && (

@@ -40,7 +40,6 @@ import {useCompareVersionsDocuments} from '../useCompareVersionsDocuments'
 import {useDocumentPane} from '../useDocumentPane'
 import {changeConnectorRoot} from './DocumentLayout.css'
 import {DocumentLayoutError} from './DocumentLayoutError'
-import {DocumentLayoutFooter} from './DocumentLayoutFooter'
 
 const EMPTY_ARRAY: [] = []
 
@@ -89,13 +88,9 @@ export function DocumentLayout() {
   const zOffsets = useZIndex()
 
   const [rootElement, setRootElement] = useState<HTMLDivElement | null>(null)
-  const [footerElement, setFooterElement] = useState<HTMLDivElement | null>(null)
   const [headerElement, setHeaderElement] = useState<HTMLDivElement | null>(null)
 
   const [actionsBoxElement, setActionsBoxElement] = useState<HTMLDivElement | null>(null)
-  const [documentPanelPortalElement, setDocumentPanelPortalElement] = useState<HTMLElement | null>(
-    null,
-  )
 
   useGlobalCopyPasteElementHandler({
     element: rootElement,
@@ -106,9 +101,7 @@ export function DocumentLayout() {
   const [inspectorMenuItems, setInspectorMenuItems] = useState<DocumentInspectorMenuItem[]>([])
   const [rootFieldActionNodes, setRootFieldActionNodes] = useState<DocumentFieldActionNode[]>([])
 
-  const footerSize = useElementSize(footerElement)
   const headerSize = useElementSize(headerElement)
-  const footerHeight = footerSize?.border.height
   const headerHeight = headerSize?.border.height
   const currentMinWidth =
     DOCUMENT_PANEL_INITIAL_MIN_WIDTH + (inspector ? DOCUMENT_INSPECTOR_MIN_WIDTH : 0)
@@ -249,17 +242,9 @@ export function DocumentLayout() {
                   onSetFocus={onConnectorSetFocus}
                 >
                   <DocumentPanel
-                    footerHeight={footerHeight || null}
                     headerHeight={headerHeight || null}
                     rootElement={rootElement}
-                    setDocumentPanelPortalElement={setDocumentPanelPortalElement}
-                    footer={
-                      <DocumentLayoutFooter
-                        documentPanelPortalElement={documentPanelPortalElement}
-                        setFooterElement={setFooterElement}
-                        setActionsBoxElement={setActionsBoxElement}
-                      />
-                    }
+                    setActionsBoxElement={setActionsBoxElement}
                   />
                 </StyledChangeConnectorRoot>
               </Flex>
