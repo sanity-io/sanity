@@ -787,6 +787,8 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   'menu-item-groups.actions-group': 'Actions',
   /** The menu item group title to use for the Layout menu items */
   'menu-item-groups.layout-group': 'Layout',
+  /** Menu item group title, for the grouping of a document list's items (variants beta) */
+  'menu-item-groups.grouping-group': 'Group',
   /** The menu item group title to use for the Sort menu items */
   'menu-item-groups.sorting-group': 'Sort',
 
@@ -795,6 +797,8 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /** The menu item title to use the detailed view */
   'menu-items.layout.detailed-view': 'Detailed view',
   /** The menu item title that restores the structure-configured default layout */
+  /** Menu item that groups a document list by whether each document has a version for the selected variant */
+  'menu-items.group-by-variant': 'Group by variant',
   'menu-items.layout.restore-default': 'Default view',
   /** Tooltip shown when the restore-default layout item is disabled (default already in use) */
   'menu-items.layout.restore-default.disabled-reason': 'Already using the default view',
@@ -859,6 +863,32 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /** The help text saying that we'll retry fetching the document list */
   'panes.document-list-pane.error.will-retry-automatically_one': 'Retrying…',
   'panes.document-list-pane.error.will-retry-automatically_other': 'Retrying… (#{{count}}).',
+  /** Instead of the sections, when no listed document has the selected variant. `type` is the list's schema type title in the singular, or "document" */
+  'panes.document-list-pane.variant-split.none-have':
+    'No {{type}} has a <Variant>{{variant}}</Variant> variant yet',
+  /** Instead of the sections, when every listed document has the selected variant */
+  'panes.document-list-pane.variant-split.all-have':
+    'Every {{type}} has a <Variant>{{variant}}</Variant> variant',
+  /** The type word in the notes above, when the list holds more than one schema type */
+  'panes.document-list-pane.variant-split.type-fallback': 'document',
+  /** Line above the variant split's sections, before the selected variant's chip */
+  'panes.document-list-pane.variant-split.grouped-by': 'Grouped by',
+  /** @deprecated no longer in use */
+  // oxlint-disable-next-line no-deprecated -- the key stays defined for older studios and locale packages
+  'panes.document-list-pane.variant-split.with': 'With',
+  /** Heading over the documents in the list that have a version for the selected variant, after the filled variant mark */
+  'panes.document-list-pane.variant-split.with-variant-heading': 'With variant',
+  /** @deprecated no longer in use */
+  // oxlint-disable-next-line no-deprecated -- the key stays defined for older studios and locale packages
+  'panes.document-list-pane.variant-split.with-variant': 'With this variant',
+  /** @deprecated no longer in use */
+  // oxlint-disable-next-line no-deprecated -- the key stays defined for older studios and locale packages
+  'panes.document-list-pane.variant-split.without': 'Without',
+  /** Heading over the documents in the list that have no version for the selected variant (they show their Default version), after the outline variant mark */
+  'panes.document-list-pane.variant-split.without-variant-heading': 'Without variant',
+  /** @deprecated no longer in use */
+  // oxlint-disable-next-line no-deprecated -- the key stays defined for older studios and locale packages
+  'panes.document-list-pane.variant-split.without-variant': 'Without this variant',
   /** The text of the document list pane if more than a maximum number of documents are returned */
   'panes.document-list-pane.max-items.text': 'Displaying a maximum of {{limit}} documents',
   /** The text of the document list pane if no documents are found for a specified type */

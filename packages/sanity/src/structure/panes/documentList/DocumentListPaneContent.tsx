@@ -23,9 +23,16 @@ import {PaneItem} from '../../components/paneItem/PaneItem'
 import {structureLocaleNamespace} from '../../i18n'
 import {FULL_LIST_LIMIT} from './constants'
 import {commandListBox, rootBox, rootBoxMuted} from './DocumentListPaneContent.css'
+import {DocumentListSectionHeading} from './DocumentListSectionHeading'
 import {type DocumentListPaneItem, type LoadingVariant, type SortOrder} from './types'
+import {useVariantSplit} from './useVariantSplit'
+import {type DocumentListSectionItem, isDocumentListSectionItem} from './variantSplit'
 
 interface DocumentListPaneContentProps {
+  /** The selected variant's document id: the list splits into documents with and without it. */
+  splitVariantDocumentId?: string
+  /** The list's schema type title, for the variant split's note; undefined when the list mixes types. */
+  typeTitle?: string
   childItemId?: string
   error: {message: string} | null
   filterIsSimpleTypeConstraint: boolean
@@ -81,7 +88,6 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
     isConnected,
     retryCount,
     canRetry,
-    items,
     layout,
     loadingVariant,
     onEndReached,
@@ -90,7 +96,10 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
     searchInputElement,
     showIcons,
     sortOrder,
+    splitVariantDocumentId,
+    typeTitle,
   } = props
+  const {items, onToggleSection} = useVariantSplit(props.items, splitVariantDocumentId)
 
   const schema = useSchema()
 
@@ -120,6 +129,16 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
 
   const renderItem = useCallback<CommandListRenderItemCallback<SanityDocument>>(
     (item, {activeIndex}) => {
+      if (isDocumentListSectionItem(item as DocumentListPaneItem)) {
+        return (
+          <DocumentListSectionHeading
+            item={item as DocumentListSectionItem}
+            onToggle={onToggleSection}
+            typeTitle={typeTitle}
+            variantDocumentId={splitVariantDocumentId}
+          />
+        )
+      }
       const publishedId = getPublishedId(item._id)
       const isSelected = childItemId === publishedId
       const pressed = !isActive && isSelected
@@ -159,13 +178,25 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
       isActive,
       items.length,
       layout,
+      splitVariantDocumentId,
+      typeTitle,
       schema,
       showIcons,
       sortOrder,
       hasMaxItems,
       isLazyLoading,
       t,
+      onToggleSection,
     ],
+  )
+
+  // The section headings of the variant split are not rows to move to or open
+  const getItemDisabled = useCallback(
+    (index: number) => {
+      const item = items[index]
+      return item ? isDocumentListSectionItem(item) : false
+    },
+    [items],
   )
 
   const noDocumentsContent = useMemo(() => {
@@ -288,6 +319,7 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
             paddingBottom={1}
             paddingLeft={3}
             renderItem={renderItem}
+            getItemDisabled={getItemDisabled}
             wrapAround={false}
           />
         </Box>
@@ -311,6 +343,7 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
     onRetry,
     paneTitle,
     renderItem,
+    getItemDisabled,
     retryCount,
     searchInputElement,
     shouldRender,
