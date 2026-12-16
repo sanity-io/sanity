@@ -170,6 +170,7 @@ function buildInputs(variant: SqrlDebugVariant, score: number): SqrlInput[] {
       referenceValue: definition.reference,
       ratio,
       contributionPoints,
+      changePoints30d: regressed ? -(1.5 + index * 0.4) : improved ? 0.8 : 0.1,
       trend,
     }
   })

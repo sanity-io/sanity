@@ -5,6 +5,10 @@ import {describe, expect, it} from 'vitest'
 import {MEMORY_ADDITION_KEYS, type SqrlRun, type SqrlScenario, SQRL_INPUTS} from './inputs'
 import {
   eventsInWindow,
+  hasUserFacingFix,
+  hotpatchCandidates,
+  isPublishedRuntimeFile,
+  isUserFacingFixCommit,
   RELIABILITY_REFERENCE_COUNT,
   RELIABILITY_REFERENCE_END_DAY,
   reliabilityEvents,
@@ -411,6 +415,108 @@ describe('reliability', () => {
     expect(literal).toHaveLength(5)
     expect(deduped).toHaveLength(2)
   })
+
+  it('excludes 72h patches classified without a user-facing runtime fix', () => {
+    const sampleTags: SqrlTag[] = [
+      {
+        tag: 'v6.28.0',
+        major: 6,
+        minor: 28,
+        patch: 0,
+        prerelease: null,
+        taggedAt: '2026-12-08T12:13:58Z',
+        publishedAt: '2026-12-08T12:23:51Z',
+      },
+      {
+        tag: 'v6.28.1',
+        major: 6,
+        minor: 28,
+        patch: 1,
+        prerelease: null,
+        taggedAt: '2026-12-09T16:06:15Z',
+        publishedAt: '2026-12-09T16:25:26Z',
+        hasUserFacingFix: false,
+      },
+      {
+        tag: 'v6.28.2',
+        major: 6,
+        minor: 28,
+        patch: 2,
+        prerelease: null,
+        taggedAt: '2026-12-10T14:04:27Z',
+        publishedAt: '2026-12-10T14:13:42Z',
+        hasUserFacingFix: true,
+      },
+    ]
+    const candidates = hotpatchCandidates(sampleTags)
+    expect(candidates.map((entry) => [entry.previousTag.tag, entry.tag.tag])).toEqual([
+      ['v6.28.0', 'v6.28.1'],
+      ['v6.28.1', 'v6.28.2'],
+    ])
+    const events = reliabilityEvents(sampleTags, {dedupeClusters: true})
+    expect(events).toEqual([{kind: 'hotpatch', tag: 'v6.28.2', day: '2026-12-10'}])
+  })
+
+  it('classifies user-facing runtime fix commits and ignores types, deps, and release CI', () => {
+    expect(
+      isPublishedRuntimeFile('packages/sanity/src/core/studio/listenerGate/Controller.tsx'),
+    ).toBe(true)
+    expect(isPublishedRuntimeFile('packages/@sanity/types/src/schema/types.ts')).toBe(false)
+    expect(isPublishedRuntimeFile('packages/sanity/src/core/__tests__/foo.test.ts')).toBe(false)
+    expect(isPublishedRuntimeFile('.github/workflows/release-maintenance.yml')).toBe(false)
+
+    expect(
+      isUserFacingFixCommit({
+        subject: 'fix(types): stop depending on @sanity/media-library-types v1 (#17334)',
+        files: [
+          'packages/@sanity/types/package.json',
+          'packages/sanity/package.json',
+          'packages/sanity/src/core/form/studio/assetSourceMediaLibrary/hooks/usePluginFrameUrl.ts',
+        ],
+      }),
+    ).toBe(false)
+    expect(
+      isUserFacingFixCommit({
+        subject: 'fix(deps): update dependency @sanity/client to ^8.6.1 (#14647)',
+        files: ['packages/sanity/package.json', 'pnpm-lock.yaml'],
+      }),
+    ).toBe(false)
+    expect(
+      isUserFacingFixCommit({
+        subject: 'ci(release): publish v6 through a shared maintenance workflow file (#17290)',
+        files: ['.github/workflows/release-maintenance.yml'],
+      }),
+    ).toBe(false)
+    expect(
+      isUserFacingFixCommit({
+        subject: 'fix(core): put releasing background listeners back behind a beta flag (#17387)',
+        files: ['packages/sanity/src/core/studio/listenerGate/ListenerGateController.tsx'],
+      }),
+    ).toBe(true)
+    expect(
+      isUserFacingFixCommit({
+        subject: 'Revert "feat(core): enable experimental feature"',
+        files: ['packages/sanity/src/core/config/prepareConfig.tsx'],
+      }),
+    ).toBe(true)
+
+    expect(
+      hasUserFacingFix([
+        {
+          subject: 'chore(release): publish v6.28.1 (#17289)',
+          files: ['packages/sanity/package.json', 'CHANGELOG.md'],
+        },
+        {
+          subject: 'fix(types): stop depending on @sanity/media-library-types v1 (#17334)',
+          files: ['packages/@sanity/types/package.json', 'packages/sanity/src/core/foo.ts'],
+        },
+        {
+          subject: 'ci(release): publish v6 through a shared maintenance workflow file (#17290)',
+          files: ['.github/workflows/release-maintenance.yml'],
+        },
+      ]),
+    ).toBe(false)
+  })
 })
 
 describe('document shape', () => {
@@ -419,7 +525,7 @@ describe('document shape', () => {
   it('identifies the document by sha and records its provenance', () => {
     expect(latest?._id).toBe(`sqrl-score-${latest?.git.sha}`)
     expect(latest?._type).toBe('sqrlScore')
-    expect(latest?.formulaVersion).toBe(1)
+    expect(latest?.formulaVersion).toBe(2)
     expect(latest?.computedAt).toBe(COMPUTED_AT)
     expect(latest?.git.branch).toBe('main')
     expect(latest?.benchRunIds.length).toBeGreaterThan(0)
@@ -461,6 +567,18 @@ describe('document shape', () => {
   it('splits the distance from 100 exactly across the inputs', () => {
     const points = latest?.inputs.reduce((total, input) => total + input.contributionPoints, 0) ?? 0
     expect(points).toBeCloseTo((latest?.score ?? 0) - 100, 9)
+  })
+
+  it('splits the 30-day change across the inputs and leaves the first 30 days null', () => {
+    expect(formulaVersion1[0].inputs.every((input) => input.changePoints30d === null)).toBe(true)
+    const latestMs = Date.parse(latest?.git.committedAt ?? '')
+    const baseline = formulaVersion1.findLast(
+      (document) => Date.parse(document.git.committedAt) <= latestMs - 30 * 24 * 60 * 60 * 1000,
+    )
+    expect(baseline).toBeDefined()
+    const total30d =
+      latest?.inputs.reduce((total, input) => total + (input.changePoints30d ?? 0), 0) ?? 0
+    expect(total30d).toBeCloseTo((latest?.score ?? 0) - (baseline?.score ?? 0), 9)
   })
 
   it('reports reliability as counts with their events', () => {

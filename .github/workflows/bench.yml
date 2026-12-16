@@ -42,6 +42,11 @@ on:
         description: "A/B: experiment commit to measure (full 40-char sha; set together with ab_from)"
         required: false
         type: string
+      rescore_sqrl:
+        description: "Recompute and upsert all stored sqrlScore documents from existing benchRun and gitTag history without running benchmarks"
+        required: false
+        type: boolean
+        default: false
 
 # One run per PR at a time so an older run finishing late can never
 # overwrite the PR comment with stale results; scheduled/dispatched runs get
@@ -89,7 +94,7 @@ jobs:
          (github.event.action != 'labeled' || github.event.label.name == 'trigger:perf-bench')) ||
         (needs.listener-stall-changes.outputs.has_changes == 'true' &&
          github.event.action != 'labeled'))) ||
-      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_dispatch' && inputs.rescore_sqrl != true) ||
       github.event_name == 'schedule'
     runs-on: ubuntu-8core
     # Headroom for the backfill path, which installs and builds the
@@ -1213,7 +1218,9 @@ jobs:
   sqrl-score:
     needs: [track-main]
     if: >-
-      !cancelled() && needs.track-main.outputs.benchrun_store_outcome == 'success'
+      always() && !cancelled() &&
+      (needs.track-main.outputs.benchrun_store_outcome == 'success' ||
+       (github.event_name == 'workflow_dispatch' && inputs.rescore_sqrl == true))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -1221,6 +1228,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          fetch-depth: 0
+          filter: blob:none
           persist-credentials: false
       - uses: ./.github/actions/setup
 

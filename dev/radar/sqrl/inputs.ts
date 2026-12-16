@@ -1,6 +1,6 @@
 /**
  * SQRL inputs: what each one reads from a projected `benchRun` and the frozen
- * constants of formula version 1. The derivation and the measurements behind
+ * constants of formula version 2. The derivation and the measurements behind
  * every constant are in SPEC.md, "SQRL score".
  */
 
@@ -58,7 +58,7 @@ export interface SqrlInputDefinition {
   extract: (run: SqrlRun) => SqrlPart[] | null
 }
 
-export const FORMULA_VERSION = 1
+export const FORMULA_VERSION = 2
 export const REFERENCE_CALIBRATION_MS = 7
 /** Rolling-median length and reference-window length, in commits. */
 export const COMMIT_WINDOW = 7
