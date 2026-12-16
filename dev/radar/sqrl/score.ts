@@ -68,6 +68,7 @@ export interface SqrlScoreDocument {
     referenceValue: number
     ratio: number
     contributionPoints: number
+    changePoints30d: number | null
     trend: SqrlTrend
   }[]
   reliability: {
@@ -99,6 +100,7 @@ interface CommitPoint {
 
 const RELIABILITY_LABEL =
   'Incidents, trailing 13 weeks (deprecation clusters + 72h hot-patches, +1)'
+const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000
 
 const DRIFT_UNITS: Record<SqrlUnit, TrendUnit> = {
   ms: 'ms',
@@ -232,30 +234,51 @@ function trendFor(
 }
 
 /**
- * Splits `score - 100` across inputs: weight × ln(reference-window value ÷
- * current value), on the logarithmic mean of score and 100, with the
- * chain-linking residual spread by weight so the points add up exactly. The
- * reference-window value is the median of the first 7 commits, which is each
- * performance input's reference; for Reliability it is the window's own count,
- * not the Jan-Apr reference, since the rebase already pins that head start to 100.
+ * Splits `score - baselineScore` across inputs: weight × ln(baselineValue ÷
+ * currentValue), on the logarithmic mean of score and baselineScore, with the
+ * chain-linking residual spread by weight so the points add up exactly. Used
+ * both against 100 (reference window) and against the 30-day baseline score.
  */
-function contributionPoints(
+function splitPoints(
   score: number,
+  baselineScore: number,
   weights: Weights,
   values: ValueMap,
-  windowReferences: ValueMap,
+  baselineValues: ValueMap,
 ): (key: string) => number {
-  const totalLog = Math.log(score / 100)
-  const pointsPerLog = Math.abs(totalLog) < 1e-12 ? 100 : (score - 100) / totalLog
+  const totalLog = Math.log(score / baselineScore)
+  const pointsPerLog =
+    Math.abs(totalLog) < 1e-12 ? baselineScore : (score - baselineScore) / totalLog
   const keys = Object.keys(weights)
   const logOf = (key: string) => {
     const value = values[key]
-    const windowReference = windowReferences[key]
-    return value && windowReference ? weights[key] * Math.log(windowReference / value) : 0
+    const baselineValue = baselineValues[key]
+    return value && baselineValue ? weights[key] * Math.log(baselineValue / value) : 0
   }
   const residual = totalLog - keys.reduce((total, key) => total + logOf(key), 0)
   const weightTotal = keys.reduce((total, key) => total + weights[key], 0)
   return (key) => pointsPerLog * (logOf(key) + (residual * (weights[key] ?? 0)) / weightTotal)
+}
+
+/**
+ * Baseline values at `baselineIndex`, falling back to the first measured value
+ * in `(baselineIndex, index]` for inputs that chain-linked in after the baseline.
+ */
+function baselineValuesForWindow(
+  series: ValueMap[],
+  keys: string[],
+  baselineIndex: number,
+  index: number,
+): ValueMap {
+  return Object.fromEntries(
+    keys.map((key) => {
+      for (let cursor = baselineIndex; cursor <= index; cursor++) {
+        const value = series[cursor][key]
+        if (present(value)) return [key, value]
+      }
+      return [key, null]
+    }),
+  )
 }
 
 /** A sqrlScore document for every main commit with a benchRun, oldest first. */
@@ -306,7 +329,20 @@ export function computeSqrlScores(
   return points.map((point, index) => {
     const weights = headline.weights[index]
     const score = scoreFromLevel(headline.levels[index], scale)
-    const pointsFor = contributionPoints(score, weights, smoothed[index], windowReferences)
+    const pointsFor = splitPoints(score, 100, weights, smoothed[index], windowReferences)
+    const baselineIndex = points.findLastIndex(
+      (candidate) => candidate.time <= point.time - THIRTY_DAYS_MS,
+    )
+    const changePointsFor =
+      baselineIndex === -1
+        ? null
+        : splitPoints(
+            score,
+            scoreFromLevel(headline.levels[baselineIndex], scale),
+            weights,
+            smoothed[index],
+            baselineValuesForWindow(smoothed, keys, baselineIndex, index),
+          )
     const history = points.slice(0, index + 1)
     const activeKeys = keys.filter((key) => weights[key] !== undefined)
     const pillarKeys = PILLAR_ORDER.filter((pillar) =>
@@ -351,6 +387,7 @@ export function computeSqrlScores(
           referenceValue,
           ratio: value ? referenceValue / value : 1,
           contributionPoints: pointsFor(key),
+          changePoints30d: changePointsFor ? changePointsFor(key) : null,
           trend: trendFor(
             key,
             unit,

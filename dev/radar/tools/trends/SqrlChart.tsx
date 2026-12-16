@@ -6,7 +6,7 @@ import {LinePath} from '@visx/shape'
 import {useState} from 'react'
 import {Text, VStack} from 'ui5'
 
-import {resolveTagPositions, type TrendTag} from './data'
+import {resolveTagPositions, type SeriesBreak, type TrendTag} from './data'
 import {
   DAY_MS,
   formatCommitDate,
@@ -14,6 +14,7 @@ import {
   nearestPointIndex,
   type SqrlPoint,
   SQRL_REFERENCE_SCORE,
+  visibleSqrlBreaks,
 } from './sqrl'
 import {COLOR, ReleaseMarkers} from './TrendChart'
 
@@ -22,10 +23,11 @@ const MARGIN = {top: 12, right: 8, bottom: 26, left: 36}
 export function SqrlChart(props: {
   points: SqrlPoint[]
   tags: TrendTag[]
+  breaks?: readonly SeriesBreak[]
   width: number
   height: number
 }) {
-  const {points, tags, width, height} = props
+  const {points, tags, breaks = [], width, height} = props
   const [hoverMs, setHoverMs] = useState<number | null>(null)
   if (width < 10 || points.length === 0) return null
 
@@ -49,6 +51,10 @@ export function SqrlChart(props: {
   })
 
   const visibleTags = resolveTagPositions(tags, [], minMs, maxMs)
+  const breakMarks = visibleSqrlBreaks(breaks, minMs, maxMs).map((entry) => ({
+    label: entry.label,
+    x: xScale(entry.date),
+  }))
   const hovered = hoverMs === null ? null : points[nearestPointIndex(points, hoverMs)]
   const hoveredX = hovered ? xScale(new Date(hovered.ms)) : 0
   const flipTooltip = hoveredX + MARGIN.left > width / 2
@@ -69,6 +75,31 @@ export function SqrlChart(props: {
             opacity={0.5}
           />
           <ReleaseMarkers tags={visibleTags} xScale={(ms) => xScale(new Date(ms))} />
+          {breakMarks.map((mark) => {
+            const nearRight = mark.x > innerWidth - 48
+            return (
+              <g key={`${mark.label}-${mark.x}`} data-testid="series-break" pointerEvents="none">
+                <line
+                  x1={mark.x}
+                  x2={mark.x}
+                  y1={0}
+                  y2={innerHeight}
+                  stroke={COLOR.axis}
+                  strokeWidth={1}
+                  strokeDasharray="4 3"
+                />
+                <text
+                  x={nearRight ? mark.x - 4 : mark.x + 4}
+                  y={10}
+                  textAnchor={nearRight ? 'end' : 'start'}
+                  fill={COLOR.axis}
+                  fontSize={10}
+                >
+                  {mark.label}
+                </text>
+              </g>
+            )
+          })}
           {points.map((point) => (
             <circle
               key={point.sha}
