@@ -1,5 +1,5 @@
-import {act, render, screen} from '@testing-library/react'
-import {type ReactNode, useSyncExternalStore} from 'react'
+import {act, fireEvent, render, screen} from '@testing-library/react'
+import {type KeyboardEventHandler, type ReactNode, useSyncExternalStore} from 'react'
 import {defineDocumentInspector, defineType, isObjectSchemaType} from 'sanity'
 import {afterEach, beforeAll, beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
@@ -35,8 +35,16 @@ vi.mock('../../../../DocumentActionsProvider', () => ({
 }))
 
 vi.mock('../../keyboardShortcuts/DocumentActionShortcuts', () => ({
-  DocumentActionShortcuts: ({children}: {children: ReactNode}) => (
-    <div data-testid="document-pane">{children}</div>
+  DocumentActionShortcuts: ({
+    children,
+    onKeyUp,
+  }: {
+    children: ReactNode
+    onKeyUp: KeyboardEventHandler<HTMLDivElement>
+  }) => (
+    <div data-testid="document-pane" onKeyUp={onKeyUp}>
+      {children}
+    </div>
   ),
 }))
 
@@ -199,5 +207,31 @@ describe('DocumentLayout inspector menu items', () => {
 
     expect(menuItem('changing')).toHaveTextContent('Title 2')
     expect(layoutRenders.count).toBe(rendersBefore)
+  })
+
+  it('runs the menu action of an inspector hotkey pressed in the pane', async () => {
+    const paneValue = documentPaneValue([
+      defineDocumentInspector({
+        name: 'first',
+        component: NoopInspector,
+        useMenuItem: () => ({title: 'First inspector', hotkeys: ['Ctrl', 'Alt', 'F']}),
+      }),
+    ])
+    mockUseDocumentPane.mockReturnValue(paneValue)
+
+    render(<DocumentLayout />, {wrapper})
+    await screen.findByText('First inspector (Ctrl+Alt+F)')
+
+    // oxlint-disable-next-line testing-library/prefer-user-event -- the hotkey matcher reads `keyCode`, which user-event leaves at 0
+    fireEvent.keyUp(screen.getByTestId('document-pane'), {
+      key: 'f',
+      keyCode: 70,
+      ctrlKey: true,
+      altKey: true,
+    })
+
+    expect(paneValue.onMenuAction).toHaveBeenCalledWith(
+      expect.objectContaining({action: `${INSPECT_ACTION_PREFIX}first`}),
+    )
   })
 })

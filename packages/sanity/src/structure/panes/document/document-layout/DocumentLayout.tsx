@@ -1,15 +1,12 @@
 import {DialogProvider, type DialogProviderProps, useElementSize} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {isHotkey} from 'is-hotkey-esm'
-import {type ComponentProps, useCallback, useMemo, useState} from 'react'
+import {type ComponentProps, useCallback, useRef, useState} from 'react'
 import {type DocumentFieldActionNode, type Path} from 'sanity'
-import {useTranslation} from 'sanity/i18n'
-import {useRouter} from 'sanity/router'
 import {Flex} from 'ui5'
 
 import {ChangeConnectorRoot} from '../../../../core/changeIndicators/overlay/ChangeConnectorRoot'
 import {useZIndex} from '../../../../core/components/zOffsets/useZIndex'
-import {useCompareVersionsMenuItem} from '../../../../core/diffView/hooks/useCompareVersionsMenuItem'
 import {GetFormValueProvider} from '../../../../core/form/contexts/GetFormValue'
 import {FieldActionsProvider} from '../../../../core/form/field/actions/FieldActionsProvider'
 import {FieldActionsResolver} from '../../../../core/form/field/actions/FieldActionsResolver'
@@ -18,25 +15,19 @@ import {Pane} from '../../../components/pane/Pane'
 import {usePaneLayout} from '../../../components/pane/usePaneLayout'
 import {usePaneRouter} from '../../../components/paneRouter/usePaneRouter'
 import {DocumentActionsProvider} from '../../../DocumentActionsProvider'
-import {structureLocaleNamespace} from '../../../i18n'
-import {useStructureTool} from '../../../useStructureTool'
+import {type PaneMenuItem} from '../../../types'
 import {
   DOCUMENT_INSPECTOR_MIN_WIDTH,
   DOCUMENT_PANEL_INITIAL_MIN_WIDTH,
   DOCUMENT_PANEL_MIN_WIDTH,
 } from '../constants'
-import {
-  DocumentInspectorMenuItemsResolver,
-  type DocumentInspectorMenuItems,
-} from '../DocumentInspectorMenuItemsResolver'
 import {DocumentOperationResults} from '../DocumentOperationResults'
 import {DocumentPanel} from '../documentPanel/DocumentPanel'
-import {DocumentPanelHeader} from '../documentPanel/header/DocumentPanelHeader'
 import {DocumentActionShortcuts} from '../keyboardShortcuts/DocumentActionShortcuts'
-import {getMenuItems} from '../menuItems'
 import {useDocumentPane} from '../useDocumentPane'
 import {changeConnectorRoot} from './DocumentLayout.css'
 import {DocumentLayoutError} from './DocumentLayoutError'
+import {DocumentLayoutHeader} from './DocumentLayoutHeader'
 
 const EMPTY_ARRAY: [] = []
 
@@ -62,7 +53,6 @@ export function DocumentLayout() {
     fieldActions,
     focusPath,
     inspector,
-    inspectors,
     onFocus,
     onHistoryOpen,
     onMenuAction,
@@ -72,12 +62,8 @@ export function DocumentLayout() {
     value,
     isInitialValueLoading,
     ready,
-    previewUrl,
   } = useDocumentPane()
-  const {stickyParams} = useRouter()
   const {params: paneParams} = usePaneRouter()
-  const {features} = useStructureTool()
-  const {t} = useTranslation(structureLocaleNamespace)
   const {collapsed: layoutCollapsed} = usePaneLayout()
 
   const zOffsets = useZIndex()
@@ -93,7 +79,7 @@ export function DocumentLayout() {
     value,
   })
 
-  const [inspectorMenuItems, setInspectorMenuItems] = useState<DocumentInspectorMenuItems>({})
+  const menuItemsRef = useRef<PaneMenuItem[]>([])
   const [rootFieldActionNodes, setRootFieldActionNodes] = useState<DocumentFieldActionNode[]>([])
 
   const headerSize = useElementSize(headerElement)
@@ -102,43 +88,9 @@ export function DocumentLayout() {
     DOCUMENT_PANEL_INITIAL_MIN_WIDTH + (inspector ? DOCUMENT_INSPECTOR_MIN_WIDTH : 0)
   const minWidth = DOCUMENT_PANEL_MIN_WIDTH + (inspector ? DOCUMENT_INSPECTOR_MIN_WIDTH : 0)
 
-  const currentInspector = useMemo(
-    () => inspectors?.find((i) => i.name === inspector?.name),
-    [inspectors, inspector?.name],
-  )
-
-  const hasValue = Boolean(value)
-  const compareVersionsItem = useCompareVersionsMenuItem()
-
-  const menuItems = useMemo(
-    () =>
-      getMenuItems({
-        currentInspector,
-        features,
-        hasValue,
-        inspectorMenuItems,
-        inspectors,
-        previewUrl,
-        t,
-        displayInlineChanges: stickyParams.displayInlineChanges === 'true',
-        compareVersionsItem,
-      }),
-    [
-      compareVersionsItem,
-      currentInspector,
-      features,
-      hasValue,
-      inspectorMenuItems,
-      inspectors,
-      previewUrl,
-      t,
-      stickyParams.displayInlineChanges,
-    ],
-  )
-
   const handleKeyUp = useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>) => {
-      for (const item of menuItems) {
+      for (const item of menuItemsRef.current) {
         if (item.shortcut) {
           if (isHotkey(item.shortcut, event)) {
             event.preventDefault()
@@ -149,7 +101,7 @@ export function DocumentLayout() {
         }
       }
     },
-    [onMenuAction, menuItems],
+    [onMenuAction],
   )
 
   const onConnectorSetFocus = useCallback(
@@ -180,15 +132,6 @@ export function DocumentLayout() {
 
   return (
     <GetFormValueProvider value={value}>
-      {inspectors.length > 0 && (
-        <DocumentInspectorMenuItemsResolver
-          documentId={documentId}
-          documentType={documentType}
-          inspectors={inspectors}
-          onMenuItems={setInspectorMenuItems}
-        />
-      )}
-
       {fieldActions.length > 0 && schemaType && (
         <FieldActionsResolver
           actions={fieldActions}
@@ -213,7 +156,7 @@ export function DocumentLayout() {
             onKeyUp={handleKeyUp}
             rootRef={setRootElement}
           >
-            <DocumentPanelHeader ref={setHeaderElement} menuItems={menuItems} />
+            <DocumentLayoutHeader ref={setHeaderElement} menuItemsRef={menuItemsRef} />
             <DialogProvider position={DIALOG_PROVIDER_POSITION} zOffset={zOffsets.paneDialog}>
               <Flex
                 flexDirection="column"
