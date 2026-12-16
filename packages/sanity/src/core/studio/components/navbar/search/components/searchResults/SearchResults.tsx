@@ -1,6 +1,6 @@
 import {type StackablePerspective} from '@sanity/client'
 import {Card} from '@sanity/ui'
-import {clsx} from 'clsx'
+import {clsx} from 'clsx/lite'
 import {type MouseEvent, useCallback, useDeferredValue} from 'react'
 import {Flex} from 'ui5'
 

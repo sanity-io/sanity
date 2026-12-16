@@ -1,5 +1,5 @@
 import {type AvatarSize, useTheme_v2 as useThemeV2} from '@sanity/ui'
-import {clsx} from 'clsx'
+import {clsx} from 'clsx/lite'
 import {type ComponentProps, type CSSProperties} from 'react'
 
 import {avatarSizeVar, spacerAvatar} from './SpacerAvatar.css'

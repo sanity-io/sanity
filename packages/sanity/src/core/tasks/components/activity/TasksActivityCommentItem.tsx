@@ -1,6 +1,6 @@
 import {type CurrentUser} from '@sanity/types'
 import {useTheme_v2 as useThemeV2} from '@sanity/ui'
-import {clsx} from 'clsx'
+import {clsx} from 'clsx/lite'
 import {type ComponentProps, type CSSProperties, use} from 'react'
 
 import {CommentsListItem} from '../../../comments-v2/components/list/CommentsListItem'

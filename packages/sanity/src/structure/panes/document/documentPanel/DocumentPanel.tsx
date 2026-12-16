@@ -1,5 +1,5 @@
 import {BoundaryElementProvider, PortalProvider, useElementSize, usePortal} from '@sanity/ui'
-import {clsx} from 'clsx'
+import {clsx} from 'clsx/lite'
 import {type Dispatch, type SetStateAction, useEffect, useMemo, useRef, useState} from 'react'
 import {type ReleaseDocument, usePerspective, useWorkspace} from 'sanity'
 import {Flex, Box} from 'ui5'

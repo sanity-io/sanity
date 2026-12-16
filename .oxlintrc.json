@@ -170,6 +170,10 @@
           {
             "name": "lodash-es",
             "message": "Import from individual modules instead, e.g. `import debounce from 'lodash-es/debounce.js'`. Barrel imports are ~55% slower."
+          },
+          {
+            "name": "clsx",
+            "message": "Use `import {clsx} from 'clsx/lite'` instead. It's smaller and only takes strings, e.g. clsx(a, cond && b)."
           }
         ],
         "patterns": [
@@ -582,6 +586,10 @@
               {
                 "name": "lodash-es",
                 "message": "Import from individual modules instead, e.g. `import debounce from 'lodash-es/debounce.js'`. Barrel imports are ~55% slower."
+              },
+              {
+                "name": "clsx",
+                "message": "Use `import {clsx} from 'clsx/lite'` instead. It's smaller and only takes strings, e.g. clsx(a, cond && b)."
               }
             ],
             "patterns": [
@@ -940,6 +948,10 @@
                 "message": "Import from individual modules instead, e.g. `import debounce from 'lodash-es/debounce.js'`. Barrel imports are ~55% slower."
               },
               {
+                "name": "clsx",
+                "message": "Use `import {clsx} from 'clsx/lite'` instead. It's smaller and only takes strings, e.g. clsx(a, cond && b)."
+              },
+              {
                 "name": "@sanity/ui",
                 "importNames": [
                   "Button",
@@ -1086,6 +1098,10 @@
                 "message": "Import from individual modules instead, e.g. `import debounce from 'lodash-es/debounce.js'`. Barrel imports are ~55% slower."
               },
               {
+                "name": "clsx",
+                "message": "Use `import {clsx} from 'clsx/lite'` instead. It's smaller and only takes strings, e.g. clsx(a, cond && b)."
+              },
+              {
                 "name": "@sanity/ui",
                 "importNames": [
                   "Button",
@@ -1220,6 +1236,10 @@
                 "name": "lodash-es",
                 "message": "Import from individual modules instead, e.g. `import debounce from 'lodash-es/debounce.js'`. Barrel imports are ~55% slower."
               },
+              {
+                "name": "clsx",
+                "message": "Use `import {clsx} from 'clsx/lite'` instead. It's smaller and only takes strings, e.g. clsx(a, cond && b)."
+              },
               {"name": "sanity", "message": "Use relative type imports instead"},
               {"name": "sanity/presentation", "message": "Use relative type imports instead"},
               {"name": "sanity/i18n", "message": "Use relative type imports instead"},
@@ -1311,6 +1331,10 @@
               {
                 "name": "lodash-es",
                 "message": "Import from individual modules instead, e.g. `import debounce from 'lodash-es/debounce.js'`. Barrel imports are ~55% slower."
+              },
+              {
+                "name": "clsx",
+                "message": "Use `import {clsx} from 'clsx/lite'` instead. It's smaller and only takes strings, e.g. clsx(a, cond && b)."
               },
               {
                 "name": "@sanity/ui",
@@ -1462,6 +1486,10 @@
                 "message": "Import from individual modules instead, e.g. `import debounce from 'lodash-es/debounce.js'`. Barrel imports are ~55% slower."
               },
               {
+                "name": "clsx",
+                "message": "Use `import {clsx} from 'clsx/lite'` instead. It's smaller and only takes strings, e.g. clsx(a, cond && b)."
+              },
+              {
                 "name": "@sanity/ui",
                 "importNames": [
                   "Button",
@@ -1537,8 +1565,8 @@
     },
     {
       // Browser-mode tests (harness components included) render real Studio inputs and may
-      // import the public API and test-only deps freely. Only the `useContext` ban is kept, since
-      // that convention is repository-wide.
+      // import the public API and test-only deps freely. Only the `useContext` and `clsx` bans are
+      // kept, since those conventions are repository-wide.
       "files": ["packages/sanity/**/*.browser.test.{ts,tsx}"],
       "rules": {
         "eslint/no-restricted-imports": [
@@ -1549,6 +1577,10 @@
                 "name": "react",
                 "importNames": ["useContext"],
                 "message": "Read context with React 19's `use` instead: `use(Context)`. It returns the same value as useContext and can also be called inside conditions and loops."
+              },
+              {
+                "name": "clsx",
+                "message": "Use `import {clsx} from 'clsx/lite'` instead. It's smaller and only takes strings, e.g. clsx(a, cond && b)."
               }
             ]
           }
@@ -1590,6 +1622,10 @@
               {
                 "name": "lodash-es",
                 "message": "Import from individual modules instead, e.g. `import debounce from 'lodash-es/debounce.js'`. Barrel imports are ~55% slower."
+              },
+              {
+                "name": "clsx",
+                "message": "Use `import {clsx} from 'clsx/lite'` instead. It's smaller and only takes strings, e.g. clsx(a, cond && b)."
               }
             ],
             "patterns": [

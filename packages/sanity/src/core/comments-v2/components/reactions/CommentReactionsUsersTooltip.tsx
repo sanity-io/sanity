@@ -1,5 +1,5 @@
 import {type CurrentUser} from '@sanity/types'
-import {clsx} from 'clsx'
+import {clsx} from 'clsx/lite'
 import {type ComponentPropsWithRef} from 'react'
 import {type TextProps, Text, Box, Flex} from 'ui5'
 

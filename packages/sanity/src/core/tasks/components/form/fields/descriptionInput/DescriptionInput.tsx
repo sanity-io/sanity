@@ -1,6 +1,6 @@
 import {type PortableTextBlock} from '@sanity/types'
 import {useTheme_v2 as useThemeV2} from '@sanity/ui'
-import {clsx} from 'clsx'
+import {clsx} from 'clsx/lite'
 import {type CSSProperties, startTransition, useCallback, useEffect, useState} from 'react'
 
 import {CommentInput} from '../../../../../comments/components/pte/comment-input/CommentInput'

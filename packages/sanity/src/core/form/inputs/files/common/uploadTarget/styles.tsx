@@ -1,5 +1,5 @@
 import {Layer} from '@sanity/ui'
-import {clsx} from 'clsx'
+import {clsx} from 'clsx/lite'
 import {type ComponentProps} from 'react'
 
 import {overlay} from './styles.css'

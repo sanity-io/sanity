@@ -1,6 +1,6 @@
 import {DocumentIcon} from '@sanity/icons/Document'
 import {TextSkeleton, useTheme_v2 as useThemeV2} from '@sanity/ui'
-import {clsx} from 'clsx'
+import {clsx} from 'clsx/lite'
 import {type ComponentProps, type CSSProperties} from 'react'
 import {IntentLink} from 'sanity/router'
 import {Text, Flex, Icon} from 'ui5'
