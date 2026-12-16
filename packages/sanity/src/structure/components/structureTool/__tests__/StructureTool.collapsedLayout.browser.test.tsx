@@ -17,14 +17,17 @@ import {type DocumentPaneContextValue} from '../../../panes/document/DocumentPan
 import {DocumentPanel} from '../../../panes/document/documentPanel/DocumentPanel'
 import {structureTool} from '../../../structureTool'
 import {Pane} from '../../pane/Pane'
-import {PaneFooter} from '../../pane/PaneFooter'
-
 // Scroll offsets and an open menu are what this file asserts, not a visual baseline
 configure({disableAutoSnapshot: true})
 
 // The document pane reads and writes through the document store, which needs a dataset. The layout
 // under test is the pane's `Pane` and `DocumentPanel`, so the pane renders those around a real form
 vi.mock('../../../panes/document/pane', () => ({default: DocumentPaneLayout}))
+
+// The status bar's actions need the document store too; the footer around it is what's under test
+vi.mock('../../../panes/document/statusBar/DocumentStatusBar', () => ({
+  DocumentStatusBar: () => <Text>Document footer</Text>,
+}))
 
 const track = defineArrayMember({
   type: 'object',
@@ -132,17 +135,7 @@ function DocumentPaneLayout({paneKey}: {paneKey: string}) {
   return (
     <DocumentPaneContext value={value as DocumentPaneContextValue}>
       <Pane id={paneKey} flex={2.5} minWidth={320}>
-        <DocumentPanel
-          footer={
-            <PaneFooter padding={3}>
-              <Text>Document footer</Text>
-            </PaneFooter>
-          }
-          footerHeight={null}
-          headerHeight={null}
-          rootElement={null}
-          setDocumentPanelPortalElement={noop}
-        />
+        <DocumentPanel headerHeight={null} rootElement={null} setActionsBoxElement={noop} />
       </Pane>
     </DocumentPaneContext>
   )

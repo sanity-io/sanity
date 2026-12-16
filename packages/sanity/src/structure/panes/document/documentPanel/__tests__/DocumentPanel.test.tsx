@@ -1,7 +1,7 @@
 import {PortalProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import {type ReactElement} from 'react'
+import {type ReactElement, type Ref} from 'react'
 import {type PerspectiveContextValue, type ReleaseDocument, type SystemVariant} from 'sanity'
 import {DocumentPaneInfoContext, PerspectiveContext} from 'sanity/_singletons'
 import {test as baseTest, beforeEach, describe, expect, it, vi} from 'vitest'
@@ -41,6 +41,12 @@ vi.mock('../../../../hasObsoleteDraft', () => ({
 
 vi.mock('../header/DocumentPanelSubHeader', () => ({
   DocumentPanelSubHeader: () => null,
+}))
+
+vi.mock('../../statusBar/DocumentStatusBar', () => ({
+  DocumentStatusBar: (props: {actionsBoxRef?: Ref<HTMLDivElement>}) => (
+    <div data-testid="document-status-bar" ref={props.actionsBoxRef} />
+  ),
 }))
 
 vi.mock('../../useDocumentTitle', () => ({
@@ -147,14 +153,12 @@ function documentPaneValue() {
   } as unknown as ReturnType<typeof useDocumentPane>
 }
 
-function renderDocumentPanel() {
+function renderDocumentPanel(setActionsBoxElement = vi.fn()) {
   return (
     <DocumentPanel
-      footerHeight={0}
       headerHeight={0}
       rootElement={null}
-      setDocumentPanelPortalElement={vi.fn()}
-      footer={<div />}
+      setActionsBoxElement={setActionsBoxElement}
     />
   )
 }
@@ -203,6 +207,33 @@ describe('DocumentPanel form persistence', () => {
     expect(screen.getByTestId('document-panel-form-view')).toBeVisible()
     expect(screen.getByTestId('form-state')).toHaveTextContent('1')
     expect(screen.getByTestId('fullscreen-pte')).toBeVisible()
+  })
+})
+
+describe('DocumentPanel footer', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    mockUseStructureTool.mockReturnValue({
+      features: splitPanesFeatures,
+    } as ReturnType<typeof useStructureTool>)
+  })
+
+  it('renders the document footer below the form, beside the inspector', async () => {
+    await renderPanel()
+
+    const footer = screen.getByTestId('pane-footer')
+    expect(screen.getByTestId('document-panel-form-view')).toContainElement(footer)
+    expect(footer).toContainElement(screen.getByTestId('document-status-bar'))
+    expect(screen.getByText('Inspector').closest('[data-testid="document-panel-form-view"]')).toBe(
+      null,
+    )
+  })
+
+  it("passes the footer's actions box to the layout", async () => {
+    const setActionsBoxElement = vi.fn()
+    await renderPanel(renderDocumentPanel(setActionsBoxElement))
+
+    expect(setActionsBoxElement).toHaveBeenLastCalledWith(screen.getByTestId('document-status-bar'))
   })
 })
 
