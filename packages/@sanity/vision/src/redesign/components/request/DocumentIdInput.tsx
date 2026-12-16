@@ -1,17 +1,6 @@
 import {type SanityClient} from '@sanity/client'
 import {DocumentIcon} from '@sanity/icons/Document'
-import {Card} from '@sanity/ui'
-import {Autocomplete} from '@sanity/ui/autocomplete'
-import {
-  createContext,
-  type ReactNode,
-  use,
-  useEffect,
-  useId,
-  useMemo,
-  useRef,
-  useState,
-} from 'react'
+import {createContext, type ReactNode, use, useEffect, useId, useMemo, useState} from 'react'
 import {
   type PerspectiveStack,
   type PreviewProps,
@@ -30,16 +19,17 @@ import {
   SanityDefaultPreview,
   useValuePreview,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {Box} from 'ui5'
 
-import {cx} from '../../util/cx'
 import {getDocumentTypeNames} from '../../util/documentTypes'
-import * as styles from '../redesign.module.css'
-import * as themeStyles from '../themeTokens.module.css'
+import {Combobox} from '../Combobox'
 
 /** Wait for a pause in typing before the dataset is queried */
 const SEARCH_DEBOUNCE_MS = 300
 /** Enough rows to pick from, not the reference picker's full page */
 const SEARCH_LIMIT = 20
+/** A document-id field is one grid column. Its list is wider, so a preview title fits. */
+const LIST_MIN_WIDTH = '280px'
 
 const SearchClientContext = createContext<SanityClient | null>(null)
 
@@ -55,11 +45,6 @@ export function DocumentIdSearchClient({
   children: ReactNode
 }) {
   return <SearchClientContext value={client}>{children}</SearchClientContext>
-}
-
-interface DocumentIdOption {
-  value: string
-  typeName: string
 }
 
 interface DocumentHit {
@@ -136,7 +121,7 @@ function DocumentIdOptionRow({id, typeName}: {id: string; typeName: string}) {
   const {value: preview} = useValuePreview({perspectiveStack, schemaType, value})
   const title = typeof preview?.title === 'string' && preview.title ? preview.title : id
   return (
-    <Card data-as="button" padding={2} radius={2} tone="inherit">
+    <Box padding={2}>
       <SanityDefaultPreview
         icon={schemaType?.icon ?? DocumentIcon}
         layout="compact"
@@ -144,12 +129,16 @@ function DocumentIdOptionRow({id, typeName}: {id: string; typeName: string}) {
         title={title}
         {...previewMedia(preview?.media)}
       />
-    </Card>
+    </Box>
   )
 }
 
-function renderDocumentIdOption(option: DocumentIdOption) {
-  return <DocumentIdOptionRow id={option.value} typeName={option.typeName} />
+function renderDocumentIdOption(hit: DocumentHit) {
+  return <DocumentIdOptionRow id={hit.id} typeName={hit.type} />
+}
+
+function getHitId(hit: DocumentHit): string {
+  return hit.id
 }
 
 /**
@@ -166,19 +155,18 @@ export function DocumentIdInput(props: DocumentIdInputProps) {
   const text = toText(value)
   const types = useMemo(() => searchTypes(schema, documentTypes), [documentTypes, schema])
   const [hits, setHits] = useState<DocumentHit[]>([])
-  const [searchText, setSearchText] = useState<string | null>(null)
+  const [open, setOpen] = useState(false)
+  const [query, setQuery] = useState<string | null>(null)
   const [settledQuery, setSettledQuery] = useState<string | null>(null)
-  // Same as the document-type autocomplete: opening reports the current text as the query, and
-  // Autocomplete clears that query when `value` changes. Hold it so typing does not reset the field.
-  const openQuery = useRef<string | null>(null)
-  const [heldValue, setHeldValue] = useState<string | null>(null)
-  // What this field last wrote. When the value differs, something outside cleared or replaced it.
+  // What this field last wrote. When the value differs, something outside cleared or replaced it,
+  // and the search for the text typed before it is dropped.
   const [written, setWritten] = useState(text)
   if (text !== written) {
     setWritten(text)
-    setHeldValue(null)
-    setSearchText(null)
+    setQuery(null)
   }
+  // Typing searches what was typed; opening the list without typing searches the field's text
+  const searchText = query ?? (open ? text : null)
   const activeQuery = searchText?.trim() || null
   const [hitsFor, setHitsFor] = useState<string | null>(activeQuery)
   if (activeQuery !== hitsFor) {
@@ -221,53 +209,28 @@ export function DocumentIdInput(props: DocumentIdInputProps) {
     }
   }, [activeQuery, client, types])
 
-  const options = useMemo(
-    (): DocumentIdOption[] => hits.map((hit) => ({value: hit.id, typeName: hit.type})),
-    [hits],
-  )
-
-  const change = (next: string) => {
-    const stored = next === '' ? '' : next
-    if (stored === text) return
-    setWritten(stored)
-    onChange(next === '' ? empty : next)
-  }
-
   return (
-    <Autocomplete
+    <Combobox
       aria-label={label}
       customValidity={invalid}
       disabled={disabled}
-      // The dataset search already matched title, preview and id. Filtering again would hide a
-      // title match whose id does not contain the query.
-      filterOption={() => true}
-      fontSize={1}
+      getOptionValue={getHitId}
       id={id ?? fallbackId}
       loading={loading}
-      onChange={change}
-      onQueryChange={(query) => {
-        if (query === null) {
-          openQuery.current = null
-          setHeldValue(null)
-          setSearchText(null)
-          return
-        }
-        if (openQuery.current === null) openQuery.current = query
-        setHeldValue((current) => current ?? openQuery.current ?? text)
-        setSearchText(query)
-        change(query)
+      onChange={(next) => {
+        if (next === text) return
+        setWritten(next)
+        onChange(next === '' ? empty : next)
       }}
-      openButton
-      options={options}
+      onOpenChange={setOpen}
+      onQueryChange={setQuery}
+      // The dataset search already matched title, preview and id, so the hits are not filtered
+      // again: that would hide a title match whose id does not contain the query
+      options={hits}
       placeholder={placeholder}
-      popover={{
-        className: cx(styles.popoverScroll, styles.documentIdMenu, themeStyles.themeTokens),
-        constrainSize: true,
-        matchReferenceWidth: false,
-        portal: true,
-      }}
+      popoverMinWidth={LIST_MIN_WIDTH}
       renderOption={renderDocumentIdOption}
-      value={heldValue ?? text}
+      value={text}
     />
   )
 }

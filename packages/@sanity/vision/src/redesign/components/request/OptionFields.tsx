@@ -1,10 +1,7 @@
 import {CircleIcon} from '@sanity/icons/Circle'
 import {StackCompactIcon} from '@sanity/icons/StackCompact'
-import {Card} from '@sanity/ui'
-import {Autocomplete} from '@sanity/ui/autocomplete'
-import {MenuDivider} from '@sanity/ui/menu'
 import {Tooltip} from '@sanity/ui/tooltip'
-import {type ReactNode, useCallback, useEffect, useId, useMemo, useRef, useState} from 'react'
+import {useId, useMemo, useState} from 'react'
 import {usePerspective, useWorkspace} from 'sanity'
 import {
   ReleaseAvatarIcon,
@@ -24,9 +21,9 @@ import {prefixApiVersion} from '../../../util/prefixApiVersion'
 import {validateApiVersion} from '../../../util/validateApiVersion'
 import {type VisionPerspective, type VisionVariantMode} from '../../store/types'
 import {type ApiVersionOption, getApiVersionOptions} from '../../util/apiVersionOptions'
-import {cx} from '../../util/cx'
 import {API_CDN_DOCS_URL, PERSPECTIVES_DOCS_URL} from '../../util/docsUrls'
 import {getEffectivePerspective} from '../../util/tabPerspective'
+import {Combobox} from '../Combobox'
 import {HelpPopover} from '../HelpPopover'
 import * as styles from '../redesign.module.css'
 import {SwitchField} from '../SwitchField'
@@ -35,7 +32,6 @@ import * as themeStyles from '../themeTokens.module.css'
 import {
   OptionItemContent,
   OptionMenuButton,
-  OptionMenuGroupLabel,
   OptionMenuItem,
   OptionMenuNoMatches,
   OptionMenuSection,
@@ -90,73 +86,23 @@ export function ApiVersionField({
   const isValid = validateApiVersion(shownValue)
   const lockedHintId = useId()
   const options = useMemo(() => getApiVersionOptions([value]), [value])
-  // The text the list opened with. Each keystroke is stored, so the query and the stored version
-  // are the same string while typing; remembering the opening text is what keeps that from
-  // matching every option.
-  const openQuery = useRef<string | null>(null)
-  const committedVersion = useRef(shownValue)
-  useEffect(() => {
-    committedVersion.current = shownValue
-  }, [shownValue])
-  // Autocomplete clears its query when `value` changes, which would show every option again.
-  // Hold the version the field opened with until the edit ends, and let the stored version move.
-  const [heldValue, setHeldValue] = useState<string | null>(null)
-  const [listQuery, setListQuery] = useState<string | null>(null)
-  // Typing narrows the list to the matching versions, without the group headings. Each keystroke
-  // is stored, so the query is compared with the version the field opened with, not the stored one.
-  const isFiltering = listQuery !== null && listQuery !== heldValue
   const todayTitle = t('vision.options.api-version.today')
+  const datedTitle = t('vision.options.api-version.dated')
 
-  const change = useCallback(
-    (next: string) => {
-      if (next === value) return
-      if (trackQueryChanges && validateApiVersion(next)) {
-        telemetry.apiVersionChanged(!options.some((option) => option.value === next))
-      }
-      onChange(next)
-    },
-    [onChange, options, telemetry, trackQueryChanges, value],
-  )
+  const change = (next: string) => {
+    if (next === value) return
+    if (trackQueryChanges && validateApiVersion(next)) {
+      telemetry.apiVersionChanged(!options.some((option) => option.value === next))
+    }
+    onChange(next)
+  }
 
-  const filterOption = useCallback(
-    (query: string, option: ApiVersionOption) => {
-      // Opening fills the input with the current version, before that version has been edited
-      if (openQuery.current === null && query === committedVersion.current) {
-        openQuery.current = query
-      }
-      if (query === openQuery.current) return true
-      const normalized = query.trim().toLowerCase()
-      if (!normalized) return true
-      if (option.group === 'today' && todayTitle.toLowerCase().startsWith(normalized)) return true
-      return option.value.toLowerCase().replace(/^v/, '').includes(normalized.replace(/^v/, ''))
-    },
-    [todayTitle],
-  )
-
-  const renderOption = useCallback(
-    (option: ApiVersionOption) => {
-      const index = options.indexOf(option)
-      const startsGroup = !isFiltering && index > 0 && options[index - 1].group !== option.group
-      return (
-        <ApiVersionOptionItem
-          divider={startsGroup}
-          groupLabel={
-            startsGroup && option.group === 'dated'
-              ? t('vision.options.api-version.dated')
-              : undefined
-          }
-          subtitle={
-            option.group === 'today'
-              ? todayTitle
-              : option.note && t(API_VERSION_NOTE_KEYS[option.note])
-          }
-          testId={`${id}-option-${option.value}`}
-          title={option.value}
-        />
-      )
-    },
-    [id, isFiltering, options, t, todayTitle],
-  )
+  const filterOption = (query: string, option: ApiVersionOption) => {
+    const normalized = query.trim().toLowerCase()
+    if (!normalized) return true
+    if (option.group === 'today' && todayTitle.toLowerCase().startsWith(normalized)) return true
+    return option.value.toLowerCase().replace(/^v/, '').includes(normalized.replace(/^v/, ''))
+  }
 
   return (
     <VStack gap={2}>
@@ -198,12 +144,16 @@ export function ApiVersionField({
               {t('settings.api-version-locked-for-variant', {apiVersion: VARIANTS_API_VERSION})}
             </VisuallyHidden>
           )}
-          <Autocomplete
+          <Combobox
             customValidity={isValid ? undefined : t('settings.error.invalid-api-version')}
             data-testid={`${id}-select`}
             disabled={locked}
             filterOption={filterOption}
-            fontSize={1}
+            getOptionGroup={(option) => ({
+              key: option.group,
+              label: option.group === 'dated' ? datedTitle : undefined,
+            })}
+            getOptionValue={(option) => option.value}
             id={elementId}
             maxLength={11}
             onBlur={() => {
@@ -211,91 +161,25 @@ export function ApiVersionField({
               if (!locked && validateApiVersion(value)) change(prefixApiVersion(value))
             }}
             onChange={change}
-            onQueryChange={(query) => {
-              setListQuery(query)
-              // `null` is the list closing.
-              if (query === null) {
-                openQuery.current = null
-                setHeldValue(null)
-                return
-              }
-              if (locked) return
-              setHeldValue((current) => current ?? shownValue)
-              change(query)
-            }}
-            openButton
             options={options}
-            padding={2}
             placeholder={DEFAULT_API_VERSION}
-            popover={{
-              animate: true,
-              className: cx(styles.popoverScroll, themeStyles.themeTokens),
-              constrainSize: true,
-              fallbackPlacements: ['top-start'],
-              matchReferenceWidth: false,
-              placement: 'bottom-start',
-              portal: true,
-            }}
-            renderOption={renderOption}
-            value={heldValue ?? shownValue}
+            renderOption={(option) => (
+              <Box data-testid={`${id}-option-${option.value}`} padding={1}>
+                <OptionItemContent
+                  subtitle={
+                    option.group === 'today'
+                      ? todayTitle
+                      : option.note && t(API_VERSION_NOTE_KEYS[option.note])
+                  }
+                  title={option.value}
+                />
+              </Box>
+            )}
+            value={shownValue}
           />
         </Box>
       </Tooltip>
     </VStack>
-  )
-}
-
-interface ApiVersionOptionItemProps {
-  title: string
-  subtitle?: string
-  testId: string
-  /** Opens a new group with a divider, and with `groupLabel` as its heading when there is one */
-  divider: boolean
-  groupLabel?: string
-  /** Set by the autocomplete on the option it highlights */
-  selected?: boolean
-  disabled?: boolean
-  tabIndex?: number
-}
-
-/**
- * An option of the API version list, in the item style of the other Options pickers. The
- * autocomplete makes the whole option clickable, so a group's divider and heading swallow clicks
- * rather than pick the version under them.
- */
-function ApiVersionOptionItem({
-  title,
-  subtitle,
-  testId,
-  divider,
-  groupLabel,
-  selected,
-  disabled,
-  tabIndex,
-}: ApiVersionOptionItemProps) {
-  return (
-    <>
-      {divider && (
-        <div aria-hidden onClick={(event) => event.stopPropagation()}>
-          <Box paddingY={1}>
-            <MenuDivider />
-          </Box>
-          {groupLabel && <OptionMenuGroupLabel>{groupLabel}</OptionMenuGroupLabel>}
-        </div>
-      )}
-      <Card
-        data-as="button"
-        data-testid={testId}
-        disabled={disabled}
-        padding={1}
-        radius={2}
-        selected={selected}
-        tabIndex={tabIndex}
-        tone="inherit"
-      >
-        <OptionItemContent subtitle={subtitle} title={title} />
-      </Card>
-    </>
   )
 }
 
