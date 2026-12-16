@@ -170,6 +170,27 @@ describe('checkDocumentPermission', () => {
     })
   })
 
+  it('matches documents without the field when an equality filter uses a missing attribute', async () => {
+    const {checkDocumentPermission} = storeWithAcl([
+      {filter: '_type == "post" && branch == user::attributes().branch', permissions: ['read']},
+    ])
+
+    await expect(
+      firstValueFrom(checkDocumentPermission('read', {_id: 'post-1', _type: 'post'})),
+    ).resolves.toEqual({
+      granted: true,
+      reason: 'Matching grant',
+    })
+    await expect(
+      firstValueFrom(
+        checkDocumentPermission('read', {_id: 'post-2', _type: 'post', branch: 'berlin'}),
+      ),
+    ).resolves.toEqual({
+      granted: false,
+      reason: 'No matching grants found',
+    })
+  })
+
   it('still honours other grants when a user::attributes() grant does not match', async () => {
     const {checkDocumentPermission} = storeWithAcl(
       [ATTRIBUTE_GRANT, {filter: '_id in path("**")', permissions: ['read']}],
