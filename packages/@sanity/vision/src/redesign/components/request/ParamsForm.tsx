@@ -3,7 +3,6 @@ import {AddIcon} from '@sanity/icons/Add'
 import {CloseIcon} from '@sanity/icons/Close'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Switch, TextArea, TextInput} from '@sanity/ui'
 import {dequal} from 'dequal/lite'
 import JSON5 from 'json5'
 import {
@@ -19,12 +18,13 @@ import {
   useState,
 } from 'react'
 import {InlineCode, useTranslation, type TFunction} from 'sanity/i18n'
-import {Text, Box, Flex, Icon, IconButton, Button, VStack} from 'ui5'
+import {Text, Box, Flex, Icon, IconButton, Button, TextArea, VStack} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {type Params} from '../../../util/parseParams'
 import {stringifyParams} from '../../../util/stringifyParams'
 import {useParamsInference} from '../../hooks/useParamsInference'
+import {cx} from '../../util/cx'
 import {GROQ_PARAMETERS_DOCS_URL} from '../../util/docsUrls'
 import {splitMessage} from '../../util/groqLint'
 import {isObjectParam} from '../../util/objectParams'
@@ -33,6 +33,9 @@ import {type ParamLintFinding, withParamSuggestion} from '../../util/paramLint'
 import {Combobox} from '../Combobox'
 import * as fieldGrid from '../fieldGrid.module.css'
 import {HelpPopover} from '../HelpPopover'
+import * as fieldStyles from '../visionField.module.css'
+import {VisionSwitch} from '../VisionSwitch'
+import {VisionTextInput} from '../VisionTextInput'
 import {VisionTooltip, VisionTooltipTarget} from '../VisionTooltip'
 import {DateTimePickerButton} from './DateTimePickerButton'
 import {DocumentIdInput, DocumentIdSearchClient} from './DocumentIdInput'
@@ -294,16 +297,20 @@ function SearchText(props: {
     // Zero first, so a shorter value measures the content instead of the height it already has
     element.style.height = '0px'
     const next = element.scrollHeight
-    if (next > 0) element.style.height = `${next}px`
+    // The height includes the border, which the scroll height does not
+    if (next > 0) element.style.height = `${next + element.offsetHeight - element.clientHeight}px`
   }, [value])
+
+  useLayoutEffect(() => {
+    areaRef.current?.setCustomValidity(invalid ?? '')
+  }, [invalid])
 
   return (
     <TextArea
       aria-label={label}
-      className={fieldGrid.queryText}
-      customValidity={invalid}
+      className={cx(fieldGrid.queryText, fieldStyles.spacious)}
       disabled={disabled}
-      fontSize={1}
+      hasError={Boolean(invalid)}
       id={id}
       onChange={(event) => onChange(event.currentTarget.value)}
       placeholder={placeholder}
@@ -445,11 +452,10 @@ function ValueInput(props: ValueInputProps) {
   }
 
   return (
-    <TextInput
+    <VisionTextInput
       aria-label={label}
       customValidity={invalid}
       disabled={disabled}
-      fontSize={1}
       id={id}
       inputMode={inputMode}
       list={listId}
@@ -468,6 +474,7 @@ function ValueInput(props: ValueInputProps) {
       onFocus={onFocus}
       placeholder={placeholder}
       ref={inputRef}
+      spacious
       step={step}
       suffix={suffix}
       type={numeric ? 'number' : undefined}
@@ -492,7 +499,7 @@ function BooleanInput(props: {
   return (
     <Box border radius={2} tone={invalid ? 'critical' : undefined}>
       <Flex alignItems="center" gap={3} paddingX={3} paddingY={2}>
-        <Switch
+        <VisionSwitch
           checked={value === true}
           data-testid="vision-params-form-switch"
           disabled={disabled}

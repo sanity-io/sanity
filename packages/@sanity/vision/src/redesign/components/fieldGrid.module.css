@@ -40,7 +40,7 @@
 
 /* Grows with its text (the height is set from the content) and scrolls past about eight lines */
 .queryText {
-  max-height: calc(8lh + 16px);
+  max-height: calc(8lh + 2 * var(--sui-space-2) + 2px);
   overflow-x: hidden;
   overflow-y: auto;
 }
