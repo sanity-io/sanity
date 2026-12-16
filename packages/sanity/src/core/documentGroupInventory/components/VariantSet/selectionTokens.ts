@@ -15,8 +15,12 @@ export const SELECTION = {
   openTitle: 'light-dark(var(--sui-white), var(--sui-black))',
   /** Its subtitle: a blue tint of the title colour, the low-emphasis selected foreground step. */
   openSubtitle: 'light-dark(var(--sui-blue-100), var(--sui-blue-900))',
-  /** A checked row: the pale selected blue (blue-50 / blue-950). */
-  checkedBackground: 'light-dark(var(--sui-blue-50), var(--sui-blue-950))',
+  /**
+   * A checked row: a pale version of the selected blue. Light: blue-50. Dark: blue-400 at 22% over
+   * the panel, a light blue tint like blue-50 in light; blue-950 read as dark navy.
+   */
+  checkedBackground:
+    'light-dark(var(--sui-blue-50), color-mix(in srgb, var(--sui-blue-400) 22%, transparent))',
   /**
    * A checked group header: two steps stronger than its checked rows (blue-200 / blue-800), so it
    * stays visibly a header when the whole group is checked. One step (blue-100 / blue-900) measured
