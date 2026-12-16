@@ -2,7 +2,7 @@ import {DialogProvider, type DialogProviderProps, useElementSize} from '@sanity/
 import {clsx} from 'clsx'
 import {isHotkey} from 'is-hotkey-esm'
 import {type ComponentProps, useCallback, useMemo, useState} from 'react'
-import {type DocumentFieldActionNode, type DocumentInspectorMenuItem, type Path} from 'sanity'
+import {type DocumentFieldActionNode, type Path} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
 import {Flex} from 'ui5'
@@ -25,7 +25,10 @@ import {
   DOCUMENT_PANEL_INITIAL_MIN_WIDTH,
   DOCUMENT_PANEL_MIN_WIDTH,
 } from '../constants'
-import {DocumentInspectorMenuItemsResolver} from '../DocumentInspectorMenuItemsResolver'
+import {
+  DocumentInspectorMenuItemsResolver,
+  type DocumentInspectorMenuItems,
+} from '../DocumentInspectorMenuItemsResolver'
 import {DocumentOperationResults} from '../DocumentOperationResults'
 import {DocumentPanel} from '../documentPanel/DocumentPanel'
 import {DocumentPanelHeader} from '../documentPanel/header/DocumentPanelHeader'
@@ -90,7 +93,7 @@ export function DocumentLayout() {
     value,
   })
 
-  const [inspectorMenuItems, setInspectorMenuItems] = useState<DocumentInspectorMenuItem[]>([])
+  const [inspectorMenuItems, setInspectorMenuItems] = useState<DocumentInspectorMenuItems>({})
   const [rootFieldActionNodes, setRootFieldActionNodes] = useState<DocumentFieldActionNode[]>([])
 
   const headerSize = useElementSize(headerElement)
