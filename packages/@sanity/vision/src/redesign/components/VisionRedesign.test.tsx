@@ -2,7 +2,6 @@ import {EditorState, type Extension} from '@codemirror/state'
 import {ClientError, type LiveEvent, type SanityClient} from '@sanity/client'
 import {LayerProvider, ThemeProvider} from '@sanity/ui'
 import {buildTheme} from '@sanity/ui/theme'
-import {ToastProvider} from '@sanity/ui/toast'
 import {
   act,
   cleanup,
@@ -28,6 +27,7 @@ import {
   type UpsellDataResult,
   type UpsellDialogProps,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {Toaster} from 'ui5'
 import {afterEach, beforeEach, describe, expect, it, onTestFinished, vi} from 'vitest'
 
 import {tooltipOf} from '../../../test/tooltip'
@@ -642,7 +642,7 @@ function renderRedesign(
   // Inside an Activity boundary, as the studio keeps recent tools mounted (`reactActivityMode`)
   const ui = (mode: 'visible' | 'hidden') => (
     <ThemeProvider theme={theme}>
-      <ToastProvider>
+      <Toaster>
         <LayerProvider>
           <Activity mode={mode}>
             <VisionRedesign
@@ -653,7 +653,7 @@ function renderRedesign(
             />
           </Activity>
         </LayerProvider>
-      </ToastProvider>
+      </Toaster>
     </ThemeProvider>
   )
   const view = render(ui('visible'))
@@ -680,6 +680,14 @@ function shownTab(): HTMLElement {
     .find((candidate) => !candidate.closest('[style*="display: none"]'))
   if (!tab) throw new Error('No query tab is shown')
   return tab
+}
+
+/**
+ * Queries scoped to the toasts. The Toaster also repeats each toast, visually hidden, for screen
+ * readers to announce, so a query on the whole screen finds its text twice
+ */
+function toaster() {
+  return within(screen.getByLabelText('Notifications'))
 }
 
 interface ViewTransitionCall {
@@ -1524,7 +1532,7 @@ describe('VisionRedesign', () => {
     sanityMocks.router.state = {_searchParams: [['url', url]]}
     const {fetchCalls} = renderRedesign()
 
-    await screen.findByText(toast)
+    await toaster().findByText(toast)
     expect(screen.getAllByTestId('vision-tab')).toHaveLength(1)
     await new Promise((resolve) => setTimeout(resolve, 50))
     expect(fetchCalls).toHaveLength(0)
@@ -4834,8 +4842,8 @@ describe('VisionRedesign', () => {
     typeQuery('*[_type == "author"')
     fireEvent.keyDown(getQueryEditor(), FORMAT_KEYS)
 
-    await screen.findByText('vision.query.prettify.failed', undefined, {timeout: 3000})
-    expect(screen.getByText("expected ']' following expression")).toBeTruthy()
+    await toaster().findByText('vision.query.prettify.failed', undefined, {timeout: 3000})
+    expect(toaster().getByText("expected ']' following expression")).toBeTruthy()
     expect(getQueryEditor().value).toBe('*[_type == "author"')
     expect(screen.queryByTestId('vision-query-format')).toBeNull()
   })
@@ -5539,7 +5547,7 @@ describe('VisionRedesign', () => {
     fireEvent.paste(document.body, {clipboardData: {getData: () => url}})
     await waitFor(() => expect(getQueryEditor().value).toBe('*'))
     // There is no navbar selector to select the variant with, so the toast does not point to it
-    await screen.findByText('vision.paste.variants-disabled')
+    await toaster().findByText('vision.paste.variants-disabled')
     expect(screen.queryByText('vision.paste.unavailable-variant')).toBeNull()
 
     fireEvent.click(screen.getByTestId('vision-sidebar-shared'))
@@ -5547,7 +5555,7 @@ describe('VisionRedesign', () => {
     // The pasted tab sends no variant, so it does not show this shared tab
     expect(open.getAttribute('aria-pressed')).toBe('false')
     fireEvent.click(open)
-    await screen.findByText('vision.saved.variants-disabled')
+    await toaster().findByText('vision.saved.variants-disabled')
     expect(screen.queryByText('vision.saved.unavailable-variant')).toBeNull()
   })
 
@@ -5785,7 +5793,7 @@ describe('VisionRedesign', () => {
     fireEvent.paste(document.body, {clipboardData: {getData: () => curl}})
 
     await waitFor(() => expect(getQueryEditor().value).toBe(query))
-    await screen.findByText('vision.paste.parsed-curl')
+    await toaster().findByText('vision.paste.parsed-curl')
     openRequestTab('options')
     expect(selectValue('vision-option-dataset-select')).toBe('staging')
     expect(selectValue('vision-option-api-version-select')).toBe('v2021-10-21')
@@ -5868,14 +5876,14 @@ describe('VisionRedesign', () => {
     fireEvent.paste(document.body, {clipboardData: {getData: () => url}})
     await waitFor(() => expect(getQueryEditor().value).toBe('*'))
     // A tab cannot pin a variant, so the request runs without the saved one
-    await screen.findByText('vision.paste.unavailable-variant')
+    await toaster().findByText('vision.paste.unavailable-variant')
     cleanup()
 
     // With that variant selected in the navbar the tab sends it, and there is nothing to say
     renderRedesign({...BASE_PERSPECTIVE, selectedVariantNames: ['french']})
     fireEvent.paste(document.body, {clipboardData: {getData: () => url}})
     await waitFor(() => expect(getQueryEditor().value).toBe('*'))
-    await screen.findByText('vision.paste.parsed')
+    await toaster().findByText('vision.paste.parsed')
     expect(screen.queryByText('vision.paste.unavailable-variant')).toBeNull()
   })
 
@@ -5901,7 +5909,7 @@ describe('VisionRedesign', () => {
       expect(open.getAttribute('aria-pressed')).toBe('false')
       fireEvent.click(open)
       await waitFor(() => expect(getQueryEditor().value).toBe('*'))
-      await screen.findByText('vision.saved.unavailable-variant')
+      await toaster().findByText('vision.saved.unavailable-variant')
     },
   )
 
@@ -5916,7 +5924,7 @@ describe('VisionRedesign', () => {
     })
 
     await waitFor(() => expect(getQueryEditor().value).toBe('*'))
-    await screen.findByText('vision.paste.unknown-dataset')
+    await toaster().findByText('vision.paste.unknown-dataset')
     openRequestTab('options')
     expect(selectValue('vision-option-dataset-select')).toBe('test')
     await waitFor(() =>
@@ -6001,7 +6009,7 @@ describe('VisionRedesign', () => {
       expect(text(tabs[1])).toContain('Pages')
       expect(text(tabs[2])).toContain('Posts')
       expect(getQueryEditor().value).toBe('')
-      expect(await screen.findByText('vision.saved.opened-as-tabs')).toBeTruthy()
+      expect(await toaster().findByText('vision.saved.opened-as-tabs')).toBeTruthy()
       await waitFor(() =>
         expect(getStoredState().openedSavedQueries).toEqual([
           'saved-pages',
@@ -6165,7 +6173,7 @@ describe('VisionRedesign', () => {
       VisionSharedTabUsed,
       withVisionVersion({action: 'share'}),
     )
-    await screen.findByText('vision.tabs.share-success')
+    await toaster().findByText('vision.tabs.share-success')
 
     // Listed as shared, the tab is marked as such and, unchanged, has nothing to share again
     sanityMocks.savedQueries = {
@@ -6214,7 +6222,7 @@ describe('VisionRedesign', () => {
       VisionSharedTabUsed,
       withVisionVersion({action: 'update'}),
     )
-    await screen.findByText('vision.tabs.share-update-success')
+    await toaster().findByText('vision.tabs.share-update-success')
   })
 
   it('unshares a tab from its menu, keeping it open', async () => {
@@ -6236,7 +6244,7 @@ describe('VisionRedesign', () => {
       VisionSharedTabUsed,
       withVisionVersion({action: 'unshare'}),
     )
-    await screen.findByText('vision.tabs.unshare-success')
+    await toaster().findByText('vision.tabs.unshare-success')
   })
 
   it('keeps a tab shared when unsharing it fails', async () => {
@@ -6250,7 +6258,7 @@ describe('VisionRedesign', () => {
     const menu = await openMenu('vision-query-menu-button', 'vision-query-menu')
     fireEvent.click(within(menu).getByTestId('vision-unshare-tab'))
 
-    await screen.findByText('vision.tabs.unshare-failed')
+    await toaster().findByText('vision.tabs.unshare-failed')
     expect(getStoredState().tabs[0].sharedId).toBe('shared-pages')
     expect(telemetry.log).not.toHaveBeenCalledWith(
       VisionSharedTabUsed,
@@ -6268,7 +6276,7 @@ describe('VisionRedesign', () => {
     const menu = await openMenu('vision-query-menu-button', 'vision-query-menu')
     fireEvent.click(within(menu).getByTestId('vision-share-tab'))
 
-    await screen.findByText('vision.tabs.already-shared')
+    await toaster().findByText('vision.tabs.already-shared')
     expect(screen.queryByTestId('vision-share-tab-dialog')).toBeNull()
     expect(sanityMocks.shareQuery).not.toHaveBeenCalled()
     await waitFor(() => expect(getStoredState().tabs[0].sharedId).toBe('shared-pages'))

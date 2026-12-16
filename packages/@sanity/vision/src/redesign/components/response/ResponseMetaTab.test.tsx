@@ -5,9 +5,9 @@ import {dirname, join} from 'node:path'
 import {type SyncTag} from '@sanity/client'
 import {LayerProvider, ThemeProvider} from '@sanity/ui'
 import {buildTheme} from '@sanity/ui/theme'
-import {ToastProvider} from '@sanity/ui/toast'
 import {act, cleanup, fireEvent, render, screen, within} from '@testing-library/react'
 import {Activity} from 'react'
+import {Toaster} from 'ui5'
 import {afterAll, afterEach, beforeAll, describe, expect, it, onTestFinished, vi} from 'vitest'
 
 import {isShown} from '../../../../test/tooltip'
@@ -97,7 +97,7 @@ async function renderTab(
   await act(async () => {
     render(
       <ThemeProvider theme={theme}>
-        <ToastProvider>
+        <Toaster>
           <LayerProvider>
             <ResponseMetaTab
               perspectiveName="published"
@@ -106,7 +106,7 @@ async function renderTab(
               {...props}
             />
           </LayerProvider>
-        </ToastProvider>
+        </Toaster>
       </ThemeProvider>,
     )
   })
@@ -269,7 +269,7 @@ describe('ResponseMetaTab', () => {
     })
     const ui = (mode: 'visible' | 'hidden') => (
       <ThemeProvider theme={theme}>
-        <ToastProvider>
+        <Toaster>
           <LayerProvider>
             <Activity mode={mode}>
               <ResponseMetaTab
@@ -280,7 +280,7 @@ describe('ResponseMetaTab', () => {
               />
             </Activity>
           </LayerProvider>
-        </ToastProvider>
+        </Toaster>
       </ThemeProvider>
     )
     let view: ReturnType<typeof render> | undefined
@@ -311,7 +311,7 @@ describe('ResponseMetaTab', () => {
     onTestFinished(() => getContext.mockRestore())
     const ui = (mode: 'visible' | 'hidden') => (
       <ThemeProvider theme={theme}>
-        <ToastProvider>
+        <Toaster>
           <LayerProvider>
             <Activity mode={mode}>
               <ResponseMetaTab
@@ -322,7 +322,7 @@ describe('ResponseMetaTab', () => {
               />
             </Activity>
           </LayerProvider>
-        </ToastProvider>
+        </Toaster>
       </ThemeProvider>
     )
     let view: ReturnType<typeof render> | undefined
@@ -581,7 +581,7 @@ describe('ResponseMetaTab', () => {
     const remote = meta({...wasmHit, local: undefined})
     const ui = (network: VisionResponseMeta) => (
       <ThemeProvider theme={theme}>
-        <ToastProvider>
+        <Toaster>
           <LayerProvider>
             <ResponseMetaTab
               meta={network}
@@ -590,7 +590,7 @@ describe('ResponseMetaTab', () => {
               url={network.url}
             />
           </LayerProvider>
-        </ToastProvider>
+        </Toaster>
       </ThemeProvider>
     )
     let view: ReturnType<typeof render> | undefined
@@ -720,6 +720,8 @@ describe('ResponseMetaTab sync tag lookup', () => {
     syncTags: ['s1:book', 's1:mystery', 's1:any'],
   }
   const toggle = () => screen.getByRole('button', {name: 'vision.response.sync-tags'})
+  // Not by its status role: the Toaster's live region is one too
+  const note = () => screen.getByTestId('vision-meta-sync-tags-note')
   const pills = () =>
     within(screen.getByTestId('vision-meta-sync-tags'))
       .getAllByText(/./)
@@ -746,7 +748,8 @@ describe('ResponseMetaTab sync tag lookup', () => {
 
     expect(toggle().getAttribute('aria-pressed')).toBe('true')
     expect(screen.getByTestId('vision-meta-sync-tags').getAttribute('aria-busy')).toBe('true')
-    expect(screen.getByRole('status').textContent).toBe('vision.response.sync-tags.resolving')
+    expect(note().getAttribute('role')).toBe('status')
+    expect(note().textContent).toBe('vision.response.sync-tags.resolving')
     expect(pills()).toEqual(['s1:any', 's1:book', 's1:mystery'])
 
     await release()
@@ -757,14 +760,14 @@ describe('ResponseMetaTab sync tag lookup', () => {
     expect(mystery?.getAttribute('title')).toBe(
       `vision.response.sync-tags.unresolved:{"budget":${MAX_SYNC_TAG_PROBES}}`,
     )
-    expect(screen.getByRole('status').textContent).toBe(
+    expect(note().textContent).toBe(
       'vision.response.sync-tags.partly-resolved:{"count":1,"total":3}',
     )
 
     fireEvent.click(toggle())
     expect(toggle().getAttribute('aria-pressed')).toBe('false')
     expect(pills()).toEqual(['s1:any', 's1:book', 's1:mystery'])
-    expect(screen.queryByRole('status')).toBeNull()
+    expect(screen.queryByTestId('vision-meta-sync-tags-note')).toBeNull()
 
     // Shown again, the answers are already known
     const sent = calls()
@@ -778,14 +781,14 @@ describe('ResponseMetaTab sync tag lookup', () => {
     await renderTab({meta: tagged, syncTagLookup: {client: failing.client, result: []}})
 
     await failing.release()
-    expect(screen.getByRole('status').textContent).toBe(
+    expect(note().textContent).toBe(
       'vision.response.sync-tags.resolve-failed:{"message":"Network down"}',
     )
     expect(pills()).toEqual(['s1:any', 's1:book', 's1:mystery'])
 
     fireEvent.click(toggle())
     fireEvent.click(toggle())
-    expect(screen.getByRole('status').textContent).toBe('vision.response.sync-tags.resolving')
+    expect(note().textContent).toBe('vision.response.sync-tags.resolving')
     expect(failing.calls()).toBe(2)
   })
 })
