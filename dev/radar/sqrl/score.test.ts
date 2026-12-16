@@ -2,7 +2,13 @@ import {readFileSync} from 'node:fs'
 
 import {describe, expect, it} from 'vitest'
 
-import {MEMORY_ADDITION_KEYS, type SqrlRun, type SqrlScenario, SQRL_INPUTS} from './inputs'
+import {
+  MEMORY_ADDITION_KEYS,
+  type SqrlInputDefinition,
+  type SqrlRun,
+  type SqrlScenario,
+  SQRL_INPUTS,
+} from './inputs'
 import {
   eventsInWindow,
   hasUserFacingFix,
@@ -131,10 +137,30 @@ const reference: Record<'withoutMemoryAdditionsNoDedupe' | 'formulaVersion1', Re
 }
 
 const MEMORY_ADDITIONS = new Set<string>(MEMORY_ADDITION_KEYS)
-const inputsWithoutMemoryAdditions = SQRL_INPUTS.filter((input) => !MEMORY_ADDITIONS.has(input.key))
+const V3_MILESTONE_BOOT_JS_KEYS = new Set(['loginBootJs', 'toolBootJs'])
+const TOTAL_JS_INPUT: SqrlInputDefinition = {
+  key: 'totalJs',
+  label: 'Total JS',
+  pillar: 'memory',
+  unit: 'bytes',
+  beta: 0,
+  extract: (run) =>
+    run.totalJsBytes ? [{value: run.totalJsBytes, calibrationMs: null, epsilon: 0}] : null,
+}
+const formulaVersion1Inputs: SqrlInputDefinition[] = [
+  ...SQRL_INPUTS.filter((input) => !V3_MILESTONE_BOOT_JS_KEYS.has(input.key)),
+  TOTAL_JS_INPUT,
+]
+const inputsWithoutMemoryAdditions = formulaVersion1Inputs.filter(
+  (input) => !MEMORY_ADDITIONS.has(input.key),
+)
 
 const COMPUTED_AT = '2026-10-15T12:00:00.000Z'
-const formulaVersion1 = computeSqrlScores(runs, tags, {computedAt: COMPUTED_AT})
+const formulaVersion1 = computeSqrlScores(runs, tags, {
+  computedAt: COMPUTED_AT,
+  inputs: formulaVersion1Inputs,
+})
+const currentScores = computeSqrlScores(runs, tags, {computedAt: COMPUTED_AT})
 const withoutMemoryAdditionsNoDedupe = computeSqrlScores(runs, tags, {
   computedAt: COMPUTED_AT,
   dedupeClusters: false,
@@ -519,13 +545,108 @@ describe('reliability', () => {
   })
 })
 
+describe('milestone boot JS inputs', () => {
+  function milestoneBootJsScenario(
+    scenario: 'loginReady' | 'toolReady',
+    bytes: number,
+  ): SqrlScenario {
+    return {
+      scenario,
+      kind: 'pageload',
+      mode: null,
+      calibrationMs: 7,
+      metrics: [{label: 'boot-cold · boot JS', median: bytes, p75: bytes}],
+      resources: null,
+      soak: null,
+    }
+  }
+
+  function withMilestoneBootJs(
+    entries: ({login: number; tool: number} | null)[],
+  ): SqrlScoreDocument[] {
+    const flat = Array.from({length: 7}, (_, index) => laterCommit(index))
+    const later = entries.map((entry, index) =>
+      laterCommit(
+        flat.length + index,
+        entry
+          ? [
+              milestoneBootJsScenario('loginReady', entry.login),
+              milestoneBootJsScenario('toolReady', entry.tool),
+            ]
+          : [],
+      ),
+    )
+    return computeSqrlScores([...runs, ...flat, ...later], tags, {computedAt: COMPUTED_AT})
+  }
+
+  it('replaces totalJs with loginBootJs and toolBootJs so lazy chunks do not move the score', () => {
+    expect(SQRL_INPUTS.find((input) => input.key === 'totalJs')).toBeUndefined()
+    expect(inputOf(currentScores.at(-1), 'totalJs')).toBeUndefined()
+
+    const inflatedTotalJs = runs.map((run) => ({
+      ...run,
+      totalJsBytes: (run.totalJsBytes ?? 0) + 5_000_000,
+    }))
+    const rescored = computeSqrlScores(inflatedTotalJs, tags, {computedAt: COMPUTED_AT})
+    expect(rescored.at(-1)?.score).toBeCloseTo(currentScores.at(-1)?.score ?? 0, 12)
+  })
+
+  it('splits one Memory & weight slot 50/50 between loginBootJs and toolBootJs', () => {
+    const docs = withMilestoneBootJs([{login: 1_800_000, tool: 1_900_000}])
+    const latestDoc = docs.at(-1)
+    const loginInput = inputOf(latestDoc, 'loginBootJs')
+    const toolInput = inputOf(latestDoc, 'toolBootJs')
+    const singleStringBootInput = inputOf(latestDoc, 'bootJs')
+    const memoryPillar = latestDoc?.pillars.find((pillar) => pillar.key === 'memory')
+
+    expect(loginInput?.value).toBeCloseTo(1_800_000, 6)
+    expect(toolInput?.value).toBeCloseTo(1_900_000, 6)
+    expect(loginInput?.weight).toBeCloseTo((singleStringBootInput?.weight ?? 0) / 2, 12)
+    expect(toolInput?.weight).toBeCloseTo((singleStringBootInput?.weight ?? 0) / 2, 12)
+    expect((loginInput?.weight ?? 0) + (toolInput?.weight ?? 0)).toBeCloseTo(
+      singleStringBootInput?.weight ?? 0,
+      12,
+    )
+    expect(memoryPillar?.weight).toBeCloseTo(0.13, 12)
+  })
+
+  it('enters with zero jump on the first measured commit and rewards later reductions', () => {
+    const entries = [
+      {login: 1_800_000, tool: 1_900_000},
+      ...Array.from({length: 6}, () => ({login: 900_000, tool: 1_200_000})),
+    ]
+    const withInputs = withMilestoneBootJs(entries)
+    const withoutInputs = withMilestoneBootJs(entries.map(() => null))
+    const first = withInputs.length - entries.length
+
+    expect(inputOf(withInputs[first - 1], 'loginBootJs')).toBeUndefined()
+    expect(inputOf(withInputs[first - 1], 'toolBootJs')).toBeUndefined()
+    expect(inputOf(withInputs[first], 'loginBootJs')).toBeDefined()
+    expect(inputOf(withInputs[first], 'toolBootJs')).toBeDefined()
+
+    // Zero jump on entry in both headline and Memory & weight pillar score
+    expect(withInputs[first].score).toBeCloseTo(withoutInputs[first].score, 9)
+    expect(withInputs[first].pillars.find((p) => p.key === 'memory')?.score).toBeCloseTo(
+      withoutInputs[first].pillars.find((p) => p.key === 'memory')?.score ?? 0,
+      9,
+    )
+
+    // Subsequent 50% / 37% drop raises both Memory & weight and headline score
+    const last = withInputs.length - 1
+    expect(withInputs[last].score).toBeGreaterThan(withoutInputs[last].score)
+    expect(withInputs[last].pillars.find((p) => p.key === 'memory')?.score).toBeGreaterThan(
+      withoutInputs[last].pillars.find((p) => p.key === 'memory')?.score ?? 0,
+    )
+  })
+})
+
 describe('document shape', () => {
-  const latest = formulaVersion1.at(-1)
+  const latest = currentScores.at(-1)
 
   it('identifies the document by sha and records its provenance', () => {
     expect(latest?._id).toBe(`sqrl-score-${latest?.git.sha}`)
     expect(latest?._type).toBe('sqrlScore')
-    expect(latest?.formulaVersion).toBe(2)
+    expect(latest?.formulaVersion).toBe(3)
     expect(latest?.computedAt).toBe(COMPUTED_AT)
     expect(latest?.git.branch).toBe('main')
     expect(latest?.benchRunIds.length).toBeGreaterThan(0)
@@ -570,9 +691,9 @@ describe('document shape', () => {
   })
 
   it('splits the 30-day change across the inputs and leaves the first 30 days null', () => {
-    expect(formulaVersion1[0].inputs.every((input) => input.changePoints30d === null)).toBe(true)
+    expect(currentScores[0].inputs.every((input) => input.changePoints30d === null)).toBe(true)
     const latestMs = Date.parse(latest?.git.committedAt ?? '')
-    const baseline = formulaVersion1.findLast(
+    const baseline = currentScores.findLast(
       (document) => Date.parse(document.git.committedAt) <= latestMs - 30 * 24 * 60 * 60 * 1000,
     )
     expect(baseline).toBeDefined()
@@ -596,14 +717,14 @@ describe('document shape', () => {
     expect(
       [...trends].every((trend) => ['regression', 'improvement', 'neutral'].includes(trend)),
     ).toBe(true)
-    expect(inputOf(formulaVersion1[3], 'articleInp')?.trend).toBe('insufficient')
+    expect(inputOf(currentScores[3], 'articleInp')?.trend).toBe('insufficient')
   })
 
   it('lists an input only from the first commit that measured it', () => {
-    const firstWithToolVisible = formulaVersion1.findIndex((document) =>
+    const firstWithToolVisible = currentScores.findIndex((document) =>
       inputOf(document, 'toolVisible'),
     )
-    expect(formulaVersion1[firstWithToolVisible].git.committedAt.slice(0, 10)).toBe('2026-09-23')
-    expect(inputOf(formulaVersion1[firstWithToolVisible - 1], 'toolVisible')).toBeUndefined()
+    expect(currentScores[firstWithToolVisible].git.committedAt.slice(0, 10)).toBe('2026-09-23')
+    expect(inputOf(currentScores[firstWithToolVisible - 1], 'toolVisible')).toBeUndefined()
   })
 })

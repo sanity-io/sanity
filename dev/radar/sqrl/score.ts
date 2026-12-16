@@ -185,13 +185,14 @@ function composite(
   series: ValueMap[],
   keys: string[],
   pillarOf: (key: string) => SqrlPillarKey,
+  weightOf: (key: string) => number,
 ): Composite {
   const references = {
     ...referenceValues(series, keys),
     [RELIABILITY_KEY]: RELIABILITY_REFERENCE_COUNT + 1,
   }
   const rows = logRatioRows(series, references, keys)
-  const result = chain(rows, keys, (row) => headlineWeights(row, keys, pillarOf))
+  const result = chain(rows, keys, (row) => headlineWeights(row, keys, pillarOf, weightOf))
   return {...result, references, rows}
 }
 
@@ -293,6 +294,7 @@ export function computeSqrlScores(
   const inputKeys = inputs.map((input) => input.key)
   const keys = [...inputKeys, RELIABILITY_KEY]
   const pillarOf = (key: string): SqrlPillarKey => inputByKey.get(key)?.pillar ?? 'reliability'
+  const weightOf = (key: string): number => inputByKey.get(key)?.pillarWeight ?? 1
 
   const events = reliabilityEvents(tags, {dedupeClusters: options.dedupeClusters ?? true})
   const points = commitPoints(runs, inputs)
@@ -309,9 +311,9 @@ export function computeSqrlScores(
   )
   const raw = withReliability(points.map((point) => point.raw))
 
-  const commit = composite(adjusted, keys, pillarOf)
-  const headline = composite(smoothed, keys, pillarOf)
-  const unadjusted = composite(raw, keys, pillarOf)
+  const commit = composite(adjusted, keys, pillarOf, weightOf)
+  const headline = composite(smoothed, keys, pillarOf, weightOf)
+  const unadjusted = composite(raw, keys, pillarOf, weightOf)
   const scale = rebaseScale(commit.levels)
   const rawScale = rebaseScale(unadjusted.levels)
   const windowReferences = referenceValues(smoothed, keys)
@@ -320,8 +322,9 @@ export function computeSqrlScores(
   const pillarScores = new Map(
     PILLAR_ORDER.map((pillar) => {
       const members = keys.filter((key) => pillarOf(key) === pillar)
-      const pillarScale = rebaseScale(chain(commit.rows, members, pillarWeights(members)).levels)
-      const levels = chain(headline.rows, members, pillarWeights(members)).levels
+      const weights = pillarWeights(members, weightOf)
+      const pillarScale = rebaseScale(chain(commit.rows, members, weights).levels)
+      const levels = chain(headline.rows, members, weights).levels
       return [pillar, levels.map((level) => scoreFromLevel(level, pillarScale))] as const
     }),
   )
