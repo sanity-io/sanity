@@ -15,7 +15,7 @@ rules:
       ]
     nested: inherit
     verdict: {claude: comments, seats: [{count: 1, from: [humans, "!pr/authors"]}]}
-  - purpose: "Every change except dependency manifests takes one person who isn't an author"
+  - purpose: "Every change except dependency manifests takes one person who didn't open the pull request. Whoever wrote and pushed the latest commit counts without approving, and GitHub's review rule still asks for an approval from someone other than the opener. When a bot or a coding agent opened the pull request or wrote any commit, the person has to be someone who isn't an author"
     paths:
       [
         "**",
@@ -25,7 +25,12 @@ rules:
         "!packages/@repo/test-dts-exports/test/fixtures/*.test-d.ts",
       ]
     nested: inherit
-    verdict: {claude: comments, seats: [{count: 1, from: [humans, "!pr/authors"]}]}
+    verdict: {claude: comments, seats: [{count: 1, from: [humans, "!pr/opened_by"]}]}
+    override:
+      - {
+          if: "ANY pr/authors = [bots, 'claude', 'cursoragent']",
+          verdict: {claude: comments, seats: [{count: 1, from: [humans, "!pr/authors"]}]},
+        }
   - purpose: "Generated dts export fixtures take one person who isn't an author, unless squiggler-app only regenerates them with pnpm generate:dts-exports on main or next-major, and then Claude approves with no person"
     paths: ["packages/@repo/test-dts-exports/test/fixtures/*.test-d.ts"]
     nested: inherit
