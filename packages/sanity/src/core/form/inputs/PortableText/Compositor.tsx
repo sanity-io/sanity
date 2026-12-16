@@ -759,7 +759,11 @@ export function Compositor(props: Omit<InputProps, 'schemaType' | 'arrayFunction
                           />
                         </Portal>
                       </Box>
-                      <div data-border="" />
+                      <div
+                        data-border=""
+                        // Stable CSS hook for styling the Portable Text focus border. Public contract: do not rename or remove.
+                        data-sanity-portable-text-border=""
+                      />
                     </Root>
                   </ChangeIndicator>
                 </ActivateOnFocus>
