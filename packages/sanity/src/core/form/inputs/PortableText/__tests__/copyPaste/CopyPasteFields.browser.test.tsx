@@ -167,6 +167,11 @@ async function activateFieldActionFromKeyboard(
     )
 
   await expect.poll(() => Boolean(visibleFieldActionItem(itemName))).toBe(true)
+  // Let MenuButton's open-focus effect settle before moving focus to `item`,
+  // otherwise it can steal focus back to the first item right before Enter.
+  await new Promise<void>((resolve) =>
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+  )
   const item = visibleFieldActionItem(itemName)!
   const $item = page.elementLocator(item)
   item.focus()
@@ -194,7 +199,7 @@ async function expectFieldActionsMenuClosed() {
 }
 
 describe('Copy and pasting fields', () => {
-  const {mockClipboard, settleChromaticEndState} = testHelpers()
+  const {mockClipboard, settleChromaticEndState, waitForDocumentState} = testHelpers()
   let clipboard: {restore: () => void}
   afterEach(() => clipboard?.restore())
 
@@ -325,9 +330,13 @@ describe('Copy and pasting fields', () => {
       const $titleActions = page.getByTestId(fieldActionsId).getByTestId(fieldActionsTriggerId)
 
       // Keyboard path (focus + Enter) — same coverage as the object-field test.
+      await waitForDocumentState((state) => state?.title === 'A string to copy')
       await activateFieldActionFromKeyboard($titleActions, 'Copy field')
+      await expect.poll(async () => (await navigator.clipboard.read()).length).toBeGreaterThan(0)
+      await expectFieldActionsMenuClosed()
 
       await userEvent.fill(page.getByTestId('field-title').getByRole('textbox').element(), '')
+      await waitForDocumentState((state) => !state?.title)
 
       await activateFieldActionFromKeyboard($titleActions, 'Paste field')
 
