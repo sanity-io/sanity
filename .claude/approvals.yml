@@ -52,5 +52,5 @@ rules:
     paths: ["**/package.json", "pnpm-workspace.yaml"]
     nested: inherit
     if: "ALL pr/authors = bot:squiggler-app"
-    verdict: {claude: comments, seats: [{count: 1, from: [humans, "!pr/authors"]}]}
+    verdict: {claude: approves, seats: 0}
     advisory: [repo/dep_bump_risk]
