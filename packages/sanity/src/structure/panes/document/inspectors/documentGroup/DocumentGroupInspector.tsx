@@ -42,7 +42,6 @@ import {structureLocaleNamespace} from '../../../../i18n'
 import {CREATE_VARIANT_PARAM, EMPTY_PARAMS} from '../../constants'
 import {DocumentInspectorHeader} from '../../documentInspector/DocumentInspectorHeader'
 import {useDocumentPane} from '../../useDocumentPane'
-import {CompareVersionsAction} from './CompareVersionsAction'
 import {documentGroupInventoryContainer} from './DocumentGroupInspector.css'
 import {isAddToReleaseShown} from './isAddToReleaseShown'
 
@@ -50,7 +49,6 @@ const documentGroupInventoryComponents: DocumentGroupInventoryComponents = {
   DocTitle,
   ReferencePreviewLink,
   VersionsPreviewList,
-  CompareVersionsAction,
 }
 
 export function DocumentGroupInspector(props: DocumentInspectorProps): React.JSX.Element {

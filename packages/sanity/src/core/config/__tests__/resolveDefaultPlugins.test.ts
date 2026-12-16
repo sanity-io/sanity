@@ -83,6 +83,20 @@ describe('getDefaultPlugins', () => {
     expect(pluginNames(workspace())).toContain('sanity/tasks')
     expect(pluginNames(workspace({tasks: {enabled: false}}))).not.toContain('sanity/tasks')
   })
+
+  it('always registers the diff view plugin', () => {
+    expect(pluginNames(workspace())).toContain('sanity/diff-view')
+    expect(
+      pluginNames(
+        workspace({
+          tasks: {enabled: false},
+          releases: {enabled: false},
+          scheduledDrafts: {enabled: false},
+          apps: {canvas: {enabled: false}},
+        }),
+      ),
+    ).toContain('sanity/diff-view')
+  })
 })
 
 function localeBundles(config: WorkspaceOptions, plugins: PluginOptions[]) {

@@ -54,7 +54,6 @@ import {
 import {useUnique} from '../../../core/util/useUnique'
 import {useCreatableVariantInitialValue} from '../../../core/variants/hooks/useCreatableVariantInitialValue'
 import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
-import {useDiffViewRouter} from '../../diffView/hooks/useDiffViewRouter'
 import {type PaneMenuItem} from '../../types'
 import {
   InlineChangesSwitchedOff,
@@ -66,7 +65,6 @@ import {
   type DocumentPaneInfoContextValue,
 } from './DocumentPaneContext'
 import {type DocumentPaneProviderProps} from './types'
-import {useCompareVersionsDocuments} from './useCompareVersionsDocuments'
 import {useDocumentApplicationContext} from './useDocumentApplicationContext'
 import {useDocumentHistory} from './useDocumentHistory'
 import {useDocumentInitialLoadTelemetry} from './useDocumentInitialLoadTelemetry'
@@ -128,11 +126,6 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
   const workspace = useWorkspace()
   const advancedVersionControlEnabled = workspace.advancedVersionControl.enabled
   const isDraftModelEnabled = workspace.document.drafts.enabled
-  // The comparison can open on one version alone only with Variants on: the inventory's picker fills
-  // the other side. Without Variants, Studio keeps main's behaviour.
-  const canCompareWithoutPrevious =
-    Boolean(workspace.beta?.variants?.enabled) &&
-    workspace.beta?.documentGroupInventory?.enabled === true
 
   const enhancedObjectDialogEnabled = true
 
@@ -142,8 +135,6 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
         (release) => getReleaseIdFromReleaseDocumentId(release._id) === selectedReleaseId,
       )
     : undefined
-
-  const diffViewRouter = useDiffViewRouter()
 
   // Resolution state of the document targeted by the selected perspective and variant — the
   // single source for in-pane consumers (initial value, read-only derivation, banners, footer,
@@ -403,8 +394,6 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
     [getDisplayed, value],
   )
 
-  const compareVersionsDocuments = useCompareVersionsDocuments({displayed, documentId, editState})
-
   const setTimelineRange = useCallback(
     (newSince: string, newRev: string | null) => {
       setPaneParams({
@@ -433,6 +422,11 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
 
   const handleMenuAction = useCallback(
     async (item: PaneMenuItem) => {
+      if (typeof item.action === 'function') {
+        item.action(item.params)
+        return true
+      }
+
       if (item.action === 'production-preview' && previewUrl) {
         window.open(previewUrl)
         return true
@@ -447,36 +441,6 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
         handleInspectorAction(item)
       }
 
-      if (item.action === 'compareVersions' && typeof compareVersionsDocuments !== 'undefined') {
-        diffViewRouter.navigateDiffView({
-          mode: 'version',
-          previousDocument: {
-            type: documentType,
-            id: compareVersionsDocuments.previousId,
-          },
-          nextDocument: {
-            type: documentType,
-            id: compareVersionsDocuments.nextId,
-          },
-        })
-        return true
-      }
-
-      // Nothing comes before the open version: open the view with it alone, and let the next side
-      // be picked there. Only with Variants on, whose inventory picker can fill an empty side.
-      if (item.action === 'compareVersions' && canCompareWithoutPrevious) {
-        diffViewRouter.navigateDiffView({
-          mode: 'version',
-          previousDocument: {
-            type: documentType,
-            id: value._id,
-          },
-          // Clear a right side left in the URL, so the view opens empty on that side
-          nextDocument: null,
-        })
-        return true
-      }
-
       if (item.action === 'toggleInlineChanges') {
         toggleInlineChanges()
         return true
@@ -484,17 +448,7 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
 
       return false
     },
-    [
-      previewUrl,
-      compareVersionsDocuments,
-      documentType,
-      handleHistoryOpen,
-      handleInspectorAction,
-      diffViewRouter,
-      toggleInlineChanges,
-      canCompareWithoutPrevious,
-      value._id,
-    ],
+    [previewUrl, handleHistoryOpen, handleInspectorAction, toggleInlineChanges],
   )
 
   useEffect(() => {

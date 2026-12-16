@@ -1,6 +1,7 @@
 import {type ObjectSchemaType} from '@sanity/types'
 import {render, screen, within} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
+import {DiffViewContext} from 'sanity/_singletons'
 import {beforeAll, beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
@@ -30,6 +31,9 @@ const schemaType = {
   title: 'Author',
   jsonType: 'object',
 } as ObjectSchemaType
+
+/** The diff view the `sanity/diff-view` plugin's document layout provides around a document */
+const DIFF_VIEW = {navigateDiffView: vi.fn(), compareVersions: undefined}
 
 const displayed = {
   _id: `drafts.${DOCUMENT_ID}`,
@@ -206,12 +210,14 @@ describe('ObsoleteDraftBanner', () => {
       })
 
       render(
-        <ObsoleteDraftBanner
-          displayed={displayed}
-          documentId={DOCUMENT_ID}
-          schemaType={schemaType}
-          i18nKey="banners.live-edit-draft-banner.text"
-        />,
+        <DiffViewContext value={DIFF_VIEW}>
+          <ObsoleteDraftBanner
+            displayed={displayed}
+            documentId={DOCUMENT_ID}
+            schemaType={schemaType}
+            i18nKey="banners.live-edit-draft-banner.text"
+          />
+        </DiffViewContext>,
         {wrapper: variantsWrapper},
       )
 
@@ -222,4 +228,51 @@ describe('ObsoleteDraftBanner', () => {
       expect(names).toEqual(['Compare draft', 'Publish draft', 'Discard draft'])
     },
   )
+
+  it('compares the published document with the draft', async () => {
+    mockOperations()
+    const navigateDiffView = vi.fn()
+
+    render(
+      <DiffViewContext value={{navigateDiffView, compareVersions: undefined}}>
+        <ObsoleteDraftBanner
+          displayed={displayed}
+          documentId={DOCUMENT_ID}
+          schemaType={schemaType}
+          i18nKey="banners.live-edit-draft-banner.text"
+        />
+      </DiffViewContext>,
+      {wrapper},
+    )
+
+    await userEvent.click(await screen.findByRole('button', {name: 'Compare draft'}))
+
+    expect(navigateDiffView).toHaveBeenCalledWith({
+      mode: 'version',
+      previousDocument: {type: 'author', id: DOCUMENT_ID},
+      nextDocument: {type: 'author', id: `drafts.${DOCUMENT_ID}`},
+    })
+  })
+
+  it.each([
+    ['without a diff view', undefined],
+    ['when the diff view is disabled', null],
+  ])('offers no comparison %s', async (_, diffView) => {
+    mockOperations()
+
+    render(
+      <DiffViewContext value={diffView}>
+        <ObsoleteDraftBanner
+          displayed={displayed}
+          documentId={DOCUMENT_ID}
+          schemaType={schemaType}
+          i18nKey="banners.live-edit-draft-banner.text"
+        />
+      </DiffViewContext>,
+      {wrapper},
+    )
+
+    const banner = await screen.findByTestId('live-edit-type-banner')
+    expect(within(banner).queryByRole('button', {name: 'Compare draft'})).not.toBeInTheDocument()
+  })
 })

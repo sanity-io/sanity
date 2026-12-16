@@ -3,6 +3,7 @@ import {Text, Button as Ui5Button} from 'ui5'
 import {type ActorRefFromLogic} from 'xstate'
 
 import {Button} from '../../../ui-components/button/Button'
+import {CompareVersionsAction} from '../../diffView/components/CompareVersionsAction'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../i18n/localeNamespaces'
 import {type deletionMachine} from '../machines/deletionMachine'
@@ -79,7 +80,7 @@ export function InventoryHeader({
         </div>
         {selectedCount === 0 ? (
           <div className="atom">
-            {components && <components.CompareVersionsAction />}
+            <CompareVersionsAction />
             {canCreateVariant && (
               <Button
                 // One filled button per view: filled, unless the banner's Add to release is the

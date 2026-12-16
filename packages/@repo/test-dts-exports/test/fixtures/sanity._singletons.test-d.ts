@@ -41,6 +41,7 @@ import type {
   DialogStackContextValue,
   DialogStackEntry,
   DiffContext,
+  DiffViewContext,
   DocumentActionsStateContext,
   DocumentChangeContext,
   DocumentDivergencesContext,
@@ -277,6 +278,9 @@ describe('sanity/_singletons', () => {
   })
   test('DiffContext', () => {
     expectTypeOf<typeof DiffContext>().not.toBeNever()
+  })
+  test('DiffViewContext', () => {
+    expectTypeOf<typeof DiffViewContext>().not.toBeNever()
   })
   test('DocumentActionsStateContext', () => {
     expectTypeOf<typeof DocumentActionsStateContext>().not.toBeNever()

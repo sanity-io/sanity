@@ -5,7 +5,7 @@ import {Card, PortalProvider} from '@sanity/ui'
 import {useSelector} from '@xstate/react'
 import {type ComponentType, useMemo, useRef, useState} from 'react'
 import {BehaviorSubject} from 'rxjs'
-import {PerspectiveContext} from 'sanity/_singletons'
+import {DiffViewContext, PerspectiveContext} from 'sanity/_singletons'
 import {Text} from 'ui5'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -28,6 +28,7 @@ import {
   statusMarkGeometry,
 } from '../../../../ui-components/statusMark/statusMarkGeometry'
 import {type WorkspaceOptions} from '../../../config/types'
+import {type DiffViewContextValue} from '../../../diffView/types/diffViewContext'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../../i18n/localeNamespaces'
 import {type PerspectiveContextValue} from '../../../perspective/types'
@@ -207,13 +208,6 @@ const COMPONENTS: DocumentGroupInventoryComponents = {
     <Card padding={3} radius={2} border data-testid="versions-preview-list">
       <Text size={1} as="div" trim={true}>
         {documentVersions.join(', ')}
-      </Text>
-    </Card>
-  ),
-  CompareVersionsAction: () => (
-    <Card padding={2} radius={2} border data-testid="compare-versions-action">
-      <Text size={1} as="div" trim={true}>
-        Compare versions
       </Text>
     </Card>
   ),
@@ -1032,15 +1026,24 @@ describe('ConfirmDeleteDialog', () => {
   })
 })
 
-function InventoryHeaderHarness(
-  props: ReturnType<typeof startHarness> & {
-    components: DocumentGroupInventoryComponents | undefined
-    createVariantSecondary?: boolean
-  },
-) {
+const noop = () => {}
+
+/** The diff view the `sanity/diff-view` plugin's document layout provides around a document */
+const DIFF_VIEW = {navigateDiffView: noop, compareVersions: noop}
+
+function InventoryHeaderHarness({
+  diffView = DIFF_VIEW,
+  ...props
+}: ReturnType<typeof startHarness> & {
+  components: DocumentGroupInventoryComponents | undefined
+  createVariantSecondary?: boolean
+  diffView?: DiffViewContextValue | null
+}) {
   return (
     <PanelFrame>
-      <InventoryHeader {...props} />
+      <DiffViewContext value={diffView}>
+        <InventoryHeader {...props} />
+      </DiffViewContext>
     </PanelFrame>
   )
 }
@@ -1064,7 +1067,9 @@ describe('InventoryHeader', () => {
 
     const $createVariant = page.getByRole('button', {name: 'Create variant'})
     await expect.element($createVariant).toBeVisible()
-    await expect.element(page.getByTestId('compare-versions-action')).toBeVisible()
+    await expect
+      .element(page.getByTestId('document-group-inventory-compare-versions'))
+      .toBeVisible()
     await settleChromaticEndState()
     await takeSnapshot('nothing-selected')
 
@@ -1156,13 +1161,17 @@ describe('InventoryHeader', () => {
     const $clear = page.getByRole('button', {name: 'Clear', exact: true})
     await expect.element($clear).toBeVisible()
     await expect.element(page.getByRole('button', {name: 'Create variant'})).not.toBeInTheDocument()
-    await expect.element(page.getByTestId('compare-versions-action')).not.toBeInTheDocument()
+    await expect
+      .element(page.getByTestId('document-group-inventory-compare-versions'))
+      .not.toBeInTheDocument()
 
     await userEvent.click($clear)
 
     expect(selectionRef.getSnapshot().context.selectedIds.size).toBe(0)
     await expect.element(page.getByRole('button', {name: 'Create variant'})).toBeVisible()
-    await expect.element(page.getByTestId('compare-versions-action')).toBeVisible()
+    await expect
+      .element(page.getByTestId('document-group-inventory-compare-versions'))
+      .toBeVisible()
     await expect.element(page.getByText(/selected$/)).not.toBeInTheDocument()
   })
 
@@ -1220,14 +1229,16 @@ describe('InventoryHeader', () => {
     expect(page.getByRole('button').elements()).toHaveLength(2)
   })
 
-  it('renders no compare versions action without the consumer components of manage mode', async () => {
+  it('renders no compare versions action when the diff view is disabled, as in its own picker', async () => {
     const {settleChromaticEndState} = testHelpers()
     const refs = startHarness()
 
-    void render(<InventoryHeaderHarness {...refs} components={undefined} />)
+    void render(<InventoryHeaderHarness {...refs} components={undefined} diffView={null} />)
 
     await expect.element(page.getByRole('button', {name: 'Create variant'})).toBeVisible()
-    await expect.element(page.getByTestId('compare-versions-action')).not.toBeInTheDocument()
+    await expect
+      .element(page.getByTestId('document-group-inventory-compare-versions'))
+      .not.toBeInTheDocument()
 
     await settleChromaticEndState()
   })

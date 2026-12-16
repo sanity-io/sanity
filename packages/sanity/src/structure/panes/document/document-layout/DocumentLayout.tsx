@@ -2,22 +2,17 @@ import {DialogProvider, type DialogProviderProps, useElementSize} from '@sanity/
 import {clsx} from 'clsx'
 import {isHotkey} from 'is-hotkey-esm'
 import {type ComponentProps, useCallback, useMemo, useState} from 'react'
-import {
-  type DocumentFieldActionNode,
-  type DocumentInspectorMenuItem,
-  type Path,
-  useWorkspace,
-} from 'sanity'
+import {type DocumentFieldActionNode, type DocumentInspectorMenuItem, type Path} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
 import {Flex} from 'ui5'
 
 import {ChangeConnectorRoot} from '../../../../core/changeIndicators/overlay/ChangeConnectorRoot'
 import {useZIndex} from '../../../../core/components/zOffsets/useZIndex'
+import {useCompareVersionsMenuItem} from '../../../../core/diffView/hooks/useCompareVersionsMenuItem'
 import {GetFormValueProvider} from '../../../../core/form/contexts/GetFormValue'
 import {FieldActionsProvider} from '../../../../core/form/field/actions/FieldActionsProvider'
 import {FieldActionsResolver} from '../../../../core/form/field/actions/FieldActionsResolver'
-import {useDocumentIdStack} from '../../../../core/hooks/useDocumentIdStack'
 import {useGlobalCopyPasteElementHandler} from '../../../../core/hooks/useGlobalCopyPasteElementHandler'
 import {Pane} from '../../../components/pane/Pane'
 import {usePaneLayout} from '../../../components/pane/usePaneLayout'
@@ -36,7 +31,6 @@ import {DocumentPanel} from '../documentPanel/DocumentPanel'
 import {DocumentPanelHeader} from '../documentPanel/header/DocumentPanelHeader'
 import {DocumentActionShortcuts} from '../keyboardShortcuts/DocumentActionShortcuts'
 import {getMenuItems} from '../menuItems'
-import {useCompareVersionsDocuments} from '../useCompareVersionsDocuments'
 import {useDocumentPane} from '../useDocumentPane'
 import {changeConnectorRoot} from './DocumentLayout.css'
 import {DocumentLayoutError} from './DocumentLayoutError'
@@ -60,10 +54,8 @@ function StyledChangeConnectorRoot(props: ComponentProps<typeof ChangeConnectorR
 export function DocumentLayout() {
   const {
     changesOpen,
-    displayed,
     documentId,
     documentType,
-    editState,
     fieldActions,
     focusPath,
     inspector,
@@ -112,15 +104,8 @@ export function DocumentLayout() {
     [inspectors, inspector?.name],
   )
 
-  const compareVersionsDocuments = useCompareVersionsDocuments({displayed, documentId, editState})
-  // With Variants on, the comparison can open on the displayed version alone: the inventory's picker
-  // fills the other side. Without Variants, Studio keeps main's behaviour.
-  const workspaceBeta = useWorkspace().beta
-  const compareWithoutPrevious =
-    Boolean(workspaceBeta?.variants?.enabled) &&
-    workspaceBeta?.documentGroupInventory?.enabled === true
-
   const hasValue = Boolean(value)
+  const compareVersionsItem = useCompareVersionsMenuItem()
 
   const menuItems = useMemo(
     () =>
@@ -131,15 +116,13 @@ export function DocumentLayout() {
         inspectorMenuItems,
         inspectors,
         previewUrl,
-        compareVersionsDocuments,
         t,
         displayInlineChanges: stickyParams.displayInlineChanges === 'true',
-        compareWithoutPrevious,
+        compareVersionsItem,
       }),
     [
-      compareWithoutPrevious,
+      compareVersionsItem,
       currentInspector,
-      compareVersionsDocuments,
       features,
       hasValue,
       inspectorMenuItems,

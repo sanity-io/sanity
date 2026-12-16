@@ -12,6 +12,7 @@ import {
 } from 'sanity'
 import {
   ActiveWorkspaceMatcherContext,
+  DiffViewContext,
   DocumentPaneContext,
   DocumentPaneInfoContext,
   PaneRouterContext,
@@ -803,7 +804,10 @@ describe('document panel banners', () => {
         <BannerHarness
           pane={{targetDocumentState: readyState({published: publishedStub, draft: draftStub})}}
         >
-          <ObsoleteDraftsFixture />
+          {/* The diff view the `sanity/diff-view` plugin's document layout provides */}
+          <DiffViewContext value={{navigateDiffView: noop, compareVersions: undefined}}>
+            <ObsoleteDraftsFixture />
+          </DiffViewContext>
         </BannerHarness>
       </TestWrapper>,
     )
