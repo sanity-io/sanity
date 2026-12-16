@@ -61,7 +61,21 @@ step('1. Checks and unit tests')
   const level =
     sh('git', ['rev-parse', 'HEAD']).trim() ===
     sh('git', ['rev-parse', 'origin/explorations/design-studio']).trim()
-  if (deploy && (branch !== 'explorations/design-studio' || dirty || !level)) {
+  // A branch with a host of its own (deployment.json) deploys from itself, clean and pushed. The
+  // shared host deploys only from the integration branch.
+  const host = (JSON.parse(readFileSync(new URL('../deployment.json', import.meta.url), 'utf8')) as {
+    host: string
+  }).host
+  const own = host !== 'studio-design'
+  if (own) sh('git', ['fetch', 'origin', branch])
+  const pushed =
+    own &&
+    sh('git', ['rev-parse', 'HEAD']).trim() === sh('git', ['rev-parse', `origin/${branch}`]).trim()
+  if (deploy && own && (dirty || !pushed)) {
+    console.error(`deploy: ${host} deploys from ${branch}, clean and pushed`)
+    process.exit(1)
+  }
+  if (deploy && !own && (branch !== 'explorations/design-studio' || dirty || !level)) {
     console.error('deploy: deploy only from explorations/design-studio, clean and pushed (pnpm land)')
     process.exit(1)
   }

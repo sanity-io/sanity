@@ -1,5 +1,5 @@
 {
-  "$comment": "Where the studio deploys. scripts/deploy.mts writes appId after the first deploy creates the app, and sanity.cli.ts reads it so later deploys reuse it. SANITY_STUDIO_DESIGN_APP_ID overrides appId.",
-  "host": "studio-design",
-  "appId": "p4elcs3wdiucjbqp53y2yumw"
+  "$comment": "Where the studio deploys. scripts/deploy.mts writes appId after the first deploy creates the app, and sanity.cli.ts reads it so later deploys reuse it. SANITY_STUDIO_DESIGN_APP_ID overrides appId. This branch (field-level variants on Open Beta Next) deploys to a host of its own; the shared studio-design host is p4elcs3wdiucjbqp53y2yumw.",
+  "host": "studio-design-field-level",
+  "appId": null
 }
