@@ -32,7 +32,12 @@ import {documentListSearchMachine} from './documentListSearchMachine'
 import {applyOrderingFunctions, findStaticTypesInFilter} from './helpers'
 import {isOrderByIdsParam, reorderItemsByIdsParam} from './orderByIdsParam'
 import {type LoadingVariant, type SortOrder} from './types'
+import {SDK_DOCUMENT_LIST_ENABLED} from './sdkDocumentListFlag'
 import {useDocumentList} from './useDocumentList'
+import {useSdkDocumentList} from './useSdkDocumentList'
+
+// PROTOTYPE: picked once at module load, so the pane always calls the same hook.
+const useList = SDK_DOCUMENT_LIST_ENABLED ? useSdkDocumentList : useDocumentList
 /**
  * @internal
  */
@@ -191,7 +196,7 @@ export const DocumentListPane = memo(function DocumentListPane(props: DocumentLi
     connected,
     onLoadFullList,
     onRetry,
-  } = useDocumentList({
+  } = useList({
     client,
     filter,
     perspective: perspectiveStack,

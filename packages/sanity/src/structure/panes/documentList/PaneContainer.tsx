@@ -1,5 +1,5 @@
 import {dequal as isEqual} from 'dequal/lite'
-import {memo, useCallback, useMemo, useState} from 'react'
+import {memo, Suspense, useCallback, useMemo, useState} from 'react'
 import {type GeneralDocumentListLayoutKey, type ObjectSchemaType} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 
@@ -14,6 +14,7 @@ import {useStructureToolSetting} from '../../useStructureToolSetting'
 import {type BaseStructureToolPaneProps} from '../types'
 import {DEFAULT_ORDERING, EMPTY_RECORD} from './constants'
 import {DocumentListPane} from './DocumentListPane'
+import {SDK_DOCUMENT_LIST_ENABLED} from './sdkDocumentListFlag'
 import {
   findStaticTypesInFilter,
   fromStaticSortOrder,
@@ -316,7 +317,15 @@ export const PaneContainer = memo(function PaneContainer(
         restoreDefaultSortOrder={handleRestoreDefaultSortOrder}
         title={title}
       />
-      <DocumentListPane {...props} sortOrder={validatedSortOrder} layout={layout} />
+      {SDK_DOCUMENT_LIST_ENABLED ? (
+        // PROTOTYPE: `useDocuments` suspends until its first result. Without this boundary the
+        // suspension reaches the SDK `ResourceProvider` fallback and replaces the whole studio.
+        <Suspense fallback={<div data-testid="sdk-document-list-suspended">Loading (SDK)…</div>}>
+          <DocumentListPane {...props} sortOrder={validatedSortOrder} layout={layout} />
+        </Suspense>
+      ) : (
+        <DocumentListPane {...props} sortOrder={validatedSortOrder} layout={layout} />
+      )}
     </Pane>
   )
 })
