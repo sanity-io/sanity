@@ -1,5 +1,6 @@
 import {SearchIcon} from '@sanity/icons/Search'
 import {SpinnerIcon} from '@sanity/icons/Spinner'
+import {useSanityInstance} from '@sanity/sdk-react'
 import {TextInput} from '@sanity/ui'
 import {useActorRef, useSelector} from '@xstate/react'
 import {Activity, memo, useCallback, useEffect, useMemo, useState} from 'react'
@@ -31,13 +32,21 @@ import {
 import {documentListSearchMachine} from './documentListSearchMachine'
 import {applyOrderingFunctions, findStaticTypesInFilter} from './helpers'
 import {isOrderByIdsParam, reorderItemsByIdsParam} from './orderByIdsParam'
+import {SDK_DOCUMENT_LIST_ENABLED, SDK_DOCUMENT_LIST_STORE_ENABLED} from './sdkDocumentListFlag'
 import {type LoadingVariant, type SortOrder} from './types'
-import {SDK_DOCUMENT_LIST_ENABLED} from './sdkDocumentListFlag'
 import {useDocumentList} from './useDocumentList'
 import {useSdkDocumentList} from './useSdkDocumentList'
 
+function useStoreDocumentList(opts: Parameters<typeof useDocumentList>[0]) {
+  return useDocumentList({...opts, sdkInstance: useSanityInstance()})
+}
+
 // PROTOTYPE: picked once at module load, so the pane always calls the same hook.
-const useList = SDK_DOCUMENT_LIST_ENABLED ? useSdkDocumentList : useDocumentList
+const useList = SDK_DOCUMENT_LIST_ENABLED
+  ? useSdkDocumentList
+  : SDK_DOCUMENT_LIST_STORE_ENABLED
+    ? useStoreDocumentList
+    : useDocumentList
 /**
  * @internal
  */

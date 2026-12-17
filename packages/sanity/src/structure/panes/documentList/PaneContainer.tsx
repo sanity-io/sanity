@@ -14,7 +14,6 @@ import {useStructureToolSetting} from '../../useStructureToolSetting'
 import {type BaseStructureToolPaneProps} from '../types'
 import {DEFAULT_ORDERING, EMPTY_RECORD} from './constants'
 import {DocumentListPane} from './DocumentListPane'
-import {SDK_DOCUMENT_LIST_ENABLED} from './sdkDocumentListFlag'
 import {
   findStaticTypesInFilter,
   fromStaticSortOrder,
@@ -22,6 +21,7 @@ import {
   validateSortOrder,
 } from './helpers'
 import {PaneHeader} from './PaneHeader'
+import {SDK_DOCUMENT_LIST_ENABLED} from './sdkDocumentListFlag'
 import {type SortOrder, type StaticSortOrder} from './types'
 /**
  * Type for custom menu item state storage.

@@ -72,15 +72,13 @@ export function useSdkDocumentList(opts: UseSdkDocumentListOpts): UseSdkDocument
 
   const items = useMemo(
     () =>
-      data.map(
-        (handle): DocumentListPaneItem => ({
-          _id: handle.documentId,
-          _type: handle.documentType,
-          // No consumer outside the list reads these.
-          hasDraft: false,
-          hasPublished: false,
-        }),
-      ),
+      data.map((handle): DocumentListPaneItem => ({
+        _id: handle.documentId,
+        _type: handle.documentType,
+        // No consumer outside the list reads these.
+        hasDraft: false,
+        hasPublished: false,
+      })),
     [data],
   )
 
