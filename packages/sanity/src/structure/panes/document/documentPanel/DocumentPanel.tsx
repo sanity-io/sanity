@@ -58,7 +58,7 @@ import {ScheduledReleaseBanner} from './banners/ScheduledReleaseBanner'
 import {SeeDraftBanner} from './banners/SeeDraftBanner'
 import {UnpublishedDocumentBanner} from './banners/UnpublishedDocumentBanner'
 import {VariantDefinitionNotFoundBanner} from './banners/VariantDefinitionNotFoundBanner'
-import {documentBox, scroller, scrollerEnabled} from './DocumentPanel.css'
+import {documentBox, mobileFooterSpacing, scroller, scrollerEnabled} from './DocumentPanel.css'
 import {FormView} from './documentViews/FormView'
 import {getNavigationBadges} from './header/DocumentPanelNavigation/badges/getNavigationBadges'
 import {DocumentPanelSubHeader} from './header/DocumentPanelSubHeader'
@@ -426,7 +426,7 @@ export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
   }
 
   return (
-    <PaneContent>
+    <PaneContent className={mobileFooterSpacing}>
       <Flex height="100%">
         <div
           data-testid="document-panel-form-view"
