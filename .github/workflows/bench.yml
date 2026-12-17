@@ -706,7 +706,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
-      pull-requests: write # for the PR comment
+      pull-requests: write # for the PR artifact and the PR comment
     steps:
       # This is the only job with a write scope and it runs PR-authored code
       # (bench:report) - never leave the token in .git/config here
@@ -732,18 +732,19 @@ jobs:
           BENCH_EXPECTED_PAGELOAD_SCENARIOS: singleString,syntheticLarge,loginReady,loginToTool,toolReady,emptyToolReady,loginToEmptyTool,synthetic,visionTool,visionFetch
         run: pnpm bench report
 
-      # Always posted/updated in place - all-neutral is information, silence
-      # is ambiguity. Non-gating during burn-in: this job never fails the
-      # check for perf verdicts. Same-repo PRs only: on fork-originated
+      # Always published/updated in place - all-neutral is information,
+      # silence is ambiguity. Non-gating during burn-in: this job never fails
+      # the check for perf verdicts. Same-repo PRs only: on fork-originated
       # pull_request events GITHUB_TOKEN is read-only regardless of the
-      # permissions block, so commenting would 403 and turn a successful
-      # bench run red - fork PRs get the report as an artifact instead.
-      - name: PR comment with report
+      # permissions block, so publishing would 403 and turn a successful
+      # bench run red - fork PRs get the report as a run artifact instead.
+      - name: Publish report
         if: github.event.pull_request.head.repo.full_name == github.repository
-        uses: thollander/actions-comment-pull-request@24bffb9b452ba05a4f3f77933840a6a841d1b32b # v3
+        uses: ./.github/actions/pr-artifact
         with:
+          name: Studio bench
+          file: ${{ github.workspace }}/perf/bench/results/report.md
           comment-tag: "bench-report"
-          file-path: ${{ github.workspace }}/perf/bench/results/report.md
 
       - name: Upload report for fork PRs (cannot comment)
         if: github.event.pull_request.head.repo.full_name != github.repository
@@ -756,8 +757,8 @@ jobs:
       # A shard that produced no results must fail the run. Job timeouts
       # conclude as "cancelled" (not "failure"), so without this the whole
       # workflow shows a shrug-grey "cancelled" and nothing goes red. Runs
-      # after the comment step so the missing scenarios are already named
-      # in the PR comment.
+      # after the publish step so the missing scenarios are already named
+      # in the PR report.
       # Hand the absolute-mode variant to the store job as an artifact, so the
       # token-bearing write never runs in this PR-code + write-scope job
       - uses: actions/upload-artifact@v7
