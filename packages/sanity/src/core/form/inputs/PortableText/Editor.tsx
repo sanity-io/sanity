@@ -143,7 +143,13 @@ export function Editor(props: EditorProps): ReactNode {
       'style': noOutlineStyle,
     } satisfies PortableTextEditableProps
 
-    return <PortableTextEditable {...editableProps} />
+    return (
+      <PortableTextEditable
+        // Stable CSS hook for styling the Portable Text editable area. Public contract: do not rename or remove.
+        data-sanity-portable-text-editable=""
+        {...editableProps}
+      />
+    )
   }, [
     ariaDescribedBy,
     elementRef,
@@ -185,13 +191,20 @@ export function Editor(props: EditorProps): ReactNode {
     <Root
       data-fullscreen={isFullscreen}
       data-testid="pt-editor"
+      // Stable CSS hook for styling the Portable Text editor root. Public contract: do not rename or remove.
+      data-sanity-portable-text-editor=""
       ref={setRootElement}
       $isOneLine={isOneLine}
     >
       {isActive && !hideToolbar && (
         <BoundaryElementProvider element={isFullscreen ? rootElement : boundaryElement}>
           <TooltipDelayGroupProvider>
-            <ToolbarCard data-testid="pt-editor__toolbar-card" shadow={1}>
+            <ToolbarCard
+              data-testid="pt-editor__toolbar-card"
+              // Stable CSS hook for styling the Portable Text toolbar. Public contract: do not rename or remove.
+              data-sanity-portable-text-toolbar=""
+              shadow={1}
+            >
               <Toolbar
                 collapsible={collapsibleToolbar}
                 hotkeys={hotkeys}
@@ -206,7 +219,12 @@ export function Editor(props: EditorProps): ReactNode {
       )}
 
       <EditableCard flex={1} tone={readOnly ? 'transparent' : 'default'}>
-        <Scroller ref={setScrollElement} data-testid="pt-editor__scroller">
+        <Scroller
+          ref={setScrollElement}
+          data-testid="pt-editor__scroller"
+          // Stable CSS hook for styling the Portable Text scroller. Public contract: do not rename or remove.
+          data-sanity-portable-text-scroller=""
+        >
           {/*
            * The presence cursors of other users register with the surrounding presence overlay
            * (the document pane's), which shows their avatar at the edge of this scroller when a
