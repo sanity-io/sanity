@@ -265,6 +265,7 @@ export function DocumentVariantsMenu() {
         button={
           <DropdownButton
             data-testid="document-variants-menu-button"
+            data-tour-anchor="document-variants-menu"
             icon={<VariantMark size="inline" />}
             onClear={selectedVariant ? handleSelectDefault : undefined}
             tone="suggest"
