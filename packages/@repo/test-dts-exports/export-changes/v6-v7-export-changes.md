@@ -10,17 +10,17 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 
 | Part              | Moved | Removed | Kept, with another release tag | Total |
 | ----------------- | ----- | ------- | ------------------------------ | ----- |
-| Runtime exports   | 652   | 63      | 49                             | 764   |
-| Type-only exports | 123   | 49      | 73                             | 245   |
+| Runtime exports   | 652   | 65      | 49                             | 766   |
+| Type-only exports | 125   | 50      | 73                             | 248   |
 
 ## Runtime exports
 
 | Fate                           | Count |
 | ------------------------------ | ----- |
 | Moved                          | 652   |
-| Removed                        | 63    |
+| Removed                        | 65    |
 | Kept, with another release tag | 49    |
-| Total                          | 764   |
+| Total                          | 766   |
 
 ### `sanity`
 
@@ -730,6 +730,13 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `unset` (runtime): `@beta` on v6, `@public` on v7.
 - `useWorkspace` (runtime): `@beta` on v6, `@public` on v7.
 
+### `sanity/dashboard`
+
+#### Removed (2)
+
+- `unstable_defineService` (runtime): Removed in v7. Delete the usage: default-export the web worker function itself, typed with `WebWorkerProps` from `@sanity/sdk/dashboard`. `sanity codemod dashboard-views-v1` migrates it. Superseded.
+- `unstable_defineView` (runtime): Removed in v7. Delete the usage: default-export the view component itself, and read its props with `usePanel`, `useTile` or `useAssetSource` from `@sanity/sdk-react/dashboard`. `sanity codemod dashboard-views-v1` migrates tile and asset source views. Superseded.
+
 ### `sanity/desk`
 
 #### Moved (47)
@@ -840,10 +847,10 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 
 | Fate                           | Count |
 | ------------------------------ | ----- |
-| Moved                          | 123   |
-| Removed                        | 49    |
+| Moved                          | 125   |
+| Removed                        | 50    |
 | Kept, with another release tag | 73    |
-| Total                          | 245   |
+| Total                          | 248   |
 
 ### `sanity`
 
@@ -996,6 +1003,17 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `FormSetIfMissingPatch` (type): `@beta` on v6, `@public` on v7.
 - `FormUnsetPatch` (type): `@beta` on v6, `@public` on v7.
 - `PatchArg` (type): `@beta` on v6, `@public` on v7.
+
+### `sanity/dashboard`
+
+#### Moved (2)
+
+- `AssetSource` (type): v7 keeps it only on `sanity`, which has it on v6 too: import from there. On v6 from 6.0.0. Import `{AssetSource}` from `sanity` instead of `sanity/dashboard`.
+- `AssetSourceComponentProps` (type): v7 keeps it only on `sanity`, which has it on v6 too: import from there. On v6 from 6.0.0. Import `{AssetSourceComponentProps}` from `sanity` instead of `sanity/dashboard`.
+
+#### Removed (1)
+
+- `ServiceBus` (type): Removed in v7. Use `WebWorkerProps['bus']` from `@sanity/sdk/dashboard` instead. Superseded.
 
 ### `sanity/desk`
 

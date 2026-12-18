@@ -964,8 +964,6 @@ exports[`exports snapshot 1`] = `
   },
   "./dashboard": {
     "defineDashboardConfig": "function",
-    "unstable_defineService": "function",
-    "unstable_defineView": "function",
   },
   "./i18n": {
     "InlineCode": "function",

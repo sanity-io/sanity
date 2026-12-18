@@ -78,7 +78,7 @@ beforeEach(() => {
 test('renders the view with its module id and the studio connection as its parent, on every render', async () => {
   const host = stubMessageBusHost()
   const renderView = vi.fn(() => ({dispose: noop}))
-  vi.mocked(loadFederatedAssetSourceModule).mockResolvedValue({version: 1, render: renderView})
+  vi.mocked(loadFederatedAssetSourceModule).mockResolvedValue({version: 2, render: renderView})
   const mount = (viewProps: FederatedAssetSourceViewProps) => (
     <ThemeProvider theme={theme}>
       <FederatedViewMount onUnavailable={noop} view={VIEW} viewProps={viewProps} />
