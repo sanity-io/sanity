@@ -3,7 +3,7 @@ import {type CSSProperties} from 'react'
 import {useStateLink} from 'sanity/router'
 import {Flex} from 'ui5'
 
-import {focusRingStyle} from '../../../../form/components/withFocusRing/helpers'
+import {focusRingStyle} from '../../../../form/components/focusRing/helpers'
 import {useActiveWorkspace} from '../../../activeWorkspaceMatcher/useActiveWorkspace'
 import {WorkspacePreviewIcon} from '../workspace/WorkspacePreview'
 import {focusRingBoxShadowVar, homeButtonCard, logoMarkContainer, radiusVar} from './HomeButton.css'

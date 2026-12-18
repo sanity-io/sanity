@@ -3,7 +3,7 @@ import {clsx} from 'clsx'
 import {type ComponentProps, type CSSProperties} from 'react'
 
 import {Button} from '../../../../../../ui-components/button/Button'
-import {focusRingStyle} from '../../../../components/withFocusRing/helpers'
+import {focusRingStyle} from '../../../../components/focusRing/helpers'
 import {fileButton, fileButtonFocusRingBoxShadowVar} from './styles.css'
 
 const FILE_BUTTON_BORDER = {width: 1, color: 'var(--card-border-color)'}

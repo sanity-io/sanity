@@ -1,10 +1,10 @@
 import {css} from '#styled-system/css'
 
-/** `rem(radius[$radius ?? 1])`, set inline by `withFocusRing`. */
+/** `rem(radius[$radius ?? 1])`, set inline by `useFocusRing`. */
 export const radiusVar = '--with-focus-ring-radius'
-/** `focusRingBorderStyle(border)`, set inline by `withFocusRing`. */
+/** `focusRingBorderStyle(border)`, set inline by `useFocusRing`. */
 export const borderBoxShadowVar = '--with-focus-ring-border-box-shadow'
-/** `focusRingStyle({...})` for the focused state, set inline by `withFocusRing`. */
+/** `focusRingStyle({...})` for the focused state, set inline by `useFocusRing`. */
 export const focusBoxShadowVar = '--with-focus-ring-focus-box-shadow'
 
 export const focusRing = css({
