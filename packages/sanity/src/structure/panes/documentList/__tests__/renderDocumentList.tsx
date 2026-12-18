@@ -1,7 +1,7 @@
 import {ClientError, type ClientPerspective, type SanityClient} from '@sanity/client'
 import {renderHook} from '@testing-library/react'
-import {defineConfig, defineField, defineType, type SearchStrategy} from 'sanity'
-import {expect, vi} from 'vitest'
+import {defineConfig, defineField, defineType} from 'sanity'
+import {vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {useDocumentList} from '../useDocumentList'
@@ -24,48 +24,30 @@ export function clientError(statusCode: number): ClientError {
   })
 }
 
-export interface DocumentListProps {
-  searchQuery: string | null
-}
-
-/**
- * Renders `useDocumentList` in a Studio with a `book` type. Every test lists under params of its
- * own, because the list caches its last result per query for the lifetime of the module.
- */
+/** The list caches its last result per query, so each render lists under params of its own. */
 export async function renderDocumentList(
   client: SanityClient,
-  options: {
-    filter?: string
-    perspective?: ClientPerspective
-    searchQuery?: string | null
-    searchStrategy?: SearchStrategy
-    fakeTimers?: boolean
-  } = {},
+  options: {filter?: string; perspective?: ClientPerspective; fakeTimers?: boolean} = {},
 ) {
   const wrapper = await createTestProvider({
     client,
-    config: defineConfig({
-      projectId: 'test',
-      dataset: 'test',
-      schema: {types: schemaTypes},
-      search: options.searchStrategy ? {strategy: options.searchStrategy} : undefined,
-    }),
+    config: defineConfig({projectId: 'test', dataset: 'test', schema: {types: schemaTypes}}),
   })
   if (options.fakeTimers) {
     vi.useFakeTimers()
   }
-  const params = {testCase: expect.getState().currentTestName}
+  const params = {listKey: crypto.randomUUID()}
   const perspective = options.perspective ?? ['drafts']
 
   return renderHook(
-    (props: DocumentListProps) =>
+    () =>
       useDocumentList({
         client,
         filter: options.filter ?? '_type == "book"',
         params,
         perspective,
-        searchQuery: props.searchQuery,
+        searchQuery: null,
       }),
-    {wrapper, initialProps: {searchQuery: options.searchQuery ?? null}},
+    {wrapper},
   )
 }

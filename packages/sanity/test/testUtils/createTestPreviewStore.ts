@@ -2,13 +2,13 @@ import {createClient, type StackablePerspective} from '@sanity/client'
 import {type SanityDocumentLike} from '@sanity/types'
 import {NEVER, of} from 'rxjs'
 
-import {createPreviewObserver} from '../../../../core/preview/createPreviewObserver'
+import {createPreviewObserver} from '../../src/core/preview/createPreviewObserver'
 import {
   createDocumentPreviewStore,
   type DocumentPreviewStore,
-} from '../../../../core/preview/documentPreviewStore'
-import {type ObservePathsFn} from '../../../../core/preview/types'
-import {getPublishedId} from '../../../../core/util/draftUtils'
+} from '../../src/core/preview/documentPreviewStore'
+import {type ObservePathsFn} from '../../src/core/preview/types'
+import {getPublishedId} from '../../src/core/util/draftUtils'
 
 function idsInPerspective(
   publishedId: string,
@@ -22,11 +22,7 @@ function idsInPerspective(
   return [...layered, publishedId]
 }
 
-/**
- * A preview store whose data comes from `documents` instead of the Content Lake: a document is
- * seen through the requested perspective stack the way the API resolves it (no stack reads the
- * id as given), and only the fields a preview selects are returned. Selecting and preparing previews runs as in the Studio.
- */
+/** A preview store over `documents`, resolving perspective stacks as the API does; preparing runs as in the Studio. */
 export function createTestPreviewStore(documents: SanityDocumentLike[]): DocumentPreviewStore {
   const documentsById = new Map(documents.map((document) => [document._id, document]))
 

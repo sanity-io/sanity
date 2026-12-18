@@ -5,11 +5,11 @@ import {defineConfig, defineField, defineType, type PerspectiveContextValue} fro
 import {PerspectiveContext} from 'sanity/_singletons'
 import {describe, expect, it, vi} from 'vitest'
 
+import {createTestPreviewStore} from '../../../../../test/testUtils/createTestPreviewStore'
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {perspectiveContextValueMock} from '../../../../core/perspective/__mocks__/usePerspective.mock'
 import {createSchema} from '../../../../core/schema/createSchema'
 import {PaneItemPreview} from '../PaneItemPreview'
-import {createTestPreviewStore} from './createTestPreviewStore'
 
 vi.mock('../../../../core/releases/hooks/useDocumentVersions', () => ({
   useDocumentVersions: () => ({versions: [], loading: false}),
@@ -46,10 +46,19 @@ const dune: SanityDocumentLike = {
   year: 1965,
 }
 
+const draftsPerspective: PerspectiveContextValue = {
+  ...perspectiveContextValueMock,
+  perspectiveStack: ['drafts'],
+}
+const publishedPerspective: PerspectiveContextValue = {
+  ...perspectiveContextValueMock,
+  perspectiveStack: ['published'],
+}
+
 async function renderRow(
   options: {
     documents?: SanityDocumentLike[]
-    perspectiveStack?: PerspectiveContextValue['perspectiveStack']
+    perspective?: PerspectiveContextValue
     sortOrder?: Pick<SortOrdering, 'by'>
     value?: SanityDocumentLike
   } = {},
@@ -58,13 +67,9 @@ async function renderRow(
     config: defineConfig({projectId: 'test', dataset: 'test', schema: {types: [bookType]}}),
   })
   const value = options.value ?? dune
-  const perspective: PerspectiveContextValue = {
-    ...perspectiveContextValueMock,
-    perspectiveStack: options.perspectiveStack ?? ['drafts'],
-  }
 
   return render(
-    <PerspectiveContext.Provider value={perspective}>
+    <PerspectiveContext.Provider value={options.perspective ?? draftsPerspective}>
       <PaneItemPreview
         documentPreviewStore={createTestPreviewStore(options.documents ?? [dune])}
         icon={DocumentIcon}
@@ -111,7 +116,7 @@ describe('PaneItemPreview', () => {
   it('falls back to the draft when the document is missing from the current perspective', async () => {
     await renderRow({
       documents: [{...dune, _id: 'drafts.dune', title: 'Dune Messiah', year: 1969}],
-      perspectiveStack: ['published'],
+      perspective: publishedPerspective,
     })
 
     expect(await screen.findByText('Dune Messiah (1969)')).toBeInTheDocument()

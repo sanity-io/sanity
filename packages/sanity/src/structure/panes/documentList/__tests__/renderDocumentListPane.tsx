@@ -1,6 +1,6 @@
 import {type SanityDocumentLike} from '@sanity/types'
 import {act, render} from '@testing-library/react'
-import {type ReactNode} from 'react'
+import {type ComponentProps, type ReactNode} from 'react'
 import {defineConfig, defineField, defineType} from 'sanity'
 import {PaneContext, PaneLayoutContext, PaneRouterContext} from 'sanity/_singletons'
 import {vi} from 'vitest'
@@ -10,15 +10,26 @@ import {type PaneLayoutContextValue} from '../../../components/pane/types'
 import {type PaneRouterContextValue} from '../../../components/paneRouter/types'
 import {type DocumentListPaneNode} from '../../../types'
 import {DocumentListPane} from '../DocumentListPane'
+import {DocumentListPaneContent} from '../DocumentListPaneContent'
 import {type useDocumentList} from '../useDocumentList'
 
-export type DocumentListState = ReturnType<typeof useDocumentList>
+type DocumentListState = ReturnType<typeof useDocumentList>
+type ContentProps = ComponentProps<typeof DocumentListPaneContent>
 
-export const bookType = defineType({
+const bookType = defineType({
   name: 'book',
   type: 'document',
-  fields: [defineField({name: 'title', type: 'string'})],
-  preview: {select: {title: 'title'}},
+  fields: [
+    defineField({name: 'title', type: 'string'}),
+    defineField({name: 'year', type: 'number'}),
+  ],
+  preview: {
+    select: {title: 'title', year: 'year'},
+    prepare({title, year}, viewOptions) {
+      const sortedBy = viewOptions?.ordering?.by.map((entry) => entry.field).join(', ')
+      return {title: `${title} (${year})`, subtitle: sortedBy && `sorted by ${sortedBy}`}
+    },
+  },
 })
 
 export function listState(state: Partial<DocumentListState> = {}): DocumentListState {
@@ -39,7 +50,7 @@ export function listState(state: Partial<DocumentListState> = {}): DocumentListS
   }
 }
 
-export function listItems(documents: SanityDocumentLike[]): DocumentListState['items'] {
+export function listItems(documents: SanityDocumentLike[]): ContentProps['items'] {
   return documents.map((document) => ({...document, hasDraft: false, hasPublished: true}))
 }
 
@@ -93,6 +104,14 @@ const expandedPane = {
   rootElement: null,
 }
 
+const booksPane: DocumentListPaneNode = {
+  id: 'books',
+  type: 'documentList',
+  title: 'Books',
+  schemaTypeName: 'book',
+  options: {filter: '_type == "book"'},
+}
+
 function PaneProviders(props: {children: ReactNode}) {
   return (
     <PaneRouterContext.Provider value={paneRouter}>
@@ -104,31 +123,49 @@ function PaneProviders(props: {children: ReactNode}) {
 }
 
 /**
- * Renders the document list pane under fake timers. The structure locale bundle is not loaded, so
- * the pane's own text renders as its locale key. A test that drives `userEvent` needs
- * `followRealTime`: Testing Library waits on a real timer after every event.
+ * Renders under fake timers, without the structure locale bundle, so pane text renders as its key.
+ * `followRealTime` is for `userEvent`, which waits on a real timer after every event.
  */
-export async function renderDocumentListPane(
-  options: {filter?: string; followRealTime?: boolean} = {},
-) {
+async function renderInPane(children: ReactNode, options: {followRealTime?: boolean}) {
   const wrapper = await createTestProvider({
     config: defineConfig({projectId: 'test', dataset: 'test', schema: {types: [bookType]}}),
     resources: [],
   })
   vi.useFakeTimers({shouldAdvanceTime: options.followRealTime ?? false})
-  const pane = {
-    id: 'books',
-    type: 'documentList',
-    title: 'Books',
-    options: {filter: options.filter ?? '_type == "book"'},
-  } as DocumentListPaneNode
-
-  const view = render(
-    <PaneProviders>
-      <DocumentListPane paneKey="books" index={0} itemId="books" isActive pane={pane} />
-    </PaneProviders>,
-    {wrapper},
-  )
+  const view = render(<PaneProviders>{children}</PaneProviders>, {wrapper})
   await act(() => vi.advanceTimersByTimeAsync(0))
   return view
+}
+
+export function renderDocumentListPaneContent(
+  props: Partial<ContentProps>,
+  options: {followRealTime?: boolean} = {},
+) {
+  return renderInPane(
+    <DocumentListPaneContent
+      error={null}
+      filterIsSimpleTypeConstraint
+      hasSearchQuery={false}
+      isActive
+      isConnected
+      isLazyLoading={false}
+      isLoading={false}
+      canRetry={false}
+      items={[]}
+      loadingVariant="initial"
+      onEndReached={() => {}}
+      paneTitle="Books"
+      searchInputElement={null}
+      showIcons
+      {...props}
+    />,
+    options,
+  )
+}
+
+export function renderDocumentListPane() {
+  return renderInPane(
+    <DocumentListPane paneKey="books" index={0} itemId="books" isActive pane={booksPane} />,
+    {},
+  )
 }

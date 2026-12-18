@@ -1,6 +1,7 @@
-import {screen} from '@testing-library/react'
+import {act, screen} from '@testing-library/react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
+import {studioLocaleStrings} from '../../../../core/i18n/bundles/studio/resources'
 import {useDocumentList} from '../useDocumentList'
 import {listState, renderDocumentListPane} from './renderDocumentListPane'
 
@@ -10,20 +11,17 @@ vi.mock('../../../../core/releases/store/useActiveReleases', async (importOrigin
   useActiveReleases: vi.fn(() => ({loading: false, data: []})),
 }))
 
-const mockUseDocumentList = vi.mocked(useDocumentList)
-
-describe('document list pane content, known bugs', () => {
+describe('DocumentListPane, known bugs', () => {
   afterEach(() => {
     vi.useRealTimers()
   })
 
-  it.fails('says that nothing matched when the list is empty and its listener is unavailable', async () => {
-    mockUseDocumentList.mockReturnValue(listState({connected: false}))
+  it.fails('does not say it is reconnecting while a new query loads', async () => {
+    vi.mocked(useDocumentList).mockReturnValue(listState({isLoading: true, connected: undefined}))
 
     await renderDocumentListPane()
+    await act(() => vi.advanceTimersByTimeAsync(3_000))
 
-    expect(
-      screen.getByText('panes.document-list-pane.no-documents-of-type.text'),
-    ).toBeInTheDocument()
+    expect(screen.queryByText(studioLocaleStrings['common.reconnecting.toast.title'])).toBeNull()
   })
 })
