@@ -20,6 +20,7 @@ import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {useResolvedPanesList} from '../../../../structureResolvers/useResolvedPanesList'
 import {isDocumentPaneNode} from '../../../../utils'
+import {useDocumentPane} from '../../useDocumentPane'
 import {useFormBannersAllowed} from './bannerConditions'
 import {type DocumentBannerDescription} from './types'
 
@@ -38,6 +39,7 @@ interface ParentReferenceInfo {
  */
 export function useReferenceChangedBanner(): DocumentBannerDescription | null {
   const allowed = useFormBannersAllowed()
+  const {documentId: paneDocumentId} = useDocumentPane()
   const documentStore = useDocumentStore()
   const {selectedPerspectiveName} = usePerspective()
   const {params, groupIndex, routerPanesState, replaceCurrent, BackLink} = usePaneRouter()
@@ -65,8 +67,12 @@ export function useReferenceChangedBanner(): DocumentBannerDescription | null {
 
   const hasHistoryOpen = Boolean(parentPaneData?.params?.rev)
 
+  // Only a child reference pane in the form view watches its parent. Otherwise the scope is looked
+  // up for this pane's own document, which the pane's form already watches, so no other document
+  // is queried.
+  const watchesParent = allowed && Boolean(parentId && parentPath && parentType)
   const targetScopeId = useTargetScopeId({
-    documentId: parentGroupId,
+    documentId: watchesParent ? parentGroupId : paneDocumentId,
     selectedPerspectiveName,
   })
 
@@ -91,7 +97,7 @@ export function useReferenceChangedBanner(): DocumentBannerDescription | null {
    */
   const parentReferenceInfoObservable = useMemo((): Observable<ParentReferenceInfo> => {
     // short-circuit: the banner can't show now, or this document pane is not a child reference pane
-    if (!allowed || !parentId || !parentPath || !parentType) {
+    if (!watchesParent || !parentPath || !parentType) {
       return of({loading: false})
     }
 
@@ -123,14 +129,13 @@ export function useReferenceChangedBanner(): DocumentBannerDescription | null {
       ),
     )
   }, [
-    allowed,
     documentStore,
     parentGroupId,
-    parentId,
     parentPath,
     parentType,
     publishedPerspectiveSelected,
     targetScopeId,
+    watchesParent,
   ])
 
   // Kept synchronous: Reload navigates to `refValue` from this snapshot, so a

@@ -113,7 +113,7 @@ function DocumentPaneLayout({paneKey}: {paneKey: string}) {
     syncState: 'synced',
     targetDocumentState: {status: 'resolving'},
     permissions: {granted: true, reason: ''},
-    // Skips the banners, which query the releases and document stores
+    // Keeps the banners that wait for the permissions hidden. The banners' hooks still run.
     isPermissionsLoading: true,
     collapsedFieldSets: undefined,
     collapsedPaths: undefined,
