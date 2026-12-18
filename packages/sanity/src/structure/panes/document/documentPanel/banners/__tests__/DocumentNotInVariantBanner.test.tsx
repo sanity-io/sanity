@@ -1,10 +1,10 @@
 import {type ReleaseDocument} from '@sanity/client'
-import {render, screen, waitFor, within} from '@testing-library/react'
+import {act, render, screen, waitFor, within} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {type SystemVariant, usePerspective} from 'sanity'
 import {defineLocaleResourceBundle} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
-import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
+import {beforeEach, describe, expect, it, type Mock, onTestFinished, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
 import {useGetDefaultPerspective} from '../../../../../../core/perspective/useGetDefaultPerspective'
@@ -439,6 +439,57 @@ describe('DocumentNotInVariantBanner', () => {
   })
 
   describe('create variant action', () => {
+    describe('waiting for the created version', () => {
+      function WaitingBanner({shown}: {shown: boolean}) {
+        const banner = useNotInVariantBanner(CREATE_IN_DRAFTS)
+        // Another banner of higher priority shows instead when `shown` is false
+        return shown ? <DocumentBannerView banner={banner} /> : null
+      }
+
+      async function createThenWait(shownAfterCreate: boolean) {
+        vi.useFakeTimers({shouldAdvanceTime: true})
+        onTestFinished(() => {
+          vi.useRealTimers()
+        })
+        const user = userEvent.setup({advanceTimers: vi.advanceTimersByTime})
+        const wrapper = await createTestProvider({
+          resources: [structureUsEnglishLocaleBundle],
+          config: {beta: {variants: {enabled: true}}},
+        })
+        const tree = (shown: boolean) => (
+          <PaneRouterContext.Provider
+            value={{params: {}, setParams} as unknown as PaneRouterContextValue}
+          >
+            <WaitingBanner shown={shown} />
+          </PaneRouterContext.Provider>
+        )
+        const {rerender} = render(tree(true), {wrapper})
+
+        await user.click(await screen.findByRole('button', {name: 'Create variant'}))
+        await waitFor(() => {
+          expect(screen.getByRole('button', {name: 'Create variant'})).toBeDisabled()
+        })
+        rerender(tree(shownAfterCreate))
+        await act(async () => {
+          vi.advanceTimersByTime(5000)
+        })
+      }
+
+      it('shows the waiting toast while the banner stays on screen', async () => {
+        await createThenWait(true)
+
+        await waitFor(() => {
+          expect(screen.getByText('Adding document to variant…')).toBeInTheDocument()
+        })
+      })
+
+      it('drops the waiting toast once another banner takes over', async () => {
+        await createThenWait(false)
+
+        expect(screen.queryByText('Adding document to variant…')).not.toBeInTheDocument()
+      })
+    })
+
     it('starts with an enabled action again once the banner stops applying and comes back', async () => {
       function ToggledBanner({bannerCase}: {bannerCase: NotInVariantBannerCase | undefined}) {
         return <DocumentBannerView banner={useNotInVariantBanner(bannerCase)} />
