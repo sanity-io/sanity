@@ -8,6 +8,27 @@
   text-align: start;
 }
 
+/* The search and the sections run to the menu's edges, and space their own content */
+.menu > [role='menu'] {
+  padding: 0;
+}
+
+/* The search stays at the top while the items scroll under it */
+.search {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--card-bg-color);
+}
+
+/*
+ * A menu item mutes every icon in it, which would grey out the tone a release avatar sets on
+ * `--sui-icon-color`. The leading icon keeps its own colour.
+ */
+.item > [data-sanity-icon]:first-child {
+  color: var(--sui-icon-color);
+}
+
 .section:last-child {
   border-bottom: none;
 }
