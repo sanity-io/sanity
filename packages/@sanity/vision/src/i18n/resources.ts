@@ -304,6 +304,8 @@ const visionLocaleStrings = defineLocalesResources('vision', {
   'vision.closed-tabs.empty': 'No closed tabs. Tabs you close are kept here for 30 days.',
   /** Menu item reopening a tab from the Restore tabs drawer */
   'vision.closed-tabs.restore': 'Restore tab',
+  /** Names the button at the end of a field with suggestions (API version, document type, document ID) that opens their list */
+  'vision.combobox.show-options': 'Show options',
   /** Copy button of a pane header, for a moment after it copied */
   'vision.copied': 'Copied',
   /** Label of the document after the change in the Delta panel */

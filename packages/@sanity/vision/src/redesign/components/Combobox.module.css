@@ -1,0 +1,40 @@
+/* Holds the input, with the toggle over its end */
+.root {
+  position: relative;
+}
+
+/* Stays inside the input's 1px border: the toggle is taller than a compact input, and would paint
+   over the border, so whatever sticks out is clipped */
+.suffix {
+  position: absolute;
+  inset-block: 1px;
+  inset-inline-end: 1px;
+  display: flex;
+  align-items: center;
+  padding-inline: 2px;
+  overflow: hidden;
+  border-start-end-radius: calc(var(--sui-radius-2) - 1px);
+  border-end-end-radius: calc(var(--sui-radius-2) - 1px);
+}
+
+/* At least as wide as the input where `anchor-size()` works, and never narrower than the caller's
+   minimum. A declaration using `anchor-size()` is dropped whole where it doesn't, minimum and all */
+.list {
+  min-width: var(--combobox-list-min-width, auto);
+}
+
+@supports (min-width: anchor-size(width)) {
+  .list {
+    min-width: max(anchor-size(width), var(--combobox-list-min-width, 0px));
+  }
+}
+
+.option {
+  border-radius: var(--sui-radius-2);
+  cursor: default;
+}
+
+/* The option the arrow keys or the pointer are on, which Enter or a click picks */
+.option[data-active='true'] {
+  background: var(--card-muted-bg-color);
+}

@@ -3,8 +3,7 @@ import {AddIcon} from '@sanity/icons/Add'
 import {CloseIcon} from '@sanity/icons/Close'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Card, Switch, TextArea, TextInput} from '@sanity/ui'
-import {Autocomplete} from '@sanity/ui/autocomplete'
+import {Switch, TextArea, TextInput} from '@sanity/ui'
 import {dequal} from 'dequal/lite'
 import JSON5 from 'json5'
 import {
@@ -16,7 +15,6 @@ import {
   useEffect,
   useId,
   useLayoutEffect,
-  useMemo,
   useRef,
   useState,
 } from 'react'
@@ -27,16 +25,14 @@ import {visionLocaleNamespace} from '../../../i18n'
 import {type Params} from '../../../util/parseParams'
 import {stringifyParams} from '../../../util/stringifyParams'
 import {useParamsInference} from '../../hooks/useParamsInference'
-import {cx} from '../../util/cx'
 import {GROQ_PARAMETERS_DOCS_URL} from '../../util/docsUrls'
 import {splitMessage} from '../../util/groqLint'
 import {isObjectParam} from '../../util/objectParams'
 import {type InferredParam, type ParamKind, type ParamType} from '../../util/paramInference'
 import {type ParamLintFinding, withParamSuggestion} from '../../util/paramLint'
+import {Combobox} from '../Combobox'
 import * as fieldGrid from '../fieldGrid.module.css'
 import {HelpPopover} from '../HelpPopover'
-import * as styles from '../redesign.module.css'
-import * as themeStyles from '../themeTokens.module.css'
 import {VisionTooltip, VisionTooltipTarget} from '../VisionTooltip'
 import {DateTimePickerButton} from './DateTimePickerButton'
 import {DocumentIdInput, DocumentIdSearchClient} from './DocumentIdInput'
@@ -192,10 +188,6 @@ function fromText(text: string, kind: ParamKind, empty: unknown): unknown {
   return text
 }
 
-interface DocumentTypeOption {
-  value: string
-}
-
 interface DocumentTypeInputProps {
   id?: string
   label?: string
@@ -208,14 +200,23 @@ interface DocumentTypeInputProps {
   onChange: (value: unknown) => void
 }
 
-function renderDocumentTypeOption(option: DocumentTypeOption) {
+function filterDocumentType(query: string, documentType: string): boolean {
+  const normalized = query.trim().toLowerCase()
+  return !normalized || documentType.toLowerCase().includes(normalized)
+}
+
+function renderDocumentType(documentType: string) {
   return (
-    <Card data-as="button" padding={2} radius={2} tone="inherit">
+    <Box padding={2}>
       <Text size={1} style={{color: 'var(--card-fg-color)'}} truncate={1} weight="medium">
-        {option.value}
+        {documentType}
       </Text>
-    </Card>
+    </Box>
   )
+}
+
+function identity(value: string): string {
+  return value
 }
 
 /**
@@ -226,64 +227,23 @@ function DocumentTypeInput(props: DocumentTypeInputProps) {
   const {id, label, documentTypes, value, empty, disabled, invalid, placeholder, onChange} = props
   const fallbackId = useId()
   const text = toText(value, 'string')
-  const options = useMemo(
-    () => documentTypes.map((name): DocumentTypeOption => ({value: name})),
-    [documentTypes],
-  )
-  // The text the list opened with. Opening reports that text as the query, and each keystroke is
-  // stored, so the query and the stored text are the same string while typing; remembering the
-  // opening text is what keeps that from matching every option, and from filtering to it on open.
-  const openQuery = useRef<string | null>(null)
-  const committed = useRef(text)
-  useEffect(() => {
-    committed.current = text
-  }, [text])
-  // Autocomplete clears its query when `value` changes, which would list every type again.
-  // Hold the text the list opened with until the edit ends, and let the stored text move.
-  const [heldValue, setHeldValue] = useState<string | null>(null)
-
-  const filterOption = useCallback((query: string, option: DocumentTypeOption) => {
-    // Opening fills the input with the current text, before that text has been edited
-    if (openQuery.current === null && query === committed.current) openQuery.current = query
-    if (query === openQuery.current) return true
-    const normalized = query.trim().toLowerCase()
-    return !normalized || option.value.toLowerCase().includes(normalized)
-  }, [])
-
-  const change = (next: string) => {
-    if (next === text) return
-    onChange(next === '' ? empty : next)
-  }
 
   return (
-    <Autocomplete
+    <Combobox
       aria-label={label}
       customValidity={invalid}
       disabled={disabled}
-      filterOption={filterOption}
-      fontSize={1}
+      filterOption={filterDocumentType}
+      getOptionValue={identity}
       id={id ?? fallbackId}
-      onChange={change}
-      onQueryChange={(query) => {
-        // `null` is the list closing
-        if (query === null) {
-          openQuery.current = null
-          setHeldValue(null)
-          return
-        }
-        setHeldValue((current) => current ?? openQuery.current ?? text)
-        change(query)
+      onChange={(next) => {
+        if (next === text) return
+        onChange(next === '' ? empty : next)
       }}
-      openButton
-      options={options}
+      options={documentTypes}
       placeholder={placeholder}
-      popover={{
-        className: cx(styles.popoverScroll, themeStyles.themeTokens),
-        constrainSize: true,
-        portal: true,
-      }}
-      renderOption={renderDocumentTypeOption}
-      value={heldValue ?? text}
+      renderOption={renderDocumentType}
+      value={text}
     />
   )
 }
