@@ -18,3 +18,5 @@ export const stringDiffContainerStylesRaw = css.raw({
     textDecoration: 'none',
   },
 })
+
+export const stringDiffContainerStyles = css(stringDiffContainerStylesRaw)
