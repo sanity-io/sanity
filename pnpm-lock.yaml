@@ -2485,6 +2485,9 @@ importers:
       '@portabletext/toolkit':
         specifier: ^6.1.1
         version: 6.1.1
+      '@portabletext/traversal':
+        specifier: ^1.1.0
+        version: 1.1.0
       '@rexxars/react-json-inspector':
         specifier: ^9.0.1
         version: 9.0.1(react@19.3.1)
@@ -7697,6 +7700,10 @@ packages:
 
   '@portabletext/toolkit@6.1.1':
     resolution: {integrity: sha512-W04MbBkgcbRVNW3/01rs6hKbpwiDgKw8w1AGouVwG/If4gW6yrPMeYVQ0K5UfOnZztMJ3DQJQZ5CUWZ+GsuOCQ==}
+    engines: {node: '>=22.12'}
+
+  '@portabletext/traversal@1.1.0':
+    resolution: {integrity: sha512-s6RXqDIBigUDUrqYk9xyUvNEA1gO0mU/WHIr513eCboNFWWxwtiBGEREmLmu7u+68nlAEfQl/eKpK2GBIIltJQ==}
     engines: {node: '>=22.12'}
 
   '@portabletext/types@4.0.3':
@@ -20454,6 +20461,11 @@ snapshots:
   '@portabletext/toolkit@6.1.1':
     dependencies:
       '@portabletext/types': 4.0.3
+
+  '@portabletext/traversal@1.1.0':
+    dependencies:
+      '@portabletext/patches': 4.0.0
+      '@portabletext/schema': 3.1.2
 
   '@portabletext/types@4.0.3': {}
 
