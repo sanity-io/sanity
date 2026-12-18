@@ -14,7 +14,7 @@ function getListenEventType(request: Request): string | null | undefined {
   return undefined
 }
 
-test(`navigating document creates only one listener connection`, async ({
+test(`navigating between document type lists keeps one listener connection per open list`, async ({
   page,
   browserName,
   sanityClient,
@@ -75,10 +75,24 @@ test(`navigating document creates only one listener connection`, async ({
   // Request waiters get explicit generous timeouts: their clock starts at
   // creation (which must precede the triggering click), and the default 10s
   // has proven too tight when the staging API is slow.
-  const authorRequest = page.waitForRequest(
-    (request) => request.url().includes('data/listen') && request.url().includes('author'),
-    {timeout: 30000},
-  )
+  async function openTypeList(typeTitle: 'Author' | 'Book') {
+    const typeName = typeTitle.toLowerCase()
+    const listenRequest = page.waitForRequest(
+      (request) => getListenEventType(request) === `"${typeName}"`,
+      {timeout: 30000},
+    )
+    await page.getByTestId(`pane-item-${typeTitle}`).click()
+    await expect(page.locator(`#${typeName}-${typeName}-0`)).toBeVisible()
+    await expect(page.getByTestId('document-list-pane')).toBeVisible()
+    await listenRequest
+  }
+
+  async function expectOneListenerFor(typeName: 'author' | 'book') {
+    await expect
+      .poll(() => ({author: authorListenersCount, book: bookListenersCount}))
+      .toEqual({author: typeName === 'author' ? 1 : 0, book: typeName === 'book' ? 1 : 0})
+  }
+
   const preferenceWrite = page.waitForResponse(
     (response) => isPreferenceWrite(response, SORT_KEY),
     {
@@ -86,40 +100,21 @@ test(`navigating document creates only one listener connection`, async ({
     },
   )
 
-  await page.getByTestId('pane-item-Author').click()
-  await expect(page.locator('#author-author-0')).toBeVisible()
-  await expect(page.getByTestId('document-list-pane')).toBeVisible()
-  await authorRequest
-  expect(bookListenersCount).toBe(0)
-  expect(authorListenersCount).toBe(1)
+  await openTypeList('Author')
+  await expectOneListenerFor('author')
 
-  // We change the sort order to not be default, to ensure that the listener is not re-created
+  // A sort change rebuilds the list query, which must replace its listener rather than add one
   await page.getByTestId('pane-context-menu-button').click()
   await page.getByRole('menuitem', {name: 'Sort by Name'}).click()
   await preferenceWrite
+  await expectOneListenerFor('author')
 
-  const bookRequest = page.waitForRequest(
-    (request) => request.url().includes('data/listen') && request.url().includes('book'),
-    {timeout: 30000},
-  )
-  await page.getByTestId('pane-item-Book').click()
-  await expect(page.locator('#book-book-0')).toBeVisible()
-  await expect(page.getByTestId('document-list-pane')).toBeVisible()
-  expect(authorListenersCount).toBe(0)
-  expect(bookListenersCount).toBe(1)
-  await bookRequest
+  await openTypeList('Book')
+  await expectOneListenerFor('book')
 
-  await page.getByTestId('pane-item-Author').click()
-  await expect(page.locator('#author-author-0')).toBeVisible()
-  await expect(page.getByTestId('document-list-pane')).toBeVisible()
-  expect(bookListenersCount).toBe(0)
-  expect(authorListenersCount).toBe(1)
-  await authorRequest
+  await openTypeList('Author')
+  await expectOneListenerFor('author')
 
-  await page.getByTestId('pane-item-Book').click()
-  await expect(page.locator('#book-book-0')).toBeVisible()
-  await expect(page.getByTestId('document-list-pane')).toBeVisible()
-  expect(authorListenersCount).toBe(0)
-  expect(bookListenersCount).toBe(1)
-  await bookRequest
+  await openTypeList('Book')
+  await expectOneListenerFor('book')
 })
