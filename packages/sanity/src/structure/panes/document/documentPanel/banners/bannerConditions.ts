@@ -2,10 +2,6 @@ import {type ReleaseDocument, type SanityDocument} from '@sanity/client'
 import {usePerspective, useWorkspace} from 'sanity'
 
 import {type TargetDocumentState} from '../../../../../core/hooks/useTargetDocumentState'
-import {
-  isPerspectiveWriteable,
-  type PerspectiveNotWriteableReason,
-} from '../../../../../core/perspective/isPerspectiveWriteable'
 import {type TargetPerspective} from '../../../../../core/perspective/types'
 import {isReleaseDocument} from '../../../../../core/releases/store/types'
 import {
@@ -13,7 +9,6 @@ import {
   isPublishedPerspective,
   isReleaseScheduledOrScheduling,
 } from '../../../../../core/releases/util/util'
-import {mustChooseNewDocumentDestination} from '../../../../mustChooseNewDocumentDestination'
 import {useDocumentPane} from '../../useDocumentPane'
 import {getActiveView} from '../getActiveView'
 import {getVariantBannerCase, type VariantBannerCase} from './getVariantBannerCase'
@@ -82,25 +77,4 @@ export function useVariantBannerCase(): VariantBannerCase {
           : 'release',
     hasDrafts: workspace.document.drafts.enabled && !schemaType?.liveEdit,
   })
-}
-
-/**
- * Why a new document can't be created in the selected perspective, or `undefined` when it can (or
- * the document already exists).
- */
-export function useNewDocumentDestinationReason(): PerspectiveNotWriteableReason | undefined {
-  const {editState, schemaType} = useDocumentPane()
-  const {selectedPerspective} = usePerspective()
-  const workspace = useWorkspace()
-
-  const isSelectedPerspectiveWriteable = isPerspectiveWriteable({
-    selectedPerspective,
-    isDraftModelEnabled: workspace.document.drafts.enabled,
-    schemaType,
-  })
-
-  return !isSelectedPerspectiveWriteable.result &&
-    mustChooseNewDocumentDestination({isSelectedPerspectiveWriteable, editState})
-    ? isSelectedPerspectiveWriteable.reason
-    : undefined
 }

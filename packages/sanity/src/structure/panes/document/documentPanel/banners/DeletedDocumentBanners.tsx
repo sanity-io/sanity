@@ -10,29 +10,21 @@ import {useDocumentOperation} from '../../../../../core/hooks/useDocumentOperati
 import {structureLocaleNamespace} from '../../../../i18n'
 import {useDocumentPane} from '../../useDocumentPane'
 import {BannerAction} from './Banner'
-import {
-  getArchivedSelectedRelease,
-  useFormBannersAllowed,
-  useIsFormView,
-  useNewDocumentDestinationReason,
-} from './bannerConditions'
+import {getArchivedSelectedRelease, useFormBannersAllowed, useIsFormView} from './bannerConditions'
 import {type DocumentBannerDescription} from './types'
 
 /**
- * The document was deleted. Restore brings back its last revision. It shows before the
- * permissions have loaded when a new document destination must be chosen too: in the published
- * perspective, Restore is the only way back to a document that only ever existed as published.
+ * The document was deleted. Restore brings back its last revision. It does not wait for the
+ * permissions: the banners below it do not either, so waiting would let one of them show first.
  */
 export function useDeletedDocumentBanner(): DocumentBannerDescription | null {
   const {t} = useTranslation(structureLocaleNamespace)
-  const {isDeleted, isDeleting, ready, isPermissionsLoading} = useDocumentPane()
+  const {isDeleted, isDeleting, ready} = useDocumentPane()
   const {selectedPerspective} = usePerspective()
   const isFormView = useIsFormView()
-  const mustChooseDestination = useNewDocumentDestinationReason() !== undefined
 
   if (
     !isFormView ||
-    (isPermissionsLoading && !mustChooseDestination) ||
     !ready ||
     getArchivedSelectedRelease(selectedPerspective) ||
     !isDeleted ||

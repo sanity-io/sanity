@@ -154,7 +154,7 @@ describe('DeletedDocumentBanners', () => {
     expect(screen.queryByTestId('deleted-release-banner')).toBeNull()
   })
 
-  it('waits for the permissions before showing the deleted document banner', async () => {
+  it('shows the deleted document banner while the permissions load', async () => {
     mockUsePerspective.mockReturnValue({
       selectedPerspective: 'drafts',
     } as ReturnType<typeof usePerspective>)
@@ -168,6 +168,8 @@ describe('DeletedDocumentBanners', () => {
 
     await renderTest()
 
-    expect(screen.queryByTestId('deleted-document-banner')).toBeNull()
+    await waitFor(() => {
+      expect(screen.getByTestId('deleted-document-banner')).toBeInTheDocument()
+    })
   })
 })
