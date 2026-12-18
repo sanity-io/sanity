@@ -1,4 +1,4 @@
-import {PortalProvider, useTheme} from '@sanity/ui'
+import {PortalProvider, usePortal, useTheme} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import {isHotkey} from 'is-hotkey-esm'
 import {Fragment, memo, useCallback, useEffect, useRef, useState} from 'react'
@@ -60,6 +60,7 @@ export const StructureTool = memo(function StructureTool({
     sanity: {media},
   } = useTheme()
 
+  const parentPortal = usePortal()
   const [portalElement, setPortalElement] = useState<HTMLDivElement | null>(null)
 
   const handleRootCollapse = useCallback(() => setLayoutCollapsed(true), [setLayoutCollapsed])
@@ -203,7 +204,7 @@ export const StructureTool = memo(function StructureTool({
 
   return (
     <ResolvedPanesProvider value={resolvedPanesValue}>
-      <PortalProvider element={portalElement || null}>
+      <PortalProvider element={portalElement || null} __unstable_elements={parentPortal.elements}>
         <StyledPaneLayout
           flex={1}
           height={layoutCollapsed ? undefined : 'fill'}

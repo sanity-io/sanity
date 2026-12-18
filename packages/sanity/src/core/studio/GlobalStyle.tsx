@@ -1,8 +1,9 @@
-import {PortalProvider} from '@sanity/ui'
+import {PortalProvider, usePortal} from '@sanity/ui'
 import {getTheme_v2, rgba} from '@sanity/ui/theme'
 import {type ComponentType, type ReactNode, useState} from 'react'
 import {createGlobalStyle, css, styled} from 'styled-components'
 
+import {STUDIO_ROOT_PORTAL_ELEMENT} from './constants'
 import {useWorkspace} from './workspace'
 
 const SCROLLBAR_SIZE = 12 // px
@@ -111,8 +112,32 @@ export function StudioStyleScope({children}: {children: ReactNode}): React.JSX.E
 
   return (
     <Scope>
-      <PortalProvider element={portalElement}>{children}</PortalProvider>
+      <PortalProvider
+        element={portalElement}
+        __unstable_elements={{[STUDIO_ROOT_PORTAL_ELEMENT]: portalElement}}
+      >
+        {children}
+      </PortalProvider>
       <div data-portal="" ref={setPortalElement} />
     </Scope>
   )
+}
+
+/**
+ * Portals overlays in `children` to the studio's root portal element, outside any pane's portal.
+ * Waits for that element, so an overlay open on mount is not remounted.
+ * @internal
+ */
+export function StudioRootPortal({children}: {children: ReactNode}): React.JSX.Element | null {
+  const rootPortalElement = usePortal().elements?.[STUDIO_ROOT_PORTAL_ELEMENT]
+
+  if (rootPortalElement === undefined) {
+    return <PortalProvider element={null}>{children}</PortalProvider>
+  }
+
+  if (rootPortalElement === null) {
+    return null
+  }
+
+  return <PortalProvider element={rootPortalElement}>{children}</PortalProvider>
 }
