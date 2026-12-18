@@ -81,7 +81,7 @@ function documentRow(page: Page, documentId: string) {
 }
 
 function listSearchInput(page: Page) {
-  return page.getByTestId('document-list-search').getByRole('textbox')
+  return page.getByTestId('document-list-search').getByRole('combobox', {name: 'Search list'})
 }
 
 async function openAuthorList(page: Page) {
