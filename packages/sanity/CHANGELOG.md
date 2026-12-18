@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+## [7.2.0](https://github.com/sanity-io/sanity/compare/v7.1.0...v7.2.0) (2026-12-18)
+
+### Features
+
+* **core:** add stable data-sanity-portable-text attributes ([#17507](https://github.com/sanity-io/sanity/issues/17507)) ([e73dccd](https://github.com/sanity-io/sanity/commit/e73dccd82369750ace71daf170432b3587821ada))
+
+### Bug Fixes
+
+* **core:** style asset source dialogs when embedded ([#17524](https://github.com/sanity-io/sanity/issues/17524)) ([165bda6](https://github.com/sanity-io/sanity/commit/165bda60454db2e41f39bda6268e4a03057ad14c))
+* **core:** style embedded studios like standalone ones ([#17452](https://github.com/sanity-io/sanity/issues/17452)) ([e65a1b9](https://github.com/sanity-io/sanity/commit/e65a1b997d8ca5408ba229b92d0a8ed47a0ea33a))
+* **core:** style release document search when embedded ([#17517](https://github.com/sanity-io/sanity/issues/17517)) ([bf5b896](https://github.com/sanity-io/sanity/commit/bf5b896ecb6374b34b69904abe1536a68d66fac7))
+* **structure:** open duplicate in drafts perspective when duplicating from published ([#17508](https://github.com/sanity-io/sanity/issues/17508)) ([9307cb1](https://github.com/sanity-io/sanity/commit/9307cb19a37e2282a7f54db1a1eb84503db36e7e))
+* **structure:** style footer and timeline popovers when embedded ([#17516](https://github.com/sanity-io/sanity/issues/17516)) ([687e547](https://github.com/sanity-io/sanity/commit/687e547553274229ac8cb6ac3574c6365e3d54b6))
+
+### Performance Improvements
+
+* **core:** eliminate quadratic work in preview props, batch teardown, and array form state ([#17427](https://github.com/sanity-io/sanity/issues/17427)) ([f28927f](https://github.com/sanity-io/sanity/commit/f28927fbb38d0a22e26191473f9efe3fa3f5c2c7))
 ## [7.1.0](https://github.com/sanity-io/sanity/compare/v7.0.0...v7.1.0) (2026-12-15)
 
 ### Features
