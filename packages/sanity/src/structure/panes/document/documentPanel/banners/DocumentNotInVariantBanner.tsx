@@ -283,7 +283,6 @@ export function useNotInVariantBanner(
     truncateChips: true,
     tone: 'neutral',
     icon: InfoOutlineIcon,
-    addsToRelease,
     content: (
       <Text
         size={1}

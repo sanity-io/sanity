@@ -93,15 +93,19 @@ const ANCESTOR_PORTAL_ELEMENT = vi.hoisted(() => 'test-ancestor-portal')
 vi.mock('../../documentInspector/DocumentInspectorPanel', async () => {
   const {Portal} = await import('@sanity/ui')
   const {DOCUMENT_PANEL_PORTAL_ELEMENT} = await import('../../../../constants')
+  const {usePerspective} = await import('sanity')
   const {useDocumentBanner} = await import('../banners/useDocumentBanner')
+  const {bannerOffersAddToRelease} =
+    await import('../../inspectors/documentGroup/bannerOffersAddToRelease')
 
   function InspectorBanner() {
     const banner = useDocumentBanner()
+    const {selectedPerspective} = usePerspective()
     return (
       <output
         data-testid="inspector-banner"
         data-banner-id={banner?.id ?? 'none'}
-        data-adds-to-release={String(Boolean(banner?.addsToRelease))}
+        data-adds-to-release={String(bannerOffersAddToRelease(banner?.id, selectedPerspective))}
       />
     )
   }

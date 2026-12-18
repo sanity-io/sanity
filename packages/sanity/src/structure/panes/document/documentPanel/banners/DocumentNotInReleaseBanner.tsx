@@ -105,7 +105,6 @@ export function useDocumentNotInReleaseBanner(): DocumentBannerDescription | nul
 
   if (!variantsEnabled) {
     return {
-      addsToRelease: !scheduled,
       tone,
       content: (
         <Text size={1} as="div" trim={true} tone={tone as TextProps['tone']}>
@@ -128,7 +127,6 @@ export function useDocumentNotInReleaseBanner(): DocumentBannerDescription | nul
   }
 
   return {
-    addsToRelease: !scheduled,
     // Neutral with the info icon, as every release banner; the chip carries the release's colour.
     tone: 'neutral',
     icon: InfoOutlineIcon,
