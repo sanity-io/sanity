@@ -1,11 +1,18 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {render, screen, waitFor} from '@testing-library/react'
+import {type PerspectiveContextValue, usePerspective} from 'sanity'
 import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
 import {useArchivedReleases} from '../../../../../../core/releases/store/useArchivedReleases'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
-import {ArchivedReleaseDocumentBanner} from '../ArchivedReleaseDocumentBanner'
+import {useArchivedReleaseDocumentBanner} from '../ArchivedReleaseDocumentBanner'
+import {DocumentBannerView} from '../DocumentBanner'
+
+vi.mock('sanity', async () => {
+  const sanity = await vi.importActual('sanity')
+  return {...sanity, usePerspective: vi.fn()}
+})
 
 vi.mock('../../../../../../core/releases/store/useArchivedReleases', async (importOriginal) => ({
   ...(await importOriginal()),
@@ -27,6 +34,15 @@ const {usePaneRouter} = vi.mocked(
 )
 
 const mockUseArchivedReleases = useArchivedReleases as Mock<typeof useArchivedReleases>
+const mockUsePerspective = usePerspective as Mock<typeof usePerspective>
+
+function ArchivedReleaseDocumentBanner() {
+  return <DocumentBannerView banner={useArchivedReleaseDocumentBanner()} />
+}
+
+function selectPerspective(selectedPerspectiveName: string | undefined) {
+  mockUsePerspective.mockReturnValue({selectedPerspectiveName} as PerspectiveContextValue)
+}
 
 // @ts-expect-error -- pre-existing, fix later
 const archivedScheduledDraft: ReleaseDocument = {
@@ -63,9 +79,10 @@ const archivedRelease: ReleaseDocument = {
 describe('ArchivedReleaseDocumentBanner', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    selectPerspective(undefined)
   })
 
-  it('finds the archived release using historyVersion param when no releaseId prop is provided', async () => {
+  it('finds the archived release using the historyVersion param', async () => {
     mockUseArchivedReleases.mockReturnValue({
       data: [archivedRelease],
       loading: false,
@@ -87,11 +104,12 @@ describe('ArchivedReleaseDocumentBanner', () => {
     })
   })
 
-  it('finds the archived release using releaseId prop (for archived scheduled drafts)', async () => {
+  it('finds an archived scheduled draft selected as the perspective', async () => {
     mockUseArchivedReleases.mockReturnValue({
       data: [archivedScheduledDraft],
       loading: false,
     })
+    selectPerspective('rScheduledDraft')
 
     usePaneRouter.mockReturnValue({
       params: {scheduledDraft: 'rScheduledDraft'},
@@ -99,18 +117,19 @@ describe('ArchivedReleaseDocumentBanner', () => {
     } as any)
 
     const wrapper = await createTestProvider({resources: [structureUsEnglishLocaleBundle]})
-    render(<ArchivedReleaseDocumentBanner releaseId="rScheduledDraft" />, {wrapper})
+    render(<ArchivedReleaseDocumentBanner />, {wrapper})
 
     await waitFor(() => {
       expect(screen.getByText(/scheduled draft is archived/i)).toBeInTheDocument()
     })
   })
 
-  it('prefers the releaseId prop over historyVersion param', async () => {
+  it('prefers the historyVersion param over an archived scheduled draft in the perspective', async () => {
     mockUseArchivedReleases.mockReturnValue({
       data: [archivedScheduledDraft, archivedRelease],
       loading: false,
     })
+    selectPerspective('rScheduledDraft')
 
     usePaneRouter.mockReturnValue({
       params: {historyVersion: 'rArchivedRelease'},
@@ -118,11 +137,25 @@ describe('ArchivedReleaseDocumentBanner', () => {
     } as any)
 
     const wrapper = await createTestProvider({resources: [structureUsEnglishLocaleBundle]})
-    render(<ArchivedReleaseDocumentBanner releaseId="rScheduledDraft" />, {wrapper})
+    render(<ArchivedReleaseDocumentBanner />, {wrapper})
 
-    // Should show the scheduled draft banner, not the archived release banner
     await waitFor(() => {
-      expect(screen.getByText(/scheduled draft is archived/i)).toBeInTheDocument()
+      expect(screen.getByText(/My Archived Release/)).toBeInTheDocument()
     })
+    expect(screen.queryByText(/scheduled draft is archived/i)).not.toBeInTheDocument()
+  })
+
+  it('shows nothing without a history version or an archived scheduled draft', async () => {
+    mockUseArchivedReleases.mockReturnValue({data: [archivedRelease], loading: false})
+    const paneRouter: Partial<ReturnType<typeof usePaneRouter>> = {params: {}, setParams: vi.fn()}
+    usePaneRouter.mockReturnValue(paneRouter as ReturnType<typeof usePaneRouter>)
+
+    const wrapper = await createTestProvider({resources: [structureUsEnglishLocaleBundle]})
+    render(<ArchivedReleaseDocumentBanner />, {wrapper})
+
+    expect(screen.queryByText(/My Archived Release/)).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', {name: 'Go back to published version'}),
+    ).not.toBeInTheDocument()
   })
 })

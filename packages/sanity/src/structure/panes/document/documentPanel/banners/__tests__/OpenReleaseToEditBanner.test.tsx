@@ -1,37 +1,49 @@
 import {render, screen} from '@testing-library/react'
-import {type ReleaseDocument} from 'sanity'
+import {userEvent} from '@testing-library/user-event'
+import {type PerspectiveContextValue, type ReleaseDocument, usePerspective} from 'sanity'
 import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
+import {useSetPerspective} from '../../../../../../core/perspective/useSetPerspective'
+import {useDocumentVersions} from '../../../../../../core/releases/hooks/useDocumentVersions'
 import {useOnlyHasVersions} from '../../../../../../core/releases/hooks/useOnlyHasVersions'
 import {useActiveReleases} from '../../../../../../core/releases/store/useActiveReleases'
 import {getReleaseIdFromReleaseDocumentId} from '../../../../../../core/releases/util/getReleaseIdFromReleaseDocumentId'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
-import {OpenReleaseToEditBanner} from '../OpenReleaseToEditBanner'
+import {useDocumentPane} from '../../../useDocumentPane'
+import {DocumentBannerView} from '../DocumentBanner'
+import {useOpenReleaseToEditBanner} from '../OpenReleaseToEditBanner'
 
 vi.mock('../../../useDocumentPane', () => ({
   useDocumentPane: vi.fn(),
 }))
-
+vi.mock('sanity', async () => {
+  const sanity = await vi.importActual('sanity')
+  return {...sanity, usePerspective: vi.fn()}
+})
 vi.mock('../../../../../../core/releases/hooks/useOnlyHasVersions', async (importOriginal) => ({
   ...(await importOriginal()),
   useOnlyHasVersions: vi.fn(),
 }))
-vi.mock('../../../../../../core/releases/store/useReleasesIds', async (importOriginal) => ({
+vi.mock('../../../../../../core/releases/hooks/useDocumentVersions', async (importOriginal) => ({
   ...(await importOriginal()),
-  useReleasesIds: vi.fn(),
+  useDocumentVersions: vi.fn(),
 }))
 vi.mock('../../../../../../core/releases/store/useActiveReleases', async (importOriginal) => ({
   ...(await importOriginal()),
   useActiveReleases: vi.fn(),
 }))
-vi.mock('../../../../../../core/releases/store/useArchivedReleases', async (importOriginal) => ({
+vi.mock('../../../../../../core/perspective/useSetPerspective', async (importOriginal) => ({
   ...(await importOriginal()),
-  useArchivedReleases: vi.fn(),
+  useSetPerspective: vi.fn(),
 }))
 
+const mockUseDocumentPane = useDocumentPane as Mock<typeof useDocumentPane>
+const mockUsePerspective = usePerspective as Mock<typeof usePerspective>
 const mockUseActiveReleases = useActiveReleases as Mock<typeof useActiveReleases>
-const mockuseUseOnlyHasVersions = useOnlyHasVersions as Mock<typeof useOnlyHasVersions>
+const mockUseOnlyHasVersions = useOnlyHasVersions as Mock<typeof useOnlyHasVersions>
+const mockUseDocumentVersions = useDocumentVersions as Mock<typeof useDocumentVersions>
+const mockUseSetPerspective = useSetPerspective as Mock<typeof useSetPerspective>
 
 // @ts-expect-error -- pre-existing, fix later
 const release1: ReleaseDocument = {
@@ -49,79 +61,97 @@ const release1: ReleaseDocument = {
   },
 }
 
-// @ts-expect-error -- pre-existing, fix later
-const release2: ReleaseDocument = {
-  _rev: 'activeRev',
-  _id: '_.releases.rActive2',
-  _type: 'system.release',
-  _createdAt: '2023-10-10T08:00:00Z',
-  _updatedAt: '2023-10-10T09:00:00Z',
-  state: 'active',
-  metadata: {
-    title: 'active Release 2 electric boogaloo',
-    releaseType: 'scheduled',
-    intendedPublishAt: '2023-10-10T10:00:00.000Z',
-    description: 'active Release description',
-  },
+const versionId = `versions.${getReleaseIdFromReleaseDocumentId(release1._id)}.test`
+
+function OpenReleaseToEditBanner() {
+  return <DocumentBannerView banner={useOpenReleaseToEditBanner()} />
+}
+
+async function renderBanner({
+  displayedId,
+  selectedPerspective,
+  onlyHasVersions,
+}: {
+  displayedId: string
+  selectedPerspective: PerspectiveContextValue['selectedPerspective']
+  onlyHasVersions: boolean
+}) {
+  const pane: Partial<ReturnType<typeof useDocumentPane>> = {
+    documentId: 'test',
+    displayed: {_id: displayedId},
+    views: [],
+    activeViewId: null,
+    isPermissionsLoading: false,
+  }
+  mockUseDocumentPane.mockReturnValue(pane as ReturnType<typeof useDocumentPane>)
+  mockUsePerspective.mockReturnValue({selectedPerspective} as PerspectiveContextValue)
+  mockUseOnlyHasVersions.mockReturnValue(onlyHasVersions)
+
+  const wrapper = await createTestProvider({resources: [structureUsEnglishLocaleBundle]})
+  return render(<OpenReleaseToEditBanner />, {wrapper})
 }
 
 describe('OpenReleaseToEditbanner', () => {
+  const setPerspective = vi.fn()
+
   beforeEach(() => {
-    mockUseActiveReleases.mockClear()
     vi.clearAllMocks()
-  })
-
-  it('does not show when is draft', async () => {
-    mockUseActiveReleases.mockReturnValue({
-      data: [],
-      byId: new Map(),
-      dispatch: vi.fn(),
-      loading: false,
-    })
-    mockuseUseOnlyHasVersions.mockReturnValue(false)
-
-    const wrapper = await createTestProvider({resources: [structureUsEnglishLocaleBundle]})
-
-    render(<OpenReleaseToEditBanner documentId={'drafts.test'} isPinnedDraftOrPublished />, {
-      wrapper,
-    })
-
-    expect(screen.queryByTestId('open-release-to-edit-banner')).toBeNull()
-  })
-
-  it('does not show when is published', async () => {
-    mockUseActiveReleases.mockReturnValue({
-      data: [],
-      byId: new Map(),
-      dispatch: vi.fn(),
-      loading: false,
-    })
-    mockuseUseOnlyHasVersions.mockReturnValue(false)
-
-    const wrapper = await createTestProvider({resources: [structureUsEnglishLocaleBundle]})
-    render(<OpenReleaseToEditBanner documentId={'test'} isPinnedDraftOrPublished />, {
-      wrapper,
-    })
-
-    expect(screen.queryByTestId('open-release-to-edit-banner')).toBeNull()
-  })
-
-  it('does not show if it only has versions, no draft or publish but is showing a version', async () => {
-    const testId = `versions.${getReleaseIdFromReleaseDocumentId(release1._id)}.test`
-
     mockUseActiveReleases.mockReturnValue({
       data: [release1],
       byId: new Map([[release1._id, release1]]),
       dispatch: vi.fn(),
       loading: false,
     })
-    mockuseUseOnlyHasVersions.mockReturnValue(true)
+    mockUseDocumentVersions.mockReturnValue({
+      data: [versionId],
+      versions: [],
+      loading: false,
+      error: null,
+    })
+    mockUseSetPerspective.mockReturnValue(setPerspective)
+  })
 
-    const wrapper = await createTestProvider({resources: [structureUsEnglishLocaleBundle]})
-    render(<OpenReleaseToEditBanner documentId={testId} isPinnedDraftOrPublished={false} />, {
-      wrapper,
+  it('does not show when is draft', async () => {
+    await renderBanner({
+      displayedId: 'drafts.test',
+      selectedPerspective: 'drafts',
+      onlyHasVersions: false,
     })
 
     expect(screen.queryByTestId('open-release-to-edit-banner')).toBeNull()
+  })
+
+  it('does not show when is published', async () => {
+    await renderBanner({
+      displayedId: 'test',
+      selectedPerspective: 'published',
+      onlyHasVersions: false,
+    })
+
+    expect(screen.queryByTestId('open-release-to-edit-banner')).toBeNull()
+  })
+
+  it('does not show if it only has versions, no draft or publish but is showing a version', async () => {
+    await renderBanner({
+      displayedId: versionId,
+      selectedPerspective: release1,
+      onlyHasVersions: true,
+    })
+
+    expect(screen.queryByTestId('open-release-to-edit-banner')).toBeNull()
+  })
+
+  it('opens the release of the displayed version from the drafts perspective', async () => {
+    await renderBanner({
+      displayedId: versionId,
+      selectedPerspective: 'drafts',
+      onlyHasVersions: true,
+    })
+
+    expect(await screen.findByTestId('open-release-to-edit-banner')).toHaveTextContent(
+      'active Release',
+    )
+    await userEvent.click(screen.getByRole('button', {name: 'Open release to edit'}))
+    expect(setPerspective).toHaveBeenCalledWith('rActive')
   })
 })

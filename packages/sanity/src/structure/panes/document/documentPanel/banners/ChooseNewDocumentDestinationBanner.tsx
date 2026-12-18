@@ -1,15 +1,11 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {type ObjectSchemaType} from '@sanity/types'
-import {type ComponentType, type ReactNode, useCallback} from 'react'
-import {type TargetPerspective, useWorkspace} from 'sanity'
+import {type ReactNode, useCallback} from 'react'
+import {usePerspective, useWorkspace} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text, Flex} from 'ui5'
+import {Text} from 'ui5'
 
-import {
-  isPerspectiveWriteable,
-  type PerspectiveNotWriteableReason,
-} from '../../../../../core/perspective/isPerspectiveWriteable'
+import {isPerspectiveWriteable} from '../../../../../core/perspective/isPerspectiveWriteable'
 import {ReleasesNav} from '../../../../../core/perspective/navbar/releases/ReleasesNav'
 import {type ReleasesNavMenuItemPropsGetter} from '../../../../../core/perspective/types'
 import {ReleaseTitle} from '../../../../../core/releases/components/ReleaseTitle'
@@ -17,13 +13,9 @@ import {VersionInlineBadge} from '../../../../../core/releases/components/Versio
 import {isReleaseDocument} from '../../../../../core/releases/store/types'
 import {getReleaseTone} from '../../../../../core/releases/util/getReleaseTone'
 import {structureLocaleNamespace} from '../../../../i18n'
-import {Banner} from './Banner'
-
-interface Props {
-  schemaType: ObjectSchemaType
-  selectedPerspective: TargetPerspective
-  reason: PerspectiveNotWriteableReason
-}
+import {useDocumentPane} from '../../useDocumentPane'
+import {useNewDocumentDestinationReason} from './bannerConditions'
+import {type DocumentBannerDescription} from './types'
 
 function ReleaseInactiveVersionBadge({
   children,
@@ -43,25 +35,22 @@ function ReleaseInactiveVersionBadge({
 }
 
 /**
- * This banner is displayed when a user attempts to create a new document in a perspective that's
- * not writeable. For example:
+ * A new document can't be created in the selected perspective. For example:
  *
  * - The published perspective (unless the schema type supports live-editing).
  * - Any release that's locked.
  */
-export const ChooseNewDocumentDestinationBanner: ComponentType<Props> = ({
-  schemaType,
-  selectedPerspective,
-  reason,
-}) => {
+export function useChooseNewDocumentDestinationBanner(): DocumentBannerDescription | null {
   const {t} = useTranslation(structureLocaleNamespace)
   const {t: tCore} = useTranslation()
-
+  const {schemaType} = useDocumentPane()
+  const {selectedPerspective} = usePerspective()
   const {
     document: {
       drafts: {enabled: isDraftModelEnabled},
     },
   } = useWorkspace()
+  const reason = useNewDocumentDestinationReason()
 
   const menuItemProps = useCallback<ReleasesNavMenuItemPropsGetter>(
     ({perspective}) => ({
@@ -74,40 +63,41 @@ export const ChooseNewDocumentDestinationBanner: ComponentType<Props> = ({
     [isDraftModelEnabled, schemaType],
   )
 
+  if (!reason) return null
+
   const releaseDoc = isReleaseDocument(selectedPerspective) ? selectedPerspective : undefined
   const releaseTitle = releaseDoc
     ? releaseDoc.metadata.title || tCore('release.placeholder-untitled-release')
     : undefined
 
-  return (
-    <Banner
-      tone="caution"
-      icon={WarningOutlineIcon}
-      data-testid="choose-new-document-destination-banner"
-      actions={<ReleasesNav menuItemProps={menuItemProps} />}
-      content={
-        <Text size={1} as="div" trim={true} tone="caution">
-          {reason === 'PUBLISHED_NOT_WRITEABLE' &&
-            t('banners.choose-new-document-destination.cannot-create-published-document')}
-          {reason === 'DRAFTS_NOT_WRITEABLE' &&
-            t('banners.choose-new-document-destination.cannot-create-draft-document')}
-          {reason === 'RELEASE_NOT_ACTIVE' && releaseDoc && releaseTitle && (
-            <Translate
-              t={t}
-              i18nKey="banners.choose-new-document-destination.release-inactive"
-              values={{
-                title: releaseTitle,
-              }}
-              components={{VersionBadge: ReleaseInactiveVersionBadge}}
-              componentProps={{
-                fallbackTitle: tCore('release.placeholder-untitled-release'),
-                releaseDoc,
-              }}
-            />
-          )}
-          <> {t('banners.choose-new-document-destination.choose-destination')}</>
-        </Text>
-      }
-    />
-  )
+  return {
+    id: 'choose-new-document-destination',
+    tone: 'caution',
+    icon: WarningOutlineIcon,
+    testId: 'choose-new-document-destination-banner',
+    actions: <ReleasesNav menuItemProps={menuItemProps} />,
+    content: (
+      <Text size={1} as="div" trim={true} tone="caution">
+        {reason === 'PUBLISHED_NOT_WRITEABLE' &&
+          t('banners.choose-new-document-destination.cannot-create-published-document')}
+        {reason === 'DRAFTS_NOT_WRITEABLE' &&
+          t('banners.choose-new-document-destination.cannot-create-draft-document')}
+        {reason === 'RELEASE_NOT_ACTIVE' && releaseDoc && releaseTitle && (
+          <Translate
+            t={t}
+            i18nKey="banners.choose-new-document-destination.release-inactive"
+            values={{
+              title: releaseTitle,
+            }}
+            components={{VersionBadge: ReleaseInactiveVersionBadge}}
+            componentProps={{
+              fallbackTitle: tCore('release.placeholder-untitled-release'),
+              releaseDoc,
+            }}
+          />
+        )}
+        <> {t('banners.choose-new-document-destination.choose-destination')}</>
+      </Text>
+    ),
+  }
 }

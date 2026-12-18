@@ -4,27 +4,27 @@ import {Translate, useTranslation} from 'sanity/i18n'
 import {Text} from 'ui5'
 
 import {structureLocaleNamespace} from '../../../../i18n'
-import {useDocumentPaneInfo} from '../../useDocumentPaneInfo'
-import {Banner} from './Banner'
+import {useDocumentPane} from '../../useDocumentPane'
+import {useFormBannersAllowed} from './bannerConditions'
+import {type DocumentBannerDescription} from './types'
 
-export function DeprecatedDocumentTypeBanner() {
-  const {schemaType} = useDocumentPaneInfo()
+/** The document's schema type is deprecated, for the reason the type gives. */
+export function useDeprecatedDocumentTypeBanner(): DocumentBannerDescription | null {
   const {t} = useTranslation(structureLocaleNamespace)
+  const {schemaType} = useDocumentPane()
+  const allowed = useFormBannersAllowed()
 
-  if (!isDeprecatedSchemaType(schemaType)) {
-    return null
+  if (!allowed || !isDeprecatedSchemaType(schemaType)) return null
+
+  return {
+    id: 'deprecated-document-type',
+    icon: ErrorOutlineIcon,
+    testId: 'deprecated-document-type-banner',
+    content: (
+      <Text size={1} weight="medium" as="div" trim={true}>
+        <Translate t={t} i18nKey="banners.deprecated-document-type-banner.text" />{' '}
+        {schemaType.deprecated.reason}
+      </Text>
+    ),
   }
-
-  return (
-    <Banner
-      content={
-        <Text size={1} weight="medium" as="div" trim={true}>
-          <Translate t={t} i18nKey="banners.deprecated-document-type-banner.text" />{' '}
-          {schemaType.deprecated.reason}
-        </Text>
-      }
-      data-testid="deprecated-document-type-banner"
-      icon={ErrorOutlineIcon}
-    />
-  )
 }

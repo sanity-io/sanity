@@ -3,7 +3,7 @@ import {SyncIcon} from '@sanity/icons/Sync'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {type Reference, type SanityDocument} from '@sanity/types'
 import {fromString as pathFromString, get as pathGet} from '@sanity/util/paths'
-import {type ComponentType, memo, useCallback, useMemo} from 'react'
+import {useMemo} from 'react'
 import {useSyncObservable} from 'react-rx'
 import {concat, type Observable, of} from 'rxjs'
 import {distinctUntilChanged, map} from 'rxjs/operators'
@@ -20,7 +20,8 @@ import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {useResolvedPanesList} from '../../../../structureResolvers/useResolvedPanesList'
 import {isDocumentPaneNode} from '../../../../utils'
-import {Banner} from './Banner'
+import {useFormBannersAllowed} from './bannerConditions'
+import {type DocumentBannerDescription} from './types'
 
 interface ParentReferenceInfo {
   loading: boolean
@@ -30,7 +31,13 @@ interface ParentReferenceInfo {
   }
 }
 
-const ReferenceChangedBannerComponent: ComponentType = () => {
+/**
+ * In a child reference pane, the parent pane's reference field no longer points at the document
+ * in this pane: it points at another document (Reload opens it), or it was cleared (Close goes
+ * back to the parent).
+ */
+export function useReferenceChangedBanner(): DocumentBannerDescription | null {
+  const allowed = useFormBannersAllowed()
   const documentStore = useDocumentStore()
   const {selectedPerspectiveName} = usePerspective()
   const {params, groupIndex, routerPanesState, replaceCurrent, BackLink} = usePaneRouter()
@@ -83,8 +90,8 @@ const ReferenceChangedBannerComponent: ComponentType = () => {
    * don't match then this banner should reveal itself.
    */
   const parentReferenceInfoObservable = useMemo((): Observable<ParentReferenceInfo> => {
-    // short-circuit: this document pane is not a child reference pane
-    if (!parentId || !parentPath || !parentType) {
+    // short-circuit: the banner can't show now, or this document pane is not a child reference pane
+    if (!allowed || !parentId || !parentPath || !parentType) {
       return of({loading: false})
     }
 
@@ -116,6 +123,7 @@ const ReferenceChangedBannerComponent: ComponentType = () => {
       ),
     )
   }, [
+    allowed,
     documentStore,
     parentGroupId,
     parentId,
@@ -125,23 +133,12 @@ const ReferenceChangedBannerComponent: ComponentType = () => {
     targetScopeId,
   ])
 
-  // Kept synchronous: `handleReloadReference` navigates to `refValue` from
-  // this snapshot, so a deferred value could point the reload action at a
-  // stale parent reference.
+  // Kept synchronous: Reload navigates to `refValue` from this snapshot, so a
+  // deferred value could point it at a stale parent reference.
   const parentReferenceInfo = useSyncObservable(parentReferenceInfoObservable, {loading: true})
 
-  const handleReloadReference = useCallback(() => {
-    if (parentReferenceInfo.loading) return
-
-    if (parentReferenceInfo.result?.refValue) {
-      replaceCurrent({
-        id: parentReferenceInfo.result.refValue,
-        params: params as Record<string, string>,
-      })
-    }
-  }, [parentReferenceInfo.loading, parentReferenceInfo.result, replaceCurrent, params])
-
   const shouldHide =
+    !allowed ||
     // if `parentId` or `parentPath` is not present then this banner is n/a
     !parentId ||
     !parentPath ||
@@ -159,36 +156,33 @@ const ReferenceChangedBannerComponent: ComponentType = () => {
 
   if (shouldHide) return null
 
-  return (
-    <Banner
-      action={
-        parentReferenceInfo.result?.refValue
-          ? {
-              onClick: handleReloadReference,
-              icon: SyncIcon,
-              text: t('banners.reference-changed-banner.reason-changed.reload-button.text'),
-            }
-          : {
-              as: BackLink,
-              icon: CloseIcon,
-              text: t('banners.reference-changed-banner.reason-removed.close-button.text'),
-            }
-      }
-      data-testid="reference-changed-banner"
-      content={
-        <Text size={1} weight="medium" as="div" trim={true} tone="caution">
-          {parentReferenceInfo.result?.refValue
-            ? t('banners.reference-changed-banner.reason-changed.text')
-            : t('banners.reference-changed-banner.reason-removed.text')}
-        </Text>
-      }
-      icon={WarningOutlineIcon}
-      tone="caution"
-    />
-  )
-}
+  const refValue = parentReferenceInfo.result?.refValue
 
-export const ReferenceChangedBanner = memo(ReferenceChangedBannerComponent)
+  return {
+    id: 'reference-changed',
+    tone: 'caution',
+    icon: WarningOutlineIcon,
+    testId: 'reference-changed-banner',
+    action: refValue
+      ? {
+          onClick: () => replaceCurrent({id: refValue, params: params as Record<string, string>}),
+          icon: SyncIcon,
+          text: t('banners.reference-changed-banner.reason-changed.reload-button.text'),
+        }
+      : {
+          as: BackLink,
+          icon: CloseIcon,
+          text: t('banners.reference-changed-banner.reason-removed.close-button.text'),
+        },
+    content: (
+      <Text size={1} weight="medium" as="div" trim={true} tone="caution">
+        {refValue
+          ? t('banners.reference-changed-banner.reason-changed.text')
+          : t('banners.reference-changed-banner.reason-removed.text')}
+      </Text>
+    ),
+  }
+}
 
 /**
  * Select the displayed document, mirroring the selection logic used by the

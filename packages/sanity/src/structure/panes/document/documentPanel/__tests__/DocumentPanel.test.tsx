@@ -24,7 +24,7 @@ vi.mock('../../../../components/pane/usePaneLayout', () => ({
 }))
 
 vi.mock('../../../../components/paneRouter/usePaneRouter', () => ({
-  usePaneRouter: vi.fn(() => ({params: {}})),
+  usePaneRouter: vi.fn(() => ({params: {}, groupIndex: 0, routerPanesState: []})),
 }))
 
 vi.mock('../../../../useStructureTool', () => ({
@@ -339,13 +339,14 @@ describe('DocumentPanel banners', () => {
     )
   }
 
-  it('shows the deleted document banner alongside the choose destination banner', async () => {
+  it('shows the deleted document banner instead of the choose destination banner', async () => {
     mockUseDocumentPane.mockReturnValue(deletedDocumentPaneValue({isDeleted: true}))
 
     await renderBanners()
 
-    expect(screen.getByTestId('choose-new-document-destination-banner')).toBeInTheDocument()
+    // Restore is the only way back to a document that only ever existed as published
     expect(screen.getByTestId('deleted-document-banner')).toBeInTheDocument()
+    expect(screen.queryByTestId('choose-new-document-destination-banner')).toBeNull()
   })
 
   it('shows only the choose destination banner when the document was never created', async () => {
@@ -581,6 +582,8 @@ describe('DocumentPanel Add to release', () => {
       mockUsePaneRouter.mockReturnValue({
         params: inventoryOpen ? {inspect: DOCUMENT_GROUP_INSPECTOR_NAME} : {},
         setParams: vi.fn(),
+        groupIndex: 0,
+        routerPanesState: [],
       } as unknown as ReturnType<typeof usePaneRouter>)
 
       const wrapper = await createTestProvider({

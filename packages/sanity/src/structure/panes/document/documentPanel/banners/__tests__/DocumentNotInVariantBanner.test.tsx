@@ -17,10 +17,8 @@ import {PaneRouterContext} from '../../../../../components/paneRouter/usePaneRou
 import {structureLocaleNamespace, structureUsEnglishLocaleBundle} from '../../../../../i18n'
 import {CREATE_VARIANT_PARAM, DOCUMENT_GROUP_INSPECTOR_NAME} from '../../../constants'
 import {useDocumentPane} from '../../../useDocumentPane'
-import {
-  DocumentNotInVariantBanner,
-  type NotInVariantBannerCase,
-} from '../DocumentNotInVariantBanner'
+import {DocumentBannerView} from '../DocumentBanner'
+import {type NotInVariantBannerCase, useNotInVariantBanner} from '../DocumentNotInVariantBanner'
 
 vi.mock('../../../useDocumentPane', () => ({
   useDocumentPane: vi.fn(),
@@ -212,6 +210,10 @@ const shippedNotInVariantBundle = defineLocaleResourceBundle({
       'Ingen <PerspectiveTitle>{{perspectiveTitle}}</PerspectiveTitle> variant finns för <VariantBadge>{{variantTitle}}</VariantBadge>.',
   },
 })
+
+function DocumentNotInVariantBanner({bannerCase}: {bannerCase: NotInVariantBannerCase}) {
+  return <DocumentBannerView banner={useNotInVariantBanner(bannerCase)} />
+}
 
 async function renderBanner(
   bannerCase: NotInVariantBannerCase = CREATE_IN_DRAFTS,
@@ -437,6 +439,37 @@ describe('DocumentNotInVariantBanner', () => {
   })
 
   describe('create variant action', () => {
+    it('starts with an enabled action again once the banner stops applying and comes back', async () => {
+      function ToggledBanner({bannerCase}: {bannerCase: NotInVariantBannerCase | undefined}) {
+        return <DocumentBannerView banner={useNotInVariantBanner(bannerCase)} />
+      }
+      const wrapper = await createTestProvider({
+        resources: [structureUsEnglishLocaleBundle],
+        config: {beta: {variants: {enabled: true}}},
+      })
+      const tree = (bannerCase: NotInVariantBannerCase | undefined) => (
+        <PaneRouterContext.Provider
+          value={{params: {}, setParams} as unknown as PaneRouterContextValue}
+        >
+          <ToggledBanner bannerCase={bannerCase} />
+        </PaneRouterContext.Provider>
+      )
+      const {rerender} = render(tree(CREATE_IN_DRAFTS), {wrapper})
+
+      await userEvent.click(await screen.findByRole('button', {name: 'Create variant'}))
+      await waitFor(() => {
+        expect(screen.getByRole('button', {name: 'Create variant'})).toBeDisabled()
+      })
+
+      // The variant's draft arrives: the banner no longer applies
+      rerender(tree(undefined))
+      expect(screen.queryByRole('button', {name: 'Create variant'})).not.toBeInTheDocument()
+
+      // The draft goes again
+      rerender(tree(CREATE_IN_DRAFTS))
+      expect(screen.getByRole('button', {name: 'Create variant'})).toBeEnabled()
+    })
+
     it('creates from the document value when the document does not exist yet', async () => {
       mockUseDocumentPane.mockReturnValue({
         documentId: DOCUMENT_ID,
