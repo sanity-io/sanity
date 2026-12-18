@@ -199,6 +199,9 @@ the published baseline and lists every check it runs.
 - In custom children of a selectable `@sanity/ui` v4 `MenuItem`, `Button` or `Card`, colour text
   with `var(--card-fg-color)` / `var(--card-muted-fg-color)`, as `ui-components/menuItem/MenuItem.tsx`
   does. `ui5` `Text` keeps a static colour that is unreadable on the selected tone.
+- A `@sanity/ui` `Dialog` opened on top of another one renders inside it (it still portals).
+  Sibling dialogs both count as the top layer, so a click in the second fires the first one's
+  `onClickOutside`, and Escape closes both. `VariantDialog`'s `children` shows the pattern.
 - Every long-lived listener connection goes through `pauseWhileDocumentHidden()`.
   `core/store/listenerGate/listenerGate.ts` documents where to put it and what the consumer must
   be told. Explicit user actions (Vision's listen mode) stay ungated.
