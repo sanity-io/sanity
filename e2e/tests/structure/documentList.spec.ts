@@ -4,17 +4,13 @@ import {clearPreference, isPreferenceWrite} from '../../helpers/preferences'
 import {test} from '../../studio-test'
 
 const SORT_KEY = 'studio.structure-tool.sort-order.author'
+const LATE_LISTENER_GRACE_MS = 2_000
 
-function getListenEventType(request: Request): string | null | undefined {
-  if (request.url().includes('data/listen')) {
-    const url = new URL(request.url())
-    return url.searchParams.get('$type')
-  }
-
-  return undefined
+function isListenRequest(request: Request): boolean {
+  return request.url().includes('data/listen')
 }
 
-test(`navigating document creates only one listener connection`, async ({
+test(`navigating between document type lists does not leak listener connections`, async ({
   page,
   browserName,
   sanityClient,
@@ -26,38 +22,38 @@ test(`navigating document creates only one listener connection`, async ({
 
   await page.goto('/content')
 
-  let authorListenersCount = 0
-  let bookListenersCount = 0
+  const openListenerUrls = new Map<string, number>()
 
-  /**
-   * We listen for requests to the listen endpoint to keep track of how many listeners are active
-   * for each type.
-   */
-  page.on('request', (request) => {
-    const type = getListenEventType(request)
-
-    if (type === '"author"') {
-      authorListenersCount++
-    } else if (type === '"book"') {
-      bookListenersCount++
+  function trackListener(request: Request, change: 1 | -1) {
+    if (isListenRequest(request)) {
+      const url = request.url()
+      openListenerUrls.set(url, (openListenerUrls.get(url) ?? 0) + change)
     }
-  })
+  }
 
-  /**
-   * There is not really a good way for playwright to tell if an EventSource request is cancelled
-   * It marks requests as failed when it's cancelled
-   *
-   * We use this to decrement the counter so for the context of the test we should always have one active listener
-   */
-  page.on('requestfailed', (request) => {
-    const type = getListenEventType(request)
+  // Playwright reports a cancelled EventSource as a failed request
+  page.on('request', (request) => trackListener(request, 1))
+  page.on('requestfailed', (request) => trackListener(request, -1))
+  page.on('requestfinished', (request) => trackListener(request, -1))
 
-    if (type === '"author"') {
-      authorListenersCount--
-    } else if (type === '"book"') {
-      bookListenersCount--
-    }
-  })
+  // A leaked listener shares its URL with the one that replaced it. Counting all connections
+  // instead would also count unrelated ones, such as the edit state a hovered row preloads.
+  function duplicatedListenerUrls(): string[] {
+    return [...openListenerUrls].filter(([, count]) => count > 1).map(([url]) => url)
+  }
+
+  async function expectNoDuplicatedListeners() {
+    await expect.poll(duplicatedListenerUrls, {timeout: 30_000}).toEqual([])
+    await page.waitForTimeout(LATE_LISTENER_GRACE_MS)
+    expect(duplicatedListenerUrls()).toEqual([])
+  }
+
+  async function openTypeList(typeTitle: 'Author' | 'Book') {
+    const typeName = typeTitle.toLowerCase()
+    await page.getByTestId(`pane-item-${typeTitle}`).click()
+    await expect(page.locator(`#${typeName}-${typeName}-0`)).toBeVisible()
+    await expect(page.getByTestId('document-list-pane')).toBeVisible()
+  }
 
   await expect(page.getByTestId('structure-tool-list-pane')).toBeVisible()
 
@@ -72,13 +68,9 @@ test(`navigating document creates only one listener connection`, async ({
   // at the resolved coordinates without hit-testing, so it can silently land on
   // an overlay (and never navigate) while the panes are still settling. The
   // regular click waits for the item to actually receive pointer events.
-  // Request waiters get explicit generous timeouts: their clock starts at
+  // The preference waiter gets an explicit generous timeout: its clock starts at
   // creation (which must precede the triggering click), and the default 10s
   // has proven too tight when the staging API is slow.
-  const authorRequest = page.waitForRequest(
-    (request) => request.url().includes('data/listen') && request.url().includes('author'),
-    {timeout: 30000},
-  )
   const preferenceWrite = page.waitForResponse(
     (response) => isPreferenceWrite(response, SORT_KEY),
     {
@@ -86,40 +78,22 @@ test(`navigating document creates only one listener connection`, async ({
     },
   )
 
-  await page.getByTestId('pane-item-Author').click()
-  await expect(page.locator('#author-author-0')).toBeVisible()
-  await expect(page.getByTestId('document-list-pane')).toBeVisible()
-  await authorRequest
-  expect(bookListenersCount).toBe(0)
-  expect(authorListenersCount).toBe(1)
+  await openTypeList('Author')
+  await expect.poll(() => [...openListenerUrls.values()].some((count) => count > 0)).toBe(true)
+  await expectNoDuplicatedListeners()
 
-  // We change the sort order to not be default, to ensure that the listener is not re-created
+  // A sort change rebuilds the list query, which must close its old listener
   await page.getByTestId('pane-context-menu-button').click()
   await page.getByRole('menuitem', {name: 'Sort by Name'}).click()
   await preferenceWrite
+  await expectNoDuplicatedListeners()
 
-  const bookRequest = page.waitForRequest(
-    (request) => request.url().includes('data/listen') && request.url().includes('book'),
-    {timeout: 30000},
-  )
-  await page.getByTestId('pane-item-Book').click()
-  await expect(page.locator('#book-book-0')).toBeVisible()
-  await expect(page.getByTestId('document-list-pane')).toBeVisible()
-  expect(authorListenersCount).toBe(0)
-  expect(bookListenersCount).toBe(1)
-  await bookRequest
+  await openTypeList('Book')
+  await expectNoDuplicatedListeners()
 
-  await page.getByTestId('pane-item-Author').click()
-  await expect(page.locator('#author-author-0')).toBeVisible()
-  await expect(page.getByTestId('document-list-pane')).toBeVisible()
-  expect(bookListenersCount).toBe(0)
-  expect(authorListenersCount).toBe(1)
-  await authorRequest
+  await openTypeList('Author')
+  await expectNoDuplicatedListeners()
 
-  await page.getByTestId('pane-item-Book').click()
-  await expect(page.locator('#book-book-0')).toBeVisible()
-  await expect(page.getByTestId('document-list-pane')).toBeVisible()
-  expect(authorListenersCount).toBe(0)
-  expect(bookListenersCount).toBe(1)
-  await bookRequest
+  await openTypeList('Book')
+  await expectNoDuplicatedListeners()
 })
