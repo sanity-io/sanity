@@ -25,5 +25,10 @@ export function isVisionPasteTarget(root: Node | null, event: ClipboardEvent): b
     return true
   }
 
+  // Vision's dialogs and popovers render inside the tool, and a paste in one is meant for it
+  if (path.some((node) => node instanceof Element && node.matches('dialog, [popover]'))) {
+    return false
+  }
+
   return root !== null && path.includes(root)
 }

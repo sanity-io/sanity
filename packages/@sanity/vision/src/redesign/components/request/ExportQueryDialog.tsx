@@ -26,7 +26,6 @@ import {highlightSnippet} from '../../util/highlightSnippet'
 import {CopyButton} from '../CopyButton'
 import * as overlays from '../overlays.module.css'
 import * as styles from '../redesign.module.css'
-import * as themeStyles from '../themeTokens.module.css'
 import {VisionDialog} from '../VisionDialog'
 
 const COPIED_FEEDBACK_MS = 1500
@@ -179,79 +178,75 @@ export function ExportQueryDialog({request, resolved, onClose}: ExportQueryDialo
 
   return (
     <VisionDialog
-      animate
       data-testid="vision-export-query-dialog"
       header={t('vision.export-query.title')}
       id="vision-export-query-dialog"
-      onClickOutside={onClose}
       onClose={onClose}
       width={2}
     >
-      <Box className={themeStyles.themeTokens} padding={4}>
-        <VStack gap={4}>
-          <Text muted size={1} as="div" trim={true}>
-            {t('vision.export-query.description')}
-          </Text>
-          <Tabs onValueChange={(id) => setActiveId(id as ExportSnippetId)} value={active.id}>
-            <VStack gap={4}>
-              <Box className={styles.exportTabs}>
-                <Tabs.List aria-label={t('vision.export-query.title')}>
-                  {snippets.map((snippet) => (
-                    <Tabs.Tab key={snippet.id} label={snippet.title} value={snippet.id} />
-                  ))}
-                </Tabs.List>
-              </Box>
-              <Tabs.Panel data-testid="vision-export-panel" value={active.id}>
-                <VStack className={overlays.snippet} gap={3} key={active.id}>
-                  {active.files.map((file, index) => (
-                    <SnippetFile
-                      file={file}
-                      index={index}
-                      key={file.path ?? index}
-                      onCopy={copyFile}
-                    />
-                  ))}
-                </VStack>
-              </Tabs.Panel>
-            </VStack>
-          </Tabs>
-          <Flex alignItems="center" gap={3} justifyContent="space-between">
-            <VStack gap={3}>
-              {active.usesToken && (
-                <Text data-testid="vision-export-token-note" muted size={1} as="div">
-                  {t('vision.export-query.token-env-note', {
-                    perspective: effectivePerspectiveLabel(input),
-                  })}
-                </Text>
-              )}
-              {active.method === 'POST' && (
-                <Text data-testid="vision-export-post-note" muted size={1} as="div">
-                  {t('vision.export-query.post-body-note', {
-                    size: encodedQuerySize(request.query, request.params),
-                    limit: QUERY_URL_SIZE_LIMIT,
-                  })}
-                </Text>
-              )}
-            </VStack>
-            <Box flexShrink={0}>
-              <Button
-                className={overlays.copyButton}
-                data-copied={copied ? 'true' : undefined}
-                data-testid="vision-export-query-copy"
-                iconStart={copied ? CheckmarkIcon : CopyIcon}
-                // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-                level="secondary"
-                onClick={() => void copyAll()}
-                text={
-                  active.files.length > 1
-                    ? t('vision.export-query.copy-all')
-                    : t('vision.export-query.copy')
-                }
-              />
+      <VStack gap={4}>
+        <Text muted size={1} as="div" trim={true}>
+          {t('vision.export-query.description')}
+        </Text>
+        <Tabs onValueChange={(id) => setActiveId(id as ExportSnippetId)} value={active.id}>
+          <VStack gap={4}>
+            <Box className={styles.exportTabs}>
+              <Tabs.List aria-label={t('vision.export-query.title')}>
+                {snippets.map((snippet) => (
+                  <Tabs.Tab key={snippet.id} label={snippet.title} value={snippet.id} />
+                ))}
+              </Tabs.List>
             </Box>
-          </Flex>
-        </VStack>
-      </Box>
+            <Tabs.Panel data-testid="vision-export-panel" value={active.id}>
+              <VStack className={overlays.snippet} gap={3} key={active.id}>
+                {active.files.map((file, index) => (
+                  <SnippetFile
+                    file={file}
+                    index={index}
+                    key={file.path ?? index}
+                    onCopy={copyFile}
+                  />
+                ))}
+              </VStack>
+            </Tabs.Panel>
+          </VStack>
+        </Tabs>
+        <Flex alignItems="center" gap={3} justifyContent="space-between">
+          <VStack gap={3}>
+            {active.usesToken && (
+              <Text data-testid="vision-export-token-note" muted size={1} as="div">
+                {t('vision.export-query.token-env-note', {
+                  perspective: effectivePerspectiveLabel(input),
+                })}
+              </Text>
+            )}
+            {active.method === 'POST' && (
+              <Text data-testid="vision-export-post-note" muted size={1} as="div">
+                {t('vision.export-query.post-body-note', {
+                  size: encodedQuerySize(request.query, request.params),
+                  limit: QUERY_URL_SIZE_LIMIT,
+                })}
+              </Text>
+            )}
+          </VStack>
+          <Box flexShrink={0}>
+            <Button
+              className={overlays.copyButton}
+              data-copied={copied ? 'true' : undefined}
+              data-testid="vision-export-query-copy"
+              iconStart={copied ? CheckmarkIcon : CopyIcon}
+              // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+              level="secondary"
+              onClick={() => void copyAll()}
+              text={
+                active.files.length > 1
+                  ? t('vision.export-query.copy-all')
+                  : t('vision.export-query.copy')
+              }
+            />
+          </Box>
+        </Flex>
+      </VStack>
     </VisionDialog>
   )
 }

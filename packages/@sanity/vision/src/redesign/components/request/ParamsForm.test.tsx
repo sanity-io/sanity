@@ -737,6 +737,42 @@ describe('ParamsForm', () => {
       'limits: {low: 3}',
     )
   })
+  it('closes the nested dialog on Escape, and the one under it on the next', async () => {
+    renderForm('*[rating > $range.limits.low]')
+    fireEvent.click(screen.getByTestId('vision-params-form-range-object'))
+    fireEvent.click(screen.getByTestId('vision-params-form-range.limits-object'))
+    const nested = screen.getByTestId('vision-params-form-range.limits-dialog')
+
+    fireEvent.keyDown(within(nested).getByRole('spinbutton'), {key: 'Escape'})
+    await waitFor(() =>
+      expect(screen.queryByTestId('vision-params-form-range.limits-dialog')).toBeNull(),
+    )
+    const outer = screen.getByTestId('vision-params-form-range-dialog')
+    expect(outer.contains(document.activeElement)).toBe(true)
+
+    fireEvent.keyDown(document.activeElement ?? outer, {key: 'Escape'})
+    await waitFor(() => expect(screen.queryByTestId('vision-params-form-range-dialog')).toBeNull())
+  })
+
+  it('closes the document type list in a dialog on Escape, and keeps the dialog open', async () => {
+    renderForm('*[_type == $filter.type]')
+    fireEvent.click(screen.getByTestId('vision-params-form-filter-object'))
+    const dialog = screen.getByTestId('vision-params-form-filter-dialog')
+    const typeInput = within(dialog).getByRole('combobox')
+    fireEvent.focus(typeInput)
+    fireEvent.click(within(dialog).getByLabelText('vision.combobox.show-options'))
+    expect(typeInput.getAttribute('aria-expanded')).toBe('true')
+    // The list opens in the dialog, as everything outside it is inert
+    const list = document.getElementById(typeInput.getAttribute('aria-controls') ?? '')
+    expect(list).not.toBeNull()
+    expect(dialog.contains(list)).toBe(true)
+
+    fireEvent.keyDown(typeInput, {key: 'Escape'})
+    await waitFor(() => expect(typeInput.getAttribute('aria-expanded')).toBe('false'))
+    await act(async () => {})
+    expect(screen.getByTestId('vision-params-form-filter-dialog')).toBe(dialog)
+  })
+
   it('forwards focus and blur from the object preview, and from the fields in its dialog', () => {
     const onFocus = vi.fn()
     const onBlur = vi.fn()
@@ -782,7 +818,7 @@ describe('ParamsForm', () => {
     expect(onFocus).toHaveBeenCalledTimes(1)
     expect(onBlur).toHaveBeenCalledTimes(1)
 
-    // The dialog is portalled, but its focus events still reach the field through React
+    // Focus events in the dialog reach the field through React
     fireEvent.click(preview)
     onFieldFocus.mockClear()
     fireEvent.focus(screen.getByLabelText('min'))

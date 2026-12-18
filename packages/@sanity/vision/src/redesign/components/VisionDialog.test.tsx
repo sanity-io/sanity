@@ -1,6 +1,6 @@
 import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {act, cleanup, fireEvent, render, screen, waitFor} from '@testing-library/react'
-import {Activity, useState} from 'react'
+import {Activity, StrictMode, useState} from 'react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
 import {VisionDialog} from './VisionDialog'
@@ -38,7 +38,9 @@ function Harness({mode = 'visible'}: {mode?: 'visible' | 'hidden'}) {
             id="dialog"
             onClose={() => setOpen(false)}
           >
-            Content
+            <button data-testid="action" onClick={() => setOpen(false)} type="button">
+              Action
+            </button>
           </VisionDialog>
         )}
       </Activity>
@@ -62,34 +64,84 @@ describe('VisionDialog', () => {
     const dialog = screen.getByTestId('dialog')
     expect(dialog.contains(document.activeElement)).toBe(true)
 
-    fireEvent.keyDown(dialog, {key: 'Escape'})
-    expect(screen.queryByTestId('dialog')).toBeNull()
-    await waitFor(() => expect(document.activeElement).toBe(opener))
+    fireEvent.keyDown(document.activeElement ?? dialog, {key: 'Escape'})
+    await waitFor(() => expect(screen.queryByTestId('dialog')).toBeNull())
+    expect(document.activeElement).toBe(opener)
+  })
+
+  it('stays open when StrictMode closes and reopens it as it mounts', async () => {
+    render(
+      <StrictMode>
+        <Harness />
+      </StrictMode>,
+    )
+    fireEvent.click(screen.getByTestId('opener'))
+    // The `close` event of the first close arrives in a later task
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 50))
+    })
+    const dialog = screen.getByTestId('dialog') as HTMLDialogElement
+    expect(dialog.open).toBe(true)
   })
 
   it('returns focus when the close button closes it', async () => {
     const {opener} = openDialog()
-    fireEvent.click(screen.getByLabelText('Close dialog'))
+    fireEvent.click(screen.getByLabelText('Close'))
+    await waitFor(() => expect(screen.queryByTestId('dialog')).toBeNull())
+    expect(document.activeElement).toBe(opener)
+  })
+
+  it('returns focus when its action unmounts it while open', async () => {
+    const {opener} = openDialog()
+    fireEvent.click(screen.getByTestId('action'))
     expect(screen.queryByTestId('dialog')).toBeNull()
     await waitFor(() => expect(document.activeElement).toBe(opener))
   })
 
-  it('leaves focus where it is when it was moved to another control before closing', async () => {
-    openDialog()
-    const elsewhere = screen.getByTestId('elsewhere')
-    elsewhere.focus()
-    fireEvent.keyDown(screen.getByTestId('dialog'), {key: 'Escape'})
-    expect(screen.queryByTestId('dialog')).toBeNull()
-    await act(async () => {})
-    expect(document.activeElement).toBe(elsewhere)
+  it('closes on a click on the backdrop', async () => {
+    const {opener} = openDialog()
+    const dialog = screen.getByTestId('dialog')
+    fireEvent.mouseDown(dialog, {clientX: -10, clientY: -10})
+    fireEvent.click(dialog, {clientX: -10, clientY: -10})
+    await waitFor(() => expect(screen.queryByTestId('dialog')).toBeNull())
+    expect(document.activeElement).toBe(opener)
   })
 
-  it('does not move focus out of an open dialog when the tree is hidden', async () => {
-    const {opener, view} = openDialog()
-    expect(screen.getByTestId('dialog').contains(document.activeElement)).toBe(true)
+  it('stays open for a drag that starts in its content and ends on the backdrop', () => {
+    openDialog()
+    const dialog = screen.getByTestId('dialog')
+    fireEvent.mouseDown(screen.getByTestId('action'))
+    fireEvent.click(dialog, {clientX: -10, clientY: -10})
+    expect(screen.getByTestId('dialog')).toBe(dialog)
+  })
+
+  it('keeps Escape from the handlers around it', async () => {
+    const onKeyDown = vi.fn()
+    render(
+      // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
+      <ThemeProvider theme={studioTheme}>
+        <div onKeyDown={onKeyDown}>
+          <VisionDialog data-testid="dialog" header="Dialog" onClose={() => {}}>
+            Content
+          </VisionDialog>
+        </div>
+      </ThemeProvider>,
+    )
+    fireEvent.keyDown(screen.getByLabelText('Close'), {key: 'Escape'})
+    fireEvent.keyDown(screen.getByLabelText('Close'), {key: 'Enter'})
+    expect(onKeyDown).toHaveBeenCalledTimes(1)
+    expect(onKeyDown).toHaveBeenCalledWith(expect.objectContaining({key: 'Enter'}))
+  })
+
+  it('closes when the tree is hidden, so it does not leave the page inert', async () => {
+    const {view} = openDialog()
+    const dialog = screen.getByTestId('dialog')
+    expect(dialog.hasAttribute('open')).toBe(true)
 
     view.rerender(<Harness mode="hidden" />)
-    await act(async () => {})
-    expect(document.activeElement).not.toBe(opener)
+    expect(dialog.hasAttribute('open')).toBe(false)
+    await waitFor(() => expect(screen.queryByTestId('dialog')).toBeNull())
+    view.rerender(<Harness mode="visible" />)
+    expect(screen.queryByTestId('dialog')).toBeNull()
   })
 })
