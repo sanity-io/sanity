@@ -1,20 +1,21 @@
 // oxlint-disable-next-line no-restricted-imports -- Bundle Button requires more fine-grained styling than studio button
 import {Button} from '@sanity/ui'
-import {useCallback} from 'react'
+import {clsx} from 'clsx'
+import {type ComponentProps, useCallback} from 'react'
 import {useRouterState} from 'sanity/router'
-import {styled} from 'styled-components'
 
 import {Tooltip} from '../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../i18n/hooks/useTranslation'
 import {ReleaseAvatarIcon} from '../releases/components/ReleaseAvatar'
 import {SCHEDULES_TOOL_NAME} from '../schedules/constants'
 import {ToolLink} from '../studio/components/navbar/tools/ToolLink'
-import {oversizedButtonStyle} from './styles'
+import {oversizedButtonStyle} from './styles.css'
 import {usePerspective} from './usePerspective'
 
-const OversizedButton = styled(ToolLink)`
-  ${oversizedButtonStyle}
-`
+function OversizedButton(props: ComponentProps<typeof ToolLink>) {
+  const {className, ...rest} = props
+  return <ToolLink {...rest} className={clsx(oversizedButtonStyle, className)} />
+}
 
 /**
  * The releases-tool control in the classic navbar pill.

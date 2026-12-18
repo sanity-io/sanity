@@ -4,7 +4,6 @@ import {SearchIcon} from '@sanity/icons/Search'
 import {Button, TextInput} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ChangeEvent, lazy, Suspense, useCallback, useState} from 'react'
-import {styled} from 'styled-components'
 import {Box, Flex} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
@@ -16,7 +15,7 @@ import {ReleaseDetailLinkClicked} from '../../../releases/__telemetry__/releases
 import {ReleaseAvatarIcon} from '../../../releases/components/ReleaseAvatar'
 import {useReleasesUpsell} from '../../../releases/contexts/upsell/useReleasesUpsell'
 import {isReleaseDocument} from '../../../releases/store/types'
-import {oversizedButtonStyle} from '../../styles'
+import {oversizedButtonStyle} from '../../styles.css'
 import {type ReleasesNavMenuItemPropsGetter} from '../../types'
 import {useGetDefaultPerspective} from '../../useGetDefaultPerspective'
 import {useSetPerspective} from '../../useSetPerspective'
@@ -32,10 +31,6 @@ import {
 } from './ReleasesMenu.css'
 import {useReleasesLabel} from './useReleasesLabel'
 import {useScrollIndicatorVisibility} from './useScrollIndicatorVisibility'
-
-const OversizedButton = styled(Button)`
-  ${oversizedButtonStyle}
-`
 
 // Opened from the menu, so the dialog (form, date handling) is fetched on first use rather
 // than with the navbar. Opening the menu starts the fetch, so the chunk is normally there by
@@ -176,8 +171,9 @@ export function ReleasesMenu({
           variantsEnabled ? (
             <ReleasesMenuChip fullWidth={fullWidth} />
           ) : (
-            <OversizedButton
+            <Button
               aria-label={t('release.navbar.open-releases')}
+              className={oversizedButtonStyle}
               data-testid="global-perspective-menu-button"
               iconRight={ChevronDownIcon}
               mode="bleed"
