@@ -8,8 +8,10 @@ import {createTestProvider} from '../../../../../../../test/testUtils/TestProvid
 import {useDocumentOperation} from '../../../../../../core/hooks/useDocumentOperation'
 import {type TargetDocumentState} from '../../../../../../core/hooks/useTargetDocumentState'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
+import {type View} from '../../../../../structureBuilder/types'
 import {useDocumentPane} from '../../../useDocumentPane'
-import {ObsoleteDraftBanner} from '../ObsoleteDraftBanner'
+import {DocumentBannerView} from '../DocumentBanner'
+import {useObsoleteDraftBanner} from '../ObsoleteDraftBanner'
 
 vi.mock('../../../../../../core/hooks/useDocumentOperation', async (importOriginal) => ({
   ...(await importOriginal()),
@@ -31,6 +33,9 @@ const schemaType = {
   title: 'Author',
   jsonType: 'object',
 } as ObjectSchemaType
+
+/** A live-edit type, whose draft is left over while the draft model is on. */
+const liveEditSchemaType = {...schemaType, liveEdit: true} as ObjectSchemaType
 
 /** The diff view the `sanity/diff-view` plugin's document layout provides around a document */
 const DIFF_VIEW = {navigateDiffView: vi.fn(), compareVersions: undefined}
@@ -72,34 +77,46 @@ async function hoverButton(name: string) {
   await userEvent.hover(button.parentElement!)
 }
 
+function mockPane(paneSchemaType: ObjectSchemaType, views: View[] = [], activeViewId?: string) {
+  mockUseDocumentPane.mockReturnValue({
+    targetDocumentState: readyTarget,
+    displayed,
+    documentId: DOCUMENT_ID,
+    schemaType: paneSchemaType,
+    views,
+    activeViewId: activeViewId ?? null,
+  } as ReturnType<typeof useDocumentPane>)
+}
+
+function ObsoleteDraftBanner() {
+  return <DocumentBannerView banner={useObsoleteDraftBanner()} />
+}
+
 let wrapper: React.ComponentType<{children: React.ReactNode}>
+/** A workspace with the draft model off, where any draft is left over. */
+let draftsOffWrapper: React.ComponentType<{children: React.ReactNode}>
 
 beforeAll(async () => {
   wrapper = await createTestProvider({
     resources: [structureUsEnglishLocaleBundle],
+  })
+  draftsOffWrapper = await createTestProvider({
+    resources: [structureUsEnglishLocaleBundle],
+    config: {document: {drafts: {enabled: false}}},
   })
 })
 
 describe('ObsoleteDraftBanner', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    mockUseDocumentPane.mockReturnValue({
-      targetDocumentState: readyTarget,
-    } as ReturnType<typeof useDocumentPane>)
+    mockPane(liveEditSchemaType)
   })
 
   it('shows the publish action disabled reason on the publish button', async () => {
     mockOperations({publishDisabled: 'TARGET_NOT_FOUND'})
 
-    render(
-      <ObsoleteDraftBanner
-        displayed={displayed}
-        documentId={DOCUMENT_ID}
-        schemaType={schemaType}
-        i18nKey="banners.obsolete-draft.draft-model-inactive.text"
-      />,
-      {wrapper},
-    )
+    mockPane(schemaType)
+    render(<ObsoleteDraftBanner />, {wrapper: draftsOffWrapper})
 
     expect(await screen.findByRole('button', {name: 'Publish draft'})).toBeDisabled()
 
@@ -112,15 +129,8 @@ describe('ObsoleteDraftBanner', () => {
   it('shows the discard action disabled reason on the discard button', async () => {
     mockOperations({discardDisabled: 'NOT_PUBLISHED'})
 
-    render(
-      <ObsoleteDraftBanner
-        displayed={displayed}
-        documentId={DOCUMENT_ID}
-        schemaType={schemaType}
-        i18nKey="banners.obsolete-draft.draft-model-inactive.text"
-      />,
-      {wrapper},
-    )
+    mockPane(schemaType)
+    render(<ObsoleteDraftBanner />, {wrapper: draftsOffWrapper})
 
     expect(await screen.findByRole('button', {name: 'Discard draft'})).toBeDisabled()
 
@@ -131,16 +141,7 @@ describe('ObsoleteDraftBanner', () => {
   it('prefers the action disabled reason over the live-edit continue-editing tooltip', async () => {
     mockOperations({publishDisabled: 'TARGET_NOT_FOUND'})
 
-    render(
-      <ObsoleteDraftBanner
-        displayed={displayed}
-        documentId={DOCUMENT_ID}
-        schemaType={schemaType}
-        i18nKey="banners.live-edit-draft-banner.text"
-        isEditBlocking
-      />,
-      {wrapper},
-    )
+    render(<ObsoleteDraftBanner />, {wrapper})
 
     await hoverButton('Publish draft')
     expect(
@@ -152,16 +153,7 @@ describe('ObsoleteDraftBanner', () => {
   it('publishes the draft of a live-edit document type', async () => {
     mockOperations({publishDisabled: 'LIVE_EDIT_ENABLED'})
 
-    render(
-      <ObsoleteDraftBanner
-        displayed={displayed}
-        documentId={DOCUMENT_ID}
-        schemaType={schemaType}
-        i18nKey="banners.live-edit-draft-banner.text"
-        isEditBlocking
-      />,
-      {wrapper},
-    )
+    render(<ObsoleteDraftBanner />, {wrapper})
 
     const button = await screen.findByRole('button', {name: 'Publish draft'})
     expect(button).toBeEnabled()
@@ -180,16 +172,7 @@ describe('ObsoleteDraftBanner', () => {
   it('keeps the live-edit continue-editing tooltip when the action is enabled', async () => {
     mockOperations()
 
-    render(
-      <ObsoleteDraftBanner
-        displayed={displayed}
-        documentId={DOCUMENT_ID}
-        schemaType={schemaType}
-        i18nKey="banners.live-edit-draft-banner.text"
-        isEditBlocking
-      />,
-      {wrapper},
-    )
+    render(<ObsoleteDraftBanner />, {wrapper})
 
     expect(await screen.findByRole('button', {name: 'Publish draft'})).toBeEnabled()
 
@@ -211,12 +194,7 @@ describe('ObsoleteDraftBanner', () => {
 
       render(
         <DiffViewContext value={DIFF_VIEW}>
-          <ObsoleteDraftBanner
-            displayed={displayed}
-            documentId={DOCUMENT_ID}
-            schemaType={schemaType}
-            i18nKey="banners.live-edit-draft-banner.text"
-          />
+          <ObsoleteDraftBanner />
         </DiffViewContext>,
         {wrapper: variantsWrapper},
       )
@@ -235,12 +213,7 @@ describe('ObsoleteDraftBanner', () => {
 
     render(
       <DiffViewContext value={{navigateDiffView, compareVersions: undefined}}>
-        <ObsoleteDraftBanner
-          displayed={displayed}
-          documentId={DOCUMENT_ID}
-          schemaType={schemaType}
-          i18nKey="banners.live-edit-draft-banner.text"
-        />
+        <ObsoleteDraftBanner />
       </DiffViewContext>,
       {wrapper},
     )
@@ -262,17 +235,34 @@ describe('ObsoleteDraftBanner', () => {
 
     render(
       <DiffViewContext value={diffView}>
-        <ObsoleteDraftBanner
-          displayed={displayed}
-          documentId={DOCUMENT_ID}
-          schemaType={schemaType}
-          i18nKey="banners.live-edit-draft-banner.text"
-        />
+        <ObsoleteDraftBanner />
       </DiffViewContext>,
       {wrapper},
     )
 
     const banner = await screen.findByTestId('live-edit-type-banner')
     expect(within(banner).queryByRole('button', {name: 'Compare draft'})).not.toBeInTheDocument()
+  })
+
+  it('shows nothing outside the form view', async () => {
+    mockOperations()
+    mockPane(
+      liveEditSchemaType,
+      [{type: 'component', id: 'preview', title: 'Preview', component: () => null, options: {}}],
+      'preview',
+    )
+
+    render(<ObsoleteDraftBanner />, {wrapper})
+
+    expect(screen.queryByTestId('live-edit-type-banner')).not.toBeInTheDocument()
+  })
+
+  it('shows nothing when no draft is left over', async () => {
+    mockOperations()
+    mockPane(schemaType)
+
+    render(<ObsoleteDraftBanner />, {wrapper})
+
+    expect(screen.queryByTestId('live-edit-type-banner')).not.toBeInTheDocument()
   })
 })

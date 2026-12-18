@@ -1,17 +1,28 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {render, screen} from '@testing-library/react'
+import {type PerspectiveContextValue, usePerspective} from 'sanity'
 import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
+import {type TargetDocumentState} from '../../../../../../core/hooks/useTargetDocumentState'
 import {useVersionOperations} from '../../../../../../core/releases/hooks/useVersionOperations'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
-import {DocumentNotInReleaseBanner} from '../DocumentNotInReleaseBanner'
+import {useDocumentPane} from '../../../useDocumentPane'
+import {DocumentBannerView} from '../DocumentBanner'
+import {useDocumentNotInReleaseBanner} from '../DocumentNotInReleaseBanner'
 
 vi.mock('../../../../../../core/releases/hooks/useVersionOperations', () => ({
   useVersionOperations: vi.fn(),
 }))
+vi.mock('../../../useDocumentPane', () => ({useDocumentPane: vi.fn()}))
+vi.mock('sanity', async () => {
+  const sanity = await vi.importActual('sanity')
+  return {...sanity, usePerspective: vi.fn()}
+})
 
 const mockUseVersionOperations = useVersionOperations as Mock<typeof useVersionOperations>
+const mockUseDocumentPane = useDocumentPane as Mock<typeof useDocumentPane>
+const mockUsePerspective = usePerspective as Mock<typeof usePerspective>
 
 const DOCUMENT_ID = 'article-1'
 
@@ -32,27 +43,46 @@ function release(
   } as ReleaseDocument
 }
 
+const PUBLISHED = {
+  _id: DOCUMENT_ID,
+  _type: 'article',
+  _rev: 'rev-1',
+  _createdAt: '2025-01-02T12:00:00Z',
+  _updatedAt: '2025-01-03T12:00:00Z',
+}
+
+function DocumentNotInReleaseBanner() {
+  return <DocumentBannerView banner={useDocumentNotInReleaseBanner()} />
+}
+
 async function renderBanner({
   currentRelease,
-  isScheduledRelease,
   variantsEnabled = true,
+  targetDocument,
 }: {
   currentRelease: ReleaseDocument | string
-  isScheduledRelease?: boolean
   variantsEnabled?: boolean
+  /** The document's version in the release, when it has one. */
+  targetDocument?: {_id: string}
 }) {
+  mockUsePerspective.mockReturnValue({
+    selectedPerspective: currentRelease,
+    selectedPerspectiveName:
+      typeof currentRelease === 'string' ? currentRelease : currentRelease.name,
+  } as PerspectiveContextValue)
+  mockUseDocumentPane.mockReturnValue({
+    displayed: PUBLISHED,
+    value: PUBLISHED,
+    ready: true,
+    editState: {ready: true, draft: null, published: PUBLISHED, version: null},
+    targetDocumentState: {status: 'ready', targetDocument} as TargetDocumentState,
+  } as ReturnType<typeof useDocumentPane>)
+
   const wrapper = await createTestProvider({
     resources: [structureUsEnglishLocaleBundle],
     config: variantsEnabled ? {beta: {variants: {enabled: true}}} : undefined,
   })
-  return render(
-    <DocumentNotInReleaseBanner
-      documentId={DOCUMENT_ID}
-      currentRelease={currentRelease as ReleaseDocument}
-      isScheduledRelease={isScheduledRelease}
-    />,
-    {wrapper},
-  )
+  return render(<DocumentNotInReleaseBanner />, {wrapper})
 }
 
 /** The banner's sentence, with the chip's text inline */
@@ -93,10 +123,7 @@ describe('DocumentNotInReleaseBanner', () => {
   )
 
   it('drops "yet" and the action for a scheduled release, which is locked', async () => {
-    await renderBanner({
-      currentRelease: release('scheduled', {state: 'scheduled'}),
-      isScheduledRelease: true,
-    })
+    await renderBanner({currentRelease: release('scheduled', {state: 'scheduled'})})
 
     expect(await sentence()).toBe("This document isn't in the release Spring launch.")
     expect(screen.queryByRole('button', {name: 'Add to release'})).not.toBeInTheDocument()
@@ -114,5 +141,20 @@ describe('DocumentNotInReleaseBanner', () => {
 
     expect(await sentence()).toMatch(/^This document isn't in the bundle agent-abc123/)
     expect(screen.getByRole('button', {name: 'Add to bundle'})).toBeInTheDocument()
+  })
+
+  it('shows nothing once the document has a version in the release', async () => {
+    await renderBanner({
+      currentRelease: release('asap'),
+      targetDocument: {_id: `versions.rSpring.${DOCUMENT_ID}`},
+    })
+
+    expect(screen.queryByRole('button', {name: 'Add to release'})).not.toBeInTheDocument()
+  })
+
+  it('shows nothing in the drafts perspective', async () => {
+    await renderBanner({currentRelease: 'drafts'})
+
+    expect(screen.queryByRole('button', {name: 'Add to release'})).not.toBeInTheDocument()
   })
 })
