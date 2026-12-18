@@ -93,6 +93,8 @@
     "list:deps-updates": "npm-check-updates --workspaces --root -m",
     "normalize-pkgfields": "tsx scripts/normalizePackageFields.ts",
     "normalize:versions": "tsx scripts/normalizeDependencyVersions.ts",
+    "perf-kit:test-studio": "pnpm --filter sanity-test-studio perf-kit",
+    "perf-kit:test-studio:build": "pnpm build && pnpm --filter sanity-test-studio perf-kit:build",
     "perf:codegen": "cd perf/tests && pnpm perf:codegen",
     "perf:studio": "cd perf/studio && pnpm preview",
     "perf:studio:build": "pnpm build --filter=perf-studio",
