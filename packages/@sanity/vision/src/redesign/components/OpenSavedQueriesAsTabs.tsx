@@ -1,6 +1,6 @@
-import {useToast} from '@sanity/ui/toast'
 import {useEffect, useEffectEvent} from 'react'
 import {useTranslation} from 'sanity/i18n'
+import {useToast} from 'ui5'
 
 import {type QueryConfig} from '../../hooks/useSavedQueries'
 import {visionLocaleNamespace} from '../../i18n'
@@ -52,7 +52,7 @@ export function OpenSavedQueriesAsTabs() {
     actorRef.send({type: 'savedQueries.open', queries: opening})
     const count = opening.filter(({tab}) => tab).length
     if (count > 0) {
-      toast.push({closable: true, status: 'info', title: t('vision.saved.opened-as-tabs', {count})})
+      toast.push({title: t('vision.saved.opened-as-tabs', {count})})
     }
   })
 

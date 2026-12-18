@@ -1,6 +1,6 @@
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useMemo, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
+import {useToast} from 'ui5'
 
 import {useVisionTelemetry} from '../../__telemetry__/useVisionTelemetry'
 import {type QueryConfig, type SharedQueryFields} from '../../hooks/useSavedQueries'
@@ -107,8 +107,7 @@ export function useShareTab(
   const reportShareError = useCallback(
     (err: unknown) => {
       toast.push({
-        closable: true,
-        status: 'error',
+        tone: 'critical',
         title: t('vision.tabs.share-failed'),
         description: errorMessage(err),
       })
@@ -125,8 +124,7 @@ export function useShareTab(
         await updateSharedQuery({...shared, url, title, savedAt: new Date().toISOString()}, fields)
         telemetry.sharedTab('update')
         toast.push({
-          closable: true,
-          status: 'success',
+          tone: 'positive',
           title: t('vision.tabs.share-update-success'),
         })
       } catch (err) {
@@ -152,8 +150,6 @@ export function useShareTab(
     if (duplicate) {
       actorRef.send({type: 'tab.setSharedId', id: tab.id, sharedId: duplicate._key})
       toast.push({
-        closable: true,
-        status: 'info',
         title: t('vision.tabs.already-shared'),
         description: duplicate.title,
       })
@@ -186,7 +182,7 @@ export function useShareTab(
       })
       actorRef.send({type: 'tab.setSharedId', id: tab.id, sharedId})
       telemetry.sharedTab('share')
-      toast.push({closable: true, status: 'success', title: t('vision.tabs.share-success')})
+      toast.push({tone: 'positive', title: t('vision.tabs.share-success')})
     } catch (err) {
       reportShareError(err)
     }
@@ -200,8 +196,7 @@ export function useShareTab(
       await unshareQuery(sharedQuery._key)
     } catch (err) {
       toast.push({
-        closable: true,
-        status: 'error',
+        tone: 'critical',
         title: t('vision.tabs.unshare-failed'),
         description: errorMessage(err),
       })
@@ -209,7 +204,7 @@ export function useShareTab(
     }
     actorRef.send({type: 'sharedQuery.unshared', sharedId: sharedQuery._key})
     telemetry.sharedTab('unshare')
-    toast.push({closable: true, status: 'success', title: t('vision.tabs.unshare-success')})
+    toast.push({tone: 'positive', title: t('vision.tabs.unshare-success')})
   }, [actorRef, sharedQuery, t, telemetry, toast, unshareQuery])
 
   return {

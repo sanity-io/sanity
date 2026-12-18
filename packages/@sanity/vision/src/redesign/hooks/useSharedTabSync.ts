@@ -1,10 +1,10 @@
-import {useToast} from '@sanity/ui/toast'
 import throttle from 'lodash-es/throttle.js'
 import {type RefObject, useEffect, useEffectEvent} from 'react'
 import {filter, take, timeout} from 'rxjs'
 import {useDocumentStore} from 'sanity'
 import {getIdPair} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {useTranslation} from 'sanity/i18n'
+import {useToast} from 'ui5'
 
 import {type VisionCodeMirrorHandle} from '../../codemirror/VisionCodeMirror'
 import {visionLocaleNamespace} from '../../i18n'
@@ -68,8 +68,7 @@ export function useSharedTabSync({
   const reportCommitError = useEffectEvent(() => {
     toast.push({
       id: `vision-shared-tab-sync-${tabId}`,
-      closable: true,
-      status: 'error',
+      tone: 'critical',
       title: t('vision.tabs.sync-failed'),
     })
   })
