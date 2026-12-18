@@ -27,6 +27,7 @@ import {EventsTimelineMenu} from '../../timeline/events/EventsTimelineMenu'
 import {useDocumentPane} from '../../useDocumentPane'
 import {spinnerContainer} from './EventsInspector.css'
 import {getPublishedComparisonBase, getPublishedSiblingScopeId} from './getPublishedComparisonBase'
+import {getVersionBaseOption} from './getVersionBaseOption'
 import {scroller} from './Scroller.css'
 
 const DIFF_INITIAL_VALUE = {
@@ -130,7 +131,7 @@ export function EventsInspector({showChanges}: {showChanges: boolean}): ReactEle
   const {documentId, schemaType, timelineError, value, formState} = useDocumentPane()
   const [scrollRef, setScrollRef] = useState<HTMLDivElement | null>(null)
 
-  const {events, revision, sinceRevision, getChangesList} = useEvents()
+  const {events, revision, sinceRevision, getChangesList, versionBaseId} = useEvents()
 
   const isComparingCurrent = !revision?.revisionId
   const changesList$ = useMemo(() => getChangesList(), [getChangesList])
@@ -171,6 +172,12 @@ export function EventsInspector({showChanges}: {showChanges: boolean}): ReactEle
       revisionEvent || fallbackToEvent,
     ]
   }, [events, revision?.revisionId, sinceRevision?.revisionId])
+
+  const versionBase = getVersionBaseOption({
+    versionBaseId,
+    selected: Boolean(sinceRevision?.documentId),
+    t,
+  })
 
   const sinceEvents = useMemo(() => {
     // The sinceEvents need to account the toEvent showing only events that are older than the toEvent
@@ -216,6 +223,7 @@ export function EventsInspector({showChanges}: {showChanges: boolean}): ReactEle
             event={sinceEvent || null}
             events={sinceEvents}
             mode="since"
+            versionBase={versionBase}
             placement="bottom-start"
           />
           <Text size={1} muted as="div" trim={true}>

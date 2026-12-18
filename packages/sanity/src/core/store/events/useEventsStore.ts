@@ -1,7 +1,7 @@
 import {type ObjectSchemaType} from '@sanity/types'
 import {useCallback, useEffect, useMemo} from 'react'
 import {useObservable, useSyncObservable} from 'react-rx'
-import {of} from 'rxjs'
+import {map, of} from 'rxjs'
 
 import {useClient} from '../../hooks/useClient'
 import {useSchema} from '../../hooks/useSchema'
@@ -9,12 +9,15 @@ import {RELEASES_STUDIO_CLIENT_OPTIONS} from '../../releases/util/releasesClient
 import {getDocumentVariantType} from '../../util/getDocumentVariantType'
 import {createEventsStore} from './createEventsStore'
 import {getDocumentAtRevision as getDocumentAtRevisionFunction} from './getDocumentAtRevision'
+import {getVersionBaseRevision, readVersionBase} from './getVersionBaseRevision'
 import {
   findRangeForRevision as findRangeForRevisionPure,
   findRangeForSince as findRangeForSincePure,
   getLastNonDeletedRevId,
+  getVersionCreationEventId,
   resolveRevisionId,
   resolveSinceId,
+  VERSION_BASE_SINCE,
 } from './resolveRevisions'
 import {type EventsStore, INITIAL_EVENTS_VALUE} from './types'
 
@@ -112,14 +115,33 @@ export function useEventsStore({
   const revision = useSyncObservable(revision$, null)
 
   const sinceId = useMemo(
-    () => resolveSinceId({events, revisionId, since}),
-    [events, revisionId, since],
+    () => resolveSinceId({events, revisionId, since, documentId}),
+    [events, revisionId, since, documentId],
   )
 
-  const since$ = useMemo(
-    () => (sinceId ? getDocumentAtRevision(sinceId) : of(null)),
-    [getDocumentAtRevision, sinceId],
+  const versionCreationEventId = useMemo(
+    () => getVersionCreationEventId({documentId, events}),
+    [documentId, events],
   )
+  const versionCreationRevision$ = useMemo(
+    () => (versionCreationEventId ? getDocumentAtRevision(versionCreationEventId) : of(null)),
+    [getDocumentAtRevision, versionCreationEventId],
+  )
+  const versionBaseId$ = useMemo(
+    () =>
+      versionCreationRevision$.pipe(
+        map((creationRevision) => readVersionBase(creationRevision?.document)?.id ?? null),
+      ),
+    [versionCreationRevision$],
+  )
+  const versionBaseId = useSyncObservable(versionBaseId$, null)
+
+  const since$ = useMemo(() => {
+    if (sinceId === VERSION_BASE_SINCE) {
+      return getVersionBaseRevision({client, creationRevision$: versionCreationRevision$})
+    }
+    return sinceId ? getDocumentAtRevision(sinceId) : of(null)
+  }, [client, getDocumentAtRevision, sinceId, versionCreationRevision$])
 
   const getChangesList = useCallback(
     () => eventsStore.getDocumentChanges(revision$, since$),
@@ -157,5 +179,6 @@ export function useEventsStore({
     getChangesList,
     getDocumentAtRevision,
     lastNonDeletedRevId,
+    versionBaseId,
   }
 }
