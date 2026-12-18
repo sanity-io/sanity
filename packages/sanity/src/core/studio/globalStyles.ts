@@ -28,10 +28,12 @@ const scope = `:where(html[${GLOBAL_STYLES_ATTRIBUTE}])`
 const everyElement = (pseudo: string) => `${scope}${pseudo}, ${scope} *${pseudo}`
 
 /**
- * Embedded studios and `#sanity` elements that `GlobalStyle` does not mark. Their base styles only
- * reach the studio's own descendants, like the element-scoped stylesheet they replace.
+ * Marks the element `StudioStyleScope` renders, which sets the theme variables the scope rules read.
+ * Loading and error screens outside it keep the browser's own styles.
  */
-const studioScope = ':where(#sanity, [data-sanity-studio])'
+export const STYLE_SCOPE_ATTRIBUTE = 'data-sanity-style-scope'
+
+const studioScope = `:where([${STYLE_SCOPE_ATTRIBUTE}])`
 
 const insideStudio = (pseudo: string) => `${studioScope} *${pseudo}`
 
@@ -89,8 +91,8 @@ export const studioGlobalCss = {
 }
 
 /**
- * The base styles of an embedded studio or `#sanity` element. `StudioStyleScope` sets the theme
- * variables on the element that wraps the studio, so these rules read them by inheritance.
+ * The base styles inside a `StudioStyleScope`. It sets the theme variables on the element these
+ * rules match, so they read them by inheritance.
  */
 export const studioScopeGlobalCss = {
   ...baseRules(insideStudio),
