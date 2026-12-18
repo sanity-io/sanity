@@ -33,9 +33,9 @@ describe('StudioStyleScope', () => {
     expect(weightOf('layout')).toBe(MEDIUM)
   })
 
-  it("applies the studio's base styles to its tree and to what it portals into document.body", async () => {
+  it("portals overlays into the studio's own root, with the studio's base styles", async () => {
     expect(MEDIUM).not.toBe(USER_AGENT_BOLD)
-    await renderWithTheme(
+    const {container} = await renderWithTheme(
       <StudioStyleScope>
         <strong data-testid="inside">Studio</strong>
         <Popover open portal content={<strong data-testid="portaled">Popover</strong>}>
@@ -45,11 +45,7 @@ describe('StudioStyleScope', () => {
     )
 
     await expect.element(page.getByTestId('portaled')).toBeVisible()
-    const inlineScope = page.getByTestId('inside').element().parentElement
-    const portaledOutsideInlineScope = !inlineScope?.contains(
-      page.getByTestId('portaled').element(),
-    )
-    expect(portaledOutsideInlineScope).toBe(true)
+    expect(container.contains(page.getByTestId('portaled').element())).toBe(true)
     expect(weightOf('inside')).toBe(MEDIUM)
     expect(weightOf('portaled')).toBe(MEDIUM)
   })

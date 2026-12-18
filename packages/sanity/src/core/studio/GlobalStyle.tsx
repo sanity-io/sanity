@@ -1,7 +1,6 @@
 import {PortalProvider} from '@sanity/ui'
 import {getTheme_v2, rgba} from '@sanity/ui/theme'
-import {type ComponentType, type ReactNode, useState, useSyncExternalStore} from 'react'
-import {createPortal} from 'react-dom'
+import {type ComponentType, type ReactNode, useState} from 'react'
 import {createGlobalStyle, css, styled} from 'styled-components'
 
 import {useWorkspace} from './workspace'
@@ -103,24 +102,17 @@ const Scope = styled.div(({theme}) => {
   `
 })
 
-const emptySubscribe = () => () => {}
-
 /**
- * Applies the studio's base styles to its own tree, and to what it portals into `document.body`.
+ * Applies the studio's base styles to its own tree, and portals overlays into an element inside it.
  * @internal
  */
 export function StudioStyleScope({children}: {children: ReactNode}): React.JSX.Element {
-  const body = useSyncExternalStore(
-    emptySubscribe,
-    () => document.body,
-    () => null,
-  )
   const [portalElement, setPortalElement] = useState<HTMLDivElement | null>(null)
 
   return (
     <Scope>
-      {body && createPortal(<Scope ref={setPortalElement} />, body)}
       <PortalProvider element={portalElement}>{children}</PortalProvider>
+      <div data-portal="" ref={setPortalElement} />
     </Scope>
   )
 }
