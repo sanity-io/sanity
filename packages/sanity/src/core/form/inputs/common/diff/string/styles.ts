@@ -1,10 +1,8 @@
 import {css, type RuleSet} from 'styled-components'
 
-import {Segment} from './segments'
-
 export function stringDiffContainerStyles(): RuleSet {
   return css`
-    del${Segment} {
+    & del[data-string-diff-segment] {
       opacity: 0.5;
       text-decoration: line-through;
 
@@ -14,7 +12,7 @@ export function stringDiffContainerStyles(): RuleSet {
       }
     }
 
-    ins${Segment} {
+    & ins[data-string-diff-segment] {
       text-decoration: none;
     }
   `
