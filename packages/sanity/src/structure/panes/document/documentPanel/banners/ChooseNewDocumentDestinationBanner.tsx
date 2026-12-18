@@ -5,7 +5,10 @@ import {usePerspective, useWorkspace} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
 import {Text} from 'ui5'
 
-import {isPerspectiveWriteable} from '../../../../../core/perspective/isPerspectiveWriteable'
+import {
+  isPerspectiveWriteable,
+  type PerspectiveNotWriteableReason,
+} from '../../../../../core/perspective/isPerspectiveWriteable'
 import {ReleasesNav} from '../../../../../core/perspective/navbar/releases/ReleasesNav'
 import {type ReleasesNavMenuItemPropsGetter} from '../../../../../core/perspective/types'
 import {ReleaseTitle} from '../../../../../core/releases/components/ReleaseTitle'
@@ -13,8 +16,8 @@ import {VersionInlineBadge} from '../../../../../core/releases/components/Versio
 import {isReleaseDocument} from '../../../../../core/releases/store/types'
 import {getReleaseTone} from '../../../../../core/releases/util/getReleaseTone'
 import {structureLocaleNamespace} from '../../../../i18n'
+import {mustChooseNewDocumentDestination} from '../../../../mustChooseNewDocumentDestination'
 import {useDocumentPane} from '../../useDocumentPane'
-import {useNewDocumentDestinationReason} from './bannerConditions'
 import {type DocumentBannerDescription} from './types'
 
 function ReleaseInactiveVersionBadge({
@@ -32,6 +35,27 @@ function ReleaseInactiveVersionBadge({
       {() => <VersionInlineBadge $tone={getReleaseTone(releaseDoc)}>{children}</VersionInlineBadge>}
     </ReleaseTitle>
   )
+}
+
+/**
+ * Why a new document can't be created in the selected perspective, or `undefined` when it can (or
+ * the document already exists).
+ */
+function useNewDocumentDestinationReason(): PerspectiveNotWriteableReason | undefined {
+  const {editState, schemaType} = useDocumentPane()
+  const {selectedPerspective} = usePerspective()
+  const workspace = useWorkspace()
+
+  const isSelectedPerspectiveWriteable = isPerspectiveWriteable({
+    selectedPerspective,
+    isDraftModelEnabled: workspace.document.drafts.enabled,
+    schemaType,
+  })
+
+  return !isSelectedPerspectiveWriteable.result &&
+    mustChooseNewDocumentDestination({isSelectedPerspectiveWriteable, editState})
+    ? isSelectedPerspectiveWriteable.reason
+    : undefined
 }
 
 /**
