@@ -11,8 +11,8 @@ import {
   usePortableTextEditor,
 } from '@portabletext/editor'
 import {EventListenerPlugin} from '@portabletext/editor/plugins'
-import {getSpan} from '@portabletext/editor/traversal'
 import {sanitySchemaToPortableTextSchema} from '@portabletext/sanity-bridge'
+import {getSpan} from '@portabletext/traversal'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {type Path, type PortableTextBlock} from '@sanity/types'
 import {useToast} from '@sanity/ui/toast'
