@@ -4,7 +4,6 @@ import {
   type AssetSourceComponentProps,
   type ValidationMarker,
 } from '@sanity/types'
-import {PortalProvider} from '@sanity/ui'
 import {type ReactNode, type Ref, useCallback, useMemo, useState} from 'react'
 import {Box, Flex, Text} from 'ui5'
 
@@ -12,8 +11,8 @@ import {encodeJsonParams} from '../../../../router/utils/jsonParamsEncoding'
 import {Button} from '../../../../ui-components/button/Button'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useColorSchemeValue} from '../../../studio/colorScheme'
+import {StudioRootPortal} from '../../../studio/GlobalStyle'
 import {useWorkspace} from '../../../studio/workspace'
-import {useRootPortalElement} from '../assetSourceMediaLibrary/shared/MediaLibraryAssetSource'
 import {FullSurfaceAppDialog} from './Dialog'
 import {FederatedViewMount} from './FederatedViewMount'
 import {type FederatedAssetSourceView, type FederatedAssetSourceViewProps} from './types'
@@ -62,12 +61,6 @@ export function FederatedAssetSourceDialog(props: {
   const {t} = useTranslation()
   const scheme = useColorSchemeValue()
   const workspace = useWorkspace()
-  // Body-level portal target so the dialog escapes the document pane's own
-  // portal (which, with the pane's absolute DialogProvider, would confine
-  // this full-surface dialog to the pane) — same treatment as the Media
-  // Library and iframe asset sources.
-  const portalElement = useRootPortalElement()
-
   const [failed, setFailed] = useState(false)
 
   // The same workspace-scoped persistence partition the iframe integration
@@ -146,7 +139,7 @@ export function FederatedAssetSourceDialog(props: {
   }
 
   return (
-    <PortalProvider element={portalElement}>
+    <StudioRootPortal>
       <FullSurfaceAppDialog
         // Escape is the view's (see FederatedAssetSourceViewProps). Given
         // `onClose`, the Sanity UI dialog would close on every Escape inside it,
@@ -206,7 +199,7 @@ export function FederatedAssetSourceDialog(props: {
           </Box>
         </div>
       </FullSurfaceAppDialog>
-    </PortalProvider>
+    </StudioRootPortal>
   )
 }
 

@@ -416,8 +416,8 @@ export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
     targetDocumentState,
   ])
   const portalElements = useMemo(
-    () => ({documentScrollElement: documentScrollElement}),
-    [documentScrollElement],
+    () => ({...parentPortal.elements, documentScrollElement: documentScrollElement}),
+    [parentPortal.elements, documentScrollElement],
   )
 
   const inspectorPortalElements = {

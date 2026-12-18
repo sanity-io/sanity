@@ -1,12 +1,12 @@
 import {ThemeProvider} from '@sanity/ui'
 import {Popover} from '@sanity/ui/popover'
 import {buildTheme} from '@sanity/ui/theme'
-import {type ReactNode} from 'react'
-import {describe, expect, it} from 'vitest'
+import {type ReactNode, useEffect} from 'react'
+import {describe, expect, it, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
-import {StudioStyleScope} from '../GlobalStyle'
+import {StudioRootPortal, StudioStyleScope} from '../GlobalStyle'
 
 const theme = buildTheme()
 const MEDIUM = theme.v2?.font.text.weights.medium
@@ -88,5 +88,34 @@ describe('StudioStyleScope', () => {
 
     await expect.element(page.getByTestId('heavy')).toBeVisible()
     expect(weightOf('heavy')).toBe(900)
+  })
+})
+
+describe('StudioRootPortal', () => {
+  it('mounts an overlay that is open on mount once, with the studio base styles', async () => {
+    const onMount = vi.fn()
+    function Overlay() {
+      useEffect(() => {
+        onMount()
+      }, [])
+
+      return <strong data-testid="overlay">Media Library</strong>
+    }
+
+    await renderWithTheme(
+      <div data-sanity-studio="">
+        <StudioStyleScope>
+          <StudioRootPortal>
+            <Popover open portal content={<Overlay />}>
+              <span>Anchor</span>
+            </Popover>
+          </StudioRootPortal>
+        </StudioStyleScope>
+      </div>,
+    )
+
+    await expect.element(page.getByTestId('overlay')).toBeVisible()
+    expect(weightOf('overlay')).toBe(MEDIUM)
+    expect(onMount).toHaveBeenCalledTimes(1)
   })
 })
