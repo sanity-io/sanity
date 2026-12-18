@@ -88,15 +88,29 @@ vi.mock('../documentViews/FormView', async () => {
 // A portal element named by a provider above the document panel.
 const ANCESTOR_PORTAL_ELEMENT = vi.hoisted(() => 'test-ancestor-portal')
 
-// Portals by name, as `ConfirmDeleteDialog` in the document group inspector does.
+// Portals by name, as `ConfirmDeleteDialog` in the document group inspector does, and reads the
+// pane's banner, as the document group inspector does to step its Create variant down.
 vi.mock('../../documentInspector/DocumentInspectorPanel', async () => {
   const {Portal} = await import('@sanity/ui')
   const {DOCUMENT_PANEL_PORTAL_ELEMENT} = await import('../../../../constants')
+  const {useDocumentBanner} = await import('../banners/useDocumentBanner')
+
+  function InspectorBanner() {
+    const banner = useDocumentBanner()
+    return (
+      <output
+        data-testid="inspector-banner"
+        data-banner-id={banner?.id ?? 'none'}
+        data-adds-to-release={String(Boolean(banner?.addsToRelease))}
+      />
+    )
+  }
 
   return {
     DocumentInspectorPanel: () => (
       <aside data-ui="DocumentInspectorPanel">
         Inspector
+        <InspectorBanner />
         <Portal __unstable_name={DOCUMENT_PANEL_PORTAL_ELEMENT}>
           <div data-testid="inspector-dialog">Inspector dialog</div>
         </Portal>
@@ -616,8 +630,38 @@ describe('DocumentPanel Add to release', () => {
       expect(
         screen.queryByRole('button', {name: 'Create it in the document inventory.'}),
       ).toBeNull()
+      // The inventory reads the shown banner, and steps its Create variant down
+      expect(screen.getByTestId('inspector-banner')).toHaveAttribute('data-adds-to-release', 'true')
     },
   )
+
+  it('tells the inventory that nothing can be added to a scheduled release', async () => {
+    mockUseDocumentPane.mockReturnValue(paneValue({lane: 'base', content: 'draft', extra: 'none'}))
+    const wrapper = await createTestProvider({
+      resources: [structureUsEnglishLocaleBundle],
+      config: {beta: {variants: {enabled: true}}},
+    })
+    render(
+      <PerspectiveContext.Provider
+        value={{
+          ...releasePerspective,
+          selectedPerspective: {
+            ...summerRelease,
+            state: 'scheduled',
+            metadata: {...summerRelease.metadata, releaseType: 'scheduled'},
+          },
+        }}
+      >
+        {renderDocumentPanel()}
+      </PerspectiveContext.Provider>,
+      {wrapper},
+    )
+
+    const inspectorBanner = await screen.findByTestId('inspector-banner')
+    expect(inspectorBanner).toHaveAttribute('data-banner-id', 'document-not-in-release')
+    expect(inspectorBanner).toHaveAttribute('data-adds-to-release', 'false')
+    expect(screen.queryByRole('button', {name: 'Add to release'})).toBeNull()
+  })
 })
 
 describe('DocumentPanel variant published without a draft', () => {
