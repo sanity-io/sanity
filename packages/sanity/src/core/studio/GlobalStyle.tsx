@@ -2,7 +2,7 @@ import {PortalProvider} from '@sanity/ui'
 import {getTheme_v2, rgba} from '@sanity/ui/theme'
 import {type ComponentType, type ReactNode, useState, useSyncExternalStore} from 'react'
 import {createPortal} from 'react-dom'
-import {createGlobalStyle, css, type DefaultTheme, styled} from 'styled-components'
+import {createGlobalStyle, css, styled} from 'styled-components'
 
 import {useWorkspace} from './workspace'
 
@@ -28,56 +28,52 @@ interface Props {
   $documentEditorGutterEnabled: boolean
 }
 
-function baseRules(theme: DefaultTheme, scope: string) {
-  const {color, font} = getTheme_v2(theme)
+const baseRules = css`
+  *::-webkit-resizer {
+    background-image: ${({theme}) => buildResizeHandleDataUri(getTheme_v2(theme).color.icon)};
+    background-repeat: no-repeat;
+    background-position: bottom right;
+  }
 
-  return css`
-    ${scope}*::-webkit-resizer {
-      background-image: ${buildResizeHandleDataUri(color.icon)};
-      background-repeat: no-repeat;
-      background-position: bottom right;
-    }
+  *::-webkit-scrollbar {
+    width: ${SCROLLBAR_SIZE}px;
+    height: ${SCROLLBAR_SIZE}px;
+  }
 
-    ${scope}*::-webkit-scrollbar {
-      width: ${SCROLLBAR_SIZE}px;
-      height: ${SCROLLBAR_SIZE}px;
-    }
+  *::-webkit-scrollbar-corner {
+    background-color: transparent;
+  }
 
-    ${scope}*::-webkit-scrollbar-corner {
-      background-color: transparent;
-    }
+  *::-webkit-scrollbar-thumb {
+    background-clip: content-box;
+    background-color: var(--card-border-color, ${({theme}) => getTheme_v2(theme).color.border});
+    border: ${SCROLLBAR_BORDER_SIZE}px solid transparent;
+  }
 
-    ${scope}*::-webkit-scrollbar-thumb {
-      background-clip: content-box;
-      background-color: var(--card-border-color, ${color.border});
-      border: ${SCROLLBAR_BORDER_SIZE}px solid transparent;
-    }
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--card-muted-fg-color, ${({theme}) => getTheme_v2(theme).color.muted.fg});
+  }
 
-    ${scope}*::-webkit-scrollbar-thumb:hover {
-      background-color: var(--card-muted-fg-color, ${color.muted.fg});
-    }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
 
-    ${scope}*::-webkit-scrollbar-track {
-      background: transparent;
-    }
+  *::selection {
+    background-color: ${({theme}) => rgba(getTheme_v2(theme).color.focusRing, 0.3)};
+  }
 
-    ${scope}*::selection {
-      background-color: ${rgba(color.focusRing, 0.3)};
-    }
-
-    ${scope}b,
-    ${scope}strong {
-      font-weight: ${font.text.weights.medium};
-    }
-  `
-}
+  b,
+  strong {
+    font-weight: ${({theme}) => getTheme_v2(theme).font.text.weights.medium};
+  }
+`
 
 // Also covers what portals outside the studio scope, such as toasts and plugin portals.
 const GlobalStyleSheet = createGlobalStyle<Props>(({theme, $documentEditorGutterEnabled}) => {
   const {color, font} = getTheme_v2(theme)
 
   return css`
-    ${baseRules(theme, '')}
+    ${baseRules}
 
     html {
       background-color: ${color.bg};
@@ -101,7 +97,9 @@ const Scope = styled.div(({theme}) => {
     display: contents;
     font-family: ${font.text.family};
 
-    ${baseRules(theme, ':where(&) ')}
+    :where(&) {
+      ${baseRules}
+    }
   `
 })
 
