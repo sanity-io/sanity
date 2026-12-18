@@ -104,17 +104,19 @@ export function StudioProvider({
                       <ActiveWorkspaceLocaleProvider>
                         <StudioThemeProvider>
                           <StudioStyleScope>
-                            <UserColorManagerProvider>
-                              <ConfigErrorGate>
-                                <AuthBoundary
-                                  LoadingComponent={LoadingBlock}
-                                  AuthenticateComponent={AuthenticateScreen}
-                                  NotAuthenticatedComponent={NotAuthenticatedScreen}
-                                >
-                                  {_children}
-                                </AuthBoundary>
-                              </ConfigErrorGate>
-                            </UserColorManagerProvider>
+                            <ToastProvider paddingY={7} zOffset={Z_OFFSET.toast}>
+                              <UserColorManagerProvider>
+                                <ConfigErrorGate>
+                                  <AuthBoundary
+                                    LoadingComponent={LoadingBlock}
+                                    AuthenticateComponent={AuthenticateScreen}
+                                    NotAuthenticatedComponent={NotAuthenticatedScreen}
+                                  >
+                                    {_children}
+                                  </AuthBoundary>
+                                </ConfigErrorGate>
+                              </UserColorManagerProvider>
+                            </ToastProvider>
                           </StudioStyleScope>
                         </StudioThemeProvider>
                       </ActiveWorkspaceLocaleProvider>
