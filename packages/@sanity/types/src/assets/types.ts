@@ -141,6 +141,16 @@ export type AssetFromSource = {
     assetId: string
     assetInstanceId: string
   }
+  /**
+   * The id of the `AssetSourceUploadFile` this asset was uploaded from.
+   *
+   * Sources that set `batchUploads` must set it on every asset they pass to
+   * `onSelect` in upload mode, so the Studio can tell which dropped file each
+   * asset belongs to.
+   *
+   * @beta
+   */
+  uploadFileId?: string
 }
 
 /** @public */
@@ -230,6 +240,22 @@ export interface AssetSource {
    * @beta
    */
   uploadMode?: 'picker' | 'component'
+  /**
+   * Whether the source accepts every file of a multi-file drop in one upload.
+   *
+   * By default an array input hands each dropped file to its own uploader and
+   * source component. With `batchUploads`, the array input creates one
+   * uploader and one source component for the whole drop, and the source
+   * passes each uploaded asset to `onSelect` with the `uploadFileId` of the
+   * file it came from, before writing that file's terminal status. `onSelect`
+   * may be called more than once per batch. Items whose file errors or is
+   * aborted are removed from the array.
+   *
+   * Only applies to `uploadMode: 'picker'` sources with an `Uploader`.
+   *
+   * @beta
+   */
+  batchUploads?: boolean
   /**
    * Resolve how to open an asset in its original source.
    *

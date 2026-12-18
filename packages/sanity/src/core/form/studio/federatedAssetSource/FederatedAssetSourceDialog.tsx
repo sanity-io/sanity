@@ -2,10 +2,12 @@ import {CloseIcon} from '@sanity/icons/Close'
 import {
   type AssetFromSource,
   type AssetSourceComponentProps,
+  type AssetSourceUploader,
   type ValidationMarker,
 } from '@sanity/types'
 import {PortalProvider} from '@sanity/ui'
-import {type ReactNode, type Ref, useCallback, useMemo, useState} from 'react'
+import {type ReactNode, type Ref, useCallback, useLayoutEffect, useMemo, useState} from 'react'
+import {createPortal} from 'react-dom'
 import {Box, Flex, Text} from 'ui5'
 
 import {encodeJsonParams} from '../../../../router/utils/jsonParamsEncoding'
@@ -16,7 +18,11 @@ import {useWorkspace} from '../../../studio/workspace'
 import {useRootPortalElement} from '../assetSourceMediaLibrary/shared/MediaLibraryAssetSource'
 import {FullSurfaceAppDialog} from './Dialog'
 import {FederatedViewMount} from './FederatedViewMount'
-import {type FederatedAssetSourceView, type FederatedAssetSourceViewProps} from './types'
+import {
+  type FederatedAssetSourceView,
+  type FederatedAssetSourceViewProps,
+  type FederatedUploadPresentation,
+} from './types'
 
 /**
  * Hosts a brokered federated `asset_source` view for every asset-source
@@ -28,7 +34,9 @@ import {type FederatedAssetSourceView, type FederatedAssetSourceViewProps} from 
  *   selection state and validation display (see
  *   {@link FederatedAssetSourceViewProps}), so the dialog renders no footer.
  * - `upload`: a headless mount — the Studio input owns progress presentation
- *   through the `uploader` prop the view drives directly.
+ *   through the `uploader` prop the view drives directly. The view can ask
+ *   for the full-surface dialog through `onRequestPresentation` (see
+ *   {@link FederatedUploadMount}).
  *
  * Host context (color scheme, workspace project/dataset, the per-workspace
  * persistence key and the optional `validateCandidate` callback) is injected
@@ -62,11 +70,6 @@ export function FederatedAssetSourceDialog(props: {
   const {t} = useTranslation()
   const scheme = useColorSchemeValue()
   const workspace = useWorkspace()
-  // Body-level portal target so the dialog escapes the document pane's own
-  // portal (which, with the pane's absolute DialogProvider, would confine
-  // this full-surface dialog to the pane) — same treatment as the Media
-  // Library and iframe asset sources.
-  const portalElement = useRootPortalElement()
 
   const [failed, setFailed] = useState(false)
 
@@ -125,25 +128,133 @@ export function FederatedAssetSourceDialog(props: {
     [onUnavailable, sourceProps.action, sourceProps.uploader],
   )
 
-  // Headless upload orchestration — the federated equivalent of the hidden
-  // iframe `UploadAssetsDialog`, but with no message protocol: the view shares
-  // our window, so it drives `uploader` directly and calls `onSelect` itself
-  // once its batch is linked (see the ordering note on the view props type).
   if (sourceProps.action === 'upload') {
     // On failure the queued files have been failed over to the host (see
     // handleUnavailable); don't keep mounting the broken view.
     if (!sourceProps.uploader || failed) return null
     return (
-      <div hidden>
+      <FederatedUploadMount
+        dialogHeaderTitle={dialogHeaderTitle ?? view.title}
+        onMounted={onMounted}
+        onUnavailable={handleUnavailable}
+        ref={ref}
+        uploader={sourceProps.uploader}
+        view={view}
+        viewProps={viewProps}
+      />
+    )
+  }
+
+  return (
+    <FederatedDialogFrame
+      onClose={sourceProps.onClose}
+      ref={ref}
+      title={dialogHeaderTitle ?? view.title}
+    >
+      {failed ? (
+        <Box padding={4}>
+          <Text muted size={1} as="div" trim={true}>
+            {t('asset-sources.federated.error.unavailable')}
+          </Text>
+        </Box>
+      ) : (
         <FederatedViewMount
           onMounted={onMounted}
           onUnavailable={handleUnavailable}
           view={view}
           viewProps={viewProps}
         />
-      </div>
-    )
-  }
+      )}
+    </FederatedDialogFrame>
+  )
+}
+
+/**
+ * The upload mount: the federated equivalent of the hidden iframe
+ * `UploadAssetsDialog`, but with no message protocol. The view shares our
+ * window, so it drives `uploader` directly and calls `onSelect` itself once
+ * its batch is linked (see the ordering note on the view props type).
+ *
+ * The mount is headless until the view asks for the dialog through
+ * `onRequestPresentation`. The view renders into one element that is moved
+ * between a hidden slot and the dialog body, so switching never remounts it
+ * and the view keeps its upload state.
+ */
+function FederatedUploadMount(props: {
+  dialogHeaderTitle: ReactNode
+  onMounted?: () => void
+  onUnavailable: (reason: unknown) => void
+  ref?: Ref<HTMLDivElement>
+  uploader: AssetSourceUploader
+  view: FederatedAssetSourceView
+  viewProps: FederatedAssetSourceViewProps
+}): ReactNode {
+  const {dialogHeaderTitle, onMounted, onUnavailable, ref, uploader, view, viewProps} = props
+
+  const [presentation, setPresentation] = useState<FederatedUploadPresentation>('headless')
+  const [viewHost] = useState(() => {
+    const element = document.createElement('div')
+    element.style.position = 'absolute'
+    element.style.inset = '0'
+    element.style.display = 'flex'
+    return element
+  })
+  const [headlessSlot, setHeadlessSlot] = useState<HTMLDivElement | null>(null)
+  const [dialogSlot, setDialogSlot] = useState<HTMLDivElement | null>(null)
+
+  const slot = presentation === 'dialog' ? dialogSlot : headlessSlot
+  useLayoutEffect(() => {
+    if (slot && viewHost.parentElement !== slot) slot.appendChild(viewHost)
+  }, [slot, viewHost])
+
+  const uploadViewProps = useMemo<FederatedAssetSourceViewProps>(
+    () => ({...viewProps, onRequestPresentation: setPresentation}),
+    [viewProps],
+  )
+
+  // Files still `pending` are the ones the view holds back for input; closing
+  // the dialog gives them up. Files already uploading carry on headless.
+  const handleClose = useCallback(() => {
+    for (const file of uploader.getFiles()) {
+      if (file.status === 'pending') uploader.abort(file)
+    }
+    setPresentation('headless')
+  }, [uploader])
+
+  return (
+    <>
+      <div hidden ref={setHeadlessSlot} />
+      {presentation === 'dialog' && (
+        <FederatedDialogFrame onClose={handleClose} ref={ref} title={dialogHeaderTitle}>
+          <div ref={setDialogSlot} style={{position: 'absolute', inset: 0}} />
+        </FederatedDialogFrame>
+      )}
+      {createPortal(
+        <FederatedViewMount
+          onMounted={onMounted}
+          onUnavailable={onUnavailable}
+          view={view}
+          viewProps={uploadViewProps}
+        />,
+        viewHost,
+      )}
+    </>
+  )
+}
+
+function FederatedDialogFrame(props: {
+  children: ReactNode
+  onClose: () => void
+  ref?: Ref<HTMLDivElement>
+  title: ReactNode
+}): ReactNode {
+  const {children, onClose, ref, title} = props
+  const {t} = useTranslation()
+  // Body-level portal target so the dialog escapes the document pane's own
+  // portal (which, with the pane's absolute DialogProvider, would confine
+  // this full-surface dialog to the pane) — same treatment as the Media
+  // Library and iframe asset sources.
+  const portalElement = useRootPortalElement()
 
   return (
     <PortalProvider element={portalElement}>
@@ -152,7 +263,7 @@ export function FederatedAssetSourceDialog(props: {
         // `onClose`, the Sanity UI dialog would close on every Escape inside it,
         // so the dialog renders its own header and close button instead.
         id={DIALOG_ID}
-        onClickOutside={sourceProps.onClose}
+        onClickOutside={onClose}
         open
         ref={ref ?? null}
         data-testid="federated-asset-source-dialog"
@@ -165,7 +276,7 @@ export function FederatedAssetSourceDialog(props: {
           <Flex alignItems="flex-start" padding={3}>
             <Box flexGrow={1} padding={2}>
               <Text id={`${DIALOG_ID}_label`} size={1} weight="semibold">
-                {dialogHeaderTitle ?? view.title}
+                {title}
               </Text>
             </Box>
             <Box flexShrink={0}>
@@ -173,7 +284,7 @@ export function FederatedAssetSourceDialog(props: {
                 aria-label={t('asset-sources.federated.dialog.close-label')}
                 icon={CloseIcon}
                 mode="bleed"
-                onClick={sourceProps.onClose}
+                onClick={onClose}
                 tooltipProps={null}
               />
             </Box>
@@ -189,20 +300,7 @@ export function FederatedAssetSourceDialog(props: {
               display: 'flex',
             }}
           >
-            {failed ? (
-              <Box padding={4}>
-                <Text muted size={1} as="div" trim={true}>
-                  {t('asset-sources.federated.error.unavailable')}
-                </Text>
-              </Box>
-            ) : (
-              <FederatedViewMount
-                onMounted={onMounted}
-                onUnavailable={handleUnavailable}
-                view={view}
-                viewProps={viewProps}
-              />
-            )}
+            {children}
           </Box>
         </div>
       </FullSurfaceAppDialog>

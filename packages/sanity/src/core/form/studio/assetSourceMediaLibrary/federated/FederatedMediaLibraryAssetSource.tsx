@@ -193,14 +193,19 @@ function FederatedMediaLibraryDialog(props: {
 
   // Mirrors the header and asset-type mapping of the iframe dialogs.
   const selectAssetType = assetType === 'sanity.video' ? 'video' : assetType
-  const title =
-    action === 'openInSource'
-      ? t('asset-sources.media-library.open-in-source-dialog.title')
-      : dialogHeaderTitle ||
-        t('asset-sources.media-library.select-dialog.title', {
-          context: selectAssetType,
-          targetTitle: schemaType?.title,
-        })
+  let title: ReactNode
+  if (action === 'openInSource') {
+    title = t('asset-sources.media-library.open-in-source-dialog.title')
+  } else if (action === 'upload') {
+    title = t('asset-sources.media-library.upload-dialog.title')
+  } else {
+    title =
+      dialogHeaderTitle ||
+      t('asset-sources.media-library.select-dialog.title', {
+        context: selectAssetType,
+        targetTitle: schemaType?.title,
+      })
+  }
 
   return (
     <FederatedAssetSourceDialog
