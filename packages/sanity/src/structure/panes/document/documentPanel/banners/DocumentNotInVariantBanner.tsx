@@ -22,10 +22,12 @@ import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {CREATE_VARIANT_PARAM, DOCUMENT_GROUP_INSPECTOR_NAME} from '../../constants'
 import {useDocumentPane} from '../../useDocumentPane'
-import {Banner} from './Banner'
+import {type BannerProps} from './Banner'
+import {useVariantBannerCase} from './bannerConditions'
 import {inlineAction} from './DocumentNotInVariantBanner.css'
 import {findVariantCreateBaseDocument} from './findVariantCreateBaseDocument'
 import {type VariantBannerCase} from './getVariantBannerCase'
+import {type DocumentBannerDescription} from './types'
 import {DraftsBadge, ReleaseBadge, VariantBadge} from './VariantBannerChips'
 
 // Once the create action resolves, there's a short delay before the new variant-scoped version
@@ -55,11 +57,25 @@ const STATEMENT_KEYS: Record<string, string> = {
     'banners.variant.statement.no-release-version-undecided',
 }
 
+function isNotInVariantBannerCase(
+  bannerCase: VariantBannerCase,
+): bannerCase is NotInVariantBannerCase {
+  return bannerCase.kind !== 'none' && bannerCase.kind !== 'definition-not-found'
+}
+
+/** The selected variant has no version in the perspective in view (see `getVariantBannerCase`). */
+export function useDocumentNotInVariantBanner(): DocumentBannerDescription | null {
+  const bannerCase = useVariantBannerCase()
+  return useNotInVariantBanner(isNotInVariantBannerCase(bannerCase) ? bannerCase : undefined)
+}
+
 /**
- * The selected variant has no version in the perspective in view (see `getVariantBannerCase`).
- * Neutral with the info icon, as the release banners; the variant chip carries the purple.
+ * The banner for a case of `getVariantBannerCase`, or `null` without one. Neutral with the info
+ * icon, as the release banners; the variant chip carries the purple.
  */
-export function DocumentNotInVariantBanner({bannerCase}: {bannerCase: NotInVariantBannerCase}) {
+export function useNotInVariantBanner(
+  bannerCase: NotInVariantBannerCase | undefined,
+): DocumentBannerDescription | null {
   const {t} = useTranslation(structureLocaleNamespace)
   const {t: tCore} = useTranslation()
   const {value, documentId, schemaType} = useDocumentPane()
@@ -85,6 +101,9 @@ export function DocumentNotInVariantBanner({bannerCase}: {bannerCase: NotInVaria
 
   const {createVariantDocument} = useVariantDocumentOperations()
   const [status, setStatus] = useState<VariantDocumentCreateStatus>('idle')
+  // The sentence and the action share the create status, so it lives in this hook, which runs
+  // while the banner does not show too. It goes back to idle once the banner no longer applies.
+  if (!bannerCase && status !== 'idle') setStatus('idle')
   const toast = useToast()
 
   const variantTitle = selectedVariant ? getVariantTitle(selectedVariant) : ''
@@ -152,7 +171,7 @@ export function DocumentNotInVariantBanner({bannerCase}: {bannerCase: NotInVaria
     status: 'info',
     id: 'add-document-to-variant',
     // The create-in-drafts case navigates away, so it never waits here.
-    enabled: status === 'success' && bannerCase.kind === 'create',
+    enabled: status === 'success' && bannerCase?.kind === 'create',
     delay: TOAST_DELAY,
     closable: true,
     title: t('banners.variant.waiting.title'),
@@ -160,6 +179,7 @@ export function DocumentNotInVariantBanner({bannerCase}: {bannerCase: NotInVaria
   })
 
   const handleCreate = useCallback(() => {
+    if (!bannerCase) return
     if (bannerCase.kind === 'create-in-drafts') {
       // Published, with no draft of the variant: create the draft, then show it in Drafts. The
       // variant is a separate sticky param, so it stays selected.
@@ -185,6 +205,8 @@ export function DocumentNotInVariantBanner({bannerCase}: {bannerCase: NotInVaria
     }
   }, [navigateIntent, release])
 
+  if (!bannerCase) return null
+
   const busy = status === 'in-progress' || status === 'success'
   // In an open release the action adds the variant's version to the release, so it is Add to
   // release, as on the not-in-release banner, and it follows that banner's rule: it is always
@@ -205,7 +227,7 @@ export function DocumentNotInVariantBanner({bannerCase}: {bannerCase: NotInVaria
   }
 
   let i18nKey: string
-  let action: Parameters<typeof Banner>[0]['action']
+  let action: BannerProps['action']
   switch (bannerCase.kind) {
     case 'create':
       i18nKey =
@@ -257,65 +279,65 @@ export function DocumentNotInVariantBanner({bannerCase}: {bannerCase: NotInVaria
   // stops there, and Add to release is the instruction.
   const sentenceKey = yields || addsToRelease ? (STATEMENT_KEYS[i18nKey] ?? i18nKey) : i18nKey
 
-  return (
-    <Banner
-      truncateChips
-      tone="neutral"
-      icon={InfoOutlineIcon}
-      content={
-        <Text
-          size={1}
-          as="div"
-          trim={true}
-          data-testid="document-not-in-variant-banner"
-          data-case={bannerCase.kind}
-        >
-          <Translate
-            i18nKey={sentenceKey}
-            t={t}
-            values={{
-              variantTitle,
-              releaseTitle,
-              draftsTitle: tCore('release.chip.global.drafts'),
-            }}
-            components={chips}
-            componentProps={{
-              variantLead: t('banners.variant.lead.variant'),
-              // An agent bundle is a bundle; anything else, a release still loading included, is a
-              // release. The same check as the action's label and the not-in-release banner.
-              releaseLead: isAgentBundleName(selectedPerspective)
-                ? t('banners.release.lead.bundle')
-                : t('banners.release.lead.release'),
-              releaseTone: getReleaseTone(selectedPerspective),
-              // The Draft pill's orange, not core's grey drafts tone
-              draftsTone: 'caution' as const,
-            }}
-          />
-          {yields && formOpen ? (
-            <>
-              {' '}
-              <span data-testid="document-not-in-variant-banner-hand-off">
-                {t('banners.variant.finish-in-document-inventory')}
-              </span>
-            </>
-          ) : null}
-          {yields && !formOpen ? (
-            <>
-              {' '}
-              <button
-                className={inlineAction}
-                data-testid="document-not-in-variant-banner-inventory-link"
-                disabled={busy}
-                onClick={handleCreateInInventory}
-                type="button"
-              >
-                {t('banners.variant.action.create-in-document-inventory')}
-              </button>
-            </>
-          ) : null}
-        </Text>
-      }
-      action={yields ? undefined : action}
-    />
-  )
+  return {
+    id: 'document-not-in-variant',
+    truncateChips: true,
+    tone: 'neutral',
+    icon: InfoOutlineIcon,
+    addsToRelease,
+    content: (
+      <Text
+        size={1}
+        as="div"
+        trim={true}
+        data-testid="document-not-in-variant-banner"
+        data-case={bannerCase.kind}
+      >
+        <Translate
+          i18nKey={sentenceKey}
+          t={t}
+          values={{
+            variantTitle,
+            releaseTitle,
+            draftsTitle: tCore('release.chip.global.drafts'),
+          }}
+          components={chips}
+          componentProps={{
+            variantLead: t('banners.variant.lead.variant'),
+            // An agent bundle is a bundle; anything else, a release still loading included, is a
+            // release. The same check as the action's label and the not-in-release banner.
+            releaseLead: isAgentBundleName(selectedPerspective)
+              ? t('banners.release.lead.bundle')
+              : t('banners.release.lead.release'),
+            releaseTone: getReleaseTone(selectedPerspective),
+            // The Draft pill's orange, not core's grey drafts tone
+            draftsTone: 'caution' as const,
+          }}
+        />
+        {yields && formOpen ? (
+          <>
+            {' '}
+            <span data-testid="document-not-in-variant-banner-hand-off">
+              {t('banners.variant.finish-in-document-inventory')}
+            </span>
+          </>
+        ) : null}
+        {yields && !formOpen ? (
+          <>
+            {' '}
+            <button
+              className={inlineAction}
+              data-testid="document-not-in-variant-banner-inventory-link"
+              disabled={busy}
+              onClick={handleCreateInInventory}
+              type="button"
+            >
+              {t('banners.variant.action.create-in-document-inventory')}
+            </button>
+          </>
+        ) : null}
+      </Text>
+    ),
+    action: yields ? undefined : action,
+  }
 }

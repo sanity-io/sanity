@@ -18,6 +18,7 @@ import {
   PaneRouterContext,
   PerspectiveContext,
   ResolvedPanesContext,
+  WorkspaceContext,
 } from 'sanity/_singletons'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -35,29 +36,31 @@ import {useOnlyHasVersions} from '../../../../../../core/releases/hooks/useOnlyH
 import {type VersionInfoDocumentStub} from '../../../../../../core/releases/store/types'
 import {useActiveReleases} from '../../../../../../core/releases/store/useActiveReleases'
 import {useArchivedReleases} from '../../../../../../core/releases/store/useArchivedReleases'
+import {useScheduledDraftDocument} from '../../../../../../core/singleDocRelease/hooks/useScheduledDraftDocument'
 import {useDocumentStore} from '../../../../../../core/store/datastores'
 import {type PaneRouterContextValue} from '../../../../../components/paneRouter/types'
 import {type Panes} from '../../../../../structureResolvers/useResolvedPanes'
 import {type PaneNode} from '../../../../../types'
 import {CREATE_VARIANT_PARAM, DOCUMENT_GROUP_INSPECTOR_NAME} from '../../../constants'
 import {type DocumentPaneContextValue} from '../../../DocumentPaneContext'
-import {ArchivedReleaseDocumentBanner} from '../ArchivedReleaseDocumentBanner'
-import {CanvasLinkedBanner} from '../CanvasLinkedBanner'
-import {ChooseNewDocumentDestinationBanner} from '../ChooseNewDocumentDestinationBanner'
-import {DeletedDocumentBanners} from '../DeletedDocumentBanners'
-import {DeprecatedDocumentTypeBanner} from '../DeprecatedDocumentTypeBanner'
-import {DocumentNotInReleaseBanner} from '../DocumentNotInReleaseBanner'
-import {DocumentNotInVariantBanner} from '../DocumentNotInVariantBanner'
-import {InsufficientPermissionBanner} from '../InsufficientPermissionBanner'
-import {ObsoleteDraftBanner} from '../ObsoleteDraftBanner'
-import {OpenReleaseToEditBanner} from '../OpenReleaseToEditBanner'
-import {ReferenceChangedBanner} from '../ReferenceChangedBanner'
-import {RevisionNotFoundBanner} from '../RevisionNotFoundBanner'
-import {ScheduledDraftOverrideBanner} from '../ScheduledDraftOverrideBanner'
-import {ScheduledReleaseBanner} from '../ScheduledReleaseBanner'
-import {SeeDraftBanner} from '../SeeDraftBanner'
-import {UnpublishedDocumentBanner} from '../UnpublishedDocumentBanner'
-import {VariantDefinitionNotFoundBanner} from '../VariantDefinitionNotFoundBanner'
+import {useArchivedReleaseDocumentBanner} from '../ArchivedReleaseDocumentBanner'
+import {useCanvasLinkedBanner} from '../CanvasLinkedBanner'
+import {useChooseNewDocumentDestinationBanner} from '../ChooseNewDocumentDestinationBanner'
+import {useArchivedSelectedReleaseBanner, useDeletedDocumentBanner} from '../DeletedDocumentBanners'
+import {useDeprecatedDocumentTypeBanner} from '../DeprecatedDocumentTypeBanner'
+import {DocumentBannerView} from '../DocumentBanner'
+import {useDocumentNotInReleaseBanner} from '../DocumentNotInReleaseBanner'
+import {type NotInVariantBannerCase, useNotInVariantBanner} from '../DocumentNotInVariantBanner'
+import {useInsufficientPermissionBanner} from '../InsufficientPermissionBanner'
+import {useObsoleteDraftBanner} from '../ObsoleteDraftBanner'
+import {useOpenReleaseToEditBanner} from '../OpenReleaseToEditBanner'
+import {useReferenceChangedBanner} from '../ReferenceChangedBanner'
+import {useRevisionNotFoundBanner} from '../RevisionNotFoundBanner'
+import {useScheduledDraftOverrideBanner} from '../ScheduledDraftOverrideBanner'
+import {useScheduledReleaseBanner} from '../ScheduledReleaseBanner'
+import {useSeeDraftBanner} from '../SeeDraftBanner'
+import {useUnpublishedDocumentBanner} from '../UnpublishedDocumentBanner'
+import {useVariantDefinitionNotFoundBanner} from '../VariantDefinitionNotFoundBanner'
 
 // Mocked at the source modules: the banners import the internals among these relatively, and the
 // `sanity` barrel re-exports the public ones from the same modules, so both paths see the fixtures.
@@ -89,6 +92,15 @@ vi.mock('../../../../../../core/releases/hooks/useOnlyHasVersions', async (impor
   const actual = await importOriginal<{useOnlyHasVersions: typeof useOnlyHasVersions}>()
   return {...actual, useOnlyHasVersions: vi.fn(actual.useOnlyHasVersions)}
 })
+vi.mock(
+  '../../../../../../core/singleDocRelease/hooks/useScheduledDraftDocument',
+  async (importOriginal) => {
+    const actual = await importOriginal<{
+      useScheduledDraftDocument: typeof useScheduledDraftDocument
+    }>()
+    return {...actual, useScheduledDraftDocument: vi.fn(actual.useScheduledDraftDocument)}
+  },
+)
 
 const {settleChromaticEndState} = testHelpers()
 
@@ -107,7 +119,16 @@ const legacyArticle = defineType({
   fields: [defineField({name: 'title', type: 'string'})],
 })
 
-const schemaTypes = [article, legacyArticle]
+/** A live-edit type: a draft of it is left over while the draft model is on. */
+const liveEditArticle = defineType({
+  name: 'liveEditArticle',
+  type: 'document',
+  title: 'Article',
+  liveEdit: true,
+  fields: [defineField({name: 'title', type: 'string'})],
+})
+
+const schemaTypes = [article, legacyArticle, liveEditArticle]
 
 /** The open beta banners (layout, neutral primary actions, copy) only show with Variants on. */
 const VARIANTS_ON = {variants: {enabled: true}}
@@ -275,12 +296,35 @@ interface BannerHarnessProps {
   perspective?: PerspectiveContextValue
   router?: Partial<PaneRouterContextValue>
   panes?: Panes
+  /** Whether the workspace has the draft model on. */
+  draftsEnabled?: boolean
 }
 
 function BannerHarness(props: BannerHarnessProps) {
-  const {children, typeName = 'article', pane, perspective, router, panes} = props
+  const {
+    children,
+    typeName = 'article',
+    pane,
+    perspective,
+    router,
+    panes,
+    draftsEnabled = true,
+  } = props
   const schemaType = useSchema().get(typeName) as ObjectSchemaType
-  const workspace = useWorkspace()
+  const mockWorkspace = useWorkspace()
+  const workspace = useMemo(
+    () =>
+      draftsEnabled
+        ? mockWorkspace
+        : {
+            ...mockWorkspace,
+            document: {
+              ...mockWorkspace.document,
+              drafts: {...mockWorkspace.document.drafts, enabled: false},
+            },
+          },
+    [draftsEnabled, mockWorkspace],
+  )
   // The banners' history and URL hooks only read these fields of the active workspace.
   const activeWorkspace = {
     type: 'workspace-summary',
@@ -296,23 +340,86 @@ function BannerHarness(props: BannerHarnessProps) {
     ready: true,
     value: {_id: DOCUMENT_ID, _type: typeName, _createdAt: CREATED_AT, _rev: 'rev-1'},
     displayed: {_id: DOCUMENT_ID, _type: typeName},
+    editState: {ready: true, draft: null, published: publishedStub, version: null},
     targetDocumentState: readyState({published: publishedStub}),
+    // The form view, with the permissions loaded and granted
+    views: [],
+    activeViewId: null,
+    isPermissionsLoading: false,
+    permissions: {granted: true, reason: ''},
     ...pane,
   } as DocumentPaneContextValue
 
   return (
-    <ActiveWorkspaceMatcherContext value={{activeWorkspace, setActiveWorkspace: noop}}>
-      <PerspectiveContext value={perspective ?? draftsPerspective}>
-        <PaneRouterContext value={{...paneRouter, ...router}}>
-          <ResolvedPanesContext value={panes ?? null}>
-            <DocumentPaneInfoContext value={value}>
-              <DocumentPaneContext value={value}>{children}</DocumentPaneContext>
-            </DocumentPaneInfoContext>
-          </ResolvedPanesContext>
-        </PaneRouterContext>
-      </PerspectiveContext>
-    </ActiveWorkspaceMatcherContext>
+    <WorkspaceContext value={workspace}>
+      <ActiveWorkspaceMatcherContext value={{activeWorkspace, setActiveWorkspace: noop}}>
+        <PerspectiveContext value={perspective ?? draftsPerspective}>
+          <PaneRouterContext value={{...paneRouter, ...router}}>
+            <ResolvedPanesContext value={panes ?? null}>
+              <DocumentPaneInfoContext value={value}>
+                <DocumentPaneContext value={value}>{children}</DocumentPaneContext>
+              </DocumentPaneInfoContext>
+            </ResolvedPanesContext>
+          </PaneRouterContext>
+        </PerspectiveContext>
+      </ActiveWorkspaceMatcherContext>
+    </WorkspaceContext>
   )
+}
+
+// Each banner as the pane renders it, from its hook in the pane's contexts
+function ArchivedReleaseDocumentBanner() {
+  return <DocumentBannerView banner={useArchivedReleaseDocumentBanner()} />
+}
+function CanvasLinkedBanner() {
+  return <DocumentBannerView banner={useCanvasLinkedBanner()} />
+}
+function ChooseNewDocumentDestinationBanner() {
+  return <DocumentBannerView banner={useChooseNewDocumentDestinationBanner()} />
+}
+function DeletedDocumentBanners() {
+  const deleted = useDeletedDocumentBanner()
+  const archived = useArchivedSelectedReleaseBanner()
+  return <DocumentBannerView banner={deleted ?? archived} />
+}
+function DeprecatedDocumentTypeBanner() {
+  return <DocumentBannerView banner={useDeprecatedDocumentTypeBanner()} />
+}
+function DocumentNotInReleaseBanner() {
+  return <DocumentBannerView banner={useDocumentNotInReleaseBanner()} />
+}
+function DocumentNotInVariantBanner({bannerCase}: {bannerCase: NotInVariantBannerCase}) {
+  return <DocumentBannerView banner={useNotInVariantBanner(bannerCase)} />
+}
+function InsufficientPermissionBanner() {
+  return <DocumentBannerView banner={useInsufficientPermissionBanner()} />
+}
+function ObsoleteDraftBanner() {
+  return <DocumentBannerView banner={useObsoleteDraftBanner()} />
+}
+function OpenReleaseToEditBanner() {
+  return <DocumentBannerView banner={useOpenReleaseToEditBanner()} />
+}
+function ReferenceChangedBanner() {
+  return <DocumentBannerView banner={useReferenceChangedBanner()} />
+}
+function RevisionNotFoundBanner() {
+  return <DocumentBannerView banner={useRevisionNotFoundBanner()} />
+}
+function ScheduledDraftOverrideBanner() {
+  return <DocumentBannerView banner={useScheduledDraftOverrideBanner()} />
+}
+function ScheduledReleaseBanner() {
+  return <DocumentBannerView banner={useScheduledReleaseBanner()} />
+}
+function SeeDraftBanner() {
+  return <DocumentBannerView banner={useSeeDraftBanner()} />
+}
+function UnpublishedDocumentBanner() {
+  return <DocumentBannerView banner={useUnpublishedDocumentBanner()} />
+}
+function VariantDefinitionNotFoundBanner() {
+  return <DocumentBannerView banner={useVariantDefinitionNotFoundBanner()} />
 }
 
 function mockReleases(active: ReleaseDocument[], archived: ReleaseDocument[] = []) {
@@ -338,6 +445,7 @@ afterEach(() => {
   vi.mocked(useDocumentStore).mockReset()
   vi.mocked(useDocumentVersions).mockReset()
   vi.mocked(useOnlyHasVersions).mockReset()
+  vi.mocked(useScheduledDraftDocument).mockReset()
 })
 
 /** The word before a chip in a banner's sentence ("variant", "release") and where it is drawn. */
@@ -387,11 +495,14 @@ describe('document panel banners', () => {
         <BannerHarness router={{params: {historyVersion: 'rWinter'}}}>
           <ArchivedReleaseDocumentBanner />
         </BannerHarness>
-        <BannerHarness>
-          <ArchivedReleaseDocumentBanner releaseId="rLaunch" />
+        <BannerHarness router={{params: {historyVersion: 'rLaunch'}}}>
+          <ArchivedReleaseDocumentBanner />
         </BannerHarness>
-        <BannerHarness router={{params: {archivedRelease: 'true'}}}>
-          <ArchivedReleaseDocumentBanner releaseId="rArchivedDraft" />
+        <BannerHarness
+          perspective={{...draftsPerspective, selectedPerspectiveName: 'rArchivedDraft'}}
+          router={{params: {archivedRelease: 'true'}}}
+        >
+          <ArchivedReleaseDocumentBanner />
         </BannerHarness>
       </TestWrapper>,
     )
@@ -408,33 +519,21 @@ describe('document panel banners', () => {
   it('asks for a new destination when the perspective cannot hold a new document', async () => {
     mockReleases([springRelease, scheduledRelease])
 
-    function Destinations() {
-      const schemaType = useSchema().get('article') as ObjectSchemaType
-      return (
-        <>
-          <ChooseNewDocumentDestinationBanner
-            schemaType={schemaType}
-            selectedPerspective="published"
-            reason="PUBLISHED_NOT_WRITEABLE"
-          />
-          <ChooseNewDocumentDestinationBanner
-            schemaType={schemaType}
-            selectedPerspective="drafts"
-            reason="DRAFTS_NOT_WRITEABLE"
-          />
-          <ChooseNewDocumentDestinationBanner
-            schemaType={schemaType}
-            selectedPerspective={scheduledRelease}
-            reason="RELEASE_NOT_ACTIVE"
-          />
-        </>
-      )
+    // A document that does not exist yet
+    const newDocument: Partial<DocumentPaneContextValue> = {
+      editState: {ready: true, draft: null, published: null, version: null} as EditStateFor,
     }
 
     await render(
       <TestWrapper schemaTypes={schemaTypes}>
-        <BannerHarness>
-          <Destinations />
+        <BannerHarness perspective={publishedPerspective} pane={newDocument}>
+          <ChooseNewDocumentDestinationBanner />
+        </BannerHarness>
+        <BannerHarness draftsEnabled={false} pane={newDocument}>
+          <ChooseNewDocumentDestinationBanner />
+        </BannerHarness>
+        <BannerHarness perspective={releasePerspective(scheduledRelease)} pane={newDocument}>
+          <ChooseNewDocumentDestinationBanner />
         </BannerHarness>
       </TestWrapper>,
     )
@@ -464,15 +563,24 @@ describe('document panel banners', () => {
   })
 
   it('offers to add the document to an active release but not a scheduled one', async () => {
+    // The published document has no version in the selected release
+    const notInRelease: Partial<DocumentPaneContextValue> = {
+      targetDocumentState: {
+        status: 'ready',
+        targetDocument: undefined,
+        scopeId: undefined,
+        variant: undefined,
+        siblings: {published: publishedStub, draft: undefined, version: undefined},
+      },
+    }
+
     await render(
       <TestWrapper schemaTypes={schemaTypes}>
-        <BannerHarness>
-          <DocumentNotInReleaseBanner documentId={DOCUMENT_ID} currentRelease={springRelease} />
-          <DocumentNotInReleaseBanner
-            documentId={DOCUMENT_ID}
-            currentRelease={scheduledRelease}
-            isScheduledRelease
-          />
+        <BannerHarness perspective={releasePerspective(springRelease)} pane={notInRelease}>
+          <DocumentNotInReleaseBanner />
+        </BannerHarness>
+        <BannerHarness perspective={releasePerspective(scheduledRelease)} pane={notInRelease}>
+          <DocumentNotInReleaseBanner />
         </BannerHarness>
       </TestWrapper>,
     )
@@ -508,7 +616,15 @@ describe('document panel banners', () => {
           <DocumentNotInVariantBanner bannerCase={{kind: 'create-in-drafts'}} />
           <DocumentNotInVariantBanner bannerCase={{kind: 'switch-to-drafts'}} />
         </BannerHarness>
-        <BannerHarness>
+        <BannerHarness
+          perspective={withVariant(draftsPerspective)}
+          pane={{
+            targetDocumentState: {
+              status: 'variant-definition-document-not-found',
+              requestedVariantName: 'alpha-audience',
+            } as TargetDocumentState,
+          }}
+        >
           <VariantDefinitionNotFoundBanner />
         </BannerHarness>
       </TestWrapper>,
@@ -785,9 +901,17 @@ describe('document panel banners', () => {
   it('explains missing update and create permissions', async () => {
     await render(
       <TestWrapper schemaTypes={schemaTypes}>
-        <BannerHarness>
-          <InsufficientPermissionBanner requiredPermission="update" />
-          <InsufficientPermissionBanner requiredPermission="create" />
+        <BannerHarness pane={{permissions: {granted: false, reason: ''}}}>
+          <InsufficientPermissionBanner />
+        </BannerHarness>
+        {/* A document that does not exist yet needs the permission to create it */}
+        <BannerHarness
+          pane={{
+            permissions: {granted: false, reason: ''},
+            value: {_id: DOCUMENT_ID, _type: 'article'},
+          }}
+        >
+          <InsufficientPermissionBanner />
         </BannerHarness>
       </TestWrapper>,
     )
@@ -799,16 +923,23 @@ describe('document panel banners', () => {
   })
 
   it('offers to resolve an obsolete draft', async () => {
+    const leftoverDraft: Partial<DocumentPaneContextValue> = {
+      targetDocumentState: readyState({published: publishedStub, draft: draftStub}),
+    }
+
     await render(
       <TestWrapper schemaTypes={schemaTypes}>
-        <BannerHarness
-          pane={{targetDocumentState: readyState({published: publishedStub, draft: draftStub})}}
-        >
-          {/* The diff view the `sanity/diff-view` plugin's document layout provides */}
-          <DiffViewContext value={{navigateDiffView: noop, compareVersions: undefined}}>
-            <ObsoleteDraftsFixture />
-          </DiffViewContext>
-        </BannerHarness>
+        {/* The diff view the `sanity/diff-view` plugin's document layout provides */}
+        <DiffViewContext value={{navigateDiffView: noop, compareVersions: undefined}}>
+          {/* A draft left over while the draft model is off */}
+          <BannerHarness draftsEnabled={false} pane={leftoverDraft}>
+            <ObsoleteDraftBanner />
+          </BannerHarness>
+          {/* A draft of a live-edit type */}
+          <BannerHarness typeName="liveEditArticle" pane={leftoverDraft}>
+            <ObsoleteDraftBanner />
+          </BannerHarness>
+        </DiffViewContext>
       </TestWrapper>,
     )
 
@@ -834,14 +965,13 @@ describe('document panel banners', () => {
 
     await render(
       <TestWrapper schemaTypes={schemaTypes}>
-        <BannerHarness>
-          <OpenReleaseToEditBanner documentId={versionId} isPinnedDraftOrPublished />
+        <BannerHarness pane={{displayed: {_id: versionId, _type: 'article'}}}>
+          <OpenReleaseToEditBanner />
         </BannerHarness>
-        <BannerHarness>
-          <OpenReleaseToEditBanner
-            documentId={`versions.rSpring.${DOCUMENT_ID}-other`}
-            isPinnedDraftOrPublished
-          />
+        <BannerHarness
+          pane={{displayed: {_id: `versions.rSpring.${DOCUMENT_ID}-other`, _type: 'article'}}}
+        >
+          <OpenReleaseToEditBanner />
         </BannerHarness>
       </TestWrapper>,
     )
@@ -942,15 +1072,61 @@ describe('document panel banners', () => {
   })
 
   it('shows scheduled release and scheduled draft override banners', async () => {
+    const scheduledDraftVersion = `versions.rScheduledDraft.${DOCUMENT_ID}`
+    mockReleases([scheduledRelease, scheduledDraftRelease])
+    vi.mocked(useDocumentVersions).mockReturnValue({
+      data: [scheduledDraftVersion],
+      versions: [
+        {
+          ...stub(scheduledDraftVersion, 'rScheduledDraft'),
+          _system: {
+            bundleId: 'rScheduledDraft',
+            group: {_ref: DOCUMENT_ID, _weak: true},
+            release: {_ref: scheduledDraftRelease._id, _weak: true},
+          },
+        } as VersionInfoDocumentStub,
+      ],
+      loading: false,
+      error: null,
+    })
+    // The scheduled draft is based on an earlier revision than the draft in view
+    vi.mocked(useScheduledDraftDocument).mockReturnValue({
+      firstDocument: {
+        _id: scheduledDraftVersion,
+        _type: 'article',
+        _rev: 'rev-scheduled',
+        _createdAt: CREATED_AT,
+        _updatedAt: UPDATED_AT,
+        _system: {base: {id: DOCUMENT_ID, rev: 'rev-earlier'}},
+      } as SanityDocument,
+      firstDocumentPreview: undefined,
+      firstDocumentValidation: undefined,
+      documentsCount: 1,
+      loading: false,
+      error: null,
+      previewLoading: false,
+    })
+
     await render(
       <TestWrapper schemaTypes={schemaTypes}>
-        <BannerHarness>
-          <ScheduledReleaseBanner currentRelease={scheduledRelease} />
-          <ScheduledReleaseBanner currentRelease={scheduledDraftRelease} />
-          <ScheduledDraftOverrideBanner
-            releaseId="_.releases.rScheduledDraft"
-            draftDocument={null}
-          />
+        <BannerHarness
+          perspective={releasePerspective(scheduledRelease)}
+          pane={{displayed: {_id: `versions.rScheduled.${DOCUMENT_ID}`, _type: 'article'}}}
+        >
+          <ScheduledReleaseBanner />
+        </BannerHarness>
+        <BannerHarness
+          perspective={releasePerspective(scheduledDraftRelease)}
+          pane={{displayed: {_id: scheduledDraftVersion, _type: 'article'}}}
+        >
+          <ScheduledReleaseBanner />
+        </BannerHarness>
+        <BannerHarness
+          pane={{
+            displayed: {_id: `drafts.${DOCUMENT_ID}`, _type: 'article', _rev: 'rev-2'},
+          }}
+        >
+          <ScheduledDraftOverrideBanner />
         </BannerHarness>
       </TestWrapper>,
     )
@@ -1035,25 +1211,3 @@ describe('document panel banners', () => {
     await settleChromaticEndState()
   })
 })
-
-function ObsoleteDraftsFixture() {
-  const schemaType = useSchema().get('article') as ObjectSchemaType
-  const displayed = {_id: DOCUMENT_ID, _type: 'article'}
-  return (
-    <>
-      <ObsoleteDraftBanner
-        displayed={displayed}
-        documentId={DOCUMENT_ID}
-        schemaType={schemaType}
-        i18nKey="banners.obsolete-draft.draft-model-inactive.text"
-      />
-      <ObsoleteDraftBanner
-        displayed={displayed}
-        documentId={DOCUMENT_ID}
-        schemaType={schemaType}
-        i18nKey="banners.live-edit-draft-banner.text"
-        isEditBlocking
-      />
-    </>
-  )
-}
