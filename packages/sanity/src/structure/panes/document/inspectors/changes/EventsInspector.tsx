@@ -1,10 +1,15 @@
 import {diffInput, wrap} from '@sanity/diff'
-import {type Path} from '@sanity/types'
+import {type Path, type SanityDocument} from '@sanity/types'
 import {BoundaryElementProvider, Card} from '@sanity/ui'
 import {motion} from 'motion/react'
 import {type ReactElement, type ReactNode, useMemo, useState} from 'react'
 import {useSyncObservable} from 'react-rx'
-import {type DocumentGroupEvent, type ObjectSchemaType, usePerspective} from 'sanity'
+import {
+  type DocumentGroupEvent,
+  type ObjectSchemaType,
+  type PublishDocumentVersionEvent,
+  usePerspective,
+} from 'sanity'
 import {DocumentChangeContext} from 'sanity/_singletons'
 import {Translate, useTranslation} from 'sanity/i18n'
 import {Spinner, Text, Flex, Box, Grid} from 'ui5'
@@ -21,7 +26,12 @@ import {useEditState} from '../../../../../core/hooks/useEditState'
 import {getTargetSiblings} from '../../../../../core/hooks/useTargetDocumentState'
 import {isReleaseDocument} from '../../../../../core/releases/store/types'
 import {useEvents} from '../../../../../core/store/events/EventsProvider'
-import {isNonSelectableTerminalEvent} from '../../../../../core/store/events/types'
+import {buildDocumentForDiffInput} from '../../../../../core/store/events/getDocumentChanges'
+import {
+  isNonSelectableTerminalEvent,
+  isPublishDocumentVersionEvent,
+} from '../../../../../core/store/events/types'
+import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {EventsTimelineMenu} from '../../timeline/events/EventsTimelineMenu'
 import {useDocumentPane} from '../../useDocumentPane'
@@ -49,21 +59,14 @@ function EventsFieldWrapper(props: FieldWrapperProps) {
   return props.path.length > 0 ? <ChangeFieldWrapper {...props} /> : props.children
 }
 
-function CompareWithPublishedView() {
-  const {documentId, documentType, schemaType, editState, displayed, targetDocumentState} =
-    useDocumentPane()
+function CompareWithPublishedView({
+  publishedComparisonBase,
+}: {
+  publishedComparisonBase: SanityDocument | null
+}) {
+  const {documentId, schemaType, editState, displayed} = useDocumentPane()
   const {selectedPerspective, selectedPerspectiveName, selectedReleaseId} = usePerspective()
   const {t} = useTranslation(structureLocaleNamespace)
-
-  // "Published" means this lane's published sibling, not the group's published document.
-  const siblings = getTargetSiblings(targetDocumentState)
-  const siblingScopeId = getPublishedSiblingScopeId(siblings)
-  const siblingEditState = useEditState(documentId, documentType, 'default', siblingScopeId)
-  const publishedComparisonBase = getPublishedComparisonBase({
-    siblings,
-    siblingVersion: siblingEditState.version,
-    published: editState?.published,
-  })
 
   const rootDiff = useMemo(() => {
     const diff = diffInput(
@@ -127,10 +130,32 @@ function CompareWithPublishedView() {
 }
 
 export function EventsInspector({showChanges}: {showChanges: boolean}): ReactElement {
-  const {documentId, schemaType, timelineError, value, formState} = useDocumentPane()
+  const {
+    documentId,
+    documentType,
+    schemaType,
+    editState,
+    displayed,
+    targetDocumentState,
+    timelineError,
+    value,
+    formState,
+  } = useDocumentPane()
+  const {params: paneParams} = usePaneRouter()
+  const {selectedPerspective, selectedPerspectiveName, selectedReleaseId} = usePerspective()
   const [scrollRef, setScrollRef] = useState<HTMLDivElement | null>(null)
 
   const {events, revision, sinceRevision, getChangesList} = useEvents()
+
+  // "Published" means this lane's published sibling, not the group's published document.
+  const siblings = getTargetSiblings(targetDocumentState)
+  const siblingScopeId = getPublishedSiblingScopeId(siblings)
+  const siblingEditState = useEditState(documentId, documentType, 'default', siblingScopeId)
+  const publishedComparisonBase = getPublishedComparisonBase({
+    siblings,
+    siblingVersion: siblingEditState.version,
+    published: editState?.published,
+  })
 
   const isComparingCurrent = !revision?.revisionId
   const changesList$ = useMemo(() => getChangesList(), [getChangesList])
@@ -146,17 +171,81 @@ export function EventsInspector({showChanges}: {showChanges: boolean}): ReactEle
 
   const {t} = useTranslation('studio')
 
+  // When a published document exists (e.g. created live or published via a release)
+  // but no publish event appears in this variant's event stream, fall back to
+  // diffing the live published document against the current draft/version so
+  // `@lastPublished` does not collapse onto the draft's own creation event.
+  const hasPublishedEventInHistory = useMemo(
+    () => events.some(isPublishDocumentVersionEvent),
+    [events],
+  )
+  const hasEditableCurrentVersion = selectedReleaseId
+    ? Boolean(editState?.version)
+    : selectedPerspective === 'drafts'
+      ? Boolean(editState?.draft)
+      : false
+  const canCompareWithPublished = Boolean(
+    publishedComparisonBase &&
+    hasEditableCurrentVersion &&
+    selectedPerspectiveName !== 'published' &&
+    displayed?._rev,
+  )
+  const currentVersionId = selectedReleaseId
+    ? editState?.version?._id || documentId
+    : displayed?._id || documentId
+
+  const publishedFallbackEvent = useMemo<PublishDocumentVersionEvent | null>(() => {
+    if (hasPublishedEventInHistory || !canCompareWithPublished || !publishedComparisonBase) {
+      return null
+    }
+    return {
+      type: 'publishDocumentVersion',
+      id: '@lastPublished',
+      documentId: currentVersionId,
+      revisionId: publishedComparisonBase._rev,
+      versionId: currentVersionId,
+      timestamp: publishedComparisonBase._updatedAt,
+      author: '',
+      publishCause: 'document.publish',
+      documentVariantType: selectedReleaseId ? 'version' : 'draft',
+    }
+  }, [
+    hasPublishedEventInHistory,
+    canCompareWithPublished,
+    publishedComparisonBase,
+    currentVersionId,
+    selectedReleaseId,
+  ])
+
+  const isSinceLastPublished = !paneParams?.since || paneParams.since === '@lastPublished'
+  const isComparingWithPublishedFallback = Boolean(
+    publishedFallbackEvent && isComparingCurrent && isSinceLastPublished,
+  )
+
+  const publishedFallbackDiff = useMemo(() => {
+    if (!isComparingWithPublishedFallback || !publishedComparisonBase || !displayed) {
+      return null
+    }
+    const fallbackDiff = diffInput(
+      wrap(buildDocumentForDiffInput(publishedComparisonBase), null),
+      wrap(buildDocumentForDiffInput(displayed), null),
+    ) as ObjectDiff
+    return fallbackDiff.isChanged ? fallbackDiff : null
+  }, [isComparingWithPublishedFallback, publishedComparisonBase, displayed])
+
+  const effectiveDiff = isComparingWithPublishedFallback ? publishedFallbackDiff : diff
+
   const documentContext: DocumentChangeContextInstance = useMemo(() => {
     return {
       documentId,
       schemaType,
       FieldWrapper: EventsFieldWrapper,
-      rootDiff: diff,
+      rootDiff: effectiveDiff,
       isComparingCurrent: isComparingCurrent && !formState?.readOnly,
       value,
       showFromValue: true,
     }
-  }, [diff, documentId, isComparingCurrent, formState?.readOnly, schemaType, value])
+  }, [effectiveDiff, documentId, isComparingCurrent, formState?.readOnly, schemaType, value])
 
   const [sinceEvent, toEvent] = useMemo(() => {
     if (!events) return [null, null]
@@ -167,25 +256,37 @@ export function EventsInspector({showChanges}: {showChanges: boolean}): ReactEle
     const fallbackToEvent =
       lastEvent && isNonSelectableTerminalEvent(lastEvent) ? null : lastEvent || null
     return [
-      events.find((e) => e.id === sinceRevision?.revisionId) || null,
+      isComparingWithPublishedFallback
+        ? publishedFallbackEvent
+        : events.find((e) => e.id === sinceRevision?.revisionId) || null,
       revisionEvent || fallbackToEvent,
     ]
-  }, [events, revision?.revisionId, sinceRevision?.revisionId])
+  }, [
+    events,
+    revision?.revisionId,
+    sinceRevision?.revisionId,
+    isComparingWithPublishedFallback,
+    publishedFallbackEvent,
+  ])
 
   const sinceEvents = useMemo(() => {
     // The sinceEvents need to account the toEvent showing only events that are older than the toEvent
-    if (!toEvent) return events.slice(1)
-    return events.slice(events.indexOf(toEvent) + 1).map((event) => {
-      // If the to event has a parent id, we need to remove the parent id from the since events or they won't be rendered, as they have no parent to expand.
-      if (
-        ('parentId' in toEvent && 'parentId' in event && event.parentId === toEvent.parentId) ||
-        ('parentId' in event && toEvent.id === event.parentId)
-      ) {
-        return {...event, parentId: undefined}
-      }
-      return event
-    })
-  }, [events, toEvent])
+    const olderEvents = !toEvent
+      ? events.slice(1)
+      : events.slice(events.indexOf(toEvent) + 1).map((event) => {
+          // If the to event has a parent id, we need to remove the parent id from the since events or they won't be rendered, as they have no parent to expand.
+          if (
+            ('parentId' in toEvent && 'parentId' in event && event.parentId === toEvent.parentId) ||
+            ('parentId' in event && toEvent.id === event.parentId)
+          ) {
+            return {...event, parentId: undefined}
+          }
+          return event
+        })
+    return publishedFallbackEvent && isComparingCurrent
+      ? [...olderEvents, publishedFallbackEvent]
+      : olderEvents
+  }, [events, toEvent, publishedFallbackEvent, isComparingCurrent])
   if (!events.length) {
     return (
       <Box paddingX={2}>
@@ -228,7 +329,7 @@ export function EventsInspector({showChanges}: {showChanges: boolean}): ReactEle
             placement="bottom-end"
           />
         </Grid>
-        {diffLoading && (
+        {!isComparingWithPublishedFallback && diffLoading && (
           <motion.div
             animate={{opacity: 1}}
             initial={{opacity: 0}}
@@ -251,8 +352,15 @@ export function EventsInspector({showChanges}: {showChanges: boolean}): ReactEle
               {showChanges && (
                 <Content
                   documentContext={documentContext}
-                  error={timelineError || diffError}
-                  loading={revision?.loading || sinceRevision?.loading || false}
+                  error={
+                    isComparingWithPublishedFallback ? timelineError : timelineError || diffError
+                  }
+                  loading={
+                    isComparingWithPublishedFallback
+                      ? false
+                      : revision?.loading || sinceRevision?.loading || false
+                  }
+                  publishedComparisonBase={publishedComparisonBase}
                   schemaType={schemaType}
                   sameRevisionSelected={Boolean(
                     sinceEvent && toEvent && sinceEvent.id === toEvent.id,
@@ -272,6 +380,7 @@ function Content({
   error,
   documentContext,
   loading,
+  publishedComparisonBase,
   schemaType,
   sameRevisionSelected,
   sinceEvent,
@@ -279,6 +388,7 @@ function Content({
   error?: Error | null
   documentContext: DocumentChangeContextInstance
   loading: boolean
+  publishedComparisonBase: SanityDocument | null
   schemaType: ObjectSchemaType
   sameRevisionSelected: boolean
   sinceEvent: DocumentGroupEvent | null
@@ -286,7 +396,7 @@ function Content({
   if (error) {
     return (
       <>
-        <CompareWithPublishedView />
+        <CompareWithPublishedView publishedComparisonBase={publishedComparisonBase} />
         {sinceEvent?.type !== 'historyCleared' && <ChangesError error={error} />}
       </>
     )
