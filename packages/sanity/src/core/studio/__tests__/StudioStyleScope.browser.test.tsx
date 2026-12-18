@@ -56,4 +56,20 @@ describe('StudioStyleScope', () => {
     expect(weightOf('inside')).toBe(MEDIUM)
     expect(weightOf('outside')).toBe(USER_AGENT_BOLD)
   })
+
+  it('yields to an attribute selector from editor or plugin CSS', async () => {
+    await renderWithTheme(
+      <>
+        <style>{'[data-weight="heavy"] { font-weight: 900; }'}</style>
+        <StudioStyleScope>
+          <strong data-testid="heavy" data-weight="heavy">
+            Editor bold
+          </strong>
+        </StudioStyleScope>
+      </>,
+    )
+
+    await expect.element(page.getByTestId('heavy')).toBeVisible()
+    expect(weightOf('heavy')).toBe(900)
+  })
 })

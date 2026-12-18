@@ -1,11 +1,13 @@
 import {PortalProvider} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
+import {getTheme_v2, rgba} from '@sanity/ui/theme'
 import {type ComponentType, type ReactNode, useState, useSyncExternalStore} from 'react'
 import {createPortal} from 'react-dom'
 import {createGlobalStyle, css, styled} from 'styled-components'
 
-import {studioStyleScope} from './GlobalStyle.css'
 import {useWorkspace} from './workspace'
+
+const SCROLLBAR_SIZE = 12 // px
+const SCROLLBAR_BORDER_SIZE = 4 // px
 
 // Construct a resize handle icon as a data URI, to be displayed in browsers that support the `::-webkit-resizer` selector.
 function buildResizeHandleDataUri(hexColor: string) {
@@ -40,7 +42,7 @@ const GlobalStyleSheet = createGlobalStyle<Props>(({theme, $documentEditorGutter
   `
 })
 
-// Reads the studio theme, which can set a custom font through `--font-family-base`.
+// `:where()` keeps each rule as specific as it is unscoped, so editor and plugin rules still win.
 const Scope = styled.div(({theme}) => {
   const {color, font} = getTheme_v2(theme)
 
@@ -48,10 +50,42 @@ const Scope = styled.div(({theme}) => {
     display: contents;
     font-family: ${font.text.family};
 
-    & *::-webkit-resizer {
+    :where(&) *::-webkit-resizer {
       background-image: ${buildResizeHandleDataUri(color.icon)};
       background-repeat: no-repeat;
       background-position: bottom right;
+    }
+
+    :where(&) *::-webkit-scrollbar {
+      width: ${SCROLLBAR_SIZE}px;
+      height: ${SCROLLBAR_SIZE}px;
+    }
+
+    :where(&) *::-webkit-scrollbar-corner {
+      background-color: transparent;
+    }
+
+    :where(&) *::-webkit-scrollbar-thumb {
+      background-clip: content-box;
+      background-color: var(--card-border-color, ${color.border});
+      border: ${SCROLLBAR_BORDER_SIZE}px solid transparent;
+    }
+
+    :where(&) *::-webkit-scrollbar-thumb:hover {
+      background-color: var(--card-muted-fg-color, ${color.muted.fg});
+    }
+
+    :where(&) *::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    :where(&) *::selection {
+      background-color: ${rgba(color.focusRing, 0.3)};
+    }
+
+    :where(&) b,
+    :where(&) strong {
+      font-weight: ${font.text.weights.medium};
     }
   `
 })
@@ -71,8 +105,8 @@ export function StudioStyleScope({children}: {children: ReactNode}): React.JSX.E
   const [portalElement, setPortalElement] = useState<HTMLDivElement | null>(null)
 
   return (
-    <Scope className={studioStyleScope}>
-      {body && createPortal(<Scope className={studioStyleScope} ref={setPortalElement} />, body)}
+    <Scope>
+      {body && createPortal(<Scope ref={setPortalElement} />, body)}
       <PortalProvider element={portalElement}>{children}</PortalProvider>
     </Scope>
   )
