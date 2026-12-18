@@ -1,6 +1,6 @@
 import {type SanityDocument} from '@sanity/types'
 import {Container} from '@sanity/ui'
-import {clsx} from 'clsx'
+import {clsx} from 'clsx/lite'
 import {useCallback, useEffect, useMemo, useState} from 'react'
 import {type GeneralPreviewLayoutKey} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'

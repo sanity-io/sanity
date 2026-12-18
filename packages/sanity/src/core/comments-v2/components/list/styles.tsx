@@ -1,6 +1,6 @@
 import {hues} from '@sanity/color'
 import {Card, type CardProps, useTheme_v2 as useThemeV2} from '@sanity/ui'
-import {clsx} from 'clsx'
+import {clsx} from 'clsx/lite'
 import {type CSSProperties} from 'react'
 
 import {COMMENTS_HIGHLIGHT_HUE_KEY} from '../../constants'

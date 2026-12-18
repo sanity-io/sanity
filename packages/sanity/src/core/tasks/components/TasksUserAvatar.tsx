@@ -1,7 +1,7 @@
 import {UserIcon} from '@sanity/icons/User'
 import {type User} from '@sanity/types'
 import {type AvatarSize, useTheme_v2 as useThemeV2} from '@sanity/ui'
-import {clsx} from 'clsx'
+import {clsx} from 'clsx/lite'
 import {type ComponentPropsWithRef, type CSSProperties} from 'react'
 import {Icon} from 'ui5'
 

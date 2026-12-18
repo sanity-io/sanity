@@ -1,5 +1,5 @@
 import {DialogProvider, type DialogProviderProps, useElementSize} from '@sanity/ui'
-import {clsx} from 'clsx'
+import {clsx} from 'clsx/lite'
 import {isHotkey} from 'is-hotkey-esm'
 import {type ComponentProps, useCallback, useMemo, useState} from 'react'
 import {type DocumentFieldActionNode, type DocumentInspectorMenuItem, type Path} from 'sanity'

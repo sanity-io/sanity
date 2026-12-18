@@ -4,7 +4,7 @@ import {EditIcon} from '@sanity/icons/Edit'
 import {LinkIcon} from '@sanity/icons/Link'
 import {UserIcon} from '@sanity/icons/User'
 import {TextSkeleton} from '@sanity/ui'
-import {clsx} from 'clsx'
+import {clsx} from 'clsx/lite'
 import {type ComponentProps} from 'react'
 import {IntentLink} from 'sanity/router'
 

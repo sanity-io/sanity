@@ -1,4 +1,4 @@
-import {clsx} from 'clsx'
+import {clsx} from 'clsx/lite'
 import {type ComponentPropsWithRef, type ElementType} from 'react'
 import {Text, type TextProps} from 'ui5'
 

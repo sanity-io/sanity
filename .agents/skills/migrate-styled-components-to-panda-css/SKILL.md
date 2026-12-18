@@ -70,7 +70,7 @@ merge with `clsx` (already a dependency):
 
 ```tsx
 import {Card} from '@sanity/ui'
-import {clsx} from 'clsx'
+import {clsx} from 'clsx/lite'
 import {type ComponentProps} from 'react'
 
 import {floatingCard} from './FloatingCard.css'

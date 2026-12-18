@@ -1,5 +1,5 @@
 import {RhombusFilledIcon} from '@sanity/icons/RhombusFilled'
-import {clsx} from 'clsx'
+import {clsx} from 'clsx/lite'
 import {type HTMLAttributes, type RefAttributes, type SVGProps} from 'react'
 
 import {inlineSize, rowSize, variantMark} from './VariantMark.css'

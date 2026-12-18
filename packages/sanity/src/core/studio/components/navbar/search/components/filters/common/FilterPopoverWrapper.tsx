@@ -1,5 +1,5 @@
 import {Card, useGlobalKeyDown, useLayer} from '@sanity/ui'
-import {clsx} from 'clsx'
+import {clsx} from 'clsx/lite'
 import {isHotkey} from 'is-hotkey-esm'
 import {type ComponentProps, type ReactNode, useCallback, useEffect, useState} from 'react'
 import FocusLock from 'react-focus-lock'

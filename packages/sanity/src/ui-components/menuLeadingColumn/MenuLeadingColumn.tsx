@@ -1,4 +1,4 @@
-import {clsx} from 'clsx'
+import {clsx} from 'clsx/lite'
 import {type HTMLAttributes, type RefAttributes} from 'react'
 
 import {menuLeadingColumn} from './MenuLeadingColumn.css'

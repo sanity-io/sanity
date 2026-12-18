@@ -1,5 +1,5 @@
 import {rem, Skeleton, TextSkeleton} from '@sanity/ui'
-import {clsx} from 'clsx'
+import {clsx} from 'clsx/lite'
 import {styled} from 'styled-components'
 import {Text, Flex, Box} from 'ui5'
 import {getDevicePixelRatio} from 'use-device-pixel-ratio'

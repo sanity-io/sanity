@@ -1,6 +1,6 @@
 import {type User} from '@sanity/types'
 import {Avatar, type AvatarProps} from '@sanity/ui'
-import {clsx} from 'clsx'
+import {clsx} from 'clsx/lite'
 import {useMemo} from 'react'
 
 import {commentsAvatar} from './CommentsAvatar.css'

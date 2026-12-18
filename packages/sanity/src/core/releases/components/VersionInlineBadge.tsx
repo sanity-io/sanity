@@ -1,5 +1,5 @@
 import {type BadgeTone} from '@sanity/ui'
-import {clsx} from 'clsx'
+import {clsx} from 'clsx/lite'
 import {type ComponentProps, type PointerEvent, type ReactNode, useRef, useState} from 'react'
 
 import {
