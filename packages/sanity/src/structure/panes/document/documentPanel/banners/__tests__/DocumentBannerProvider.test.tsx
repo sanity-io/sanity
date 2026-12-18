@@ -1,5 +1,5 @@
 import {render, screen} from '@testing-library/react'
-import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
+import {beforeEach, describe, expect, expectTypeOf, it, type Mock, vi} from 'vitest'
 
 import {useArchivedReleaseDocumentBanner} from '../ArchivedReleaseDocumentBanner'
 import {useCanvasLinkedBanner} from '../CanvasLinkedBanner'
@@ -52,7 +52,7 @@ vi.mock('../VariantDefinitionNotFoundBanner', () => ({
 type BannerHook = () => DocumentBannerDescription | null
 
 /** Every banner, in the order the pane decides between them. */
-const PRIORITY: [DocumentBannerId, BannerHook][] = [
+const PRIORITY = [
   ['archived-release', useArchivedReleaseDocumentBanner],
   ['deleted-document', useDeletedDocumentBanner],
   ['choose-new-document-destination', useChooseNewDocumentDestinationBanner],
@@ -72,11 +72,11 @@ const PRIORITY: [DocumentBannerId, BannerHook][] = [
   ['unpublished-document', useUnpublishedDocumentBanner],
   ['see-draft', useSeeDraftBanner],
   ['open-release-to-edit', useOpenReleaseToEditBanner],
-]
+] as const satisfies readonly (readonly [DocumentBannerId, BannerHook])[]
 
 function applies(...ids: DocumentBannerId[]) {
   for (const [id, hook] of PRIORITY) {
-    vi.mocked(hook as Mock<BannerHook>).mockReturnValue(ids.includes(id) ? {id, content: id} : null)
+    vi.mocked(hook as Mock<BannerHook>).mockReturnValue(ids.includes(id) ? {content: id} : null)
   }
 }
 
@@ -95,6 +95,23 @@ function renderProvider() {
 describe('DocumentBannerProvider', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+  })
+
+  it('lists every banner id in this test', () => {
+    expectTypeOf<(typeof PRIORITY)[number][0]>().toEqualTypeOf<DocumentBannerId>()
+  })
+
+  it('gives each banner its own id', () => {
+    const shownIds = PRIORITY.map(([id]) => {
+      applies(id)
+      const {unmount} = renderProvider()
+      const shownId = screen.getByTestId('shown-banner').textContent
+      unmount()
+      return shownId
+    })
+
+    expect(shownIds).toEqual(PRIORITY.map(([id]) => id))
+    expect(new Set(shownIds).size).toBe(PRIORITY.length)
   })
 
   it('shares no banner when none applies', () => {

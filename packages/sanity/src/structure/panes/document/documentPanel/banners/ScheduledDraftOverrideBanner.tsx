@@ -104,7 +104,6 @@ export function useScheduledDraftOverrideBanner(): DocumentBannerDescription | n
   }
 
   return {
-    id: 'scheduled-draft-override',
     tone: 'caution',
     icon: WarningOutlineIcon,
     content: (

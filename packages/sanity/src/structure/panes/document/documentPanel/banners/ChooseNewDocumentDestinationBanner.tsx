@@ -95,7 +95,6 @@ export function useChooseNewDocumentDestinationBanner(): DocumentBannerDescripti
     : undefined
 
   return {
-    id: 'choose-new-document-destination',
     tone: 'caution',
     icon: WarningOutlineIcon,
     testId: 'choose-new-document-destination-banner',

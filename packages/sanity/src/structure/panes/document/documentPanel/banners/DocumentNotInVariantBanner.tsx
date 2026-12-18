@@ -280,7 +280,6 @@ export function useNotInVariantBanner(
   const sentenceKey = yields || addsToRelease ? (STATEMENT_KEYS[i18nKey] ?? i18nKey) : i18nKey
 
   return {
-    id: 'document-not-in-variant',
     truncateChips: true,
     tone: 'neutral',
     icon: InfoOutlineIcon,

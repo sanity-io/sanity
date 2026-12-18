@@ -32,7 +32,6 @@ export function useScheduledReleaseBanner(): DocumentBannerDescription | null {
   const tone = getReleaseTone(selectedPerspective ?? LATEST)
 
   return {
-    id: 'scheduled-release',
     tone,
     icon: LockIcon,
     testId: 'scheduled-release-banner',

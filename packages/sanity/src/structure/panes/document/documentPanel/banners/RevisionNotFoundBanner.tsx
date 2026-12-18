@@ -16,7 +16,6 @@ export function useRevisionNotFoundBanner(): DocumentBannerDescription | null {
   if (!allowed || !revisionNotFound) return null
 
   return {
-    id: 'revision-not-found',
     tone: 'caution',
     icon: WarningOutlineIcon,
     testId: 'revision-not-found-banner',

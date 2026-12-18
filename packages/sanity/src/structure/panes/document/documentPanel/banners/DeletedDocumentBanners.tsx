@@ -34,7 +34,6 @@ export function useDeletedDocumentBanner(): DocumentBannerDescription | null {
   }
 
   return {
-    id: 'deleted-document',
     icon: ReadOnlyIcon,
     testId: 'deleted-document-banner',
     content: (
@@ -78,7 +77,6 @@ export function useArchivedSelectedReleaseBanner(): DocumentBannerDescription | 
   if (!allowed || !ready || !release) return null
 
   return {
-    id: 'archived-selected-release',
     tone: 'caution',
     icon: DocumentRemoveIcon,
     testId: 'deleted-release-banner',

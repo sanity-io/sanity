@@ -51,7 +51,6 @@ export function useUnpublishedDocumentBanner(): DocumentBannerDescription | null
     selectedPerspective.metadata?.title || tCore('release.placeholder-untitled-release')
 
   return {
-    id: 'unpublished-document',
     tone: 'critical',
     icon: UnpublishIcon,
     content: (

@@ -36,7 +36,6 @@ export function useSeeDraftBanner(): DocumentBannerDescription | null {
   }
 
   return {
-    id: 'see-draft',
     // Variants on: neutral grey, since purple (suggest) is the variants tone and this banner is about
     // drafts. Variants off: purple, as before.
     tone: variantsEnabled ? 'neutral' : 'suggest',

@@ -79,7 +79,6 @@ export function useOpenReleaseToEditBanner(): DocumentBannerDescription | null {
   const fallback = tCore('release.placeholder-untitled-release')
 
   return {
-    id: 'open-release-to-edit',
     tone,
     testId: 'open-release-to-edit-banner',
     content: (

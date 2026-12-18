@@ -22,7 +22,6 @@ export function useVariantDefinitionNotFoundBanner(): DocumentBannerDescription 
   if (bannerCase.kind !== 'definition-not-found') return null
 
   return {
-    id: 'variant-definition-not-found',
     truncateChips: true,
     tone: 'caution',
     icon: WarningOutlineIcon,
