@@ -1,5 +1,11 @@
-import {ChannelError, ConnectionFailedError, DisconnectError} from '@sanity/client'
-import {defer, EMPTY, of, Subject} from 'rxjs'
+import {
+  ChannelError,
+  ClientError,
+  ConnectionFailedError,
+  createClient,
+  DisconnectError,
+} from '@sanity/client'
+import {defer, EMPTY, NEVER, of, Subject, throwError} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {registerListenerErrorHandler} from '../listenerErrorHandlers'
@@ -532,6 +538,89 @@ describe('reconnectListener', () => {
     listener.current().error(internalError())
     await vi.advanceTimersByTimeAsync(1_000)
     expect(listener.connections).toHaveLength(4)
+  })
+
+  describe('401 session errors with a client', () => {
+    function createTestClient() {
+      return createClient({
+        projectId: 'abc',
+        dataset: 'production',
+        apiVersion: '2024-08-27',
+        useCdn: false,
+      })
+    }
+
+    it('reauthorizes via /users/me and parks when the request handler claims an expired session', () => {
+      const client = createTestClient()
+      const request = vi.spyOn(client.observable, 'request').mockReturnValue(NEVER)
+
+      const {current, events, errors, connections} = subscribe({...noJitter, client})
+      current().next({type: 'welcome'})
+      current().error(new ConnectionFailedError('Unauthorized', {status: 401}))
+
+      expect(request).toHaveBeenCalledWith({url: '/users/me', tag: 'listener.reauthorize'})
+      expect(events).toEqual([{type: 'welcome'}, {type: 'reconnect'}])
+      expect(errors).toEqual([])
+      expect(connections).toHaveLength(1)
+    })
+
+    it('reconnects after /users/me succeeds and stops if the listener keeps rejecting with 401', () => {
+      const client = createTestClient()
+      const request = vi.spyOn(client.observable, 'request').mockReturnValue(of({id: 'user-1'}))
+
+      let completed = false
+      const listener = createListener()
+      const events: ListenerEvent[] = []
+      const errors: unknown[] = []
+      listener.listener$.pipe(reconnectListener({...noJitter, client})).subscribe({
+        next: (event) => events.push(event),
+        error: (err) => errors.push(err),
+        complete: () => {
+          completed = true
+        },
+      })
+
+      listener.current().error(new ConnectionFailedError('Unauthorized', {status: 401}))
+      expect(request).toHaveBeenCalledTimes(1)
+      expect(listener.connections).toHaveLength(2)
+
+      listener.current().error(new ConnectionFailedError('Unauthorized', {status: 401}))
+      expect(request).toHaveBeenCalledTimes(2)
+      expect(listener.connections).toHaveLength(3)
+
+      // Third 401 without an open connection exceeds the credential check limit and terminates
+      listener.current().error(new ConnectionFailedError('Unauthorized', {status: 401}))
+      expect(request).toHaveBeenCalledTimes(2)
+      expect(completed).toBe(true)
+      expect(errors).toEqual([])
+      expect(events).toEqual([{type: 'reconnect'}])
+    })
+
+    it('completes without error when /users/me itself rejects with 401', () => {
+      const client = createTestClient()
+      const unauthorized = new ClientError({
+        statusCode: 401,
+        headers: {},
+        body: {error: 'Unauthorized', errorCode: 'SIO-401-AEX'},
+        url: 'https://abc.api.sanity.io/v2024-08-27/users/me',
+        method: 'GET',
+      } as never)
+      vi.spyOn(client.observable, 'request').mockReturnValue(throwError(() => unauthorized))
+
+      let completed = false
+      const listener = createListener()
+      const errors: unknown[] = []
+      listener.listener$.pipe(reconnectListener({...noJitter, client})).subscribe({
+        error: (err) => errors.push(err),
+        complete: () => {
+          completed = true
+        },
+      })
+
+      listener.current().error(new ConnectionFailedError('Unauthorized', {status: 401}))
+      expect(completed).toBe(true)
+      expect(errors).toEqual([])
+    })
   })
 })
 

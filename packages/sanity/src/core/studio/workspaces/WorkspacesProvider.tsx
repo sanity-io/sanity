@@ -12,7 +12,7 @@ import {
   useEffectEvent,
 } from 'react'
 import {useSyncObservable, useObservableSubject} from 'react-rx'
-import {firstValueFrom} from 'rxjs'
+import {firstValueFrom, type Subscription} from 'rxjs'
 import {take} from 'rxjs/operators'
 import {
   ConfigErrorContext,
@@ -24,7 +24,7 @@ import {
 
 import {prepareConfig} from '../../config/prepareConfig'
 import {type Config, type WorkspaceSummary} from '../../config/types'
-import {type AuthStore} from '../../store/auth/types'
+import {type AuthState, type AuthStore} from '../../store/auth/types'
 import {registerListenerErrorHandler} from '../../util/listenerErrorHandlers'
 import {getStudioBasePath} from '../registerStudio/getStudioBasePath'
 import {getApiErrorCode} from '../requestErrors/classify'
@@ -232,6 +232,45 @@ export function WorkspacesProvider({
     [],
   )
 
+  // After a forced logout, the first signed-in state the store emits once `logout()` has settled
+  // counts as signing in again (in another tab, with a token in the URL, or with a new token from
+  // the dashboard), and clears the `unauthorized` claim so a later expiry logs out again. The token
+  // and user don't have to change: the dashboard store never shows signed out and only gets a new
+  // token. Subscribed synchronously when logout starts (and owned here rather than in
+  // `WorkspacesClaimProvider`) so fast refreshes and CORS takeovers cannot miss the emission.
+  const forcedLogoutSubscription = useRef<Subscription | undefined>(undefined)
+  useEffect(() => () => forcedLogoutSubscription.current?.unsubscribe(), [])
+
+  const watchForcedLogout = useCallback(
+    (
+      claim: Extract<RequestErrorClaim, {type: 'unauthorized'}>,
+      auth: AuthStore,
+      loggedOut: Promise<void>,
+    ) => {
+      forcedLogoutSubscription.current?.unsubscribe()
+      forcedLogoutSubscription.current = undefined
+      if (!auth.state) return
+
+      let logoutSettled = false
+      const onSettled = () => {
+        logoutSettled = true
+      }
+      void loggedOut.then(onSettled, onSettled)
+
+      let subscription: Subscription | undefined
+      subscription = auth.state.subscribe((state) => {
+        if (!logoutSettled || !state.authenticated) return
+        subscription?.unsubscribe()
+        if (forcedLogoutSubscription.current === subscription) {
+          forcedLogoutSubscription.current = undefined
+        }
+        requestErrorChannel.clearUnauthorized(claim)
+      })
+      forcedLogoutSubscription.current = subscription
+    },
+    [requestErrorChannel],
+  )
+
   const handleCorsResolved = useCallback(() => {
     // Recheck succeeded — clear the error and let `caught` resubscribe.
     setCorsError(undefined)
@@ -288,6 +327,7 @@ export function WorkspacesProvider({
             hasConfigError={!!configError}
             hasLoggedOutClaim={hasLoggedOutClaim}
             rememberLoggedOutClaim={rememberLoggedOutClaim}
+            onForcedLogout={watchForcedLogout}
             workspaces={workspaces}
           >
             {children}
@@ -304,12 +344,31 @@ function loggedOutReasonOf(
   return getApiErrorCode(claim.error) === 'SIO-401-AEX' ? 'session-expired' : 'session-not-found'
 }
 
+function resolveUnauthorizedAuthStore(
+  workspaces: WorkspaceSummary[] | null,
+  unauthorizedClaim: Extract<RequestErrorClaim, {type: 'unauthorized'}>,
+): AuthStore | undefined {
+  if (!workspaces) return undefined
+  // The claim names the auth store when the rejected request went
+  // through one of its clients, which matters when workspaces of one
+  // project have different stores (an OAuth workspace keeps its own
+  // session). Otherwise, the first workspace matching the projectId: legacy
+  // sessions are project-scoped, so any of them has the right logout.
+  return (
+    unauthorizedClaim.authStore ??
+    (unauthorizedClaim.projectId
+      ? workspaces.find((workspace) => workspace.projectId === unauthorizedClaim.projectId)?.auth
+      : workspaces[0]?.auth)
+  )
+}
+
 function WorkspacesClaimProvider({
   children,
   requestErrorChannel,
   hasConfigError,
   hasLoggedOutClaim,
   rememberLoggedOutClaim,
+  onForcedLogout,
   workspaces,
 }: {
   children: ReactNode
@@ -317,6 +376,11 @@ function WorkspacesClaimProvider({
   hasConfigError: boolean
   hasLoggedOutClaim: (claim: Extract<RequestErrorClaim, {type: 'unauthorized'}>) => boolean
   rememberLoggedOutClaim: (claim: Extract<RequestErrorClaim, {type: 'unauthorized'}>) => void
+  onForcedLogout: (
+    claim: Extract<RequestErrorClaim, {type: 'unauthorized'}>,
+    auth: AuthStore,
+    loggedOut: Promise<void>,
+  ) => void
   workspaces: WorkspaceSummary[] | null
 }) {
   // `null` initial value (rather than undefined) so react-rx provides a
@@ -336,26 +400,18 @@ function WorkspacesClaimProvider({
   // Need access to the current `workspaces` without triggering setup/teardown on change
   const handleLogout = useEffectEvent(
     (unauthorizedClaim: Extract<RequestErrorClaim, {type: 'unauthorized'}>) => {
-      if (!workspaces) return
-      // The claim names the auth store when the rejected request went
-      // through one of its clients, which matters when workspaces of one
-      // project have different stores (an OAuth workspace keeps its own
-      // session). Otherwise, the first workspace matching the projectId: legacy
-      // sessions are project-scoped, so any of them has the right logout.
-      const auth =
-        unauthorizedClaim.authStore ??
-        (unauthorizedClaim.projectId
-          ? workspaces.find((workspace) => workspace.projectId === unauthorizedClaim.projectId)
-              ?.auth
-          : workspaces[0]?.auth)
+      const auth = resolveUnauthorizedAuthStore(workspaces, unauthorizedClaim)
       if (!auth?.logout) return
-      auth.logout({reason: loggedOutReasonOf(unauthorizedClaim)}).catch((logoutErr) => {
+      const loggedOut = auth.logout({reason: loggedOutReasonOf(unauthorizedClaim)})
+      loggedOut.catch((logoutErr) => {
         // The logout request itself failed (likely network). The channel's
         // dedupe prevents recursion; just log so a dev can diagnose.
         console.warn('[sanity] Forced logout failed:', logoutErr)
       })
+      onForcedLogout(unauthorizedClaim, auth, loggedOut)
     },
   )
+
   // Fire forced logout on a verified `unauthorized` claim. Done in an
   // effect so the logout call doesn't run during a render commit.
   useEffect(() => {
