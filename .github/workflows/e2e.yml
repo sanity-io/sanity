@@ -85,7 +85,7 @@ jobs:
   # unrelated PRs from different authors running in parallel.
   throttle:
     name: Wait for E2E slot
-    timeout-minutes: 90
+    timeout-minutes: 360
     runs-on: ubuntu-latest
     needs: [check]
     if: needs.check.outputs.has_code_changes == 'true'
@@ -99,30 +99,32 @@ jobs:
           ACTOR: ${{ github.actor }}
           RUN_ID: ${{ github.run_id }}
           MAX_CONCURRENT: "3"
-          POLL_INTERVAL_SECONDS: "30"
+          # Each waiting run polls once per interval against the repository's GITHUB_TOKEN
+          # rate limit, so keep the interval long enough for a whole stack to wait at once.
+          POLL_INTERVAL_SECONDS: "120"
+          MAX_CONSECUTIVE_FAILURES: "5"
         run: |
           failures=0
           while true; do
             if ahead=$(gh api \
               -X GET "repos/${GITHUB_REPOSITORY}/actions/workflows/e2e.yml/runs" \
-              -f status=in_progress \
               -f event=pull_request \
               -f actor="${ACTOR}" \
               -F per_page=100 \
-              --jq "[.workflow_runs[] | select(.id < ${RUN_ID})] | length"); then
+              --jq "[.workflow_runs[] | select(.id < ${RUN_ID}) | select(.status == \"queued\" or .status == \"in_progress\")] | length"); then
               failures=0
               if [ "$ahead" -lt "$MAX_CONCURRENT" ]; then
-                echo "Slot available ($ahead earlier in-progress run(s) for ${ACTOR}, limit ${MAX_CONCURRENT}). Proceeding."
+                echo "Slot available ($ahead earlier active run(s) for ${ACTOR}, limit ${MAX_CONCURRENT}). Proceeding."
                 exit 0
               fi
-              echo "Waiting for E2E slot: $ahead earlier in-progress run(s) for ${ACTOR} (limit ${MAX_CONCURRENT}). Checking again in ${POLL_INTERVAL_SECONDS}s..."
+              echo "Waiting for E2E slot: $ahead earlier active run(s) for ${ACTOR} (limit ${MAX_CONCURRENT}). Checking again in ${POLL_INTERVAL_SECONDS}s..."
             else
               failures=$((failures + 1))
-              if [ "$failures" -ge 3 ]; then
+              if [ "$failures" -ge "$MAX_CONSECUTIVE_FAILURES" ]; then
                 echo "::warning::Failed to query workflow runs ${failures} times; proceeding without throttling."
                 exit 0
               fi
-              echo "::warning::Failed to query workflow runs (attempt ${failures}/3); retrying in ${POLL_INTERVAL_SECONDS}s..."
+              echo "::warning::Failed to query workflow runs (attempt ${failures}/${MAX_CONSECUTIVE_FAILURES}); retrying in ${POLL_INTERVAL_SECONDS}s..."
             fi
             sleep "$POLL_INTERVAL_SECONDS"
           done
@@ -391,11 +393,17 @@ jobs:
   e2e-status:
     name: "E2E Status"
     runs-on: ubuntu-latest
-    needs: [playwright-test, older-browsers-smoke, deploy-report]
+    needs: [throttle, playwright-test, older-browsers-smoke, deploy-report]
     if: ${{ !cancelled() }}
     steps:
       - name: Check E2E test matrix status
         run: |
+          throttle_result="${{ needs.throttle.result }}"
+          if [ "$throttle_result" != "success" ] && [ "$throttle_result" != "skipped" ]; then
+            echo "E2E slot gate failed with status: $throttle_result"
+            exit 1
+          fi
+
           result="${{ needs.playwright-test.result }}"
           report_url="${{ needs.deploy-report.outputs.report_url }}"
 
