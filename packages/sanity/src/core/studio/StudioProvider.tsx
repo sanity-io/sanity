@@ -14,6 +14,7 @@ import {ActiveWorkspaceMatcher} from './activeWorkspaceMatcher/ActiveWorkspaceMa
 import {AuthBoundary} from './AuthBoundary'
 import {ColorSchemeProvider} from './colorScheme'
 import {Z_OFFSET} from './constants'
+import {StudioStyleScope} from './GlobalStyle'
 import {PreloadNavbarData} from './preloadNavbarData'
 import {AuthenticateScreen} from './screens/AuthenticateScreen'
 import {NotAuthenticatedScreen} from './screens/NotAuthenticatedScreen'
@@ -102,17 +103,19 @@ export function StudioProvider({
                     >
                       <ActiveWorkspaceLocaleProvider>
                         <StudioThemeProvider>
-                          <UserColorManagerProvider>
-                            <ConfigErrorGate>
-                              <AuthBoundary
-                                LoadingComponent={LoadingBlock}
-                                AuthenticateComponent={AuthenticateScreen}
-                                NotAuthenticatedComponent={NotAuthenticatedScreen}
-                              >
-                                {_children}
-                              </AuthBoundary>
-                            </ConfigErrorGate>
-                          </UserColorManagerProvider>
+                          <StudioStyleScope>
+                            <UserColorManagerProvider>
+                              <ConfigErrorGate>
+                                <AuthBoundary
+                                  LoadingComponent={LoadingBlock}
+                                  AuthenticateComponent={AuthenticateScreen}
+                                  NotAuthenticatedComponent={NotAuthenticatedScreen}
+                                >
+                                  {_children}
+                                </AuthBoundary>
+                              </ConfigErrorGate>
+                            </UserColorManagerProvider>
+                          </StudioStyleScope>
                         </StudioThemeProvider>
                       </ActiveWorkspaceLocaleProvider>
                     </ActiveWorkspaceMatcher>
