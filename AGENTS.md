@@ -106,6 +106,7 @@ load anymore (`ViteDevServerStoppedErrorScreen`) is imported eagerly.
 - When an entry's export list changes, regenerate two things:
   - The exports snapshot: `pnpm vitest run --project=sanity packages/sanity/test/exports.test.ts -u`, no build needed.
   - The d.ts fixtures: `pnpm generate:dts-exports` in `packages/@repo/test-dts-exports`, after a full `pnpm build`.
+- The CLI reads `sanity/_deprecated-exports.json` to report deprecated imports. When a deprecation changes, run `pnpm generate:deprecated-exports` in `packages/@repo/test-dts-exports` after a full `pnpm build`.
 - `@repo/test-dts-exports` fixtures are the authority on the type surface. When a dts-tooling bump
   drops names from a fixture, check each name before regenerating:
   - A dropped `@public` type belongs on the barrel as a type-only re-export.
