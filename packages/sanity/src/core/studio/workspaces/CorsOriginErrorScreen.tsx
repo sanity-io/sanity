@@ -2,7 +2,6 @@
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {Card} from '@sanity/ui'
 import {type ReactNode, useMemo} from 'react'
-import {styled} from 'styled-components'
 import {Heading, Text, Flex, VStack, Grid, Box} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
@@ -11,6 +10,7 @@ import {
   DeployStudioCommand,
   STUDIO_REGISTRATION_DOCS_URL,
 } from '../registerStudio/DeployStudioCommand'
+import {centeredContainer, contentWrapper, helpLink} from './CorsOriginErrorScreen.css'
 
 const CORS_DOCS_URL = 'https://www.sanity.io/docs/cors'
 
@@ -49,28 +49,6 @@ interface CorsOriginErrorScreenProps {
   withCredentials?: boolean
 }
 
-const CenteredContainer = styled(Flex)`
-  min-height: 100vh;
-  box-sizing: border-box;
-`
-
-const ContentWrapper = styled(Box)`
-  width: 100%;
-  max-width: 640px;
-`
-
-const HelpLink = styled.a`
-  color: var(--card-link-fg-color);
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25em;
-
-  &:hover {
-    text-decoration: underline;
-  }
-`
-
 // Origins that are offered the "Register Studio" option: a host with a
 // domain. Localhost and bare IP addresses are development origins, which
 // only need a CORS origin.
@@ -87,7 +65,8 @@ function DocsHelpLink(props: DocsHelpLinkProps) {
   const {children, href, testId} = props
   return (
     <Text size={1} as="div" trim={true}>
-      <HelpLink
+      <a
+        className={helpLink}
         data-testid={testId}
         href={href}
         rel="noopener noreferrer"
@@ -95,7 +74,7 @@ function DocsHelpLink(props: DocsHelpLinkProps) {
         target="_blank"
       >
         {children}
-      </HelpLink>
+      </a>
     </Text>
   )
 }
@@ -156,8 +135,8 @@ export function CorsOriginErrorScreen(props: CorsOriginErrorScreenProps) {
   if (allowed && !withCredentials) {
     return (
       <Card data-testid="studio-error-screen" data-error="CORS credentials disabled" height="fill">
-        <CenteredContainer alignItems="center" justifyContent="center" padding={4}>
-          <ContentWrapper paddingBottom={5}>
+        <Flex className={centeredContainer} alignItems="center" justifyContent="center" padding={4}>
+          <Box className={contentWrapper} paddingBottom={5}>
             <VStack gap={5}>
               <Heading as="h1" size={2} trim>
                 Enable credentials for this Studio
@@ -188,16 +167,16 @@ export function CorsOriginErrorScreen(props: CorsOriginErrorScreenProps) {
                 </DocsHelpLink>
               </Flex>
             </VStack>
-          </ContentWrapper>
-        </CenteredContainer>
+          </Box>
+        </Flex>
       </Card>
     )
   }
 
   return (
     <Card data-testid="studio-error-screen" data-error="CORS origin error" height="fill">
-      <CenteredContainer alignItems="center" justifyContent="center" padding={4}>
-        <ContentWrapper paddingBottom={5}>
+      <Flex className={centeredContainer} alignItems="center" justifyContent="center" padding={4}>
+        <Box className={contentWrapper} paddingBottom={5}>
           <VStack gap={5}>
             <Heading as="h1" size={2} trim>
               Connect this Studio to your project
@@ -284,8 +263,8 @@ export function CorsOriginErrorScreen(props: CorsOriginErrorScreenProps) {
               </DocsHelpLink>
             </Flex>
           </VStack>
-        </ContentWrapper>
-      </CenteredContainer>
+        </Box>
+      </Flex>
     </Card>
   )
 }
