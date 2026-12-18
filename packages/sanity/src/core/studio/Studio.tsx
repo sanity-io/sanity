@@ -1,7 +1,7 @@
 /* disabling for now because the imports trigger side effects causing test snapshots to update */
 import {type Config} from '../config/types'
 import {type StudioThemeColorSchemeKey} from '../theme/types'
-import {GlobalStyle, StudioStyleScope} from './GlobalStyle'
+import {GlobalStyle} from './GlobalStyle'
 import {type RouterHistory} from './router/types'
 import {StudioLayout} from './StudioLayout'
 import {StudioProvider} from './StudioProvider'
@@ -121,9 +121,7 @@ export function Studio(props: StudioProps): React.JSX.Element {
       unstable_importMapUrl={unstable_importMapUrl}
     >
       {globalStyles && <GlobalStyle />}
-      <StudioStyleScope>
-        <StudioLayout />
-      </StudioStyleScope>
+      <StudioLayout />
     </StudioProvider>
   )
 }

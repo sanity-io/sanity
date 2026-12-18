@@ -2,11 +2,16 @@ import {ThemeProvider} from '@sanity/ui'
 import {Popover} from '@sanity/ui/popover'
 import {buildTheme} from '@sanity/ui/theme'
 import {type ReactNode} from 'react'
-import {describe, expect, it} from 'vitest'
+import {describe, expect, it, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {StudioStyleScope} from '../GlobalStyle'
+import {StudioLayout} from '../StudioLayout'
+
+vi.mock('../studio-components-hooks/useLayoutComponent', () => ({
+  useLayoutComponent: () => () => <strong data-testid="layout">Layout</strong>,
+}))
 
 const theme = buildTheme()
 const MEDIUM = theme.v2?.font.text.weights.medium
@@ -21,6 +26,13 @@ function weightOf(testId: string) {
 }
 
 describe('StudioStyleScope', () => {
+  it('applies to a studio rendered with StudioLayout, outside of Studio', async () => {
+    await renderWithTheme(<StudioLayout />)
+
+    await expect.element(page.getByTestId('layout')).toBeVisible()
+    expect(weightOf('layout')).toBe(MEDIUM)
+  })
+
   it("applies the studio's base styles to its tree and to what it portals into document.body", async () => {
     expect(MEDIUM).not.toBe(USER_AGENT_BOLD)
     await renderWithTheme(
