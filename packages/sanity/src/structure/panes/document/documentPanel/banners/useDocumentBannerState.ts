@@ -187,24 +187,33 @@ export function useDocumentBannerState({isFormView}: {isFormView: boolean}): Doc
     )
   }, [documentVersions, filteredReleases, targetDocumentState])
 
+  // Variant versions have opaque ids, so whether a variant document is displayed comes from the
+  // resolved target rather than from the id.
+  const displayedVariantTarget =
+    targetDocumentState.status === 'ready' &&
+    targetDocumentState.variant &&
+    displayed?._id &&
+    targetDocumentState.targetDocument?._id === displayed._id
+      ? targetDocumentState.targetDocument
+      : undefined
+  const displayedIsDraft = Boolean(
+    displayed?._id &&
+    (isDraftId(displayed._id) ||
+      (displayedVariantTarget && isDraftVersion(displayedVariantTarget))),
+  )
+
+  // Only a draft shown in the drafts perspective can override the scheduled draft, so the scheduled
+  // draft document (which validates the release's documents) is only loaded then.
   const {firstDocument: scheduledDraftDocument} = useScheduledDraftDocument(
-    scheduledCardinalityOneRelease?._id,
+    selectedPerspective === 'drafts' && displayedIsDraft
+      ? scheduledCardinalityOneRelease?._id
+      : undefined,
   )
 
   return useMemo((): DocumentBannerState => {
     const isScheduledRelease =
       isReleaseDocument(selectedPerspective) && isReleaseScheduledOrScheduling(selectedPerspective)
     const isPinnedDraftOrPublished = isSystemBundle(selectedPerspective)
-
-    // Variant versions have opaque ids, so whether a variant document is displayed comes from the
-    // resolved target rather than from the id.
-    const displayedVariantTarget =
-      targetDocumentState.status === 'ready' &&
-      targetDocumentState.variant &&
-      displayed?._id &&
-      targetDocumentState.targetDocument?._id === displayed._id
-        ? targetDocumentState.targetDocument
-        : undefined
 
     const isSelectedPerspectiveWriteable = isPerspectiveWriteable({
       selectedPerspective,
@@ -221,11 +230,6 @@ export function useDocumentBannerState({isFormView}: {isFormView: boolean}): Doc
 
     const displayedHasObsoleteDraft = hasObsoleteDraft({targetDocumentState, workspace, schemaType})
     const obsoleteDraftId = getTargetSiblings(targetDocumentState)?.draft?._id
-
-    const displayedIsDraft =
-      displayed?._id &&
-      (isDraftId(displayed._id) ||
-        (displayedVariantTarget && isDraftVersion(displayedVariantTarget)))
 
     const archivedSelectedRelease =
       ready &&
@@ -331,6 +335,8 @@ export function useDocumentBannerState({isFormView}: {isFormView: boolean}): Doc
     companionDoc,
     displayed,
     displayedId,
+    displayedIsDraft,
+    displayedVariantTarget,
     documentId,
     editState,
     isDeleted,
