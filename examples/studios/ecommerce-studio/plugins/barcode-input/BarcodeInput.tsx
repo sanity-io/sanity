@@ -5,28 +5,9 @@ import {useState} from 'react'
 import Barcode from 'react-barcode'
 import {type FieldMember, type ObjectInputProps} from 'sanity'
 import {MemberField} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
-import {styled} from 'styled-components'
 import {Text} from 'ui5'
 
-const BarcodeRoot = styled(Box)`
-  svg {
-    display: block;
-    margin: 1em auto;
-    max-width: 100%;
-  }
-`
-
-const FieldWrapper = styled.div`
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  grid-gap: 1em;
-`
-
-const ErrorMessage = styled(Text)`
-  color: #e66666;
-  text-align: center;
-  padding: 1em;
-`
+import styles from './BarcodeInput.module.css'
 
 interface BarcodeValue {
   barcode?: string
@@ -41,7 +22,7 @@ export const BarcodeInput = function BarcodeInput(props: ObjectInputProps<Barcod
 
   return (
     <>
-      <BarcodeRoot>
+      <Box className={styles.barcodeRoot}>
         {value && value.barcode && (
           <Barcode
             textAlign="center"
@@ -51,12 +32,12 @@ export const BarcodeInput = function BarcodeInput(props: ObjectInputProps<Barcod
           />
         )}
         {!valid && (
-          <ErrorMessage forwardedAs="div" trim={true}>
+          <Text as="div" className={styles.errorMessage} trim={true}>
             Not a valid {value?.format}
-          </ErrorMessage>
+          </Text>
         )}
-      </BarcodeRoot>
-      <FieldWrapper>
+      </Box>
+      <div className={styles.fieldWrapper}>
         {memberFields.map((member) => (
           <MemberField
             key={member.key}
@@ -67,7 +48,7 @@ export const BarcodeInput = function BarcodeInput(props: ObjectInputProps<Barcod
             renderPreview={renderPreview}
           />
         ))}
-      </FieldWrapper>
+      </div>
     </>
   )
 }
