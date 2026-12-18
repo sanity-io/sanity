@@ -1,4 +1,4 @@
-import {type EditStateFor} from 'sanity'
+import {type EditStateFor} from '../core/store/document/document-pair/editState'
 
 /**
  * Whether the document pane has nothing to show yet: no snapshot of the document has loaded, and

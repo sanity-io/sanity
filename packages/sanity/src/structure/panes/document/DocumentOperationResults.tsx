@@ -6,11 +6,11 @@ import {Translate, useTranslation} from 'sanity/i18n'
 import {useDocumentOperationEvent} from '../../../core/hooks/useDocumentOperationEvent'
 import {useDocumentLimitsUpsellContext} from '../../../core/limits/context/documents/DocumentLimitUpsellProvider'
 import {isDocumentLimitError} from '../../../core/limits/context/documents/isDocumentLimitError'
+import {useDocumentTitle} from '../../../document-editor/hooks/useDocumentTitle'
 import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../i18n'
 import {useDocumentPane} from './useDocumentPane'
 import {useDocumentPaneInfo} from './useDocumentPaneInfo'
-import {useDocumentTitle} from './useDocumentTitle'
 
 const IGNORE_OPS = ['patch', 'commit']
 

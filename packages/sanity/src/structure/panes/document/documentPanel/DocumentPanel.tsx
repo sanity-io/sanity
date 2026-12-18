@@ -28,6 +28,7 @@ import {
   isPausedCardinalityOneRelease,
 } from '../../../../core/util/releaseUtils'
 import {isDraftVersion} from '../../../../core/util/versionsUtils'
+import {FormView} from '../../../../document-editor/body/form/FormView'
 import {PaneContent} from '../../../components/pane/PaneContent'
 import {usePane} from '../../../components/pane/usePane'
 import {usePaneLayout} from '../../../components/pane/usePaneLayout'
@@ -59,7 +60,6 @@ import {SeeDraftBanner} from './banners/SeeDraftBanner'
 import {UnpublishedDocumentBanner} from './banners/UnpublishedDocumentBanner'
 import {VariantDefinitionNotFoundBanner} from './banners/VariantDefinitionNotFoundBanner'
 import {documentBox, scroller, scrollerEnabled} from './DocumentPanel.css'
-import {FormView} from './documentViews/FormView'
 import {getNavigationBadges} from './header/DocumentPanelNavigation/badges/getNavigationBadges'
 import {DocumentPanelSubHeader} from './header/DocumentPanelSubHeader'
 

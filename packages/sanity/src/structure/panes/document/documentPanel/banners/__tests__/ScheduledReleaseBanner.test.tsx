@@ -7,7 +7,7 @@ import {createTestProvider} from '../../../../../../../test/testUtils/TestProvid
 import {usePauseToEditScheduledDraft} from '../../../../../../core/singleDocRelease/hooks/usePauseToEditScheduledDraft'
 import {ScheduledReleaseBanner} from '../ScheduledReleaseBanner'
 
-vi.mock('../../../useDocumentTitle', () => ({
+vi.mock('../../../../../../document-editor/hooks/useDocumentTitle', () => ({
   useDocumentTitle: () => ({title: 'Test document'}),
 }))
 
