@@ -58,7 +58,7 @@ export function App() {
           </Flex>
         </Card>
 
-        <Flex flexDirection="column" flexBasis="0%" flexGrow={1}>
+        <Flex data-sanity-studio="" flexDirection="column" flexBasis="0%" flexGrow={1}>
           {variant === 'layout' && (
             <StudioProvider config={config} onSchemeChange={handleSchemeChange}>
               <StudioLayout />

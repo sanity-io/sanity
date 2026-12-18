@@ -97,6 +97,9 @@ export interface StudioProps {
  * Without a boundary the server render fails with "client rendering was requested outside a
  * Suspense boundary". Client-only Studios (`renderStudio`, `sanity dev`, `sanity build`) are not affected.
  *
+ * The Studio's base styles, such as scrollbars, selection colour and font, apply inside an element
+ * with `id="sanity"` or a `data-sanity-studio` attribute. Add one to the element the Studio renders in.
+ *
  * @hidden
  * @beta
  */

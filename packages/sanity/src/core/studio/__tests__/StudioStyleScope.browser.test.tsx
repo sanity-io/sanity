@@ -21,30 +21,49 @@ function weightOf(testId: string) {
 }
 
 describe('StudioStyleScope', () => {
-  it("portals overlays into the studio's own root, with the studio's base styles", async () => {
+  it("portals overlays into the studio's root, with the studio's base styles", async () => {
     expect(MEDIUM).not.toBe(USER_AGENT_BOLD)
-    const {container} = await renderWithTheme(
-      <StudioStyleScope>
-        <strong data-testid="inside">Studio</strong>
-        <Popover open portal content={<strong data-testid="portaled">Popover</strong>}>
-          <span>Anchor</span>
-        </Popover>
-      </StudioStyleScope>,
+    await renderWithTheme(
+      <div data-sanity-studio="" data-testid="studio-root">
+        <StudioStyleScope>
+          <strong data-testid="inside">Studio</strong>
+          <Popover open portal content={<strong data-testid="portaled">Popover</strong>}>
+            <span>Anchor</span>
+          </Popover>
+        </StudioStyleScope>
+      </div>,
     )
 
     await expect.element(page.getByTestId('portaled')).toBeVisible()
-    expect(container.contains(page.getByTestId('portaled').element())).toBe(true)
+    expect(
+      page.getByTestId('studio-root').element().contains(page.getByTestId('portaled').element()),
+    ).toBe(true)
     expect(weightOf('inside')).toBe(MEDIUM)
     expect(weightOf('portaled')).toBe(MEDIUM)
   })
 
-  it('leaves elements outside the studio unstyled', async () => {
+  it('applies inside the standalone #sanity root element', async () => {
     await renderWithTheme(
-      <>
-        <strong data-testid="outside">Dashboard</strong>
+      <div id="sanity">
         <StudioStyleScope>
           <strong data-testid="inside">Studio</strong>
         </StudioStyleScope>
+      </div>,
+    )
+
+    await expect.element(page.getByTestId('inside')).toBeVisible()
+    expect(weightOf('inside')).toBe(MEDIUM)
+  })
+
+  it('leaves elements outside the data-sanity-studio element unstyled', async () => {
+    await renderWithTheme(
+      <>
+        <strong data-testid="outside">Dashboard</strong>
+        <div data-sanity-studio="">
+          <StudioStyleScope>
+            <strong data-testid="inside">Studio</strong>
+          </StudioStyleScope>
+        </div>
       </>,
     )
 
@@ -57,11 +76,13 @@ describe('StudioStyleScope', () => {
     await renderWithTheme(
       <>
         <style>{'[data-weight="heavy"] { font-weight: 900; }'}</style>
-        <StudioStyleScope>
-          <strong data-testid="heavy" data-weight="heavy">
-            Editor bold
-          </strong>
-        </StudioStyleScope>
+        <div data-sanity-studio="">
+          <StudioStyleScope>
+            <strong data-testid="heavy" data-weight="heavy">
+              Editor bold
+            </strong>
+          </StudioStyleScope>
+        </div>
       </>,
     )
 

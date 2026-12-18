@@ -1,7 +1,7 @@
 import {PortalProvider} from '@sanity/ui'
 import {getTheme_v2, rgba} from '@sanity/ui/theme'
 import {type ComponentType, type ReactNode, useState} from 'react'
-import {createGlobalStyle, css, styled} from 'styled-components'
+import {createGlobalStyle, css} from 'styled-components'
 
 import {useWorkspace} from './workspace'
 
@@ -67,7 +67,7 @@ const baseRules = css`
   }
 `
 
-// Also covers what portals outside the studio scope, such as toasts and plugin portals.
+// Also covers what portals outside the studio's root, such as plugin portals on `document.body`.
 const GlobalStyleSheet = createGlobalStyle<Props>(({theme, $documentEditorGutterEnabled}) => {
   const {color, font} = getTheme_v2(theme)
 
@@ -89,30 +89,34 @@ const GlobalStyleSheet = createGlobalStyle<Props>(({theme, $documentEditorGutter
 })
 
 // `:where()` keeps each rule as specific as it is unscoped, so editor and plugin rules still win.
-const Scope = styled.div(({theme}) => {
+const StudioStyleSheet = createGlobalStyle(({theme}) => {
   const {font} = getTheme_v2(theme)
 
   return css`
-    display: contents;
-    font-family: ${font.text.family};
+    #sanity,
+    [data-sanity-studio] {
+      font-family: ${font.text.family};
+    }
 
-    :where(&) {
+    :where(#sanity, [data-sanity-studio]) {
       ${baseRules}
     }
   `
 })
 
 /**
- * Applies the studio's base styles to its own tree, and portals overlays into an element inside it.
+ * Applies the studio's base styles inside the host's `#sanity` or `data-sanity-studio` element, and
+ * portals overlays into an element inside the studio.
  * @internal
  */
 export function StudioStyleScope({children}: {children: ReactNode}): React.JSX.Element {
   const [portalElement, setPortalElement] = useState<HTMLDivElement | null>(null)
 
   return (
-    <Scope>
+    <>
+      <StudioStyleSheet />
       <PortalProvider element={portalElement}>{children}</PortalProvider>
       <div data-portal="" ref={setPortalElement} />
-    </Scope>
+    </>
   )
 }
