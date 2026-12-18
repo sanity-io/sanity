@@ -4,10 +4,12 @@ import {css} from '#styled-system/css'
 export const radius1Var = '--diff-string-radius-1'
 
 export const roundedCard = css({
-  // Rendered through `DiffCard as={RoundedCard}`, whose own `&&` rule sets border-radius on the
-  // same element; `&&&` outranks it without depending on stylesheet order.
+  // Rendered through `DiffCard as={RoundedCard}`, whose own `&&` rule sets border-radius and
+  // display on the same element; `&&&` outranks it without depending on stylesheet order. The
+  // span stays inline so the segment flows with the text around it.
   '&&&': {
     borderRadius: `var(${radius1Var})`,
+    display: 'inline',
   },
 })
 
