@@ -161,9 +161,14 @@ const routerState = {tool: 'structure', structure: {}}
 
 function trackRowsOnScreen() {
   const rows = window.document.querySelectorAll('[data-testid="field-tracks"] [data-index]')
+  const footerTop =
+    window.document
+      .querySelector<HTMLElement>('[data-testid="pane-footer"]')
+      ?.getBoundingClientRect().top ?? window.innerHeight
+
   return Array.from(rows).filter((row) => {
     const {top, bottom} = row.getBoundingClientRect()
-    return bottom > 0 && top < window.innerHeight
+    return bottom > 0 && top < footerTop && bottom <= footerTop
   })
 }
 
@@ -171,12 +176,12 @@ describe('StructureTool in the collapsed layout', () => {
   // On a phone-width screen the structure layout collapses and the studio's tool frame scrolls
   // it. The document panel's scroller is what array virtualization listens to and what popovers
   // use as their boundary, so it has to grow with the form rather than stay one screen tall.
-  it('renders the array items and opens their menus below the first screen', async () => {
+  it('keeps the footer pinned while scrolling and opens menus below the first screen', async () => {
     await page.viewport(390, 664)
     await render(
       <TestWrapper schemaTypes={schemaTypes} plugins={plugins} workspaceOptions={workspaceOptions}>
         <RouterProvider router={router} state={routerState} onNavigate={noop}>
-          <div style={{display: 'flex', height: 600}}>
+          <div style={{display: 'flex', height: '100vh'}}>
             <div style={{flex: 1, minWidth: 0}}>
               <StudioLayoutComponent />
             </div>
@@ -187,14 +192,16 @@ describe('StructureTool in the collapsed layout', () => {
 
     const name = page.getByRole('textbox', {name: 'Name'})
     await expect.element(name).toHaveValue('Road trip')
-    const toolFrame = window.document.querySelector('[data-ui="ToolFrame"]')!
+    const toolFrame = window.document.querySelector<HTMLElement>('[data-ui="ToolFrame"]')!
     expect(toolFrame.querySelector('[data-ui="PaneLayout"]')).toHaveAttribute('data-collapsed')
+    const footer = toolFrame.querySelector<HTMLElement>('[data-testid="pane-footer"]')!
+    const footerBottom = footer.getBoundingClientRect().bottom
 
     await userEvent.wheel(name, {delta: {y: 2000}})
 
     await expect.poll(() => trackRowsOnScreen().length).toBeGreaterThan(4)
-    const footer = toolFrame.querySelector('[data-testid="pane-footer"]')!
-    expect(footer.getBoundingClientRect().bottom).toBe(toolFrame.getBoundingClientRect().bottom)
+    await expect.poll(() => footer.getBoundingClientRect().bottom).toBe(footerBottom)
+    expect(footer.getBoundingClientRect().bottom).toBe(window.innerHeight)
 
     const rows = trackRowsOnScreen()
     const row = rows[Math.floor(rows.length / 2)]
@@ -202,5 +209,19 @@ describe('StructureTool in the collapsed layout', () => {
     await userEvent.click(menuButton)
 
     await expect.element(page.getByRole('menuitem', {name: 'Remove'})).toBeVisible()
+
+    await userEvent.keyboard('{Escape}')
+    toolFrame.scrollTop = toolFrame.scrollHeight
+    await expect
+      .poll(() => {
+        const lastRow = toolFrame.querySelector<HTMLElement>(
+          '[data-testid="field-tracks"] [data-index="79"]',
+        )
+        return (
+          lastRow !== null &&
+          lastRow.getBoundingClientRect().bottom <= footer.getBoundingClientRect().top
+        )
+      })
+      .toBe(true)
   })
 })

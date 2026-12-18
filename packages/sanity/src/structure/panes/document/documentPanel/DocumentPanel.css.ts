@@ -4,6 +4,12 @@ export const documentBox = css({
   position: 'relative',
 })
 
+export const mobileFooterSpacing = css({
+  '@media (max-width: 600px)': {
+    paddingBottom: '5rem',
+  },
+})
+
 export const scroller = css({
   height: '100%',
 })
