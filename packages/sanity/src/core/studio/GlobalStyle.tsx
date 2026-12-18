@@ -2,7 +2,7 @@ import {PortalProvider} from '@sanity/ui'
 import {getTheme_v2, rgba} from '@sanity/ui/theme'
 import {type ComponentType, type ReactNode, useState, useSyncExternalStore} from 'react'
 import {createPortal} from 'react-dom'
-import {createGlobalStyle, css, styled} from 'styled-components'
+import {createGlobalStyle, css, type DefaultTheme, styled} from 'styled-components'
 
 import {useWorkspace} from './workspace'
 
@@ -28,10 +28,57 @@ interface Props {
   $documentEditorGutterEnabled: boolean
 }
 
-const GlobalStyleSheet = createGlobalStyle<Props>(({theme, $documentEditorGutterEnabled}) => {
-  const {color} = getTheme_v2(theme)
+function baseRules(theme: DefaultTheme, scope: string) {
+  const {color, font} = getTheme_v2(theme)
 
   return css`
+    ${scope}*::-webkit-resizer {
+      background-image: ${buildResizeHandleDataUri(color.icon)};
+      background-repeat: no-repeat;
+      background-position: bottom right;
+    }
+
+    ${scope}*::-webkit-scrollbar {
+      width: ${SCROLLBAR_SIZE}px;
+      height: ${SCROLLBAR_SIZE}px;
+    }
+
+    ${scope}*::-webkit-scrollbar-corner {
+      background-color: transparent;
+    }
+
+    ${scope}*::-webkit-scrollbar-thumb {
+      background-clip: content-box;
+      background-color: var(--card-border-color, ${color.border});
+      border: ${SCROLLBAR_BORDER_SIZE}px solid transparent;
+    }
+
+    ${scope}*::-webkit-scrollbar-thumb:hover {
+      background-color: var(--card-muted-fg-color, ${color.muted.fg});
+    }
+
+    ${scope}*::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ${scope}*::selection {
+      background-color: ${rgba(color.focusRing, 0.3)};
+    }
+
+    ${scope}b,
+    ${scope}strong {
+      font-weight: ${font.text.weights.medium};
+    }
+  `
+}
+
+// Also covers what portals outside the studio scope, such as toasts and plugin portals.
+const GlobalStyleSheet = createGlobalStyle<Props>(({theme, $documentEditorGutterEnabled}) => {
+  const {color, font} = getTheme_v2(theme)
+
+  return css`
+    ${baseRules(theme, '')}
+
     html {
       background-color: ${color.bg};
     }
@@ -39,54 +86,22 @@ const GlobalStyleSheet = createGlobalStyle<Props>(({theme, $documentEditorGutter
     body {
       scrollbar-gutter: stable;
     }
+
+    #sanity {
+      font-family: ${font.text.family};
+    }
   `
 })
 
 // `:where()` keeps each rule as specific as it is unscoped, so editor and plugin rules still win.
 const Scope = styled.div(({theme}) => {
-  const {color, font} = getTheme_v2(theme)
+  const {font} = getTheme_v2(theme)
 
   return css`
     display: contents;
     font-family: ${font.text.family};
 
-    :where(&) *::-webkit-resizer {
-      background-image: ${buildResizeHandleDataUri(color.icon)};
-      background-repeat: no-repeat;
-      background-position: bottom right;
-    }
-
-    :where(&) *::-webkit-scrollbar {
-      width: ${SCROLLBAR_SIZE}px;
-      height: ${SCROLLBAR_SIZE}px;
-    }
-
-    :where(&) *::-webkit-scrollbar-corner {
-      background-color: transparent;
-    }
-
-    :where(&) *::-webkit-scrollbar-thumb {
-      background-clip: content-box;
-      background-color: var(--card-border-color, ${color.border});
-      border: ${SCROLLBAR_BORDER_SIZE}px solid transparent;
-    }
-
-    :where(&) *::-webkit-scrollbar-thumb:hover {
-      background-color: var(--card-muted-fg-color, ${color.muted.fg});
-    }
-
-    :where(&) *::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
-    :where(&) *::selection {
-      background-color: ${rgba(color.focusRing, 0.3)};
-    }
-
-    :where(&) b,
-    :where(&) strong {
-      font-weight: ${font.text.weights.medium};
-    }
+    ${baseRules(theme, ':where(&) ')}
   `
 })
 
