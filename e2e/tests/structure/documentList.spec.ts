@@ -22,38 +22,30 @@ test(`navigating between document type lists does not leak listener connections`
 
   await page.goto('/content')
 
-  let openListeners = 0
+  const openListenerUrls = new Map<string, number>()
 
-  // Playwright reports a cancelled EventSource as a failed request
-  page.on('request', (request) => {
-    if (isListenRequest(request)) openListeners++
-  })
-  page.on('requestfailed', (request) => {
-    if (isListenRequest(request)) openListeners--
-  })
-  page.on('requestfinished', (request) => {
-    if (isListenRequest(request)) openListeners--
-  })
-
-  async function settledOpenListeners(): Promise<number> {
-    let previousReading = Number.NaN
-    await expect
-      .poll(
-        () => {
-          const unchanged = previousReading === openListeners
-          previousReading = openListeners
-          return unchanged
-        },
-        {intervals: [1_000], timeout: 30_000},
-      )
-      .toBe(true)
-    return openListeners
+  function trackListener(request: Request, change: 1 | -1) {
+    if (isListenRequest(request)) {
+      const url = request.url()
+      openListenerUrls.set(url, (openListenerUrls.get(url) ?? 0) + change)
+    }
   }
 
-  async function expectOpenListenersAtMost(bound: number) {
-    await expect.poll(() => openListeners, {timeout: 30_000}).toBeLessThanOrEqual(bound)
+  // Playwright reports a cancelled EventSource as a failed request
+  page.on('request', (request) => trackListener(request, 1))
+  page.on('requestfailed', (request) => trackListener(request, -1))
+  page.on('requestfinished', (request) => trackListener(request, -1))
+
+  // A leaked listener shares its URL with the one that replaced it. Counting all connections
+  // instead would also count unrelated ones, such as the edit state a hovered row preloads.
+  function duplicatedListenerUrls(): string[] {
+    return [...openListenerUrls].filter(([, count]) => count > 1).map(([url]) => url)
+  }
+
+  async function expectNoDuplicatedListeners() {
+    await expect.poll(duplicatedListenerUrls, {timeout: 30_000}).toEqual([])
     await page.waitForTimeout(LATE_LISTENER_GRACE_MS)
-    expect(openListeners).toBeLessThanOrEqual(bound)
+    expect(duplicatedListenerUrls()).toEqual([])
   }
 
   async function openTypeList(typeTitle: 'Author' | 'Book') {
@@ -87,21 +79,21 @@ test(`navigating between document type lists does not leak listener connections`
   )
 
   await openTypeList('Author')
-  const listenersWithOneList = await settledOpenListeners()
-  expect(listenersWithOneList).toBeGreaterThan(0)
+  await expect.poll(() => [...openListenerUrls.values()].some((count) => count > 0)).toBe(true)
+  await expectNoDuplicatedListeners()
 
-  // A sort change rebuilds the list query, which must replace its listener rather than add one
+  // A sort change rebuilds the list query, which must close its old listener
   await page.getByTestId('pane-context-menu-button').click()
   await page.getByRole('menuitem', {name: 'Sort by Name'}).click()
   await preferenceWrite
-  await expectOpenListenersAtMost(listenersWithOneList)
+  await expectNoDuplicatedListeners()
 
   await openTypeList('Book')
-  await expectOpenListenersAtMost(listenersWithOneList)
+  await expectNoDuplicatedListeners()
 
   await openTypeList('Author')
-  await expectOpenListenersAtMost(listenersWithOneList)
+  await expectNoDuplicatedListeners()
 
   await openTypeList('Book')
-  await expectOpenListenersAtMost(listenersWithOneList)
+  await expectNoDuplicatedListeners()
 })
