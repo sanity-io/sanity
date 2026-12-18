@@ -10,7 +10,7 @@ exports[`exports snapshot 1`] = `
     "ArrayOfPrimitivesFunctions": "function",
     "ArrayOfPrimitivesInput": "function",
     "ArrayOfPrimitivesItem": "function",
-    "AvatarSkeleton": "object",
+    "AvatarSkeleton": "function",
     "BlockEditor": "function",
     "CopyPasteProvider": "function",
     "DateTimeInput": "function",
