@@ -92,7 +92,7 @@ describe('StudioStyleScope', () => {
 })
 
 describe('StudioRootPortal', () => {
-  it('mounts an overlay that is open on mount once, with the studio base styles', async () => {
+  it('mounts a root-portaled overlay that is open on mount once, with the studio strong weight', async () => {
     const onMount = vi.fn()
     function Overlay() {
       useEffect(() => {
