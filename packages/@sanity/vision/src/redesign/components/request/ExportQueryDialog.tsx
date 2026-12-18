@@ -1,6 +1,5 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CopyIcon} from '@sanity/icons/Copy'
-import {rem, useTheme} from '@sanity/ui'
 import {useEffect, useMemo, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
 import {Text, Box, Flex, Button, Tabs, VStack} from 'ui5'
@@ -42,17 +41,13 @@ export interface ExportQueryDialogProps {
  */
 function HighlightedCode(props: {file: ExportSnippetFile}) {
   const {file} = props
-  const theme = useTheme()
-  const specs = useMemo(() => createHighlightSpecs(theme), [theme])
+  const specs = useMemo(() => createHighlightSpecs(), [])
   const spans = useMemo(() => highlightSnippet(file, specs), [file, specs])
-  // oxlint-disable-next-line no-deprecated -- the editors' theme reads the same v1 fonts
-  const {family, sizes} = theme.sanity.fonts.code
-  const size = sizes[1]
   return (
     <pre
       className={styles.exportCodeBlock}
       data-language={file.language}
-      style={{fontFamily: family, fontSize: rem(size.fontSize), lineHeight: rem(size.lineHeight)}}
+      style={{font: 'var(--sui-code-1)'}}
     >
       <code>
         {spans.map((span, index) => {

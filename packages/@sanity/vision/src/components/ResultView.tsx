@@ -1,12 +1,12 @@
 import {JsonInspector} from '@rexxars/react-json-inspector'
 import {LinkIcon} from '@sanity/icons/Link'
-import {rem, useTheme_v2 as useThemeV2} from '@sanity/ui'
 import LRU from 'quick-lru'
 import {createContext, type CSSProperties, type ReactNode, use, useMemo} from 'react'
 import {useDataset} from 'sanity'
 import {IntentLink} from 'sanity/router'
 
 import {HighlightedCode} from '../redesign/components/HighlightedCode'
+import {CODE_FONT_FAMILY, CODE_FONT_SIZES, CODE_LINE_HEIGHT, syntaxColors} from '../themeTokens'
 import {getAtKeypath} from '../util/getAtKeypath'
 import * as styles from './ResultView.module.css'
 import {ResultViewRowActions} from './ResultViewRowActions'
@@ -29,21 +29,19 @@ interface ResultViewWrapperStyle extends CSSProperties {
 }
 
 function ResultViewWrapper({children, rowActions}: {children: ReactNode; rowActions: boolean}) {
-  const {color, font, space} = useThemeV2()
-  const codeSize = font.code.sizes[2]
   const style: ResultViewWrapperStyle = {
-    '--vision-result-code-family': font.code.family,
-    '--vision-result-code-font-size': `${codeSize.fontSize}px`,
-    '--vision-result-code-line-height': `${codeSize.lineHeight}px`,
-    '--vision-result-space-0': `${rem(space[0])}`,
-    '--vision-result-space-2': `${rem(space[2])}`,
-    '--vision-result-space-4': `${rem(space[4])}`,
-    '--vision-result-space-4-half': `${rem(space[4] / 2)}`,
-    '--vision-result-syntax-property': color.syntax.property,
-    '--vision-result-syntax-constant': color.syntax.constant,
-    '--vision-result-syntax-string': color.syntax.string,
-    '--vision-result-syntax-boolean': color.syntax.boolean,
-    '--vision-result-syntax-number': color.syntax.number,
+    '--vision-result-code-family': CODE_FONT_FAMILY,
+    '--vision-result-code-font-size': `${CODE_FONT_SIZES[2]}px`,
+    '--vision-result-code-line-height': `${CODE_FONT_SIZES[2] * CODE_LINE_HEIGHT}px`,
+    '--vision-result-space-0': 'var(--sui-space-0)',
+    '--vision-result-space-2': 'var(--sui-space-2)',
+    '--vision-result-space-4': 'var(--sui-space-4)',
+    '--vision-result-space-4-half': 'calc(var(--sui-space-4) / 2)',
+    '--vision-result-syntax-property': syntaxColors.property,
+    '--vision-result-syntax-constant': syntaxColors.constant,
+    '--vision-result-syntax-string': syntaxColors.string,
+    '--vision-result-syntax-boolean': syntaxColors.boolean,
+    '--vision-result-syntax-number': syntaxColors.number,
   }
 
   return (
