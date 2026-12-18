@@ -1,5 +1,11 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {type Placement, PortalProvider, useClickOutsideEvent, useGlobalKeyDown} from '@sanity/ui'
+import {
+  type Placement,
+  PortalProvider,
+  useClickOutsideEvent,
+  useGlobalKeyDown,
+  usePortal,
+} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import {useCallback, useMemo, useState} from 'react'
 import {type DocumentGroupEvent} from 'sanity'
@@ -172,6 +178,7 @@ export function EventsTimelineMenu({event, events, mode, placement}: TimelineMen
       : t('timeline.no-previous-events')
 
   const buttonLabel = mode === 'rev' ? revLabel : sinceLabel
+  const parentPortal = usePortal()
   const portalElements = useMemo(
     () => ({
       [TIMELINE_MENU_PORTAL]: popoverRef,
@@ -180,7 +187,7 @@ export function EventsTimelineMenu({event, events, mode, placement}: TimelineMen
   )
 
   return (
-    <PortalProvider __unstable_elements={portalElements}>
+    <PortalProvider element={parentPortal.element} __unstable_elements={portalElements}>
       <Popover
         className={root}
         data-testid="timeline-menu"

@@ -1,3 +1,4 @@
+import {PortalProvider} from '@sanity/ui'
 import {queryHelpers, render, screen} from '@testing-library/react'
 import {afterEach, beforeAll, beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
@@ -7,9 +8,15 @@ import {DocumentLayoutFooter} from '../DocumentLayoutFooter'
 
 vi.mock('../../../../components/pane/usePane')
 
-vi.mock('../../statusBar/DocumentStatusBar', () => ({
-  DocumentStatusBar: () => <span data-testid="document-status-bar" />,
-}))
+vi.mock('../../statusBar/DocumentStatusBar', async () => {
+  const {usePortal} = await import('@sanity/ui')
+
+  return {
+    DocumentStatusBar: () => (
+      <span data-testid="document-status-bar" data-portal-id={usePortal().element?.id} />
+    ),
+  }
+})
 
 const mockUsePane = usePane as Mock<typeof usePane>
 
@@ -58,5 +65,25 @@ describe('DocumentLayoutFooter', () => {
 
     expect(footer).toBe(screen.getByTestId('pane-footer'))
     expect(footer).toContainElement(statusBar)
+  })
+
+  it('keeps the surrounding portal element for the status bar popovers', async () => {
+    const paneToolPortal = document.createElement('div')
+    paneToolPortal.id = 'structure-tool-portal'
+    render(
+      <PortalProvider element={paneToolPortal}>
+        <DocumentLayoutFooter
+          documentPanelPortalElement={null}
+          setFooterElement={vi.fn()}
+          setActionsBoxElement={vi.fn()}
+        />
+      </PortalProvider>,
+      {wrapper},
+    )
+
+    expect(await screen.findByTestId('document-status-bar')).toHaveAttribute(
+      'data-portal-id',
+      'structure-tool-portal',
+    )
   })
 })

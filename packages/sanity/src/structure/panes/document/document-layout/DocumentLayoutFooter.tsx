@@ -1,4 +1,4 @@
-import {DialogProvider, type DialogProviderProps, PortalProvider} from '@sanity/ui'
+import {DialogProvider, type DialogProviderProps, PortalProvider, usePortal} from '@sanity/ui'
 import {type Dispatch, type SetStateAction, useMemo} from 'react'
 
 import {useZIndex} from '../../../../core/components/zOffsets/useZIndex'
@@ -25,6 +25,7 @@ export function DocumentLayoutFooter({
   setActionsBoxElement: Dispatch<SetStateAction<HTMLDivElement | null>>
 }) {
   const zOffsets = useZIndex()
+  const parentPortal = usePortal()
 
   const portalElements = useMemo(
     () => ({[DOCUMENT_PANEL_PORTAL_ELEMENT]: documentPanelPortalElement}),
@@ -34,7 +35,7 @@ export function DocumentLayoutFooter({
   return (
     // These providers are added because we want the dialogs in `DocumentStatusBar` to be scoped to the document pane
     // The portal element comes from `DocumentPanel`.
-    <PortalProvider __unstable_elements={portalElements}>
+    <PortalProvider element={parentPortal.element} __unstable_elements={portalElements}>
       <DialogProvider position={DIALOG_PROVIDER_POSITION} zOffset={zOffsets.portal}>
         <PaneFooter ref={setFooterElement} padding={1}>
           <TooltipDelayGroupProvider>
