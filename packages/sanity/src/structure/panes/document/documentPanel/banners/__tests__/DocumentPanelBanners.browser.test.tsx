@@ -541,7 +541,8 @@ describe('document panel banners', () => {
     await expect
       .poll(() => page.getByTestId('choose-new-document-destination-banner').elements().length)
       .toBe(3)
-    await expect.element(page.getByText('Holiday campaign')).toBeVisible()
+    // The inactive release, named in the sentence and in the perspective picker beside it
+    await expect.element(page.getByText('Holiday campaign').first()).toBeVisible()
     await settleChromaticEndState()
   })
 
