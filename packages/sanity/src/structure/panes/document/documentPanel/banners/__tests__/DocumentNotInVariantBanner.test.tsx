@@ -483,6 +483,36 @@ describe('DocumentNotInVariantBanner', () => {
         })
       })
 
+      it('stays busy while the document inventory opens and closes before the version arrives', async () => {
+        const wrapper = await createTestProvider({
+          resources: [structureUsEnglishLocaleBundle],
+          config: {beta: {variants: {enabled: true}}},
+        })
+        const tree = (paneParams: Record<string, string>) => (
+          <PaneRouterContext.Provider
+            value={{params: paneParams, setParams} as unknown as PaneRouterContextValue}
+          >
+            <DocumentNotInVariantBanner bannerCase={CREATE_IN_DRAFTS} />
+          </PaneRouterContext.Provider>
+        )
+        const {rerender} = render(tree({}), {wrapper})
+
+        await userEvent.click(await screen.findByRole('button', {name: 'Create variant'}))
+        await waitFor(() => {
+          expect(screen.getByRole('button', {name: 'Create variant'})).toBeDisabled()
+        })
+
+        // The inventory opens: the banner yields its action, and its link waits too
+        rerender(tree({inspect: DOCUMENT_GROUP_INSPECTOR_NAME}))
+        expect(
+          screen.getByRole('button', {name: 'Create it in the document inventory.'}),
+        ).toBeDisabled()
+
+        // The inventory closes before the created version arrives
+        rerender(tree({}))
+        expect(screen.getByRole('button', {name: 'Create variant'})).toBeDisabled()
+      })
+
       it('drops the waiting toast once another banner takes over', async () => {
         await createThenWait(false)
 
