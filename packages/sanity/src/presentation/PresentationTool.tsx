@@ -74,6 +74,7 @@ import {usePresentationVariant} from './usePresentationVariant'
 import {useStatus} from './useStatus'
 import {useTargetOrigin} from './useTargetOrigin'
 import {debounce} from './util/debounce'
+import {resolveAllowedPreviewUrl} from './util/resolveAllowedPreviewUrl'
 
 const LiveQueries = lazy(() => import('./loader/LiveQueries'))
 const PostMessageDocuments = lazy(() => import('./overlays/PostMessageDocuments'))
@@ -153,6 +154,7 @@ export default function PresentationTool(props: {
   const {isSameDocument, navigate, navigationHistory, params, searchParams, structureParams} =
     useParams({
       initialPreviewUrl,
+      allowOrigins,
       routerNavigate,
       routerState,
       routerSearchParams,
@@ -397,18 +399,15 @@ export default function PresentationTool(props: {
 
   const handlePreviewPath = useCallback(
     (nextPath: string) => {
-      const url = new URL(nextPath, targetOrigin)
+      const url = resolveAllowedPreviewUrl(nextPath, targetOrigin, allowOrigins)
+      if (!url) {
+        return
+      }
       const preview = url.toString()
       if (params.preview === preview) {
         return
       }
-      if (Array.isArray(allowOrigins)) {
-        if (allowOrigins.some((pattern) => pattern.test(preview))) {
-          navigate({params: {preview}})
-        }
-      } else if (url.origin === targetOrigin) {
-        navigate({params: {preview}})
-      }
+      navigate({params: {preview}})
     },
     [targetOrigin, params.preview, allowOrigins, navigate],
   )

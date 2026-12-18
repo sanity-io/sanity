@@ -435,6 +435,19 @@ describe('Preview URL machine', () => {
       ],
       ['/blog', ['http://localhost:*'], 'https://example.com', 'https://example.com/blog'],
       ['/blog', ['http://localhost:*'], 'http://localhost:3000', 'http://localhost:3000/blog'],
+      ['javascript:alert(1)', undefined, 'https://example.com', 'https://example.com/'],
+      [
+        'data:text/html,<script>alert(1)</script>',
+        undefined,
+        'https://example.com',
+        'https://example.com/',
+      ],
+      [
+        'blob:https://example.com/550e8400-e29b-41d4-a716-446655440000',
+        undefined,
+        'https://example.com',
+        'https://example.com/',
+      ],
     ])(
       '%s allowOrigins: %O initialUrl: %s => %s',
       async (previewSearchParam, allowOrigins, initialUrl, expected) => {
