@@ -3,8 +3,9 @@
 import {AccessDeniedIcon} from '@sanity/icons/AccessDenied'
 import {UploadIcon} from '@sanity/icons/Upload'
 import {type SchemaType} from '@sanity/types'
-import {Card, Inline, Layer} from '@sanity/ui'
+import {Card, type CardProps, Inline, Layer} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
+import {clsx} from 'clsx'
 import sortBy from 'lodash-es/sortBy.js'
 import {type ComponentType, type ReactNode, type RefAttributes, useCallback, useState} from 'react'
 import {styled} from 'styled-components'
@@ -12,7 +13,7 @@ import {Text, Flex, Box, Icon} from 'ui5'
 
 import {type FIXME} from '../../../../FIXME'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
-import {withFocusRing} from '../../../components/withFocusRing/withFocusRing'
+import {useFocusRing} from '../../../components/focusRing/useFocusRing'
 import {
   type FileLike,
   type ResolvedUploader,
@@ -146,11 +147,29 @@ function uploadTarget<Props>(
   }
 }
 
-const StyledCard = styled(Card)`
+const StyledCardBase = styled(Card)`
   height: 100%;
 `
 
-export const UploadTargetCard = withFocusRing(uploadTarget(StyledCard))
+interface StyledCardProps extends CardProps {
+  $border?: boolean
+  $radius?: number
+}
+
+function StyledCard(props: StyledCardProps) {
+  const {$border, $radius, className, style, ...rest} = props
+  const focusRing = useFocusRing({border: $border, radius: $radius})
+
+  return (
+    <StyledCardBase
+      {...rest}
+      className={clsx(focusRing.className, className)}
+      style={{...focusRing.style, ...style}}
+    />
+  )
+}
+
+export const UploadTargetCard = uploadTarget(StyledCard)
 
 const Overlay = styled(Layer)`
   position: absolute;
