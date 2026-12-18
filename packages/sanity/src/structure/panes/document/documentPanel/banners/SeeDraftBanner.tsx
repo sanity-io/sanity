@@ -1,41 +1,21 @@
 import {useCallback} from 'react'
-import {usePerspective, useWorkspace} from 'sanity'
+import {useWorkspace} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {Text} from 'ui5'
 
-import {getTargetSiblings} from '../../../../../core/hooks/useTargetDocumentState'
 import {useSetPerspective} from '../../../../../core/perspective/useSetPerspective'
-import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../../../i18n'
-import {shouldShowSeeDraftBanner} from '../../../../shouldShowSeeDraftBanner'
-import {useDocumentPane} from '../../useDocumentPane'
 import {Banner} from './Banner'
 
+/** A published document can be edited in the drafts perspective (see `shouldShowSeeDraftBanner`). */
 export function SeeDraftBanner() {
   const {t} = useTranslation(structureLocaleNamespace)
-  const {schemaType, targetDocumentState} = useDocumentPane()
-  const {selectedPerspective} = usePerspective()
   const setPerspective = useSetPerspective()
-  const workspace = useWorkspace()
-  const variantsEnabled = Boolean(workspace.beta?.variants?.enabled)
-  const {params} = usePaneRouter()
-  const siblings = getTargetSiblings(targetDocumentState)
+  const variantsEnabled = Boolean(useWorkspace().beta?.variants?.enabled)
 
   const handleSeeDraft = useCallback(() => {
     setPerspective('drafts')
   }, [setPerspective])
-
-  if (
-    !shouldShowSeeDraftBanner({
-      selectedPerspective,
-      schemaType,
-      workspace,
-      siblings,
-      isHistoryRevision: Boolean(params?.rev),
-    })
-  ) {
-    return null
-  }
 
   // Variants on: neutral grey, since purple (suggest) is the variants tone and this banner is about
   // drafts. Variants off: purple, as before.

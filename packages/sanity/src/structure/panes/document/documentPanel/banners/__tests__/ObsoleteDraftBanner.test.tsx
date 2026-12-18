@@ -95,6 +95,7 @@ describe('ObsoleteDraftBanner', () => {
       <ObsoleteDraftBanner
         displayed={displayed}
         documentId={DOCUMENT_ID}
+        draftId={`drafts.${DOCUMENT_ID}`}
         schemaType={schemaType}
         i18nKey="banners.obsolete-draft.draft-model-inactive.text"
       />,
@@ -116,6 +117,7 @@ describe('ObsoleteDraftBanner', () => {
       <ObsoleteDraftBanner
         displayed={displayed}
         documentId={DOCUMENT_ID}
+        draftId={`drafts.${DOCUMENT_ID}`}
         schemaType={schemaType}
         i18nKey="banners.obsolete-draft.draft-model-inactive.text"
       />,
@@ -135,6 +137,7 @@ describe('ObsoleteDraftBanner', () => {
       <ObsoleteDraftBanner
         displayed={displayed}
         documentId={DOCUMENT_ID}
+        draftId={`drafts.${DOCUMENT_ID}`}
         schemaType={schemaType}
         i18nKey="banners.live-edit-draft-banner.text"
         isEditBlocking
@@ -156,6 +159,7 @@ describe('ObsoleteDraftBanner', () => {
       <ObsoleteDraftBanner
         displayed={displayed}
         documentId={DOCUMENT_ID}
+        draftId={`drafts.${DOCUMENT_ID}`}
         schemaType={schemaType}
         i18nKey="banners.live-edit-draft-banner.text"
         isEditBlocking
@@ -184,6 +188,7 @@ describe('ObsoleteDraftBanner', () => {
       <ObsoleteDraftBanner
         displayed={displayed}
         documentId={DOCUMENT_ID}
+        draftId={`drafts.${DOCUMENT_ID}`}
         schemaType={schemaType}
         i18nKey="banners.live-edit-draft-banner.text"
         isEditBlocking
@@ -214,6 +219,7 @@ describe('ObsoleteDraftBanner', () => {
           <ObsoleteDraftBanner
             displayed={displayed}
             documentId={DOCUMENT_ID}
+            draftId={`drafts.${DOCUMENT_ID}`}
             schemaType={schemaType}
             i18nKey="banners.live-edit-draft-banner.text"
           />
@@ -238,6 +244,7 @@ describe('ObsoleteDraftBanner', () => {
         <ObsoleteDraftBanner
           displayed={displayed}
           documentId={DOCUMENT_ID}
+          draftId={`drafts.${DOCUMENT_ID}`}
           schemaType={schemaType}
           i18nKey="banners.live-edit-draft-banner.text"
         />
@@ -265,6 +272,7 @@ describe('ObsoleteDraftBanner', () => {
         <ObsoleteDraftBanner
           displayed={displayed}
           documentId={DOCUMENT_ID}
+          draftId={`drafts.${DOCUMENT_ID}`}
           schemaType={schemaType}
           i18nKey="banners.live-edit-draft-banner.text"
         />

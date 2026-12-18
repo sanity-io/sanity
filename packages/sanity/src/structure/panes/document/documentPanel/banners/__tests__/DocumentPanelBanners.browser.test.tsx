@@ -25,13 +25,11 @@ import {page, userEvent} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
-import {useCanvasCompanionDoc} from '../../../../../../core/canvas/actions/useCanvasCompanionDoc'
 import {useCanvasNavigate} from '../../../../../../core/canvas/useCanvasNavigate'
 import {type WorkspaceSummary} from '../../../../../../core/config/types'
 import {useSchema} from '../../../../../../core/hooks/useSchema'
 import {type TargetDocumentState} from '../../../../../../core/hooks/useTargetDocumentState'
 import {useDocumentVersions} from '../../../../../../core/releases/hooks/useDocumentVersions'
-import {useOnlyHasVersions} from '../../../../../../core/releases/hooks/useOnlyHasVersions'
 import {type VersionInfoDocumentStub} from '../../../../../../core/releases/store/types'
 import {useActiveReleases} from '../../../../../../core/releases/store/useActiveReleases'
 import {useArchivedReleases} from '../../../../../../core/releases/store/useArchivedReleases'
@@ -44,14 +42,14 @@ import {type DocumentPaneContextValue} from '../../../DocumentPaneContext'
 import {ArchivedReleaseDocumentBanner} from '../ArchivedReleaseDocumentBanner'
 import {CanvasLinkedBanner} from '../CanvasLinkedBanner'
 import {ChooseNewDocumentDestinationBanner} from '../ChooseNewDocumentDestinationBanner'
-import {DeletedDocumentBanners} from '../DeletedDocumentBanners'
+import {ArchivedSelectedReleaseBanner, DeletedDocumentBanner} from '../DeletedDocumentBanners'
 import {DeprecatedDocumentTypeBanner} from '../DeprecatedDocumentTypeBanner'
 import {DocumentNotInReleaseBanner} from '../DocumentNotInReleaseBanner'
 import {DocumentNotInVariantBanner} from '../DocumentNotInVariantBanner'
 import {InsufficientPermissionBanner} from '../InsufficientPermissionBanner'
 import {ObsoleteDraftBanner} from '../ObsoleteDraftBanner'
 import {OpenReleaseToEditBanner} from '../OpenReleaseToEditBanner'
-import {ReferenceChangedBanner} from '../ReferenceChangedBanner'
+import {ReferenceChangedBanner, useReferenceChangedState} from '../ReferenceChangedBanner'
 import {RevisionNotFoundBanner} from '../RevisionNotFoundBanner'
 import {ScheduledDraftOverrideBanner} from '../ScheduledDraftOverrideBanner'
 import {ScheduledReleaseBanner} from '../ScheduledReleaseBanner'
@@ -69,10 +67,6 @@ vi.mock('../../../../../../core/releases/store/useArchivedReleases', async (impo
   const actual = await importOriginal<{useArchivedReleases: typeof useArchivedReleases}>()
   return {...actual, useArchivedReleases: vi.fn(actual.useArchivedReleases)}
 })
-vi.mock('../../../../../../core/canvas/actions/useCanvasCompanionDoc', async (importOriginal) => {
-  const actual = await importOriginal<{useCanvasCompanionDoc: typeof useCanvasCompanionDoc}>()
-  return {...actual, useCanvasCompanionDoc: vi.fn(actual.useCanvasCompanionDoc)}
-})
 vi.mock('../../../../../../core/canvas/useCanvasNavigate', async (importOriginal) => {
   const actual = await importOriginal<{useCanvasNavigate: typeof useCanvasNavigate}>()
   return {...actual, useCanvasNavigate: vi.fn(actual.useCanvasNavigate)}
@@ -84,10 +78,6 @@ vi.mock('../../../../../../core/store/datastores', async (importOriginal) => {
 vi.mock('../../../../../../core/releases/hooks/useDocumentVersions', async (importOriginal) => {
   const actual = await importOriginal<{useDocumentVersions: typeof useDocumentVersions}>()
   return {...actual, useDocumentVersions: vi.fn(actual.useDocumentVersions)}
-})
-vi.mock('../../../../../../core/releases/hooks/useOnlyHasVersions', async (importOriginal) => {
-  const actual = await importOriginal<{useOnlyHasVersions: typeof useOnlyHasVersions}>()
-  return {...actual, useOnlyHasVersions: vi.fn(actual.useOnlyHasVersions)}
 })
 
 const {settleChromaticEndState} = testHelpers()
@@ -333,11 +323,9 @@ function mockReleases(active: ReleaseDocument[], archived: ReleaseDocument[] = [
 afterEach(() => {
   vi.mocked(useActiveReleases).mockReset()
   vi.mocked(useArchivedReleases).mockReset()
-  vi.mocked(useCanvasCompanionDoc).mockReset()
   vi.mocked(useCanvasNavigate).mockReset()
   vi.mocked(useDocumentStore).mockReset()
   vi.mocked(useDocumentVersions).mockReset()
-  vi.mocked(useOnlyHasVersions).mockReset()
 })
 
 /** The word before a chip in a banner's sentence ("variant", "release") and where it is drawn. */
@@ -365,8 +353,8 @@ describe('document panel banners', () => {
   it('flags a deprecated type and a missing revision', async () => {
     await render(
       <TestWrapper schemaTypes={schemaTypes}>
-        <BannerHarness typeName="legacyArticle" pane={{revisionNotFound: true}}>
-          <DeprecatedDocumentTypeBanner />
+        <BannerHarness typeName="legacyArticle">
+          <DeprecatedDocumentTypeBanner reason="Use the Article type instead." />
           <RevisionNotFoundBanner />
         </BannerHarness>
       </TestWrapper>,
@@ -449,11 +437,11 @@ describe('document panel banners', () => {
   it('shows the deleted document and archived release banners', async () => {
     await render(
       <TestWrapper schemaTypes={schemaTypes}>
-        <BannerHarness pane={{isDeleted: true, isDeleting: false}}>
-          <DeletedDocumentBanners />
+        <BannerHarness>
+          <DeletedDocumentBanner />
         </BannerHarness>
         <BannerHarness perspective={releasePerspective(archivedRelease)}>
-          <DeletedDocumentBanners />
+          <ArchivedSelectedReleaseBanner release={archivedRelease} />
         </BannerHarness>
       </TestWrapper>,
     )
@@ -819,28 +807,20 @@ describe('document panel banners', () => {
   })
 
   it('links to the release that holds the only versions of the document', async () => {
-    const versionId = `versions.rSpring.${DOCUMENT_ID}`
-    mockReleases([springRelease, summerRelease, autumnRelease])
-    vi.mocked(useOnlyHasVersions).mockReturnValue(true)
-    vi.mocked(useDocumentVersions).mockImplementation(({documentId}) => ({
-      data:
-        documentId === versionId
-          ? [versionId]
-          : [versionId, `versions.rSummer.${DOCUMENT_ID}`, `versions.rAutumn.${DOCUMENT_ID}`],
-      versions: [],
-      loading: false,
-      error: null,
-    }))
-
     await render(
       <TestWrapper schemaTypes={schemaTypes}>
         <BannerHarness>
-          <OpenReleaseToEditBanner documentId={versionId} isPinnedDraftOrPublished />
+          <OpenReleaseToEditBanner
+            releaseId="rSpring"
+            releases={[springRelease]}
+            currentRelease={springRelease}
+          />
         </BannerHarness>
         <BannerHarness>
           <OpenReleaseToEditBanner
-            documentId={`versions.rSpring.${DOCUMENT_ID}-other`}
-            isPinnedDraftOrPublished
+            releaseId="rSpring"
+            releases={[springRelease, summerRelease, autumnRelease]}
+            currentRelease={springRelease}
           />
         </BannerHarness>
       </TestWrapper>,
@@ -927,7 +907,7 @@ describe('document panel banners', () => {
           }}
           panes={panes}
         >
-          <ReferenceChangedBanner />
+          <ReferenceChangedBannerWhenChanged />
         </BannerHarness>
       </TestWrapper>,
     )
@@ -947,10 +927,7 @@ describe('document panel banners', () => {
         <BannerHarness>
           <ScheduledReleaseBanner currentRelease={scheduledRelease} />
           <ScheduledReleaseBanner currentRelease={scheduledDraftRelease} />
-          <ScheduledDraftOverrideBanner
-            releaseId="_.releases.rScheduledDraft"
-            draftDocument={null}
-          />
+          <ScheduledDraftOverrideBanner />
         </BannerHarness>
       </TestWrapper>,
     )
@@ -982,20 +959,8 @@ describe('document panel banners', () => {
   it('warns that the release will unpublish the document', async () => {
     await render(
       <TestWrapper schemaTypes={schemaTypes}>
-        <BannerHarness
-          perspective={releasePerspective(springRelease)}
-          pane={{
-            value: {
-              _id: `versions.rSpring.${DOCUMENT_ID}`,
-              _type: 'article',
-              _createdAt: CREATED_AT,
-              _updatedAt: CREATED_AT,
-              _rev: 'rev-1',
-              _system: {delete: true},
-            },
-          }}
-        >
-          <UnpublishedDocumentBanner />
+        <BannerHarness perspective={releasePerspective(springRelease)}>
+          <UnpublishedDocumentBanner release={springRelease} />
         </BannerHarness>
       </TestWrapper>,
     )
@@ -1006,25 +971,28 @@ describe('document panel banners', () => {
 
   it('shows the canvas link for a locked and an editable document', async () => {
     vi.mocked(useCanvasNavigate).mockReturnValue({isAvailable: true, openCanvas: noop})
-    vi.mocked(useCanvasCompanionDoc).mockImplementation((documentId) => ({
-      isLinked: true,
-      isLockedByCanvas: documentId === DOCUMENT_ID,
-      loading: false,
-      companionDoc: {
-        _id: `companion-${documentId}`,
-        canvasDocumentId: 'canvas-1',
-        studioDocumentId: documentId,
-        isStudioDocumentEditable: documentId !== DOCUMENT_ID,
-      },
-    }))
+    const companionDoc = (documentId: string) => ({
+      _id: `companion-${documentId}`,
+      canvasDocumentId: 'canvas-1',
+      studioDocumentId: documentId,
+      isStudioDocumentEditable: documentId !== DOCUMENT_ID,
+    })
 
     await render(
       <TestWrapper schemaTypes={schemaTypes}>
         <BannerHarness>
-          <CanvasLinkedBanner />
+          <CanvasLinkedBanner
+            documentId={DOCUMENT_ID}
+            companionDoc={companionDoc(DOCUMENT_ID)}
+            isLockedByCanvas
+          />
         </BannerHarness>
-        <BannerHarness pane={{displayed: {_id: 'drafts.article-2', _type: 'article'}}}>
-          <CanvasLinkedBanner />
+        <BannerHarness>
+          <CanvasLinkedBanner
+            documentId="drafts.article-2"
+            companionDoc={companionDoc('drafts.article-2')}
+            isLockedByCanvas={false}
+          />
         </BannerHarness>
       </TestWrapper>,
     )
@@ -1036,6 +1004,12 @@ describe('document panel banners', () => {
   })
 })
 
+/** Renders the banner while the pane's banner state says the reference changed, as the pane does. */
+function ReferenceChangedBannerWhenChanged() {
+  const referenceChanged = useReferenceChangedState()
+  return referenceChanged ? <ReferenceChangedBanner refValue={referenceChanged.refValue} /> : null
+}
+
 function ObsoleteDraftsFixture() {
   const schemaType = useSchema().get('article') as ObjectSchemaType
   const displayed = {_id: DOCUMENT_ID, _type: 'article'}
@@ -1044,12 +1018,14 @@ function ObsoleteDraftsFixture() {
       <ObsoleteDraftBanner
         displayed={displayed}
         documentId={DOCUMENT_ID}
+        draftId={draftStub._id}
         schemaType={schemaType}
         i18nKey="banners.obsolete-draft.draft-model-inactive.text"
       />
       <ObsoleteDraftBanner
         displayed={displayed}
         documentId={DOCUMENT_ID}
+        draftId={draftStub._id}
         schemaType={schemaType}
         i18nKey="banners.live-edit-draft-banner.text"
         isEditBlocking

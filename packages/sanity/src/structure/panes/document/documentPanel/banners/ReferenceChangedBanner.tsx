@@ -3,7 +3,7 @@ import {SyncIcon} from '@sanity/icons/Sync'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {type Reference, type SanityDocument} from '@sanity/types'
 import {fromString as pathFromString, get as pathGet} from '@sanity/util/paths'
-import {type ComponentType, memo, useCallback, useMemo} from 'react'
+import {useCallback, useMemo} from 'react'
 import {useSyncObservable} from 'react-rx'
 import {concat, type Observable, of} from 'rxjs'
 import {distinctUntilChanged, map} from 'rxjs/operators'
@@ -30,10 +30,16 @@ interface ParentReferenceInfo {
   }
 }
 
-const ReferenceChangedBannerComponent: ComponentType = () => {
+/**
+ * Whether the parent pane's reference field no longer points at the document in this pane, and
+ * the reference it points at now (`undefined` when the field was cleared). `undefined` while the
+ * banner does not apply: this is not a child reference pane, the parent is loading, unreadable or
+ * showing a historical revision, or the reference is unchanged.
+ */
+export function useReferenceChangedState(): {refValue: string | undefined} | undefined {
   const documentStore = useDocumentStore()
   const {selectedPerspectiveName} = usePerspective()
-  const {params, groupIndex, routerPanesState, replaceCurrent, BackLink} = usePaneRouter()
+  const {params, groupIndex, routerPanesState} = usePaneRouter()
   const {paneDataItems} = useResolvedPanesList()
   const routerReferenceId = routerPanesState.at(groupIndex)?.at(0)?.id
   const parentRefPath = params?.parentRefPath
@@ -43,7 +49,6 @@ const ReferenceChangedBannerComponent: ComponentType = () => {
     () => (parentRefPath ? pathFromString(parentRefPath) : null),
     [parentRefPath],
   )
-  const {t} = useTranslation(structureLocaleNamespace)
 
   const parentPaneData = paneDataItems.find(
     (item) => item.groupIndex === groupIndex && item.siblingIndex === 0,
@@ -125,21 +130,9 @@ const ReferenceChangedBannerComponent: ComponentType = () => {
     targetScopeId,
   ])
 
-  // Kept synchronous: `handleReloadReference` navigates to `refValue` from
-  // this snapshot, so a deferred value could point the reload action at a
-  // stale parent reference.
+  // Kept synchronous: the banner's Reload navigates to `refValue` from this
+  // snapshot, so a deferred value could point it at a stale parent reference.
   const parentReferenceInfo = useSyncObservable(parentReferenceInfoObservable, {loading: true})
-
-  const handleReloadReference = useCallback(() => {
-    if (parentReferenceInfo.loading) return
-
-    if (parentReferenceInfo.result?.refValue) {
-      replaceCurrent({
-        id: parentReferenceInfo.result.refValue,
-        params: params as Record<string, string>,
-      })
-    }
-  }, [parentReferenceInfo.loading, parentReferenceInfo.result, replaceCurrent, params])
 
   const shouldHide =
     // if `parentId` or `parentPath` is not present then this banner is n/a
@@ -157,12 +150,28 @@ const ReferenceChangedBannerComponent: ComponentType = () => {
     // if the references are the same, then hide the reference changed banner
     parentReferenceInfo.result?.refValue === routerReferenceId
 
-  if (shouldHide) return null
+  const refValue = parentReferenceInfo.result?.refValue
+  return useMemo(() => (shouldHide ? undefined : {refValue}), [shouldHide, refValue])
+}
+
+/**
+ * The parent pane's reference changed or was removed. `refValue` is the reference it points at
+ * now, which Reload opens; without one, Close goes back to the parent.
+ */
+export function ReferenceChangedBanner({refValue}: {refValue: string | undefined}) {
+  const {params, replaceCurrent, BackLink} = usePaneRouter()
+  const {t} = useTranslation(structureLocaleNamespace)
+
+  const handleReloadReference = useCallback(() => {
+    if (refValue) {
+      replaceCurrent({id: refValue, params: params as Record<string, string>})
+    }
+  }, [refValue, replaceCurrent, params])
 
   return (
     <Banner
       action={
-        parentReferenceInfo.result?.refValue
+        refValue
           ? {
               onClick: handleReloadReference,
               icon: SyncIcon,
@@ -177,7 +186,7 @@ const ReferenceChangedBannerComponent: ComponentType = () => {
       data-testid="reference-changed-banner"
       content={
         <Text size={1} weight="medium" as="div" trim={true} tone="caution">
-          {parentReferenceInfo.result?.refValue
+          {refValue
             ? t('banners.reference-changed-banner.reason-changed.text')
             : t('banners.reference-changed-banner.reason-removed.text')}
         </Text>
@@ -187,8 +196,6 @@ const ReferenceChangedBannerComponent: ComponentType = () => {
     />
   )
 }
-
-export const ReferenceChangedBanner = memo(ReferenceChangedBannerComponent)
 
 /**
  * Select the displayed document, mirroring the selection logic used by the

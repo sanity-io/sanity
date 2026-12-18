@@ -12,7 +12,7 @@ import {LOADING_PANE} from '../../../../../constants'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
 import {type Panes} from '../../../../../structureResolvers/useResolvedPanes'
 import {type PaneNode} from '../../../../../types'
-import {ReferenceChangedBanner} from '../ReferenceChangedBanner'
+import {ReferenceChangedBanner, useReferenceChangedState} from '../ReferenceChangedBanner'
 
 vi.mock('sanity', async () => {
   const sanity = await vi.importActual('sanity')
@@ -97,6 +97,12 @@ const CHILD_PANE = {
   type: 'document',
   options: {id: CHILD_ID, type: 'child-type'},
 } as PaneNode
+
+/** Renders the banner while the pane's banner state says the reference changed, as the pane does. */
+function ReferenceChangedBannerWhenChanged() {
+  const referenceChanged = useReferenceChangedState()
+  return referenceChanged ? <ReferenceChangedBanner refValue={referenceChanged.refValue} /> : null
+}
 
 function BackLink({children}: PropsWithChildren) {
   return <a href="/back">{children}</a>
@@ -232,7 +238,7 @@ const test = baseTest.extend<ReferenceChangedBannerFixtures>({
 
         unmountBanner = render(
           <ResolvedPanesProvider value={resolvedPanes(parentPane, parentPaneParams)}>
-            <ReferenceChangedBanner />
+            <ReferenceChangedBannerWhenChanged />
           </ResolvedPanesProvider>,
           {wrapper},
         ).unmount
