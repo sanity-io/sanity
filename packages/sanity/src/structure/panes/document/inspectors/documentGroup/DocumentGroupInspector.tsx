@@ -43,6 +43,7 @@ import {CREATE_VARIANT_PARAM, EMPTY_PARAMS} from '../../constants'
 import {DocumentInspectorHeader} from '../../documentInspector/DocumentInspectorHeader'
 import {useDocumentBanner} from '../../documentPanel/banners/useDocumentBanner'
 import {useDocumentPane} from '../../useDocumentPane'
+import {bannerOffersAddToRelease} from './bannerOffersAddToRelease'
 import {documentGroupInventoryContainer} from './DocumentGroupInspector.css'
 
 const documentGroupInventoryComponents: DocumentGroupInventoryComponents = {
@@ -107,7 +108,7 @@ export function DocumentGroupInspector(props: DocumentInspectorProps): React.JSX
 
   // One filled button per view: while the pane's banner shows Add to release, that is the filled
   // button, and the inventory's Create variant steps down to a secondary one.
-  const createVariantSecondary = Boolean(banner?.addsToRelease)
+  const createVariantSecondary = bannerOffersAddToRelease(banner?.id, selectedPerspective)
 
   // Picking a version in the inventory switches the pane to it.
   function selectDocumentGroupVariant(document: VersionInfoDocumentStub) {

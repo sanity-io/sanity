@@ -36,11 +36,6 @@ export type DocumentBannerId =
 export interface DocumentBannerDescription extends BannerProps {
   /** The `data-testid` of the banner's card. */
   testId?: string
-  /**
-   * Set by the banners that offer Add to release: while one shows, it has the view's one filled
-   * button, and the document inventory's Create variant steps down to a secondary button.
-   */
-  addsToRelease?: boolean
 }
 
 /**

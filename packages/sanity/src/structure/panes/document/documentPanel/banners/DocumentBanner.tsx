@@ -5,7 +5,7 @@ import {useDocumentBanner} from './useDocumentBanner'
 /** Renders a banner from its description. */
 export function DocumentBannerView({banner}: {banner: DocumentBannerDescription | null}) {
   if (!banner) return null
-  const {testId, addsToRelease: _addsToRelease, ...props} = banner
+  const {testId, ...props} = banner
   return <Banner {...props} data-testid={testId} />
 }
 
