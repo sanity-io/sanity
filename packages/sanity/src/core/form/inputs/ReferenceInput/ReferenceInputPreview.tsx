@@ -216,7 +216,7 @@ export function ReferenceInputPreview(props: ReferenceInputProps & {children: Re
     }
   }, [focused, cardRef])
 
-  const focusRing = useFocusRing({border: true, radius: 2})
+  const focusRing = useFocusRing({radius: 2})
 
   if (isEditing) {
     return <Box>{children}</Box>
