@@ -41,9 +41,9 @@ import {usePerspectiveNavigator} from '../../../../hooks/usePerspectiveNavigator
 import {structureLocaleNamespace} from '../../../../i18n'
 import {CREATE_VARIANT_PARAM, EMPTY_PARAMS} from '../../constants'
 import {DocumentInspectorHeader} from '../../documentInspector/DocumentInspectorHeader'
+import {useDocumentBanner} from '../../documentPanel/banners/useDocumentBanner'
 import {useDocumentPane} from '../../useDocumentPane'
 import {documentGroupInventoryContainer} from './DocumentGroupInspector.css'
-import {isAddToReleaseShown} from './isAddToReleaseShown'
 
 const documentGroupInventoryComponents: DocumentGroupInventoryComponents = {
   DocTitle,
@@ -55,8 +55,9 @@ export function DocumentGroupInspector(props: DocumentInspectorProps): React.JSX
   const {documentId, documentType, onClose} = props
   const {t} = useTranslation()
   const {t: structureT} = useTranslation(structureLocaleNamespace)
-  const {displayed, editState, ready, targetDocumentState} = useDocumentPane()
+  const {displayed, editState, targetDocumentState} = useDocumentPane()
   const {selectedPerspective, selectedVariantNames} = usePerspective()
+  const banner = useDocumentBanner()
   const {collapsed: layoutCollapsed} = usePaneLayout()
 
   const perspectiveList = useDocumentPerspectiveList()
@@ -106,14 +107,7 @@ export function DocumentGroupInspector(props: DocumentInspectorProps): React.JSX
 
   // One filled button per view: while the pane's banner shows Add to release, that is the filled
   // button, and the inventory's Create variant steps down to a secondary one.
-  const createVariantSecondary = isAddToReleaseShown({
-    selectedPerspective,
-    targetDocumentState,
-    displayedId: displayed?._id,
-    ready,
-    editState,
-    historyVersion: params.historyVersion,
-  })
+  const createVariantSecondary = Boolean(banner?.addsToRelease)
 
   // Picking a version in the inventory switches the pane to it.
   function selectDocumentGroupVariant(document: VersionInfoDocumentStub) {
