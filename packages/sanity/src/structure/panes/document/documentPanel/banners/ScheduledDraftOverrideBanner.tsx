@@ -41,7 +41,8 @@ export function isScheduledDraftOverridden({
   const draftRev = draftDocument?._rev
   const scheduledBaseRev = scheduledDraftDocument?._system?.base?.rev
 
-  const publishedDocumentsMatch = draftPublishedId === scheduledPublishedId
+  const publishedDocumentsMatch =
+    Boolean(draftPublishedId) && draftPublishedId === scheduledPublishedId
   const baseRevisionsDiffer = !draftRev || !scheduledBaseRev || draftRev !== scheduledBaseRev
   return publishedDocumentsMatch && baseRevisionsDiffer
 }

@@ -136,6 +136,12 @@ describe('isScheduledDraftOverridden', () => {
     ).toBe(false)
   })
 
+  it('does not hold without a draft or a scheduled draft', () => {
+    expect(
+      isScheduledDraftOverridden({draftDocument: null, scheduledDraftDocument: undefined}),
+    ).toBe(false)
+  })
+
   it('does not hold when the scheduled draft is of another document', () => {
     expect(
       isScheduledDraftOverridden({
