@@ -21,7 +21,7 @@ function weightOf(testId: string) {
 }
 
 describe('StudioStyleScope', () => {
-  it("portals overlays into the studio's root, with the studio's base styles", async () => {
+  it("portals overlays into the studio's root, with the studio's strong weight", async () => {
     expect(MEDIUM).not.toBe(USER_AGENT_BOLD)
     await renderWithTheme(
       <div data-sanity-studio="" data-testid="studio-root">
@@ -42,7 +42,7 @@ describe('StudioStyleScope', () => {
     expect(weightOf('portaled')).toBe(MEDIUM)
   })
 
-  it('applies inside the standalone #sanity root element', async () => {
+  it('sets the strong weight inside the standalone #sanity element', async () => {
     await renderWithTheme(
       <div id="sanity">
         <StudioStyleScope>
@@ -55,7 +55,7 @@ describe('StudioStyleScope', () => {
     expect(weightOf('inside')).toBe(MEDIUM)
   })
 
-  it('leaves elements outside the data-sanity-studio element unstyled', async () => {
+  it('keeps the browser strong weight outside the data-sanity-studio element', async () => {
     await renderWithTheme(
       <>
         <strong data-testid="outside">Dashboard</strong>
