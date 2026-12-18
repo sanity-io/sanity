@@ -5,7 +5,7 @@
  */
 export const GLOBAL_STYLES_ATTRIBUTE = 'data-sanity-global-styles'
 
-/** Theme values `GlobalStyle` sets on `<html>` for the rules below */
+/** Theme values `GlobalStyle` and `StudioStyleScope` set for the rules below */
 export const resizerImageVar = '--studio-resizer-image'
 export const borderColorVar = '--studio-border-color'
 export const mutedFgColorVar = '--studio-muted-fg-color'
@@ -27,8 +27,45 @@ const scope = `:where(html[${GLOBAL_STYLES_ATTRIBUTE}])`
 /** The bare `::pseudo` selectors matched `<html>` too (the viewport scrollbar), so list it explicitly. */
 const everyElement = (pseudo: string) => `${scope}${pseudo}, ${scope} *${pseudo}`
 
+/**
+ * Embedded studios and `#sanity` elements that `GlobalStyle` does not mark. Their base styles only
+ * reach the studio's own descendants, like the element-scoped stylesheet they replace.
+ */
+const studioScope = ':where(#sanity, [data-sanity-studio])'
+
+const insideStudio = (pseudo: string) => `${studioScope} *${pseudo}`
+
 const SCROLLBAR_SIZE = 12 // px
 const SCROLLBAR_BORDER_SIZE = 4 // px
+
+const baseRules = (match: (pseudo: string) => string) => ({
+  [match('::-webkit-resizer')]: {
+    backgroundImage: `var(${resizerImageVar})`,
+    backgroundRepeat: 'no-repeat',
+    backgroundPosition: 'bottom right',
+  },
+  [match('::-webkit-scrollbar')]: {
+    width: `${SCROLLBAR_SIZE}px`,
+    height: `${SCROLLBAR_SIZE}px`,
+  },
+  [match('::-webkit-scrollbar-corner')]: {
+    backgroundColor: 'transparent',
+  },
+  [match('::-webkit-scrollbar-thumb')]: {
+    backgroundClip: 'content-box',
+    backgroundColor: `var(--card-border-color, var(${borderColorVar}))`,
+    border: `${SCROLLBAR_BORDER_SIZE}px solid transparent`,
+  },
+  [match('::-webkit-scrollbar-thumb:hover')]: {
+    backgroundColor: `var(--card-muted-fg-color, var(${mutedFgColorVar}))`,
+  },
+  [match('::-webkit-scrollbar-track')]: {
+    background: 'transparent',
+  },
+  [match('::selection')]: {
+    backgroundColor: `var(${selectionColorVar})`,
+  },
+})
 
 /**
  * The studio's document-level styles. They have no element of their own to hang a class off, so
@@ -36,32 +73,7 @@ const SCROLLBAR_BORDER_SIZE = 4 // px
  * `sanity/bundle.css` like the component styles.
  */
 export const studioGlobalCss = {
-  [everyElement('::-webkit-resizer')]: {
-    backgroundImage: `var(${resizerImageVar})`,
-    backgroundRepeat: 'no-repeat',
-    backgroundPosition: 'bottom right',
-  },
-  [everyElement('::-webkit-scrollbar')]: {
-    width: `${SCROLLBAR_SIZE}px`,
-    height: `${SCROLLBAR_SIZE}px`,
-  },
-  [everyElement('::-webkit-scrollbar-corner')]: {
-    backgroundColor: 'transparent',
-  },
-  [everyElement('::-webkit-scrollbar-thumb')]: {
-    backgroundClip: 'content-box',
-    backgroundColor: `var(--card-border-color, var(${borderColorVar}))`,
-    border: `${SCROLLBAR_BORDER_SIZE}px solid transparent`,
-  },
-  [everyElement('::-webkit-scrollbar-thumb:hover')]: {
-    backgroundColor: `var(--card-muted-fg-color, var(${mutedFgColorVar}))`,
-  },
-  [everyElement('::-webkit-scrollbar-track')]: {
-    background: 'transparent',
-  },
-  [everyElement('::selection')]: {
-    backgroundColor: `var(${selectionColorVar})`,
-  },
+  ...baseRules(everyElement),
   [root]: {
     backgroundColor: `var(${bgColorVar})`,
   },
@@ -72,6 +84,17 @@ export const studioGlobalCss = {
     fontFamily: `var(${textFontFamilyVar})`,
   },
   [`${scope} b, ${scope} strong`]: {
+    fontWeight: `var(${textMediumWeightVar})`,
+  },
+}
+
+/**
+ * The base styles of an embedded studio or `#sanity` element. `StudioStyleScope` sets the theme
+ * variables on the element that wraps the studio, so these rules read them by inheritance.
+ */
+export const studioScopeGlobalCss = {
+  ...baseRules(insideStudio),
+  [`${studioScope} b, ${studioScope} strong`]: {
     fontWeight: `var(${textMediumWeightVar})`,
   },
 }
