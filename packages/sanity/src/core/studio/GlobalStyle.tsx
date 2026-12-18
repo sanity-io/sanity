@@ -10,9 +10,12 @@ import {
   mutedFgColorVar,
   resizerImageVar,
   selectionColorVar,
+  STYLE_SCOPE_ATTRIBUTE,
   textFontFamilyVar,
   textMediumWeightVar,
 } from './globalStyles'
+
+const scopeAttributes = {[STYLE_SCOPE_ATTRIBUTE]: ''}
 
 // Construct a resize handle icon as a data URI, to be displayed in browsers that support the `::-webkit-resizer` selector.
 function buildResizeHandleDataUri(hexColor: string) {
@@ -109,7 +112,10 @@ export function StudioStyleScope({children}: {children: ReactNode}): React.JSX.E
   const vars = useStudioVars()
 
   return (
-    <div style={{...vars, display: 'contents', fontFamily: `var(${textFontFamilyVar})`}}>
+    <div
+      {...scopeAttributes}
+      style={{...vars, display: 'contents', fontFamily: `var(${textFontFamilyVar})`}}
+    >
       <PortalProvider
         element={portalElement}
         __unstable_elements={{[STUDIO_ROOT_PORTAL_ELEMENT]: portalElement}}
