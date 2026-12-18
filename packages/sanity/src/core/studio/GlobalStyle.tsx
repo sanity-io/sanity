@@ -1,7 +1,8 @@
-import {useTheme_v2 as useThemeV2} from '@sanity/ui'
+import {PortalProvider, usePortal, useTheme_v2 as useThemeV2} from '@sanity/ui'
 import {rgba} from '@sanity/ui/theme'
-import {useInsertionEffect, useState} from 'react'
+import {type ReactNode, useInsertionEffect, useMemo, useState} from 'react'
 
+import {STUDIO_ROOT_PORTAL_ELEMENT} from './constants'
 import {
   bgColorVar,
   borderColorVar,
@@ -66,34 +67,75 @@ function updateInstance(html: HTMLElement, id: symbol, vars: Vars) {
   applyLatest(html)
 }
 
+function useStudioVars(): Vars {
+  const {color, font} = useThemeV2()
+
+  return useMemo(
+    () => ({
+      [resizerImageVar]: buildResizeHandleDataUri(color.icon),
+      [borderColorVar]: color.border,
+      [mutedFgColorVar]: color.muted.fg,
+      [selectionColorVar]: rgba(color.focusRing, 0.3),
+      [bgColorVar]: color.bg,
+      [textFontFamilyVar]: font.text.family,
+      [textMediumWeightVar]: String(font.text.weights.medium),
+    }),
+    [color, font],
+  )
+}
+
 /**
  * Applies the studio's document-level styles (`globalStyles.ts`) by marking `<html>` and feeding
  * it the theme values those rules read through CSS variables.
  */
 export function GlobalStyle(): null {
   const [id] = useState(() => Symbol('GlobalStyle'))
-  const {color, font} = useThemeV2()
-  const iconColor = color.icon
-  const borderColor = color.border
-  const mutedFgColor = color.muted.fg
-  const focusRingColor = color.focusRing
-  const bgColor = color.bg
-  const fontFamily = font.text.family
-  const mediumWeight = font.text.weights.medium
+  const vars = useStudioVars()
 
   useInsertionEffect(() => mountInstance(document.documentElement, id), [id])
 
-  useInsertionEffect(() => {
-    updateInstance(document.documentElement, id, {
-      [resizerImageVar]: buildResizeHandleDataUri(iconColor),
-      [borderColorVar]: borderColor,
-      [mutedFgColorVar]: mutedFgColor,
-      [selectionColorVar]: rgba(focusRingColor, 0.3),
-      [bgColorVar]: bgColor,
-      [textFontFamilyVar]: fontFamily,
-      [textMediumWeightVar]: String(mediumWeight),
-    })
-  }, [id, iconColor, borderColor, mutedFgColor, focusRingColor, bgColor, fontFamily, mediumWeight])
+  useInsertionEffect(() => updateInstance(document.documentElement, id, vars), [id, vars])
 
   return null
+}
+
+/**
+ * Applies the studio's base styles inside the host's `#sanity` or `data-sanity-studio` element, and
+ * portals overlays into an element inside the studio.
+ * @internal
+ */
+export function StudioStyleScope({children}: {children: ReactNode}): React.JSX.Element {
+  const [portalElement, setPortalElement] = useState<HTMLDivElement | null>(null)
+  const vars = useStudioVars()
+
+  return (
+    <div style={{...vars, display: 'contents', fontFamily: `var(${textFontFamilyVar})`}}>
+      <PortalProvider
+        element={portalElement}
+        __unstable_elements={{[STUDIO_ROOT_PORTAL_ELEMENT]: portalElement}}
+      >
+        {children}
+      </PortalProvider>
+      <div data-portal="" ref={setPortalElement} />
+    </div>
+  )
+}
+
+/**
+ * Portals overlays in `children` to the studio's root portal element, outside any pane's portal.
+ * Waits for that element, so an overlay open on mount is not remounted.
+ * @internal
+ */
+export function StudioRootPortal({children}: {children: ReactNode}): React.JSX.Element | null {
+  const rootPortalElement = usePortal().elements?.[STUDIO_ROOT_PORTAL_ELEMENT]
+
+  if (rootPortalElement === undefined) {
+    return <PortalProvider element={null}>{children}</PortalProvider>
+  }
+
+  if (rootPortalElement === null) {
+    return null
+  }
+
+  return <PortalProvider element={rootPortalElement}>{children}</PortalProvider>
 }
