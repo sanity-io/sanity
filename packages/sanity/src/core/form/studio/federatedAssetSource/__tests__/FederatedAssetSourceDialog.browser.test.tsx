@@ -1,11 +1,14 @@
 import {type AssetSource, type AssetSourceComponentProps} from '@sanity/types'
+import {DialogProvider, PortalProvider, usePortal} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
+import {useState} from 'react'
 import {beforeEach, describe, expect, test, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioStyleScope} from '../../../../studio/GlobalStyle'
 import {FederatedAssetSourceDialog} from '../FederatedAssetSourceDialog'
 import {loadFederatedAssetSourceModule} from '../loadModule'
 import {type FederatedAssetSourceView} from '../types'
@@ -79,6 +82,24 @@ function DialogHarness(props: {onClose?: () => void}) {
   )
 }
 
+/** A document pane: its own portal element, the parent's named portal elements, and dialogs positioned within it. */
+function Pane(props: {children: React.ReactNode}) {
+  const parentPortal = usePortal()
+  const [element, setElement] = useState<HTMLDivElement | null>(null)
+
+  return (
+    <div
+      data-testid="document-pane-portal"
+      ref={setElement}
+      style={{position: 'relative', width: 300, height: 300}}
+    >
+      <PortalProvider element={element} __unstable_elements={parentPortal.elements}>
+        <DialogProvider position="absolute">{props.children}</DialogProvider>
+      </PortalProvider>
+    </div>
+  )
+}
+
 /** A view that renders a single button. */
 function mockView() {
   vi.mocked(loadFederatedAssetSourceModule).mockResolvedValue({
@@ -127,6 +148,30 @@ describe('FederatedAssetSourceDialog', () => {
     await expect.element(page.getByText('Stock photos')).toBeVisible()
     await expect.element(page.getByText('Brokered view content')).toBeVisible()
     await settleChromaticEndState()
+  })
+
+  test("opens at the studio root, outside the pane's portal, when opened from a pane", async () => {
+    mockView()
+
+    void render(
+      <TestWrapper schemaTypes={[]}>
+        <div data-testid="studio">
+          <StudioStyleScope>
+            <Pane>
+              <FederatedAssetSourceDialog sourceProps={SOURCE_PROPS} view={VIEW} />
+            </Pane>
+          </StudioStyleScope>
+        </div>
+      </TestWrapper>,
+    )
+
+    const dialog = page.getByTestId('federated-asset-source-dialog')
+    await expect.element(dialog).toBeVisible()
+    expect(page.getByTestId('document-pane-portal').element().contains(dialog.element())).toBe(
+      false,
+    )
+    expect(page.getByTestId('studio').element().contains(dialog.element())).toBe(true)
+    expect(dialog.element().getBoundingClientRect().width).toBeGreaterThan(300)
   })
 
   test('shows the inline unavailable copy when the remote fails to load', async () => {
