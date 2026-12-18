@@ -17,7 +17,6 @@ export function useDeprecatedDocumentTypeBanner(): DocumentBannerDescription | n
   if (!allowed || !isDeprecatedSchemaType(schemaType)) return null
 
   return {
-    id: 'deprecated-document-type',
     icon: ErrorOutlineIcon,
     testId: 'deprecated-document-type-banner',
     content: (

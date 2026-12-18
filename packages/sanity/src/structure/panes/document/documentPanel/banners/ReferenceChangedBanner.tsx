@@ -159,7 +159,6 @@ export function useReferenceChangedBanner(): DocumentBannerDescription | null {
   const refValue = parentReferenceInfo.result?.refValue
 
   return {
-    id: 'reference-changed',
     tone: 'caution',
     icon: WarningOutlineIcon,
     testId: 'reference-changed-banner',

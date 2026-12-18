@@ -28,7 +28,6 @@ export function useInsufficientPermissionBanner(): DocumentBannerDescription | n
   if (!allowed || permissions?.granted) return null
 
   return {
-    id: 'insufficient-permission',
     icon: ReadOnlyIcon,
     testId: 'permission-check-banner',
     content: <MissingPermissionText requiredPermission={value._createdAt ? 'update' : 'create'} />,

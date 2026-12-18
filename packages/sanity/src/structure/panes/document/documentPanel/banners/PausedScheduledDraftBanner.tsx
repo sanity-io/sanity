@@ -16,7 +16,6 @@ export function usePausedScheduledDraftBanner(): DocumentBannerDescription | nul
   if (!isPaused || !displayed?._id) return null
 
   return {
-    id: 'paused-scheduled-draft',
     tone: 'caution',
     icon: PauseIcon,
     content: (

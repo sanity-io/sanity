@@ -73,7 +73,6 @@ export function useArchivedReleaseDocumentBanner(): DocumentBannerDescription | 
   }
 
   return {
-    id: 'archived-release',
     tone: 'caution',
     content: (
       <Text size={1} as="div" trim={true} tone="caution">

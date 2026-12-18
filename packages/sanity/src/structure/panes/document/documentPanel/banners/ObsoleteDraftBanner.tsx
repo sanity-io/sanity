@@ -44,7 +44,6 @@ export function useObsoleteDraftBanner(): DocumentBannerDescription | null {
     : 'banners.obsolete-draft.draft-model-inactive.text'
 
   return {
-    id: 'obsolete-draft',
     icon: ErrorOutlineIcon,
     testId: 'live-edit-type-banner',
     content: (

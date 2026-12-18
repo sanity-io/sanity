@@ -105,7 +105,6 @@ export function useDocumentNotInReleaseBanner(): DocumentBannerDescription | nul
 
   if (!variantsEnabled) {
     return {
-      id: 'document-not-in-release',
       addsToRelease: !scheduled,
       tone,
       content: (
@@ -129,7 +128,6 @@ export function useDocumentNotInReleaseBanner(): DocumentBannerDescription | nul
   }
 
   return {
-    id: 'document-not-in-release',
     addsToRelease: !scheduled,
     // Neutral with the info icon, as every release banner; the chip carries the release's colour.
     tone: 'neutral',

@@ -146,7 +146,6 @@ export function useCanvasLinkedBanner(): DocumentBannerDescription | null {
   if (!allowed || !companionDoc) return null
 
   return {
-    id: 'canvas-linked',
     tone: 'neutral',
     testId: 'canvas-linked-banner',
     paddingY: 0,

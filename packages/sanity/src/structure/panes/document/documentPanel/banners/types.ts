@@ -23,8 +23,9 @@ export type DocumentBannerId =
   | 'open-release-to-edit'
 
 /**
- * A document pane banner: the props `Banner` renders, and the id that tells the rest of the pane
- * which banner is on screen (see `useDocumentBanner`).
+ * What a document pane banner shows: the props `Banner` renders. A banner hook returns it when its
+ * banner applies. The banner's id is the key the hook is registered under in
+ * `DocumentBannerProvider`, so no two banners can share one.
  *
  * A banner hook runs on every render of the pane, whether or not its banner wins. It reads only
  * what deciding needs. State, effects and requests that only matter while the banner is on screen
@@ -33,7 +34,6 @@ export type DocumentBannerId =
  * @internal
  */
 export interface DocumentBannerDescription extends BannerProps {
-  id: DocumentBannerId
   /** The `data-testid` of the banner's card. */
   testId?: string
   /**
@@ -41,4 +41,14 @@ export interface DocumentBannerDescription extends BannerProps {
    * button, and the document inventory's Create variant steps down to a secondary button.
    */
   addsToRelease?: boolean
+}
+
+/**
+ * The banner the document pane shows, with the id that tells the rest of the pane which banner it
+ * is (see `useDocumentBanner`).
+ *
+ * @internal
+ */
+export interface ShownDocumentBanner extends DocumentBannerDescription {
+  id: DocumentBannerId
 }
