@@ -1,12 +1,10 @@
 import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
 import {RestoreIcon} from '@sanity/icons/Restore'
-import {SearchIcon} from '@sanity/icons/Search'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Button, Card, TextInput} from '@sanity/ui'
 import {useCallback, useEffect, useMemo, useState} from 'react'
 import {useDateTimeFormat} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Code, Flex, IconButton, Text} from 'ui5'
+import {Box, Code, Flex, IconButton, Text, Button, SearchInput} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -84,15 +82,12 @@ export function ClosedTabsPanel() {
     <Flex flexBasis="0%" flexDirection="column" flexGrow={1} minHeight="0">
       <Flex alignItems="center" borderBottom flexShrink={0} gap={2} padding={2}>
         <Box flexBasis="0%" flexGrow={1}>
-          <TextInput
-            fontSize={1}
-            icon={SearchIcon}
+          <SearchInput
             onChange={(event) => {
               const next = event.currentTarget.value
               if (!search && next) telemetry.closedTabsSearched()
               setSearch(next)
             }}
-            padding={2}
             placeholder={t('label.search-queries')}
             value={search}
           />
@@ -109,7 +104,7 @@ export function ClosedTabsPanel() {
         ) : (
           <Flex flexDirection="column" minWidth="0">
             {visibleItems.map(({closed, title, preview}) => (
-              <Card
+              <Box
                 borderBottom
                 className={sidebarStyles.queryRow}
                 data-testid="vision-closed-tab"
@@ -121,13 +116,12 @@ export function ClosedTabsPanel() {
                     <Button
                       className={cx(styles.listItemButton, sidebarStyles.pressable)}
                       data-testid="vision-closed-tab-restore"
-                      justify="flex-start"
-                      mode="bleed"
+                      fullWidth
+                      // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                      level="tertiary"
                       onClick={() => restore(closed.tab.id)}
-                      padding={2}
-                      width="fill"
                     >
-                      <Flex flexDirection="column" gap={2} minWidth="0">
+                      <Flex flexDirection="column" flexGrow={1} gap={2} minWidth="0">
                         <Text size={1} truncate={1} weight="medium" as="div" trim={true}>
                           {title}
                         </Text>
@@ -178,7 +172,7 @@ export function ClosedTabsPanel() {
                     />
                   </Box>
                 </Flex>
-              </Card>
+              </Box>
             ))}
           </Flex>
         )}

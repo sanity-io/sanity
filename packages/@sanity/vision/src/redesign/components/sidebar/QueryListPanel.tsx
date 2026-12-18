@@ -2,14 +2,12 @@ import {EditIcon} from '@sanity/icons/Edit'
 import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {RetrieveIcon} from '@sanity/icons/Retrieve'
-import {SearchIcon} from '@sanity/icons/Search'
 import {UnpublishIcon} from '@sanity/icons/Unpublish'
-import {Button, Card, TextInput} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import {type KeyboardEvent, useCallback, useMemo, useRef, useState} from 'react'
 import {useDateTimeFormat, UserAvatar} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Code, Text, Box, Flex, IconButton} from 'ui5'
+import {Code, Text, Box, Flex, IconButton, Button, SearchInput, TextInput} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {type QueryConfig} from '../../../hooks/useSavedQueries'
@@ -270,15 +268,12 @@ export function QueryListPanel() {
     <Flex flexBasis="0%" flexDirection="column" flexGrow={1} minHeight="0">
       <Flex alignItems="center" borderBottom flexShrink={0} gap={2} padding={2}>
         <Box flexBasis="0%" flexGrow={1}>
-          <TextInput
-            fontSize={1}
-            icon={SearchIcon}
+          <SearchInput
             onChange={(event) => {
               const next = event.currentTarget.value
               if (!search && next) telemetry.sharedTabsSearched()
               setSearch(next)
             }}
-            padding={2}
             placeholder={t('label.search-queries')}
             value={search}
           />
@@ -300,13 +295,13 @@ export function QueryListPanel() {
               const isOpen = findTabShowing(item) !== undefined
 
               return (
-                <Card
+                <Box
                   borderBottom
                   className={sidebarStyles.queryRow}
                   data-testid="vision-saved-query"
                   key={query._key}
                   padding={1}
-                  tone={isOpen ? 'transparent' : 'default'}
+                  tone={isOpen ? undefined : 'default'}
                 >
                   <Flex alignItems="flex-start" gap={1}>
                     <Box flexBasis="0%" flexGrow={1} minWidth="0">
@@ -314,14 +309,12 @@ export function QueryListPanel() {
                         <Box padding={2}>
                           <TextInput
                             autoFocus
-                            fontSize={1}
                             onBlur={() => void commitRename(query)}
                             onChange={(event) => setEditingTitle(event.currentTarget.value)}
                             onKeyDown={(event: KeyboardEvent<HTMLInputElement>) => {
                               if (event.key === 'Enter') void commitRename(query)
                               if (event.key === 'Escape') cancelRename()
                             }}
-                            padding={1}
                             value={editingTitle}
                           />
                         </Box>
@@ -329,14 +322,13 @@ export function QueryListPanel() {
                         <Button
                           className={cx(styles.listItemButton, sidebarStyles.pressable)}
                           data-testid="vision-saved-query-open"
-                          justify="flex-start"
-                          mode="bleed"
+                          fullWidth
+                          // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                          level="tertiary"
                           onClick={() => openInNewTab(item)}
-                          padding={2}
-                          selected={isOpen}
-                          width="fill"
+                          pressed={isOpen}
                         >
-                          <Flex flexDirection="column" gap={2} minWidth="0">
+                          <Flex flexDirection="column" flexGrow={1} gap={2} minWidth="0">
                             <Text size={1} truncate={1} weight="medium" as="div" trim={true}>
                               {query.title || t('label.untitled-query')}
                             </Text>
@@ -404,7 +396,7 @@ export function QueryListPanel() {
                       />
                     </Box>
                   </Flex>
-                </Card>
+                </Box>
               )
             })}
           </Flex>

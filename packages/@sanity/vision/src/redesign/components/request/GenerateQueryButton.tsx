@@ -1,11 +1,10 @@
-import {Button} from '@sanity/ui'
-import {type ComponentProps} from 'react'
+import {Button, type ButtonProps} from 'ui5'
 
 import {AnimatedSparklesIcon} from './AnimatedSparklesIcon'
 
 export interface GenerateQueryButtonProps extends Omit<
-  ComponentProps<typeof Button>,
-  'icon' | 'mode' | 'text' | 'tone'
+  ButtonProps,
+  'iconStart' | 'level' | 'text' | 'tone'
 > {
   /** Visible label next to the sparkles icon */
   text: string
@@ -23,15 +22,10 @@ export function GenerateQueryButton(props: GenerateQueryButtonProps) {
   return (
     <Button
       data-testid="vision-generate-query"
-      fontSize={1}
-      // The button's default gap is one step wider than this padding
-      gap={2}
-      padding={2}
       {...rest}
-      icon={AnimatedSparklesIcon}
-      mode="bleed"
+      iconStart={AnimatedSparklesIcon}
+      level="primary"
       text={text}
-      tone="primary"
     />
   )
 }

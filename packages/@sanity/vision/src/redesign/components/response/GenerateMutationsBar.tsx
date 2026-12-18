@@ -1,8 +1,7 @@
-import {Card, Stack} from '@sanity/ui'
 import {useCallback, useEffect, useRef, useState} from 'react'
 import {type Schema, useSchema} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Button} from 'ui5'
+import {Text, Flex, Button, Box, VStack} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -139,14 +138,14 @@ export function GenerateMutationsBar(props: GenerateMutationsBarProps) {
   const atLimit = shownCredits?.granted === false
 
   return (
-    <Card
+    <Box
       className={overlays.promptBar}
       border
       data-testid="vision-mutate-generate-bar"
       padding={2}
       radius={2}
     >
-      <Stack gap={2}>
+      <VStack gap={2}>
         <PromptRow
           label={t('vision.mutate.generate.label')}
           onChange={setRequest}
@@ -180,14 +179,14 @@ export function GenerateMutationsBar(props: GenerateMutationsBarProps) {
           </Text>
         )}
         {status.type === 'failed' && !atLimit && (
-          <Card
+          <Box
             className={overlays.promptStatus}
             data-testid="vision-mutate-generate-error"
             padding={3}
             radius={2}
             tone="critical"
           >
-            <Stack gap={3}>
+            <VStack gap={3}>
               <Text size={1} weight="medium" as="div" trim={true} tone="critical">
                 {t('vision.mutate.generate.failed')}
               </Text>
@@ -205,11 +204,11 @@ export function GenerateMutationsBar(props: GenerateMutationsBarProps) {
                   />
                 </Flex>
               )}
-            </Stack>
-          </Card>
+            </VStack>
+          </Box>
         )}
         <AiCreditsStatus apiHost={client.config().apiHost} credits={shownCredits} size={0} />
-      </Stack>
-    </Card>
+      </VStack>
+    </Box>
   )
 }
