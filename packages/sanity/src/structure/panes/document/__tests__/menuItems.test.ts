@@ -31,7 +31,7 @@ function menuItems(compareVersionsItem: CompareVersionsMenuItem | null) {
     features: FEATURES,
     hasValue: true,
     inspectors: [INSPECT_INSPECTOR],
-    inspectorMenuItems: [{title: 'Inspect'}],
+    inspectorMenuItems: {inspect: {title: 'Inspect'}},
     previewUrl: null,
     t,
     displayInlineChanges: false,
