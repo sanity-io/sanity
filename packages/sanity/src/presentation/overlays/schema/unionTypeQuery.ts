@@ -9,6 +9,7 @@
  * @internal
  */
 export function getUnionTypeProjection(path: string, index: number): string {
-  const firstItemPath = path.replace(/(\[_key==(["'])[^"']*\2\])(?=\.)/g, '$1[0]')
+  // Double- and single-quoted keys are matched separately, so a key may contain the other quote.
+  const firstItemPath = path.replace(/(\[_key==(?:"[^"]*"|'[^']*')\])(?=\.)/g, '$1[0]')
   return `"${index}": ${firstItemPath}[0]._type`
 }

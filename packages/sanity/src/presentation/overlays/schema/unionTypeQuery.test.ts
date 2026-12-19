@@ -26,4 +26,16 @@ describe('getUnionTypeProjection', () => {
       "\"0\": sections[_key=='a'][0].columns[_key=='b'][0]._type",
     )
   })
+
+  test('double-quoted key containing a single quote', () => {
+    expect(getUnionTypeProjection(`sections[_key=="a'b"].columns[_key=="c"]`, 0)).toBe(
+      `"0": sections[_key=="a'b"][0].columns[_key=="c"][0]._type`,
+    )
+  })
+
+  test('single-quoted key containing a double quote', () => {
+    expect(getUnionTypeProjection(`sections[_key=='a"b'].columns[_key=='c']`, 0)).toBe(
+      `"0": sections[_key=='a"b'][0].columns[_key=='c'][0]._type`,
+    )
+  })
 })
