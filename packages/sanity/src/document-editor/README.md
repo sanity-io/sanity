@@ -40,6 +40,38 @@ The context value types stay in `src/structure/panes/document/DocumentPaneContex
 some fields are typed with Structure's public types (views and menu items). The editor reads them
 through the singleton contexts.
 
+## Rendering the editor outside Structure
+
+`DocumentEditor` renders the whole editor (header, form, footer actions and inspectors) for one
+document. Load it lazily, through a `DocumentEditor.lazy.ts` entrypoint that re-exports it as
+`default`:
+
+```ts
+// DocumentEditor.lazy.ts
+export {DocumentEditor as default} from './DocumentEditor'
+```
+
+```tsx
+const DocumentEditor = lazy(() => import('../document-editor/DocumentEditor.lazy'))
+
+<DocumentEditor documentId="article-1" documentType="article" features={{perspectivePicker: false}} />
+```
+
+- **Params.** There is no pane router, so `DocumentEditor` provides `PaneRouterContext` itself and
+  keeps the pane's params (the open inspector, the selected view, the history revision) in memory.
+  Pass `params` and `onParamsChange` to own them, or `defaultParams` to only seed them. Sticky
+  params, like `displayInlineChanges`, still go to the studio router.
+- **Links.** Child and reference links, and editing a reference, navigate the `edit` intent, so they
+  open the document wherever the studio resolves intents. Split panes, closing the pane and the back
+  link do nothing, and the header hides their buttons. `onClose` runs when the document is deleted.
+- **Host.** `DEFAULT_DOCUMENT_EDITOR_HOST` (`defaultHost/`) renders a plain pane: no split views,
+  split panes or back button, no maximized pane, a plain preview for incoming references and no
+  breadcrumb. Pass `host` to replace it, and `features` to turn off pieces of the default host:
+  `perspectivePicker: false` hides the header's perspectives, for a tool that picks the version
+  itself.
+- **Actions, badges and inspectors.** The default ones are registered by `structureTool()`, so a
+  studio without it shows only what other plugins register.
+
 ## Translations
 
 Strings use the `document-editor` locale namespace. Core registers it for every workspace, in

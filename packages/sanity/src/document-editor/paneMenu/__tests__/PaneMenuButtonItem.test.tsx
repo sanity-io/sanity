@@ -1,12 +1,12 @@
 import {render, screen} from '@testing-library/react'
 import {describe, expect, it} from 'vitest'
 
-import {createMockSanityClient} from '../../../../../test/mocks/mockSanityClient'
-import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
-import {Menu} from '../../../../ui-components/menu/Menu'
-import {structureUsEnglishLocaleBundle} from '../../../i18n'
+import {createMockSanityClient} from '../../../../test/mocks/mockSanityClient'
+import {createTestProvider} from '../../../../test/testUtils/TestProvider'
+import {Menu} from '../../../ui-components/menu/Menu'
+import {documentEditorUsEnglishLocaleBundle} from '../../i18n'
+import {type _PaneMenuGroup} from '../../paneMenuNodes'
 import {PaneMenuButtonItem} from '../PaneMenuButtonItem'
-import {type _PaneMenuGroup} from '../types'
 
 /**
  * Regression test for https://github.com/sanity-io/sanity/issues/13238.
@@ -27,7 +27,7 @@ describe('PaneMenuButtonItem regression (#13238)', () => {
     const wrapper = await createTestProvider({
       client: client as any,
       config: {projectId: 'test', dataset: 'test'},
-      resources: [structureUsEnglishLocaleBundle],
+      resources: [documentEditorUsEnglishLocaleBundle],
     })
 
     const group: _PaneMenuGroup = {

@@ -37,6 +37,11 @@ import {getMockWorkspace} from '../../test/testUtils/getMockWorkspaceFromConfig'
 
 interface TestWrapperProps {
   children?: ReactNode
+  /**
+   * The client of the mock workspace. Defaults to a mock client that answers every fetch with
+   * `null`. Tests that load documents pass one with richer answers.
+   */
+  client?: ReturnType<typeof createMockSanityClient>
   betaFeatures?: WorkspaceOptions['beta']
   schemaTypes: SchemaTypeDefinition[]
   /**
@@ -101,7 +106,9 @@ const getCachedMockWorkspace = memoize(
  */
 export const TestWrapper = (props: TestWrapperProps): React.JSX.Element | null => {
   const {children, schemaTypes, betaFeatures, i18nBundles, plugins, workspaceOptions} = props
-  const [client] = useState(() => createMockSanityClient() as unknown as SanityClient)
+  const [client] = useState(
+    () => (props.client ?? createMockSanityClient()) as unknown as SanityClient,
+  )
 
   return (
     <Suspense fallback={null}>
@@ -120,7 +127,7 @@ export const TestWrapper = (props: TestWrapperProps): React.JSX.Element | null =
 }
 
 const TestWrapperContents = (
-  props: TestWrapperProps & {
+  props: Omit<TestWrapperProps, 'client'> & {
     client: SanityClient
   },
 ): React.JSX.Element | null => {
