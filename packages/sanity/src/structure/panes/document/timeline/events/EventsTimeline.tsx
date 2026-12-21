@@ -13,7 +13,6 @@ import {
   isEditDocumentVersionEvent,
   isPublishDocumentVersionEvent,
 } from '../../../../../core/store/events/types'
-import {getDocumentVariantType} from '../../../../../core/util/getDocumentVariantType'
 import {TIMELINE_LIST_WRAPPER_ID} from '../../constants'
 import {ExpandableTimelineItemButton} from '../expandableTimelineItemButton'
 import {ListWrapper, Root} from '../timeline.styled'
@@ -128,7 +127,7 @@ export const EventsTimeline = ({
 
   const renderOptionsMenu = useCallback(
     (event: DocumentGroupEvent) => {
-      const documentVariantType = getDocumentVariantType(event.documentId)
+      const {documentVariantType} = event
       if (isPublishDocumentVersionEvent(event) && documentVariantType === 'published') {
         return <PublishedEventMenu event={event} />
       }

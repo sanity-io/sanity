@@ -1,5 +1,7 @@
+import {of} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
+import {getDocumentVariantType} from '../../util/getDocumentVariantType'
 import {collectEmissions} from './__fixtures__/collect.fixture'
 import {
   createDocumentVersionEvent,
@@ -51,7 +53,11 @@ describe('getInitialFetchEvents', () => {
       editTransaction({id: 'tx-edit-1', timestamp: minutesAfterBase(1)}),
     ])
 
-    const {events$} = getInitialFetchEvents({client, documentId: DRAFT_ID})
+    const {events$} = getInitialFetchEvents({
+      client,
+      documentId: DRAFT_ID,
+      documentVariantType$: of(getDocumentVariantType(DRAFT_ID)),
+    })
     const {values, subscription} = collectEmissions(events$)
     await vi.waitFor(() => expect(values.at(-1)?.loading).toBe(false))
     subscription.unsubscribe()
@@ -102,7 +108,11 @@ describe('getInitialFetchEvents', () => {
       }),
     ])
 
-    const {events$} = getInitialFetchEvents({client, documentId: VERSION_ID})
+    const {events$} = getInitialFetchEvents({
+      client,
+      documentId: VERSION_ID,
+      documentVariantType$: of(getDocumentVariantType(VERSION_ID)),
+    })
     const {values, subscription} = collectEmissions(events$)
     await vi.waitFor(() => expect(values.at(-1)?.loading).toBe(false))
     subscription.unsubscribe()
@@ -126,7 +136,11 @@ describe('getInitialFetchEvents', () => {
       respond: eventsResponse(VERSION_ID, [apiPublish, apiCreate]),
     })
 
-    const {events$} = getInitialFetchEvents({client, documentId: VERSION_ID})
+    const {events$} = getInitialFetchEvents({
+      client,
+      documentId: VERSION_ID,
+      documentVariantType$: of(getDocumentVariantType(VERSION_ID)),
+    })
     const {values, subscription} = collectEmissions(events$)
     await vi.waitFor(() => expect(values.at(-1)?.loading).toBe(false))
     subscription.unsubscribe()
@@ -140,7 +154,11 @@ describe('getInitialFetchEvents', () => {
     const apiPublish = publishDocumentVersionEvent()
     const {client} = createMockClient({respond: eventsResponse(DOCUMENT_ID, [apiPublish])})
 
-    const {events$} = getInitialFetchEvents({client, documentId: DOCUMENT_ID})
+    const {events$} = getInitialFetchEvents({
+      client,
+      documentId: DOCUMENT_ID,
+      documentVariantType$: of(getDocumentVariantType(DOCUMENT_ID)),
+    })
     const {values, subscription} = collectEmissions(events$)
     await vi.waitFor(() => expect(values.at(-1)?.loading).toBe(false))
     subscription.unsubscribe()
@@ -152,7 +170,11 @@ describe('getInitialFetchEvents', () => {
   it('falls back to fromTransaction "" when the batch has no baseline (known quirk: walks the whole translog)', async () => {
     const {client} = createMockClient({respond: eventsResponse(DRAFT_ID, [])})
 
-    const {events$} = getInitialFetchEvents({client, documentId: DRAFT_ID})
+    const {events$} = getInitialFetchEvents({
+      client,
+      documentId: DRAFT_ID,
+      documentVariantType$: of(getDocumentVariantType(DRAFT_ID)),
+    })
     const {values, subscription} = collectEmissions(events$)
     await vi.waitFor(() => expect(values.at(-1)?.loading).toBe(false))
     subscription.unsubscribe()
@@ -167,7 +189,11 @@ describe('getInitialFetchEvents', () => {
     const edit = editTransaction({id: 'tx-edit-1', timestamp: minutesAfterBase(10)})
     mockGetDocumentTransactions.mockResolvedValue([edit])
 
-    const {events$} = getInitialFetchEvents({client, documentId: DRAFT_ID})
+    const {events$} = getInitialFetchEvents({
+      client,
+      documentId: DRAFT_ID,
+      documentVariantType$: of(getDocumentVariantType(DRAFT_ID)),
+    })
     const {values, subscription} = collectEmissions(events$)
     await vi.waitFor(() => expect(values.at(-1)?.loading).toBe(false))
     subscription.unsubscribe()
@@ -199,7 +225,11 @@ describe('getInitialFetchEvents', () => {
       },
     })
 
-    const {events$, loadMore} = getInitialFetchEvents({client, documentId: DOCUMENT_ID})
+    const {events$, loadMore} = getInitialFetchEvents({
+      client,
+      documentId: DOCUMENT_ID,
+      documentVariantType$: of(getDocumentVariantType(DOCUMENT_ID)),
+    })
     const {values, subscription} = collectEmissions(events$)
     await vi.waitFor(() => expect(values.at(-1)?.nextCursor).toBe('cursor-1'))
 
@@ -225,7 +255,11 @@ describe('getInitialFetchEvents', () => {
       },
     })
 
-    const {events$, reloadEvents} = getInitialFetchEvents({client, documentId: DOCUMENT_ID})
+    const {events$, reloadEvents} = getInitialFetchEvents({
+      client,
+      documentId: DOCUMENT_ID,
+      documentVariantType$: of(getDocumentVariantType(DOCUMENT_ID)),
+    })
     const {values, subscription} = collectEmissions(events$)
     await vi.waitFor(() => expect(values.at(-1)?.nextCursor).toBe('cursor-1'))
 
@@ -251,7 +285,11 @@ describe('getInitialFetchEvents', () => {
       },
     })
 
-    const {events$, loadMore} = getInitialFetchEvents({client, documentId: DOCUMENT_ID})
+    const {events$, loadMore} = getInitialFetchEvents({
+      client,
+      documentId: DOCUMENT_ID,
+      documentVariantType$: of(getDocumentVariantType(DOCUMENT_ID)),
+    })
     const {values, subscription} = collectEmissions(events$)
     await vi.waitFor(() => expect(values.at(-1)?.nextCursor).toBe('cursor-1'))
 

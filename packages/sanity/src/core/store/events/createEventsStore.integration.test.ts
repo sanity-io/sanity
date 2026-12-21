@@ -2,6 +2,7 @@ import {type SanityDocument} from '@sanity/types'
 import {of, Subject} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
+import {type RawDocumentSystem} from '../../releases/util/resolveVersionSystem'
 import {type DocumentRemoteMutationEvent} from '../document/buffered-doc/types'
 import {type WithVersion} from '../document/document-pair/checkoutPair'
 import {remoteSnapshots} from '../document/document-pair/remoteSnapshots'
@@ -21,6 +22,7 @@ import {
   createTransaction,
   deleteTransaction,
   editTransaction,
+  effectPair,
   remoteMutationEvent,
   type TranslogEntry,
 } from './__fixtures__/transactions.fixture'
@@ -80,12 +82,18 @@ function setupStore({
   documentId,
   pages,
   isLiveEdit = false,
+  system,
 }: {
   documentId: string
   pages: {events: DocumentGroupEvent[]; nextCursor?: string}[]
   isLiveEdit?: boolean
+  /** The `_system` of the document, for `versions.` ids. */
+  system?: RawDocumentSystem
 }) {
-  const {client, requests} = createMockClient({respond: eventsApi(documentId, pages)})
+  const {client, requests} = createMockClient({
+    respond: eventsApi(documentId, pages),
+    respondPromise: () => ({documents: system ? [{_id: documentId, _system: system}] : []}),
+  })
   const store = createEventsStore({client, documentId, documentType: 'author', isLiveEdit})
   const {values, subscription} = collectEmissions(store.eventsObservable$)
   return {store, client, requests, values, subscription}
@@ -363,6 +371,127 @@ describe('createEventsStore (integration)', () => {
     expect(values.at(-1)?.events).toHaveLength(1)
 
     listener.unsubscribe()
+    subscription.unsubscribe()
+  })
+
+  it('published variant: read from _system as published, although its id is a version id', async () => {
+    const variantId = 'versions.scopeInt.int-variant'
+    const fromRelease = publishDocumentVersionEvent({
+      documentId: variantId,
+      versionId: 'versions.scopeRelease.int-variant',
+      releaseId: 'rRelease',
+      versionRevisionId: 'tx-release-rev',
+      revisionId: 'tx-pub-release',
+      timestamp: minutesAfterBase(20),
+    })
+    const fromDraft = publishDocumentVersionEvent({
+      documentId: variantId,
+      versionId: 'versions.scopeDraft.int-variant',
+      versionRevisionId: 'tx-draft-rev',
+      revisionId: 'tx-pub-draft',
+      timestamp: minutesAfterBase(10),
+    })
+    const translog = stubTranslog([
+      {
+        match: 'fromTransaction=',
+        entries: [
+          editTransaction({id: 'tx-edit', documentId: variantId, timestamp: minutesAfterBase(5)}),
+        ],
+      },
+    ])
+
+    const {store, requests, values, subscription} = setupStore({
+      documentId: variantId,
+      system: {
+        group: {_ref: 'int-variant', _weak: true},
+        variants: [{_ref: '_.variants.int', _key: 'int'}],
+      },
+      pages: [{events: [fromRelease, fromDraft]}],
+    })
+    await vi.waitFor(() => expect(values.at(-1)?.loading).toBe(false))
+
+    // No edit synthesis: the published variant only changes by being published.
+    expect(translog.calls).toHaveLength(0)
+    expect(values.at(-1)?.events).toEqual([
+      expect.objectContaining({
+        type: 'publishDocumentVersion',
+        id: 'tx-pub-release',
+        documentId: variantId,
+        releaseId: 'rRelease',
+        documentVariantType: 'published',
+      }),
+      expect.objectContaining({
+        type: 'publishDocumentVersion',
+        id: 'tx-pub-draft',
+        documentId: variantId,
+        documentVariantType: 'published',
+      }),
+    ])
+
+    // The variant is listened on the version slot, and a publish into it refetches the events.
+    const listener = store.remoteTransactionsListener()
+    snapshots$.next(
+      remoteMutationEvent({
+        version: 'version',
+        transactionId: 'tx-remote-pub',
+        timestamp: new Date(minutesAfterBase(30)),
+      }),
+    )
+    await vi.waitFor(() => expect(requests).toHaveLength(2))
+    expect(requests[1].url).toContain('limit=10')
+
+    listener.unsubscribe()
+    subscription.unsubscribe()
+  })
+
+  it('draft variant typed into existence: read as a draft from the created document', async () => {
+    const variantId = 'versions.scopeNew.int-new'
+    const created = createDocumentVersionEvent({
+      documentId: 'int-new',
+      versionId: variantId,
+      versionRevisionId: 'tx-create-new',
+    })
+    stubTranslog()
+
+    // No history yet: the type falls back to the one the id names.
+    const {store, values, subscription} = setupStore({
+      documentId: variantId,
+      pages: [{events: []}, {events: [created]}],
+    })
+    const variantTypes = collectEmissions(store.documentVariantType$)
+    await vi.waitFor(() => expect(values.at(-1)?.loading).toBe(false))
+    expect(variantTypes.values).toEqual(['version'])
+
+    const listener = store.remoteTransactionsListener()
+    snapshots$.next(
+      remoteMutationEvent({
+        version: 'version',
+        transactionId: 'tx-create-new',
+        head: {
+          _id: variantId,
+          _type: 'author',
+          _createdAt: BASE_TIME,
+          _updatedAt: BASE_TIME,
+          _rev: 'tx-create-new',
+          _system: {
+            bundleId: 'drafts',
+            group: {_ref: 'int-new', _weak: true},
+            variants: [{_ref: '_.variants.int', _key: 'int'}],
+          },
+        },
+        effects: effectPair({before: null, after: {_id: variantId}}),
+      }),
+    )
+
+    await vi.waitFor(() =>
+      expect(values.at(-1)?.events).toEqual([
+        expect.objectContaining({type: 'createDocumentVersion', documentVariantType: 'draft'}),
+      ]),
+    )
+    expect(variantTypes.values).toEqual(['version', 'draft'])
+
+    listener.unsubscribe()
+    variantTypes.subscription.unsubscribe()
     subscription.unsubscribe()
   })
 
