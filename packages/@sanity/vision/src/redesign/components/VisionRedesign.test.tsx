@@ -250,15 +250,15 @@ vi.stubGlobal(
 
 vi.mock('sanity', async () => {
   const {useSyncExternalStore} = await import('react')
-  const {NEVER, of} = await import('rxjs')
+  const rxjs = await import('rxjs')
   const published = {
-    events: NEVER,
-    consistency$: of(true),
+    events: rxjs.NEVER,
+    consistency$: rxjs.of(true),
     patch: (patches: unknown[]) => patches,
     mutate: vi.fn(),
     commit: vi.fn(),
   }
-  const documentStore = {checkoutPair: () => ({published, commitError$: NEVER})}
+  const documentStore = {checkoutPair: () => ({published, commitError$: rxjs.NEVER})}
   return {
     usePresenceStore: () => ({setLocation: presenceMocks.setLocation}),
     // A shared tab checks its document out to edit it with its collaborators; nothing loads here
@@ -327,9 +327,9 @@ vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', a
 vi.mock(
   'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy',
   async (importOriginal) => {
-    const {of} = await import('rxjs')
+    const rxjs = await import('rxjs')
     // The project store's organization ID, stable like the real store's
-    const organizationId$ = of('org-1')
+    const organizationId$ = rxjs.of('org-1')
     return {
       ...(await importOriginal<Record<string, unknown>>()),
       useProjectStore: () => ({getOrganizationId: () => organizationId$}),

@@ -3,7 +3,6 @@ import {fileURLToPath} from 'node:url'
 
 import {pandacss} from '@pandacss/vite'
 import {viteBuildTarget} from '@repo/browser-targets'
-import {viteCssModules} from '@repo/css-modules-kit'
 import {MADE_WITH_PANDA_SYMBOL} from '@sanity/pandacss-tsdown-plugin'
 import {removeCascadeLayers} from '@sanity/pandacss-tsdown-plugin/vite'
 import viteReact from '@vitejs/plugin-react'
@@ -17,6 +16,8 @@ import {
   type Rolldown,
   type UserConfig,
 } from 'vite'
+
+import {viteCssModules} from './cssModules'
 
 /**
  * The stylesheet `@pandacss/vite` fills with the generated CSS of a Panda package (Panda treats the
@@ -45,7 +46,7 @@ export interface DefaultConfigOptions {
   /**
    * How the package styles its components: Panda CSS `.css.ts` modules (`sanity`, from the
    * package's own `panda.config.ts`) or CSS modules (`@sanity/vision`, compiled with the Lightning
-   * CSS scoping and class names of its package build, see @repo/css-modules-kit).
+   * CSS scoping and class names of its package build, see `./cssModules.ts`).
    */
   styles: 'panda' | 'css-modules'
   /**

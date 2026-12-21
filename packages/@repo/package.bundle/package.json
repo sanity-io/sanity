@@ -6,13 +6,16 @@
   "type": "module",
   "main": "./src/package.bundle.ts",
   "types": "./src/package.bundle.ts",
+  "exports": {
+    ".": "./src/package.bundle.ts",
+    "./css-modules": "./src/cssModules.ts"
+  },
   "scripts": {
     "test": "vitest run"
   },
   "devDependencies": {
     "@pandacss/vite": "catalog:",
     "@repo/browser-targets": "workspace:*",
-    "@repo/css-modules-kit": "workspace:*",
     "@repo/test-config": "workspace:*",
     "@repo/tsconfig": "workspace:*",
     "@sanity/pandacss-tsdown-plugin": "catalog:",

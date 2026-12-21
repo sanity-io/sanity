@@ -133,6 +133,7 @@ export function getTemplatePermissions({
             template,
             i18n: item.i18n || template.i18n,
             title: item.title || template.title,
+            // oxlint-disable-next-line no-deprecated -- legacy template permission field
             subtitle:
               schemaType.title === (item.title || template.title) ? undefined : schemaType.title,
             // oxlint-disable-next-line no-deprecated -- will fix in follow up PR

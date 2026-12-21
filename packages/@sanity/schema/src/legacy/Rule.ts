@@ -1,3 +1,4 @@
+// oxlint-disable typescript/no-deprecated -- implements internal RuleClass fields marked @deprecated
 import {
   type CustomValidator,
   type FieldReference,

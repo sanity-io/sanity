@@ -93,7 +93,9 @@ const defaultConfig = defineConfig({
       name: 'presentation',
       title: 'Presentation',
       previewUrl: {
+        // oxlint-disable-next-line no-deprecated -- legacy previewUrl config
         origin: 'https://test-studio-preview-iframe.sanity.dev',
+        // oxlint-disable-next-line no-deprecated -- legacy previewUrl config
         preview: '/',
       },
     }),

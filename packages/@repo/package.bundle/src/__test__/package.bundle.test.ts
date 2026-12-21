@@ -4,12 +4,12 @@ import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 
 import {viteBuildTarget} from '@repo/browser-targets'
-import {cssModulesPattern} from '@repo/css-modules-kit'
 import browserslist from 'browserslist'
 import {browserslistToTargets, Features, transform} from 'lightningcss'
 import {build, type PluginOption, type Rolldown} from 'vite'
 import {describe, expect, it} from 'vitest'
 
+import {cssModulesPattern} from '../cssModules'
 import {
   cleanupCssOutputPlugin,
   createDefaultConfig,

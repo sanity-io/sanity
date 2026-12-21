@@ -34,8 +34,6 @@ nearest README, or here when it has no better home.
   `-u MyComponent` drops the filter and updates every snapshot in the repo.
 - `pnpm lint:fix` formats and fixes lint, and `pnpm lint` includes the TypeScript type check.
   There is no separate `tsc` step.
-- A `.module.css` import failing with TS2307 or TS2339 means the generated typings are missing:
-  run `pnpm css:types`.
 
 ## Coding standards
 
@@ -325,10 +323,10 @@ does not apply the augmentation in the file that contains the import.
   - Exception: after a rebase, an importer entry pointing at a version with no `packages:` entry
     is a real fix to commit.
 - **Generated files** can be stale after switching branches, because `pnpm install` skips
-  `prepare`. Run `pnpm css:types` and `pnpm --filter <package> run prepare`.
+  `prepare`. Run `pnpm --filter <package> run prepare`.
 - **Memory:** never run `pnpm check:oxlint` while the dev studio runs. Together they have frozen
   the VM unrecoverably, losing uncommitted work, so commit and push before manual verification.
-  - For one package: `pnpm exec oxlint --disable-nested-config --quiet packages/<package>`.
+  - For one package: `TSRS_LINT_RUN_EXTERNAL_CODE=1 pnpm exec oxlint --disable-nested-config --quiet packages/<package>`.
   - For the full check, cap it in a cgroup: `sudo mkdir -p /sys/fs/cgroup/lint`, write a limit to
     its `memory.max`, then `bash -c 'echo $$ | sudo tee /sys/fs/cgroup/lint/cgroup.procs >/dev/null; exec pnpm check:oxlint'`.
     `packages/sanity` alone can need more than 3.5 GB, so size the cap from `MemAvailable`.

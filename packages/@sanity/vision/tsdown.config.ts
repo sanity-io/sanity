@@ -1,4 +1,4 @@
-import {cssModulesPattern} from '@repo/css-modules-kit'
+import {cssModulesPattern} from '@repo/package.bundle/css-modules'
 import {defineConfig} from '@repo/tsdown.config'
 import {Features} from 'lightningcss'
 
@@ -28,8 +28,7 @@ export default defineConfig({
     // Readable output keeps the CSS diffs between published versions easy to review
     minify: false,
     // `@tsdown/css` sets Lightning CSS's `cssModules` itself from this, over anything in
-    // `lightningcss` below, so the rest of the scoping stays at Lightning CSS's defaults (which the
-    // `cmkOptions` in tsconfig.json mirror for the generated typings)
+    // `lightningcss` below, so the rest of the scoping stays at Lightning CSS's defaults
     modules: {generateScopedName: cssModulesPattern},
     lightningcss: {
       // Every browser of the package's `browserslist` (Baseline 2025) supports `light-dark()`, so
