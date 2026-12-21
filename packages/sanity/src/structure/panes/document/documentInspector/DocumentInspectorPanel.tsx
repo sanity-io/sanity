@@ -2,8 +2,7 @@ import {Suspense, useCallback} from 'react'
 import {Box} from 'ui5'
 
 import {Resizable} from '../../../../core/components/resizer/Resizable'
-import {usePane} from '../../../components/pane/usePane'
-import {useStructureTool} from '../../../useStructureTool'
+import {usePaneState} from '../../../../document-editor/hooks/usePaneState'
 import {DOCUMENT_INSPECTOR_MAX_WIDTH, DOCUMENT_INSPECTOR_MIN_WIDTH} from '../constants'
 import {useDocumentPane} from '../useDocumentPane'
 import {DocumentInspectorErrorBoundary} from './DocumentInspectorErrorBoundary'
@@ -18,9 +17,9 @@ export function DocumentInspectorPanel(
   props: DocumentInspectorPanelProps,
 ): React.JSX.Element | null {
   const {documentId, documentType, flex} = props
-  const {collapsed} = usePane()
-  const {closeInspector, inspector} = useDocumentPane()
-  const {features} = useStructureTool()
+  const {closeInspector, host, inspector} = useDocumentPane()
+  const {collapsed} = usePaneState()
+  const {features} = host
 
   const handleClose = useCallback(() => {
     if (inspector) closeInspector(inspector.name)

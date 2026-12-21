@@ -1,4 +1,4 @@
-import {useCallback, useMemo, type MouseEvent, type ReactNode} from 'react'
+import {useCallback, type MouseEvent, type ReactNode} from 'react'
 import {useTranslation} from 'sanity/i18n'
 import {Flex, PressArea, Text} from 'ui5'
 
@@ -7,26 +7,20 @@ import {
   type DocumentTitleField,
   useDocumentTitleField,
 } from '../../../../../document-editor/hooks/useDocumentTitleField'
-import {usePane} from '../../../../components/pane/usePane'
+import {usePaneState} from '../../../../../document-editor/hooks/usePaneState'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../../../i18n'
-import {useResolvedPanesList} from '../../../../structureResolvers/useResolvedPanesList'
 import {useDocumentPane} from '../../useDocumentPane'
-import {DocumentHeaderBreadcrumb} from './DocumentHeaderBreadcrumb'
 
 export function DocumentHeaderTitle(): React.JSX.Element {
-  const {connectionState, schemaType, title, value: documentValue, index} = useDocumentPane()
-  const {paneDataItems} = useResolvedPanesList()
+  const {connectionState, host, schemaType, title, value: documentValue, index} = useDocumentPane()
+  const {hasMaximizedPane} = host
+  const {MaximizedPaneTitle} = host.components
   const {title: documentTitle, error} = useDocumentTitle()
   const subscribed = Boolean(documentValue)
   const titleField = useDocumentTitleField()
 
   const {t} = useTranslation(structureLocaleNamespace)
-
-  const hasMaximizedPane = useMemo(
-    () => paneDataItems.some((paneData) => paneData.maximized),
-    [paneDataItems],
-  )
 
   if (connectionState === 'connecting' && !subscribed) {
     return <></>
@@ -54,7 +48,7 @@ export function DocumentHeaderTitle(): React.JSX.Element {
   return (
     <>
       {hasMaximizedPane ? (
-        <DocumentHeaderBreadcrumb paneDataItems={paneDataItems} currentPaneIndex={index} />
+        <MaximizedPaneTitle currentPaneIndex={index} />
       ) : (
         <FocusableDocumentTitle titleField={titleField}>
           {documentTitle || (
@@ -86,7 +80,7 @@ function FocusableDocumentTitle(props: {titleField: DocumentTitleField; children
 function TitleFieldButton(props: {focus: () => void; children: ReactNode}) {
   const {focus, children} = props
   const {activeViewId, views} = useDocumentPane()
-  const {collapsed} = usePane()
+  const {collapsed} = usePaneState()
   const {setView} = usePaneRouter()
 
   const handleClick = useCallback(

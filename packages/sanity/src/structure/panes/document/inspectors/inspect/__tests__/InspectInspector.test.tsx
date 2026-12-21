@@ -10,19 +10,19 @@ import {userEvent} from '@testing-library/user-event'
 import {afterEach, beforeEach, describe, expect, type Mock, test, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
+import {useStudioPreference} from '../../../../../../core/store/preferences/useStudioPreference'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
-import {useStructureToolSetting} from '../../../../../useStructureToolSetting'
 import {useDocumentPane} from '../../../useDocumentPane'
 import {InspectInspector} from '../InspectInspector'
 
-vi.mock('../../../../../useStructureToolSetting', () => ({
-  useStructureToolSetting: vi.fn(),
+vi.mock('../../../../../../core/store/preferences/useStudioPreference', () => ({
+  useStudioPreference: vi.fn(),
 }))
 vi.mock('../../../useDocumentPane', () => ({
   useDocumentPane: vi.fn(),
 }))
 
-const mockUseStructureToolSetting = useStructureToolSetting as Mock<typeof useStructureToolSetting>
+const mockUseStudioPreference = useStudioPreference as Mock
 const mockUseDocumentPane = useDocumentPane as Mock
 
 const value = {_id: 'doc', _type: 'author', name: 'Current name'}
@@ -44,7 +44,11 @@ async function renderInspector({
   const onFocus = vi.fn()
   const onPathOpen = vi.fn()
   const setViewMode = vi.fn()
-  mockUseStructureToolSetting.mockReturnValue([storedViewMode, setViewMode])
+  mockUseStudioPreference.mockReturnValue({
+    value: storedViewMode,
+    status: 'success',
+    set: setViewMode,
+  })
   mockUseDocumentPane.mockReturnValue({displayed, onFocus, onPathOpen, paneKey: 'test-pane', value})
 
   render(<InspectInspector documentId="doc" documentType="author" onClose={onClose} />, {wrapper})

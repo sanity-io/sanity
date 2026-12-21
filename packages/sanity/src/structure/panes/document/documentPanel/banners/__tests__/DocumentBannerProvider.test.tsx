@@ -84,12 +84,19 @@ function ShownBanner() {
   return <output data-testid="shown-banner">{useDocumentBanner()?.id ?? 'none'}</output>
 }
 
-function renderProvider() {
-  return render(
-    <DocumentBannerProvider>
+/** Renders the provider the way `DocumentPanel` does, which decides the reference-changed banner. */
+function PanelBanners() {
+  // A memoized element would let `rerender` skip the provider
+  'use no memo'
+  return (
+    <DocumentBannerProvider referenceChangedBanner={useReferenceChangedBanner()}>
       <ShownBanner />
-    </DocumentBannerProvider>,
+    </DocumentBannerProvider>
   )
+}
+
+function renderProvider() {
+  return render(<PanelBanners />)
 }
 
 describe('DocumentBannerProvider', () => {
@@ -134,11 +141,7 @@ describe('DocumentBannerProvider', () => {
   it('asks every banner on every render, whichever wins', () => {
     applies('archived-release')
     const {rerender} = renderProvider()
-    rerender(
-      <DocumentBannerProvider>
-        <ShownBanner />
-      </DocumentBannerProvider>,
-    )
+    rerender(<PanelBanners />)
 
     for (const [, hook] of PRIORITY) {
       expect(hook).toHaveBeenCalledTimes(2)

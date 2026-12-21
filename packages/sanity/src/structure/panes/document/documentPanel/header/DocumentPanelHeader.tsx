@@ -26,14 +26,11 @@ import {useZIndex} from '../../../../../core/components/zOffsets/useZIndex'
 import {useFieldActions} from '../../../../../core/form/field/actions/useFieldActions'
 import {FieldPresenceInner} from '../../../../../core/presence/FieldPresence'
 import {useDocumentPresence} from '../../../../../core/store/presence/useDocumentPresence'
+import {usePaneState} from '../../../../../document-editor/hooks/usePaneState'
 import {isDocumentLoading} from '../../../../../document-editor/isDocumentLoading'
 import {Button} from '../../../../../ui-components/button/Button'
 import {TooltipDelayGroupProvider} from '../../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
-import {PaneContextMenuButton} from '../../../../components/pane/PaneContextMenuButton'
-import {PaneHeader} from '../../../../components/pane/PaneHeader'
-import {PaneHeaderActionButton} from '../../../../components/pane/PaneHeaderActionButton'
 import {type _PaneMenuNode} from '../../../../components/pane/types'
-import {usePane} from '../../../../components/pane/usePane'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {
   RenderActionCollectionState,
@@ -42,11 +39,10 @@ import {
 import {useHistoryRestoreAction} from '../../../../documentActions/HistoryRestoreAction'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {isMenuNodeButton, isNotMenuNodeButton, resolveMenuNodes} from '../../../../menuNodes'
-import {useResolvedPanesList} from '../../../../structureResolvers/useResolvedPanesList'
 import {type PaneMenuItem} from '../../../../types'
-import {useStructureTool} from '../../../../useStructureTool'
 import {ActionDialogWrapper, ActionMenuListItem} from '../../statusBar/ActionMenuButton'
 import {useDocumentPane} from '../../useDocumentPane'
+import {useDocumentPaneInfo} from '../../useDocumentPaneInfo'
 import {DocumentPaneCollapsed, DocumentPaneMaximized} from './__telemetry__/focus.telemetry'
 import {CopyDocumentActions} from './CopyDocumentActions'
 import {DocumentHeaderTitle} from './DocumentHeaderTitle'
@@ -94,11 +90,13 @@ export const DocumentPanelHeader = memo(function DocumentPanelHeader(
     unstable_languageFilter,
     documentId,
     value,
+    host,
   } = useDocumentPane()
-  const {features} = useStructureTool()
+  const {features} = host
+  const {PaneHeader, PaneHeaderActionButton} = host.components
   const {beta} = useWorkspace()
   const {index, BackLink, hasGroupSiblings} = usePaneRouter()
-  const {maximizedPane} = useResolvedPanesList()
+  const {isMaximizedPane} = host
   const {actions: fieldActions} = useFieldActions()
   const [referenceElement, setReferenceElement] = useState<HTMLElement | null>(null)
   const scrollContainerRef = useRef<HTMLDivElement>(null)
@@ -118,7 +116,7 @@ export const DocumentPanelHeader = memo(function DocumentPanelHeader(
   const contextMenuNodes = useMemo(() => menuNodes.filter(isNotMenuNodeButton), [menuNodes])
   const hasDocumentGroupInventory = beta?.documentGroupInventory?.enabled === true
 
-  const {collapsed, isLast} = usePane()
+  const {collapsed, isLast} = usePaneState()
   // Prevent focus if this is the last (non-collapsed) pane.
   const tabIndex = isLast && !collapsed ? -1 : 0
 
@@ -154,15 +152,6 @@ export const DocumentPanelHeader = memo(function DocumentPanelHeader(
     () => getHeaderPresence(presence, value._id),
     [presence, value._id],
   )
-
-  const isMaximizedPane = useMemo(() => {
-    return (
-      maximizedPane?.pane &&
-      typeof maximizedPane.pane === 'object' &&
-      maximizedPane.pane.type === 'document' &&
-      maximizedPane.pane.options.id === documentId
-    )
-  }, [maximizedPane, documentId])
 
   const handleFocusPane = useCallback(() => {
     onSetMaximizedPane?.()
@@ -378,6 +367,7 @@ const DocumentPanelHeaderActionDialog = memo(function DocumentPanelHeaderActionD
   contextMenuNodes: _PaneMenuNode[]
 }) {
   const {states, setReferenceElement, contextMenuNodes, referenceElement} = props
+  const {PaneContextMenuButton} = useDocumentPaneInfo().host.components
 
   const renderActionDialog = useCallback<
     ({handleAction}: {handleAction: (idx: number) => void}) => React.ReactNode
@@ -403,7 +393,7 @@ const DocumentPanelHeaderActionDialog = memo(function DocumentPanelHeaderActionD
         />
       </div>
     ),
-    [contextMenuNodes, setReferenceElement, states],
+    [PaneContextMenuButton, contextMenuNodes, setReferenceElement, states],
   )
 
   return (

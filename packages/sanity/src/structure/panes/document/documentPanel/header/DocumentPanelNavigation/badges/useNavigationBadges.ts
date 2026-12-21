@@ -13,7 +13,6 @@ import {
   getVersionId,
 } from '../../../../../../../core/util/draftUtils'
 import {DEFAULT_VARIANT_TYPE_KEY} from '../../../../../../../core/variants/util/variantType'
-import {isLiveEditEnabled} from '../../../../../../components/paneItem/helpers'
 import {usePerspectiveNavigator} from '../../../../../../hooks/usePerspectiveNavigator'
 import {useDocumentPane} from '../../../../useDocumentPane'
 import {useSelectedVariant} from '../variants/useSelectedVariant'
@@ -68,7 +67,7 @@ export function useNavigationBadges(): NavigationBadges {
     selectedPerspectiveName,
   )
 
-  const isLiveEdit = isLiveEditEnabled(schemaType)
+  const isLiveEdit = schemaType.liveEdit === true
   const isDraftModelEnabled = document.drafts.enabled
   const isDraftsPerspective = selectedPerspectiveName === undefined
 

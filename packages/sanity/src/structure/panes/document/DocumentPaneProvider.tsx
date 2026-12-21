@@ -64,6 +64,7 @@ import {
   type DocumentPaneContextValue,
   type DocumentPaneInfoContextValue,
 } from './DocumentPaneContext'
+import {useStructureDocumentEditorHost} from './structureDocumentEditorHost'
 import {type DocumentPaneProviderProps} from './types'
 import {useDocumentApplicationContext} from './useDocumentApplicationContext'
 import {useDocumentHistory} from './useDocumentHistory'
@@ -104,6 +105,7 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
   const documentIdRaw = paneOptions.id
   const documentId = getPublishedId(documentIdRaw)
   const documentType = options.type
+  const host = useStructureDocumentEditorHost(documentId)
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   const params = useUnique(paneRouter.params) || EMPTY_PARAMS
   const {selectedReleaseId, selectedPerspectiveName, selectedPerspective} = usePerspective()
@@ -164,7 +166,13 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
     handleHistoryClose,
     handleHistoryOpen,
     handleInspectorAction,
-  } = useDocumentPaneInspector({documentId, documentType, params, setParams: setPaneParams})
+  } = useDocumentPaneInspector({
+    documentId,
+    documentType,
+    features: host.features,
+    params,
+    setParams: setPaneParams,
+  })
 
   const [isDeleting, setIsDeleting] = useState(false)
   const lastRevisionDocument = eventsStore.revision?.document || null
@@ -492,6 +500,7 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
         editState,
         fieldActions,
         focusPath,
+        host,
         inspector: currentInspector || null,
         inspectors,
         onBlur,
@@ -557,6 +566,7 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
       editState,
       fieldActions,
       focusPath,
+      host,
       currentInspector,
       inspectors,
       onBlur,
@@ -612,6 +622,7 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
       documentIdRaw,
       documentType,
       fieldActions,
+      host,
       index,
       menuItemGroups: menuItemGroups || [],
       maximized,
@@ -631,6 +642,7 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
       documentIdRaw,
       documentType,
       fieldActions,
+      host,
       index,
       menuItemGroups,
       maximized,

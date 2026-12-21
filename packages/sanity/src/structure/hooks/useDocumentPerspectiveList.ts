@@ -15,7 +15,6 @@ import {getVersionFromId, isDraftId, isPublishedId, isVersionId} from '../../cor
 import {getDocumentVersionVariantId} from '../../core/util/getDocumentVersionVariant'
 import {useAllVariants} from '../../core/variants/store/useAllVariants'
 import {getVariantTitle} from '../../core/variants/tool/util'
-import {isLiveEditEnabled} from '../components/paneItem/helpers'
 import {usePaneRouter} from '../components/paneRouter/usePaneRouter'
 import {useDocumentPane} from '../panes/document/useDocumentPane'
 import {useDocumentPaneInfo} from '../panes/document/useDocumentPaneInfo'
@@ -97,7 +96,7 @@ export function useDocumentPerspectiveList(): DocumentPerspectiveList {
   const {navigate: handlePerspectiveChange, setVariant} = usePerspectiveNavigator()
 
   const schemaType = schema.get(documentType)
-  const isLiveEdit = schemaType ? isLiveEditEnabled(schemaType) : false
+  const isLiveEdit = schemaType?.liveEdit === true
 
   const isPublishedChipDisabled = useMemo(() => {
     // If it's a live edit document the only option to edit it is through
