@@ -4,7 +4,7 @@ import {
   type SanityDocument,
   type TransactionLogEventWithEffects,
 } from '@sanity/types'
-import {BehaviorSubject, filter, map, type Observable, switchMap, tap} from 'rxjs'
+import {BehaviorSubject, concatMap, filter, map, type Observable, take, tap} from 'rxjs'
 
 import {getDraftId, getPublishedId, isVersionId} from '../../util/draftUtils'
 import {type DocumentVariantType, getDocumentVariantType} from '../../util/getDocumentVariantType'
@@ -177,12 +177,15 @@ export function getRemoteTransactionsSubscription({
   return {
     remoteTransactions$,
     remoteEdits$,
+    // Listens from the start: mutations that arrive before the variant type is known (the
+    // creation of the document among them) wait for it, in order.
     subscribe: () =>
-      documentVariantType$
+      remoteMutations$
         .pipe(
-          switchMap((documentVariantType) =>
-            remoteMutations$.pipe(
-              tap((remoteMutation) => onMutationReceived(remoteMutation, documentVariantType)),
+          concatMap((remoteMutation) =>
+            documentVariantType$.pipe(
+              take(1),
+              tap((documentVariantType) => onMutationReceived(remoteMutation, documentVariantType)),
             ),
           ),
         )

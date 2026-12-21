@@ -1,8 +1,8 @@
 import {type SanityDocument} from '@sanity/types'
-import {of, Subject} from 'rxjs'
+import {type Observable, of, ReplaySubject, Subject} from 'rxjs'
 import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
-import {getDocumentVariantType} from '../../util/getDocumentVariantType'
+import {type DocumentVariantType, getDocumentVariantType} from '../../util/getDocumentVariantType'
 import {type DocumentRemoteMutationEvent} from '../document/buffered-doc/types'
 import {type WithVersion} from '../document/document-pair/checkoutPair'
 import {remoteSnapshots} from '../document/document-pair/remoteSnapshots'
@@ -162,13 +162,17 @@ describe('getRemoteTransactionsSubscription', () => {
     onDocumentCreated = vi.fn<(document: SanityDocument) => void>()
   })
 
-  function setup(documentId: string, isLiveEdit = false) {
+  function setup(
+    documentId: string,
+    isLiveEdit = false,
+    documentVariantType$: Observable<DocumentVariantType> = of(getDocumentVariantType(documentId)),
+  ) {
     const {client} = createMockClient()
     const result = getRemoteTransactionsSubscription({
       client,
       documentId,
       documentType: 'author',
-      documentVariantType$: of(getDocumentVariantType(documentId)),
+      documentVariantType$,
       isLiveEdit,
       onRefetch,
       onDocumentCreated,
@@ -288,6 +292,20 @@ describe('getRemoteTransactionsSubscription', () => {
     expect(onDocumentCreated).toHaveBeenCalledWith(head)
     expect(onRefetch).toHaveBeenCalledTimes(1)
     expect(remoteTransactions$.value).toEqual([])
+
+    subscription.unsubscribe()
+  })
+
+  it('holds mutations that arrive before the variant type is known, then applies them in order', () => {
+    const documentVariantType$ = new ReplaySubject<DocumentVariantType>(1)
+    const {remoteTransactions$, subscription} = setup(VERSION_ID, false, documentVariantType$)
+
+    snapshots$.next(remoteMutationEvent({version: 'version', transactionId: 'tx-1'}))
+    snapshots$.next(remoteMutationEvent({version: 'version', transactionId: 'tx-2'}))
+    expect(remoteTransactions$.value).toEqual([])
+
+    documentVariantType$.next('draft')
+    expect(remoteTransactions$.value.map((tx) => tx.id)).toEqual(['tx-1', 'tx-2'])
 
     subscription.unsubscribe()
   })
