@@ -1643,6 +1643,61 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@edge-runtime/vm@3.2.0)(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.3.0)(vite@8.4.6)
 
+  packages/@repo/split-schema-spike:
+    dependencies:
+      '@sanity/schema':
+        specifier: workspace:*
+        version: link:../../@sanity/schema
+      '@sanity/types':
+        specifier: workspace:*
+        version: link:../../@sanity/types
+      '@sanity/validation':
+        specifier: workspace:*
+        version: link:../../@sanity/validation
+    devDependencies:
+      '@pandacss/vite':
+        specifier: 'catalog:'
+        version: 2.8.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vite@8.4.6)
+      '@repo/test-config':
+        specifier: workspace:*
+        version: link:../test-config
+      '@repo/tsconfig':
+        specifier: workspace:*
+        version: link:../tsconfig
+      '@sanity/client':
+        specifier: 'catalog:'
+        version: 8.18.0(vitest@5.1.2)
+      '@sanity/icons':
+        specifier: ^5.4.1
+        version: 5.4.1(react@19.3.1)
+      '@sanity/ui':
+        specifier: 'catalog:'
+        version: 4.4.17(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.12
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.4
+      '@vitejs/plugin-react':
+        specifier: 'catalog:'
+        version: 6.4.0(@rolldown/plugin-babel@0.3.2)(oxc-transform-react@0.164.0)(vite@8.4.6)
+      groq-js:
+        specifier: ^2.0.4
+        version: 2.0.4
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      rolldown:
+        specifier: ~1.6.0
+        version: 1.6.0
+      sanity:
+        specifier: workspace:*
+        version: link:../../sanity
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@edge-runtime/vm@3.2.0)(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.3.0)(vite@8.4.6)
+
   packages/@repo/stable-suggestion:
     dependencies:
       '@anthropic-ai/sdk':
