@@ -11,7 +11,6 @@ import {
   useWorkspace,
 } from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {useRouter} from 'sanity/router'
 import {Flex} from 'ui5'
 
 import {
@@ -44,6 +43,7 @@ import {usePerspectiveNavigator} from '../../header/hooks/usePerspectiveNavigato
 import {useDocumentEditor} from '../../hooks/useDocumentEditor'
 import {usePaneRouter} from '../../hooks/usePaneRouter'
 import {usePaneLayoutState} from '../../hooks/usePaneState'
+import {useReplacePaneParams} from '../../hooks/useReplacePaneParams'
 import {DocumentInspectorHeader} from '../DocumentInspectorHeader'
 import {bannerOffersAddToRelease} from './bannerOffersAddToRelease'
 import {documentGroupInventoryContainer} from './DocumentGroupInspector.css'
@@ -83,20 +83,17 @@ export function DocumentGroupInspector(props: DocumentInspectorProps): React.JSX
   // `createVariant=<variant id>` (see CREATE_VARIANT_PARAM) opens the Create variant form for that
   // variant. Once the form closes, the param goes, replacing the history entry rather than adding
   // one, so Back does not open the form again.
-  const {params = EMPTY_PARAMS, createPathWithParams} = usePaneRouter()
-  const {navigateUrl} = useRouter()
+  const {params = EMPTY_PARAMS} = usePaneRouter()
+  const replacePaneParams = useReplacePaneParams()
   const createVariantId = params[CREATE_VARIANT_PARAM] || undefined
-  const latestPaneRouter = useRef({params, createPathWithParams, navigateUrl})
+  const latestPaneRouter = useRef({params, replacePaneParams})
   useEffect(() => {
-    latestPaneRouter.current = {params, createPathWithParams, navigateUrl}
+    latestPaneRouter.current = {params, replacePaneParams}
   })
   const clearCreateVariantParam = () => {
     const latest = latestPaneRouter.current
     if (!latest.params[CREATE_VARIANT_PARAM]) return
-    latest.navigateUrl({
-      path: latest.createPathWithParams({...latest.params, [CREATE_VARIANT_PARAM]: undefined}),
-      replace: true,
-    })
+    latest.replacePaneParams({...latest.params, [CREATE_VARIANT_PARAM]: undefined})
   }
   // A closed form clears the param in an effect, after React has committed the update the close
   // came with. Creating a variant switches the pane to it in the same update, so the param is
