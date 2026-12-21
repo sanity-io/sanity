@@ -1,0 +1,14 @@
+{
+  "extends": "@repo/tsconfig/base.json",
+  "include": ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"],
+  "exclude": ["dist", "lib", "node_modules", ".tmp"],
+  "compilerOptions": {
+    "rootDir": ".",
+    "noEmit": true,
+    "customConditions": ["monorepo"],
+    "module": "Preserve",
+    "jsx": "react-jsx",
+    "types": ["node", "vite/client"],
+    "skipLibCheck": true
+  }
+}
