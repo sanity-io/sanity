@@ -1,7 +1,7 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {Card} from '@sanity/ui'
 import {motion} from 'motion/react'
-import {useCallback, useEffect, useMemo, useState} from 'react'
+import {useEffect, useMemo, useState} from 'react'
 import {useRouter} from 'sanity/router'
 import {Text, Box, Flex, VStack, Icon} from 'ui5'
 
@@ -47,7 +47,6 @@ export function ReleaseDetail() {
     error: bundleDocumentsError,
   } = useReleaseDocuments(releaseId)
   const releaseEvents = useReleaseEvents(releaseId)
-  const {selectedDocumentId, selectDocument} = useReleaseDocumentSelection()
 
   // With content releases off, the tool lists scheduled drafts only: a link to a release reads as
   // not found, like a release that does not exist.
@@ -58,6 +57,11 @@ export function ReleaseDetail() {
         getReleaseIdFromReleaseDocumentId(candidate._id) === releaseId &&
         (releasesEnabled || isCardinalityOneRelease(candidate)),
     )
+
+  const {selectedDocumentId, openDocument, closeDocument} = useReleaseDocumentSelection({
+    release: releaseInDetail,
+    documents: results,
+  })
 
   const isNotFound = !loading && !releaseInDetail
 
@@ -109,7 +113,7 @@ export function ReleaseDetail() {
       <ReleaseSummary
         isLoading={documentsLoading}
         documents={results}
-        onEditDocument={selectDocument}
+        onEditDocument={openDocument}
         release={releaseInDetail}
         selectedDocumentId={selectedDocumentId}
       />
@@ -119,7 +123,7 @@ export function ReleaseDetail() {
     documentsLoading,
     releaseInDetail,
     results,
-    selectDocument,
+    openDocument,
     selectedDocumentId,
     t,
   ])
@@ -128,7 +132,6 @@ export function ReleaseDetail() {
     releaseInDetail?.state === 'active'
       ? findReleaseDocument(results, selectedDocumentId)
       : undefined
-  const closeDocumentEditor = useCallback(() => selectDocument(undefined), [selectDocument])
 
   if (loading) {
     return (
@@ -197,11 +200,7 @@ export function ReleaseDetail() {
         </Flex>
 
         {/* The editor takes the full height of the pane, so the header's actions sit beside it */}
-        <ReleaseDocumentEditorPanel
-          document={selectedDocument}
-          onClose={closeDocumentEditor}
-          release={releaseInDetail}
-        />
+        <ReleaseDocumentEditorPanel document={selectedDocument} onClose={closeDocument} />
 
         {/* Beta: activity floats as a right-anchored drawer over the entire pane (covering the
             rail), rather than pushing the layout. */}
