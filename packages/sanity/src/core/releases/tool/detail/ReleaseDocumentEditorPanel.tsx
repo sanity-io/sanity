@@ -21,7 +21,7 @@ import {type DocumentInRelease} from './types'
 // editor is loaded once a document is opened, never with the releases tool
 const DocumentEditor = lazy(() => import('../../../../document-editor/DocumentEditor.lazy'))
 
-const EDITOR_FEATURES = {perspectivePicker: false}
+const EDITOR_FEATURES = {perspectivePicker: true}
 
 // The editor's pane fills its container, so the card needs a definite height for the form to scroll
 const CARD_STYLE: CSSProperties = {flexDirection: 'column', height: '100%'}
