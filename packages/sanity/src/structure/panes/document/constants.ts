@@ -1,13 +1,5 @@
 export {
-  DEFAULT_MENU_ITEM_GROUPS,
-  DOCUMENT_PANEL_INITIAL_MIN_WIDTH,
-  DOCUMENT_PANEL_MIN_WIDTH,
-  EMPTY_PARAMS,
-} from '../../../document-editor/constants'
-
-export {
   CREATE_VARIANT_PARAM,
   DOCUMENT_GROUP_INSPECTOR_NAME,
-  DOCUMENT_INSPECTOR_MIN_WIDTH,
-  INSPECT_ACTION_PREFIX,
+  EMPTY_PARAMS,
 } from '../../../document-editor/constants'
