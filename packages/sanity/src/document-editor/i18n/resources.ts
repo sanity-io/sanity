@@ -327,6 +327,11 @@ const documentEditorLocaleStrings = defineLocalesResources('document-editor', {
   'panes.document-operation-results.operation-success_copy-id': 'Document ID copied to clipboard',
   /** The text when copy URL operation succeeded  */
   'panes.document-operation-results.operation-success_copy-url': 'Document URL copied to clipboard',
+
+  /** Label for button when status is saved */
+  'status-bar.document-status-pulse.status.saved.text': 'Saved',
+  /** Label for button when status is syncing */
+  'status-bar.document-status-pulse.status.syncing.text': 'Saving...',
 })
 
 /**

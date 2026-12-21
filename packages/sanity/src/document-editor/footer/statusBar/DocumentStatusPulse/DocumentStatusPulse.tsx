@@ -2,8 +2,8 @@ import {type ButtonTone} from '@sanity/ui'
 import {useTranslation} from 'sanity/i18n'
 import {Text, Flex} from 'ui5'
 
-import {TextWithTone} from '../../../../../core/components/textWithTone/TextWithTone'
-import {structureLocaleNamespace} from '../../../../i18n'
+import {TextWithTone} from '../../../../core/components/textWithTone/TextWithTone'
+import {documentEditorLocaleNamespace} from '../../../../core/i18n/localeNamespaces'
 import {AnimatedStatusIcon} from './AnimatedStatusIcon'
 
 type StatusType = 'saved' | 'syncing'
@@ -24,7 +24,7 @@ const STATUS_DICTIONARY: Record<StatusType, {i18nKey: string; tone: ButtonTone}>
 
 export const DocumentStatusPulse = (props: ReviewChangesButtonProps) => {
   const {status} = props
-  const {t} = useTranslation(structureLocaleNamespace)
+  const {t} = useTranslation(documentEditorLocaleNamespace)
 
   if (status !== 'saved' && status !== 'syncing') {
     return null

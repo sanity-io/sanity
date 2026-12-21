@@ -26,7 +26,7 @@ configure({disableAutoSnapshot: true})
 vi.mock('../../../panes/document/pane', () => ({default: DocumentPaneLayout}))
 
 // The status bar's actions need the document store too; the footer around it is what's under test
-vi.mock('../../../panes/document/statusBar/DocumentStatusBar', () => ({
+vi.mock('../../../../document-editor/footer/statusBar/DocumentStatusBar', () => ({
   DocumentStatusBar: () => <Text>Document footer</Text>,
 }))
 

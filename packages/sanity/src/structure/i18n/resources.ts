@@ -1594,9 +1594,17 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   'request-permission-dialog.warning.limit-reached.text':
     "You've reached the limit for role requests across all projects. Please wait before submitting more requests or contact an administrator for assistance.",
 
-  /** Label for button when status is saved */
+  /**
+   * Label for button when status is saved
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'status-bar.document-status-pulse.status.saved.text': 'Saved',
-  /** Label for button when status is syncing */
+  /**
+   * Label for button when status is syncing
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'status-bar.document-status-pulse.status.syncing.text': 'Saving...',
   /** Accessibility label indicating when the document was last published, in relative time, eg "3 weeks ago" */
   'status-bar.publish-status-button.last-published-time.aria-label':

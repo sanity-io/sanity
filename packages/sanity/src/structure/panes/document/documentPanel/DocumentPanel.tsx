@@ -8,13 +8,13 @@ import {ScrollContainer} from '../../../../core/components/scroll/scrollContaine
 import {LegacyLayerProvider} from '../../../../core/components/transitional/LegacyLayerProvider'
 import {VirtualizerScrollInstanceProvider} from '../../../../core/form/inputs/arrays/ArrayOfObjectsInput/List/VirtualizerScrollInstanceProvider'
 import {FormView} from '../../../../document-editor/body/form/FormView'
+import {DocumentPanelFooter} from '../../../../document-editor/footer/DocumentPanelFooter'
 import {DocumentPanelSubHeader} from '../../../../document-editor/header/DocumentPanelSubHeader'
 import {PaneContent} from '../../../components/pane/PaneContent'
 import {usePane} from '../../../components/pane/usePane'
 import {usePaneLayout} from '../../../components/pane/usePaneLayout'
 import {DOCUMENT_PANEL_PORTAL_ELEMENT} from '../../../constants'
 import {useStructureTool} from '../../../useStructureTool'
-import {DocumentLayoutFooter} from '../document-layout/DocumentLayoutFooter'
 import {DocumentInspectorPanel} from '../documentInspector/DocumentInspectorPanel'
 import {useDocumentPane} from '../useDocumentPane'
 import {DocumentBanner} from './banners/DocumentBanner'
@@ -168,7 +168,7 @@ export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
                 </PortalBoundaryProvider>
               </Box>
 
-              <DocumentLayoutFooter
+              <DocumentPanelFooter
                 documentPanelPortalElement={portalElement}
                 setFooterElement={setFooterElement}
                 setActionsBoxElement={setActionsBoxElement}

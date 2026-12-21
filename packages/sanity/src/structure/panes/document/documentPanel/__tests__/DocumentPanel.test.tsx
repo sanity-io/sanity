@@ -44,7 +44,7 @@ vi.mock('../../../../../document-editor/header/DocumentPanelSubHeader', () => ({
   DocumentPanelSubHeader: () => null,
 }))
 
-vi.mock('../../statusBar/DocumentStatusBar', () => ({
+vi.mock('../../../../../document-editor/footer/statusBar/DocumentStatusBar', () => ({
   DocumentStatusBar: (props: {actionsBoxRef?: Ref<HTMLDivElement>}) => (
     <div data-testid="document-status-bar" ref={props.actionsBoxRef} />
   ),

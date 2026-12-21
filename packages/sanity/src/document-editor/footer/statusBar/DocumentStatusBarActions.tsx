@@ -4,26 +4,26 @@ import {isSanityDefinedAction, usePerspective} from 'sanity'
 import {TasksModePromiseContext} from 'sanity/_singletons'
 import {Text, Flex, VStack} from 'ui5'
 
-import {Hotkeys} from '../../../../core/components/Hotkeys'
-import {usePausedScheduledDraft} from '../../../../core/singleDocRelease/hooks/usePausedScheduledDraft'
-import {ActionMenuButton} from '../../../../document-editor/actions/ActionMenuButton'
-import {ActionStateDialog} from '../../../../document-editor/actions/ActionStateDialog'
-import {useHistoryRestoreAction} from '../../../../document-editor/actions/documentActions/HistoryRestoreAction'
+import {Hotkeys} from '../../../core/components/Hotkeys'
+import {usePausedScheduledDraft} from '../../../core/singleDocRelease/hooks/usePausedScheduledDraft'
+import {Button} from '../../../ui-components/button/Button'
+import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
+import {ActionMenuButton} from '../../actions/ActionMenuButton'
+import {ActionStateDialog} from '../../actions/ActionStateDialog'
+import {useHistoryRestoreAction} from '../../actions/documentActions/HistoryRestoreAction'
 import {
   RenderActionCollectionState,
   type ResolvedAction,
-} from '../../../../document-editor/actions/RenderActionCollectionState'
-import {Button} from '../../../../ui-components/button/Button'
-import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
-import {usePaneRouter} from '../../../components/paneRouter/usePaneRouter'
-import {toLowerCaseNoSpaces} from '../../../util/toLowerCaseNoSpaces'
-import {useDocumentPane} from '../useDocumentPane'
+} from '../../actions/RenderActionCollectionState'
+import {useDocumentEditor} from '../../hooks/useDocumentEditor'
+import {usePaneRouter} from '../../hooks/usePaneRouter'
+import {toLowerCaseNoSpaces} from '../../toLowerCaseNoSpaces.ts'
 
 // The open-tasks footer button needs the tasks store and navigation internals, which stay
 // private to `src/core/tasks` rather than becoming an entry point other plugins could reach.
 // Loading the module here, instead of through the plugin's `__internal_tasks` config, keeps
 // that access inside the package while still deferring the chunk until tasks are known to be on.
-const loadTasksFooterOpenTasks = () => import('../../../../core/tasks/plugin/TasksFooterOpenTasks')
+const loadTasksFooterOpenTasks = () => import('../../../core/tasks/plugin/TasksFooterOpenTasks')
 
 const TasksFooterOpenTasks = lazy(loadTasksFooterOpenTasks)
 
@@ -55,7 +55,7 @@ const DocumentStatusBarActionsInner = memo(function DocumentStatusBarActionsInne
     void loadTasksFooterOpenTasks()
   }, [tasksModePromise])
 
-  const {editState} = useDocumentPane()
+  const {editState} = useDocumentEditor()
   const {params} = usePaneRouter()
 
   const showingRevision = Boolean(params?.rev)
@@ -160,7 +160,7 @@ export const DocumentStatusBarActions = memo(function DocumentStatusBarActions(p
 })
 
 function RenderDocumentStatusBarActions(props: {disabled?: boolean; states: ResolvedAction[]}) {
-  const {connectionState, documentId} = useDocumentPane()
+  const {connectionState, documentId} = useDocumentEditor()
 
   // The restore action has a dedicated place in the UI; it's only visible when the user is viewing
   // a different document revision. It must be omitted from this collection.
@@ -187,7 +187,7 @@ export const HistoryStatusBarActions = memo(function HistoryStatusBarActions() {
 })
 
 function RenderHistoryStatusBarActions({states}: {states: ResolvedAction[]}) {
-  const {connectionState, editState, revisionId: revision} = useDocumentPane()
+  const {connectionState, editState, revisionId: revision} = useDocumentEditor()
 
   const disabled = (editState?.draft || editState?.published || {})._rev === revision
 
