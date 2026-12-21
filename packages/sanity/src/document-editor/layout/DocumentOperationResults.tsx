@@ -3,14 +3,14 @@ import {memo, useEffect, useMemo, useRef} from 'react'
 import {usePerspective} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
 
-import {useDocumentOperationEvent} from '../../../core/hooks/useDocumentOperationEvent'
-import {useDocumentLimitsUpsellContext} from '../../../core/limits/context/documents/DocumentLimitUpsellProvider'
-import {isDocumentLimitError} from '../../../core/limits/context/documents/isDocumentLimitError'
-import {useDocumentTitle} from '../../../document-editor/hooks/useDocumentTitle'
-import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
-import {structureLocaleNamespace} from '../../i18n'
-import {useDocumentPane} from './useDocumentPane'
-import {useDocumentPaneInfo} from './useDocumentPaneInfo'
+import {useDocumentOperationEvent} from '../../core/hooks/useDocumentOperationEvent'
+import {documentEditorLocaleNamespace} from '../../core/i18n/localeNamespaces'
+import {useDocumentLimitsUpsellContext} from '../../core/limits/context/documents/DocumentLimitUpsellProvider'
+import {isDocumentLimitError} from '../../core/limits/context/documents/isDocumentLimitError'
+import {useDocumentEditor} from '../hooks/useDocumentEditor'
+import {useDocumentEditorInfo} from '../hooks/useDocumentEditorInfo'
+import {useDocumentTitle} from '../hooks/useDocumentTitle'
+import {usePaneRouter} from '../hooks/usePaneRouter'
 
 const IGNORE_OPS = ['patch', 'commit']
 
@@ -34,14 +34,14 @@ function getSuccessContext(
 
 export const DocumentOperationResults = memo(function DocumentOperationResults() {
   const {push: pushToast} = useToast()
-  const {value: documentPaneValue} = useDocumentPane()
-  const {documentId, documentType} = useDocumentPaneInfo()
+  const {value: documentPaneValue} = useDocumentEditor()
+  const {documentId, documentType} = useDocumentEditorInfo()
   const documentTitleInfo = useDocumentTitle()
   const titleError = documentTitleInfo.error
   const event = useDocumentOperationEvent(documentId, documentType)
   const prevEvent = useRef(event)
   const paneRouter = usePaneRouter()
-  const {t} = useTranslation(structureLocaleNamespace)
+  const {t} = useTranslation(documentEditorLocaleNamespace)
   const {handleOpenDialog} = useDocumentLimitsUpsellContext()
   const {selectedReleaseId} = usePerspective()
 

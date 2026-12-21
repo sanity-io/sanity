@@ -12,7 +12,7 @@ import {PaneLayout} from '../PaneLayout'
 const theme = buildTheme()
 const {settleChromaticEndState} = testHelpers()
 
-// Width props of the built-in list panes (ListPane) and document panes (DocumentLayout)
+// Width props of the built-in list panes (ListPane) and document panes (DocumentEditorLayout)
 function Harness({documents}: {documents: number}) {
   return (
     <ThemeProvider theme={theme}>

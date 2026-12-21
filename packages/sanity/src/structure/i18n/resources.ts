@@ -1954,17 +1954,37 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /** The tooltip text shown when a sort menu item references fields not present in the current schema */
   'panes.document-list-pane.sort-order.disabled-reason':
     'This sorting option uses fields that are not part of this document type',
-  /** The summary title when displaying an error for a document operation result */
+  /**
+   * The summary title when displaying an error for a document operation result
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'panes.document-operation-results.error.summary.title': 'Details',
-  /** The text when a generic operation failed (fallback, generally not shown)  */
+  /**
+   * The text when a generic operation failed (fallback, generally not shown)
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'panes.document-operation-results.operation-error': 'An error occurred during {{context}}',
-  /** The text when a delete operation failed  */
+  /**
+   * The text when a delete operation failed
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'panes.document-operation-results.operation-error_delete':
     'An error occurred while attempting to delete this document. This usually means that there are other documents that refers to it.',
-  /** The text when an unpublish operation failed  */
+  /**
+   * The text when an unpublish operation failed
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'panes.document-operation-results.operation-error_unpublish':
     'An error occurred while attempting to unpublish this document. This usually means that there are other documents that refers to it.',
-  /** The text when a generic operation succeeded (fallback, generally not shown)  */
+  /**
+   * The text when a generic operation succeeded (fallback, generally not shown)
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'panes.document-operation-results.operation-success': 'Successfully performed {{op}} on document',
   /**
    * The text when copy document ID operation succeeded
@@ -1978,33 +1998,70 @@ const structureLocaleStrings = defineLocalesResources('structure', {
    */
   // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'panes.document-operation-results.operation-success_copy-url': 'Document URL copied to clipboard',
-  /**  */
+  /** @deprecated no longer in use */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'panes.document-operation-results.operation-success_createVersion':
     '<Strong>{{title}}</Strong> was added to the release',
-  /** The text when a delete operation succeeded  */
+  /**
+   * The text when a delete operation succeeded
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'panes.document-operation-results.operation-success_delete':
     'The document was successfully deleted',
-  /** The text when a discard changes operation succeeded  */
+  /**
+   * The text when a discard changes operation succeeded
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'panes.document-operation-results.operation-success_discardChanges':
     'All changes has now been discarded. The discarded draft can still be recovered from history',
-  /** The text when a duplicate operation succeeded  */
+  /**
+   * The text when a duplicate operation succeeded
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'panes.document-operation-results.operation-success_duplicate':
     'The document was successfully duplicated',
-  /** The text when a publish operation succeeded  */
+  /**
+   * The text when a publish operation succeeded
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'panes.document-operation-results.operation-success_publish':
     '<Strong>{{title}}</Strong> was published',
-  /** The text when a publish operation succeeded in an anonymous version */
+  /**
+   * The text when a publish operation succeeded in an anonymous version
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'panes.document-operation-results.operation-success_publishVersion': 'Version was published',
-  /** The text when a restore operation succeeded  */
+  /**
+   * The text when a restore operation succeeded
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'panes.document-operation-results.operation-success_restore':
     '<Strong>{{title}}</Strong> was restored',
-  /** The text when an unpublish operation succeeded  */
+  /**
+   * The text when an unpublish operation succeeded
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'panes.document-operation-results.operation-success_unpublish':
     '<Strong>{{title}}</Strong> was unpublished. A draft has been created from the latest published revision.',
-  /** The text when an unpublish operation succeeded for a document in a release */
+  /**
+   * The text when an unpublish operation succeeded for a document in a release
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'panes.document-operation-results.operation-success_unpublishVersion':
     'Version will be unpublished when the release is published',
-  /** The document title shown when document title is "undefined" in operation message */
+  /**
+   * The document title shown when document title is "undefined" in operation message
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'panes.document-operation-results.operation-undefined-title': 'Untitled',
   /** The loading message for the document not found pane */
   'panes.document-pane.document-not-found.loading': 'Loading document…',
@@ -2015,13 +2072,25 @@ const structureLocaleStrings = defineLocalesResources('structure', {
     'The document type is not defined, and a document with the <Code>{{id}}</Code> identifier could not be found.',
   /** The title of the document not found pane if the schema is known */
   'panes.document-pane.document-not-found.title': 'The document was not found',
-  /** The text of the document not found pane if the schema is not found */
+  /**
+   * The text of the document not found pane if the schema is not found
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'panes.document-pane.document-unknown-type.text':
     'This document has the schema type <Code>{{documentType}}</Code>, which is not defined as a type in the local content studio schema.',
-  /** The title of the document not found pane if the schema is not found or unknown */
+  /**
+   * The title of the document not found pane if the schema is not found or unknown
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'panes.document-pane.document-unknown-type.title':
     'Unknown document type: <Code>{{documentType}}</Code>',
-  /** The title of the document not found pane if the schema is unknown */
+  /**
+   * The title of the document not found pane if the schema is unknown
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'panes.document-pane.document-unknown-type.without-schema.text':
     'This document does not exist, and no schema type was specified for it.',
   /** Default message shown while resolving the structure definition for an asynchronous node */
@@ -2039,7 +2108,11 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   'panes.unknown-pane-type.unknown-type.text':
     'Structure item of type <Code>{{type}}</Code> is not a known entity.',
 
-  /** The text for the "Open preview" action for a document */
+  /**
+   * The text for the "Open preview" action for a document
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'production-preview.menu-item.title': 'Open preview',
 
   /**
@@ -2159,7 +2232,11 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'timeline-item.not-found-release.tooltip': 'Release with id "{{releaseId}}" not found',
 
-  /** The text for the "Inline changes" action, which is used to toggle the visibility of content diffs inside inputs */
+  /**
+   * The text for the "Inline changes" action, which is used to toggle the visibility of content diffs inside inputs
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'toggle-inline-changes.menu-item.title': 'Inline changes',
 })
 

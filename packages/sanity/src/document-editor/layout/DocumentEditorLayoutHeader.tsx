@@ -2,19 +2,18 @@ import {type RefAttributes, type RefObject, useEffect, useMemo, useState} from '
 import {useTranslation} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
 
-import {useCompareVersionsMenuItem} from '../../../../core/diffView/hooks/useCompareVersionsMenuItem'
-import {DocumentPanelHeader} from '../../../../document-editor/header/DocumentPanelHeader'
+import {useCompareVersionsMenuItem} from '../../core/diffView/hooks/useCompareVersionsMenuItem'
+import {documentEditorLocaleNamespace} from '../../core/i18n/localeNamespaces'
+import {DocumentPanelHeader} from '../header/DocumentPanelHeader'
+import {useDocumentEditor} from '../hooks/useDocumentEditor'
 import {
   DocumentInspectorMenuItemsResolver,
   type DocumentInspectorMenuItems,
-} from '../../../../document-editor/inspectors/DocumentInspectorMenuItemsResolver'
-import {structureLocaleNamespace} from '../../../i18n'
-import {type PaneMenuItem} from '../../../types'
-import {useStructureTool} from '../../../useStructureTool'
-import {getMenuItems} from '../menuItems'
-import {useDocumentPane} from '../useDocumentPane'
+} from '../inspectors/DocumentInspectorMenuItemsResolver'
+import {type PaneMenuItem} from '../paneMenuNodes'
+import {getMenuItems} from './menuItems'
 
-interface DocumentLayoutHeaderProps {
+interface DocumentEditorLayoutHeaderProps {
   /** Receives the menu items, for the layout's keyboard shortcuts. */
   menuItemsRef: RefObject<PaneMenuItem[]>
 }
@@ -24,14 +23,15 @@ interface DocumentLayoutHeaderProps {
  * change while the user edits (validation, for one), so their state lives here, where a change only
  * renders the header, not the whole document layout.
  */
-export function DocumentLayoutHeader(
-  props: DocumentLayoutHeaderProps & RefAttributes<HTMLDivElement>,
+export function DocumentEditorLayoutHeader(
+  props: DocumentEditorLayoutHeaderProps & RefAttributes<HTMLDivElement>,
 ) {
   const {menuItemsRef, ref} = props
-  const {documentId, documentType, inspector, inspectors, previewUrl, value} = useDocumentPane()
+  const {documentId, documentType, host, inspector, inspectors, previewUrl, value} =
+    useDocumentEditor()
   const {stickyParams} = useRouter()
-  const {features} = useStructureTool()
-  const {t} = useTranslation(structureLocaleNamespace)
+  const {features} = host
+  const {t} = useTranslation(documentEditorLocaleNamespace)
 
   const [inspectorMenuItems, setInspectorMenuItems] = useState<DocumentInspectorMenuItems>({})
 

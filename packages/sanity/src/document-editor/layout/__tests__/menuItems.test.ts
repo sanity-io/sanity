@@ -3,13 +3,13 @@ import {type DocumentInspector} from 'sanity'
 import {type TFunction} from 'sanity/i18n'
 import {describe, expect, test, vi} from 'vitest'
 
-import {type CompareVersionsMenuItem} from '../../../../core/diffView/hooks/useCompareVersionsMenuItem'
-import {type StructureToolFeatures} from '../../../types'
+import {type CompareVersionsMenuItem} from '../../../core/diffView/hooks/useCompareVersionsMenuItem'
+import {type DocumentEditorFeatures} from '../../host'
 import {getMenuItems} from '../menuItems'
 
 const t = ((key: string) => key) as TFunction
 
-const FEATURES: StructureToolFeatures = {
+const FEATURES: DocumentEditorFeatures = {
   backButton: false,
   resizablePanes: true,
   reviewChanges: true,

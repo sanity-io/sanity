@@ -13,8 +13,8 @@ import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {useFormState} from '../../../../core/form/store/useFormState'
 import {StudioLayoutComponent} from '../../../../core/studio/StudioLayoutComponent'
 import {EMPTY_ARRAY} from '../../../../core/util/empty'
+import {DocumentEditorBody} from '../../../../document-editor/body/DocumentEditorBody'
 import {type DocumentPaneContextValue} from '../../../panes/document/DocumentPaneContext'
-import {DocumentPanel} from '../../../panes/document/documentPanel/DocumentPanel'
 import {useStructureDocumentEditorHost} from '../../../panes/document/structureDocumentEditorHost'
 import {structureTool} from '../../../structureTool'
 import {Pane} from '../../pane/Pane'
@@ -22,7 +22,7 @@ import {Pane} from '../../pane/Pane'
 configure({disableAutoSnapshot: true})
 
 // The document pane reads and writes through the document store, which needs a dataset. The layout
-// under test is the pane's `Pane` and `DocumentPanel`, so the pane renders those around a real form
+// under test is the pane's `Pane` and `DocumentEditorBody`, so the pane renders those around a real form
 vi.mock('../../../panes/document/pane', () => ({default: DocumentPaneLayout}))
 
 // The status bar's actions need the document store too; the footer around it is what's under test
@@ -138,7 +138,7 @@ function DocumentPaneLayout({paneKey}: {paneKey: string}) {
     <DocumentPaneContext value={value as DocumentPaneContextValue}>
       <DocumentPaneInfoContext value={value as DocumentPaneContextValue}>
         <Pane id={paneKey} flex={2.5} minWidth={320}>
-          <DocumentPanel headerHeight={null} rootElement={null} setActionsBoxElement={noop} />
+          <DocumentEditorBody headerHeight={null} rootElement={null} setActionsBoxElement={noop} />
         </Pane>
       </DocumentPaneInfoContext>
     </DocumentPaneContext>

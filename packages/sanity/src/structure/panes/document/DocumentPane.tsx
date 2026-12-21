@@ -12,13 +12,13 @@ import {useDocumentType} from '../../../core/store/document/hooks/useDocumentTyp
 import {useTemplatePermissions} from '../../../core/store/grants/templatePermissions'
 import {useWorkspace} from '../../../core/studio/workspace'
 import {getPublishedId} from '../../../core/util/draftUtils'
+import {useDocumentEditorLayoutComponent} from '../../../document-editor/layout/useDocumentEditorLayoutComponent'
 import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
 import {DocumentTitle} from '../../components/structureTool/StructureTitle'
 import {structureLocaleNamespace} from '../../i18n'
 import {type DocumentPaneNode} from '../../types'
 import {ErrorPane} from '../error'
 import {LoadingPane} from '../loading'
-import {useDocumentLayoutComponent} from './document-layout/useDocumentLayoutComponent'
 import {StructureDocumentEditorRoot} from './DocumentPaneProviderWrapper'
 import {type DocumentPaneProviderProps} from './types'
 import {usePaneOptions} from './usePaneOptions'
@@ -42,7 +42,7 @@ export const DocumentPane = memo(function DocumentPane(props: DocumentPaneProvid
   // remounts and warm remounts resolve synchronously from the shared caches.
   const targetDocumentState = useTargetDocumentState(getPublishedId(options.id))
   useResetHistoryParams()
-  const DocumentLayout = useDocumentLayoutComponent()
+  const DocumentLayout = useDocumentEditorLayoutComponent()
 
   // The templates that should be creatable from inside this document pane.
   // For example, from the "Create new" menu in reference inputs.
