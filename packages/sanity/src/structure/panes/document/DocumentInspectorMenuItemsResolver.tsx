@@ -85,6 +85,7 @@ function defineInspectorMenuItemComponent({
       setMenuItem(name, node)
     }, [node])
 
+    // Menu items are keyed by inspector name, so remove this one when its inspector goes away
     useEffect(() => () => setMenuItem(name, undefined), [])
 
     return null
