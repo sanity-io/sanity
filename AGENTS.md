@@ -55,10 +55,11 @@ their targets from it. `BASELINE.md` has the rules for contributors.
 
 ### Styling uses Panda CSS and CSS modules, not `styled-components`
 
-- `styled-components` is banned across the repository (`eslint/no-restricted-imports`).
+- `styled-components` is banned across the repository (`eslint/no-restricted-imports`). The one
+  exception is `createGlobalStyle` in `packages/sanity/src/core/studio/GlobalStyle.tsx`, disabled on
+  its import line until it is removed in the studio v8 project.
 - In `packages/sanity`, colocate static styles in `*.css.ts` files compiled by Panda CSS
-  (`packages/sanity/panda.config.ts`). Document-level rules belong in `src/core/studio/globalStyles.ts`
-  and are wired into `globalCss` there.
+  (`packages/sanity/panda.config.ts`).
 - In other packages and apps (`packages/@sanity/vision`, `dev/*`, `examples/*`), use colocated CSS
   modules (`*.module.css`).
 - `styled-components` remains a peer/catalog dependency while `@sanity/ui` v4 still requires it.

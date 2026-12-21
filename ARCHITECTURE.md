@@ -309,16 +309,16 @@ The mutation system uses operational transformation concepts:
 
 ## Key Technologies
 
-| Technology        | Purpose                                    |
-| ----------------- | ------------------------------------------ |
-| **React**         | UI component framework                     |
-| **TypeScript**    | Type safety and developer experience       |
-| **RxJS**          | Reactive data streams and state management |
-| **Vite**          | Development server and build tool          |
-| **GROQ**          | Query language for Content Lake            |
-| **Portable Text** | Rich text data structure                   |
-| **@sanity/ui**    | Design system components                   |
-| **Panda CSS**     | Zero-runtime, build-time extracted CSS     |
+| Technology            | Purpose                                    |
+| --------------------- | ------------------------------------------ |
+| **React**             | UI component framework                     |
+| **TypeScript**        | Type safety and developer experience       |
+| **RxJS**              | Reactive data streams and state management |
+| **Vite**              | Development server and build tool          |
+| **GROQ**              | Query language for Content Lake            |
+| **Portable Text**     | Rich text data structure                   |
+| **@sanity/ui**        | Design system components                   |
+| **styled-components** | CSS-in-JS styling                          |
 
 ## Module Organization (packages/sanity)
 

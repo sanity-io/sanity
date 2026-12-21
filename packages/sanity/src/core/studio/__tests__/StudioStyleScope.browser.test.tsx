@@ -72,21 +72,6 @@ describe('StudioStyleScope', () => {
     expect(weightOf('outside')).toBe(USER_AGENT_BOLD)
   })
 
-  it('keeps the browser strong weight in studio content outside the scope', async () => {
-    await renderWithTheme(
-      <div data-sanity-studio="">
-        <strong data-testid="loading">Loading</strong>
-        <StudioStyleScope>
-          <strong data-testid="inside">Studio</strong>
-        </StudioStyleScope>
-      </div>,
-    )
-
-    await expect.element(page.getByTestId('inside')).toBeVisible()
-    expect(weightOf('inside')).toBe(MEDIUM)
-    expect(weightOf('loading')).toBe(USER_AGENT_BOLD)
-  })
-
   it('yields to an attribute selector from editor or plugin CSS', async () => {
     await renderWithTheme(
       <>
