@@ -8,7 +8,7 @@ import {getPreviewPaths} from '../../../../core/preview/utils/getPreviewPaths'
 import {prepareForPreview} from '../../../../core/preview/utils/prepareForPreview'
 import {getPublishedId} from '../../../../core/util/draftUtils'
 import {isNonNullable} from '../../../../core/util/isNonNullable'
-import {fetchCrossDatasetReferences} from '../../confirmDeleteDialog/useReferringDocuments'
+import {fetchCrossDatasetReferences} from '../../../../document-editor/actions/confirmDeleteDialog/useReferringDocuments'
 import {type CrossDatasetIncomingReference} from '../types'
 
 interface InputIncomingReferencesOptions {

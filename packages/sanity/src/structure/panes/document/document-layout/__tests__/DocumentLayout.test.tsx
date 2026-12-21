@@ -27,14 +27,14 @@ vi.mock('../../../../../core/diffView/hooks/useCompareVersionsMenuItem', () => (
 /** How many times the layout below the actions provider rendered. */
 const layoutRenders = vi.hoisted(() => ({count: 0}))
 
-vi.mock('../../../../DocumentActionsProvider', () => ({
+vi.mock('../../../../../document-editor/actions/DocumentActionsProvider', () => ({
   DocumentActionsProvider: ({children}: {children: ReactNode}) => {
     layoutRenders.count += 1
     return children
   },
 }))
 
-vi.mock('../../keyboardShortcuts/DocumentActionShortcuts', () => ({
+vi.mock('../../../../../document-editor/actions/keyboardShortcuts/DocumentActionShortcuts', () => ({
   DocumentActionShortcuts: ({
     children,
     onKeyUp,

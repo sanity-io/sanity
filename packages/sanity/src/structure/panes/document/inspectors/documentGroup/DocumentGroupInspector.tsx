@@ -19,7 +19,10 @@ import {
   type DocumentGroupInventoryHandle,
 } from '../../../../../core/documentGroupInventory/components/DocumentGroupInventory'
 import {DocumentGroupInventoryFeedbackAction} from '../../../../../core/documentGroupInventory/components/DocumentGroupInventoryFeedbackAction'
-import {type DocumentGroupInventoryComponents} from '../../../../../core/documentGroupInventory/types'
+import {
+  type DocumentGroupInventoryComponents,
+  type DocumentGroupInventoryReferencePreviewLinkProps,
+} from '../../../../../core/documentGroupInventory/types'
 import {getDefaultVariant} from '../../../../../core/perspective/getDefaultVariant'
 import {useSetVariant} from '../../../../../core/perspective/useSetVariant'
 import {type VersionInfoDocumentStub} from '../../../../../core/releases/store/types'
@@ -29,11 +32,11 @@ import {useDocumentStore} from '../../../../../core/store/datastores'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../../../core/studioClient'
 import {getDocumentVersionVariantId} from '../../../../../core/util/getDocumentVersionVariant'
 import {readVersionType} from '../../../../../core/util/versionsUtils'
+import {ReferencePreviewLink} from '../../../../../document-editor/actions/confirmDeleteDialog/ReferencePreviewLink'
+import {referringDocuments} from '../../../../../document-editor/actions/confirmDeleteDialog/useReferringDocuments'
+import {VersionsPreviewList} from '../../../../../document-editor/actions/confirmDeleteDialog/VersionsPreviewList'
+import {DocTitle} from '../../../../../document-editor/actions/DocTitle'
 import {usePaneLayoutState} from '../../../../../document-editor/hooks/usePaneState'
-import {ReferencePreviewLink} from '../../../../components/confirmDeleteDialog/ReferencePreviewLink'
-import {referringDocuments} from '../../../../components/confirmDeleteDialog/useReferringDocuments'
-import {VersionsPreviewList} from '../../../../components/confirmDeleteDialog/VersionsPreviewList'
-import {DocTitle} from '../../../../components/DocTitle'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {DOCUMENT_PANEL_PORTAL_ELEMENT} from '../../../../constants'
 import {useDocumentPerspectiveList} from '../../../../hooks/useDocumentPerspectiveList'
@@ -46,9 +49,14 @@ import {useDocumentPane} from '../../useDocumentPane'
 import {bannerOffersAddToRelease} from './bannerOffersAddToRelease'
 import {documentGroupInventoryContainer} from './DocumentGroupInspector.css'
 
+function InventoryReferencePreviewLink(props: DocumentGroupInventoryReferencePreviewLinkProps) {
+  const {host} = useDocumentPane()
+  return <ReferencePreviewLink {...props} DocumentPreview={host.components.DocumentPreview} />
+}
+
 const documentGroupInventoryComponents: DocumentGroupInventoryComponents = {
   DocTitle,
-  ReferencePreviewLink,
+  ReferencePreviewLink: InventoryReferencePreviewLink,
   VersionsPreviewList,
 }
 

@@ -15,3 +15,6 @@
  * Without the param, all four behave as before.
  */
 export const CREATE_VARIANT_PARAM = 'createVariant'
+
+/** The name of the portal element that the document panel provides to dialogs of its actions. */
+export const DOCUMENT_PANEL_PORTAL_ELEMENT = 'documentPanelPortalElement'

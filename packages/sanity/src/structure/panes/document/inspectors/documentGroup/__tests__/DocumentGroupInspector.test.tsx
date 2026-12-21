@@ -51,9 +51,12 @@ vi.mock('../../../../../hooks/usePerspectiveNavigator', () => ({
   usePerspectiveNavigator: vi.fn(() => ({navigate: vi.fn(), setVariant: vi.fn()})),
 }))
 
-vi.mock('../../../../../components/confirmDeleteDialog/useReferringDocuments', () => ({
-  referringDocuments: vi.fn(() => EMPTY),
-}))
+vi.mock(
+  '../../../../../../document-editor/actions/confirmDeleteDialog/useReferringDocuments',
+  () => ({
+    referringDocuments: vi.fn(() => EMPTY),
+  }),
+)
 
 const mockUseDocumentPane = useDocumentPane as MockedFunction<typeof useDocumentPane>
 const mockUsePerspective = usePerspective as MockedFunction<typeof usePerspective>

@@ -1,5 +1,5 @@
 import {createLazyComponent} from '../core/components/lazy/createLazyComponent'
-import {type ConfirmDeleteDialogProps} from './components/confirmDeleteDialog/ConfirmDeleteDialog'
+import {type ConfirmDeleteDialogProps} from '../document-editor/actions/confirmDeleteDialog/ConfirmDeleteDialog'
 import {type DocumentPaneProviderProps} from './panes/document/types'
 import {type BaseStructureToolPaneProps} from './panes/types'
 

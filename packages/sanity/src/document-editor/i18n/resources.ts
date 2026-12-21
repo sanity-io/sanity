@@ -7,6 +7,216 @@ import {defineLocalesResources} from '../../core/i18n/helpers'
  */
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
 const documentEditorLocaleStrings = defineLocalesResources('document-editor', {
+  /** Tooltip when action button is disabled because the operation is not ready   */
+  'action.delete.disabled.not-ready': 'Operation not ready',
+  /** Tooltip when action button is disabled because the document does not exist */
+  'action.delete.disabled.nothing-to-delete':
+    "This document doesn't yet exist or is already deleted",
+  /** Tooltip when action button is disabled because the document exists in scheduled releases */
+  'action.delete.disabled.scheduled-release':
+    'This document cannot be deleted as it exists within scheduled releases',
+  /** Tooltip when action button is disabled because the selected release or variant does not contain this document */
+  'action.delete.disabled.target-not-found':
+    'The selected release or variant does not contain this document',
+  /** Label for the "Delete" document action button */
+  'action.delete.label': 'Delete',
+  /** Label for the "Delete" document action while the document is being deleted */
+  'action.delete.running.label': 'Deleting…',
+  /** Tooltip when action is disabled because the document is linked to Canvas */
+  'action.disabled-by-canvas.tooltip':
+    'Some document actions are disabled for documents linked to Canvas',
+  /** Message prompting the user to confirm discarding changes */
+  'action.discard-changes.confirm-dialog.confirm-discard-changes':
+    'Are you sure you want to discard all changes since last published?',
+  /** Message prompting the user to confirm discarding changes */
+  'action.discard-changes.confirm-dialog.confirm-discard-changes-draft':
+    'Are you sure you want to discard all changes and delete this draft document?',
+  /**Header for the confirm discard dialog */
+  'action.discard-changes.confirm-dialog.header.text': 'Discard changes?',
+  /** Tooltip when action is disabled because the document has no unpublished changes */
+  'action.discard-changes.disabled.no-change': 'This document has no unpublished changes',
+  /** Tooltip when action is disabled because the document is not published */
+  'action.discard-changes.disabled.not-published': 'This document is not published',
+  /** Tooltip when action button is disabled because the operation is not ready   */
+  'action.discard-changes.disabled.not-ready': 'Operation not ready',
+  /** Tooltip when action is disabled because the selected release or variant does not contain this document */
+  'action.discard-changes.disabled.target-not-found':
+    'The selected release or variant does not contain this document',
+  /** Label for the "Discard changes" document action */
+  'action.discard-changes.label': 'Discard changes',
+  /** Tooltip when action is disabled because the operation is not ready   */
+  'action.duplicate.disabled.not-ready': 'Operation not ready',
+  /** Tooltip when action is disabled because the document doesn't exist */
+  'action.duplicate.disabled.nothing-to-duplicate':
+    "This document doesn't yet exist so there's nothing to duplicate",
+  /** Tooltip when action is disabled because the selected release or variant does not contain this document */
+  'action.duplicate.disabled.target-not-found':
+    'The selected release or variant does not contain this document',
+  /** Label for the "Duplicate" document action */
+  'action.duplicate.label': 'Duplicate',
+  /** Label for the "Duplicate" document action while the document is being duplicated */
+  'action.duplicate.running.label': 'Duplicating…',
+  /** Tooltip when publish button is disabled because the document is already published, and published time is unavailable.*/
+  'action.publish.already-published.no-time-ago.tooltip': 'Already published',
+  /** Tooltip when publish button is disabled because the document is already published.*/
+  'action.publish.already-published.tooltip': 'Published {{timeSincePublished}}',
+  /** Tooltip when action is disabled because the version is published as part of its release */
+  'action.publish.disabled.not-publishable': 'This version is published as part of its release',
+  /** Tooltip when action is disabled because the studio is not ready.*/
+  'action.publish.disabled.not-ready': 'Operation not ready',
+  /** Tooltip when action is disabled because the selected release or variant does not contain this document */
+  'action.publish.disabled.target-not-found':
+    'The selected release or variant does not contain this document',
+  /** Label for action when there are pending changes.*/
+  'action.publish.draft.label': 'Publish',
+  /** Label for the "Publish" document action */
+  'action.publish.label': 'Publish',
+  /** Fallback tooltip for the "Publish" document action when publish is invoked for a document with live edit enabled.*/
+  'action.publish.live-edit.publish-disabled':
+    'Cannot publish since Live Edit is enabled for this document type',
+  /** Tooltip when publish button is disabled because there are no changes.*/
+  'action.publish.no-changes.tooltip': 'No unpublished changes',
+  /** Label for the "Publish" document action when there are no changes.*/
+  'action.publish.published.label': 'Published',
+  /** Label for the "Publish" document action while publish is being executed.*/
+  'action.publish.running.label': 'Publishing…',
+  /** Label for the "Publish" document action while publish is being executed.*/
+  'action.publish.validation-in-progress.label': 'Validating document…',
+  /** Toast description when trying to publish with validation errors */
+  'action.publish.validation-issues-toast.description':
+    'Please fix the validation errors before publishing',
+  /** Toast title when trying to publish with validation errors */
+  'action.publish.validation-issues-toast.title': 'Validation errors',
+  /** Tooltip when the "Publish" document action is disabled due to validation issues */
+  'action.publish.validation-issues.tooltip':
+    'There are validation errors that need to be fixed before this document can be published',
+  /** Tooltip when publish button is waiting for validation and async tasks to complete.*/
+  'action.publish.waiting': 'Waiting for tasks to finish before publishing',
+  /** Message prompting the user to confirm that they want to restore to an earlier revision*/
+  'action.restore.confirm.message': 'Are you sure you want to restore this document?',
+  /** Fallback tooltip for when user is looking at the initial revision */
+  'action.restore.disabled.cannot-restore-initial': "You can't restore to the initial revision",
+  /** Label for the "Restore" document action */
+  'action.restore.label': 'Revert to revision',
+  /** Default tooltip for the action */
+  'action.restore.tooltip': 'Restore to this revision',
+  /** Tooltip when action is disabled because the version is already marked for unpublishing */
+  'action.unpublish.disabled.already-unpublished': 'This document is already set to be unpublished',
+  /** Tooltip when action is disabled because the document is not already published */
+  'action.unpublish.disabled.not-published': 'This document is not published',
+  /** Tooltip when action is disabled because the operation is not ready   */
+  'action.unpublish.disabled.not-ready': 'Operation not ready',
+  /** Tooltip when action is disabled because the selected release or variant does not contain this document */
+  'action.unpublish.disabled.target-not-found':
+    'The selected release or variant does not contain this document',
+  /** Label for the "Unpublish" document action */
+  'action.unpublish.label': 'Unpublish',
+
+  /** The text in the "Cancel" button in the confirm delete dialog that cancels the action and closes the dialog */
+  'confirm-delete-dialog.cancel-button.text': 'Cancel',
+  /** Used in `confirm-delete-dialog.cdr-summary.title` */
+  'confirm-delete-dialog.cdr-summary.document-count_one': '1 document',
+  /** Used in `confirm-delete-dialog.cdr-summary.title` */
+  'confirm-delete-dialog.cdr-summary.document-count_other': '{{count}} documents',
+  /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
+  'confirm-delete-dialog.cdr-summary.subtitle_one': 'Dataset: {{datasets}}',
+  /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
+  'confirm-delete-dialog.cdr-summary.subtitle_other': 'Datasets: {{datasets}}',
+  /** The text that appears in the title `<summary>` that includes the list of CDRs (singular) */
+  'confirm-delete-dialog.cdr-summary.title_one': '{{documentCount}} in another dataset',
+  /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
+  'confirm-delete-dialog.cdr-summary.title_other': '{{documentCount}} in {{count}} datasets',
+  /** Appears when hovering over the copy button to copy */
+  'confirm-delete-dialog.cdr-table.copy-id-button.tooltip': 'Copy ID to clipboard',
+  /** The header for the dataset column in the list of cross-dataset references found */
+  'confirm-delete-dialog.cdr-table.dataset.label': 'Dataset',
+  /** The header for the document ID column in the list of cross-dataset references found */
+  'confirm-delete-dialog.cdr-table.document-id.label': 'Document ID',
+  /** The toast title when the copy button has been clicked but copying failed */
+  'confirm-delete-dialog.cdr-table.id-copied-toast.title-failed': 'Failed to copy document ID',
+  /** The header for the project ID column in the list of cross-dataset references found */
+  'confirm-delete-dialog.cdr-table.project-id.label': 'Project ID',
+  /** The text in the "Delete anyway" button in the confirm delete dialog that confirms the action */
+  'confirm-delete-dialog.confirm-anyway-button.text_delete': 'Delete all versions anyway',
+  /** The text in the "Delete anyway" button when the document only has a single version */
+  'confirm-delete-dialog.confirm-anyway-button.text_delete_one': 'Delete anyway',
+  /** The text in the "Delete anyway" button when the document has multiple versions */
+  'confirm-delete-dialog.confirm-anyway-button.text_delete_other': 'Delete all versions anyway',
+  /** The text in the "Unpublish anyway" button in the confirm delete dialog that confirms the action */
+  'confirm-delete-dialog.confirm-anyway-button.text_unpublish': 'Unpublish anyway',
+  /** The text in the "Delete now" button in the confirm delete dialog that confirms the action */
+  'confirm-delete-dialog.confirm-button.text_delete': 'Delete all versions',
+  /** The text in the "Delete now" button when the document only has a single version */
+  'confirm-delete-dialog.confirm-button.text_delete_one': 'Delete document',
+  /** The text in the "Delete now" button when the document has multiple versions */
+  'confirm-delete-dialog.confirm-button.text_delete_other': 'Delete all versions',
+  /** The text in the "Unpublish now" button in the confirm delete dialog that confirms the action */
+  'confirm-delete-dialog.confirm-button.text_unpublish': 'Unpublish now',
+  /** If no referring documents are found, this text appears above the cancel and confirmation buttons */
+  'confirm-delete-dialog.confirmation.text_delete':
+    'Are you sure you want to delete all the versions of this document?',
+  /** The confirmation text when the document only has a single version */
+  'confirm-delete-dialog.confirmation.text_delete_one':
+    'Are you sure you want to delete this document?',
+  /** The confirmation text when the document has multiple versions */
+  'confirm-delete-dialog.confirmation.text_delete_other':
+    'Are you sure you want to delete all the versions of this document?',
+  /** If no referring documents are found, this text appears above the cancel and confirmation buttons */
+  'confirm-delete-dialog.confirmation.text_unpublish':
+    'Are you sure you want to unpublish “<DocumentTitle/>”?',
+  /** The text body of the error dialog. */
+  'confirm-delete-dialog.error.message.text':
+    'An error occurred while loading referencing documents.',
+  /** The text in the retry button of the confirm delete dialog if an error occurred. */
+  'confirm-delete-dialog.error.retry-button.text': 'Retry',
+  /** The header of the confirm delete dialog if an error occurred while the confirm delete dialog was open. */
+  'confirm-delete-dialog.error.title.text': 'Error',
+  /** The header of the confirm delete dialog */
+  'confirm-delete-dialog.header.text_delete': 'Delete document?',
+  /** The header of the confirm delete dialog */
+  'confirm-delete-dialog.header.text_unpublish': 'Unpublish document?',
+  /** The text that appears while the referring documents are queried */
+  'confirm-delete-dialog.loading.text': 'Looking for referring documents…',
+  /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
+  'confirm-delete-dialog.other-reference-count.title_one': '1 other reference not show',
+  /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
+  'confirm-delete-dialog.other-reference-count.title_other': '{{count}} other references not shown',
+  /** Text in the tooltip of this component if hovering over the info icon */
+  'confirm-delete-dialog.other-reference-count.tooltip':
+    "We can't display metadata for these references due to a missing access token for the related datasets.",
+  /** Appears when unable to render a document preview in the referring document list */
+  'confirm-delete-dialog.preview-item.preview-unavailable.subtitle': 'ID: {{documentId}}',
+  /** Appears when unable to render a document preview in the referring document list */
+  'confirm-delete-dialog.preview-item.preview-unavailable.title': 'Preview unavailable',
+  /** Warns the user of affects to other documents if the action is confirmed (delete) */
+  'confirm-delete-dialog.referential-integrity-disclaimer.text_delete':
+    'If you delete this document, documents that refer to it will no longer be able to access it.',
+  /** Warns the user of affects to other documents if the action is confirmed (unpublish) */
+  'confirm-delete-dialog.referential-integrity-disclaimer.text_unpublish':
+    'If you unpublish this document, documents that refer to it will no longer be able to access it.',
+  /** Tells the user the count of how many other referring documents there are before listing them. (singular) */
+  'confirm-delete-dialog.referring-document-count.text_one':
+    '1 document refers to “<DocumentTitle/>”',
+  /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
+  'confirm-delete-dialog.referring-document-count.text_other':
+    '{{count}} documents refer to “<DocumentTitle/>”',
+  /** Describes the list of documents that refer to the one trying to be deleted (delete) */
+  'confirm-delete-dialog.referring-documents-descriptor.text_delete':
+    'You may not be able to delete “<DocumentTitle/>” because the following documents refer to it:',
+  /** Describes the list of documents that refer to the one trying to be deleted (unpublish) */
+  'confirm-delete-dialog.referring-documents-descriptor.text_unpublish':
+    'You may not be able to unpublish “<DocumentTitle/>” because the following documents refer to it:',
+
+  /** The text for the cancel button in the confirm dialog used in document action shortcuts if none is provided */
+  'confirm-dialog.cancel-button.fallback-text': 'Cancel',
+  /** The text for the confirm button in the confirm dialog used in document action shortcuts if none is provided */
+  'confirm-dialog.confirm-button.fallback-text': 'Confirm',
+
+  /** The text shown if the preview value for a document is non-existent or empty */
+  'doc-title.fallback.text': 'Untitled',
+  /** The text shown if a document's title via a preview value cannot be determined due to an unknown schema type */
+  'doc-title.unknown-schema-type.text': 'Unknown schema type: {{schemaType}}',
+
   /** The text for when a form is hidden */
   'document-view.form-view.form-hidden': 'This form is hidden',
   /** Fallback title shown when a form title is not provided */
@@ -34,10 +244,22 @@ const documentEditorLocaleStrings = defineLocalesResources('document-editor', {
   /** Title of the toast shown when edits have been unsynced long enough that editing is locked */
   'document-view.form-view.sync-stalled.title': "Your changes still aren't saving",
 
+  /** Details about a singleton document */
+  'document.singleton.details': 'This is a singleton document with id "{{documentGroupId}}"',
+  /** The label describing singleton documents */
+  'document.singleton.label': 'Singleton',
+
   /** The text used in the document header title if creating a new item */
   'panes.document-header-title.new.text': 'New {{schemaType}}',
   /** The error text on the document list pane */
   'panes.document-list-pane.error.text': 'Encountered an error while fetching documents.',
 })
+
+/**
+ * The locale resource keys of the document editor.
+ *
+ * @internal
+ */
+export type DocumentEditorLocaleResourceKeys = keyof typeof documentEditorLocaleStrings
 
 export default documentEditorLocaleStrings

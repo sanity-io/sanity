@@ -4,12 +4,12 @@ import {useTranslation} from 'sanity/i18n'
 
 import {ContextMenuButton} from '../../../../core/components/contextMenuButton/ContextMenuButton'
 import {LegacyLayerProvider} from '../../../../core/components/transitional/LegacyLayerProvider'
+import {ActionStateDialog} from '../../../../document-editor/actions/ActionStateDialog'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {type PopoverProps} from '../../../../ui-components/popover/Popover'
 import {structureLocaleNamespace} from '../../../i18n'
-import {ActionStateDialog} from './ActionStateDialog'
 
 export interface ActionMenuButtonProps {
   actionStates: DocumentActionDescription[]

@@ -5,8 +5,8 @@ import {type DocumentActionDescription, type DocumentActionDialogProps} from 'sa
 import {beforeAll, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
+import {KeyboardShortcutResponder} from '../../../../document-editor/actions/keyboardShortcuts/DocumentActionShortcuts'
 import {structureUsEnglishLocaleBundle} from '../../../i18n'
-import {KeyboardShortcutResponder} from '../keyboardShortcuts/DocumentActionShortcuts'
 import {ActionDialogWrapper} from './ActionMenuButton'
 
 const DIALOG: DocumentActionDialogProps = {
