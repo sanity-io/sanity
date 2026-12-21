@@ -1,0 +1,1470 @@
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import {fileURLToPath} from 'node:url'
+
+import {Schema} from '@sanity/schema'
+import {builtinTypes} from '@sanity/schema/_internal'
+import {validateDocument} from '@sanity/validation'
+import {afterEach, describe, expect, test} from 'vitest'
+
+import {outlineModule} from '../src/outliner/outlineModule'
+import {buildStudioTarget, buildValidationOnlyTarget} from '../src/rolldown/buildTargets'
+import {type ValidationManifest} from '../src/rolldown/plugin'
+
+const PKG_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const tempDirs: string[] = []
+
+function makeTempDir(prefix: string): string {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), prefix))
+  tempDirs.push(dir)
+  return dir
+}
+
+afterEach(() => {
+  while (tempDirs.length > 0) {
+    const dir = tempDirs.pop()!
+    fs.rmSync(dir, {recursive: true, force: true})
+  }
+})
+
+function outlineFiles(files: Record<string, string>, entry = 'schema.ts') {
+  const root = '/virtual'
+  return outlineModule(path.join(root, entry), files[entry], {
+    readFile: (file) => files[path.relative(root, file)],
+  })
+}
+
+function writeFiles(files: Record<string, string>, entry = 'schema.ts') {
+  const dir = makeTempDir('outliner-current-user-')
+  const schemaDir = path.join(dir, 'schema')
+  fs.mkdirSync(schemaDir, {recursive: true})
+  for (const [rel, content] of Object.entries(files)) {
+    const full = path.join(schemaDir, rel)
+    fs.mkdirSync(path.dirname(full), {recursive: true})
+    fs.writeFileSync(full, content)
+  }
+  return {
+    dir,
+    build: {
+      schemaEntry: path.join(schemaDir, entry),
+      schemaRootDir: schemaDir,
+      packageAnchorDir: PKG_DIR,
+    },
+  }
+}
+
+describe('context.currentUser refusal in validation rules and slug.isUnique', () => {
+  test.each([
+    [
+      'context.currentUser in rule.custom',
+      `validation: (rule: any) => rule.custom((v: any, ctx: any) => ctx.currentUser ? true : 'no')`,
+    ],
+    [
+      'optional chaining context?.currentUser',
+      `validation: (rule: any) => rule.custom((v: any, ctx: any) => ctx?.currentUser?.id ? true : 'no')`,
+    ],
+    [
+      'context.currentUser on outer validation callback',
+      `validation: (rule: any, ctx: any) => ctx.currentUser ? rule.required() : rule.optional()`,
+    ],
+    [
+      "bracket access context['currentUser']",
+      `validation: (rule: any) => rule.custom((v: any, ctx: any) => ctx['currentUser'] ? true : 'no')`,
+    ],
+    [
+      'template literal bracket access context[`currentUser`]',
+      'validation: (rule: any) => rule.custom((v: any, ctx: any) => ctx[`currentUser`] ? true : "no")',
+    ],
+    [
+      'const string key bracket access',
+      `validation: (rule: any) => rule.custom((v: any, ctx: any) => {
+        const key = 'currentUser'
+        return ctx[key] ? true : 'no'
+      })`,
+    ],
+    [
+      'concatenated string key bracket access',
+      `validation: (rule: any) => rule.custom((v: any, ctx: any) => ctx['current' + 'User'] ? true : 'no')`,
+    ],
+    [
+      'parameter destructuring ({currentUser})',
+      `validation: (rule: any) => rule.custom((v: any, {currentUser}: any) => currentUser ? true : 'no')`,
+    ],
+    [
+      'renamed parameter destructuring ({currentUser: user})',
+      `validation: (rule: any) => rule.custom((v: any, {currentUser: user}: any) => user ? true : 'no')`,
+    ],
+    [
+      'computed parameter destructuring ({["currentUser"]: user})',
+      `validation: (rule: any) => rule.custom((v: any, {['currentUser']: user}: any) => user ? true : 'no')`,
+    ],
+    [
+      'body destructuring const {currentUser} = ctx',
+      `validation: (rule: any) => rule.custom((v: any, ctx: any) => {
+        const {currentUser: actor} = ctx
+        return actor ? true : 'no'
+      })`,
+    ],
+    [
+      'assignment destructuring ({currentUser} = ctx)',
+      `validation: (rule: any) => rule.custom((v: any, ctx: any) => {
+        let actor: any
+        ;({currentUser: actor} = ctx)
+        return actor ? true : 'no'
+      })`,
+    ],
+    [
+      'renamed binding and reassignment',
+      `validation: (rule: any) => rule.custom((v: any, ctx: any) => {
+        let alias: any = null
+        alias = ctx
+        return alias.currentUser ? true : 'no'
+      })`,
+    ],
+    [
+      'object spread copy {...ctx}',
+      `validation: (rule: any) => rule.custom((v: any, ctx: any) => {
+        const copy = {...ctx}
+        return copy.currentUser ? true : 'no'
+      })`,
+    ],
+    [
+      'rest destructuring {...rest} = ctx',
+      `validation: (rule: any) => rule.custom((v: any, ctx: any) => {
+        const {document: _doc, ...rest} = ctx
+        return rest.currentUser ? true : 'no'
+      })`,
+    ],
+    [
+      'Object.assign copy into local object',
+      `validation: (rule: any) => rule.custom((v: any, ctx: any) => {
+        const copy: any = {}
+        Object.assign(copy, ctx)
+        return copy.currentUser ? true : 'no'
+      })`,
+    ],
+    [
+      'rest parameters (...args) => args[1].currentUser',
+      `validation: (rule: any) => rule.custom((...args: any[]) => args[1].currentUser ? true : 'no')`,
+    ],
+    [
+      'outer rest parameters (...args) => args[0].custom(...)',
+      `validation: (...args: any[]) => args[0].custom((_v: any, c: any) => c.currentUser ? true : 'no')`,
+    ],
+    [
+      'function arguments[1].currentUser',
+      `validation: (rule: any) => rule.custom(function (_v: any) { return arguments[1].currentUser ? true : 'no' })`,
+    ],
+    [
+      'wrapper object and array indirection',
+      `validation: (rule: any) => rule.custom((v: any, ctx: any) => {
+        const box = {nested: [ctx]}
+        return box.nested[0].currentUser ? true : 'no'
+      })`,
+    ],
+    [
+      'for-of over array holding context',
+      `validation: (rule: any) => rule.custom((v: any, ctx: any) => {
+        for (const item of [ctx]) {
+          if (item.currentUser) return 'no'
+        }
+        return true
+      })`,
+    ],
+    [
+      'array .some callback over array holding context',
+      `validation: (rule: any) => rule.custom((v: any, ctx: any) => [ctx].some((c) => c.currentUser) ? 'no' : true)`,
+    ],
+    [
+      'nested closure capturing context and returning it',
+      `validation: (rule: any) => rule.custom((v: any, ctx: any) => {
+        const getCtx = () => ctx
+        return getCtx().currentUser ? true : 'no'
+      })`,
+    ],
+    [
+      "'currentUser' in ctx",
+      `validation: (rule: any) => rule.custom((v: any, ctx: any) => 'currentUser' in ctx ? true : 'no')`,
+    ],
+    [
+      "Reflect.get(ctx, 'currentUser')",
+      `validation: (rule: any) => rule.custom((v: any, ctx: any) => Reflect.get(ctx, 'currentUser') ? true : 'no')`,
+    ],
+    [
+      "Object.hasOwn(ctx, 'currentUser')",
+      `validation: (rule: any) => rule.custom((v: any, ctx: any) => Object.hasOwn(ctx, 'currentUser') ? true : 'no')`,
+    ],
+  ])('flags %s with type and field path', (_label, propCode) => {
+    const res = outlineFiles({
+      'schema.ts': `
+        export const schemaTypes = [
+          {
+            name: 'article',
+            type: 'document',
+            fields: [
+              {
+                name: 'secret',
+                type: 'string',
+                ${propCode},
+              },
+            ],
+          },
+        ]
+      `,
+    })
+    expect(res.sites).toEqual([])
+    expect(res.skippedSites.map((s) => s.fieldPathHint)).toEqual(['article.secret.validation'])
+    const errors = res.diagnostics.filter((d) => d.severity === 'error')
+    expect(errors.length).toBeGreaterThanOrEqual(1)
+    expect(errors.every((d) => d.code === 'CONTEXT_CURRENT_USER_ACCESS')).toBe(true)
+    expect(errors[0].message).toContain('article.secret.validation')
+    expect(res.chunkCode).toBeNull()
+    expect(res.validationOnlyCode).not.toContain('currentUser')
+    expect(res.studioCode).toContain('secret')
+  })
+
+  test('flags slug.options.isUnique reading currentUser (directly, via destructuring, and via helper)', () => {
+    const res = outlineFiles({
+      'helper.ts': `
+        export function checkSlugUnique(_slug: string, ctx: any) {
+          return Boolean(ctx['currentUser']?.roles?.includes('admin'))
+        }
+      `,
+      'schema.ts': `
+        import {checkSlugUnique} from './helper'
+        export const schemaTypes = [
+          {
+            name: 'post',
+            type: 'document',
+            fields: [
+              {
+                name: 'slugA',
+                type: 'slug',
+                options: {
+                  isUnique: (_slug: string, ctx: any) => Boolean(ctx.currentUser),
+                },
+              },
+              {
+                name: 'slugB',
+                type: 'slug',
+                options: {
+                  isUnique: (_slug: string, {currentUser}: any) => Boolean(currentUser),
+                },
+              },
+              {
+                name: 'slugC',
+                type: 'slug',
+                options: {
+                  isUnique: checkSlugUnique,
+                },
+              },
+            ],
+          },
+        ]
+      `,
+    })
+    expect(res.sites).toEqual([])
+    expect(res.skippedSites.map((s) => s.fieldPathHint)).toEqual([
+      'post.slugA.options.isUnique',
+      'post.slugB.options.isUnique',
+      'post.slugC.options.isUnique',
+    ])
+    const errors = res.diagnostics.filter((d) => d.severity === 'error')
+    expect(errors).toHaveLength(3)
+    expect(errors.map((d) => d.code)).toEqual([
+      'CONTEXT_CURRENT_USER_ACCESS',
+      'CONTEXT_CURRENT_USER_ACCESS',
+      'CONTEXT_CURRENT_USER_ACCESS',
+    ])
+    expect(errors[0].message).toContain('post.slugA.options.isUnique')
+    expect(errors[1].message).toContain('post.slugB.options.isUnique')
+    expect(errors[2].message).toContain('post.slugC.options.isUnique')
+    expect(res.validationOnlyCode).not.toContain('isUnique')
+  })
+
+  test('follows helpers receiving context across local functions, object methods, call/apply/bind, and cross-file re-exports', () => {
+    const res = outlineFiles({
+      'leaf.ts': `
+        export function hasAdminRole(ctx: any) {
+          const {currentUser} = ctx
+          return Boolean(currentUser?.roles?.some((r: any) => r.name === 'administrator'))
+        }
+      `,
+      'barrel.ts': `export {hasAdminRole as checkAdmin} from './leaf'\n`,
+      'objHelper.ts': `
+        import {checkAdmin} from './barrel'
+        export default {
+          verify(ctx: any) {
+            return checkAdmin(ctx)
+          },
+        }
+      `,
+      'schema.ts': `
+        import objHelper from './objHelper'
+        const identity = (c: any) => c
+        const localWrap = (c: any) => objHelper.verify(identity(c))
+        const validateCustom = (_v: any, ctx: any) => (localWrap.call(null, ctx) ? true : 'denied')
+        export const schemaTypes = [
+          {
+            name: 'doc',
+            type: 'document',
+            fields: [
+              {
+                name: 'byCustomRef',
+                type: 'string',
+                validation: (rule: any) => rule.custom(validateCustom),
+              },
+              {
+                name: 'byApply',
+                type: 'string',
+                validation: (rule: any) =>
+                  rule.custom((_v: any, ctx: any) => (localWrap.apply(null, [ctx]) ? true : 'no')),
+              },
+              {
+                name: 'byBind',
+                type: 'string',
+                validation: (rule: any) =>
+                  rule.custom((_v: any, ctx: any) => {
+                    const bound = localWrap.bind(null, ctx)
+                    return bound() ? true : 'no'
+                  }),
+              },
+            ],
+          },
+        ]
+      `,
+    })
+    expect(res.sites).toEqual([])
+    expect(res.skippedSites.map((s) => s.fieldPathHint)).toEqual([
+      'doc.byCustomRef.validation',
+      'doc.byApply.validation',
+      'doc.byBind.validation',
+    ])
+    const errors = res.diagnostics.filter((d) => d.severity === 'error')
+    expect(errors).toHaveLength(3)
+    expect(errors.every((d) => d.code === 'CONTEXT_CURRENT_USER_ACCESS')).toBe(true)
+  })
+})
+
+describe('context.currentUser refusal in hidden callbacks', () => {
+  test.each([
+    ['destructured currentUser', `hidden: ({currentUser}: any) => !currentUser`],
+    ['ctx.currentUser', `hidden: (ctx: any) => !ctx.currentUser?.roles?.length`],
+    ["ctx['currentUser']", `hidden: (ctx: any) => !ctx['currentUser']`],
+    ['renamed binding', `hidden: (ctx: any) => { const c = ctx; return !c.currentUser }`],
+    ['local helper passed hidden context', `hidden: (ctx: any) => isHiddenForUser(ctx)`],
+    ['direct imported helper', `hidden: importedHidden`],
+    ['context escape to external function', `hidden: (ctx: any) => externalCheck(ctx)`],
+    ['opaque external hidden callback', `hidden: externalHidden`],
+  ])('flags field hidden callback using %s with type and field path', (_label, propCode) => {
+    const res = outlineFiles({
+      'hiddenHelper.ts': `
+        export function importedHidden(ctx: any) {
+          return !ctx.currentUser?.roles?.some((r: any) => r.name === 'administrator')
+        }
+      `,
+      'schema.ts': `
+        import {externalCheck, externalHidden} from 'external-helper-pkg'
+        import {importedHidden} from './hiddenHelper'
+        const isHiddenForUser = (c: any) => !c.currentUser
+        export const schemaTypes = [
+          {
+            name: 'settings',
+            type: 'document',
+            fields: [
+              {
+                name: 'adminPanel',
+                type: 'object',
+                fields: [
+                  {
+                    name: 'secretKey',
+                    type: 'string',
+                    ${propCode},
+                    validation: (rule: any) => rule.required(),
+                  },
+                ],
+              },
+            ],
+          },
+        ]
+      `,
+    })
+    expect(res.projectionDiagnostics).toHaveLength(1)
+    expect(res.projectionDiagnostics[0]).toMatchObject({
+      code: 'IMPURE_HIDDEN_CALLBACK',
+      severity: 'error',
+      bindingName: 'settings.adminPanel.secretKey.hidden',
+    })
+    expect(res.projectionDiagnostics[0].message).toContain('settings.adminPanel.secretKey.hidden')
+    expect(res.validationOnlyCode).not.toContain('hidden')
+    expect(res.studioCode).toContain('hidden')
+  })
+
+  test('allows safe hidden callbacks and Studio-only UI hidden props (groups, fieldsets, readOnly)', () => {
+    const res = outlineFiles({
+      'schema.ts': `
+        const isArchived = ({document}: any) => document?.status === 'archived'
+        export const schemaTypes = [
+          {
+            name: 'article',
+            type: 'document',
+            groups: [
+              {name: 'admin', hidden: ({currentUser}: any) => !currentUser},
+            ],
+            fieldsets: [
+              {name: 'advanced', hidden: ({currentUser}: any) => !currentUser},
+            ],
+            fields: [
+              {
+                name: 'title',
+                type: 'string',
+                readOnly: ({currentUser}: any) => !currentUser,
+                hidden: ({document, parent, value}: any) => !document?.enabled && !parent && !value,
+              },
+              {
+                name: 'note',
+                type: 'string',
+                hidden: isArchived,
+              },
+              {
+                name: 'flag',
+                type: 'boolean',
+                hidden: false,
+              },
+            ],
+          },
+        ]
+      `,
+    })
+    expect(res.diagnostics).toEqual([])
+    expect(res.projectionDiagnostics).toEqual([])
+  })
+})
+
+const expectRefused = (result: ReturnType<typeof outlineFiles>) => {
+  expect(result.sites).toEqual([])
+  const errors = result.diagnostics.filter((d) => d.severity === 'error')
+  expect(errors.length).toBeGreaterThan(0)
+  expect(new Set(errors.map((d) => d.code))).toEqual(new Set(['CONTEXT_CURRENT_USER_ACCESS']))
+}
+
+describe('context escapes to unanalyzable code (fail-closed)', () => {
+  test.each([
+    [
+      'external package helper passed context',
+      `import {checkContext} from 'some-validator-pkg'`,
+      `validation: (rule: any) => rule.custom((_v: any, ctx: any) => checkContext(ctx))`,
+    ],
+    [
+      'external callback passed directly to rule.custom',
+      `import {customValidator} from 'some-validator-pkg'`,
+      `validation: (rule: any) => rule.custom(customValidator)`,
+    ],
+    [
+      'external validator passed directly to validation',
+      `import {fieldValidator} from 'some-validator-pkg'`,
+      `validation: fieldValidator`,
+    ],
+    [
+      'dynamic property access ctx[key]',
+      `const getKey = () => Math.random() > 0.5 ? 'document' : 'currentUser'`,
+      `validation: (rule: any) => rule.custom((_v: any, ctx: any) => ctx[getKey()] ? true : 'no')`,
+    ],
+    [
+      'Object.keys(ctx)',
+      ``,
+      `validation: (rule: any) => rule.custom((_v: any, ctx: any) => Object.keys(ctx).length > 0)`,
+    ],
+    [
+      'JSON.stringify(ctx)',
+      ``,
+      `validation: (rule: any) => rule.custom((_v: any, ctx: any) => JSON.stringify(ctx).length > 0)`,
+    ],
+    [
+      'for...in over ctx',
+      ``,
+      `validation: (rule: any) => rule.custom((_v: any, ctx: any) => {
+        for (const k in ctx) { if (k === 'x') return 'no' }
+        return true
+      })`,
+    ],
+    [
+      'new ExternalClass(ctx)',
+      `import {ContextChecker} from 'some-validator-pkg'`,
+      `validation: (rule: any) => rule.custom((_v: any, ctx: any) => new ContextChecker(ctx).ok())`,
+    ],
+    [
+      'storing context into outer variable',
+      `let saved: any = null`,
+      `validation: (rule: any) => rule.custom((_v: any, ctx: any) => { saved = ctx; return true })`,
+    ],
+    [
+      'storing context in a member by array destructuring',
+      ``,
+      `validation: (rule: any) => rule.custom((_v: any, ctx: any) => { const box: any = {}; [box.saved] = [ctx]; return box.saved.currentUser ? true : 'no' })`,
+    ],
+    [
+      'storing context in a member by object destructuring',
+      ``,
+      `validation: (rule: any) => rule.custom((_v: any, ctx: any) => { const box: any = {}; ({a: box.saved} = {a: ctx}); return box.saved.currentUser ? true : 'no' })`,
+    ],
+    [
+      'copying context to a member',
+      ``,
+      `validation: (rule: any) => rule.custom((_v: any, ctx: any) => { const box: any = {}; ({...box.saved} = ctx); return box.saved.currentUser ? true : 'no' })`,
+    ],
+    [
+      'storing context in a member by a loop',
+      ``,
+      `validation: (rule: any) => rule.custom((_v: any, ctx: any) => { const box: any = {}; for (box.saved of [ctx]) {} return box.saved.currentUser ? true : 'no' })`,
+    ],
+    [
+      'destructuring context into an outer variable',
+      `let saved: any = null`,
+      `validation: (rule: any) => rule.custom((_v: any, ctx: any) => { ({a: saved} = {a: ctx}); return true })`,
+    ],
+    [
+      'storing context into an outer variable by a loop',
+      `let saved: any = null`,
+      `validation: (rule: any) => rule.custom((_v: any, ctx: any) => { for (saved of [ctx]) {} return true })`,
+    ],
+    [
+      'returning context from top-level callback',
+      ``,
+      `validation: (rule: any) => rule.custom((_v: any, ctx: any) => ctx)`,
+    ],
+  ])('refuses %s instead of treating it as safe', (_label, header, propCode) => {
+    const res = outlineFiles({
+      'schema.ts': `
+        ${header}
+        export const schemaTypes = [
+          {
+            name: 'doc',
+            type: 'document',
+            fields: [{name: 'field', type: 'string', ${propCode}}],
+          },
+        ]
+      `,
+    })
+    expect(res.sites).toEqual([])
+    const errors = res.diagnostics.filter((d) => d.severity === 'error')
+    expect(errors.length).toBeGreaterThanOrEqual(1)
+    expect(errors.some((d) => d.code === 'CONTEXT_CURRENT_USER_ACCESS')).toBe(true)
+    expect(res.validationOnlyCode).not.toContain('validation:')
+  })
+
+  // `ctx[key()]` never spells `currentUser`, so only following the context finds the read
+  const outlineCallback = (callback: string) =>
+    outlineFiles({
+      'schema.ts': `import {external} from 'some-validator-pkg'
+        const key = () => ['current', 'User'].join('')
+        const read = (value: any) => value[key()]
+        const tag = (_strings: any, value: any) => value[key()]
+        const tagDocument = (_strings: any, value: any) => value.document
+        const withDefault = (value: any, user: any = value[key()]) => user
+        const callIt = (get: any) => get()[key()]
+        export const schemaTypes = [{
+          name: 'a',
+          type: 'string',
+          validation: (rule: any) => rule.custom(${callback}),
+        }]`,
+    })
+
+  test.each([
+    ['reads it by a dynamic key', `(_v: any, ctx: any, user: any = ctx[key()]) => !!user`],
+    ['passes it to a helper', `(_v: any, ctx: any, user: any = read(ctx)) => !!user`],
+    ['passes it to a package', `(_v: any, ctx: any, user: any = external(ctx)) => !!user`],
+    ['keeps it', `(_v: any, ctx: any, copy: any = ctx) => !!copy[key()]`],
+    ['is nested', `(_v: any, ctx: any, {user = ctx[key()]}: any = {}) => !!user`],
+    ['is in a helper', `(_v: any, ctx: any) => !!withDefault(ctx)`],
+    [
+      'is in a local function',
+      `(_v: any, ctx: any) => { const get = (copy: any = ctx) => copy[key()]; return !!get() }`,
+    ],
+    [
+      'is in a destructured variable',
+      `(_v: any, ctx: any) => { const {copy = ctx}: any = {}; return !!copy[key()] }`,
+    ],
+  ])('refuses the context in a default value that %s', (_label, callback) => {
+    expectRefused(outlineCallback(callback))
+  })
+
+  test.each([
+    ['a tagged template', '(_v: any, ctx: any) => !!tag`a${ctx}`'],
+    ['a tagged template of a package', '(_v: any, ctx: any) => !!external`a${ctx}`'],
+    ['a function given to a package', `(_v: any, ctx: any) => !!external(() => ctx)`],
+    [
+      'a named function given to a package',
+      `(_v: any, ctx: any) => { function get() { return ctx } return !!external(get) }`,
+    ],
+    ['a function given to a helper', `(_v: any, ctx: any) => !!callIt(() => ctx)`],
+    [
+      'a getter',
+      `(_v: any, ctx: any) => { const box: any = {get it() { return ctx }}; return !!box.it[key()] }`,
+    ],
+    [
+      'a class field',
+      `(_v: any, ctx: any) => { class Box { it: any = ctx } return !!new Box().it[key()] }`,
+    ],
+    [
+      'a class method',
+      `(_v: any, ctx: any) => { class Box { it(): any { return ctx } } return !!new Box().it()[key()] }`,
+    ],
+    [
+      'an iterator',
+      `(_v: any, ctx: any) => { function* all(): any { yield ctx } for (const it of all()) return !!it[key()]; return true }`,
+    ],
+    [
+      'an error',
+      `(_v: any, ctx: any) => { try { throw ctx } catch (error: any) { return !!error[key()] } }`,
+    ],
+  ])('refuses the context handed out by %s', (_label, callback) => {
+    expectRefused(outlineCallback(callback))
+  })
+
+  test.each([
+    ['a default value', `(_v: any, ctx: any, doc: any = ctx.document) => !!doc`],
+    [
+      'a default value that keeps the context',
+      `(_v: any, ctx: any, copy: any = ctx) => !!copy.document`,
+    ],
+    ['a tagged template', '(_v: any, ctx: any) => !!tagDocument`a${ctx}`'],
+    ['a function given to a package', `(_v: any, ctx: any) => !!external(() => ctx.document)`],
+    [
+      'a local function',
+      `(_v: any, ctx: any) => { const get = () => ctx; return !!get().document }`,
+    ],
+    [
+      'a class',
+      `(_v: any, ctx: any) => { class Box { it() { return ctx.document } } return !!new Box().it() }`,
+    ],
+    [
+      'an iterator',
+      `(_v: any, ctx: any) => { function* all() { yield ctx.document } for (const it of all()) return !!it; return true }`,
+    ],
+    [
+      'a promise',
+      `(_v: any, ctx: any) => ctx.getClient({}).fetch('*').then((ids: any) => ids.includes(ctx.document._id))`,
+    ],
+  ])('accepts reading the document through %s', (_label, callback) => {
+    const res = outlineCallback(callback)
+    expect(res.sites).toHaveLength(1)
+    expect([...res.diagnostics, ...res.projectionDiagnostics]).toEqual([])
+  })
+
+  test.each([
+    [
+      'functions that call each other',
+      `(_v: any, ctx: any) => {
+        const f: any = (n: any) => g(n)
+        const g: any = (n: any) => (n ? f(n - 1) : ctx)
+        return !!f(2)[key()]
+      }`,
+    ],
+    [
+      'a function that reads arguments',
+      `function () { const get = () => arguments[1]; return !!get()[key()] }`,
+    ],
+    [
+      'more variables than the analysis follows',
+      `(_v: any, ctx: any) => {
+        let ${Array.from({length: 20}, (_, i) => `v${i}: any`).join(', ')}
+        for (let i = 0; i < 30; i++) {
+          ${Array.from({length: 19}, (_, i) => `v${i} = v${i + 1}`).join('; ')}
+          v19 = ctx
+        }
+        return !!v0[key()]
+      }`,
+    ],
+  ])('refuses the context after it went through %s', (_label, callback) => {
+    expectRefused(outlineCallback(callback))
+  })
+
+  test('follows deeply nested functions without repeating work', {timeout: 5_000}, () => {
+    const depth = 12
+    const open = Array.from({length: depth}, (_, i) => `const f${i}: any = (): any => {`).join(' ')
+    const close = Array.from({length: depth}, (_, i) => `}; return f${depth - 1 - i}()`).join(' ')
+    expectRefused(outlineCallback(`(_v: any, ctx: any) => { ${open} return ctx ${close}[key()] }`))
+  })
+
+  test.each([
+    ['a local variable', `let copy: any; [copy] = [ctx]; return copy.document ? true : 'no'`],
+    ['a loop variable', `for (const copy of [ctx]) return !!copy.document; return true`],
+    [
+      'a member, without the context',
+      `const box: any = {}; [box.doc] = [ctx.document]; return true`,
+    ],
+  ])('accepts destructuring into %s', (_label, body) => {
+    const res = outlineFiles({
+      'schema.ts': `export const schemaTypes = [{
+        name: 'a',
+        type: 'string',
+        validation: (rule: any) => rule.custom((_v: any, ctx: any) => { ${body} }),
+      }]`,
+    })
+    expect(res.sites).toHaveLength(1)
+    expect([...res.diagnostics, ...res.projectionDiagnostics]).toEqual([])
+  })
+})
+
+describe('safe context usages do not trigger false positives', () => {
+  test('accepts safe context fields, defaultIsUnique, and value.currentUser', () => {
+    const res = outlineFiles({
+      'helper.ts': `
+        export function checkDoc(ctx: any) {
+          return Boolean(ctx.document?.published && !ctx.hidden && ctx.parent && ctx.path)
+        }
+      `,
+      'schema.ts': `
+        import {checkDoc} from './helper'
+        export const schemaTypes = [
+          {
+            name: 'post',
+            type: 'document',
+            fields: [
+              {
+                name: 'slug',
+                type: 'slug',
+                options: {
+                  isUnique: (value: string, context: any) =>
+                    !/^hei/i.test(value) && context.defaultIsUnique(value, context),
+                },
+              },
+              {
+                name: 'slugDestructured',
+                type: 'slug',
+                options: {
+                  isUnique: (value: string, ctx: any) => {
+                    const {defaultIsUnique} = ctx
+                    return defaultIsUnique(value, ctx)
+                  },
+                },
+              },
+              {
+                name: 'body',
+                type: 'string',
+                validation: (rule: any) =>
+                  rule.custom((val: any, ctx: any) => {
+                    if (val?.currentUser) return 'field value check is fine'
+                    return checkDoc(ctx) ? true : 'invalid'
+                  }),
+              },
+            ],
+          },
+        ]
+      `,
+    })
+    expect(res.diagnostics).toEqual([])
+    expect(res.projectionDiagnostics).toEqual([])
+    expect(res.sites).toHaveLength(3)
+  })
+})
+
+describe('refused rules stay out of server bundle while Studio keeps them working unchanged', () => {
+  test(
+    'strips refused array item from validationOnlyCode, fails server/worker builds, and keeps Studio build working',
+    {timeout: 30_000},
+    async () => {
+      const {dir, build} = writeFiles({
+        'schema.ts': `
+          export const schemaTypes = [
+            {
+              name: 'article',
+              type: 'document',
+              fields: [
+                {
+                  name: 'title',
+                  type: 'string',
+                  validation: [
+                    (rule: any) => rule.required(),
+                    (rule: any) =>
+                      rule.custom((val: any, ctx: any) => {
+                        const isAdmin = ctx.currentUser?.roles?.some((r: any) => r.name === 'administrator')
+                        return !isAdmin && val === 'locked' ? 'Admins only' : true
+                      }),
+                  ],
+                },
+                {
+                  name: 'secret',
+                  type: 'string',
+                  hidden: ({currentUser}: any) =>
+                    !currentUser?.roles?.some((r: any) => r.name === 'administrator'),
+                },
+              ],
+            },
+          ]
+        `,
+      })
+
+      // 1. Outliner strips only the refused rule from validationOnlyCode while keeping the safe rule
+      const schemaSource = fs.readFileSync(build.schemaEntry, 'utf8')
+      const outlined = outlineModule(build.schemaEntry, schemaSource)
+      expect(outlined.sites.map((s) => s.fieldPathHint)).toEqual(['article.title.validation[0]'])
+      expect(outlined.skippedSites.map((s) => s.fieldPathHint)).toEqual([
+        'article.title.validation[1]',
+      ])
+      expect(outlined.chunkCode).not.toContain('currentUser')
+      expect(outlined.validationOnlyCode).not.toContain('currentUser')
+      expect(outlined.validationOnlyCode).toContain('__sanity_val_0')
+      expect(outlined.studioCode).toContain('ctx.currentUser')
+      expect(outlined.studioCode).toContain('hidden:')
+
+      // 2. Server and worker builds refuse the schema with clear diagnostics
+      await expect(
+        buildValidationOnlyTarget({...build, outDir: path.join(dir, 'server')}),
+      ).rejects.toThrow(/CONTEXT_CURRENT_USER_ACCESS.*article\.title\.validation\[1\]/s)
+      await expect(
+        buildStudioTarget({...build, emitWorker: true, outDir: path.join(dir, 'worker')}),
+      ).rejects.toThrow(/CONTEXT_CURRENT_USER_ACCESS.*article\.title\.validation\[1\]/s)
+
+      // 3. Studio-only build succeeds, reports the refused rule as notEvaluated, and keeps both
+      //    the validation rule and hidden callback working unchanged at runtime.
+      const studio = await buildStudioTarget({
+        ...build,
+        emitWorker: false,
+        outDir: path.join(dir, 'studio'),
+      })
+      expect(studio.diagnostics.some((d) => d.code === 'CONTEXT_CURRENT_USER_ACCESS')).toBe(true)
+
+      const studioEntryPath = path.join(dir, 'studio', studio.studioChunk.fileName)
+      const studioMod = (await import(studioEntryPath)) as {
+        schemaTypes: unknown[]
+        validationManifest?: ValidationManifest
+      }
+
+      const builtinSchema = Schema.compile({name: 'builtin', types: builtinTypes})
+      const compiled = Schema.compile({
+        name: 'studio',
+        parent: builtinSchema,
+        types: studioMod.schemaTypes as any[],
+      })
+
+      const stubClient = {
+        fetch: async () => null,
+        withConfig() {
+          return this
+        },
+      } as any
+
+      const doc = {
+        _id: 'a1',
+        _type: 'article',
+        _createdAt: '2026-01-01T00:00:00Z',
+        _updatedAt: '2026-01-01T00:00:00Z',
+        _rev: 'r1',
+        title: 'locked',
+      }
+
+      const nonAdminResult = await validateDocument({
+        document: doc,
+        schema: compiled,
+        client: stubClient,
+        currentUser: {
+          id: 'u1',
+          name: 'Viewer',
+          email: 'viewer@example.com',
+          roles: [{name: 'viewer', title: 'Viewer'}],
+        },
+      })
+      expect(nonAdminResult.markers.map((m) => m.message)).toContain('Admins only')
+
+      const adminResult = await validateDocument({
+        document: doc,
+        schema: compiled,
+        client: stubClient,
+        currentUser: {
+          id: 'u2',
+          name: 'Admin',
+          email: 'admin@example.com',
+          roles: [{name: 'administrator', title: 'Administrator'}],
+        },
+      })
+      expect(adminResult.markers).toEqual([])
+
+      const articleType = compiled.get('article') as {
+        fields: Array<{name: string; type: {hidden?: (ctx: any) => boolean}}>
+      }
+      const secretField = articleType.fields.find((f) => f.name === 'secret')
+      expect(typeof secretField?.type.hidden).toBe('function')
+      expect(secretField?.type.hidden?.({currentUser: {roles: [{name: 'viewer'}]}})).toBe(true)
+      expect(secretField?.type.hidden?.({currentUser: {roles: [{name: 'administrator'}]}})).toBe(
+        false,
+      )
+    },
+  )
+
+  test('lists refused rules as notEvaluated in the Studio build', {timeout: 30_000}, async () => {
+    const {dir, build} = writeFiles({
+      'schema.ts': `
+        export const schemaTypes = [
+          {
+            name: 'doc',
+            type: 'document',
+            fields: [
+              {
+                name: 'userScoped',
+                type: 'string',
+                validation: (rule: any) =>
+                  rule.custom((_v: any, ctx: any) => (ctx.currentUser ? true : 'denied')),
+              },
+            ],
+          },
+        ]
+      `,
+    })
+    const studio = await buildStudioTarget({
+      ...build,
+      emitWorker: false,
+      outDir: path.join(dir, 'studio'),
+    })
+    expect(studio.diagnostics).toHaveLength(1)
+    expect(studio.diagnostics[0].code).toBe('CONTEXT_CURRENT_USER_ACCESS')
+    expect(studio.notEvaluated).toEqual([
+      {
+        file: build.schemaEntry,
+        fieldPath: 'doc.userScoped.validation',
+        reason: expect.stringContaining('will not be evaluated on the server'),
+      },
+    ])
+    expect(studio.studioChunk.code).toContain('ctx.currentUser')
+  })
+})
+
+describe('rules and hidden callbacks that site detection does not outline', () => {
+  function diagnose(source: string) {
+    const res = outlineFiles({'schema.ts': source})
+    return {res, errors: [...res.diagnostics, ...res.projectionDiagnostics]}
+  }
+
+  const rule = `(rule: any) => rule.custom((_v: any, ctx: any) => (ctx.currentUser ? true : 'no'))`
+  const hide = `({currentUser}: any) => !currentUser`
+
+  test.each([
+    [
+      'computed validation key',
+      `export const s = {name: 'a', type: 'string', ['validation']: ${rule}}`,
+      'CONTEXT_CURRENT_USER_ACCESS',
+      'a.validation',
+    ],
+    [
+      'computed hidden key',
+      `export const s = {name: 'a', type: 'string', ['hidden']: ${hide}}`,
+      'IMPURE_HIDDEN_CALLBACK',
+      'a.hidden',
+    ],
+    [
+      'computed options and isUnique keys',
+      `export const s = {name: 'a', type: 'slug', ['options']: {['isUnique']: (_v: any, ctx: any) => !!ctx.currentUser}}`,
+      'CONTEXT_CURRENT_USER_ACCESS',
+      'a.options.isUnique',
+    ],
+    [
+      'key held in a constant',
+      `const KEY = 'hidden'\nexport const s = {name: 'a', type: 'string', [KEY]: ${hide}}`,
+      'IMPURE_HIDDEN_CALLBACK',
+      'a.hidden',
+    ],
+    [
+      'named rule under a key held in a constant',
+      `const KEY = 'validation'\nconst check = ${rule}\nexport const s = {name: 'a', type: 'string', [KEY]: check}`,
+      'CONTEXT_CURRENT_USER_ACCESS',
+      'a.validation',
+    ],
+    [
+      'named rule under an unknown key',
+      `import {KEY} from 'some-lib'\nconst check = ${rule}\nexport const s = {name: 'a', type: 'string', [KEY]: check}`,
+      'CONTEXT_CURRENT_USER_ACCESS',
+      'a.[computed]',
+    ],
+    [
+      'named hidden callback under an unknown key',
+      `import {KEY} from 'some-lib'\nconst hide = ${hide}\nexport const s = {name: 'a', type: 'string', [KEY]: hide}`,
+      'CONTEXT_CURRENT_USER_ACCESS',
+      'a.[computed]',
+    ],
+    [
+      'named isUnique under a key held in a constant',
+      `const KEY = 'isUnique'\nconst check = (_v: any, ctx: any) => !!ctx.currentUser\nexport const s = {name: 'a', type: 'slug', options: {[KEY]: check}}`,
+      'CONTEXT_CURRENT_USER_ACCESS',
+      'a.options.isUnique',
+    ],
+    [
+      'hidden in a spread object',
+      `const shared = {hidden: ${hide}}\nexport const s = {...shared, name: 'a', type: 'string'}`,
+      'IMPURE_HIDDEN_CALLBACK',
+      'shared.hidden',
+    ],
+    [
+      'validation in a spread object',
+      `const shared = {validation: ${rule}}\nexport const s = {...shared, name: 'a', type: 'string'}`,
+      'CONTEXT_CURRENT_USER_ACCESS',
+      'shared.validation',
+    ],
+    [
+      'isUnique in a shared options object',
+      `const slugOptions = {isUnique: (_v: any, ctx: any) => !!ctx.currentUser}\nexport const s = {name: 'a', type: 'slug', options: slugOptions}`,
+      'CONTEXT_CURRENT_USER_ACCESS',
+      'slugOptions.isUnique',
+    ],
+  ])('refuses a currentUser read behind a %s', (_label, source, code, fieldPath) => {
+    const {res, errors} = diagnose(source)
+    expect(errors).toHaveLength(1)
+    expect(errors[0].code).toBe(code)
+    expect(errors[0].message).toContain(`'${fieldPath}'`)
+    expect(res.validationOnlyCode).not.toContain('currentUser')
+    expect(res.studioCode).toBe(source)
+  })
+
+  test.each([
+    [
+      'spread before the context argument',
+      `const none: any[] = []\nfunction check(_a: any, c: any) { return c.currentUser }\nexport const s = {name: 'a', type: 'string', validation: (rule: any) => rule.custom((v: any, ctx: any) => check(...none, v, ctx))}`,
+    ],
+    [
+      'spread arguments to rule.custom',
+      `const fns: any[] = [(_v: any, ctx: any) => ctx.currentUser]\nexport const s = {name: 'a', type: 'string', validation: (rule: any) => rule.custom(...fns)}`,
+    ],
+    [
+      'spread thisArg',
+      `export const s = {name: 'a', type: 'string', validation: (rule: any) => rule.custom((_v: any, ctx: any) => { function read(this: any) { return this.currentUser } return read.call(...([ctx] as [any])) })}`,
+    ],
+    [
+      'spread apply arguments',
+      `export const s = {name: 'a', type: 'string', validation: (rule: any) => rule.custom((_v: any, ctx: any) => { const read = (c: any) => c.currentUser; return read.apply(null, ...[[ctx] as [any]]) })}`,
+    ],
+    [
+      'spread array callbacks',
+      `export const s = {name: 'a', type: 'string', validation: (rule: any) => rule.custom((_v: any, ctx: any) => [ctx].map(...([(c: any) => c.currentUser] as [any])))}`,
+    ],
+    [
+      'rule builder reached through an array',
+      `export const s = {name: 'a', type: 'string', validation: (rule: any) => [rule].map((r: any) => r.custom((_v: any, ctx: any) => ctx.currentUser))}`,
+    ],
+    [
+      'Object.assign that only changes an already tracked object',
+      `export const s = {name: 'a', type: 'string', validation: (rule: any) => rule.custom((_v: any, ctx: any) => { const box: any = {a: ctx}; let y: any; let w: any; for (let i = 0; i < 3; i++) { if (y) return y.currentUser; y = box.b; Object.assign(box, {b: w}); w = box.a } return true })}`,
+    ],
+  ])('refuses context reaching a %s', (_label, source) => {
+    const {res, errors} = diagnose(source)
+    expect(errors.map((d) => d.code)).toContain('CONTEXT_CURRENT_USER_ACCESS')
+    expect(res.sites).toEqual([])
+    expect(res.validationOnlyCode).not.toContain('currentUser')
+  })
+
+  test('accepts safe rules behind computed keys, spread objects and spread arguments', () => {
+    const {res, errors} = diagnose(`
+      const shared = {
+        validation: (rule: any) => rule.required(),
+        hidden: ({document}: any) => !document,
+      }
+      const labels = ['a', 'b']
+      const join = (...parts: string[]) => parts.join()
+      export const s = [
+        {...shared, name: 'a', type: 'string'},
+        {
+          name: 'b',
+          type: 'string',
+          ['validation']: (rule: any) => rule.custom((v: any) => join(...labels) !== v || 'no'),
+        },
+        {options: {list: labels}, data: {validation: ['x'], isUnique: true}},
+      ]
+    `)
+    expect(errors).toEqual([])
+    expect(res.sites.map((site) => site.fieldPathHint)).toEqual(['validation', 'b.validation'])
+    expect(res.validationOnlyCode).toContain('...shared')
+    expect(res.validationOnlyCode).toContain('validation: __sanity_val_0')
+  })
+})
+
+describe('reads that need more than following the context', () => {
+  const typeWith = (validation: string, header = '') => `
+    ${header}
+    export const schemaTypes = [
+      {name: 'doc', type: 'document', fields: [{name: 'title', type: 'string', validation: ${validation}}]},
+    ]
+  `
+  const inRule = (body: string) => `(rule: any) => rule.custom((value: any, ctx: any) => ${body})`
+
+  function getErrors(files: Record<string, string>) {
+    const result = outlineFiles(files)
+    expect(result.validationOnlyCode).not.toContain('currentUser')
+    return [...result.diagnostics, ...result.projectionDiagnostics]
+      .filter((d) => d.severity === 'error')
+      .map((d) => d.message)
+  }
+
+  test.each([
+    ['find', inRule(`[ctx].find(Boolean).currentUser`)],
+    ['filter', inRule(`[ctx].filter(Boolean)[0].currentUser`)],
+    ['slice', inRule(`[value, ctx].slice(1)[0].currentUser`)],
+    ['at', inRule(`[ctx].at(0).currentUser`)],
+    ['concat', inRule(`[ctx].concat([])[0].currentUser`)],
+    ['map', inRule(`[ctx].map((item) => item)[0].currentUser`)],
+    ['the array passed to a callback', inRule(`[ctx].some((_a, _b, all) => all[0].currentUser)`)],
+    ['a method unknown to the analysis', inRule(`new Map([['a', ctx]]).get('a').currentUser`)],
+    [
+      'a destructured result',
+      inRule(`{\n  const {currentUser} = [ctx].find(Boolean)\n  return !!currentUser\n}`),
+    ],
+    [
+      'an alias of rule.custom',
+      `(rule: any) => {\n  const custom = rule.custom\n  return custom((_v: any, ctx: any) => ctx.currentUser)\n}`,
+    ],
+    [
+      'destructured rule methods',
+      `({custom}: any) => custom((_v: any, ctx: any) => ctx.currentUser)`,
+    ],
+  ])('reports currentUser read through %s', (_name, validation) => {
+    const errors = getErrors({'schema.ts': typeWith(validation)})
+    expect(errors).not.toEqual([])
+    expect(errors[0]).toContain('doc.title.validation')
+  })
+
+  test('reports context handed to unknown code through an array method or a detached rule method', () => {
+    const header = `import {opaque} from 'some-lib'`
+    for (const validation of [
+      inRule(`opaque([ctx].find(Boolean))`),
+      inRule(`opaque([ctx].slice())`),
+      `(rule: any) => {\n  const {custom} = rule\n  return custom((_v: any, ctx: any) => opaque(ctx))\n}`,
+      `(rule: any) => rule.custom.call(rule, (_v: any, ctx: any) => opaque(ctx))`,
+      `(rule: any) => rule[method]((_v: any, ctx: any) => opaque(ctx))`,
+    ]) {
+      const errors = getErrors({
+        'schema.ts': typeWith(validation, `${header}\nconst method = 'custom'`),
+      })
+      expect(errors, validation).not.toEqual([])
+    }
+  })
+
+  const READING = `(rule: any) => rule.custom((_v: any, ctx: any) => ctx.currentUser)`
+  test.each([
+    ['a factory call', `makeRule()`, `const makeRule = () => ${READING}`],
+    ['a condition', `strict ? ${READING} : undefined`, `const strict = true`],
+    ['a logical expression', `strict && (${READING})`, `const strict = true`],
+    ['an object member', `rules.title`, `const rules = {title: ${READING}}`],
+    ['a package factory', `makeRule()`, `import {makeRule} from 'some-lib'`],
+  ])('reports a rule that comes from %s', (_name, validation, header) => {
+    const errors = getErrors({'schema.ts': typeWith(validation, header)})
+    expect(errors).toHaveLength(1)
+    expect(errors[0]).toContain('doc.title.validation')
+  })
+
+  test('finds a read the tracking lost in another module', () => {
+    const errors = getErrors({
+      'schema.ts': typeWith(
+        inRule(`isAdmin(new Map([['a', ctx]]).get('a'))`),
+        `import {isAdmin} from './helpers'`,
+      ),
+      'helpers.ts': `export {isAdmin} from './isAdmin'\n`,
+      'isAdmin.ts': `export const isAdmin = (source: any) => source['currentUser'].role === 'admin'\n`,
+    })
+    expect(errors).toHaveLength(1)
+  })
+
+  test('accepts content fields and unrelated code called currentUser', () => {
+    const files = {
+      'schema.ts': typeWith(
+        inRule(
+          `isOwner(value) && ctx.document.currentUser !== 'x' && ctx.parent?.currentUser !== 'x'`,
+        ),
+        `import {isOwner} from './helpers'`,
+      ),
+      'helpers.ts': `export const isOwner = (input: any) => input.currentUser === 'a'\nexport const other = (source: any) => source.currentUser\n`,
+    }
+    const result = outlineFiles(files)
+    expect(result.diagnostics).toEqual([])
+    expect(result.projectionDiagnostics).toEqual([])
+    expect(result.sites).toHaveLength(1)
+
+    const factory = outlineFiles({
+      'schema.ts': typeWith(
+        `strict ? makeRule(3) : undefined`,
+        `const strict = true\nconst makeRule = (min: number) => (rule: any) => rule.min(min)`,
+      ),
+    })
+    expect(factory.projectionDiagnostics).toEqual([])
+  })
+
+  test.each([
+    ['a nested property', `opaque({...ctx, extra: ctx}.extra)`],
+    [
+      'a nested property of a variable',
+      `{ const box = {...ctx, extra: ctx}; return opaque(box.extra) }`,
+    ],
+    ['a destructured property', `{ const {extra} = {...ctx, extra: ctx}; return opaque(extra) }`],
+    [
+      'a property added later',
+      `{ const box: any = {...ctx}; box.extra = ctx; return opaque(box.extra) }`,
+    ],
+    ['a deeper property', `{ const {a: {b}} = {...ctx, a: {b: ctx}}; return opaque(b) }`],
+    ['a dynamic property', `{ const box: any = {...ctx, [value]: ctx}; return opaque(box.extra) }`],
+    [
+      'a context wrapped in itself',
+      `{ let box: any = ctx; for (const _ of value) box = {...box, a: box, b: box}; return opaque(box.a.b.a.b.a.b) }`,
+    ],
+    [
+      'a recursive helper',
+      `{ const walk = (c: any): any => (c.done ? opaque(c.a) : walk({...c, a: c, b: c})); return walk(ctx) }`,
+    ],
+  ])('reports context handed to unknown code from %s of a copy', (_name, body) => {
+    const errors = getErrors({
+      'schema.ts': typeWith(inRule(body), `import {opaque} from 'some-lib'`),
+    })
+    expect(errors).not.toEqual([])
+    expect(errors[0]).toContain("'opaque'")
+  })
+
+  test('accepts ordinary fields of a copied context', () => {
+    const body = `{ const {document, extra} = {...ctx, extra: value}; return opaque(document, extra) }`
+    const header = `import {opaque} from 'some-lib'`
+    expect(getErrors({'schema.ts': typeWith(inRule(body), header)})).toEqual([])
+  })
+
+  test.each([
+    ['an array', `(rule: any) => [rule].map((r: any) => r.custom(check))`],
+    ['an object', `(rule: any) => ({rule}).rule.custom(check)`],
+    ['a function', `(rule: any) => ((r: any) => r)(rule).custom(check)`],
+  ])('refuses an unknown callback given to a rule from %s', (_name, validation) => {
+    const files = {'schema.ts': typeWith(validation, `import {check} from 'some-lib'`)}
+    const errors = getErrors(files)
+    expect(errors).toHaveLength(1)
+    expect(errors[0]).toContain("'check'")
+  })
+
+  test.each([
+    ['a named callback', `(rule: any) => rule.custom(check)`],
+    [
+      'a destructured value',
+      inRule(`{ const {author} = value; return author.currentUser === 'a' }`),
+    ],
+    [
+      'an alias of the document',
+      inRule(`{ const doc = ctx.document; return doc.currentUser === 'a' }`),
+    ],
+    [
+      'a destructured document',
+      inRule(`{ const {document} = ctx; return document?.currentUser === 'a' }`),
+    ],
+    [
+      'a document parameter',
+      `(rule: any) => rule.custom((_v: any, {document}: any) => document.currentUser === 'a')`,
+    ],
+    [
+      'a field in the parameters',
+      `(rule: any) => rule.custom(({currentUser}: any, {document: {currentUser: owner}}: any) => currentUser === owner)`,
+    ],
+    ['an item of a list', inRule(`value.every((item: any) => item.currentUser === 'a')`)],
+    [
+      'a value with a fallback',
+      inRule(`{ const {currentUser} = value ?? {}; return currentUser === 'a' }`),
+    ],
+  ])('accepts a content field called currentUser read through %s', (_name, validation) => {
+    const header = `const check = (value: any) => value?.currentUser === 'a'`
+    const result = outlineFiles({'schema.ts': typeWith(validation, header)})
+    expect([...result.diagnostics, ...result.projectionDiagnostics]).toEqual([])
+    expect(result.sites).toHaveLength(1)
+  })
+
+  test.each([
+    [
+      'a changed alias',
+      inRule(`{ let doc = ctx.document; doc = wrap(ctx); return doc.currentUser }`),
+    ],
+    [
+      'an alias of an unknown value',
+      inRule(`{ const doc = lost.get('a'); return doc.currentUser }`),
+    ],
+    ['a callback also called with context', inRule(`check(ctx) || rule.custom(check)`)],
+    ['a value property of something else', inRule(`lost.value.currentUser`)],
+  ])('still reports currentUser read through %s', (_name, validation) => {
+    const header = `const lost: any = new Map()\nconst wrap = (c: any) => c\nconst check = (value: any) => value?.currentUser === 'a'`
+    expect(getErrors({'schema.ts': typeWith(validation, header)})).not.toEqual([])
+  })
+
+  describe('helpers called through an object, a module or an alias', () => {
+    const HELPERS = `
+      export const check = (v: any) => v?.currentUser === 'a'
+      export const other = (c: any) => c.currentUser
+      export const api = {check, other}
+      export default api
+    `
+    // The tracking of the context loses it in a `Map`
+    const LOST = `new Map([['a', ctx]]).get('a')`
+    const checkMention = (validation: string, header = '') =>
+      getErrors({'schema.ts': typeWith(validation, header), 'helpers.ts': HELPERS})
+
+    test.each([
+      ['an object', `h.check(value)`, `const h = {check: (v: any) => v.currentUser === 'a'}`],
+      [
+        'a method',
+        `h.check(ctx.document)`,
+        `const h = {check(v: any) { return v.currentUser === 'a' }}`,
+      ],
+      ['a nested object', `h.a.check(value)`, `const h = {a: {check: (v: any) => v.currentUser}}`],
+      ['a namespace', `h.check(value)`, `import * as h from './helpers'`],
+      ['an imported object', `api.check(value)`, `import {api} from './helpers'`],
+      ['a default export', `h.check(value)`, `import h from './helpers'`],
+      ['an alias', `run(value)`, `import {check} from './helpers'\nconst run = check`],
+      [
+        'a destructured object',
+        `check(value)`,
+        `import {api} from './helpers'\nconst {check} = api`,
+      ],
+      [
+        'a static method',
+        `V.check(value)`,
+        `class V { static check(v: any) { return v.currentUser === 'a' } }`,
+      ],
+      [
+        'a function in the rule',
+        `{ const own = (v: any) => v.currentUser === 'a'; return own(value) }`,
+        '',
+      ],
+      [
+        'an object in the rule',
+        `{ const h = {own: (v: any) => v.currentUser === 'a'}; return h.own(value) }`,
+        '',
+      ],
+    ])('accept a content field given to %s', (_name, body, header) => {
+      expect(checkMention(inRule(body), header)).toEqual([])
+    })
+
+    test('accept a content field in a member callback', () => {
+      const header = `import {api} from './helpers'`
+      expect(checkMention(`(rule: any) => rule.custom(api.check)`, header)).toEqual([])
+    })
+
+    test.each([
+      ['another member', `h.other(${LOST})`, `import * as h from './helpers'`],
+      ['a second call', `h.check(value) && h.check(${LOST})`, `import * as h from './helpers'`],
+      [
+        'a second call in the rule',
+        `{ const own = (v: any) => v.currentUser; return own(value) && own(${LOST}) }`,
+        '',
+      ],
+      [
+        'the original of an alias',
+        `{ const own = (v: any) => v.currentUser; const run = own; return run(value) && own(${LOST}) }`,
+        '',
+      ],
+      [
+        'the original of an aliased object',
+        `{ const h = {own: (v: any) => v.currentUser}; const k = h; return k.own(value) && h.own(${LOST}) }`,
+        '',
+      ],
+      [
+        'a sibling method',
+        `h.check(value) && h.go(new Map([['a', ctx]]))`,
+        `const h: any = {check: (v: any) => v.currentUser, go(m: any) { return this.check(m.get('a')) }}`,
+      ],
+      [
+        'a factory',
+        `h.check(value)`,
+        `const make = (read: any) => (v: any) => read(v)\nconst h = {check: make((c: any) => c.currentUser)}`,
+      ],
+      [
+        'bound arguments',
+        `h.check.bind(value, ${LOST})()`,
+        `const h = {check: (v: any) => v.currentUser}`,
+      ],
+      [
+        'rest arguments',
+        `h.check(value, ${LOST})`,
+        `const h = {check: (...args: any[]) => args[1].currentUser}`,
+      ],
+    ])('still report a read through %s', (_name, body, header) => {
+      expect(checkMention(inRule(body), header)).not.toEqual([])
+    })
+
+    test('accept a content field in a named hidden callback', () => {
+      const result = outlineFiles({
+        'schema.ts': `const hide = ({value}: any) => value?.currentUser === 'a'\nexport const s = {name: 'a', type: 'string', hidden: hide}`,
+      })
+      expect([...result.diagnostics, ...result.projectionDiagnostics]).toEqual([])
+    })
+  })
+})
+
+describe('hidden values that are not callbacks', () => {
+  const outlineHidden = (hidden: string, header = '', files: Record<string, string> = {}) => {
+    const result = outlineFiles({
+      ...files,
+      'schema.ts': `${header}\nexport const s = {name: 'a', type: 'string', hidden: ${hidden}}`,
+    })
+    return {
+      code: result.validationOnlyCode,
+      messages: [...result.diagnostics, ...result.projectionDiagnostics].map((d) => d.message),
+    }
+  }
+
+  test.each([
+    ['an imported flag', `isHidden`, `import {isHidden} from './flags'`],
+    ['a renamed imported flag', `off`, `import {isHidden as off} from './flags'`],
+    ['a flag of an imported object', `flags.beta`, `import {flags} from './flags'`],
+    ['a flag of a namespace', `all.isHidden`, `import * as all from './flags'`],
+    ['a comparison', `process.env.NODE_ENV === 'production'`, ''],
+    ['an environment variable', `Boolean(process.env.HIDE) || !!process.env.OFF`, ''],
+    ['a list lookup', `names.includes('a')`, `const names = ['a']`],
+    [
+      'a condition',
+      `strict ? !strict : isOff()`,
+      `const strict = true\nconst isOff = () => strict !== true`,
+    ],
+  ])('keeps %s', (_name, hidden, header) => {
+    const flags = `export const isHidden = 1 + 1 === 2\nexport const flags = {beta: false}`
+    const {code, messages} = outlineHidden(hidden, header, {'flags.ts': flags})
+    expect(messages).toEqual([])
+    expect(code).toContain(`hidden: ${hidden}`)
+  })
+
+  test.each([
+    ['a parameter', `(isHidden: boolean) => ({name: 'a', type: 'string', hidden: isHidden})`],
+    [
+      'an option',
+      `({isHidden}: {isHidden: boolean}) => ({name: 'a', type: 'string', hidden: isHidden})`,
+    ],
+  ])('keeps a boolean from %s', (_name, factory) => {
+    const result = outlineFiles({'schema.ts': `export const makeField = ${factory}`})
+    expect(result.projectionDiagnostics).toEqual([])
+  })
+
+  test('refuses values that may be callbacks', () => {
+    const header = `import {hide} from 'some-lib'\nconst callbacks: any = {}\ncallbacks.a = hide`
+    for (const hidden of ['hide', 'hide()', 'callbacks.a', 'false || hide']) {
+      expect(outlineHidden(hidden, header).messages, hidden).toHaveLength(1)
+    }
+  })
+
+  test('accepts the field value and document in a callback', () => {
+    for (const hidden of [
+      `({value}: any) => value?.currentUser === 'a'`,
+      `({document}: any) => document.currentUser === 'a'`,
+      `(ctx: any) => ctx.value.currentUser === 'a'`,
+    ]) {
+      expect(outlineHidden(hidden).messages, hidden).toEqual([])
+    }
+  })
+
+  test.each([
+    ['an exported object', `export const onlyInBrowser = {hidden: () => window.innerWidth < 600}`],
+    [
+      'an object returned by a function',
+      `export const onlyInBrowser = () => ({hidden: () => window.innerWidth < 600})`,
+    ],
+    [
+      'an object with a named callback',
+      `const isSmall = () => window.innerWidth < 600\nexport const onlyInBrowser = {hidden: isSmall}`,
+    ],
+  ])('reports browser code in %s shared between types', (_name, source) => {
+    const result = outlineFiles({'schema.ts': source})
+    expect(result.projectionDiagnostics.map((d) => d.code)).toEqual(['IMPURE_HIDDEN_CALLBACK'])
+    expect(result.projectionDiagnostics[0].message).toContain("'onlyInBrowser.hidden'")
+    expect(result.validationOnlyCode).not.toContain('innerWidth')
+  })
+
+  test('leaves the props of a component alone', () => {
+    const source = `export function Panel() {\n  const props = {hidden: () => window.innerWidth < 600}\n  return props\n}`
+    expect(outlineFiles({'schema.ts': source}).projectionDiagnostics).toEqual([])
+  })
+})
