@@ -195,13 +195,26 @@ function inspectImportedRelativeSymbol(
   }
 
   // Locate target declaration matching `importedName` (or inspect all exports for namespace `*`)
-  const candidateDecls: ModuleDeclarationInfo[] = []
+  const candidateNodes: Node[] = []
   if (importedName === '*') {
-    candidateDecls.push(...targetAnalysis.declarations.filter((d) => d.isExported))
+    for (const decl of targetAnalysis.declarations) {
+      if (decl.isExported) {
+        candidateNodes.push(decl.innerNode)
+      }
+    }
   } else {
     for (const decl of targetAnalysis.declarations) {
       if (decl.exportNames.includes(importedName) || decl.names.includes(importedName)) {
-        candidateDecls.push(decl)
+        candidateNodes.push(decl.innerNode)
+      }
+    }
+  }
+
+  // Also inspect anonymous default exports (anonymous functions, classes, and expressions)
+  if (importedName === 'default' || importedName === '*') {
+    for (const stmt of targetAnalysis.program.body) {
+      if (stmt.type === 'ExportDefaultDeclaration') {
+        candidateNodes.push(stmt.declaration)
       }
     }
   }
@@ -231,7 +244,7 @@ function inspectImportedRelativeSymbol(
 
     const localDecl = targetAnalysis.declarationByName.get(redirect.localName)
     if (localDecl) {
-      candidateDecls.push(localDecl)
+      candidateNodes.push(localDecl.innerNode)
       continue
     }
     const localImport = targetAnalysis.importByLocalName.get(redirect.localName)
@@ -256,18 +269,18 @@ function inspectImportedRelativeSymbol(
     }
   }
 
-  if (candidateDecls.length === 0) {
+  if (candidateNodes.length === 0) {
     return {safe: true}
   }
 
-  const checkedDeclIds = new Set<number>()
-  const queue = [...candidateDecls]
+  const checkedNodes = new Set<Node>()
+  const queue = [...candidateNodes]
   while (queue.length > 0) {
-    const decl = queue.shift()!
-    if (checkedDeclIds.has(decl.id)) continue
-    checkedDeclIds.add(decl.id)
+    const node = queue.shift()!
+    if (checkedNodes.has(node)) continue
+    checkedNodes.add(node)
 
-    const sub = collectSubtreeReferences(decl.innerNode, targetAnalysis, targetAnalysis.moduleScope)
+    const sub = collectSubtreeReferences(node, targetAnalysis, targetAnalysis.moduleScope)
     if (sub.jsxNodes.length > 0) {
       return {safe: false, reason: `'${importedName}' in '${specifier}' contains JSX`}
     }
@@ -326,8 +339,8 @@ function inspectImportedRelativeSymbol(
         }
       } else if (ref.resolvedBinding.kind === 'module-decl') {
         const nextDecl = targetAnalysis.declarationByName.get(ref.name)
-        if (nextDecl && !checkedDeclIds.has(nextDecl.id)) {
-          queue.push(nextDecl)
+        if (nextDecl && !checkedNodes.has(nextDecl.innerNode)) {
+          queue.push(nextDecl.innerNode)
         }
       }
     }

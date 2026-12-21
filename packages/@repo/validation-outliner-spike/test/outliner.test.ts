@@ -357,6 +357,56 @@ describe('Oxc validation outliner', () => {
       )
     })
 
+    test.each([
+      [
+        'anonymous function accessing DOM',
+        `export default function () { return window.location.href }\n`,
+      ],
+      ['anonymous arrow returning JSX', `export default () => <b>label</b>\n`],
+      [
+        'anonymous class accessing DOM',
+        `export default class { read() { return document.title } }\n`,
+      ],
+      [
+        'expression referencing UI import',
+        `import {Card} from '@sanity/ui'\nexport default {Card}\n`,
+      ],
+    ])('flags an impure anonymous default export (%s)', (_label, modSource) => {
+      withTempModules({'ui.tsx': modSource}, (dir) => {
+        const file = path.join(dir, 'schema.ts')
+        const source = `
+          import DefaultExport from './ui'
+          export const item = {
+            name: 'code',
+            type: 'string',
+            validation: (rule: any) => rule.custom(() => (DefaultExport ? true : 'x')),
+          }
+        `
+        fs.writeFileSync(file, source, 'utf8')
+        const res = outlineModule(file, source, diskOpts)
+        expect(res.sites).toEqual([])
+        expect(res.diagnostics.map((d) => d.code)).toContain('TRANSITIVE_UNSAFE_IMPORT')
+      })
+    })
+
+    test('keeps a pure anonymous default export', () => {
+      withTempModules({'pure.ts': `export default (v: string) => v.trim()\n`}, (dir) => {
+        const file = path.join(dir, 'schema.ts')
+        const source = `
+            import normalize from './pure'
+            export const item = {
+              name: 'code',
+              type: 'string',
+              validation: (rule: any) => rule.custom((v: string) => (normalize(v) ? true : 'empty')),
+            }
+          `
+        fs.writeFileSync(file, source, 'utf8')
+        const res = outlineModule(file, source, diskOpts)
+        expect(res.diagnostics.filter((d) => d.severity === 'error')).toEqual([])
+        expect(res.sites).toHaveLength(1)
+      })
+    })
+
     test('keeps a pure module reached through a re-export', () => {
       withTempModules(
         {
