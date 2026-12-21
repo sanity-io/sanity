@@ -271,4 +271,53 @@ describe('Oxc validation outliner', () => {
     expect(res.chunkCode).toContain('export const __sanity_val_0 =')
     expect(res.chunkCode).toContain('export const __sanity_val_1 =')
   })
+
+  test('slices const arrow and function-expression module helpers without flagging their params or locals as captures', () => {
+    const source = `
+      const MIN_LEN = 3
+      const formatReason = (value: string) => {
+        const trimmed = value.trim()
+        return trimmed.length >= MIN_LEN ? true : 'too short'
+      }
+      const validateArrow = (rule: any) => {
+        const check = (val: unknown) => (typeof val === 'string' ? formatReason(val) : 'required')
+        return rule.required().custom(check)
+      }
+      const validateFnExpr = function checkRule(rule: any) {
+        const min = MIN_LEN
+        return rule.required().min(min)
+      }
+      export const item = {
+        name: 'item',
+        type: 'document',
+        fields: [
+          {
+            name: 'title',
+            type: 'string',
+            validation: validateArrow,
+          },
+          {
+            name: 'summary',
+            type: 'string',
+            validation: validateFnExpr,
+          },
+        ],
+      }
+    `
+    const res = outlineModule('const-helpers.ts', source, diskOpts)
+    expect(res.diagnostics).toEqual([])
+    expect(res.skippedSites).toEqual([])
+    expect(res.sites.map((s) => s.fieldPathHint)).toEqual([
+      'item.title.validation',
+      'item.summary.validation',
+    ])
+    expect(res.slicedDeclarations).toEqual([
+      'MIN_LEN',
+      'formatReason',
+      'validateArrow',
+      'validateFnExpr',
+    ])
+    expect(res.chunkCode).toContain('export const __sanity_val_0 = validateArrow;')
+    expect(res.chunkCode).toContain('export const __sanity_val_1 = validateFnExpr;')
+  })
 })

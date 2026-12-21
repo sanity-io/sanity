@@ -72,14 +72,13 @@ function isInitializerCallingUiOrHook(
 }
 
 function isScopeInsideSubtree(scope: LexicalScope, rootNode: Node): boolean {
-  let curr: LexicalScope | null = scope
-  while (curr) {
-    if (curr.node === rootNode) {
-      return true
-    }
-    curr = curr.parent
+  if (scope.node === rootNode) {
+    return true
   }
-  return false
+  if (scope.kind === 'module') {
+    return false
+  }
+  return scope.node.start >= rootNode.start && scope.node.end <= rootNode.end
 }
 
 function defaultResolveRelativeFile(fromFile: string, specifier: string): string | undefined {
