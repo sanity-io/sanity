@@ -10,7 +10,7 @@ import {
   type ValidationWorkerResponse,
 } from '@sanity/validation/_internal'
 import {BehaviorSubject, firstValueFrom, Observable, of} from 'rxjs'
-import {filter} from 'rxjs/operators'
+import {filter, shareReplay} from 'rxjs/operators'
 import {describe, expect, it, vi} from 'vitest'
 
 import {
@@ -140,6 +140,26 @@ describe('reconcileValidationStatus', () => {
     ])
   })
 
+  it('ignores the stamp for the current revision when there are unsaved local edits', async () => {
+    const saved = createDocument('rev-1', {title: 'Hello'})
+    const edited = createDocument('rev-1', {})
+    const stamp = await stampFor(saved)
+
+    const status = reconcileValidationStatus({
+      document: edited,
+      local: await validateLocally(edited),
+      stamp,
+      hasUnsavedChanges: true,
+    })
+
+    expect(status.isValidating).toBe(true)
+    expect(status.revision).toBe('rev-1')
+    expect(status.validation.map(({path, code, level}) => ({path, code, level}))).toEqual([
+      {path: ['title'], code: 'value.required', level: 'error'},
+      {path: [], code: SERVER_VALIDATION_PENDING_CODE, level: 'info'},
+    ])
+  })
+
   it('reports nothing for a document that does not exist', () => {
     expect(reconcileValidationStatus({document: null, local: undefined, stamp: null})).toEqual({
       isValidating: false,
@@ -234,6 +254,73 @@ describe('createServerValidationRuntime', () => {
     await expect(
       firstValueFrom(status$.pipe(filter((status) => !status.isValidating))),
     ).resolves.toEqual({isValidating: false, revision: 'rev-1', validation: []})
+  })
+
+  it('ignores the previous stamp when a local edit changes content before _rev updates', async () => {
+    const saved = createDocument('rev-1', {title: 'Hello', handle: 'free'})
+    const documents = new BehaviorSubject<SanityDocument>(saved)
+    const serverEvaluation = await validator.validate(saved, {
+      now,
+      client: createCountingClient(1),
+    })
+    const stamps = new BehaviorSubject<SanityDocument | undefined>({
+      ...createValidationStampDocument(saved._id, serverEvaluation),
+      _rev: 'stamp-rev-1',
+      _createdAt: '2026-12-21T00:00:00.000Z',
+      _updatedAt: '2026-12-21T00:00:00.000Z',
+    })
+    const runtime = createServerValidationRuntime({
+      config: {types: ['article'], createWorker: createInProcessWorker},
+      observeDocument: (id) =>
+        id === 'validationStamp.drafts.article-1' ? stamps : new Observable(),
+    })
+
+    const status$ = runtime
+      .observeStatus(saved._id, documents, documents)
+      .pipe(shareReplay({bufferSize: 1, refCount: true}))
+    const subscription = status$.subscribe()
+    try {
+      await expect(
+        firstValueFrom(status$.pipe(filter((status) => !status.isValidating))),
+      ).resolves.toEqual({isValidating: false, revision: 'rev-1', validation: []})
+
+      // Local edit keeps _rev at 'rev-1' while removing the required title.
+      const edited = createDocument('rev-1', {handle: 'free'})
+      documents.next(edited)
+
+      const duringEdit = await firstValueFrom(
+        status$.pipe(filter((status) => status.validation.some(({path}) => path[0] === 'title'))),
+      )
+      expect(duringEdit.isValidating).toBe(true)
+      expect(duringEdit.revision).toBe('rev-1')
+      expect(duringEdit.validation).toContainEqual(
+        expect.objectContaining({path: ['title'], code: 'value.required', level: 'error'}),
+      )
+
+      // Once the server confirms the edit with a new _rev and stamps it, the new stamp takes over.
+      const confirmed = createDocument('rev-2', {handle: 'free'})
+      documents.next(confirmed)
+      const confirmedEvaluation = await validator.validate(confirmed, {
+        now,
+        client: createCountingClient(1),
+      })
+      stamps.next({
+        ...createValidationStampDocument(confirmed._id, confirmedEvaluation),
+        _rev: 'stamp-rev-2',
+        _createdAt: '2026-12-21T00:00:00.000Z',
+        _updatedAt: '2026-12-21T00:00:00.000Z',
+      })
+
+      const afterStamp = await firstValueFrom(
+        status$.pipe(filter((status) => !status.isValidating)),
+      )
+      expect(afterStamp.revision).toBe('rev-2')
+      expect(afterStamp.validation).toEqual([
+        expect.objectContaining({path: ['title'], code: 'value.required', level: 'error'}),
+      ])
+    } finally {
+      subscription.unsubscribe()
+    }
   })
 })
 

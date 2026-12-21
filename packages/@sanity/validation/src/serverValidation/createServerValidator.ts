@@ -3,7 +3,7 @@ import {Schema as SchemaBuilder} from '@sanity/schema'
 import {builtinTypes} from '@sanity/schema/_internal'
 import {type SanityDocument, type Schema, type SchemaTypeDefinition} from '@sanity/types'
 
-import {ClientUnavailableError, CurrentUserUnavailableError} from '../clientUnavailable'
+import {ClientUnavailableError, UNAVAILABLE_CURRENT_USER} from '../clientUnavailable'
 import {type LocaleSource} from '../i18n/types'
 import {inferFromSchema} from '../inferFromSchema'
 import {type SkippedValidationCheck} from '../types'
@@ -49,25 +49,6 @@ function throwClientUnavailable(): never {
   throw new ClientUnavailableError()
 }
 
-/**
- * Validators get this in place of `currentUser`. Validation can run apart from whoever wrote the
- * document, so a check that reads the user is reported as not server-evaluable instead of
- * running against a made-up user.
- */
-const unavailableCurrentUser = new Proxy(
-  {},
-  {
-    get(_target, property) {
-      // A `then` lookup only asks whether the value is a promise.
-      if (property === 'then') return undefined
-      throw new CurrentUserUnavailableError()
-    },
-    has() {
-      throw new CurrentUserUnavailableError()
-    },
-  },
-)
-
 let builtinSchema: Schema | undefined
 
 function compileSchema(types: SchemaTypeDefinition[]): Schema {
@@ -109,8 +90,8 @@ export function createServerValidator({
           : throwClientUnavailable,
         getDocumentExists: client ? undefined : throwClientUnavailable,
         validateReferenceTypes: Boolean(client),
-        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- every read of the proxy throws
-        currentUser: unavailableCurrentUser as never,
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- sentinel replaced with a throwing getter before user callbacks
+        currentUser: UNAVAILABLE_CURRENT_USER as never,
         customValidation: true,
         signal,
         onSkippedCheck: (check) => skipped.push(check),

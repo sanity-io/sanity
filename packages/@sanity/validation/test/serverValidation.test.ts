@@ -142,6 +142,86 @@ describe('createServerValidator', () => {
       },
     ])
   })
+
+  it('records validation factories, hidden callbacks, and truthiness checks on currentUser as not server-evaluable', async () => {
+    const userDependent = defineType({
+      name: 'userDependent',
+      type: 'document',
+      fields: [
+        defineField({name: 'title', type: 'string', validation: (rule) => rule.required()}),
+        defineField({
+          name: 'factoryRole',
+          type: 'string',
+          validation: (rule, context) =>
+            context?.currentUser?.roles.some((role) => role.name === 'administrator')
+              ? rule.required()
+              : rule,
+        }),
+        defineField({
+          name: 'factoryTruthiness',
+          type: 'string',
+          validation: (rule, context) => (context?.currentUser ? rule.required() : rule),
+        }),
+        defineField({
+          name: 'hiddenByUser',
+          type: 'string',
+          hidden: ({currentUser}) => currentUser?.id !== 'admin',
+          validation: (rule) =>
+            rule.custom((value, context) =>
+              context.hidden || value ? true : 'Admin field is required',
+            ),
+        }),
+        defineField({
+          name: 'customTruthiness',
+          type: 'string',
+          validation: (rule) =>
+            rule.custom((_value, context) => (context.currentUser ? 'User present' : true)),
+        }),
+      ],
+    })
+
+    const userValidator = createServerValidator({types: [userDependent]})
+    const {stamp, findings} = await userValidator.validate(
+      {
+        _createdAt: '2026-12-21T00:00:00.000Z',
+        _id: 'drafts.user-dep-1',
+        _rev: 'rev-1',
+        _type: 'userDependent',
+        _updatedAt: '2026-12-21T00:00:00.000Z',
+        title: 'Hello',
+        customTruthiness: 'value',
+      },
+      {now},
+    )
+
+    expect(stamp).toMatchObject({status: 'valid', errors: 0, skipped: 4})
+    expect(findings.findings).toEqual([
+      {
+        path: ['factoryRole'],
+        rule: NOT_SERVER_EVALUABLE_RULE,
+        level: 'info',
+        message: expect.any(String),
+      },
+      {
+        path: ['factoryTruthiness'],
+        rule: NOT_SERVER_EVALUABLE_RULE,
+        level: 'info',
+        message: expect.any(String),
+      },
+      {
+        path: ['hiddenByUser'],
+        rule: NOT_SERVER_EVALUABLE_RULE,
+        level: 'info',
+        message: expect.any(String),
+      },
+      {
+        path: ['customTruthiness'],
+        rule: NOT_SERVER_EVALUABLE_RULE,
+        level: 'info',
+        message: expect.any(String),
+      },
+    ])
+  })
 })
 
 describe('validation stamps', () => {

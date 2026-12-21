@@ -7,12 +7,24 @@ import {
   type ValidationWorkerRequest,
   type ValidationWorkerResponse,
 } from '@sanity/validation/_internal'
+import {dequal} from 'dequal/lite'
 import {combineLatest, Observable, of} from 'rxjs'
-import {map, startWith, switchMap} from 'rxjs/operators'
+import {map, scan, startWith, switchMap} from 'rxjs/operators'
 
 import {type ServerValidationConfig} from '../config/types'
 import {type ValidationStatus} from '../validation'
 import {reconcileValidationStatus} from './reconcileValidationStatus'
+
+function sameDocumentContent(
+  a: SanityDocument | null | undefined,
+  b: SanityDocument | null | undefined,
+): boolean {
+  if (a === b) return true
+  if (!a || !b) return false
+  const {_rev: _aRev, _updatedAt: _aUpdatedAt, ...aContent} = a
+  const {_rev: _bRev, _updatedAt: _bUpdatedAt, ...bContent} = b
+  return dequal(aContent, bContent)
+}
 
 /** The part of `Worker` the runtime uses. */
 export interface ServerValidationWorker {
@@ -93,7 +105,31 @@ export function createServerValidationRuntime({
 
     observeStatus: (documentId, document$, documentToValidate$) =>
       combineLatest([
-        document$,
+        document$.pipe(
+          scan(
+            (
+              state: {
+                rev: string | undefined
+                base: SanityDocument | null | undefined
+                document: SanityDocument | null | undefined
+                hasUnsavedChanges: boolean
+              },
+              document,
+            ) => {
+              const rev = document?._rev
+              if (state.base === undefined || rev !== state.rev) {
+                return {rev, base: document ?? null, document, hasUnsavedChanges: false}
+              }
+              return {
+                rev,
+                base: state.base,
+                document,
+                hasUnsavedChanges: !sameDocumentContent(state.base, document),
+              }
+            },
+            {rev: undefined, base: undefined, document: undefined, hasUnsavedChanges: false},
+          ),
+        ),
         documentToValidate$.pipe(
           switchMap((document) =>
             document?._type ? runtime.validateLocally(document) : of(undefined),
@@ -102,7 +138,9 @@ export function createServerValidationRuntime({
         ),
         runtime.observeStamp(documentId),
       ]).pipe(
-        map(([document, local, stamp]) => reconcileValidationStatus({document, local, stamp})),
+        map(([{document, hasUnsavedChanges}, local, stamp]) =>
+          reconcileValidationStatus({document, local, stamp, hasUnsavedChanges}),
+        ),
       ),
   }
 

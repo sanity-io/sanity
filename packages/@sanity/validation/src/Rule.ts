@@ -11,7 +11,11 @@ import {
 } from '@sanity/types'
 import get from 'lodash-es/get.js'
 
-import {ClientUnavailableError, CurrentUserUnavailableError} from './clientUnavailable'
+import {
+  ClientUnavailableError,
+  CurrentUserUnavailableError,
+  withUnavailableCurrentUserGuard,
+} from './clientUnavailable'
 import {validationMarkerCodes} from './codes'
 import {type InternalValidationContext} from './types'
 import {convertToValidationMarker} from './util/convertToValidationMarker'
@@ -167,7 +171,7 @@ export const Rule: RuleClass = class Rule extends BaseRule implements IRule {
           const validatorContext =
             curr.flag === 'reference' || curr.flag === 'all' || curr.flag === 'either'
               ? {...context, __internal}
-              : context
+              : withUnavailableCurrentUserGuard(context)
           const result = await validator(specConstraint, value, message, validatorContext)
           return convertToValidationMarker(result, this._level, context, {
             code: fallbackCodeForRule(curr.flag),

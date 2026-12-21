@@ -19,7 +19,7 @@ import flatten from 'lodash-es/flatten.js'
 import {type BehaviorSubject, Observable} from 'rxjs'
 import {map} from 'rxjs/operators'
 
-import {ClientUnavailableError} from './clientUnavailable'
+import {ClientUnavailableError, CurrentUserUnavailableError} from './clientUnavailable'
 import {type DocumentValidationMarker, validationMarkerCodes} from './codes'
 import {getFallbackLocaleSource} from './i18n/fallback'
 import {type LocaleSource, type ValidationLocaleSource} from './i18n/types'
@@ -33,7 +33,7 @@ import {
 } from './types'
 import {createBatchedGetDocumentExists} from './util/createBatchedGetDocumentExists'
 import {createBatchedGetDocumentType} from './util/createBatchedGetDocumentType'
-import {getTypeChain, normalizeValidationRules} from './util/normalizeValidationRules'
+import {getTypeChain, normalizeValidationRulesWithInternal} from './util/normalizeValidationRules'
 import {createPace, createUnpacedPace, type Pace, type ValidationScheduling} from './util/pace'
 import {typeString} from './util/typeString'
 import {createReferenceResolver} from './util/withReleaseReferences'
@@ -904,7 +904,17 @@ async function validateItemAsync({
       })
     )
   }
-  const hidden = resolveHiddenForType(type, value, parent, path, ancestorHidden)
+  let hidden: boolean
+  try {
+    hidden = resolveHiddenForType(type, value, parent, path, ancestorHidden)
+  } catch (err) {
+    if (err instanceof CurrentUserUnavailableError) {
+      __internal.markIncomplete?.()
+      __internal.onSkippedCheck?.({path, reason: 'current-user-unavailable'})
+      return []
+    }
+    throw err
+  }
 
   // Note: this validator is added here because it's conditional based on the
   // environment. It is a separate rule because `.warning()` sets the level of
@@ -926,14 +936,18 @@ async function validateItemAsync({
           .warning()
       : undefined
 
-  const rules = normalizeValidationRules(type, {
-    ...restOfContext,
-    hidden,
-    environment,
-    parent,
-    path,
+  const rules = normalizeValidationRulesWithInternal(
     type,
-  })
+    {
+      ...restOfContext,
+      hidden,
+      environment,
+      parent,
+      path,
+      type,
+    },
+    __internal,
+  )
   // run validation for the current value
   const selfRules = unknownFieldsRule ? [...rules, unknownFieldsRule] : rules
   const selfChecks: ValidationTask[] = selfRules.map(
@@ -979,15 +993,31 @@ async function validateItemAsync({
         .flatMap(([name, validation]) => {
           const fieldType = fieldTypes[name]
           const nestedValue = isRecord(value) ? value[name] : undefined
+          const fieldPath = path.concat(name)
+          let fieldHidden: boolean
+          try {
+            fieldHidden = resolveHiddenForType(fieldType, nestedValue, value, fieldPath, hidden)
+          } catch (err) {
+            if (err instanceof CurrentUserUnavailableError) {
+              __internal.markIncomplete?.()
+              __internal.onSkippedCheck?.({path: fieldPath, reason: 'current-user-unavailable'})
+              return []
+            }
+            throw err
+          }
           const fieldContext = {
             ...restOfContext,
             parent: value,
-            path: path.concat(name),
+            path: fieldPath,
             type: fieldType,
             environment,
-            hidden: resolveHiddenForType(fieldType, nestedValue, value, path.concat(name), hidden),
+            hidden: fieldHidden,
           }
-          return normalizeValidationRules({...fieldType, validation}, fieldContext).map(
+          return normalizeValidationRulesWithInternal(
+            {...fieldType, validation},
+            fieldContext,
+            __internal,
+          ).map(
             (subRule) => () =>
               validateRule(subRule, nestedValue, {
                 ...fieldContext,

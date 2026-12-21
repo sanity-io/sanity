@@ -17,3 +17,25 @@ export class CurrentUserUnavailableError extends Error {
     super('`currentUser` is not available to this validation check')
   }
 }
+
+/**
+ * Sentinel passed as `currentUser` when no user is available (e.g. server validation). Kept inert
+ * across internal context plumbing and replaced with a throwing getter on the object handed to
+ * user callbacks so even truthiness checks like `if (context.currentUser)` throw.
+ */
+export const UNAVAILABLE_CURRENT_USER = Symbol('currentUserUnavailable')
+
+export function withUnavailableCurrentUserGuard<T extends {currentUser?: unknown}>(context: T): T {
+  if (context.currentUser !== UNAVAILABLE_CURRENT_USER) {
+    return context
+  }
+  const guarded = {...context}
+  Object.defineProperty(guarded, 'currentUser', {
+    get() {
+      throw new CurrentUserUnavailableError()
+    },
+    enumerable: true,
+    configurable: true,
+  })
+  return guarded
+}

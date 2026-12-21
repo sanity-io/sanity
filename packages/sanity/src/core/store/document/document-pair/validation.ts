@@ -108,8 +108,14 @@ const validationStreams = memoize(
 
     const scheduling = new BehaviorSubject<ValidationScheduling>('idle')
     if (documentId && ctx.serverValidation?.handles(typeName)) {
+      const serverDocumentToValidate$ = document$.pipe(
+        distinctUntilChanged((prev, next) =>
+          shallowEquals(omit(prev, '_rev', '_updatedAt'), omit(next, '_rev', '_updatedAt')),
+        ),
+        shareLatestWithRefCount(),
+      )
       const status$ = ctx.serverValidation
-        .observeStatus(documentId, document$, documentToValidate$)
+        .observeStatus(documentId, document$, serverDocumentToValidate$)
         .pipe(shareLatestWithRefCount())
       return {status$, immediate$: status$}
     }

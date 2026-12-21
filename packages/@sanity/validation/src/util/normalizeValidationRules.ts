@@ -10,7 +10,9 @@ import {
 } from '@sanity/types'
 import {dequal as isEqual} from 'dequal/lite'
 
+import {CurrentUserUnavailableError, withUnavailableCurrentUserGuard} from '../clientUnavailable'
 import {Rule as RuleClass} from '../Rule'
+import {type InternalValidationContext} from '../types'
 import {
   type AcceptedAssetType,
   createAssetAcceptValidator,
@@ -113,6 +115,14 @@ export function normalizeValidationRules(
   typeDef: SchemaType | undefined,
   context?: ValidationContext,
 ): Rule[] {
+  return normalizeValidationRulesWithInternal(typeDef, context)
+}
+
+export function normalizeValidationRulesWithInternal(
+  typeDef: SchemaType | undefined,
+  context?: ValidationContext,
+  internal?: InternalValidationContext['__internal'],
+): Rule[] {
   if (!typeDef) {
     return []
   }
@@ -124,10 +134,14 @@ export function normalizeValidationRules(
     if (compiled.type === typeDef) return compiled.rules
     // Derived fields inherit compiled rules, but their options can differ. Rebuild
     // from the authored definition instead of reusing the ancestor's constraints.
-    return normalizeValidationRules({...typeDef, validation: compiled.definition}, context)
+    return normalizeValidationRulesWithInternal(
+      {...typeDef, validation: compiled.definition},
+      context,
+      internal,
+    )
   }
 
-  return [...normalizeAuthoredRules(typeDef, context), ...inferAssetAcceptRules(typeDef)]
+  return [...normalizeAuthoredRules(typeDef, context, internal), ...inferAssetAcceptRules(typeDef)]
 }
 
 function isAcceptedAssetType(name: string): name is AcceptedAssetType {
@@ -166,12 +180,16 @@ function inferAssetAcceptRules(typeDef: SchemaType): Rule[] {
   return []
 }
 
-function normalizeAuthoredRules(typeDef: SchemaType, context?: ValidationContext): Rule[] {
+function normalizeAuthoredRules(
+  typeDef: SchemaType,
+  context?: ValidationContext,
+  internal?: InternalValidationContext['__internal'],
+): Rule[] {
   const compiled = Array.isArray(typeDef.validation)
     ? compiledValidations.get(typeDef.validation)
     : undefined
   if (compiled) {
-    return normalizeAuthoredRules({...typeDef, validation: compiled.definition}, context)
+    return normalizeAuthoredRules({...typeDef, validation: compiled.definition}, context, internal)
   }
 
   const validation = typeDef.validation
@@ -184,6 +202,7 @@ function normalizeAuthoredRules(typeDef: SchemaType, context?: ValidationContext
           validation: i,
         },
         context,
+        internal,
       ),
     )
     return omitLeakedDefaultUri(rules, typeDef)
@@ -218,12 +237,27 @@ function normalizeAuthoredRules(typeDef: SchemaType, context?: ValidationContext
   }
 
   if (typeof validation === 'function') {
+    let result: SchemaValidationValue
+    try {
+      result = validation(baseRule, context ? withUnavailableCurrentUserGuard(context) : context)
+    } catch (err) {
+      if (err instanceof CurrentUserUnavailableError) {
+        internal?.markIncomplete?.()
+        internal?.onSkippedCheck?.({
+          path: context?.path ?? [],
+          reason: 'current-user-unavailable',
+        })
+        return []
+      }
+      throw err
+    }
     return normalizeAuthoredRules(
       {
         ...typeDef,
-        validation: validation(baseRule, context),
+        validation: result,
       },
       context,
+      internal,
     )
   }
 

@@ -45,16 +45,22 @@ export function reconcileValidationStatus({
   document,
   local,
   stamp,
+  hasUnsavedChanges = false,
 }: {
   document: SanityDocument | null | undefined
   local: ValidationEvaluation | undefined
   stamp: ValidationStampDocument | null | undefined
+  hasUnsavedChanges?: boolean
 }): ValidationStatus {
   const revision = document?._rev
   if (!document?._type) return {validation: [], isValidating: false, revision}
 
   const state = getServerValidationState(revision, stamp)
-  if (stamp && (state === 'valid' || state === 'invalid' || state === 'pending')) {
+  if (
+    !hasUnsavedChanges &&
+    stamp &&
+    (state === 'valid' || state === 'invalid' || state === 'pending')
+  ) {
     return {
       validation: [...stamp.findings.map(toMarker), ...stamp.pendingChecks.map(toPendingMarker)],
       isValidating: stamp.pendingChecks.length > 0,

@@ -1,5 +1,7 @@
 import {type ConditionalProperty, type CurrentUser, type Path} from '@sanity/types'
 
+import {withUnavailableCurrentUserGuard} from './clientUnavailable'
+
 interface ConditionalPropertyCallbackContext {
   parent?: unknown
   document?: Record<string, unknown>
@@ -16,6 +18,14 @@ export function resolveConditionalProperty(
 
   if (typeof property === 'boolean' || property === undefined) return Boolean(property)
 
+  const callbackContext = withUnavailableCurrentUserGuard({
+    document: document as never,
+    parent,
+    value,
+    currentUser,
+    path,
+  })
+
   // oxlint-disable-next-line no-unnecessary-boolean-literal-compare -- runtime callbacks may return non-booleans
-  return property({document: document as never, parent, value, currentUser, path}) === true
+  return property(callbackContext) === true
 }
