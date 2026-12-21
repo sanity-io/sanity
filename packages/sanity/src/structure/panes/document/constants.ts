@@ -13,12 +13,13 @@ export const INSPECT_ACTION_PREFIX = 'inspect:'
 
 export const DEFAULT_MENU_ITEM_GROUPS: PaneMenuItemGroup[] = [{id: 'inspectors'}, {id: 'links'}]
 
-// inspectors
-export const HISTORY_INSPECTOR_NAME = 'sanity/structure/history'
-export const VALIDATION_INSPECTOR_NAME = 'sanity/structure/validation'
-export const INCOMING_REFERENCES_INSPECTOR_NAME = 'sanity/structure/incoming-references'
-export const DOCUMENT_GROUP_INSPECTOR_NAME = 'sanity/structure/document-group'
-export const INSPECT_INSPECTOR_NAME = 'sanity/structure/inspect'
+export {
+  DOCUMENT_GROUP_INSPECTOR_NAME,
+  HISTORY_INSPECTOR_NAME,
+  INCOMING_REFERENCES_INSPECTOR_NAME,
+  INSPECT_INSPECTOR_NAME,
+  VALIDATION_INSPECTOR_NAME,
+} from '../../../document-editor/constants'
 
 export {CREATE_VARIANT_PARAM} from '../../../document-editor/constants'
 

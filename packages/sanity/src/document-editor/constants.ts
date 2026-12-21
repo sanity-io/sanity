@@ -18,3 +18,10 @@ export const CREATE_VARIANT_PARAM = 'createVariant'
 
 /** The name of the portal element that the document panel provides to dialogs of its actions. */
 export const DOCUMENT_PANEL_PORTAL_ELEMENT = 'documentPanelPortalElement'
+
+// inspectors
+export const HISTORY_INSPECTOR_NAME = 'sanity/structure/history'
+export const VALIDATION_INSPECTOR_NAME = 'sanity/structure/validation'
+export const INCOMING_REFERENCES_INSPECTOR_NAME = 'sanity/structure/incoming-references'
+export const DOCUMENT_GROUP_INSPECTOR_NAME = 'sanity/structure/document-group'
+export const INSPECT_INSPECTOR_NAME = 'sanity/structure/inspect'

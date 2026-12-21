@@ -1,9 +1,31 @@
 import {type I18nTextRecord} from '@sanity/types'
 import {type ComponentType, type ReactNode} from 'react'
 
+import {type DocumentFieldActionNode} from '../core/config/document/fieldActions/types'
 import {type DocumentEditorContextValue} from './hooks/useDocumentEditor'
 
-type PaneMenuItem = Parameters<DocumentEditorContextValue['onMenuAction']>[0]
+/**
+ * A menu item of the document pane, Structure's `PaneMenuItem`.
+ *
+ * @internal
+ */
+export type PaneMenuItem = Parameters<DocumentEditorContextValue['onMenuAction']>[0]
+
+/**
+ * A menu item group of the document pane, Structure's `PaneMenuItemGroup`.
+ *
+ * @internal
+ */
+export type PaneMenuItemGroup = DocumentEditorContextValue['menuItemGroups'][number]
+
+/**
+ * A field action shown in a pane menu, Structure's `DocumentFieldMenuActionNode`.
+ *
+ * @internal
+ */
+export type DocumentFieldMenuActionNode = DocumentFieldActionNode & {
+  intent?: PaneMenuItem['intent']
+}
 
 export interface _PaneMenuItem {
   type: 'item'

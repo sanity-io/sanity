@@ -8,11 +8,23 @@ import {defineLocalesResources} from '../../core/i18n/helpers'
  */
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
 const structureLocaleStrings = defineLocalesResources('structure', {
-  /** Label for the "Copy document ID" menu item */
+  /**
+   * Label for the "Copy document ID" menu item
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'action.copy-document-id.label': 'Copy document ID',
-  /** Tooltip for the copy actions dropdown button in the document panel header */
+  /**
+   * Tooltip for the copy actions dropdown button in the document panel header
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'action.copy-document-url.label': 'Copy',
-  /** Label for the "Copy document URL" menu item */
+  /**
+   * Label for the "Copy document URL" menu item
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'action.copy-link-to-document.label': 'Copy document URL',
   /**
    * Tooltip when action button is disabled because the operation is not ready
@@ -551,27 +563,67 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /** Browser/tab title when editing a document where the title cannot be resolved from preview configuration */
   'browser-document-title.untitled-document': 'Untitled',
 
-  /** The action menu button aria-label */
+  /**
+   * The action menu button aria-label
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'buttons.action-menu-button.aria-label': 'Open document actions',
-  /** The action menu button tooltip */
+  /**
+   * The action menu button tooltip
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'buttons.action-menu-button.tooltip': 'Document actions',
 
-  /** The aria-label for the collapse pane button on the document panel header */
+  /**
+   * The aria-label for the collapse pane button on the document panel header
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'buttons.focus-pane-button.aria-label.collapse': 'Exit focus mode (show navigation)',
-  /** The aria-label for the focus pane button on the document panel header */
+  /**
+   * The aria-label for the focus pane button on the document panel header
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'buttons.focus-pane-button.aria-label.focus': 'Enter focus mode (hide navigation)',
 
-  /** The tooltip for the collapse pane button on the document panel header */
+  /**
+   * The tooltip for the collapse pane button on the document panel header
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'buttons.focus-pane-button.tooltip.collapse': 'Exit focus mode',
-  /** The tooltip for the focus pane button on the document panel header */
+  /**
+   * The tooltip for the focus pane button on the document panel header
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'buttons.focus-pane-button.tooltip.focus': 'Enter focus mode',
-  /** The aria-label for the split pane button on the document panel header */
+  /**
+   * The aria-label for the split pane button on the document panel header
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'buttons.split-pane-button.aria-label': 'Split pane right',
-  /** The tool tip for the split pane button on the document panel header */
+  /**
+   * The tool tip for the split pane button on the document panel header
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'buttons.split-pane-button.tooltip': 'Split pane right',
-  /** The title for the close button on the split pane on the document panel header */
+  /**
+   * The title for the close button on the split pane on the document panel header
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'buttons.split-pane-close-button.title': 'Close split pane',
-  /** The title for the close group button on the split pane on the document panel header */
+  /**
+   * The title for the close group button on the split pane on the document panel header
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'buttons.split-pane-close-group-button.title': 'Close pane group',
   /** The text for the canvas linked banner action button */
   'canvas.banner.edit-in-canvas-action': 'Edit in Canvas',
@@ -1047,11 +1099,23 @@ const structureLocaleStrings = defineLocalesResources('structure', {
 
   /** Placeholder of the filter input in the variants and releases menus of the document header */
   'document-panel-navigation.filter-placeholder': 'Find',
-  /** Placeholder of the search field in the releases menu of the document header */
+  /**
+   * Placeholder of the search field in the releases menu of the document header
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-panel-navigation.releases.filter-placeholder': 'Search releases…',
-  /** Label of the releases menu trigger in the document header when no release is selected */
+  /**
+   * Label of the releases menu trigger in the document header when no release is selected
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-panel-navigation.releases.button.text': 'Releases',
-  /** A scheduled release in the releases menu of the document header: its title and publish date */
+  /**
+   * A scheduled release in the releases menu of the document header: its title and publish date
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-panel-navigation.releases.item.title-with-date': '{{title}} · {{date}}',
   /**
    * Section header listing the releases the document has a version in
@@ -1072,7 +1136,11 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-panel-navigation.releases.section.no-releases-tooltip':
     "This document isn't in any release yet. Pick one below to add it.",
-  /** Section header listing the releases the document has a version in, with how many */
+  /**
+   * Section header listing the releases the document has a version in, with how many
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-panel-navigation.releases.section.with-document':
     'Releases with this document ({{count}})',
   /**
@@ -1081,19 +1149,47 @@ const structureLocaleStrings = defineLocalesResources('structure', {
    */
   // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-panel-navigation.releases.section.other': 'Other releases',
-  /** Section header listing the releases the document can be added to, when it is in none yet */
+  /**
+   * Section header listing the releases the document can be added to, when it is in none yet
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-panel-navigation.releases.section.add-to': 'Add this document to',
-  /** Section header listing the releases the document can be added to, below the ones it is already in */
+  /**
+   * Section header listing the releases the document can be added to, below the ones it is already in
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-panel-navigation.releases.section.add-to-more': 'Add to more releases',
-  /** Placeholder of the search field in the scheduled drafts menu of the document header */
+  /**
+   * Placeholder of the search field in the scheduled drafts menu of the document header
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-panel-navigation.scheduled-drafts.filter-placeholder': 'Search scheduled drafts…',
-  /** Label of the scheduled drafts menu trigger in the document header when none is open */
+  /**
+   * Label of the scheduled drafts menu trigger in the document header when none is open
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-panel-navigation.scheduled-drafts.button.text': 'Scheduled drafts',
-  /** Section header listing the dates the scheduled drafts of the document go out */
+  /**
+   * Section header listing the dates the scheduled drafts of the document go out
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-panel-navigation.scheduled-drafts.section.scheduled-for': 'Scheduled for',
-  /** Placeholder of the search field in the variants menu of the document header */
+  /**
+   * Placeholder of the search field in the variants menu of the document header
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-panel-navigation.variants.filter-placeholder': 'Search variant definitions…',
-  /** Label of the variants menu trigger in the document header when no variant is selected */
+  /**
+   * Label of the variants menu trigger in the document header when no variant is selected
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-panel-navigation.variants.button.text': 'Variants',
   /**
    * Section header listing the variants the document has versions in
@@ -1114,13 +1210,29 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-panel-navigation.variants.section.no-variants-tooltip':
     "This document doesn't have any variants yet. Pick one below to create a variant",
-  /** Section header listing the variants the document has versions in, with how many */
+  /**
+   * Section header listing the variants the document has versions in, with how many
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-panel-navigation.variants.section.of-document': 'Variants of this document ({{count}})',
-  /** Section header listing the variants the document has no version in */
+  /**
+   * Section header listing the variants the document has no version in
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-panel-navigation.variants.section.other': 'Other variants',
-  /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
+  /**
+   * Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-panel-navigation.variants.versions-tooltip_one': '{{count}} version: {{bundles}}',
-  /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
+  /**
+   * Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-panel-navigation.variants.versions-tooltip_other': '{{count}} versions: {{bundles}}',
 
   /**
@@ -1194,9 +1306,17 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-view.form-view.sync-stalled.title': "Your changes still aren't saving",
 
-  /** The description for the document favorite action */
+  /**
+   * The description for the document favorite action
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document.favorites.add-to-favorites': 'Add to favorites',
-  /** The description for the document unfavorite action */
+  /**
+   * The description for the document unfavorite action
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document.favorites.remove-from-favorites': 'Remove from favorites',
 
   /**
@@ -1287,7 +1407,11 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /** The title of the no document type screen */
   'no-document-types-screen.title': 'No document types',
 
-  /** Text shown on back button visible on smaller breakpoints */
+  /**
+   * Text shown on back button visible on smaller breakpoints
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'pane-header.back-button.text': 'Back',
   /** tooltip text (via `title` attribute) for the menu button */
   'pane-header.context-menu-button.tooltip': 'Show menu',
@@ -1309,9 +1433,17 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   'pane-item.published-status.has-published.tooltip': 'Published <RelativeTime/>',
   /** The text shown in the tooltip of pane item previews of documents if there are no unpublished edits */
   'pane-item.published-status.no-published.tooltip': 'No unpublished edits',
-  /** The text used in the document header title if there is an error */
+  /**
+   * The text used in the document header title if there is an error
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'panes.document-header-title.error.text': 'Error: {{error}}',
-  /** The text used in the document header title if creating a new item */
+  /**
+   * The text used in the document header title if creating a new item
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'panes.document-header-title.new.text': 'New {{schemaType}}',
   /** The text used in the document header title if no other title can be determined */
   'panes.document-header-title.untitled.text': 'Untitled',
@@ -1368,9 +1500,17 @@ const structureLocaleStrings = defineLocalesResources('structure', {
     'An error occurred while attempting to unpublish this document. This usually means that there are other documents that refers to it.',
   /** The text when a generic operation succeeded (fallback, generally not shown)  */
   'panes.document-operation-results.operation-success': 'Successfully performed {{op}} on document',
-  /** The text when copy document ID operation succeeded */
+  /**
+   * The text when copy document ID operation succeeded
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'panes.document-operation-results.operation-success_copy-id': 'Document ID copied to clipboard',
-  /** The text when copy URL operation succeeded  */
+  /**
+   * The text when copy URL operation succeeded
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'panes.document-operation-results.operation-success_copy-url': 'Document URL copied to clipboard',
   /**  */
   'panes.document-operation-results.operation-success_createVersion':

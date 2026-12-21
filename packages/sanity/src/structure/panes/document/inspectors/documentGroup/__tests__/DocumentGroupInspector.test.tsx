@@ -19,8 +19,8 @@ import {
   type DocumentGroupInventoryHandle,
   type DocumentGroupInventoryProps,
 } from '../../../../../../core/documentGroupInventory/components/DocumentGroupInventory'
+import {useDocumentPerspectiveList} from '../../../../../../document-editor/header/hooks/useDocumentPerspectiveList'
 import {type PaneLayoutContextValue} from '../../../../../components/pane/types'
-import {useDocumentPerspectiveList} from '../../../../../hooks/useDocumentPerspectiveList'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
 import {type DocumentPaneContextValue} from '../../../DocumentPaneContext'
 import {useDocumentPane} from '../../../useDocumentPane'
@@ -43,11 +43,11 @@ vi.mock('../../../useDocumentPane', () => ({
   useDocumentPane: vi.fn(),
 }))
 
-vi.mock('../../../../../hooks/useDocumentPerspectiveList', () => ({
+vi.mock('../../../../../../document-editor/header/hooks/useDocumentPerspectiveList', () => ({
   useDocumentPerspectiveList: vi.fn(() => ({})),
 }))
 
-vi.mock('../../../../../hooks/usePerspectiveNavigator', () => ({
+vi.mock('../../../../../../document-editor/header/hooks/usePerspectiveNavigator', () => ({
   usePerspectiveNavigator: vi.fn(() => ({navigate: vi.fn(), setVariant: vi.fn()})),
 }))
 

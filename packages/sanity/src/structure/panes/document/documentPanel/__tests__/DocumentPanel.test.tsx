@@ -40,7 +40,7 @@ vi.mock('../../../../hasObsoleteDraft', () => ({
   hasObsoleteDraft: vi.fn(() => ({result: false})),
 }))
 
-vi.mock('../header/DocumentPanelSubHeader', () => ({
+vi.mock('../../../../../document-editor/header/DocumentPanelSubHeader', () => ({
   DocumentPanelSubHeader: () => null,
 }))
 

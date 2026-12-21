@@ -15,10 +15,10 @@ import {
   isPausedCardinalityOneRelease,
 } from '../../../../../core/util/releaseUtils'
 import {isDraftVersion} from '../../../../../core/util/versionsUtils'
+import {getNavigationBadges} from '../../../../../document-editor/header/DocumentPanelNavigation/badges/getNavigationBadges'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {useDocumentPane} from '../../useDocumentPane'
-import {getNavigationBadges} from '../header/DocumentPanelNavigation/badges/getNavigationBadges'
 import {getDisplayedVariantTarget, useFormBannersAllowed} from './bannerConditions'
 import {type DocumentBannerDescription} from './types'
 

@@ -48,7 +48,7 @@ vi.mock('../../../../../document-editor/actions/keyboardShortcuts/DocumentAction
   ),
 }))
 
-vi.mock('../../documentPanel/header/DocumentPanelHeader', () => ({
+vi.mock('../../../../../document-editor/header/DocumentPanelHeader', () => ({
   DocumentPanelHeader: ({menuItems}: {menuItems: PaneMenuItem[]}) => (
     <ul data-testid="menu-items">
       {menuItems.map((item) => (

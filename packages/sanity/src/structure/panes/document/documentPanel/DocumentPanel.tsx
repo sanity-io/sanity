@@ -8,6 +8,7 @@ import {ScrollContainer} from '../../../../core/components/scroll/scrollContaine
 import {LegacyLayerProvider} from '../../../../core/components/transitional/LegacyLayerProvider'
 import {VirtualizerScrollInstanceProvider} from '../../../../core/form/inputs/arrays/ArrayOfObjectsInput/List/VirtualizerScrollInstanceProvider'
 import {FormView} from '../../../../document-editor/body/form/FormView'
+import {DocumentPanelSubHeader} from '../../../../document-editor/header/DocumentPanelSubHeader'
 import {PaneContent} from '../../../components/pane/PaneContent'
 import {usePane} from '../../../components/pane/usePane'
 import {usePaneLayout} from '../../../components/pane/usePaneLayout'
@@ -21,7 +22,6 @@ import {DocumentBannerProvider} from './banners/DocumentBannerProvider'
 import {useReferenceChangedBanner} from './banners/ReferenceChangedBanner'
 import {documentBox, scroller, scrollerEnabled} from './DocumentPanel.css'
 import {getActiveView} from './getActiveView'
-import {DocumentPanelSubHeader} from './header/DocumentPanelSubHeader'
 
 interface DocumentPanelProps {
   headerHeight: number | null
