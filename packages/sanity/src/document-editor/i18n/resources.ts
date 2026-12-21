@@ -118,6 +118,205 @@ const documentEditorLocaleStrings = defineLocalesResources('document-editor', {
   /** Label for the "Unpublish" document action */
   'action.unpublish.label': 'Unpublish',
 
+  /** Description for the archived release banner, rendered when viewing the history of a version document from the publihed view */
+  'banners.archived-release.description':
+    'This document version belongs to the archived <VersionBadge>{{title}}</VersionBadge> release',
+  /** Description for the archived scheduled draft banner, rendered when viewing the history of a cardinality one release document */
+  'banners.archived-scheduled-draft.description': 'This scheduled draft is archived',
+  /** The explanation displayed when a user attempts to create a new draft document, but the draft model is not switched on */
+  'banners.choose-new-document-destination.cannot-create-draft-document':
+    'Cannot create a draft document.',
+  /** The explanation displayed when a user attempts to create a new published document, but the schema type doesn't support live-editing */
+  'banners.choose-new-document-destination.cannot-create-published-document':
+    'Cannot create a published document.',
+  /** The prompt displayed when a user must select a different perspective in order to create a document */
+  'banners.choose-new-document-destination.choose-destination':
+    'Choose a destination for this document:',
+  /** The explanation displayed when a user attempts to create a new document in a release, but the selected release is inactive */
+  'banners.choose-new-document-destination.release-inactive':
+    'The <VersionBadge>{{title}}</VersionBadge> release is not active.',
+  /** The text for the restore button on the deleted document banner */
+  'banners.deleted-document-banner.restore-button.text': 'Restore most recent revision',
+  /** The text content for the deleted document banner */
+  'banners.deleted-document-banner.text': 'This document has been deleted.',
+  /** The text content for the deprecated document type banner */
+  'banners.deprecated-document-type-banner.text': 'This document type has been deprecated.',
+  /** The text for publish action for discarding the version */
+  'banners.live-edit-draft-banner.discard.tooltip': 'Discard draft to continue editing.',
+  /** The text for publish action for the draft banner */
+  'banners.live-edit-draft-banner.publish.tooltip': 'Publish draft to continue editing.',
+  /** The text content for the live edit document when it's a draft */
+  'banners.live-edit-draft-banner.text':
+    'The type <strong>{{schemaType}}</strong> has <code>liveEdit</code> enabled, but a draft version of this document exists. Publish or discard the draft in order to continue live editing it.',
+  /** The label for the "compare draft" action */
+  'banners.obsolete-draft.actions.compare-draft.text': 'Compare draft',
+  /** Tooltip when compare draft is disabled because the published document does not exist */
+  'banners.obsolete-draft.actions.compare-draft.tooltip':
+    "The published document doesn't exist, so this draft can't be compared.",
+  /** The label for the "discard draft" action */
+  'banners.obsolete-draft.actions.discard-draft.text': 'Discard draft',
+  /** The label for the "publish draft" action */
+  'banners.obsolete-draft.actions.publish-draft.text': 'Publish draft',
+  /** The warning displayed when editing a document that has an obsolete draft because the draft model is not switched on */
+  'banners.obsolete-draft.draft-model-inactive.text':
+    'The workspace does not have drafts enabled, but a draft version of this document exists.',
+  /** The text content for the paused scheduled draft banner */
+  'banners.paused-scheduled-draft.text':
+    'Schedule paused while editing. Press Schedule to reactivate or pick a new date.',
+  /** The text for the permission check banner if the user only has one role, and it does not allow publishing this document */
+  'banners.permission-check-banner.missing-permission_create_one':
+    'Your role <Roles/> does not have permission to publish this document.',
+  /** The text for the permission check banner if the user only has multiple roles, but they do not allow publishing this document */
+  'banners.permission-check-banner.missing-permission_create_other':
+    'Your roles <Roles/> do not have permission to publish this document.',
+  /** The text for the permission check banner if the user only has one role, and it does not allow editing this document */
+  'banners.permission-check-banner.missing-permission_update_one':
+    'Your role <Roles/> does not have permission to edit this document.',
+  /** The text for the permission check banner if the user only has multiple roles, but they do not allow editing this document */
+  'banners.permission-check-banner.missing-permission_update_other':
+    'Your roles <Roles/> do not have permission to edit this document.',
+  /** The pending text for the request permission button that appears for viewer roles */
+  'banners.permission-check-banner.request-permission-button.sent': 'Editor request sent',
+  /** The text for the request permission button that appears for viewer roles */
+  'banners.permission-check-banner.request-permission-button.text': 'Ask to edit',
+  /** Description for the archived release banner, rendered when viewing the history of a version document from the published view */
+  'banners.published-release.description':
+    "You are viewing a read-only document that was published as part of <VersionBadge>{{title}}</VersionBadge>. It can't be edited",
+  /** Action that switches from the published perspective to drafts */
+  'banners.published.see-draft.action': 'View draft',
+  /** Banner shown for non-live-edit documents with a published sibling in the published perspective */
+  'banners.published.see-draft.text': 'This is a published document. Switch to drafts to edit it.',
+  /** The text that appears for the action button to add the current document to the global bundle, this happens when user is viewing an anonymous bundle */
+  'banners.release.action.add-to-bundle': 'Add to bundle',
+  /** The text that appears for the action button to add the current document to the global release */
+  'banners.release.action.add-to-release': 'Add to release',
+  /** The text that appears for the action button to add the current document to the global release */
+  'banners.release.action.open-to-edit': 'Open release to edit',
+  /** Toast description in case an error occurs when adding a document to a release  */
+  'banners.release.error.description':
+    'An error occurred when adding document to the release: {{message}}',
+  /** Toast title in case an error occurs when adding a document to a release  */
+  'banners.release.error.title': 'Error adding document to release',
+  /** The kind of an agent bundle, before its chip in the not-in-release banner */
+  'banners.release.lead.bundle': 'bundle',
+  /**
+   * The word before a release's chip in the release banners ("the release [Winter sale]"). The chip renders it on one line
+   * with the name, so the sentences leave it out.
+   */
+  'banners.release.lead.release': 'release',
+  /** The text for the banner that appears when there are multiple versions but no drafts or published, only one extra releases */
+  'banners.release.navigate-to-edit-description-multiple_one':
+    'This document is part of the <VersionBadge/> release and {{count}} more release.',
+  /** The text for the banner that appears when there are multiple versions but no drafts or published, more than one extra releases */
+  'banners.release.navigate-to-edit-description-multiple_other':
+    'This document is part of the <VersionBadge/> release and {{count}} more releases',
+  /** The text for the banner that appears when a document only has one version but is in a draft or published pinned release */
+  'banners.release.navigate-to-edit-description-single':
+    'This document is part of the <VersionBadge/> release',
+  /** The text for the banner that appears when a document is not in the current global release */
+  'banners.release.not-in-release': 'Not in the <VersionBadge>{{title}}</VersionBadge> release.',
+  /** The not-in-release banner with Variants on, for a scheduled release: it can't take new documents, so there is no "yet" */
+  'banners.release.not-in-release-scheduled':
+    "This document isn't in the <VersionBadge>{{title}}</VersionBadge>.",
+  /** The not-in-release banner with Variants on: the chip carries the kind ("release") before the name */
+  'banners.release.not-in-release-yet':
+    "This document isn't in the <VersionBadge>{{title}}</VersionBadge> yet.",
+  /** Description of toast that will appear in case of latency between the user adding a document to a release and the UI reflecting it */
+  'banners.release.waiting.description':
+    'Please hold tight while the document is added to the release. It should not take longer than a few seconds.',
+  /** Title of toast that will appear in case of latency between the user adding a document to a release and the UI reflecting it */
+  'banners.release.waiting.title': 'Adding document to release…',
+  /** The text for the revision not found banner */
+  'banners.revision-not-found.description':
+    "We couldn't find the document revision selected, please select another entry from the history list.",
+  /** The text content for the scheduled draft override banner */
+  'banners.scheduled-draft-override-banner.text':
+    'A scheduled draft for this document exists. If you publish changes now they will be overwritten when the schedule runs.',
+  /** The text content for the unpublished document banner when is part of a release */
+  'banners.unpublished-release-banner.text':
+    'This document will be unpublished as part of the <VersionBadge>{{title}}</VersionBadge> release.',
+  /** The text content for the unpublished document banner letting the user know that the current published version is being shown */
+  'banners.unpublished-release-banner.text-with-published':
+    'Showing the current <strong>published</strong> version:',
+  /** The text that appears for the action button to add the current document to the selected variant */
+  'banners.variant.action.add-to-variant': 'Create variant',
+  /** The action on the variant-not-found banner: clears the selected variant, back to the Default content */
+  'banners.variant.action.back-to-default': 'Back to Default',
+  /**
+   * The variant banner's action while the document inventory is open: a link at the end of the
+   * banner's sentence that opens the inventory's Create variant form, filled in for the variant
+   */
+  'banners.variant.action.create-in-document-inventory': 'Create it in the document inventory.',
+  /** The action on the banner of a scheduled (locked) release: opens the release in the Releases tool */
+  'banners.variant.action.open-release': 'Open release',
+  /** The action on the Published banner when the selected variant has a draft: switches to Drafts, keeping the variant */
+  'banners.variant.action.switch-to-drafts': 'Switch to Drafts',
+  /** The text for the banner that appears when the selected variant matches no variant definition (it was deleted, or the URL names one that never existed) */
+  'banners.variant.definition-not-found-unknown': 'The selected variant no longer exists.',
+  /** Toast description in case an error occurs when adding a document to a variant */
+  'banners.variant.error.description':
+    'An error occurred when adding document to the variant: {{message}}',
+  /** Toast title in case an error occurs when adding a document to a variant */
+  'banners.variant.error.title': 'Error adding document to variant',
+  /**
+   * Added after the variant banner's sentence while the Create variant form in the document
+   * inventory is open for the variant: the banner drops its own Create action and points to the
+   * form instead
+   */
+  'banners.variant.finish-in-document-inventory': 'Finish creating it in the document inventory.',
+  /** The word before a variant's chip in the variant banners ("the variant [Alpha]"), kept on one line with the chip */
+  'banners.variant.lead.variant': 'variant',
+  /**
+   * The text for the banner that appears in Drafts when the document has no draft for the selected variant.
+   * `VariantBadge` renders the word "variant" and the variant's chip.
+   */
+  'banners.variant.not-in-variant-drafts':
+    'This document has no draft for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one to start editing.',
+  /** The variant banner in a scheduled release, which is locked. `ReleaseBadge` renders the word "release" and the release's chip */
+  'banners.variant.not-in-variant-locked-release':
+    'The scheduled <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> is locked. Unschedule it to add a version for the <VariantBadge>{{variantTitle}}</VariantBadge>.',
+  /** The variant banner in Published, for a document without Drafts (live edit, or drafts off): the variant is created in place */
+  'banners.variant.not-in-variant-published':
+    'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one to start editing.',
+  /** The variant banner in Published when the variant has no draft either: the action creates the draft and switches to Drafts */
+  'banners.variant.not-in-variant-published-create-in-drafts':
+    'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one in <DraftsBadge>{{draftsTitle}}</DraftsBadge> to start editing.',
+  /** The variant banner in Published when the variant has a draft: the action switches to Drafts */
+  'banners.variant.not-in-variant-published-switch-to-drafts':
+    'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Its draft is in <DraftsBadge>{{draftsTitle}}</DraftsBadge>.',
+  /** The variant banner in an open release (at a time, not yet scheduled) when the document has no version for the variant in it */
+  'banners.variant.not-in-variant-release':
+    'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet. Create one to start editing.',
+  /** The variant banner in an ASAP release */
+  'banners.variant.not-in-variant-release-asap':
+    'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet. Create one to start editing.',
+  /** The variant banner in an undecided release */
+  'banners.variant.not-in-variant-release-undecided':
+    'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the undecided <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet. Create one to start editing.',
+  /**
+   * The variant banner's sentence in Drafts without its instruction, followed by the link into the
+   * document inventory while the inventory is open
+   */
+  'banners.variant.statement.no-draft':
+    'This document has no draft for the <VariantBadge>{{variantTitle}}</VariantBadge> yet.',
+  /** The variant banner's sentence in Published without its instruction, followed by the link into the document inventory */
+  'banners.variant.statement.no-published-version':
+    'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet.',
+  /** The variant banner's sentence in an open release without its instruction, followed by the link into the document inventory */
+  'banners.variant.statement.no-release-version':
+    'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.',
+  /** The variant banner's sentence in an ASAP release without its instruction, followed by the link into the document inventory */
+  'banners.variant.statement.no-release-version-asap':
+    'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.',
+  /** The variant banner's sentence in an undecided release without its instruction, followed by the link into the document inventory */
+  'banners.variant.statement.no-release-version-undecided':
+    'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the undecided <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.',
+  /** Description of toast that will appear while the document is added to the variant */
+  'banners.variant.waiting.description':
+    'Please hold tight while the document is added to the variant. It should not take longer than a few seconds.',
+  /** Title of toast that will appear while the document is added to the variant */
+  'banners.variant.waiting.title': 'Adding document to variant…',
+
   /** The action menu button aria-label */
   'buttons.action-menu-button.aria-label': 'Open document actions',
   /** The action menu button tooltip */
@@ -138,6 +337,29 @@ const documentEditorLocaleStrings = defineLocalesResources('document-editor', {
   'buttons.split-pane-close-button.title': 'Close split pane',
   /** The title for the close group button on the split pane on the document panel header */
   'buttons.split-pane-close-group-button.title': 'Close pane group',
+
+  /** The text for the canvas linked banner action button */
+  'canvas.banner.edit-in-canvas-action': 'Edit in Canvas',
+  /** The text for the canvas linked banner when the document in editable mode*/
+  'canvas.banner.editable.linked-text': 'This document can be edited in Canvas.',
+  /** The description for the canvas linked banner popover in editable mode*/
+  'canvas.banner.editable.popover-description':
+    'Canvas lets you write freely, then update content in Studio without manual field-by-field copying.',
+  /** The heading for the canvas linked banner popover in editable mode*/
+  'canvas.banner.editable.popover-heading': 'Free-form writing',
+  /** The text for the canvas linked banner when the document is a draft */
+  'canvas.banner.linked-text.draft': 'This draft document is linked to Canvas',
+  /** The text for the canvas linked banner when the document is a live document */
+  'canvas.banner.linked-text.published': 'This live document is linked to Canvas',
+  /** The text for the canvas linked banner when the document is a version document */
+  'canvas.banner.linked-text.version': 'This version document is linked to Canvas',
+  /** The text for the canvas linked banner popover button */
+  'canvas.banner.popover-button-text': 'Learn more',
+  /** The description for the canvas linked banner popover */
+  'canvas.banner.popover-description':
+    'Canvas lets you author in a free-form editor that automatically maps back to the Studio as structured content - as you type.',
+  /** The heading for the canvas linked banner popover */
+  'canvas.banner.popover-heading': 'Idea first authoring',
 
   /** The description for the changes banner */
   'changes.banner.description':
@@ -411,6 +633,22 @@ const documentEditorLocaleStrings = defineLocalesResources('document-editor', {
   'panes.document-operation-results.operation-success_copy-id': 'Document ID copied to clipboard',
   /** The text when copy URL operation succeeded  */
   'panes.document-operation-results.operation-success_copy-url': 'Document URL copied to clipboard',
+
+  /** The text for the confirm button in the request permission dialog used in the permissions banner */
+  'request-permission-dialog.confirm-button.text': 'Send request',
+  /** The description text for the request permission dialog used in the permissions banner */
+  'request-permission-dialog.description.text':
+    "Your request will be sent to the project administrator(s). If you'd like, you can also include a note",
+  /** The header/title for the request permission dialog used in the permissions banner */
+  'request-permission-dialog.header.text': 'Ask for edit access',
+  /** The placeholder for the note input in the request permission dialog used in the permissions banner */
+  'request-permission-dialog.note-input.placeholder.text': 'Add note...',
+  /** The error/warning text in the request permission dialog when the user's request has been declined */
+  'request-permission-dialog.warning.denied.text':
+    'Your request to access this project has been declined.',
+  /** The error/warning text in the request permission dialog when the user's request has been denied due to too many outstanding requests */
+  'request-permission-dialog.warning.limit-reached.text':
+    "You've reached the limit for role requests across all projects. Please wait before submitting more requests or contact an administrator for assistance.",
 
   /** Label for button when status is saved */
   'status-bar.document-status-pulse.status.saved.text': 'Saved',

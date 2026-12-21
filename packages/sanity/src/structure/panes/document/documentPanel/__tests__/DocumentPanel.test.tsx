@@ -7,6 +7,7 @@ import {DocumentPaneInfoContext, PerspectiveContext} from 'sanity/_singletons'
 import {test as baseTest, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
+import {documentEditorUsEnglishLocaleBundle} from '../../../../../document-editor/i18n'
 import {perspectiveContextValueMock} from '../../../../__mocks__/usePerspective.mock'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureUsEnglishLocaleBundle} from '../../../../i18n'
@@ -36,7 +37,12 @@ vi.mock('../../useDocumentPane', () => ({
   useDocumentPane: vi.fn(),
 }))
 
-vi.mock('../../../../hasObsoleteDraft', () => ({
+vi.mock('../../../../../document-editor/hooks/useDocumentEditor', async () => {
+  const {useDocumentPane: mockedUseDocumentPane} = await import('../../useDocumentPane')
+  return {useDocumentEditor: mockedUseDocumentPane}
+})
+
+vi.mock('../../../../../document-editor/banners/hasObsoleteDraft', () => ({
   hasObsoleteDraft: vi.fn(() => ({result: false})),
 }))
 
@@ -191,7 +197,9 @@ function renderDocumentPanel(setActionsBoxElement = vi.fn(), paneInfo: object = 
 
 async function renderPanel(ui: ReactElement = renderDocumentPanel()) {
   mockUseDocumentPane.mockReturnValue(documentPaneValue())
-  const wrapper = await createTestProvider({resources: [structureUsEnglishLocaleBundle]})
+  const wrapper = await createTestProvider({
+    resources: [structureUsEnglishLocaleBundle, documentEditorUsEnglishLocaleBundle],
+  })
   return render(ui, {wrapper})
 }
 
@@ -356,7 +364,9 @@ describe('DocumentPanel banners', () => {
   }
 
   async function renderBanners() {
-    const wrapper = await createTestProvider({resources: [structureUsEnglishLocaleBundle]})
+    const wrapper = await createTestProvider({
+      resources: [structureUsEnglishLocaleBundle, documentEditorUsEnglishLocaleBundle],
+    })
     return render(
       <PerspectiveContext.Provider value={publishedPerspectiveContextValue}>
         {renderDocumentPanel()}
@@ -426,7 +436,9 @@ describe('DocumentPanel scheduled draft banners', () => {
   }
 
   async function renderBannersIn(perspective: PerspectiveContextValue) {
-    const wrapper = await createTestProvider({resources: [structureUsEnglishLocaleBundle]})
+    const wrapper = await createTestProvider({
+      resources: [structureUsEnglishLocaleBundle, documentEditorUsEnglishLocaleBundle],
+    })
     return render(
       <PerspectiveContext.Provider value={perspective}>
         {renderDocumentPanel()}
@@ -613,7 +625,7 @@ describe('DocumentPanel Add to release', () => {
       } as unknown as ReturnType<typeof usePaneRouter>)
 
       const wrapper = await createTestProvider({
-        resources: [structureUsEnglishLocaleBundle],
+        resources: [structureUsEnglishLocaleBundle, documentEditorUsEnglishLocaleBundle],
         // The open beta banner layout (one filled action) only shows with Variants on
         config: {beta: {variants: {enabled: true}}},
       })
@@ -650,7 +662,7 @@ describe('DocumentPanel Add to release', () => {
   it('tells the inventory that nothing can be added to a scheduled release', async () => {
     mockUseDocumentPane.mockReturnValue(paneValue({lane: 'base', content: 'draft', extra: 'none'}))
     const wrapper = await createTestProvider({
-      resources: [structureUsEnglishLocaleBundle],
+      resources: [structureUsEnglishLocaleBundle, documentEditorUsEnglishLocaleBundle],
       config: {beta: {variants: {enabled: true}}},
     })
     render(
@@ -718,7 +730,7 @@ describe('DocumentPanel variant published without a draft', () => {
     mockUseDocumentPane.mockReturnValue(paneValue)
 
     const wrapper = await createTestProvider({
-      resources: [structureUsEnglishLocaleBundle],
+      resources: [structureUsEnglishLocaleBundle, documentEditorUsEnglishLocaleBundle],
       config: {beta: {variants: {enabled: true}}},
     })
     render(

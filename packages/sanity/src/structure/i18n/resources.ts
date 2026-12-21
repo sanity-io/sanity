@@ -323,73 +323,181 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /** Fallback tooltip for the Unpublish document action when publish is invoked for a document with live edit enabled.*/
   'action.unpublish.live-edit.disabled':
     'This document has live edit enabled and cannot be unpublished',
-  /** Description for the archived release banner, rendered when viewing the history of a version document from the publihed view */
+  /**
+   * Description for the archived release banner, rendered when viewing the history of a version document from the publihed view
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.archived-release.description':
     'This document version belongs to the archived <VersionBadge>{{title}}</VersionBadge> release',
-  /** Description for the archived scheduled draft banner, rendered when viewing the history of a cardinality one release document */
+  /**
+   * Description for the archived scheduled draft banner, rendered when viewing the history of a cardinality one release document
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.archived-scheduled-draft.description': 'This scheduled draft is archived',
-  /** The explanation displayed when a user attempts to create a new draft document, but the draft model is not switched on */
+  /**
+   * The explanation displayed when a user attempts to create a new draft document, but the draft model is not switched on
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.choose-new-document-destination.cannot-create-draft-document':
     'Cannot create a draft document.',
-  /** The explanation displayed when a user attempts to create a new published document, but the schema type doesn't support live-editing */
+  /**
+   * The explanation displayed when a user attempts to create a new published document, but the schema type doesn't support live-editing
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.choose-new-document-destination.cannot-create-published-document':
     'Cannot create a published document.',
-  /** The prompt displayed when a user must select a different perspective in order to create a document */
+  /**
+   * The prompt displayed when a user must select a different perspective in order to create a document
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.choose-new-document-destination.choose-destination':
     'Choose a destination for this document:',
-  /** The explanation displayed when a user attempts to create a new document in a release, but the selected release is inactive */
+  /**
+   * The explanation displayed when a user attempts to create a new document in a release, but the selected release is inactive
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.choose-new-document-destination.release-inactive':
     'The <VersionBadge>{{title}}</VersionBadge> release is not active.',
-  /** The text for the restore button on the deleted document banner */
+  /**
+   * The text for the restore button on the deleted document banner
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.deleted-document-banner.restore-button.text': 'Restore most recent revision',
-  /** The text content for the deleted document banner */
+  /**
+   * The text content for the deleted document banner
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.deleted-document-banner.text': 'This document has been deleted.',
-  /** The text content for the deprecated document type banner */
+  /**
+   * The text content for the deprecated document type banner
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.deprecated-document-type-banner.text': 'This document type has been deprecated.',
-  /** The text for publish action for discarding the version */
+  /**
+   * The text for publish action for discarding the version
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.live-edit-draft-banner.discard.tooltip': 'Discard draft to continue editing.',
-  /** The text for publish action for the draft banner */
+  /**
+   * The text for publish action for the draft banner
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.live-edit-draft-banner.publish.tooltip': 'Publish draft to continue editing.',
 
-  /** The text content for the live edit document when it's a draft */
+  /**
+   * The text content for the live edit document when it's a draft
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.live-edit-draft-banner.text':
     'The type <strong>{{schemaType}}</strong> has <code>liveEdit</code> enabled, but a draft version of this document exists. Publish or discard the draft in order to continue live editing it.',
-  /** The label for the "compare draft" action */
+  /**
+   * The label for the "compare draft" action
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.obsolete-draft.actions.compare-draft.text': 'Compare draft',
-  /** Tooltip when compare draft is disabled because the published document does not exist */
+  /**
+   * Tooltip when compare draft is disabled because the published document does not exist
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.obsolete-draft.actions.compare-draft.tooltip':
     "The published document doesn't exist, so this draft can't be compared.",
-  /** The label for the "discard draft" action */
+  /**
+   * The label for the "discard draft" action
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.obsolete-draft.actions.discard-draft.text': 'Discard draft',
-  /** The label for the "publish draft" action */
+  /**
+   * The label for the "publish draft" action
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.obsolete-draft.actions.publish-draft.text': 'Publish draft',
-  /** The warning displayed when editing a document that has an obsolete draft because the draft model is not switched on */
+  /**
+   * The warning displayed when editing a document that has an obsolete draft because the draft model is not switched on
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.obsolete-draft.draft-model-inactive.text':
     'The workspace does not have drafts enabled, but a draft version of this document exists.',
-  /** The text content for the paused scheduled draft banner */
+  /**
+   * The text content for the paused scheduled draft banner
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.paused-scheduled-draft.text':
     'Schedule paused while editing. Press Schedule to reactivate or pick a new date.',
-  /** The text for the permission check banner if the user only has one role, and it does not allow publishing this document */
+  /**
+   * The text for the permission check banner if the user only has one role, and it does not allow publishing this document
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.permission-check-banner.missing-permission_create_one':
     'Your role <Roles/> does not have permission to publish this document.',
-  /** The text for the permission check banner if the user only has multiple roles, but they do not allow publishing this document */
+  /**
+   * The text for the permission check banner if the user only has multiple roles, but they do not allow publishing this document
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.permission-check-banner.missing-permission_create_other':
     'Your roles <Roles/> do not have permission to publish this document.',
-  /** The text for the permission check banner if the user only has one role, and it does not allow editing this document */
+  /**
+   * The text for the permission check banner if the user only has one role, and it does not allow editing this document
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.permission-check-banner.missing-permission_update_one':
     'Your role <Roles/> does not have permission to edit this document.',
-  /** The text for the permission check banner if the user only has multiple roles, but they do not allow editing this document */
+  /**
+   * The text for the permission check banner if the user only has multiple roles, but they do not allow editing this document
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.permission-check-banner.missing-permission_update_other':
     'Your roles <Roles/> do not have permission to edit this document.',
-  /** The pending text for the request permission button that appears for viewer roles */
+  /**
+   * The pending text for the request permission button that appears for viewer roles
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.permission-check-banner.request-permission-button.sent': 'Editor request sent',
-  /** The text for the request permission button that appears for viewer roles */
+  /**
+   * The text for the request permission button that appears for viewer roles
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.permission-check-banner.request-permission-button.text': 'Ask to edit',
-  /** Action that switches from the published perspective to drafts */
+  /**
+   * Action that switches from the published perspective to drafts
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.published.see-draft.action': 'View draft',
-  /** Banner shown for non-live-edit documents with a published sibling in the published perspective */
+  /**
+   * Banner shown for non-live-edit documents with a published sibling in the published perspective
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.published.see-draft.text': 'This is a published document. Switch to drafts to edit it.',
-  /** Description for the archived release banner, rendered when viewing the history of a version document from the published view */
+  /**
+   * Description for the archived release banner, rendered when viewing the history of a version document from the published view
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.published-release.description':
     "You are viewing a read-only document that was published as part of <VersionBadge>{{title}}</VersionBadge>. It can't be edited",
   /** The text for the reload button */
@@ -402,16 +510,36 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /** The text for the reference change banner if the reason is that the reference has been deleted */
   'banners.reference-changed-banner.reason-removed.text':
     'This reference has been removed since you opened it.',
-  /** The text that appears for the action button to add the current document to the global bundle, this happens when user is viewing an anonymous bundle */
+  /**
+   * The text that appears for the action button to add the current document to the global bundle, this happens when user is viewing an anonymous bundle
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.release.action.add-to-bundle': 'Add to bundle',
-  /** The text that appears for the action button to add the current document to the global release */
+  /**
+   * The text that appears for the action button to add the current document to the global release
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.release.action.add-to-release': 'Add to release',
-  /** The text that appears for the action button to add the current document to the global release */
+  /**
+   * The text that appears for the action button to add the current document to the global release
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.release.action.open-to-edit': 'Open release to edit',
-  /** Toast description in case an error occurs when adding a document to a release  */
+  /**
+   * Toast description in case an error occurs when adding a document to a release
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.release.error.description':
     'An error occurred when adding document to the release: {{message}}',
-  /** Toast title in case an error occurs when adding a document to a release  */
+  /**
+   * Toast title in case an error occurs when adding a document to a release
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.release.error.title': 'Error adding document to release',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description': 'The document only exists in the',
@@ -419,64 +547,136 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   'banners.release.navigate-to-edit-description-end_one': 'release',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description-end_other': 'releases',
-  /** The text for the banner that appears when there are multiple versions but no drafts or published, only one extra releases */
+  /**
+   * The text for the banner that appears when there are multiple versions but no drafts or published, only one extra releases
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.release.navigate-to-edit-description-multiple_one':
     'This document is part of the <VersionBadge/> release and {{count}} more release.',
-  /** The text for the banner that appears when there are multiple versions but no drafts or published, more than one extra releases */
+  /**
+   * The text for the banner that appears when there are multiple versions but no drafts or published, more than one extra releases
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.release.navigate-to-edit-description-multiple_other':
     'This document is part of the <VersionBadge/> release and {{count}} more releases',
-  /** The kind of an agent bundle, before its chip in the not-in-release banner */
+  /**
+   * The kind of an agent bundle, before its chip in the not-in-release banner
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.release.lead.bundle': 'bundle',
   /**
    * The word before a release's chip in the release banners ("the release [Winter sale]"). The chip renders it on one line
    * with the name, so the sentences leave it out.
+   * @deprecated no longer in use
    */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.release.lead.release': 'release',
   /** The text for the banner that appears when a document is not part of any release
    * @deprecated – no longer in use
    * */
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   'banners.release.navigate-to-edit-description-none': 'This document is not part of any release',
-  /** The text for the banner that appears when a document only has one version but is in a draft or published pinned release */
+  /**
+   * The text for the banner that appears when a document only has one version but is in a draft or published pinned release
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.release.navigate-to-edit-description-single':
     'This document is part of the <VersionBadge/> release',
-  /** The text for the banner that appears when a document is not in the current global release */
+  /**
+   * The text for the banner that appears when a document is not in the current global release
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.release.not-in-release': 'Not in the <VersionBadge>{{title}}</VersionBadge> release.',
-  /** The not-in-release banner with Variants on: the chip carries the kind ("release") before the name */
+  /**
+   * The not-in-release banner with Variants on: the chip carries the kind ("release") before the name
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.release.not-in-release-yet':
     "This document isn't in the <VersionBadge>{{title}}</VersionBadge> yet.",
-  /** The not-in-release banner with Variants on, for a scheduled release: it can't take new documents, so there is no "yet" */
+  /**
+   * The not-in-release banner with Variants on, for a scheduled release: it can't take new documents, so there is no "yet"
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.release.not-in-release-scheduled':
     "This document isn't in the <VersionBadge>{{title}}</VersionBadge>.",
-  /** Description of toast that will appear in case of latency between the user adding a document to a release and the UI reflecting it */
+  /**
+   * Description of toast that will appear in case of latency between the user adding a document to a release and the UI reflecting it
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.release.waiting.description':
     'Please hold tight while the document is added to the release. It should not take longer than a few seconds.',
-  /** Title of toast that will appear in case of latency between the user adding a document to a release and the UI reflecting it */
+  /**
+   * Title of toast that will appear in case of latency between the user adding a document to a release and the UI reflecting it
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.release.waiting.title': 'Adding document to release…',
-  /** The text for the revision not found banner */
+  /**
+   * The text for the revision not found banner
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.revision-not-found.description':
     "We couldn't find the document revision selected, please select another entry from the history list.",
-  /** The text content for the scheduled draft override banner */
+  /**
+   * The text content for the scheduled draft override banner
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.scheduled-draft-override-banner.text':
     'A scheduled draft for this document exists. If you publish changes now they will be overwritten when the schedule runs.',
-  /** The text content for the unpublished document banner when is part of a release */
+  /**
+   * The text content for the unpublished document banner when is part of a release
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.unpublished-release-banner.text':
     'This document will be unpublished as part of the <VersionBadge>{{title}}</VersionBadge> release.',
-  /** The text content for the unpublished document banner letting the user know that the current published version is being shown */
+  /**
+   * The text content for the unpublished document banner letting the user know that the current published version is being shown
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.unpublished-release-banner.text-with-published':
     'Showing the current <strong>published</strong> version:',
-  /** The text that appears for the action button to add the current document to the selected variant */
+  /**
+   * The text that appears for the action button to add the current document to the selected variant
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.variant.action.add-to-variant': 'Create variant',
-  /** The action on the variant-not-found banner: clears the selected variant, back to the Default content */
+  /**
+   * The action on the variant-not-found banner: clears the selected variant, back to the Default content
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.variant.action.back-to-default': 'Back to Default',
   /**
    * The variant banner's action while the document inventory is open: a link at the end of the
    * banner's sentence that opens the inventory's Create variant form, filled in for the variant
+   * @deprecated no longer in use
    */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.variant.action.create-in-document-inventory': 'Create it in the document inventory.',
-  /** The action on the banner of a scheduled (locked) release: opens the release in the Releases tool */
+  /**
+   * The action on the banner of a scheduled (locked) release: opens the release in the Releases tool
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.variant.action.open-release': 'Open release',
-  /** The action on the Published banner when the selected variant has a draft: switches to Drafts, keeping the variant */
+  /**
+   * The action on the Published banner when the selected variant has a draft: switches to Drafts, keeping the variant
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.variant.action.switch-to-drafts': 'Switch to Drafts',
   /**
    * The text for the banner that appears when the selected variant matches no variant definition
@@ -485,20 +685,38 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   // oxlint-disable-next-line no-deprecated -- the key stays defined for older studios and locale packages
   'banners.variant.definition-not-found':
     'The selected variant <VariantName>{{name}}</VariantName> could not be found.',
-  /** The text for the banner that appears when the selected variant matches no variant definition (it was deleted, or the URL names one that never existed) */
+  /**
+   * The text for the banner that appears when the selected variant matches no variant definition (it was deleted, or the URL names one that never existed)
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.variant.definition-not-found-unknown': 'The selected variant no longer exists.',
-  /** Toast description in case an error occurs when adding a document to a variant */
+  /**
+   * Toast description in case an error occurs when adding a document to a variant
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.variant.error.description':
     'An error occurred when adding document to the variant: {{message}}',
-  /** Toast title in case an error occurs when adding a document to a variant */
+  /**
+   * Toast title in case an error occurs when adding a document to a variant
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.variant.error.title': 'Error adding document to variant',
   /**
    * Added after the variant banner's sentence while the Create variant form in the document
    * inventory is open for the variant: the banner drops its own Create action and points to the
    * form instead
+   * @deprecated no longer in use
    */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.variant.finish-in-document-inventory': 'Finish creating it in the document inventory.',
-  /** The word before a variant's chip in the variant banners ("the variant [Alpha]"), kept on one line with the chip */
+  /**
+   * The word before a variant's chip in the variant banners ("the variant [Alpha]"), kept on one line with the chip
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.variant.lead.variant': 'variant',
   /**
    * The text for the banner that appears when a document is not in the selected variant
@@ -511,52 +729,108 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /**
    * The text for the banner that appears in Drafts when the document has no draft for the selected variant.
    * `VariantBadge` renders the word "variant" and the variant's chip.
+   * @deprecated no longer in use
    */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.variant.not-in-variant-drafts':
     'This document has no draft for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one to start editing.',
-  /** The variant banner in a scheduled release, which is locked. `ReleaseBadge` renders the word "release" and the release's chip */
+  /**
+   * The variant banner in a scheduled release, which is locked. `ReleaseBadge` renders the word "release" and the release's chip
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.variant.not-in-variant-locked-release':
     'The scheduled <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> is locked. Unschedule it to add a version for the <VariantBadge>{{variantTitle}}</VariantBadge>.',
-  /** The variant banner in Published, for a document without Drafts (live edit, or drafts off): the variant is created in place */
+  /**
+   * The variant banner in Published, for a document without Drafts (live edit, or drafts off): the variant is created in place
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.variant.not-in-variant-published':
     'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one to start editing.',
-  /** The variant banner in Published when the variant has no draft either: the action creates the draft and switches to Drafts */
+  /**
+   * The variant banner in Published when the variant has no draft either: the action creates the draft and switches to Drafts
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.variant.not-in-variant-published-create-in-drafts':
     'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one in <DraftsBadge>{{draftsTitle}}</DraftsBadge> to start editing.',
-  /** The variant banner in Published when the variant has a draft: the action switches to Drafts */
+  /**
+   * The variant banner in Published when the variant has a draft: the action switches to Drafts
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.variant.not-in-variant-published-switch-to-drafts':
     'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Its draft is in <DraftsBadge>{{draftsTitle}}</DraftsBadge>.',
-  /** The variant banner in an open release (at a time, not yet scheduled) when the document has no version for the variant in it */
+  /**
+   * The variant banner in an open release (at a time, not yet scheduled) when the document has no version for the variant in it
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.variant.not-in-variant-release':
     'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet. Create one to start editing.',
-  /** The variant banner in an ASAP release */
+  /**
+   * The variant banner in an ASAP release
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.variant.not-in-variant-release-asap':
     'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet. Create one to start editing.',
-  /** The variant banner in an undecided release */
+  /**
+   * The variant banner in an undecided release
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.variant.not-in-variant-release-undecided':
     'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the undecided <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet. Create one to start editing.',
   /**
    * The variant banner's sentence in Drafts without its instruction, followed by the link into the
    * document inventory while the inventory is open
+   * @deprecated no longer in use
    */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.variant.statement.no-draft':
     'This document has no draft for the <VariantBadge>{{variantTitle}}</VariantBadge> yet.',
-  /** The variant banner's sentence in Published without its instruction, followed by the link into the document inventory */
+  /**
+   * The variant banner's sentence in Published without its instruction, followed by the link into the document inventory
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.variant.statement.no-published-version':
     'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet.',
-  /** The variant banner's sentence in an open release without its instruction, followed by the link into the document inventory */
+  /**
+   * The variant banner's sentence in an open release without its instruction, followed by the link into the document inventory
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.variant.statement.no-release-version':
     'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.',
-  /** The variant banner's sentence in an ASAP release without its instruction, followed by the link into the document inventory */
+  /**
+   * The variant banner's sentence in an ASAP release without its instruction, followed by the link into the document inventory
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.variant.statement.no-release-version-asap':
     'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.',
-  /** The variant banner's sentence in an undecided release without its instruction, followed by the link into the document inventory */
+  /**
+   * The variant banner's sentence in an undecided release without its instruction, followed by the link into the document inventory
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.variant.statement.no-release-version-undecided':
     'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the undecided <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.',
-  /** Description of toast that will appear while the document is added to the variant */
+  /**
+   * Description of toast that will appear while the document is added to the variant
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.variant.waiting.description':
     'Please hold tight while the document is added to the variant. It should not take longer than a few seconds.',
-  /** Title of toast that will appear while the document is added to the variant */
+  /**
+   * Title of toast that will appear while the document is added to the variant
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'banners.variant.waiting.title': 'Adding document to variant…',
   /** Browser/tab title when creating a new document of a given type */
   'browser-document-title.new-document': 'New {{schemaType}}',
@@ -625,27 +899,67 @@ const structureLocaleStrings = defineLocalesResources('structure', {
    */
   // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'buttons.split-pane-close-group-button.title': 'Close pane group',
-  /** The text for the canvas linked banner action button */
+  /**
+   * The text for the canvas linked banner action button
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'canvas.banner.edit-in-canvas-action': 'Edit in Canvas',
-  /** The text for the canvas linked banner when the document in editable mode*/
+  /**
+   * The text for the canvas linked banner when the document in editable mode
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'canvas.banner.editable.linked-text': 'This document can be edited in Canvas.',
-  /** The description for the canvas linked banner popover in editable mode*/
+  /**
+   * The description for the canvas linked banner popover in editable mode
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'canvas.banner.editable.popover-description':
     'Canvas lets you write freely, then update content in Studio without manual field-by-field copying.',
-  /** The heading for the canvas linked banner popover in editable mode*/
+  /**
+   * The heading for the canvas linked banner popover in editable mode
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'canvas.banner.editable.popover-heading': 'Free-form writing',
-  /** The text for the canvas linked banner when the document is a draft */
+  /**
+   * The text for the canvas linked banner when the document is a draft
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'canvas.banner.linked-text.draft': 'This draft document is linked to Canvas',
-  /** The text for the canvas linked banner when the document is a live document */
+  /**
+   * The text for the canvas linked banner when the document is a live document
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'canvas.banner.linked-text.published': 'This live document is linked to Canvas',
-  /** The text for the canvas linked banner when the document is a version document */
+  /**
+   * The text for the canvas linked banner when the document is a version document
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'canvas.banner.linked-text.version': 'This version document is linked to Canvas',
-  /** The text for the canvas linked banner popover button */
+  /**
+   * The text for the canvas linked banner popover button
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'canvas.banner.popover-button-text': 'Learn more',
-  /** The description for the canvas linked banner popover */
+  /**
+   * The description for the canvas linked banner popover
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'canvas.banner.popover-description':
     'Canvas lets you author in a free-form editor that automatically maps back to the Studio as structured content - as you type.',
-  /** The heading for the canvas linked banner popover */
+  /**
+   * The heading for the canvas linked banner popover
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'canvas.banner.popover-heading': 'Idea first authoring',
   /**
    * The description for the changes banner
@@ -1053,7 +1367,11 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   'confirm-delete-dialog.referring-documents-descriptor.text_unpublish':
     'You may not be able to unpublish “<DocumentTitle/>” because the following documents refer to it:',
 
-  /** The text for the cancel button in the confirm dialog used in document action shortcuts if none is provided */
+  /**
+   * The text for the cancel button in the confirm dialog used in document action shortcuts if none is provided
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'confirm-dialog.cancel-button.fallback-text': 'Cancel',
   /**
    * The text for the confirm button in the confirm dialog used in document action shortcuts if none is provided
@@ -1724,21 +2042,45 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /** The text for the "Open preview" action for a document */
   'production-preview.menu-item.title': 'Open preview',
 
-  /** The text for the confirm button in the request permission dialog used in the permissions banner */
+  /**
+   * The text for the confirm button in the request permission dialog used in the permissions banner
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'request-permission-dialog.confirm-button.text': 'Send request',
-  /** The description text for the request permission dialog used in the permissions banner */
+  /**
+   * The description text for the request permission dialog used in the permissions banner
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'request-permission-dialog.description.text':
     "Your request will be sent to the project administrator(s). If you'd like, you can also include a note",
-  /** The header/title for the request permission dialog used in the permissions banner */
+  /**
+   * The header/title for the request permission dialog used in the permissions banner
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'request-permission-dialog.header.text': 'Ask for edit access',
   /** The text describing the note input for the request permission dialog used in the permissions banner */
   'request-permission-dialog.note-input.description.text': "If you'd like, you can add a note",
-  /** The placeholder for the note input in the request permission dialog used in the permissions banner */
+  /**
+   * The placeholder for the note input in the request permission dialog used in the permissions banner
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'request-permission-dialog.note-input.placeholder.text': 'Add note...',
-  /** The error/warning text in the request permission dialog when the user's request has been declined */
+  /**
+   * The error/warning text in the request permission dialog when the user's request has been declined
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'request-permission-dialog.warning.denied.text':
     'Your request to access this project has been declined.',
-  /** The error/warning text in the request permission dialog when the user's request has been denied due to too many outstanding requests */
+  /**
+   * The error/warning text in the request permission dialog when the user's request has been denied due to too many outstanding requests
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'request-permission-dialog.warning.limit-reached.text':
     "You've reached the limit for role requests across all projects. Please wait before submitting more requests or contact an administrator for assistance.",
 
