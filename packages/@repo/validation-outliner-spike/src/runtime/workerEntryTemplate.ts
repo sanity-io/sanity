@@ -21,14 +21,32 @@ const compiledSchema = Schema.compile({
 
 let rpcCounter = 0;
 const pendingRpcs = new Map();
+const activeRequests = new Map();
 
-function rpcCall(requestId, method, payload) {
+function createAbortError(reason) {
+  return reason !== undefined ? reason : new DOMException('Aborted', 'AbortError');
+}
+
+function rpcCall(requestId, method, payload, signal) {
   if (!parentPort) {
     return Promise.reject(new Error('Validation worker requires parentPort'));
   }
+  if (signal?.aborted) {
+    return Promise.reject(createAbortError(signal.reason));
+  }
   const rpcId = ++rpcCounter;
   return new Promise((resolve, reject) => {
-    pendingRpcs.set(rpcId, { resolve, reject });
+    let cleanup;
+    if (signal) {
+      const onAbort = () => {
+        if (!pendingRpcs.delete(rpcId)) return;
+        parentPort.postMessage({ type: 'rpc-abort', rpcId });
+        reject(createAbortError(signal.reason));
+      };
+      signal.addEventListener('abort', onAbort, { once: true });
+      cleanup = () => signal.removeEventListener('abort', onAbort);
+    }
+    pendingRpcs.set(rpcId, { resolve, reject, cleanup });
     parentPort.postMessage({
       type: 'rpc',
       requestId,
@@ -39,19 +57,48 @@ function rpcCall(requestId, method, payload) {
   });
 }
 
-function createRpcClient(requestId) {
+function createRpcClient(requestId, initialConfig = {}) {
+  const clientConfig = { ...initialConfig };
   const client = {
     clone() {
-      return client;
+      return createRpcClient(requestId, clientConfig);
     },
     config(nextConfig) {
-      return nextConfig ? client : { apiVersion: '2025-01-01' };
+      if (nextConfig) {
+        Object.assign(clientConfig, nextConfig);
+        return client;
+      }
+      return { apiVersion: '2025-01-01', ...clientConfig };
     },
-    withConfig() {
-      return client;
+    withConfig(nextConfig) {
+      return createRpcClient(
+        requestId,
+        nextConfig ? { ...clientConfig, ...nextConfig } : clientConfig,
+      );
     },
-    fetch(query, params) {
-      return rpcCall(requestId, 'client.fetch', { query, params });
+    fetch(query, params, options) {
+      const config = Object.keys(clientConfig).length > 0 ? { ...clientConfig } : undefined;
+      let signal;
+      let fetchOptions;
+      if (options && typeof options === 'object') {
+        const { signal: optSignal, ...rest } = options;
+        signal = optSignal;
+        if (Object.keys(rest).length > 0) {
+          fetchOptions = rest;
+        }
+      }
+      return rpcCall(
+        requestId,
+        'client.fetch',
+        {
+          query,
+          params,
+          config,
+          options: fetchOptions,
+          hasSignal: Boolean(signal),
+        },
+        signal,
+      );
     },
   };
   return client;
@@ -64,6 +111,7 @@ if (parentPort) {
       const pending = pendingRpcs.get(msg.rpcId);
       if (!pending) return;
       pendingRpcs.delete(msg.rpcId);
+      pending.cleanup?.();
       if (msg.ok) {
         pending.resolve(msg.data);
       } else {
@@ -71,7 +119,15 @@ if (parentPort) {
       }
       return;
     }
+    if (msg.type === 'abort') {
+      activeRequests.get(msg.requestId)?.abort();
+      return;
+    }
     if (msg.type === 'validate') {
+      const controller = msg.hasSignal ? new AbortController() : undefined;
+      if (controller) {
+        activeRequests.set(msg.requestId, controller);
+      }
       try {
         const result = await validateDocument({
           document: msg.document,
@@ -80,9 +136,16 @@ if (parentPort) {
           environment: msg.environment ?? 'cli',
           validateReferenceTypes: msg.validateReferenceTypes,
           currentUser: msg.currentUser,
+          signal: controller?.signal,
           client: msg.hasClient ? createRpcClient(msg.requestId) : undefined,
           getDocumentExists: msg.hasGetDocumentExists
-            ? ({ id }) => rpcCall(msg.requestId, 'getDocumentExists', { id })
+            ? ({ id, signal }) =>
+                rpcCall(
+                  msg.requestId,
+                  'getDocumentExists',
+                  { id, hasSignal: Boolean(signal) },
+                  signal,
+                )
             : undefined,
         });
         parentPort.postMessage({
@@ -98,6 +161,8 @@ if (parentPort) {
           ok: false,
           error: err instanceof Error ? err.message : String(err),
         });
+      } finally {
+        activeRequests.delete(msg.requestId);
       }
     }
   });
