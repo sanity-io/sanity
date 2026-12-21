@@ -70,7 +70,6 @@ export interface PaneResizeCache {
 }
 
 export type {
-  _PaneMenuDivider,
   _PaneMenuGroup,
   _PaneMenuItem,
   _PaneMenuNode,
