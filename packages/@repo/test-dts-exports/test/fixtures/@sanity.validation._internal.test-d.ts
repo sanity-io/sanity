@@ -5,18 +5,33 @@
 import type {
   accepts,
   convertToValidationMarker,
+  createServerValidator,
+  CreateServerValidatorOptions,
+  createValidationStampDocument,
   evaluateDocumentInternal,
   evaluateDocumentObservable,
+  evaluatePublishGuard,
   getFallbackLocaleSource,
+  getServerValidationState,
   getTypeChain,
+  getValidationStampId,
   hasValidationContext,
   inferFromSchema,
   inferFromSchemaType,
+  isValidationStampDocument,
   LocaleSource,
   normalizeValidationRules,
+  NOT_SERVER_EVALUABLE_RULE,
   pathToString,
+  PublishGuardVerdict,
   resolveTypeForArrayItem,
   Rule,
+  ServerValidateOptions,
+  ServerValidationState,
+  ServerValidator,
+  serveValidationWorker,
+  SkippedValidationCheck,
+  summarizeValidationStamps,
   typeString,
   validateDocumentInternal,
   ValidateDocumentInternalOptions,
@@ -24,9 +39,25 @@ import type {
   ValidateDocumentObservableOptions,
   validateItem,
   ValidateItemOptions,
+  VALIDATION_FINDINGS_PROJECTION,
+  VALIDATION_STAMP_FIELDS,
+  VALIDATION_STAMP_ID_PREFIX,
+  VALIDATION_STAMP_PROJECTION,
+  VALIDATION_STAMP_TYPE,
   ValidationContext,
+  ValidationEvaluation,
+  ValidationFinding,
+  ValidationFindingLevel,
+  ValidationFindings,
   validationLocaleStrings,
   ValidationScheduling,
+  ValidationStamp,
+  ValidationStampDocument,
+  ValidationStampStatus,
+  ValidationStampSummary,
+  ValidationWorkerRequest,
+  ValidationWorkerResponse,
+  ValidationWorkerScope,
 } from '@sanity/validation/_internal'
 import {describe, expectTypeOf, test} from 'vitest'
 
@@ -37,17 +68,35 @@ describe('@sanity/validation/_internal', () => {
   test('convertToValidationMarker', () => {
     expectTypeOf<typeof convertToValidationMarker>().toBeFunction()
   })
+  test('createServerValidator', () => {
+    expectTypeOf<typeof createServerValidator>().toBeFunction()
+  })
+  test('CreateServerValidatorOptions', () => {
+    expectTypeOf<CreateServerValidatorOptions>().toBeObject()
+  })
+  test('createValidationStampDocument', () => {
+    expectTypeOf<typeof createValidationStampDocument>().toBeFunction()
+  })
   test('evaluateDocumentInternal', () => {
     expectTypeOf<typeof evaluateDocumentInternal>().toBeFunction()
   })
   test('evaluateDocumentObservable', () => {
     expectTypeOf<typeof evaluateDocumentObservable>().toBeFunction()
   })
+  test('evaluatePublishGuard', () => {
+    expectTypeOf<typeof evaluatePublishGuard>().toBeFunction()
+  })
   test('getFallbackLocaleSource', () => {
     expectTypeOf<typeof getFallbackLocaleSource>().toBeFunction()
   })
+  test('getServerValidationState', () => {
+    expectTypeOf<typeof getServerValidationState>().toBeFunction()
+  })
   test('getTypeChain', () => {
     expectTypeOf<typeof getTypeChain>().toBeFunction()
+  })
+  test('getValidationStampId', () => {
+    expectTypeOf<typeof getValidationStampId>().toBeFunction()
   })
   test('hasValidationContext', () => {
     expectTypeOf<typeof hasValidationContext>().toBeFunction()
@@ -59,20 +108,47 @@ describe('@sanity/validation/_internal', () => {
     // This export has 2 declarations, run `TEST_DTS_EXPORTS_DIAGNOSTICS=duplicates pnpm generate:dts-exports` to see where each declaration is coming from
     expectTypeOf<typeof inferFromSchemaType>().toBeFunction()
   })
+  test('isValidationStampDocument', () => {
+    expectTypeOf<typeof isValidationStampDocument>().toBeFunction()
+  })
   test('LocaleSource', () => {
     expectTypeOf<LocaleSource>().toBeObject()
   })
   test('normalizeValidationRules', () => {
     expectTypeOf<typeof normalizeValidationRules>().toBeFunction()
   })
+  test('NOT_SERVER_EVALUABLE_RULE', () => {
+    expectTypeOf<typeof NOT_SERVER_EVALUABLE_RULE>().not.toBeNever()
+  })
   test('pathToString', () => {
     expectTypeOf<typeof pathToString>().toBeFunction()
+  })
+  test('PublishGuardVerdict', () => {
+    expectTypeOf<PublishGuardVerdict>().not.toBeNever()
   })
   test('resolveTypeForArrayItem', () => {
     expectTypeOf<typeof resolveTypeForArrayItem>().toBeFunction()
   })
   test('Rule', () => {
     expectTypeOf<typeof Rule>().not.toBeNever()
+  })
+  test('ServerValidateOptions', () => {
+    expectTypeOf<ServerValidateOptions>().toBeObject()
+  })
+  test('ServerValidationState', () => {
+    expectTypeOf<ServerValidationState>().not.toBeNever()
+  })
+  test('ServerValidator', () => {
+    expectTypeOf<ServerValidator>().toBeObject()
+  })
+  test('serveValidationWorker', () => {
+    expectTypeOf<typeof serveValidationWorker>().toBeFunction()
+  })
+  test('SkippedValidationCheck', () => {
+    expectTypeOf<SkippedValidationCheck>().toBeObject()
+  })
+  test('summarizeValidationStamps', () => {
+    expectTypeOf<typeof summarizeValidationStamps>().toBeFunction()
   })
   test('typeString', () => {
     expectTypeOf<typeof typeString>().toBeFunction()
@@ -95,14 +171,62 @@ describe('@sanity/validation/_internal', () => {
   test('ValidateItemOptions', () => {
     expectTypeOf<ValidateItemOptions>().not.toBeNever()
   })
+  test('VALIDATION_FINDINGS_PROJECTION', () => {
+    expectTypeOf<typeof VALIDATION_FINDINGS_PROJECTION>().not.toBeNever()
+  })
+  test('VALIDATION_STAMP_FIELDS', () => {
+    expectTypeOf<typeof VALIDATION_STAMP_FIELDS>().not.toBeNever()
+  })
+  test('VALIDATION_STAMP_ID_PREFIX', () => {
+    expectTypeOf<typeof VALIDATION_STAMP_ID_PREFIX>().not.toBeNever()
+  })
+  test('VALIDATION_STAMP_PROJECTION', () => {
+    expectTypeOf<typeof VALIDATION_STAMP_PROJECTION>().not.toBeNever()
+  })
+  test('VALIDATION_STAMP_TYPE', () => {
+    expectTypeOf<typeof VALIDATION_STAMP_TYPE>().not.toBeNever()
+  })
   test('ValidationContext', () => {
     // This export has 2 declarations, run `TEST_DTS_EXPORTS_DIAGNOSTICS=duplicates pnpm generate:dts-exports` to see where each declaration is coming from
     expectTypeOf<ValidationContext>().toBeObject()
+  })
+  test('ValidationEvaluation', () => {
+    expectTypeOf<ValidationEvaluation>().toBeObject()
+  })
+  test('ValidationFinding', () => {
+    expectTypeOf<ValidationFinding>().toBeObject()
+  })
+  test('ValidationFindingLevel', () => {
+    expectTypeOf<ValidationFindingLevel>().not.toBeNever()
+  })
+  test('ValidationFindings', () => {
+    expectTypeOf<ValidationFindings>().toBeObject()
   })
   test('validationLocaleStrings', () => {
     expectTypeOf<typeof validationLocaleStrings>().not.toBeNever()
   })
   test('ValidationScheduling', () => {
     expectTypeOf<ValidationScheduling>().not.toBeNever()
+  })
+  test('ValidationStamp', () => {
+    expectTypeOf<ValidationStamp>().toBeObject()
+  })
+  test('ValidationStampDocument', () => {
+    expectTypeOf<ValidationStampDocument>().toBeObject()
+  })
+  test('ValidationStampStatus', () => {
+    expectTypeOf<ValidationStampStatus>().not.toBeNever()
+  })
+  test('ValidationStampSummary', () => {
+    expectTypeOf<ValidationStampSummary>().toBeObject()
+  })
+  test('ValidationWorkerRequest', () => {
+    expectTypeOf<ValidationWorkerRequest>().not.toBeNever()
+  })
+  test('ValidationWorkerResponse', () => {
+    expectTypeOf<ValidationWorkerResponse>().not.toBeNever()
+  })
+  test('ValidationWorkerScope', () => {
+    expectTypeOf<ValidationWorkerScope>().toBeObject()
   })
 })

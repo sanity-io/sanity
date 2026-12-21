@@ -7,7 +7,45 @@ export type {LocaleSource} from './i18n/types'
 export {inferFromSchema} from './inferFromSchema'
 export {hasValidationContext, inferFromSchemaType} from './inferFromSchemaType'
 export {Rule} from './Rule'
-export type {ValidationContext} from './types'
+export {
+  createServerValidator,
+  type CreateServerValidatorOptions,
+  NOT_SERVER_EVALUABLE_RULE,
+  type ServerValidateOptions,
+  type ServerValidator,
+} from './serverValidation/createServerValidator'
+export {
+  createValidationStampDocument,
+  evaluatePublishGuard,
+  getServerValidationState,
+  getValidationStampId,
+  isValidationStampDocument,
+  type PublishGuardVerdict,
+  summarizeValidationStamps,
+  VALIDATION_FINDINGS_PROJECTION,
+  VALIDATION_STAMP_FIELDS,
+  VALIDATION_STAMP_ID_PREFIX,
+  VALIDATION_STAMP_PROJECTION,
+  type ValidationStampSummary,
+} from './serverValidation/stamps'
+export {
+  type ServerValidationState,
+  type ValidationEvaluation,
+  type ValidationFinding,
+  type ValidationFindingLevel,
+  type ValidationFindings,
+  type ValidationStamp,
+  type ValidationStampDocument,
+  VALIDATION_STAMP_TYPE,
+  type ValidationStampStatus,
+} from './serverValidation/types'
+export {
+  serveValidationWorker,
+  type ValidationWorkerRequest,
+  type ValidationWorkerResponse,
+  type ValidationWorkerScope,
+} from './serverValidation/worker'
+export type {SkippedValidationCheck, ValidationContext} from './types'
 export {accepts} from '@sanity/util/accepts'
 export {convertToValidationMarker} from './util/convertToValidationMarker'
 export {getTypeChain, normalizeValidationRules} from './util/normalizeValidationRules'

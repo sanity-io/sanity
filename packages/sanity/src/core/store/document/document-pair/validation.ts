@@ -8,6 +8,7 @@ import {distinctUntilChanged, map, share, shareReplay, throttleTime} from 'rxjs/
 import {type WorkspaceClientOptions} from '../../../config/types'
 import {type LocaleSource} from '../../../i18n/types'
 import {type DraftsModelDocumentAvailability} from '../../../preview/types'
+import {type ServerValidationRuntime} from '../../../serverValidation/createServerValidationRuntime'
 import {type DocumentVariantType} from '../../../util/getDocumentVariantType'
 import {shallowEquals} from '../../../util/shallowEquals'
 import {validateDocumentWithReferences, type ValidationStatus} from '../../../validation'
@@ -47,6 +48,7 @@ const validationStreams = memoize(
       serverActionsEnabled?: Observable<boolean>
       pairListenerOptions?: DocumentStoreExtraOptions
       currentUser?: Omit<CurrentUser, 'role'> | null
+      serverValidation?: ServerValidationRuntime
     },
     idPair: IdPair,
     typeName: string,
@@ -105,6 +107,12 @@ const validationStreams = memoize(
     const documentRevision$ = document$.pipe(map((document) => document?._rev))
 
     const scheduling = new BehaviorSubject<ValidationScheduling>('idle')
+    if (documentId && ctx.serverValidation?.handles(typeName)) {
+      const status$ = ctx.serverValidation
+        .observeStatus(documentId, document$, documentToValidate$)
+        .pipe(shareLatestWithRefCount())
+      return {status$, immediate$: status$}
+    }
     const status$ = combineLatest([
       validateDocumentWithReferences(ctx, documentToValidate$, scheduling),
       documentToValidate$,

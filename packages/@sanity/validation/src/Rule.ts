@@ -11,7 +11,7 @@ import {
 } from '@sanity/types'
 import get from 'lodash-es/get.js'
 
-import {ClientUnavailableError} from './clientUnavailable'
+import {ClientUnavailableError, CurrentUserUnavailableError} from './clientUnavailable'
 import {validationMarkerCodes} from './codes'
 import {type InternalValidationContext} from './types'
 import {convertToValidationMarker} from './util/convertToValidationMarker'
@@ -176,6 +176,14 @@ export const Rule: RuleClass = class Rule extends BaseRule implements IRule {
           context.signal?.throwIfAborted()
           markIncomplete?.()
           if (err instanceof ClientUnavailableError) {
+            __internal.onSkippedCheck?.({path: context.path ?? [], reason: 'client-unavailable'})
+            return []
+          }
+          if (err instanceof CurrentUserUnavailableError) {
+            __internal.onSkippedCheck?.({
+              path: context.path ?? [],
+              reason: 'current-user-unavailable',
+            })
             return []
           }
 

@@ -5,6 +5,7 @@ import {
   type Schema,
 } from '@sanity/types'
 import {uuid} from '@sanity/uuid'
+import {getValidationStampId, isValidationStampDocument} from '@sanity/validation/_internal'
 import {useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {combineLatest, from, type Observable, of} from 'rxjs'
@@ -15,6 +16,7 @@ import {type Workspace} from '../../../config/types'
 import {useSchema} from '../../../hooks/useSchema'
 import {type LocaleSource} from '../../../i18n/types'
 import {type DocumentPreviewStore} from '../../../preview/documentPreviewStore'
+import {stampToValidationStatus} from '../../../serverValidation/stampToValidationStatus'
 import {useDocumentPreviewStore} from '../../../store/datastores'
 import {useWorkspace} from '../../../studio/workspace'
 import {schedulerYield} from '../../../util/schedulerYield'
@@ -78,6 +80,8 @@ interface BundleDocumentsObservableOptions {
    * `sanity::partOfVariant` passes the variants version.
    */
   apiVersion?: string
+  /** Document types whose status comes from their server validation stamp. */
+  serverValidationTypes?: readonly string[]
 }
 
 const buildBundleDocumentsObservable = ({
@@ -90,6 +94,7 @@ const buildBundleDocumentsObservable = ({
   params,
   skipValidation,
   apiVersion = RELEASES_STUDIO_CLIENT_OPTIONS.apiVersion,
+  serverValidationTypes = [],
 }: Omit<BundleDocumentsObservableOptions, 'cacheKey'>): BundleDocumentsObservableResult => {
   // Helper function to create validation observable
   const createValidationObservable = (ctx: any, document: SanityDocument) => {
@@ -100,6 +105,16 @@ const buildBundleDocumentsObservable = ({
         revision: document._rev,
         hasError: false,
       } satisfies DocumentValidationStatus)
+    }
+
+    if (serverValidationTypes.includes(document._type)) {
+      return documentPreviewStore
+        .observeDocument(getValidationStampId(document._id))
+        .pipe(
+          map((stamp) =>
+            stampToValidationStatus(document, isValidationStampDocument(stamp) ? stamp : null),
+          ),
+        )
     }
 
     // scheduledYield is used to provide some control over the main thread
@@ -265,7 +280,10 @@ export function useBundleDocuments(options: {
 } {
   const {groqFilter, params, cacheKey, skipValidation, enabled = true, apiVersion} = options
   const documentPreviewStore = useDocumentPreviewStore()
-  const {getClient, i18n, currentUser} = useWorkspace()
+  const {getClient, i18n, currentUser, beta} = useWorkspace()
+  const serverValidationTypes = beta?.serverValidation?.enabled
+    ? beta.serverValidation.types
+    : undefined
   const schema = useSchema()
 
   const bundleDocumentsObservable = useMemo(
@@ -282,6 +300,7 @@ export function useBundleDocuments(options: {
             cacheKey,
             skipValidation,
             apiVersion,
+            serverValidationTypes,
           })
         : of(BUNDLE_DOCUMENTS_EMPTY),
     [
@@ -296,6 +315,7 @@ export function useBundleDocuments(options: {
       cacheKey,
       skipValidation,
       apiVersion,
+      serverValidationTypes,
     ],
   )
 
