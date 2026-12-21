@@ -6,10 +6,10 @@ import {ContextMenuButton} from '../../../core/components/contextMenuButton/Cont
 import {GetHookCollectionState} from '../../../core/components/hookCollection/GetHookCollectionState'
 import {LegacyLayerProvider} from '../../../core/components/transitional/LegacyLayerProvider'
 import {useWorkspace} from '../../../core/studio/workspace'
+import {ActionStateDialog} from '../../../document-editor/actions/ActionStateDialog'
 import {Menu} from '../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../ui-components/menuItem/MenuItem'
-import {ActionStateDialog} from '../../panes/document/statusBar/ActionStateDialog'
 import {
   type IncomingReferenceAction,
   type IncomingReferenceActionDescription,

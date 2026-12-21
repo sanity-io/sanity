@@ -26,17 +26,17 @@ import {useZIndex} from '../../../../../core/components/zOffsets/useZIndex'
 import {useFieldActions} from '../../../../../core/form/field/actions/useFieldActions'
 import {FieldPresenceInner} from '../../../../../core/presence/FieldPresence'
 import {useDocumentPresence} from '../../../../../core/store/presence/useDocumentPresence'
+import {useHistoryRestoreAction} from '../../../../../document-editor/actions/documentActions/HistoryRestoreAction'
+import {
+  RenderActionCollectionState,
+  type ResolvedAction,
+} from '../../../../../document-editor/actions/RenderActionCollectionState'
 import {usePaneState} from '../../../../../document-editor/hooks/usePaneState'
 import {isDocumentLoading} from '../../../../../document-editor/isDocumentLoading'
 import {Button} from '../../../../../ui-components/button/Button'
 import {TooltipDelayGroupProvider} from '../../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import {type _PaneMenuNode} from '../../../../components/pane/types'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
-import {
-  RenderActionCollectionState,
-  type ResolvedAction,
-} from '../../../../components/RenderActionCollectionState'
-import {useHistoryRestoreAction} from '../../../../documentActions/HistoryRestoreAction'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {isMenuNodeButton, isNotMenuNodeButton, resolveMenuNodes} from '../../../../menuNodes'
 import {type PaneMenuItem} from '../../../../types'

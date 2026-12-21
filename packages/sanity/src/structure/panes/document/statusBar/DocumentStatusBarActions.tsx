@@ -6,18 +6,18 @@ import {Text, Flex, VStack} from 'ui5'
 
 import {Hotkeys} from '../../../../core/components/Hotkeys'
 import {usePausedScheduledDraft} from '../../../../core/singleDocRelease/hooks/usePausedScheduledDraft'
-import {Button} from '../../../../ui-components/button/Button'
-import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
-import {usePaneRouter} from '../../../components/paneRouter/usePaneRouter'
+import {ActionStateDialog} from '../../../../document-editor/actions/ActionStateDialog'
+import {useHistoryRestoreAction} from '../../../../document-editor/actions/documentActions/HistoryRestoreAction'
 import {
   RenderActionCollectionState,
   type ResolvedAction,
-} from '../../../components/RenderActionCollectionState'
-import {useHistoryRestoreAction} from '../../../documentActions/HistoryRestoreAction'
+} from '../../../../document-editor/actions/RenderActionCollectionState'
+import {Button} from '../../../../ui-components/button/Button'
+import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
+import {usePaneRouter} from '../../../components/paneRouter/usePaneRouter'
 import {toLowerCaseNoSpaces} from '../../../util/toLowerCaseNoSpaces'
 import {useDocumentPane} from '../useDocumentPane'
 import {ActionMenuButton} from './ActionMenuButton'
-import {ActionStateDialog} from './ActionStateDialog'
 
 // The open-tasks footer button needs the tasks store and navigation internals, which stay
 // private to `src/core/tasks` rather than becoming an entry point other plugins could reach.

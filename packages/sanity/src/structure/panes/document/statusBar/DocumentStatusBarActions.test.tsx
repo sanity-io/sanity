@@ -4,8 +4,8 @@ import {DocumentActionsStateContext, TasksModePromiseContext} from 'sanity/_sing
 import {beforeAll, beforeEach, describe, expect, it, type MockedFunction, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
+import {type ResolvedAction} from '../../../../document-editor/actions/RenderActionCollectionState'
 import {usePaneRouter} from '../../../components/paneRouter/usePaneRouter'
-import {type ResolvedAction} from '../../../components/RenderActionCollectionState'
 import {structureUsEnglishLocaleBundle} from '../../../i18n'
 import {type DocumentPaneContextValue} from '../DocumentPaneContext'
 import {useDocumentPane} from '../useDocumentPane'

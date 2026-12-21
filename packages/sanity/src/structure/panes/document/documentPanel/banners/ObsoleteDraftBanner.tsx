@@ -10,11 +10,11 @@ import {useDiffView} from '../../../../../core/diffView/hooks/useDiffView'
 import {useDocumentOperation} from '../../../../../core/hooks/useDocumentOperation'
 import {getTargetSiblings} from '../../../../../core/hooks/useTargetDocumentState'
 import {getDefaultVariant} from '../../../../../core/perspective/getDefaultVariant'
-import {Button} from '../../../../../ui-components/button/Button'
 import {
   DISCARD_CHANGES_DISABLED_REASON,
   PUBLISH_DISABLED_REASON,
-} from '../../../../documentActions/operationDisabledReasons'
+} from '../../../../../document-editor/actions/documentActions/operationDisabledReasons'
+import {Button} from '../../../../../ui-components/button/Button'
 import {hasObsoleteDraft} from '../../../../hasObsoleteDraft'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {useDocumentPane} from '../../useDocumentPane'
