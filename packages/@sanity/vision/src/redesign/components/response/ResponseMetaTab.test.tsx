@@ -8,6 +8,7 @@ import {buildTheme} from '@sanity/ui/theme'
 import {ToastProvider} from '@sanity/ui/toast'
 import {act, cleanup, fireEvent, render, screen, within} from '@testing-library/react'
 import {Activity} from 'react'
+import {scopeProps} from 'ui5/scope'
 import {afterAll, afterEach, beforeAll, describe, expect, it, onTestFinished, vi} from 'vitest'
 
 import {isShown} from '../../../../test/tooltip'
@@ -638,11 +639,15 @@ describe('ResponseMetaTab rows', () => {
   const ui5Styles = document.createElement('style')
   beforeAll(() => {
     const ui5Manifest = createRequire(import.meta.url).resolve('ui5/package.json')
-    ui5Styles.textContent = readFileSync(join(dirname(ui5Manifest), 'dist/styles.css'), 'utf8')
+    ui5Styles.textContent = readFileSync(join(dirname(ui5Manifest), 'styles.css'), 'utf8')
     document.head.append(ui5Styles)
+    for (const [name, value] of Object.entries(scopeProps)) {
+      document.documentElement.setAttribute(name, value)
+    }
   })
   afterAll(() => {
     ui5Styles.remove()
+    for (const name of Object.keys(scopeProps)) document.documentElement.removeAttribute(name)
   })
   afterEach(() => cleanup())
 

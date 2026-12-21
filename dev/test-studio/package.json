@@ -54,7 +54,7 @@
     "sanity-plugin-internationalized-array": "^6.0.2",
     "sanity-plugin-media": "^7.1.0",
     "styled-components": "catalog:",
-    "ui5": "catalog:"
+    "ui5": "workspace:*"
   },
   "devDependencies": {
     "@repo/package.bundle": "workspace:*",

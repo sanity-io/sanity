@@ -21,3 +21,6 @@ jobs:
 
       - name: Run format check
         run: pnpm check:format
+
+      - name: Check that vendor/ui5 matches sanity-ui vendor
+        run: pnpm check:vendor

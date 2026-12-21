@@ -67,7 +67,8 @@
  * declaration in another package (`@sanity/types`, `@sanity/client`, anything in node_modules) is
  * not actionable here, so no tag rule applies to it. Neither does one declared inside a
  * `declare module` block, which augments another module rather than declaring an export of
- * `sanity`. `sanity/bundle.css` and `sanity/package.json` are not modules, so no rule reads them.
+ * `sanity`. The stylesheets (`sanity/bundle.css`, `sanity/ui5.css`) and `sanity/package.json` are not
+ * modules, so no rule reads them.
  */
 import {execFileSync} from 'node:child_process'
 
@@ -150,7 +151,7 @@ export function releaseLevel(declarationTags: readonly ReadonlySet<string>[]): R
 }
 
 /** Entries that ship a stylesheet or the manifest rather than a module, which no rule is about. */
-const SKIPPED_ENTRIES = ['sanity/bundle.css', 'sanity/package.json']
+const SKIPPED_ENTRIES = ['sanity/bundle.css', 'sanity/ui5.css', 'sanity/package.json']
 
 const ALLOW_LIST_PATH = 'packages/@repo/test-dts-exports/export-rules/allowList.ts'
 const ENTRIES_PATH = 'packages/@repo/test-dts-exports/export-rules/entries.ts'
@@ -211,7 +212,7 @@ function entryName(subpath: string): string {
 
 /**
  * The module entries of the package manifest, read from `publishConfig.exports` when it has one.
- * `sanity/bundle.css` and `sanity/package.json` are left out.
+ * The stylesheets and `sanity/package.json` are left out.
  */
 export function readPackageEntries(manifest: PackageManifest): PackageEntry[] {
   const exportsMap = manifest.publishConfig?.exports ?? manifest.exports ?? {}

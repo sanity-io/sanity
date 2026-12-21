@@ -1,6 +1,7 @@
 import {afterEach, describe, expect, test} from 'vitest'
 
 import {
+  COLOR_SCHEME_ATTRIBUTE,
   LIGHTNINGCSS_DARK_VARIABLE,
   LIGHTNINGCSS_LIGHT_VARIABLE,
   setDocumentColorScheme,
@@ -12,6 +13,7 @@ import {
 describe('setDocumentColorScheme', () => {
   afterEach(() => {
     document.documentElement.removeAttribute('style')
+    document.documentElement.removeAttribute(COLOR_SCHEME_ATTRIBUTE)
   })
 
   test('writes the resolved scheme to color-scheme', () => {
@@ -45,9 +47,19 @@ describe('setDocumentColorScheme', () => {
 
     disposeSecond()
     expect(document.documentElement.style.colorScheme).toBe('light')
+    expect(document.documentElement.getAttribute(COLOR_SCHEME_ATTRIBUTE)).toBe('light')
 
     disposeFirst()
     expect(document.documentElement.style.colorScheme).toBe('')
+    expect(document.documentElement.hasAttribute(COLOR_SCHEME_ATTRIBUTE)).toBe(false)
+  })
+
+  test('writes the resolved scheme to the attribute the ui5 scope roots read', () => {
+    const dispose = setDocumentColorScheme('dark')
+    expect(document.documentElement.getAttribute(COLOR_SCHEME_ATTRIBUTE)).toBe('dark')
+
+    dispose()
+    expect(document.documentElement.hasAttribute(COLOR_SCHEME_ATTRIBUTE)).toBe(false)
   })
 })
 

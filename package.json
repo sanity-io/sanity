@@ -29,6 +29,7 @@
     "check:oxlint": "TSRS_LINT_RUN_EXTERNAL_CODE=1 oxlint --disable-nested-config --quiet",
     "check:release-tags": "turbo run check:release-tags --filter=sanity",
     "check:test": "pnpm test -- --silent",
+    "check:vendor": "tsx scripts/vendorUi5.ts --check",
     "chore:format:fix": "pnpm format",
     "chore:normalize-versions": "tsx scripts/normalizeDependencyVersions.ts",
     "chore:oxlint:fix": "TSRS_LINT_RUN_EXTERNAL_CODE=1 oxlint --disable-nested-config --fix --quiet",
@@ -113,6 +114,7 @@
     "test:vitest": "vitest --run",
     "test:vitest:watch": "vitest --watch",
     "tsdoc:dev": "sanity-tsdoc dev",
+    "vendor:ui5": "tsx scripts/vendorUi5.ts",
     "visual-coverage": "tsx scripts/visualCoverage.ts",
     "watch": "pnpm --filter @sanity/* --filter sanity watch"
   },

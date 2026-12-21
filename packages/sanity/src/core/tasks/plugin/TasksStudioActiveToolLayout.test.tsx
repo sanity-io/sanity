@@ -6,6 +6,7 @@ import {LayerProvider, studioTheme, ThemeProvider, useMediaIndex} from '@sanity/
 import {render, screen} from '@testing-library/react'
 import {act} from 'react'
 import {TasksModePromiseContext, TasksNavigationContext} from 'sanity/_singletons'
+import {scopeProps} from 'ui5/scope'
 import {afterAll, afterEach, beforeAll, describe, expect, it, vi} from 'vitest'
 
 import {type Tool} from '../../config/types'
@@ -22,15 +23,19 @@ const tool: Tool = {name: 'structure', title: 'Structure', component: () => null
 
 // The box that scrolls the tool sets its `overflow` with a `ui5` utility class, and the jsdom suite
 // loads no stylesheet. Load it for this file; its `node` export condition is a no-op shim, hence
-// the path through the package manifest.
+// the path through the package manifest. Its rules apply only inside its scope.
 const ui5Styles = document.createElement('style')
 beforeAll(() => {
   const ui5Manifest = createRequire(import.meta.url).resolve('ui5/package.json')
-  ui5Styles.textContent = readFileSync(join(dirname(ui5Manifest), 'dist/styles.css'), 'utf8')
+  ui5Styles.textContent = readFileSync(join(dirname(ui5Manifest), 'styles.css'), 'utf8')
   document.head.append(ui5Styles)
+  for (const [name, value] of Object.entries(scopeProps)) {
+    document.documentElement.setAttribute(name, value)
+  }
 })
 afterAll(() => {
   ui5Styles.remove()
+  for (const name of Object.keys(scopeProps)) document.documentElement.removeAttribute(name)
 })
 
 afterEach(() => {

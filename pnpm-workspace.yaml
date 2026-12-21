@@ -10,6 +10,7 @@ packages:
   - packages/@sanity/*
   - packages/groq
   - packages/sanity
+  - vendor/*
 
 allowBuilds:
   # Panda CSS dependency; its postinstall is only a fallback downloader, the native binary arrives
@@ -64,9 +65,6 @@ catalog:
   rimraf: ^6.1.4
   storybook: ^11.0.5
   styled-components: ^6.7.0
-  # Exact version on purpose (like @sanity/workbench): bumps are explicit so published
-  # packages ship the version we validated instead of whatever the alpha dist-tag points to
-  ui5: npm:@sanity/ui@5.0.0-alpha.34
   tsdown: ^0.23.10
   # Pins its `tsdown` peer to the exact release it ships with, so bump it together with `tsdown`
   '@tsdown/css': ^0.23.10
@@ -215,3 +213,10 @@ trustPolicyExclude:
   # unversioned on purpose so future Renovate bumps don't break
   - '@vercel/error-utils'
   - '@vercel/frameworks'
+
+packageExtensions:
+  # The `sanity-ui vendor` output's package.json lists `react` as a peer but not its types, so
+  # TypeScript resolves `react` from vendor/ui5 to the untyped runtime package
+  ui5:
+    peerDependencies:
+      '@types/react': '*'
