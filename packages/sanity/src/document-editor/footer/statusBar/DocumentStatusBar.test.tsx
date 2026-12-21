@@ -2,9 +2,9 @@ import {render, screen} from '@testing-library/react'
 import {type ComponentType} from 'react'
 import {type MockedFunction, beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
-import {usePaneRouter} from '../../../components/paneRouter/usePaneRouter'
-import {useDocumentPane} from '../useDocumentPane'
+import {createTestProvider} from '../../../../test/testUtils/TestProvider'
+import {useDocumentEditor} from '../../hooks/useDocumentEditor'
+import {usePaneRouter} from '../../hooks/usePaneRouter'
 import {DocumentStatusBar} from './DocumentStatusBar'
 
 const mockPerspective = vi.hoisted(() => ({
@@ -16,9 +16,9 @@ vi.mock('sanity', async (importOriginal) => ({
   ...(await importOriginal()),
   usePerspective: () => mockPerspective,
 }))
-vi.mock('../useDocumentPane', () => ({useDocumentPane: vi.fn()}))
-vi.mock('../../../components/paneRouter/usePaneRouter', () => ({usePaneRouter: vi.fn()}))
-vi.mock('../../../../document-editor/header/DocumentGroupInventoryButton', () => ({
+vi.mock('../../hooks/useDocumentEditor', () => ({useDocumentEditor: vi.fn()}))
+vi.mock('../../hooks/usePaneRouter', () => ({usePaneRouter: vi.fn()}))
+vi.mock('../../header/DocumentGroupInventoryButton', () => ({
   DocumentGroupInventoryButton: () => <button type="button">Manage versions</button>,
 }))
 vi.mock('./DocumentStatusBarActions', () => ({
@@ -29,7 +29,7 @@ vi.mock('./DocumentStatusLine', () => ({DocumentStatusLine: () => <div />}))
 vi.mock('./DocumentBadges', () => ({DocumentBadges: () => <div />}))
 vi.mock('./useResizeObserver', () => ({useResizeObserver: vi.fn()}))
 
-const mockUseDocumentPane = useDocumentPane as MockedFunction<typeof useDocumentPane>
+const mockUseDocumentPane = useDocumentEditor as MockedFunction<typeof useDocumentEditor>
 const mockUsePaneRouter = usePaneRouter as MockedFunction<typeof usePaneRouter>
 
 describe('DocumentStatusBar', () => {

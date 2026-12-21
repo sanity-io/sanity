@@ -3,20 +3,20 @@ import {type Ref, useCallback, useMemo, useState} from 'react'
 import {usePerspective, useWorkspace} from 'sanity'
 import {Flex} from 'ui5'
 
-import {getCreatableVariantTarget} from '../../../../core/hooks/useTargetDocumentState'
-import {getDefaultVariant} from '../../../../core/perspective/getDefaultVariant'
-import {isReleaseDocument} from '../../../../core/releases/store/types'
-import {isPublishedPerspective} from '../../../../core/releases/util/util'
-import {DocumentGroupInventoryButton} from '../../../../document-editor/header/DocumentGroupInventoryButton'
-import {usePaneRouter} from '../../../components/paneRouter/usePaneRouter'
-import {SpacerButton} from '../../../components/spacerButton/SpacerButton'
-import {EMPTY_PARAMS} from '../constants'
-import {useDocumentPane} from '../useDocumentPane'
+import {getCreatableVariantTarget} from '../../../core/hooks/useTargetDocumentState'
+import {getDefaultVariant} from '../../../core/perspective/getDefaultVariant'
+import {isReleaseDocument} from '../../../core/releases/store/types'
+import {isPublishedPerspective} from '../../../core/releases/util/util'
+import {EMPTY_PARAMS} from '../../constants'
+import {DocumentGroupInventoryButton} from '../../header/DocumentGroupInventoryButton'
+import {useDocumentEditor} from '../../hooks/useDocumentEditor'
+import {usePaneRouter} from '../../hooks/usePaneRouter'
 import {DocumentBadges} from './DocumentBadges'
 import {root} from './DocumentStatusBar.css'
 import {DocumentStatusBarActions, HistoryStatusBarActions} from './DocumentStatusBarActions'
 import {DocumentStatusLine} from './DocumentStatusLine'
 import {RevisionStatusLine} from './RevisionStatusLine'
+import {SpacerButton} from './SpacerButton'
 import {useResizeObserver} from './useResizeObserver'
 
 export interface DocumentStatusBarProps {
@@ -27,7 +27,7 @@ const CONTAINER_BREAKPOINT = 480 // px
 
 export function DocumentStatusBar(props: DocumentStatusBarProps) {
   const {actionsBoxRef} = props
-  const {editState, revisionNotFound, targetDocumentState} = useDocumentPane()
+  const {editState, revisionNotFound, targetDocumentState} = useDocumentEditor()
   const {params = EMPTY_PARAMS} = usePaneRouter()
   const {selectedPerspective, selectedVariantNames} = usePerspective()
   const selectedVariantName = getDefaultVariant(selectedVariantNames)

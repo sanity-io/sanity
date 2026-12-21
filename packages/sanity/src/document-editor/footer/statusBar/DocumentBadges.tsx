@@ -2,9 +2,9 @@ import {Badge, type BadgeTone, Inline} from '@sanity/ui'
 import {memo, useCallback, useDeferredValue} from 'react'
 import {type DocumentBadgeDescription} from 'sanity'
 
-import {RenderBadgeCollectionState} from '../../../../document-editor/actions/RenderBadgeCollectionState'
-import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
-import {useDocumentPane} from '../useDocumentPane'
+import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
+import {RenderBadgeCollectionState} from '../../actions/RenderBadgeCollectionState'
+import {useDocumentEditor} from '../../hooks/useDocumentEditor'
 
 interface DocumentBadgesInnerProps {
   states: DocumentBadgeDescription[]
@@ -59,7 +59,7 @@ const DocumentBadgesDeferred = memo(function DocumentBadgesDeferred(
 })
 
 export function DocumentBadges() {
-  const {badges, editState} = useDocumentPane()
+  const {badges, editState} = useDocumentEditor()
 
   const renderDocumentBadges = useCallback<
     (props: {states: DocumentBadgeDescription[]}) => React.ReactNode

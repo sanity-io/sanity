@@ -3,28 +3,24 @@ import {act, type ComponentType} from 'react'
 import {DocumentActionsStateContext, TasksModePromiseContext} from 'sanity/_singletons'
 import {beforeAll, beforeEach, describe, expect, it, type MockedFunction, vi} from 'vitest'
 
-import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
-import {type ResolvedAction} from '../../../../document-editor/actions/RenderActionCollectionState'
-import {usePaneRouter} from '../../../components/paneRouter/usePaneRouter'
-import {structureUsEnglishLocaleBundle} from '../../../i18n'
-import {type DocumentPaneContextValue} from '../DocumentPaneContext'
-import {useDocumentPane} from '../useDocumentPane'
+import {createTestProvider} from '../../../../test/testUtils/TestProvider'
+import {type ResolvedAction} from '../../actions/RenderActionCollectionState'
+import {type DocumentEditorContextValue, useDocumentEditor} from '../../hooks/useDocumentEditor'
+import {usePaneRouter} from '../../hooks/usePaneRouter'
+import {documentEditorUsEnglishLocaleBundle} from '../../i18n'
 import {DocumentStatusBarActions} from './DocumentStatusBarActions'
 
 // The component imports the hook relatively (it is an internal), so the source module is mocked
-vi.mock(
-  '../../../../core/singleDocRelease/hooks/usePausedScheduledDraft',
-  async (importOriginal) => ({
-    ...(await importOriginal()),
-    usePausedScheduledDraft: vi.fn(() => ({isPaused: false, currentRelease: undefined})),
-  }),
-)
-
-vi.mock('../useDocumentPane', () => ({
-  useDocumentPane: vi.fn(),
+vi.mock('../../../core/singleDocRelease/hooks/usePausedScheduledDraft', async (importOriginal) => ({
+  ...(await importOriginal()),
+  usePausedScheduledDraft: vi.fn(() => ({isPaused: false, currentRelease: undefined})),
 }))
 
-vi.mock('../../../components/paneRouter/usePaneRouter', () => ({
+vi.mock('../../hooks/useDocumentEditor', () => ({
+  useDocumentEditor: vi.fn(),
+}))
+
+vi.mock('../../hooks/usePaneRouter', () => ({
   usePaneRouter: vi.fn(() => ({
     params: {},
     setParams: vi.fn(),
@@ -37,12 +33,12 @@ vi.mock('../../../components/paneRouter/usePaneRouter', () => ({
 // The pending-mode test has to be the first one that imports the footer, so a count of 1
 // means that test's preload started the load.
 const tasksFooterLoads = vi.hoisted(() => ({count: 0}))
-vi.mock('../../../../core/tasks/plugin/TasksFooterOpenTasks', () => {
+vi.mock('../../../core/tasks/plugin/TasksFooterOpenTasks', () => {
   tasksFooterLoads.count += 1
   return {default: () => <div data-testid="tasks-footer-open-tasks" />}
 })
 
-const mockUseDocumentPane = useDocumentPane as MockedFunction<typeof useDocumentPane>
+const mockUseDocumentPane = useDocumentEditor as MockedFunction<typeof useDocumentEditor>
 const mockUsePaneRouter = usePaneRouter as MockedFunction<typeof usePaneRouter>
 
 const PUBLISH_ACTION: ResolvedAction = {
@@ -52,8 +48,8 @@ const PUBLISH_ACTION: ResolvedAction = {
 }
 
 function buildDocumentPaneValue(
-  overrides: Partial<DocumentPaneContextValue> = {},
-): DocumentPaneContextValue {
+  overrides: Partial<DocumentEditorContextValue> = {},
+): DocumentEditorContextValue {
   return {
     displayed: {_id: 'doc-123', _type: 'author'},
     documentId: 'doc-123',
@@ -70,7 +66,7 @@ function buildDocumentPaneValue(
       version: undefined,
     },
     ...overrides,
-  } as DocumentPaneContextValue
+  } as DocumentEditorContextValue
 }
 
 let TestProvider: ComponentType<{children: React.ReactNode}>
@@ -105,7 +101,7 @@ async function renderActionsWithTasksMode(
 
 beforeAll(async () => {
   TestProvider = await createTestProvider({
-    resources: [structureUsEnglishLocaleBundle],
+    resources: [documentEditorUsEnglishLocaleBundle],
   })
 })
 

@@ -9,16 +9,16 @@ import {usePerspective} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {Text, Flex, Box} from 'ui5'
 
-import {UserAvatar, AvatarSkeleton} from '../../../../core/components/userAvatar/UserAvatar'
-import {TIMELINE_ITEM_I18N_KEY_MAPPING} from '../../../../core/field/diff/components/constants'
-import {useRelativeTime} from '../../../../core/hooks/useRelativeTime'
-import {useSyncState} from '../../../../core/hooks/useSyncState'
-import {getTargetScopeId} from '../../../../core/hooks/useTargetDocumentState'
-import {isPublishedPerspective} from '../../../../core/releases/util/util'
-import {useEvents} from '../../../../core/store/events/EventsProvider'
-import {HISTORY_INSPECTOR_NAME} from '../constants'
-import {useDocumentPane} from '../useDocumentPane'
-import {useDocumentPaneInfo} from '../useDocumentPaneInfo'
+import {UserAvatar, AvatarSkeleton} from '../../../core/components/userAvatar/UserAvatar'
+import {TIMELINE_ITEM_I18N_KEY_MAPPING} from '../../../core/field/diff/components/constants'
+import {useRelativeTime} from '../../../core/hooks/useRelativeTime'
+import {useSyncState} from '../../../core/hooks/useSyncState'
+import {getTargetScopeId} from '../../../core/hooks/useTargetDocumentState'
+import {isPublishedPerspective} from '../../../core/releases/util/util'
+import {useEvents} from '../../../core/store/events/EventsProvider'
+import {HISTORY_INSPECTOR_NAME} from '../../constants'
+import {useDocumentEditor} from '../../hooks/useDocumentEditor'
+import {useDocumentEditorInfo} from '../../hooks/useDocumentEditorInfo'
 import {DocumentStatusPulse} from './DocumentStatusPulse/DocumentStatusPulse'
 
 const RELATIVE_TIME_OPTIONS = {
@@ -57,7 +57,7 @@ const DocumentStatusButton = ({
   translationKey: string
   timestamp?: string
 }) => {
-  const {onHistoryOpen, inspector, onHistoryClose} = useDocumentPane()
+  const {onHistoryOpen, inspector, onHistoryClose} = useDocumentEditor()
   const {t} = useTranslation()
   const relativeTime = useRelativeTime(timestamp, RELATIVE_TIME_OPTIONS)
 
@@ -97,7 +97,7 @@ const DocumentStatusButton = ({
 }
 
 const FallbackStatus = () => {
-  const {editState} = useDocumentPane()
+  const {editState} = useDocumentEditor()
   const {selectedPerspective} = usePerspective()
 
   function getStatus() {
@@ -166,8 +166,8 @@ const SYNCING_TIMEOUT = 1000
 const SAVED_TIMEOUT = 3000
 
 export function DocumentStatusLine() {
-  const {value, targetDocumentState} = useDocumentPane()
-  const {documentId, documentType} = useDocumentPaneInfo()
+  const {value, targetDocumentState} = useDocumentEditor()
+  const {documentId, documentType} = useDocumentEditorInfo()
   const [status, setStatus] = useState<'saved' | 'syncing' | null>(null)
 
   // The scope of the document targeted by the selected perspective (undefined while the target is

@@ -5,11 +5,11 @@ import {EventsContext} from 'sanity/_singletons'
 import {Translate, useTranslation} from 'sanity/i18n'
 import {Text, Flex, Box, Icon} from 'ui5'
 
-import {useDocumentPane} from '../useDocumentPane'
+import {useDocumentEditor} from '../../hooks/useDocumentEditor'
 import {statusText} from './RevisionStatusLine.css'
 
 export function RevisionStatusLine(): React.JSX.Element {
-  const {displayed, revisionNotFound} = useDocumentPane()
+  const {displayed, revisionNotFound} = useDocumentEditor()
   // Using the context instead of  `useEvents` because the context could not exist if the document pane is not using the events store and is instead
   // using the legacy timeline store.
   const events = use(EventsContext)

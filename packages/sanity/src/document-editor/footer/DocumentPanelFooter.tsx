@@ -1,11 +1,11 @@
 import {DialogProvider, type DialogProviderProps, PortalProvider, usePortal} from '@sanity/ui'
 import {type Dispatch, type SetStateAction, useMemo} from 'react'
 
-import {useZIndex} from '../../../../core/components/zOffsets/useZIndex'
-import {TooltipDelayGroupProvider} from '../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
-import {DOCUMENT_PANEL_PORTAL_ELEMENT} from '../../../constants'
-import {DocumentStatusBar} from '../statusBar/DocumentStatusBar'
-import {useDocumentPaneInfo} from '../useDocumentPaneInfo'
+import {useZIndex} from '../../core/components/zOffsets/useZIndex'
+import {TooltipDelayGroupProvider} from '../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
+import {DOCUMENT_PANEL_PORTAL_ELEMENT} from '../constants'
+import {useDocumentEditorInfo} from '../hooks/useDocumentEditorInfo'
+import {DocumentStatusBar} from './statusBar/DocumentStatusBar'
 
 const DIALOG_PROVIDER_POSITION: DialogProviderProps['position'] = [
   // We use the `position: fixed` for dialogs on narrower screens (first two media breakpoints).
@@ -15,7 +15,7 @@ const DIALOG_PROVIDER_POSITION: DialogProviderProps['position'] = [
   'absolute',
 ]
 
-export function DocumentLayoutFooter({
+export function DocumentPanelFooter({
   documentPanelPortalElement,
   setFooterElement,
   setActionsBoxElement,
@@ -24,7 +24,7 @@ export function DocumentLayoutFooter({
   setFooterElement: Dispatch<SetStateAction<HTMLDivElement | null>>
   setActionsBoxElement: Dispatch<SetStateAction<HTMLDivElement | null>>
 }) {
-  const {PaneFooter} = useDocumentPaneInfo().host.components
+  const {PaneFooter} = useDocumentEditorInfo().host.components
   const zOffsets = useZIndex()
   const parentPortal = usePortal()
 
