@@ -955,7 +955,7 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
     expectTypeOf<typeof FormCallbacksProvider>().not.toBeNever()
   })
   test('FormCell', () => {
-    expectTypeOf<typeof FormCell>().not.toBeNever()
+    expectTypeOf<typeof FormCell>().toBeFunction()
   })
   test('FormContainer', () => {
     expectTypeOf<typeof FormContainer>().not.toBeNever()
