@@ -35,8 +35,9 @@ interface ReleaseDocumentEditorPanelProps {
 
 /**
  * The editor of a document version in the release, beside the documents table of the release
- * detail page. The editor shows the version in the release, whatever the studio's perspective is,
- * and the header has no perspective picker, since the release decides the version.
+ * detail page. The editor shows the version in the release, whatever the studio's perspective is.
+ * The header keeps its perspective picker for now, which changes the studio's perspective, not the
+ * version this panel shows.
  *
  * @internal
  */
