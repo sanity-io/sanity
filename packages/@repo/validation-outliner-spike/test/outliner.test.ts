@@ -1,0 +1,274 @@
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import {fileURLToPath} from 'node:url'
+
+import {parseSync} from 'oxc-parser'
+import {describe, expect, test} from 'vitest'
+
+import {outlineModule} from '../src/outliner/outlineModule'
+import {analyzeModuleScope} from '../src/outliner/scope'
+import {stripTypesFromSlice} from '../src/outliner/stripTypes'
+import {createOutlinerDiskOptions} from '../src/rolldown/plugin'
+
+const FIXTURES_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../fixtures')
+const BLOG_SCHEMA_DIR = path.join(FIXTURES_DIR, 'blog-studio/schema')
+const NEGATIVE_DIR = path.join(FIXTURES_DIR, 'negative-schemas')
+
+function readFixture(absPath: string): string {
+  return fs.readFileSync(absPath, 'utf8')
+}
+
+describe('Oxc validation outliner', () => {
+  const diskOpts = createOutlinerDiskOptions()
+
+  test('outlines all validation and slug.options.isUnique sites from article.tsx with pure dependency slicing', () => {
+    const filePath = path.join(BLOG_SCHEMA_DIR, 'types/article.tsx')
+    const result = outlineModule(filePath, readFixture(filePath), diskOpts)
+
+    expect(result.changed).toBe(true)
+    expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([])
+    expect(result.skippedSites).toEqual([])
+
+    const hints = result.sites.map((s) => s.fieldPathHint)
+    expect(hints).toEqual([
+      'article.title.validation',
+      'article.slug.options.isUnique',
+      'article.slug.validation',
+      'article.lowestTemperature.validation',
+      'article.highestTemperature.validation',
+      'article.editorialCode.validation',
+      'article.featuredRank.validation',
+      'article.author.validation',
+      'article.categories.validation',
+      'article.body.block.link.href.validation',
+      'article.body.block.validation',
+      'article.body.validation',
+    ])
+
+    // Outlined chunk keeps ONLY transitive pure imports & pure module declarations
+    const chunk = result.chunkCode ?? ''
+    expect(chunk).toContain('from "@portabletext/toolkit"')
+    expect(chunk).toContain('from "../helpers/pureValidationHelpers"')
+    expect(chunk).toContain('const MAX_TITLE_LEN = 120;')
+    expect(chunk).toContain('const MIN_BODY_WORDS = 3;')
+    expect(chunk).toContain('export const __sanity_val_0 =')
+    expect(chunk).toContain('export const __sanity_val_1 = async function(slug, context)')
+    expect(chunk).toContain('export const __sanity_val_6 = function(rule)')
+
+    // Outlined chunk must NOT contain UI, CSS, React, icons, or unused Studio constants
+    expect(chunk).not.toContain('STUDIO_BADGE_TONE')
+    expect(chunk).not.toContain('@sanity/ui')
+    expect(chunk).not.toContain('@sanity/icons')
+    expect(chunk).not.toContain('article.css')
+    expect(chunk).not.toContain('ArticleTitleInput')
+    expect(chunk).not.toContain('ArticleBadgePreview')
+    expect(chunk).not.toContain('InlineStudioTag')
+    expect(chunk).not.toContain("from 'sanity'")
+    expect(chunk).not.toContain('React')
+
+    // Studio target preserves full Studio UX & rewrites callsites
+    expect(result.studioCode).toContain(
+      'import { __sanity_val_0, __sanity_val_1, __sanity_val_2, __sanity_val_3, __sanity_val_4, __sanity_val_5, __sanity_val_6, __sanity_val_7, __sanity_val_8, __sanity_val_9, __sanity_val_10, __sanity_val_11 } from "./article.tsx?sanity-validation-chunk";',
+    )
+    expect(result.studioCode).toContain('validation: __sanity_val_0')
+    expect(result.studioCode).toContain('isUnique: __sanity_val_1')
+    expect(result.studioCode).toContain('validation: __sanity_val_6')
+    expect(result.studioCode).toContain('ArticleTitleInput')
+    expect(result.studioCode).toContain('ArticleBadgePreview')
+    expect(result.studioCode).toContain('export function InlineStudioTag')
+
+    // Validation-only projection strips all UI/React/CSS/sanity/preview/components/icon
+    expect(result.validationOnlyCode).toContain('from "./article.tsx?sanity-validation-chunk"')
+    expect(result.validationOnlyCode).toContain('validation: __sanity_val_0')
+    expect(result.validationOnlyCode).toContain('isUnique: __sanity_val_1')
+    expect(result.validationOnlyCode).toContain('hidden: true')
+    expect(result.validationOnlyCode).not.toContain('@sanity/ui')
+    expect(result.validationOnlyCode).not.toContain('@sanity/icons')
+    expect(result.validationOnlyCode).not.toContain('article.css')
+    expect(result.validationOnlyCode).not.toContain('ArticleTitleInput')
+    expect(result.validationOnlyCode).not.toContain('ArticleBadgePreview')
+    expect(result.validationOnlyCode).not.toContain('InlineStudioTag')
+    expect(result.validationOnlyCode).not.toContain('defineType')
+    expect(result.validationOnlyCode).not.toContain('defineField')
+    expect(result.validationOnlyCode).not.toContain('@portabletext/toolkit')
+  })
+
+  test('slices module-level validator helper functions referenced by identifier (author.tsx)', () => {
+    const filePath = path.join(BLOG_SCHEMA_DIR, 'types/author.tsx')
+    const result = outlineModule(filePath, readFixture(filePath), diskOpts)
+
+    expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([])
+    expect(result.sites.map((s) => s.fieldPathHint)).toEqual([
+      'author.name.validation',
+      'author.handle.validation',
+      'author.email.validation',
+      'author.role.validation',
+    ])
+    expect(result.slicedDeclarations).toContain('validateAuthorHandle')
+    expect(result.chunkCode).toContain('function validateAuthorHandle(rule)')
+    expect(result.chunkCode).toContain('export const __sanity_val_1 = validateAuthorHandle;')
+    expect(result.validationOnlyCode).not.toContain('validateAuthorHandle')
+    expect(result.validationOnlyCode).not.toContain('ArticleTitleInput')
+    expect(result.validationOnlyCode).not.toContain('UserIcon')
+  })
+
+  test('strips complex TypeScript syntax cleanly when emitting JS validation chunks', async () => {
+    const source = `
+      interface Ctx { user?: { id: string } }
+      type Val = string | undefined
+      const helper = <T,>(x: T, fallback?: string): T | string => (x! as T) ?? (fallback satisfies string | undefined) ?? '';
+      export const sample = {
+        name: 'code',
+        type: 'string',
+        validation: (rule: any, ctx?: Ctx): unknown => rule.custom((val: Val) => helper<Val>(val, 'ok')),
+      }
+    `
+    const analysis = analyzeModuleScope('sample.ts', source)
+    const stripped = stripTypesFromSlice(analysis.program, source, 0, source.length)
+    expect(stripped).not.toContain('interface Ctx')
+    expect(stripped).not.toContain('type Val')
+    expect(stripped).not.toContain('<T,>')
+    expect(stripped).not.toContain('as T')
+    expect(stripped).not.toContain('satisfies')
+    expect(stripped).not.toContain('?:')
+    expect(stripped).not.toContain(': unknown')
+    const parsedJs = parseSync('sample.js', stripped, {lang: 'js'})
+    expect(parsedJs.errors).toEqual([])
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'outliner-strip-'))
+    try {
+      const mjsPath = path.join(tmpDir, 'sample.mjs')
+      fs.writeFileSync(mjsPath, stripped, 'utf8')
+      const imported = await import(mjsPath)
+      expect(imported.sample.name).toBe('code')
+    } finally {
+      fs.rmSync(tmpDir, {recursive: true, force: true})
+    }
+  })
+
+  test('flags impure React hook & JSX closure captures as non-extractable', () => {
+    const filePath = path.join(NEGATIVE_DIR, 'impureReactCapture.tsx')
+    const result = outlineModule(filePath, readFixture(filePath), diskOpts)
+
+    expect(result.sites).toEqual([])
+    expect(result.skippedSites).toHaveLength(2)
+    expect(result.diagnostics.map((d) => d.code)).toEqual([
+      'IMPURE_CLOSURE_CAPTURE',
+      'IMPURE_MODULE_INITIALIZER',
+    ])
+    expect(result.diagnostics[0].bindingName).toBe('minLen')
+    expect(result.diagnostics[1].bindingName).toBe('uiLabel')
+
+    // Even with liftClosureParams enabled, React hook closures must NOT be lifted
+    const liftedAttempt = outlineModule(filePath, readFixture(filePath), {
+      ...diskOpts,
+      liftClosureParams: true,
+    })
+    expect(liftedAttempt.sites).toEqual([])
+    expect(liftedAttempt.diagnostics.some((d) => d.code === 'LIFTED_CLOSURE_PARAM')).toBe(false)
+  })
+
+  test('flags DOM globals (window, document, localStorage) inside validation callbacks', () => {
+    const filePath = path.join(NEGATIVE_DIR, 'impureWindowAccess.ts')
+    const result = outlineModule(filePath, readFixture(filePath), diskOpts)
+
+    expect(result.sites).toEqual([])
+    expect(result.skippedSites).toHaveLength(1)
+    const bindings = result.diagnostics.map((d) => d.bindingName)
+    expect(bindings).toEqual(['window', 'document', 'localStorage'])
+    expect(result.diagnostics.every((d) => d.code === 'DOM_GLOBAL_ACCESS')).toBe(true)
+  })
+
+  test('flags captured Studio currentUser bindings while allowing context.currentUser (with optional advisory)', () => {
+    const filePath = path.join(NEGATIVE_DIR, 'impureCurrentUser.tsx')
+    const strictRes = outlineModule(filePath, readFixture(filePath), diskOpts)
+
+    const errorDiags = strictRes.diagnostics.filter((d) => d.severity === 'error')
+    expect(errorDiags).toHaveLength(2)
+    expect(errorDiags.map((d) => d.code)).toEqual([
+      'IMPURE_CURRENT_USER_BINDING',
+      'IMPURE_CURRENT_USER_BINDING',
+    ])
+    expect(errorDiags.map((d) => d.bindingName)).toEqual(['currentUser', 'activeEditor'])
+    expect(strictRes.sites.map((s) => s.fieldPathHint)).toEqual([
+      'impureCurrentUserDoc.contextScopedNote.validation',
+    ])
+
+    const warnRes = outlineModule(filePath, readFixture(filePath), {
+      ...diskOpts,
+      warnOnContextCurrentUser: true,
+    })
+    const warnings = warnRes.diagnostics.filter((d) => d.severity === 'warning')
+    expect(warnings).toHaveLength(1)
+    expect(warnings[0].code).toBe('CONTEXT_CURRENT_USER_ACCESS')
+  })
+
+  test('flags factory local variable captures by default and demonstrates parameter lifting when enabled', () => {
+    const filePath = path.join(NEGATIVE_DIR, 'factoryLocalCapture.ts')
+
+    // Default strict mode flags both factory captures
+    const strictRes = outlineModule(filePath, readFixture(filePath), diskOpts)
+    expect(strictRes.sites).toEqual([])
+    expect(strictRes.diagnostics.map((d) => d.code)).toEqual([
+      'LOCAL_CLOSURE_CAPTURE',
+      'IMPURE_CLOSURE_CAPTURE',
+    ])
+    expect(strictRes.diagnostics[0].bindingName).toBe('maxLen')
+    expect(strictRes.diagnostics[0].enclosingScope).toBe('makeBoundedField')
+    expect(strictRes.diagnostics[1].bindingName).toBe('limit')
+
+    // With liftClosureParams: true, immutable factory primitive `maxLen` is curried & lifted,
+    // while mutated `let limit` remains hard-flagged!
+    const liftedRes = outlineModule(filePath, readFixture(filePath), {
+      ...diskOpts,
+      liftClosureParams: true,
+    })
+    expect(liftedRes.sites).toHaveLength(1)
+    expect(liftedRes.sites[0].liftedParams).toEqual(['maxLen'])
+    expect(liftedRes.chunkCode).toContain(
+      'export const __sanity_val_0 = (maxLen) => (rule) => rule.required().max(maxLen);',
+    )
+    expect(liftedRes.studioCode).toContain('validation: __sanity_val_0(maxLen)')
+    expect(liftedRes.skippedSites).toHaveLength(1)
+    expect(liftedRes.diagnostics.find((d) => d.bindingName === 'limit')?.code).toBe(
+      'IMPURE_CLOSURE_CAPTURE',
+    )
+  })
+
+  test('flags UI package imports (@portabletext/react) and transitive UI module imports', () => {
+    const filePath = path.join(NEGATIVE_DIR, 'transitiveUiImport.tsx')
+    const result = outlineModule(filePath, readFixture(filePath), diskOpts)
+
+    expect(result.sites).toEqual([])
+    expect(result.diagnostics.map((d) => d.code)).toEqual([
+      'UI_IMPORT_CAPTURE',
+      'TRANSITIVE_UNSAFE_IMPORT',
+    ])
+    expect(result.diagnostics[0].suggestion).toContain('@portabletext/toolkit')
+    expect(result.diagnostics[1].bindingName).toBe('ArticleTitleInput')
+  })
+
+  test('outlines array-of-callback validation syntax (validation: [fn1, fn2])', () => {
+    const source = `
+      const PREFIX = 'ED-'
+      export const item = {
+        name: 'code',
+        type: 'string',
+        validation: [
+          (rule: any) => rule.required(),
+          (rule: any) => rule.custom((v: unknown) => typeof v === 'string' && v.startsWith(PREFIX) ? true : 'bad prefix'),
+        ],
+      }
+    `
+    const res = outlineModule('array-validation.ts', source, diskOpts)
+    expect(res.diagnostics).toEqual([])
+    expect(res.sites.map((s) => s.fieldPathHint)).toEqual([
+      'code.validation[0]',
+      'code.validation[1]',
+    ])
+    expect(res.studioCode).toMatch(/validation:\s*\[\s*__sanity_val_0,\s*__sanity_val_1,?\s*\]/)
+    expect(res.chunkCode).toContain("const PREFIX = 'ED-'")
+    expect(res.chunkCode).toContain('export const __sanity_val_0 =')
+    expect(res.chunkCode).toContain('export const __sanity_val_1 =')
+  })
+})

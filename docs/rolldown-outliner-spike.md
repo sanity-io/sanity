@@ -1,0 +1,289 @@
+# Function-Outlining Validation Extractor Spike (PALS-315 / Mode 4)
+
+**Status:** Prototype & Evaluation (`packages/@repo/validation-outliner-spike`)
+**Target:** Extract pure validation logic (`validation` callbacks and `slug.options.isUnique`) from unmodified `.ts`/`.tsx` Sanity Studio schema files into headless server and Web Worker chunks without new authoring APIs, directives, or UI import shims.
+
+---
+
+## 1. Executive Summary
+
+Mode 4 applies compiler-style **function outlining** (analogous to `babel-plugin-react-compiler` and `oxc-transform-react` closure hoisting) to ordinary Sanity schema definitions using `oxc-parser`, `RolldownMagicString`, and Rolldown v1.5 (`platform: 'neutral'`).
+
+Key findings from the spike against real `@sanity/schema` (`Schema.compile`) and `@sanity/validation` (`validateDocument`):
+
+- **Zero authoring changes:** Existing `.tsx` schema files importing React, `@sanity/ui`, `@sanity/icons/*`, `styled-components`, CSS, `components.input`, and `preview.prepare` compile unchanged across all 22 validation / `isUnique` sites in the 4-type blog schema fixture.
+- **Standalone server bundle with zero UI leakage:** The `validation-only` target emits a single self-contained ESM file (`205,306 B` minified, `61,602 B` gzipped, `0` external imports, `348` modules, `67.2 ms` warm build) that passes both AST and comment-stripped purity audits with zero React, `@sanity/ui`, `@sanity/icons`, JSX, CSS, or DOM references.
+- **Shared Studio + Web Worker split chunk:** From a single `buildStudioTarget` Rolldown pass (`83.1 ms`), Studio retains full React/UI/CSS assets while sharing a pure `6,610 B` (`2,321 B` gzipped) `sanity-validation-chunks-*.mjs` module with a `node:worker_threads` validation worker (`489,196 B` raw, `106,774 B` gzipped).
+- **100% validation marker parity:** Across 6 parity suites (including `Rule.valueOfField`, Portable Text `Rule.custom` via `@portabletext/toolkit`, async GROQ `getClient`, `getDocumentExists`, `slug.options.isUnique` with external `fetch`, `options.list`, `hidden: true` fields, and concurrent worker calls), Baseline Studio, Transformed Studio, `validation-only.min.mjs`, and `ValidationWorkerProxy` (`worker_threads` RPC) return byte-identical `{ status, complete, markers }`.
+
+---
+
+## 2. How the Outlining Pass Works
+
+Each user schema module goes through a 5-stage static pass in `packages/@repo/validation-outliner-spike/src/outliner/`:
+
+1. **Lexical Scope & Reference Resolution (`scope.ts`):** Parses the module via `oxc-parser` (`parseSync`, `visitorKeys`), maps module imports (`import type` excluded), module declarations (including individual declarators in multi-variable statements), full lexical scopes (`module`, `function`, `block`, `catch`), `var` hoisting, destructuring patterns, and identifier mutation tracking.
+2. **Site Detection (`detectSites.ts`):** Walks schema objects (`fields`, `of`, `marks.annotations`, `options`, `defineType`/`defineField`/`defineArrayMember`, plus exported definitions) to locate `validation` properties (arrow functions, function expressions, method shorthand `validation(rule) {}`, identifier references like `validationAuthorHandle`, and `[fn1, fn2]` arrays) and `options.isUnique`, while ignoring JSX, `preview`, and `components` subtrees.
+3. **Free-Variable & Transitive Closure Slicing (`analyzeClosure.ts`):** For every detected site, collects unresolved and outer-bound identifier references:
+   - Allows `SAFE_PURE_GLOBALS` (`Math`, `RegExp`, `URL`, `fetch`, `JSON`, etc.).
+   - Flags forbidden DOM globals (`window`, `document`, `localStorage`, `sessionStorage`, `navigator`, `HTMLElement`), JSX inside validation, Studio UI packages (`@sanity/ui`, `@sanity/icons/*`, `@portabletext/react`, `styled-components`), `currentUser` bindings, and `this`/`super` captures.
+   - Walks transitive module-level declarations and verifies relative imports cross-file via `inspectImportedRelativeSymbol` so a pure validator cannot accidentally pull in a component file with CSS side effects or React hooks.
+   - Emits only the pure module-level bindings and imports transitively required by valid sites into a virtual `<file>?sanity-validation-chunk` module (`outlineModule.ts`), stripping TypeScript syntax (`stripTypes.ts`).
+4. **Dual-Mode Emission (`schemaSkeleton.ts`, `plugin.ts`):**
+   - **Studio target (`mode: 'studio'`):** Keeps the original `.ts`/`.tsx` module intact (UI, JSX, icons, CSS assets, `preview.prepare`) and rewrites only outlined callsites to import `__sanity_val_N` from `./<file>?sanity-validation-chunk`. When `emitWorker` is enabled, a companion `?sanity-validation-schema` entry shares the exact same `?sanity-validation-chunk` modules for off-thread worker validation.
+   - **Server `validation-only` target (`mode: 'validation-only'`):** Projects each schema module via AST skeleton slicing (`buildValidationOnlySchemaCode`): unwraps `defineType`/`defineField`/`defineArrayMember` to plain object literals, strips UI-only schema keys (`icon`, `components`, `preview`, `description`, `initialValue`, `groups`, `orderings`, `fieldsets`, `fieldset`, `deprecated`, `__experimental_search`, UI `options`), removes UI-tainted declarations and unreachable imports/exports via fixed-point dead-code elimination, and wires the schema to `@sanity/schema` + `@sanity/validation` inside a `platform: 'neutral'` bundle.
+
+### Before & After Transformed Code (`article.tsx`)
+
+#### Input (unchanged Studio schema excerpt)
+
+```tsx
+import '../styles/article.css'
+
+import {toPlainText} from '@portabletext/toolkit'
+import {DocumentTextIcon} from '@sanity/icons/DocumentText'
+import {Text} from '@sanity/ui'
+import {defineField, defineType} from 'sanity'
+
+import {ArticleBadgePreview} from '../components/ArticleBadgePreview'
+import {ArticleTitleInput} from '../components/ArticleTitleInput'
+import {EDITORIAL_CODE_RE, validateNoForbiddenTerms} from '../helpers/pureValidationHelpers'
+
+const MAX_TITLE_LEN = 120
+const STUDIO_BADGE_TONE = 'primary' // Studio-only; unused by validation
+
+export const articleType = defineType({
+  name: 'article',
+  type: 'document',
+  icon: DocumentTextIcon,
+  fields: [
+    defineField({
+      name: 'title',
+      type: 'string',
+      description: <Text size={1}>Editorial headline. Avoid draft placeholder words.</Text>,
+      components: {input: ArticleTitleInput},
+      validation: (rule) =>
+        rule
+          .required()
+          .min(5)
+          .max(MAX_TITLE_LEN)
+          .custom((val) => validateNoForbiddenTerms(val)),
+    }),
+    // ... highestTemperature, slug.options.isUnique, author async GROQ, Portable Text body ...
+  ],
+  preview: {
+    select: {title: 'title', editorialCode: 'editorialCode'},
+    prepare({title, editorialCode}) {
+      return {
+        title,
+        subtitle: editorialCode,
+        media: <ArticleBadgePreview status={STUDIO_BADGE_TONE} />,
+      }
+    },
+  },
+})
+```
+
+#### Outlined Virtual Chunk (`article.tsx?sanity-validation-chunk`)
+
+Only pure validation imports (`@portabletext/toolkit`, `../helpers/pureValidationHelpers`) and transitive constants (`MAX_TITLE_LEN`, `MIN_BODY_WORDS`) are sliced into the chunk; `STUDIO_BADGE_TONE`, CSS, icons, React, and `sanity` are omitted:
+
+```js
+// Outlined validation chunk for article.tsx
+import {toPlainText} from '@portabletext/toolkit'
+
+import {
+  checkExternalSlugPolicy,
+  EDITORIAL_CODE_RE,
+  extractPortableTextWordCount,
+  validateNoForbiddenTerms,
+} from '../helpers/pureValidationHelpers'
+
+const MAX_TITLE_LEN = 120
+const MIN_BODY_WORDS = 3
+
+export const __sanity_val_0 = (rule) =>
+  rule
+    .required()
+    .min(5)
+    .max(MAX_TITLE_LEN)
+    .custom((val) => validateNoForbiddenTerms(val))
+
+export const __sanity_val_1 = async function (slug, context) {
+  const policyAllowed = await checkExternalSlugPolicy(slug)
+  if (!policyAllowed) {
+    return false
+  }
+  const client = context.getClient({apiVersion: '2025-01-01'})
+  const docId = context.document?._id?.replace(/^drafts\./, '') ?? ''
+  const existingCount = await client.fetch(
+    'count(*[_type == "article" && slug.current == $slug && !(_id in [$id, $draftId])])',
+    {slug, id: docId, draftId: `drafts.${docId}`},
+  )
+  return existingCount === 0
+}
+// ... __sanity_val_2 .. __sanity_val_11
+```
+
+#### Studio Target Transform (`article.tsx` in `mode: 'studio'`)
+
+```tsx
+import '../styles/article.css'
+
+import {
+  __sanity_val_0,
+  __sanity_val_1,
+  /* ..., */ __sanity_val_11,
+} from './article.tsx?sanity-validation-chunk'
+// ... original UI imports, components, icon, description JSX, and preview.prepare intact ...
+
+export const articleType = defineType({
+  name: 'article',
+  type: 'document',
+  icon: DocumentTextIcon,
+  fields: [
+    defineField({
+      name: 'title',
+      type: 'string',
+      description: <Text size={1}>Editorial headline. Avoid draft placeholder words.</Text>,
+      components: {input: ArticleTitleInput},
+      validation: __sanity_val_0,
+    }),
+    // ...
+  ],
+  preview: {/* preserved verbatim */},
+})
+```
+
+#### Server `validation-only` Target Transform (`article.tsx` in `mode: 'validation-only'`)
+
+Zero UI imports, zero `sanity` wrapper calls, zero CSS, zero UI-tainted helpers:
+
+```js
+import {
+  __sanity_val_0,
+  __sanity_val_1,
+  /* ..., */ __sanity_val_11,
+} from './article.tsx?sanity-validation-chunk'
+
+export const articleType = {
+  name: 'article',
+  title: 'Article',
+  type: 'document',
+  fields: [
+    {
+      name: 'title',
+      title: 'Title',
+      type: 'string',
+      validation: __sanity_val_0,
+    },
+    {
+      name: 'slug',
+      title: 'Slug',
+      type: 'slug',
+      options: {
+        source: 'title',
+        maxLength: 96,
+        isUnique: __sanity_val_1,
+      },
+      validation: __sanity_val_2,
+    },
+    // ...
+    {
+      name: 'internalLockFlag',
+      title: 'Internal Lock Flag',
+      type: 'boolean',
+      hidden: true,
+    },
+  ],
+}
+```
+
+---
+
+## 3. Measured Build Metrics, Purity Audit & Parity Results
+
+All measurements come from building `fixtures/blog-studio/schema/index.ts` (4 schema files, 22 outlined validation/`isUnique` sites, 3 custom React/UI components, CSS import, `@portabletext/toolkit`, async GROQ, and `fetch`).
+
+### Bundle Size, Composition & Build Time
+
+| Target / Artifact                | Build Time | Raw Size    | Minified Size | Gzipped Size         | Modules              | External Imports                            |
+| -------------------------------- | ---------- | ----------- | ------------- | -------------------- | -------------------- | ------------------------------------------- |
+| `validation-only.mjs` (cold)     | `101.9 ms` | `502,346 B` | —             | `109,343 B`          | `348`                | `0` (`[]`)                                  |
+| `validation-only.mjs` (warm)     | `67.2 ms`  | `502,346 B` | —             | `109,343 B`          | `348`                | `0` (`[]`)                                  |
+| `validation-only.min.mjs` (warm) | `74.3 ms`  | —           | `205,306 B`   | `61,602 B`           | `348`                | `0` (`[]`)                                  |
+| `studio.mjs` (with worker split) | `83.1 ms`  | `7,675 B`   | —             | `2,145 B` (raw gz)   | Studio graph         | `13` (UI/icons/React/`sanity`/shared chunk) |
+| `sanity-validation-chunks-*.mjs` | _(shared)_ | `6,610 B`   | —             | `2,321 B` (raw gz)   | `4` chunks + helpers | `0` (`[]`)                                  |
+| `worker.mjs` (`worker_threads`)  | _(shared)_ | `489,196 B` | —             | `106,774 B` (raw gz) | `342`                | `node:worker_threads`, shared chunk         |
+| `article.css` (Studio asset)     | _(shared)_ | `161 B`     | —             | —                    | `1` asset            | —                                           |
+
+Module composition of `validation-only.mjs` (`348` modules total):
+
+- **User schema + outlined chunks (`10`):** `index.ts`, `types/{article,author,category,seo}` + their 4 `?sanity-validation-chunk` virtual modules, and `helpers/pureValidationHelpers.ts` (`helpers/studioSession.ts` excluded).
+- **`@sanity/*` core validation/schema (`89`):** `@sanity/schema`, `@sanity/validation`, `@sanity/types`, `@sanity/util`.
+- **Pure dependencies (`247`):** `@portabletext/toolkit`, `lodash-es`, `date-fns`, `rxjs`, `humanize-list`, etc.
+- **Virtual entry/runtime (`2`):** `__virtual_sanity_validation_entry__.mjs` and Rolldown runtime helpers.
+
+### Automated Purity Audit
+
+`auditBundlePurity` inspects both emitted chunk module IDs / external imports and comment-stripped JS + AST unresolved free references (`oxc-parser`):
+
+- **Note on naive regex scanning:** A naive regex check on raw bundle text matched `document.body.children` inside a `lodash-es` JSDoc comment (`* _.isArray(document.body.children);`). Parsing comments via `oxc-parser` and checking both comment-stripped code and AST unresolved global references (`window`, `document`, `localStorage`, `sessionStorage`, `navigator`, `HTMLElement`) eliminates comment false positives while still catching real unguarded DOM accesses.
+- **Result (`validation-only`, shared chunk, and `worker.mjs`):** `passed: true` (`leakedModules: []`, `leakedCodePatterns: []`, `leakedDomCalls: []`, `unexpectedExternalImports: []`).
+
+### Parity & Outliner Test Results
+
+Executed via `pnpm vitest run --project=@repo/validation-outliner-spike` (`19/19` tests passing across 3 suites in `3.16s`):
+
+- **`test/outliner.test.ts` (9 tests):** Covers `article.tsx` (12 sites), `author.tsx` identifier validator slicing (`validateAuthorHandle`), complex TypeScript type-stripping execution in Node ESM, array-of-callback syntax (`validation: [fn1, fn2]`), and all 5 negative fixture classes.
+- **`test/rolldown-targets.test.ts` (4 tests):** Verifies `validation-only` purity & size invariants, dual Studio + Worker chunk sharing + CSS emission, strict failure on all 5 negative fixtures, and end-to-end execution of a parameter-lifted factory schema (`liftClosureParams: true`).
+- **`test/parity.test.ts` (6 tests):** Asserts 100% normalized `{ status, complete, markers }` equality across **(1)** Baseline Studio (`Schema.compile` + `validateDocument`), **(2)** Transformed Studio (`studio.mjs`), **(3)** Server `validation-only.min.mjs`, and **(4)** `ValidationWorkerProxy` (`node:worker_threads` RPC for `client.fetch` and `getDocumentExists`), covering:
+  - Valid `article` (`passed`, `0` markers)
+  - Sync field + cross-field `Rule.valueOfField('lowestTemperature')` + regex + method shorthand + forbidden terms + nested `seo` (`6` error markers)
+  - Portable Text word count, block-level `FIXME` validator via `@portabletext/toolkit`, and `link` annotation `href` URI rule
+  - Async GROQ `getClient` (`author.verified`), `getDocumentExists`, and `slug.options.isUnique` combining GROQ duplicate checks with external `fetch` policy checks
+  - `author` (`options.list`, identifier ref), `category` (`Rule.valueOfField('minPriority')`), `hidden: true` preservation in `validation-only`, and Studio UI/icon/`preview.prepare` preservation in `studio.mjs`
+  - Concurrent worker invocations (`Promise.all` across 4 heterogeneous documents on one `ValidationWorkerProxy` instance)
+
+---
+
+## 4. Scope & Closure Edge Cases
+
+The outliner classifies free captures inside `validation` / `isUnique` callbacks into three tiers (`fixtures/negative-schemas/`):
+
+| Case                                            | Example                                                                                    | Default Strict Behavior                                                                                | Optional Parameter Lifting (`liftClosureParams: true`)                                                                                                                           |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Pure top-level constant / regex / helper**    | `MAX_TITLE_LEN`, `EDITORIAL_CODE_RE`, `validateAuthorHandle`                               | Outlined & transitively sliced into `?sanity-validation-chunk`                                         | Outlined cleanly                                                                                                                                                                 |
+| **Pure library import**                         | `toPlainText` from `@portabletext/toolkit`                                                 | Outlined & bundled (`module-decl` / pure package)                                                      | Outlined cleanly                                                                                                                                                                 |
+| **Immutable local factory parameter / `const`** | `makeBoundedField(name, maxLen)` capturing `maxLen`                                        | Flagged as `LOCAL_CLOSURE_CAPTURE` (strict safety default)                                             | **Curried & lifted:** chunk exports `(maxLen) => (rule) => rule.required().max(maxLen)`; callsite rewritten to `__sanity_val_0(maxLen)` (`LIFTED_CLOSURE_PARAM` info diagnostic) |
+| **Mutable local `let` capture**                 | `let limit = 20; limit += 5` captured in callback                                          | Hard-flagged `IMPURE_CLOSURE_CAPTURE`                                                                  | **Never lifted** (mutation breaks snapshot guarantees)                                                                                                                           |
+| **React hook / JSX closure capture**            | `const [minLen] = useState(8)` or `uiLabel = <Badge />`                                    | Hard-flagged `IMPURE_CLOSURE_CAPTURE` / `IMPURE_MODULE_INITIALIZER`                                    | **Never lifted**                                                                                                                                                                 |
+| **DOM global access**                           | `window.location`, `document.cookie`, `localStorage`                                       | Hard-flagged `DOM_GLOBAL_ACCESS`                                                                       | Not extractable                                                                                                                                                                  |
+| **Imported Studio auth / session**              | `currentUser` or `activeEditor = getStudioCurrentUser()`                                   | Hard-flagged `IMPURE_CURRENT_USER_BINDING`                                                             | Not extractable; suggests `context.currentUser`                                                                                                                                  |
+| **Context-scoped `currentUser`**                | `validation: (rule, context) => ... context.currentUser`                                   | Outlined cleanly (optional `CONTEXT_CURRENT_USER_ACCESS` warning via `warnOnContextCurrentUser: true`) | Outlined cleanly                                                                                                                                                                 |
+| **UI package or transitive CSS/UI import**      | `toPlainText` from `@portabletext/react`; referencing `ArticleTitleInput` (imports `.css`) | Hard-flagged `UI_IMPORT_CAPTURE` / `TRANSITIVE_UNSAFE_IMPORT`                                          | Not extractable; suggests pure replacement (`@portabletext/toolkit`)                                                                                                             |
+
+### Prototype Boundaries Observed
+
+- **Schema projection assumption:** In `validation-only` mode, `schemaSkeleton.ts` expects schema definitions in module scope (or returned from pure factories whose arguments don't depend on UI imports). Schemas dynamically constructed inside React components (e.g. inside `useMemo` in a Studio workspace component) cannot run headlessly on a server and are rejected with `IMPURE_CLOSURE_CAPTURE`.
+- **Cross-file relative re-exports:** `inspectImportedRelativeSymbol` handles single-hop relative module inspection and `export { x } from './y'` re-export checks; deep multi-hop barrel re-export chains would need recursive cross-module slicing in a production bundler integration.
+- **Parameter lifting scope:** Curried lifting assumes captured factory bindings are serializable/pure at field-creation time and requires callsite rewriting in both `studioCode` and `validationOnlyCode` (already implemented for `mode: 'validation-only'` and `mode: 'studio'`). Note that a lifted `validation` site in `studio` mode still receives its factory argument at schema initialization time, while a Web Worker executing `validation-only` schema projection reconstructs the schema in-worker and calls `__sanity_val_0(maxLen)` directly.
+
+---
+
+## 5. Comparison: Mode 4 (Outliner) vs. Mode 2 (Pruning + UI Shims) vs. Mode 1 (Separate Files)
+
+| Dimension                       | Mode 1: Strict Separate Files (`*.validation.ts`)                   | Mode 2: Whole-File Oxc Pruning + UI Shims                                                                                                                                                                                  | Mode 4: Function Outliner (`?sanity-validation-chunk`)                                                                                                                                                                     |
+| ------------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Authoring migration cost**    | High — teams must refactor schemas and manually split files/imports | Zero — existing schemas stay unchanged                                                                                                                                                                                     | Zero — existing schemas stay unchanged                                                                                                                                                                                     |
+| **Fragility / false positives** | Lowest — boundary enforced by file convention                       | Medium-High — must maintain stub lists for `@sanity/ui`, icons, CSS, `styled-components`, custom components; unused runtime stubs or `defineType` side-effects can silently leak or fail when a new UI library is imported | Low-Medium — only the validation closures and their transitive pure deps enter `?sanity-validation-chunk`; `validation-only` projection eliminates UI props + UI-tainted decls without guessing arbitrary UI package shims |
+| **UI leakage surface**          | Guaranteed zero in `*.validation.ts`                                | Any missed shim or module-level side effect in a schema file enters the server bundle                                                                                                                                      | Strict allowlist/impurity diagnostics fail the build on any DOM/React/CSS/UI capture before bundling finishes                                                                                                              |
+| **Web Worker code splitting**   | Easy (already separate files), requires authoring split             | Hard — main-thread Studio and Worker cannot trivially share a single un-split schema file without duplicating code or loading UI shims                                                                                     | **Natural fit:** Studio and `worker.mjs` share the exact emitted `sanity-validation-chunks-*.mjs` (`6.6 KB` raw / `2.3 KB` gzip) automatically                                                                             |
+| **Factory closure support**     | Manual refactoring                                                  | Works only if factory file has zero non-shimmable top-level UI                                                                                                                                                             | Strict diagnostic by default; optional curried parameter lifting (`__sanity_val_N(arg)`) handles pure factories automatically                                                                                              |
+| **Implementation complexity**   | Minimal                                                             | Moderate (AST property stripping + brittle shim maintenance)                                                                                                                                                               | Moderate-High (lexical scope resolver + transitive dependency slicer + TS stripper + skeleton projector)                                                                                                                   |
+
+### Recommendation for PALS-315
+
+1. **Adopt Mode 4's `?sanity-validation-chunk` outlining pass as the primary extraction mechanism** for existing Sanity Studios: it delivers Mode 1's strict purity guarantee and shared Studio/Worker chunking without forcing schema authors into a new file layout or maintaining fragile UI stub packages (Mode 2's biggest operational risk).
+2. **Keep `liftClosureParams` opt-in (or gated behind explicit diagnostics)** so strict builds immediately surface mutable/impure factory closures, while pure configuration factories (`makeField(maxLen)`) have a deterministic automatic path.
+3. **Preserve `context.currentUser` telemetry/advisory warnings (`warnOnContextCurrentUser`)** for server-side merge gates so CI/server validators can verify whether server validation runs with an authenticated user vs service role.

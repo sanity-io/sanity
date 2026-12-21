@@ -191,6 +191,12 @@
       "entry": ["bin/*.ts"],
       "project": ["src/**/*.ts", "bin/*.ts"],
     },
+    "packages/@repo/validation-outliner-spike": {
+      // Schema fixtures are read as text by the tests, so their imports (including the
+      // negative case that imports a UI package on purpose) are only reached through them
+      "entry": ["test/**/*.ts", "fixtures/**/*.{ts,tsx}"],
+      "project": ["src/**/*.ts", "test/**/*.ts", "fixtures/**/*.{ts,tsx}"],
+    },
     "packages/@repo/test-exports": {
       // Plain `node --test` suite; the test files are the entry points, and so is the studio
       // config that the shell-load test builds with Vite
