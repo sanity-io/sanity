@@ -7,6 +7,12 @@ import {defineLocalesResources} from '../../core/i18n/helpers'
  */
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
 const documentEditorLocaleStrings = defineLocalesResources('document-editor', {
+  /** Label for the "Copy document ID" menu item */
+  'action.copy-document-id.label': 'Copy document ID',
+  /** Tooltip for the copy actions dropdown button in the document panel header */
+  'action.copy-document-url.label': 'Copy',
+  /** Label for the "Copy document URL" menu item */
+  'action.copy-link-to-document.label': 'Copy document URL',
   /** Tooltip when action button is disabled because the operation is not ready   */
   'action.delete.disabled.not-ready': 'Operation not ready',
   /** Tooltip when action button is disabled because the document does not exist */
@@ -111,6 +117,27 @@ const documentEditorLocaleStrings = defineLocalesResources('document-editor', {
     'The selected release or variant does not contain this document',
   /** Label for the "Unpublish" document action */
   'action.unpublish.label': 'Unpublish',
+
+  /** The action menu button aria-label */
+  'buttons.action-menu-button.aria-label': 'Open document actions',
+  /** The action menu button tooltip */
+  'buttons.action-menu-button.tooltip': 'Document actions',
+  /** The aria-label for the collapse pane button on the document panel header */
+  'buttons.focus-pane-button.aria-label.collapse': 'Exit focus mode (show navigation)',
+  /** The aria-label for the focus pane button on the document panel header */
+  'buttons.focus-pane-button.aria-label.focus': 'Enter focus mode (hide navigation)',
+  /** The tooltip for the collapse pane button on the document panel header */
+  'buttons.focus-pane-button.tooltip.collapse': 'Exit focus mode',
+  /** The tooltip for the focus pane button on the document panel header */
+  'buttons.focus-pane-button.tooltip.focus': 'Enter focus mode',
+  /** The aria-label for the split pane button on the document panel header */
+  'buttons.split-pane-button.aria-label': 'Split pane right',
+  /** The tool tip for the split pane button on the document panel header */
+  'buttons.split-pane-button.tooltip': 'Split pane right',
+  /** The title for the close button on the split pane on the document panel header */
+  'buttons.split-pane-close-button.title': 'Close split pane',
+  /** The title for the close group button on the split pane on the document panel header */
+  'buttons.split-pane-close-group-button.title': 'Close pane group',
 
   /** The text in the "Cancel" button in the confirm delete dialog that cancels the action and closes the dialog */
   'confirm-delete-dialog.cancel-button.text': 'Cancel',
@@ -217,6 +244,38 @@ const documentEditorLocaleStrings = defineLocalesResources('document-editor', {
   /** The text shown if a document's title via a preview value cannot be determined due to an unknown schema type */
   'doc-title.unknown-schema-type.text': 'Unknown schema type: {{schemaType}}',
 
+  /** Label of the releases menu trigger in the document header when no release is selected */
+  'document-panel-navigation.releases.button.text': 'Releases',
+  /** Placeholder of the search field in the releases menu of the document header */
+  'document-panel-navigation.releases.filter-placeholder': 'Search releases…',
+  /** A scheduled release in the releases menu of the document header: its title and publish date */
+  'document-panel-navigation.releases.item.title-with-date': '{{title}} · {{date}}',
+  /** Section header listing the releases the document can be added to, when it is in none yet */
+  'document-panel-navigation.releases.section.add-to': 'Add this document to',
+  /** Section header listing the releases the document can be added to, below the ones it is already in */
+  'document-panel-navigation.releases.section.add-to-more': 'Add to more releases',
+  /** Section header listing the releases the document has a version in, with how many */
+  'document-panel-navigation.releases.section.with-document':
+    'Releases with this document ({{count}})',
+  /** Label of the scheduled drafts menu trigger in the document header when none is open */
+  'document-panel-navigation.scheduled-drafts.button.text': 'Scheduled drafts',
+  /** Placeholder of the search field in the scheduled drafts menu of the document header */
+  'document-panel-navigation.scheduled-drafts.filter-placeholder': 'Search scheduled drafts…',
+  /** Section header listing the dates the scheduled drafts of the document go out */
+  'document-panel-navigation.scheduled-drafts.section.scheduled-for': 'Scheduled for',
+  /** Label of the variants menu trigger in the document header when no variant is selected */
+  'document-panel-navigation.variants.button.text': 'Variants',
+  /** Placeholder of the search field in the variants menu of the document header */
+  'document-panel-navigation.variants.filter-placeholder': 'Search variant definitions…',
+  /** Section header listing the variants the document has versions in, with how many */
+  'document-panel-navigation.variants.section.of-document': 'Variants of this document ({{count}})',
+  /** Section header listing the variants the document has no version in */
+  'document-panel-navigation.variants.section.other': 'Other variants',
+  /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
+  'document-panel-navigation.variants.versions-tooltip_one': '{{count}} version: {{bundles}}',
+  /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
+  'document-panel-navigation.variants.versions-tooltip_other': '{{count}} versions: {{bundles}}',
+
   /** The text for when a form is hidden */
   'document-view.form-view.form-hidden': 'This form is hidden',
   /** Fallback title shown when a form title is not provided */
@@ -244,15 +303,30 @@ const documentEditorLocaleStrings = defineLocalesResources('document-editor', {
   /** Title of the toast shown when edits have been unsynced long enough that editing is locked */
   'document-view.form-view.sync-stalled.title': "Your changes still aren't saving",
 
+  /** The description for the document favorite action */
+  'document.favorites.add-to-favorites': 'Add to favorites',
+  /** The description for the document unfavorite action */
+  'document.favorites.remove-from-favorites': 'Remove from favorites',
   /** Details about a singleton document */
   'document.singleton.details': 'This is a singleton document with id "{{documentGroupId}}"',
   /** The label describing singleton documents */
   'document.singleton.label': 'Singleton',
 
+  /** Text shown on back button visible on smaller breakpoints */
+  'pane-header.back-button.text': 'Back',
+
+  /** The text used in the document header title if there is an error */
+  'panes.document-header-title.error.text': 'Error: {{error}}',
   /** The text used in the document header title if creating a new item */
   'panes.document-header-title.new.text': 'New {{schemaType}}',
+  /** The text used in the document header title if no other title can be determined */
+  'panes.document-header-title.untitled.text': 'Untitled',
   /** The error text on the document list pane */
   'panes.document-list-pane.error.text': 'Encountered an error while fetching documents.',
+  /** The text when copy document ID operation succeeded */
+  'panes.document-operation-results.operation-success_copy-id': 'Document ID copied to clipboard',
+  /** The text when copy URL operation succeeded  */
+  'panes.document-operation-results.operation-success_copy-url': 'Document URL copied to clipboard',
 })
 
 /**

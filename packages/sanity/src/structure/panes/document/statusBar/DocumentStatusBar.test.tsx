@@ -18,7 +18,7 @@ vi.mock('sanity', async (importOriginal) => ({
 }))
 vi.mock('../useDocumentPane', () => ({useDocumentPane: vi.fn()}))
 vi.mock('../../../components/paneRouter/usePaneRouter', () => ({usePaneRouter: vi.fn()}))
-vi.mock('../documentPanel/header/DocumentGroupInventoryButton', () => ({
+vi.mock('../../../../document-editor/header/DocumentGroupInventoryButton', () => ({
   DocumentGroupInventoryButton: () => <button type="button">Manage versions</button>,
 }))
 vi.mock('./DocumentStatusBarActions', () => ({
