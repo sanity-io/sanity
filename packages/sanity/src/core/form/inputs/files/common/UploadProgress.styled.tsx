@@ -1,20 +1,21 @@
-import {styled} from 'styled-components'
-import {Flex, VStack} from 'ui5'
+import {clsx} from 'clsx'
+import {type ComponentProps} from 'react'
+import {Flex, type FlexProps, VStack, type VStackProps} from 'ui5'
 
 import {RatioBox} from '../ImageInput/ImagePreview.styled'
+import {cardWrapper, flexWrapper, leftSection} from './UploadProgress.css'
 
-export const CardWrapper = styled(RatioBox)`
-  box-sizing: border-box;
-`
+export function CardWrapper(props: ComponentProps<typeof RatioBox>) {
+  const {className, ...rest} = props
+  return <RatioBox {...rest} className={clsx(cardWrapper, className)} />
+}
 
-export const FlexWrapper = styled(Flex)`
-  box-sizing: border-box;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  overflow: clip;
-`
+export function FlexWrapper(props: FlexProps) {
+  const {className, ...rest} = props
+  return <Flex {...rest} className={clsx(flexWrapper, className)} />
+}
 
-export const LeftSection = styled(VStack)`
-  position: relative;
-  width: 60%;
-`
+export function LeftSection(props: VStackProps) {
+  const {className, ...rest} = props
+  return <VStack {...rest} className={clsx(leftSection, className)} />
+}

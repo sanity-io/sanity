@@ -2,7 +2,7 @@ import {Layer, useTheme_v2 as useThemeV2} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ComponentProps, type CSSProperties} from 'react'
 
-import {focusRingBorderStyle, focusRingStyle} from '../../components/withFocusRing/helpers'
+import {focusRingBorderStyle, focusRingStyle} from '../../components/focusRing/helpers'
 import {
   expandedLayer,
   inputBorderBoxShadowVar,
