@@ -1,0 +1,18 @@
+{
+  "blueprintVersion": "2024-10-01",
+  "resources": [
+    {
+      "type": "sanity.function.document",
+      "name": "validate-on-write",
+      "src": "functions/validate-on-write",
+      "memory": 1,
+      "timeout": 30,
+      "event": {
+        "on": ["create", "update"],
+        "filter": "_type in ['serverValidatedArticle'] && !(_id in path('validationStamp.**'))",
+        "includeDrafts": true,
+        "includeAllVersions": true
+      }
+    }
+  ]
+}

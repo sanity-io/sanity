@@ -1023,6 +1023,61 @@ describe('beta release background listeners config', () => {
   })
 })
 
+describe('beta server validation config', () => {
+  const projectId = 'ppsg7ml5'
+  const dataset = 'production'
+  const createWorker = () => new Worker('data:text/javascript,')
+
+  it('is off by default', async () => {
+    const workspace = await createWorkspaceFromConfig({projectId, dataset})
+
+    expect(workspace.beta?.serverValidation).toEqual({
+      enabled: false,
+      types: [],
+      createWorker: undefined,
+    })
+  })
+
+  it('merges plugin and root config, root last', async () => {
+    const workspace = await createWorkspaceFromConfig({
+      projectId,
+      dataset,
+      plugins: [
+        definePlugin({
+          name: 'sanity/beta-server-validation',
+          beta: {serverValidation: {enabled: true, types: ['article'], createWorker}},
+        })(),
+      ],
+      beta: {serverValidation: {types: ['post']}},
+    })
+
+    expect(workspace.beta?.serverValidation).toEqual({enabled: true, types: ['post'], createWorker})
+  })
+
+  it('needs a worker when enabled', async () => {
+    await expect(
+      createWorkspaceFromConfig({projectId, dataset, beta: {serverValidation: {enabled: true}}}),
+    ).rejects.toThrow('`beta.serverValidation.createWorker` is required')
+  })
+
+  it('throws when types is not an array of strings', async () => {
+    await expect(
+      createWorkspaceFromConfig({
+        projectId,
+        dataset,
+        beta: {
+          serverValidation: {
+            // @ts-expect-error should be an array of strings
+            types: 'article',
+          },
+        },
+      }),
+    ).rejects.toThrow(
+      'Expected `beta.serverValidation.types` to be an array of strings, but received string',
+    )
+  })
+})
+
 describe('search strategy selection', () => {
   const projectId = 'ppsg7ml5'
   const dataset = 'production'

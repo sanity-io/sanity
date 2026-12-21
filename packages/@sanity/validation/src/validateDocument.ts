@@ -28,6 +28,7 @@ import {Rule as RuleClass} from './Rule'
 import {
   type InternalValidationContext,
   type LocalReferenceTypeLookup,
+  type SkippedValidationCheck,
   type ValidationContext,
 } from './types'
 import {createBatchedGetDocumentExists} from './util/createBatchedGetDocumentExists'
@@ -433,6 +434,8 @@ export interface ValidateDocumentInternalOptions {
   currentUser?: Omit<CurrentUser, 'role'> | null
   customValidation?: boolean
   signal?: AbortSignal
+  /** Called for each check that could not run, such as one that needs a client the run lacks. */
+  onSkippedCheck?: (check: SkippedValidationCheck) => void
 }
 
 function createDocumentValidationResult(
@@ -506,6 +509,7 @@ function evaluateDocumentsInternal({
   customValidation = true,
   signal,
   validateReferenceTypes = true,
+  onSkippedCheck,
 }: Omit<ValidateDocumentInternalOptions, 'document'> & {
   documents: SanityDocument[]
   getLocalReferenceType?: LocalReferenceTypeLookup
@@ -570,6 +574,7 @@ function evaluateDocumentsInternal({
         currentUser,
         customValidation,
         signal,
+        onSkippedCheck,
         pace: createUnpacedPace(),
       })
     }),
@@ -599,6 +604,8 @@ export interface ValidateDocumentObservableOptions extends Pick<
    * while the run is in flight: a switch to `immediate` speeds the run up without restarting it.
    */
   scheduling?: BehaviorSubject<ValidationScheduling>
+  /** Called for each check that could not run, such as one that needs a client the run lacks. */
+  onSkippedCheck?: (check: SkippedValidationCheck) => void
 }
 
 const customValidationConcurrencyLimiters = new WeakMap<Schema, ConcurrencyLimiter>()
@@ -672,6 +679,7 @@ async function evaluateDocumentWithoutCancellation({
   currentUser,
   customValidation = true,
   signal,
+  onSkippedCheck,
   pace,
 }: ValidateDocumentObservableOptions & {pace: Pace}): Promise<DocumentValidationResult> {
   try {
@@ -735,6 +743,7 @@ async function evaluateDocumentWithoutCancellation({
         markIncomplete: () => {
           complete = false
         },
+        onSkippedCheck,
         pace,
       },
     }

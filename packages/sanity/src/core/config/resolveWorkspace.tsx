@@ -76,6 +76,7 @@ import {
   reactActivityModeEnabledReducer,
   releaseActionsReducer,
   releaseBackgroundListenersEnabledReducer,
+  serverValidationReducer,
   resolveProductionUrlReducer,
   scheduledDraftsEnabledReducer,
   schemaTemplatesReducer,
@@ -700,6 +701,7 @@ function buildWorkspace({
     releaseBackgroundListeners: {
       enabled: releaseBackgroundListenersEnabledReducer({config, initialValue: false}),
     },
+    serverValidation: serverValidationReducer({config}),
   }
 
   const reactActivityMode = {
