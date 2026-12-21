@@ -144,10 +144,8 @@ function NoMaximizedPaneTitle() {
 /**
  * The features of a tool that renders the editor on its own: no panes to split or go back to. The
  * inspector opens beside the form, in a resizable panel.
- *
- * @internal
  */
-export const DEFAULT_DOCUMENT_EDITOR_FEATURES: DocumentEditorFeatures = {
+const DEFAULT_DOCUMENT_EDITOR_FEATURES: DocumentEditorFeatures = {
   backButton: false,
   perspectivePicker: true,
   resizablePanes: true,
@@ -158,10 +156,8 @@ export const DEFAULT_DOCUMENT_EDITOR_FEATURES: DocumentEditorFeatures = {
 
 /**
  * A neutral pane shell for the editor, for tools that do not have panes of their own.
- *
- * @internal
  */
-export const DEFAULT_DOCUMENT_EDITOR_HOST_COMPONENTS: DocumentEditorHost['components'] = {
+const DEFAULT_DOCUMENT_EDITOR_HOST_COMPONENTS: DocumentEditorHost['components'] = {
   DocumentBannerProvider,
   DocumentPreview: DefaultDocumentPreview,
   MaximizedPaneTitle: NoMaximizedPaneTitle,

@@ -69,8 +69,4 @@ export interface PaneResizeCache {
   right: {element: HTMLElement; flex: number; width: number}
 }
 
-export type {
-  _PaneMenuGroup,
-  _PaneMenuItem,
-  _PaneMenuNode,
-} from '../../../document-editor/paneMenuNodes'
+export type {_PaneMenuItem} from '../../../document-editor/paneMenuNodes'
