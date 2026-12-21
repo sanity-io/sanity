@@ -7,7 +7,7 @@ import {type DocumentInRelease} from './types'
  * The search param of the release detail route that holds the document open in the editor panel:
  * the `_id` of its version in the release, which tells apart two variants of the same document.
  */
-export const RELEASE_DOCUMENT_SEARCH_PARAM_KEY = 'document'
+const RELEASE_DOCUMENT_SEARCH_PARAM_KEY = 'document'
 
 const EMPTY_SEARCH_PARAMS: SearchParam[] = []
 
