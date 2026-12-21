@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest'
 
-import {type VersionInfoDocumentStub} from '../../../../core/releases/store/types'
+import {type VersionInfoDocumentStub} from '../../../core/releases/store/types'
 import {getScheduledDraftForLane} from '../getScheduledDraftForLane'
 
 const VARIANT_ID = '_.variants.loyal'

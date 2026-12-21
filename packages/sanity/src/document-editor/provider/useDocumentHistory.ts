@@ -2,15 +2,15 @@ import {type ObjectSchemaType} from '@sanity/types'
 import {useMemo} from 'react'
 import {usePerspective} from 'sanity'
 
-import {useSchema} from '../../../core/hooks/useSchema'
-import {useTargetDocumentState} from '../../../core/hooks/useTargetDocumentState'
-import {getDefaultVariant} from '../../../core/perspective/getDefaultVariant'
-import {useDocumentVersions} from '../../../core/releases/hooks/useDocumentVersions'
-import {type EventsStore} from '../../../core/store/events/types'
-import {useEventsStore} from '../../../core/store/events/useEventsStore'
-import {getDraftId, getPublishedId, getVersionId} from '../../../core/util/draftUtils'
-import {getTargetDocument} from '../../../core/util/getTargetDocument'
-import {type PaneRouterContextValue} from '../../components/paneRouter/types'
+import {useSchema} from '../../core/hooks/useSchema'
+import {useTargetDocumentState} from '../../core/hooks/useTargetDocumentState'
+import {getDefaultVariant} from '../../core/perspective/getDefaultVariant'
+import {useDocumentVersions} from '../../core/releases/hooks/useDocumentVersions'
+import {type EventsStore} from '../../core/store/events/types'
+import {useEventsStore} from '../../core/store/events/useEventsStore'
+import {getDraftId, getPublishedId, getVersionId} from '../../core/util/draftUtils'
+import {getTargetDocument} from '../../core/util/getTargetDocument'
+import {type DocumentEditorPaneRouterValue} from '../hooks/usePaneRouter'
 import {type HistoryStoreProps} from './types'
 
 interface DocumentHistory {
@@ -31,7 +31,7 @@ export function useDocumentHistory({
 }: {
   documentId: string
   documentType: string
-  params: NonNullable<PaneRouterContextValue['params']>
+  params: NonNullable<DocumentEditorPaneRouterValue['params']>
 }): DocumentHistory {
   const schema = useSchema()
   const schemaType = schema.get(documentType) as ObjectSchemaType | undefined

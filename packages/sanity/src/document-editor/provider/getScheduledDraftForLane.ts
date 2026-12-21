@@ -1,5 +1,5 @@
-import {type VersionInfoDocumentStub} from '../../../core/releases/store/types'
-import {getDocumentVersionVariantId} from '../../../core/util/getDocumentVersionVariant'
+import {type VersionInfoDocumentStub} from '../../core/releases/store/types'
+import {getDocumentVersionVariantId} from '../../core/util/getDocumentVersionVariant'
 
 /**
  * The scheduled draft (release name) the pane opens for the selected variant: the `scheduledDraft`

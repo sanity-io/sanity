@@ -27,46 +27,40 @@ import {
 import {DocumentPaneContext, DocumentPaneInfoContext} from 'sanity/_singletons'
 import {useRouter} from 'sanity/router'
 
-import {getDocumentVersionType} from '../../../core/config/document/useConfiguredDocumentActionIds'
-import {pathToString} from '../../../core/field/paths/helpers'
+import {getDocumentVersionType} from '../../core/config/document/useConfiguredDocumentActionIds'
+import {pathToString} from '../../core/field/paths/helpers'
 import {
   DivergencesProvider,
   useDocumentDivergences,
-} from '../../../core/form/contexts/DivergencesProvider'
-import {ParseErrorsProvider} from '../../../core/form/studio/contexts/ParseErrors'
-import {useDocumentForm} from '../../../core/form/useDocumentForm'
-import {useDocumentIdStack} from '../../../core/hooks/useDocumentIdStack'
-import {useSchema} from '../../../core/hooks/useSchema'
-import {useTargetDocumentState} from '../../../core/hooks/useTargetDocumentState'
-import {isPerspectiveWriteable} from '../../../core/perspective/isPerspectiveWriteable'
-import {useActiveReleases} from '../../../core/releases/store/useActiveReleases'
-import {getReleaseIdFromReleaseDocumentId} from '../../../core/releases/util/getReleaseIdFromReleaseDocumentId'
-import {isGoingToUnpublish} from '../../../core/releases/util/isGoingToUnpublish'
-import {selectUpstreamVersion} from '../../../core/store/document/selectUpstreamVersion'
-import {EventsProvider} from '../../../core/store/events/EventsProvider'
-import {useCopyPaste} from '../../../core/studio/copyPaste/CopyPasteProvider'
-import {getPublishedId, isVersionId} from '../../../core/util/draftUtils'
-import {EMPTY_ARRAY} from '../../../core/util/empty'
-import {
-  isCardinalityOneRelease,
-  isPausedCardinalityOneRelease,
-} from '../../../core/util/releaseUtils'
-import {useUnique} from '../../../core/util/useUnique'
-import {useCreatableVariantInitialValue} from '../../../core/variants/hooks/useCreatableVariantInitialValue'
-import {useDocumentPaneInspector} from '../../../document-editor/inspectors/useDocumentPaneInspector'
-import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
-import {type PaneMenuItem} from '../../types'
+} from '../../core/form/contexts/DivergencesProvider'
+import {ParseErrorsProvider} from '../../core/form/studio/contexts/ParseErrors'
+import {useDocumentForm} from '../../core/form/useDocumentForm'
+import {useDocumentIdStack} from '../../core/hooks/useDocumentIdStack'
+import {useSchema} from '../../core/hooks/useSchema'
+import {useTargetDocumentState} from '../../core/hooks/useTargetDocumentState'
+import {isPerspectiveWriteable} from '../../core/perspective/isPerspectiveWriteable'
+import {useActiveReleases} from '../../core/releases/store/useActiveReleases'
+import {getReleaseIdFromReleaseDocumentId} from '../../core/releases/util/getReleaseIdFromReleaseDocumentId'
+import {isGoingToUnpublish} from '../../core/releases/util/isGoingToUnpublish'
+import {selectUpstreamVersion} from '../../core/store/document/selectUpstreamVersion'
+import {EventsProvider} from '../../core/store/events/EventsProvider'
+import {useCopyPaste} from '../../core/studio/copyPaste/CopyPasteProvider'
+import {getPublishedId, isVersionId} from '../../core/util/draftUtils'
+import {EMPTY_ARRAY} from '../../core/util/empty'
+import {isCardinalityOneRelease, isPausedCardinalityOneRelease} from '../../core/util/releaseUtils'
+import {useUnique} from '../../core/util/useUnique'
+import {useCreatableVariantInitialValue} from '../../core/variants/hooks/useCreatableVariantInitialValue'
+import {DEFAULT_MENU_ITEM_GROUPS, EMPTY_PARAMS, INSPECT_ACTION_PREFIX} from '../constants'
+import {type DocumentEditorContextValue} from '../hooks/useDocumentEditor'
+import {type DocumentEditorInfoContextValue} from '../hooks/useDocumentEditorInfo'
+import {usePaneRouter} from '../hooks/usePaneRouter'
+import {useDocumentPaneInspector} from '../inspectors/useDocumentPaneInspector'
+import {type PaneMenuItem} from '../paneMenuNodes'
 import {
   InlineChangesSwitchedOff,
   InlineChangesSwitchedOn,
 } from './__telemetry__/documentPanes.telemetry'
-import {DEFAULT_MENU_ITEM_GROUPS, EMPTY_PARAMS, INSPECT_ACTION_PREFIX} from './constants'
-import {
-  type DocumentPaneContextValue,
-  type DocumentPaneInfoContextValue,
-} from './DocumentPaneContext'
-import {useStructureDocumentEditorHost} from './structureDocumentEditorHost'
-import {type DocumentPaneProviderProps} from './types'
+import {type DocumentEditorProviderProps} from './types'
 import {useDocumentApplicationContext} from './useDocumentApplicationContext'
 import {useDocumentHistory} from './useDocumentHistory'
 import {useDocumentInitialLoadTelemetry} from './useDocumentInitialLoadTelemetry'
@@ -74,10 +68,21 @@ import {useDocumentPaneInitialValue} from './useDocumentPaneInitialValue'
 import {usePreviewUrl} from './usePreviewUrl'
 
 /**
+ * Provides the state of the document being edited on the document pane contexts.
+ *
  * @internal
  */
-export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
-  const {children, index, pane, paneKey, onFocusPath, onSetMaximizedPane, maximized = false} = props
+export function DocumentEditorProvider(props: DocumentEditorProviderProps) {
+  const {
+    children,
+    host,
+    index,
+    pane,
+    paneKey,
+    onFocusPath,
+    onSetMaximizedPane,
+    maximized = false,
+  } = props
 
   const schema = useSchema()
   const {setDocumentMeta} = useCopyPaste()
@@ -105,7 +110,6 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
   const documentIdRaw = paneOptions.id
   const documentId = getPublishedId(documentIdRaw)
   const documentType = options.type
-  const host = useStructureDocumentEditorHost(documentId)
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   const params = useUnique(paneRouter.params) || EMPTY_PARAMS
   const {selectedReleaseId, selectedPerspectiveName, selectedPerspective} = usePerspective()
@@ -480,7 +484,7 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
 
   useDocumentApplicationContext({displayedId: currentDisplayed?._id, editState})
 
-  const documentPane: DocumentPaneContextValue = useMemo(
+  const documentPane: DocumentEditorContextValue = useMemo(
     () =>
       ({
         actions,
@@ -547,7 +551,7 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
         revisionNotFound,
         lastNonDeletedRevId,
         lastRevisionDocument,
-      }) satisfies DocumentPaneContextValue,
+      }) satisfies DocumentEditorContextValue,
     [
       actions,
       activeViewId,
@@ -614,7 +618,7 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
     ],
   )
 
-  const documentPaneInfo: DocumentPaneInfoContextValue = useMemo(
+  const documentPaneInfo: DocumentEditorInfoContextValue = useMemo(
     () => ({
       actions,
       badges,
