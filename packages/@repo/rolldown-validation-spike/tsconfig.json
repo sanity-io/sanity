@@ -1,0 +1,12 @@
+{
+  "extends": "@repo/tsconfig/base.json",
+  "include": ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"],
+  "exclude": ["dist", "lib", "node_modules"],
+  "compilerOptions": {
+    "rootDir": ".",
+    "jsx": "react-jsx",
+    "lib": ["es2024", "dom"],
+    "customConditions": ["monorepo"],
+    "noUncheckedIndexedAccess": true
+  }
+}

@@ -1,0 +1,10 @@
+.wrapper {
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.badge {
+  font-weight: 600;
+  color: #1d4ed8;
+}

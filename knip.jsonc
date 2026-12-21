@@ -187,6 +187,13 @@
     "packages/@repo/release-notes": {
       "project": ["src/**/*.ts"],
     },
+    // The spike bundles its fixtures and loads `src/runtime.ts` from a spawned subprocess, so
+    // knip cannot trace either. Treat every file as an entry so dependency usage is still seen.
+    "packages/@repo/rolldown-validation-spike": {
+      "entry": ["src/**/*.ts", "test/**/*.ts", "fixtures/**/*.{ts,tsx,js}"],
+      "project": ["**/*.{ts,tsx,js}"],
+      "ignoreIssues": {"fixtures/**": ["duplicates"]},
+    },
     "packages/@repo/stable-suggestion": {
       "entry": ["bin/*.ts"],
       "project": ["src/**/*.ts", "bin/*.ts"],
