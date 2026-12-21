@@ -9,6 +9,9 @@ import {useRouter} from 'sanity/router'
 import {InsufficientPermissionsMessage} from '../../core/components/InsufficientPermissionsMessage'
 import {useDocumentOperation} from '../../core/hooks/useDocumentOperation'
 import {getPairTarget, getTargetScopeId} from '../../core/hooks/useTargetDocumentState'
+import {useGetDefaultPerspective} from '../../core/perspective/useGetDefaultPerspective'
+import {usePerspective} from '../../core/perspective/usePerspective'
+import {isPublishedPerspective} from '../../core/releases/util/util'
 import {useDocumentStore} from '../../core/store/datastores'
 import {useDocumentPairPermissions} from '../../core/store/grants/documentPairPermissions'
 import {structureLocaleNamespace} from '../i18n'
@@ -24,15 +27,18 @@ const DISABLED_REASON_KEY = {
 /** @internal */
 export const useDuplicateAction: DuplicateDocumentActionComponent = ({id, type, mapDocument}) => {
   const documentStore = useDocumentStore()
-  const {targetDocumentState} = useDocumentPane()
+  const {targetDocumentState, schemaType} = useDocumentPane()
+  const {selectedPerspective} = usePerspective()
+  const defaultPerspective = useGetDefaultPerspective()
   // The scope of the document targeted by the selected perspective (undefined when the target is
   // still resolving or the draft/published pair applies). While resolving, the action is disabled
   // below instead of silently operating on the base pair.
   const isTargetReady = targetDocumentState.status === 'ready'
   const scopeId = getTargetScopeId(targetDocumentState)
+  const isVariantTarget = isTargetReady && Boolean(targetDocumentState.variant)
 
   const {duplicate} = useDocumentOperation(id, type, getPairTarget(targetDocumentState))
-  const {navigateIntent} = useRouter()
+  const {navigateIntent, navigateUrl, resolveIntentLink} = useRouter()
   const [isDuplicating, setDuplicating] = useState(false)
 
   const [permissions, isPermissionsLoading] = useDocumentPairPermissions({
@@ -46,6 +52,14 @@ export const useDuplicateAction: DuplicateDocumentActionComponent = ({id, type, 
   const {t} = useTranslation(structureLocaleNamespace)
 
   const currentUser = useCurrentUser()
+
+  // Duplicating a non-liveEdit base document creates a draft, so staying on `published` opens an
+  // empty document pane. Variants duplicate into their own bundle (including `published`).
+  const shouldOpenInDrafts =
+    isPublishedPerspective(selectedPerspective) &&
+    defaultPerspective === 'drafts' &&
+    !schemaType?.liveEdit &&
+    !isVariantTarget
 
   const handle = useCallback(async () => {
     const dupeId = uuid()
@@ -62,10 +76,29 @@ export const useDuplicateAction: DuplicateDocumentActionComponent = ({id, type, 
 
     // only navigate to the duplicated document when the operation is successful
     await duplicateSuccess
-    navigateIntent('edit', {id: dupeId, type})
+    if (shouldOpenInDrafts) {
+      navigateUrl({
+        path: resolveIntentLink('edit', {id: dupeId, type}, [
+          ['perspective', ''],
+          ['excludedPerspectives', ''],
+        ]),
+      })
+    } else {
+      navigateIntent('edit', {id: dupeId, type})
+    }
 
     setDuplicating(false)
-  }, [documentStore.pair, duplicate, id, mapDocument, navigateIntent, type])
+  }, [
+    documentStore.pair,
+    duplicate,
+    id,
+    mapDocument,
+    navigateIntent,
+    navigateUrl,
+    resolveIntentLink,
+    shouldOpenInDrafts,
+    type,
+  ])
 
   return useMemo(() => {
     if (!isPermissionsLoading && !permissions?.granted) {

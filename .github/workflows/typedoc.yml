@@ -87,21 +87,32 @@ jobs:
           path: packages/sanity/docs/sanity-typedoc-output.json
           retention-days: 30
 
-      - name: Comment on PR
+      - name: Write report
         if: github.event_name == 'pull_request' && steps.generate.outputs.success == 'true'
-        uses: thollander/actions-comment-pull-request@24bffb9b452ba05a4f3f77933840a6a841d1b32b # v3
+        env:
+          FILE_SIZE: ${{ steps.generate.outputs.file_size }}
+          EXPORT_COUNT: ${{ steps.generate.outputs.export_count }}
+          SHA: ${{ github.sha }}
+        run: |
+          cat > "$RUNNER_TEMP/typedoc-report.md" <<EOF
+          ## 📚 TypeDoc Generation Result
+
+          ✅ **TypeDoc generated successfully!**
+
+          - **File size:** $FILE_SIZE
+          - **Total exports:** $EXPORT_COUNT
+          - **Artifact:** \`sanity-typedoc-$SHA\`
+
+          The TypeDoc JSON file has been generated and validated. All documentation scripts completed successfully.
+          EOF
+
+      - name: Publish report
+        if: github.event_name == 'pull_request' && steps.generate.outputs.success == 'true'
+        uses: ./.github/actions/pr-artifact
         with:
+          name: TypeDoc
+          file: ${{ runner.temp }}/typedoc-report.md
           comment-tag: "typedoc-result"
-          message: |
-            ## 📚 TypeDoc Generation Result
-
-            ✅ **TypeDoc generated successfully!**
-
-            - **File size:** ${{ steps.generate.outputs.file_size }}
-            - **Total exports:** ${{ steps.generate.outputs.export_count }}
-            - **Artifact:** `sanity-typedoc-${{ github.sha }}`
-
-            The TypeDoc JSON file has been generated and validated. All documentation scripts completed successfully.
 
       - name: Extract version from tag
         if: (startsWith(github.ref, 'refs/tags/v') || inputs.upload) && steps.generate.outputs.success == 'true'

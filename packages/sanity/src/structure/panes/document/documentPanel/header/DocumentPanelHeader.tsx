@@ -4,9 +4,11 @@ import {CollapseIcon} from '@sanity/icons/Collapse'
 import {ExpandIcon} from '@sanity/icons/Expand'
 import {SplitVerticalIcon} from '@sanity/icons/SplitVertical'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
-import {getTheme_v2, rgba} from '@sanity/ui/theme'
+import {Card, useTheme_v2 as useThemeV2} from '@sanity/ui'
+import {rgba} from '@sanity/ui/theme'
+import {clsx} from 'clsx'
 import {
+  type ComponentProps,
   memo,
   useCallback,
   useDeferredValue,
@@ -14,10 +16,10 @@ import {
   useRef,
   useState,
   type RefAttributes,
+  type CSSProperties,
 } from 'react'
 import {type DocumentActionDescription, useWorkspace} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {css, styled} from 'styled-components'
 import {Flex, Box} from 'ui5'
 
 import {useZIndex} from '../../../../../core/components/zOffsets/useZIndex'
@@ -48,6 +50,11 @@ import {useDocumentPane} from '../../useDocumentPane'
 import {DocumentPaneCollapsed, DocumentPaneMaximized} from './__telemetry__/focus.telemetry'
 import {CopyDocumentActions} from './CopyDocumentActions'
 import {DocumentHeaderTitle} from './DocumentHeaderTitle'
+import {
+  gradientFromColorVar,
+  horizontalScroller,
+  horizontalScrollerGradient,
+} from './DocumentPanelHeader.css'
 import {DocumentPanelNavigation} from './DocumentPanelNavigation/DocumentPanelNavigation'
 import {getHeaderPresence} from './getHeaderPresence'
 import {useChipScrollPosition} from './hook/useChipScrollPosition'
@@ -57,41 +64,18 @@ export interface DocumentPanelHeaderProps {
   menuItems: PaneMenuItem[]
 }
 
-const HorizontalScroller = styled(Card)<{$showGradient: boolean}>((props) => {
-  const theme = getTheme_v2(props.theme)
+function HorizontalScroller(props: ComponentProps<typeof Card> & {$showGradient: boolean}) {
+  const {$showGradient, className, style, ...rest} = props
+  const {color} = useThemeV2()
 
-  return css`
-    z-index: 1;
-    flex: 1;
-    position: relative;
-    > div {
-      /* scrollbar-width is not inherited, so it has to be set on the element that scrolls */
-      scrollbar-width: none;
-      &::-webkit-scrollbar {
-        width: 0;
-        height: 0;
-      }
-    }
-
-    ${
-      props.$showGradient &&
-      css`
-        &::after {
-          content: '';
-          display: block;
-          position: absolute;
-          top: 0;
-          right: 0;
-          bottom: 0;
-          width: 150px;
-          background: linear-gradient(to right, ${rgba(theme.color.bg, 0)}, var(--card-bg-color));
-          transition: 'opacity 300ms ease-out';
-          pointer-events: none;
-        }
-      `
-    }
-  `
-})
+  return (
+    <Card
+      {...rest}
+      className={clsx(horizontalScroller, $showGradient && horizontalScrollerGradient, className)}
+      style={{[gradientFromColorVar]: rgba(color.bg, 0), ...style} as CSSProperties}
+    />
+  )
+}
 
 export const DocumentPanelHeader = memo(function DocumentPanelHeader(
   _props: DocumentPanelHeaderProps & RefAttributes<HTMLDivElement>,

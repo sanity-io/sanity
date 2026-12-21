@@ -15,6 +15,10 @@ on:
   push:
     branches: [main]
 
+# Workflow-level concurrency cancels superseded runs on the same branch, while
+# job-level concurrency with `queue: max` on the backend-hitting jobs caps each
+# PR author to one active E2E suite at a time so stacked PR pushes queue cleanly
+# instead of running dozens of 24-shard suites simultaneously.
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
   cancel-in-progress: true
@@ -85,6 +89,10 @@ jobs:
     runs-on: ubuntu-latest
     needs: [check]
     if: needs.check.outputs.has_code_changes == 'true'
+    concurrency:
+      group: ${{ github.workflow }}-dataset-setup-${{ (github.event_name != 'pull_request' && format('run-{0}', github.run_id)) || (github.head_ref == 'ci/release-main' && 'release-main') || format('user-{0}', github.event.pull_request.user.login || github.actor) }}
+      cancel-in-progress: false
+      queue: max
     steps:
       - uses: actions/checkout@v7
 
@@ -198,6 +206,12 @@ jobs:
     runs-on: ubuntu-latest
     needs: [check, install, deploy-preview, dataset-setup]
     if: needs.check.outputs.has_code_changes == 'true'
+    # Include `matrix.project` and `matrix.shardIndex` so all 24 shards of one PR
+    # run in parallel while stacked PRs from the same author queue per shard slot.
+    concurrency:
+      group: ${{ github.workflow }}-playwright-test-${{ (github.event_name != 'pull_request' && format('run-{0}', github.run_id)) || (github.head_ref == 'ci/release-main' && 'release-main') || format('user-{0}', github.event.pull_request.user.login || github.actor) }}-${{ matrix.project }}-${{ matrix.shardIndex }}
+      cancel-in-progress: false
+      queue: max
     env:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
       TURBO_TEAM: ${{ vars.TURBO_TEAM }}
@@ -307,6 +321,10 @@ jobs:
     runs-on: ubuntu-latest
     needs: [check, deploy-preview, dataset-setup]
     if: needs.check.outputs.has_code_changes == 'true'
+    concurrency:
+      group: ${{ github.workflow }}-older-browsers-smoke-${{ (github.event_name != 'pull_request' && format('run-{0}', github.run_id)) || (github.head_ref == 'ci/release-main' && 'release-main') || format('user-{0}', github.event.pull_request.user.login || github.actor) }}
+      cancel-in-progress: false
+      queue: max
     container:
       # Playwright 1.41.2 with its browser builds and their system libraries. Keep it on the
       # version e2e/older-browsers/package.json pins

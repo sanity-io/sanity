@@ -102,13 +102,7 @@ export function PaneHeader(props: PaneHeaderProps & RefAttributes<HTMLDivElement
                   )}
                   {!loading && (
                     <Flex alignItems="center" gap={1}>
-                      <TitleText
-                        size={1}
-                        truncate={1}
-                        weight="semibold"
-                        forwardedAs="div"
-                        trim={true}
-                      >
+                      <TitleText size={1} truncate={1} weight="semibold" as="div" trim={true}>
                         {title}
                       </TitleText>
                       {appendTitle}

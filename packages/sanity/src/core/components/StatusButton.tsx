@@ -1,7 +1,8 @@
-import {type HTMLProps, type ReactNode, useMemo, type RefAttributes} from 'react'
-import {styled} from 'styled-components'
+import {clsx} from 'clsx'
+import {type ElementType, type HTMLProps, type ReactNode, type RefAttributes, useMemo} from 'react'
 
 import {Button, type ButtonProps} from '../../ui-components/button/Button'
+import {dot, statusButton} from './StatusButton.css'
 
 /**
  * @hidden
@@ -9,34 +10,14 @@ import {Button, type ButtonProps} from '../../ui-components/button/Button'
  */
 export type StatusButtonProps = ButtonProps & {
   ['aria-label']: HTMLProps<HTMLButtonElement>['aria-label']
-  forwardedAs?: string
+  as?: ElementType
+  forwardedAs?: ElementType
   disabled?: boolean | {reason: ReactNode}
   mode?: ButtonProps['mode']
   iconRight?: undefined
 }
 
-const StyledButton = styled(Button)`
-  position: relative;
-  /* The children in button is rendered inside a span, we need to absolutely position it. */
-  & > span:nth-child(2) {
-    position: absolute;
-    top: 6px;
-    right: 6px;
-    padding: 0;
-  }
-`
-
-const Dot = styled.div({
-  width: 4,
-  height: 4,
-  borderRadius: 3,
-  boxShadow: '0 0 0 1px var(--card-bg-color)',
-})
-
-/**
- * @hidden
- * @beta
- */
+/** @hidden @beta */
 export function StatusButton(
   props: StatusButtonProps &
     Omit<HTMLProps<HTMLButtonElement>, 'disabled' | 'ref' | 'size' | 'title'> &
@@ -44,12 +25,15 @@ export function StatusButton(
 ) {
   const {
     ref,
+    className,
     'disabled': disabledProp,
+    as,
+    forwardedAs,
     'aria-label': label,
     mode = 'bleed',
     tone,
     // `text` and `icon` stay in `restProps` so the ButtonWithText | IconButton
-    // union stays correlated when spread onto the styled component.
+    // union stays correlated when spread onto the button.
     ...restProps
   } = props
 
@@ -57,15 +41,17 @@ export function StatusButton(
   const disabled = Boolean(disabledProp)
 
   return (
-    <StyledButton
+    <Button
       data-ui="StatusButton"
       {...restProps}
       aria-label={label}
+      as={forwardedAs ?? as}
+      className={clsx(statusButton, className)}
       disabled={disabled}
       mode={mode}
       ref={ref}
     >
-      {tone && <Dot style={dotStyle} />}
-    </StyledButton>
+      {tone && <div className={dot} style={dotStyle} />}
+    </Button>
   )
 }

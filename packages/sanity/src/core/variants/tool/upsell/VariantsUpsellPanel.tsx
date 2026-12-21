@@ -1,15 +1,10 @@
 import {motion} from 'motion/react'
-import {styled} from 'styled-components'
-import {Container, Box, Flex} from 'ui5'
+import {Box, Container, Flex} from 'ui5'
 
 import {UpsellPanel} from '../../../studio/upsell/UpsellPanel'
 import {useVariantsUpsell} from '../../contexts/upsell/useVariantsUpsell'
 import {VariantIllustration} from '../resources/VariantIllustration'
-
-const Panel = styled(Container)`
-  width: auto;
-  flex-shrink: 0;
-`
+import {panel} from './VariantsUpsellPanel.css'
 
 /**
  * Empty state of the Variants tool when the plan lacks content variants. Same shape as the
@@ -35,7 +30,7 @@ export function VariantsUpsellPanel(): React.JSX.Element {
         initial={{opacity: 0}}
         transition={{duration: 0.3, ease: 'easeInOut'}}
       >
-        <Panel padding={4} paddingY={1} size={0}>
+        <Container className={panel} padding={4} paddingY={1} size={0}>
           <Flex alignItems="center" flexDirection="column">
             <VariantIllustration />
             <Box paddingTop={2}>
@@ -48,7 +43,7 @@ export function VariantsUpsellPanel(): React.JSX.Element {
               />
             </Box>
           </Flex>
-        </Panel>
+        </Container>
       </motion.div>
     </Flex>
   )

@@ -167,14 +167,23 @@ async function activateFieldActionFromKeyboard(
     )
 
   await expect.poll(() => Boolean(visibleFieldActionItem(itemName))).toBe(true)
-  // Let MenuButton's open-focus effect settle before moving focus to `item`,
-  // otherwise it can steal focus back to the first item right before Enter.
-  await new Promise<void>((resolve) =>
-    requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
-  )
   const item = visibleFieldActionItem(itemName)!
   const $item = page.elementLocator(item)
-  item.focus()
+  // MenuButton's Menu focuses index 0 via requestAnimationFrame on open (and on
+  // `<Activity>` reveal). Ensure `item` holds focus across two full frames so a
+  // late rAF cannot steal focus back to index 0 right before Enter.
+  await expect
+    .poll(async () => {
+      if (window.document.activeElement !== item) {
+        item.focus()
+        return false
+      }
+      await new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      )
+      return window.document.activeElement === item
+    })
+    .toBe(true)
   await expect.element($item).toHaveFocus()
   await userEvent.keyboard('{Enter}')
 }

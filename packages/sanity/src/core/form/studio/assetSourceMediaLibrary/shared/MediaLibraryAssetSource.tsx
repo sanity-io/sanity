@@ -1,10 +1,10 @@
 import {type AssetSourceComponentProps} from '@sanity/types'
-import {PortalProvider} from '@sanity/ui'
-import {memo, useCallback, useEffect, useMemo, useState, type RefAttributes} from 'react'
+import {memo, useCallback, useEffect, useMemo, type RefAttributes} from 'react'
 
 import {encodeJsonParams} from '../../../../../router/utils/jsonParamsEncoding'
 import {useClient} from '../../../../hooks/useClient'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
+import {StudioRootPortal} from '../../../../studio/GlobalStyle'
 import {useWorkspace} from '../../../../studio/workspace'
 import {type MediaLibraryAssetSourceIframeResolution} from '../__telemetry__/mediaLibraryAssetSource.telemetry'
 import {DEFAULT_API_VERSION} from '../constants'
@@ -61,7 +61,6 @@ function MediaLibraryAssetSourceComponent(
       }) || undefined,
     [workspace.projectId, workspace.dataset, workspace.name],
   )
-  const portalElement = useRootPortalElement()
   const handleSelectNewAsset = useCallback(() => {
     if (onChangeAction) {
       onChangeAction('select')
@@ -83,7 +82,7 @@ function MediaLibraryAssetSourceComponent(
         schemaType={schemaType}
         uploader={uploader}
       />
-      <PortalProvider element={portalElement}>
+      <StudioRootPortal>
         <SelectAssetsDialog
           pickerPersistenceKey={pickerPersistenceKey}
           dialogHeaderTitle={
@@ -119,31 +118,9 @@ function MediaLibraryAssetSourceComponent(
             onSelectNewAsset={handleSelectNewAsset}
           />
         )}
-      </PortalProvider>
+      </StudioRootPortal>
     </MediaLibraryProvider>
   )
 }
 
 export const MediaLibraryAssetSource = memo(MediaLibraryAssetSourceComponent)
-
-/**
- * A portal element appended directly to `document.body`, so Media Library
- * dialogs escape the document pane's own `PortalProvider` (which, combined
- * with the pane's `DialogProvider position="absolute"`, would confine the
- * dialog to the pane). Shared by the iframe and federated asset sources.
- *
- * @internal
- */
-export const useRootPortalElement = (): HTMLDivElement => {
-  const [container] = useState(() => document.createElement('div'))
-
-  useEffect(() => {
-    container.classList.add('media-library-portal')
-    document.body.appendChild(container)
-    return () => {
-      document.body.removeChild(container)
-    }
-  }, [container])
-
-  return container
-}

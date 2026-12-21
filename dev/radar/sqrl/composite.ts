@@ -65,12 +65,14 @@ export function logRatioRows(series: ValueMap[], references: ValueMap, keys: str
 /**
  * Headline weights for the inputs present in a row: INP takes its fixed share
  * when present, the other pillars split the rest equally, and inputs split
- * their pillar equally — so a pillar with more metrics does not weigh more.
+ * their pillar by relative weight (default 1) — so a pillar with more metrics
+ * does not weigh more.
  */
 export function headlineWeights(
   row: LogRow,
   keys: string[],
   pillarOf: (key: string) => SqrlPillarKey,
+  relativeWeightOf: (key: string) => number = () => 1,
 ): Weights {
   const byPillar = keys
     .filter((key) => row[key] !== null)
@@ -87,9 +89,10 @@ export function headlineWeights(
     return 1 / pillarCount
   }
   return Object.fromEntries(
-    [...byPillar].flatMap(([pillar, members]) =>
-      members.map((key) => [key, shareOf(pillar) / members.length]),
-    ),
+    [...byPillar].flatMap(([pillar, members]) => {
+      const totalWeight = members.reduce((total, key) => total + relativeWeightOf(key), 0)
+      return members.map((key) => [key, (shareOf(pillar) * relativeWeightOf(key)) / totalWeight])
+    }),
   )
 }
 
@@ -126,10 +129,14 @@ export function chain(
   return {levels, weights}
 }
 
-/** Equal weights over the members of one pillar that are present in the row. */
-export function pillarWeights(members: string[]): (row: LogRow) => Weights {
+/** Relative weights over the members of one pillar that are present in the row. */
+export function pillarWeights(
+  members: string[],
+  relativeWeightOf: (key: string) => number = () => 1,
+): (row: LogRow) => Weights {
   return (row) => {
     const active = members.filter((key) => row[key] !== null)
-    return Object.fromEntries(active.map((key) => [key, 1 / active.length]))
+    const totalWeight = active.reduce((total, key) => total + relativeWeightOf(key), 0)
+    return Object.fromEntries(active.map((key) => [key, relativeWeightOf(key) / totalWeight]))
   }
 }
