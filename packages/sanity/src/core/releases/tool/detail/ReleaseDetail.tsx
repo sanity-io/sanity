@@ -146,60 +146,62 @@ export function ReleaseDetail() {
       // right-anchored drawer covers the top action rail (Run release + menu) too — not just the
       // content below it.
       <Flex
-        flexDirection="column"
         flexBasis="0%"
         flexGrow={1}
         height="100%"
         overflow="hidden"
         style={{position: 'relative'}}
       >
-        <Card flex="none">
-          <ReleaseDashboardHeader
-            documents={results}
-            release={releaseInDetail}
-            inspector={inspector}
-            setInspector={setInspector}
-          />
-        </Card>
+        <Flex flexDirection="column" flexBasis="0%" flexGrow={1} height="100%">
+          <Card flex="none">
+            <ReleaseDashboardHeader
+              documents={results}
+              release={releaseInDetail}
+              inspector={inspector}
+              setInspector={setInspector}
+            />
+          </Card>
 
-        <Flex flexBasis="0%" flexGrow={1}>
-          <Flex flexDirection="column" flexBasis="0%" flexGrow={1} height="100%">
-            <Card flex={1} overflow="auto">
-              <ReleaseDashboardDetails
-                release={releaseInDetail}
-                documents={results}
-                events={releaseEvents.events}
-                loading={documentsLoading}
-              />
-              {detailContent}
-            </Card>
+          <Flex flexBasis="0%" flexGrow={1}>
+            <Flex flexDirection="column" flexBasis="0%" flexGrow={1} height="100%">
+              <Card flex={1} overflow="auto">
+                <ReleaseDashboardDetails
+                  release={releaseInDetail}
+                  documents={results}
+                  events={releaseEvents.events}
+                  loading={documentsLoading}
+                />
+                {detailContent}
+              </Card>
 
-            {/* In beta the footer's action cluster moved to the top rail and its Created status
-                moved into the properties panel, so the footer is dropped entirely. */}
+              {/* In beta the footer's action cluster moved to the top rail and its Created status
+                  moved into the properties panel, so the footer is dropped entirely. */}
+              {!variantsEnabled && (
+                <ReleaseDashboardFooter
+                  documents={results}
+                  release={releaseInDetail}
+                  events={releaseEvents.events}
+                />
+              )}
+            </Flex>
+
+            {/* Production: activity is an in-flow panel that pushes the content column aside. */}
             {!variantsEnabled && (
-              <ReleaseDashboardFooter
-                documents={results}
+              <ReleaseDashboardActivityPanel
+                events={releaseEvents}
                 release={releaseInDetail}
-                events={releaseEvents.events}
+                show={inspector === 'activity'}
               />
             )}
           </Flex>
-
-          <ReleaseDocumentEditorPanel
-            document={selectedDocument}
-            onClose={closeDocumentEditor}
-            release={releaseInDetail}
-          />
-
-          {/* Production: activity is an in-flow panel that pushes the content column aside. */}
-          {!variantsEnabled && (
-            <ReleaseDashboardActivityPanel
-              events={releaseEvents}
-              release={releaseInDetail}
-              show={inspector === 'activity'}
-            />
-          )}
         </Flex>
+
+        {/* The editor takes the full height of the pane, so the header's actions sit beside it */}
+        <ReleaseDocumentEditorPanel
+          document={selectedDocument}
+          onClose={closeDocumentEditor}
+          release={releaseInDetail}
+        />
 
         {/* Beta: activity floats as a right-anchored drawer over the entire pane (covering the
             rail), rather than pushing the layout. */}
