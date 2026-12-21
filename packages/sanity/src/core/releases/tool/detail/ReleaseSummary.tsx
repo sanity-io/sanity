@@ -38,6 +38,10 @@ export interface ReleaseSummaryProps {
   documents: DocumentInRelease[]
   release: ReleaseDocument
   isLoading?: boolean
+  /** Opens a document in the editor panel. Rows of an active release show an edit button for it. */
+  onEditDocument?: (documentId: string) => void
+  /** The `_id` of the version open in the editor panel. */
+  selectedDocumentId?: string
 }
 
 const FULL_HEIGHT_STYLE: CSSProperties = {height: '100%'}
@@ -60,7 +64,7 @@ const isBundleDocumentRow = (
   'validation' in maybeBundleDocumentRow
 
 export function ReleaseSummary(props: ReleaseSummaryProps) {
-  const {documents, isLoading = false, release} = props
+  const {documents, isLoading = false, onEditDocument, release, selectedDocumentId} = props
   const [scrollContainerRef, setScrollContainerRef] = useState<HTMLDivElement | null>(null)
   const toast = useToast()
   const {createVersion} = useReleaseOperations()
@@ -110,6 +114,9 @@ export function ReleaseSummary(props: ReleaseSummaryProps) {
     [release.metadata.title, release.state, releaseId, rowVersionType],
   )
 
+  // Only the versions of an active release can be edited
+  const canEditDocuments = release.state === 'active'
+
   const documentTableColumnDefs = useMemo(
     () =>
       getDocumentTableColumnDefs(release._id, release.state, t, {
@@ -117,8 +124,20 @@ export function ReleaseSummary(props: ReleaseSummaryProps) {
         variantsById: variantsEnabled ? variantsById : undefined,
         variantsLoading: variantsEnabled ? variantsLoading : false,
         variantsEnabled,
+        onEditDocument: canEditDocuments ? onEditDocument : undefined,
+        selectedDocumentId,
       }),
-    [release._id, release.state, t, variantsEnabled, variantsById, variantsLoading],
+    [
+      canEditDocuments,
+      onEditDocument,
+      release._id,
+      release.state,
+      selectedDocumentId,
+      t,
+      variantsEnabled,
+      variantsById,
+      variantsLoading,
+    ],
   )
 
   const handleAddDocumentClick = useCallback(() => setAddDocumentDialog(true), [])

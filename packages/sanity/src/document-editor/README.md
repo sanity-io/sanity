@@ -43,13 +43,7 @@ through the singleton contexts.
 ## Rendering the editor outside Structure
 
 `DocumentEditor` renders the whole editor (header, form, footer actions and inspectors) for one
-document. Load it lazily, through a `DocumentEditor.lazy.ts` entrypoint that re-exports it as
-`default`:
-
-```ts
-// DocumentEditor.lazy.ts
-export {DocumentEditor as default} from './DocumentEditor'
-```
+document. Load it lazily, from `DocumentEditor.lazy.ts`:
 
 ```tsx
 const DocumentEditor = lazy(() => import('../document-editor/DocumentEditor.lazy'))
