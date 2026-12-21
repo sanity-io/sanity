@@ -1,7 +1,7 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {Card} from '@sanity/ui'
 import {motion} from 'motion/react'
-import {useEffect, useMemo, useState} from 'react'
+import {useCallback, useEffect, useMemo, useState} from 'react'
 import {useRouter} from 'sanity/router'
 import {Text, Box, Flex, VStack, Icon} from 'ui5'
 
@@ -20,6 +20,8 @@ import {ReleaseDashboardActivityPanel} from './ReleaseDashboardActivityPanel'
 import {ReleaseDashboardDetails} from './ReleaseDashboardDetails'
 import {ReleaseDashboardFooter} from './ReleaseDashboardFooter'
 import {ReleaseDashboardHeader} from './ReleaseDashboardHeader'
+import {ReleaseDocumentEditorPanel} from './ReleaseDocumentEditorPanel'
+import {findReleaseDocument, useReleaseDocumentSelection} from './releaseDocumentSelection'
 import {ReleaseSummary} from './ReleaseSummary'
 import {useReleaseDocuments} from './useReleaseDocuments'
 
@@ -45,6 +47,7 @@ export function ReleaseDetail() {
     error: bundleDocumentsError,
   } = useReleaseDocuments(releaseId)
   const releaseEvents = useReleaseEvents(releaseId)
+  const {selectedDocumentId, selectDocument} = useReleaseDocumentSelection()
 
   // With content releases off, the tool lists scheduled drafts only: a link to a release reads as
   // not found, like a release that does not exist.
@@ -103,9 +106,29 @@ export function ReleaseDetail() {
     if (!releaseInDetail) return null
 
     return (
-      <ReleaseSummary isLoading={documentsLoading} documents={results} release={releaseInDetail} />
+      <ReleaseSummary
+        isLoading={documentsLoading}
+        documents={results}
+        onEditDocument={selectDocument}
+        release={releaseInDetail}
+        selectedDocumentId={selectedDocumentId}
+      />
     )
-  }, [bundleDocumentsError, documentsLoading, releaseInDetail, results, t])
+  }, [
+    bundleDocumentsError,
+    documentsLoading,
+    releaseInDetail,
+    results,
+    selectDocument,
+    selectedDocumentId,
+    t,
+  ])
+
+  const selectedDocument =
+    releaseInDetail?.state === 'active'
+      ? findReleaseDocument(results, selectedDocumentId)
+      : undefined
+  const closeDocumentEditor = useCallback(() => selectDocument(undefined), [selectDocument])
 
   if (loading) {
     return (
@@ -161,6 +184,12 @@ export function ReleaseDetail() {
               />
             )}
           </Flex>
+
+          <ReleaseDocumentEditorPanel
+            document={selectedDocument}
+            onClose={closeDocumentEditor}
+            release={releaseInDetail}
+          />
 
           {/* Production: activity is an in-flow panel that pushes the content column aside. */}
           {!variantsEnabled && (

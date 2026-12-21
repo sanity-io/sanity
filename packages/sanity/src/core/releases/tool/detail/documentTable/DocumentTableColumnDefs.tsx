@@ -1,6 +1,7 @@
 import {type ReleaseState} from '@sanity/client'
 import {CheckmarkCircleIcon} from '@sanity/icons/CheckmarkCircle'
 import {ClockIcon} from '@sanity/icons/Clock'
+import {EditIcon} from '@sanity/icons/Edit'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {Badge, Skeleton} from '@sanity/ui'
 import {toString as pathToString} from '@sanity/util/paths'
@@ -10,6 +11,7 @@ import {memo, useCallback, useEffect, useRef, useState} from 'react'
 import {IntentLink} from 'sanity/router'
 import {Text, Box, Flex, Icon} from 'ui5'
 
+import {Button} from '../../../../../ui-components/button/Button'
 import {ToneIcon} from '../../../../../ui-components/toneIcon/ToneIcon'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {EditedByAvatar} from '../../../../components/documentTable/EditedByCell'
@@ -193,6 +195,31 @@ const documentActionColumn: (
   },
 })
 
+function EditDocumentButton({
+  documentId,
+  label,
+  onEditDocument,
+  selected,
+}: {
+  documentId: string
+  label: string
+  onEditDocument: (documentId: string) => void
+  selected: boolean
+}) {
+  return (
+    <Button
+      aria-label={label}
+      aria-pressed={selected}
+      data-testid={`edit-document-button-${documentId}`}
+      icon={EditIcon}
+      mode="bleed"
+      onClick={() => onEditDocument(documentId)}
+      selected={selected}
+      tooltipProps={{content: label, portal: true}}
+    />
+  )
+}
+
 /** Resolves a document's variant definition from its `_system.variants[0]._ref` (full variant id). */
 function resolveDocumentVariant(
   document: BundleDocumentRow['document'],
@@ -230,6 +257,13 @@ export const getDocumentTableColumnDefs: (
      * behind the flag-off path would leak into production Releases detail + scheduled drafts.
      */
     variantsEnabled?: boolean
+    /**
+     * Opens a row's document in the release detail page's editor panel, with the `_id` of its
+     * version. Rows show an edit button only when this is set.
+     */
+    onEditDocument?: (documentId: string) => void
+    /** The `_id` of the version open in the editor panel, whose edit button shows as selected. */
+    selectedDocumentId?: string
   },
 ) => Column<BundleDocumentRow>[] = (releaseId, releaseState, t, options) => {
   // Beta layout gate. Off (production) = the exact column set from before this redesign, since
@@ -331,20 +365,54 @@ export const getDocumentTableColumnDefs: (
         ) : (
           <Headers.TableHeaderSearch {...props} placeholder={t('search-documents-placeholder')} />
         ),
-      cell: ({cellProps, datum}) => (
-        <Box {...cellProps} flexBasis="0%" flexGrow={1} padding={1} paddingRight={2}>
-          {datum.isPending || datum.isLoading ? (
-            <SanityDefaultPreview isPlaceholder />
-          ) : (
-            <MemoReleaseDocumentPreview
-              item={datum}
-              releaseId={releaseId}
-              releaseState={releaseState}
-              documentRevision={datum.document._rev}
+      cell: ({cellProps, datum}) => {
+        if (datum.isPending || datum.isLoading) {
+          return (
+            <Box {...cellProps} flexBasis="0%" flexGrow={1} padding={1} paddingRight={2}>
+              <SanityDefaultPreview isPlaceholder />
+            </Box>
+          )
+        }
+
+        const preview = (
+          <MemoReleaseDocumentPreview
+            item={datum}
+            releaseId={releaseId}
+            releaseState={releaseState}
+            documentRevision={datum.document._rev}
+          />
+        )
+
+        if (!options?.onEditDocument) {
+          return (
+            <Box {...cellProps} flexBasis="0%" flexGrow={1} padding={1} paddingRight={2}>
+              {preview}
+            </Box>
+          )
+        }
+
+        return (
+          <Flex
+            {...cellProps}
+            alignItems="center"
+            flexBasis="0%"
+            flexGrow={1}
+            gap={1}
+            padding={1}
+            paddingRight={2}
+          >
+            <Box flexBasis="0%" flexGrow={1} style={{minWidth: 0}}>
+              {preview}
+            </Box>
+            <EditDocumentButton
+              documentId={datum.document._id}
+              label={t('action.edit-document')}
+              onEditDocument={options.onEditDocument}
+              selected={options.selectedDocumentId === datum.document._id}
             />
-          )}
-        </Box>
-      ),
+          </Flex>
+        )
+      },
     },
     // Beta splits authorship into two columns ("Last edited" time + "Edited by" person). Production
     // (flag off) keeps the single combined "Edited" column (time + last-editor avatar) it had before

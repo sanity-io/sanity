@@ -2,7 +2,7 @@ import {describe, expect, it} from 'vitest'
 
 import {getPublishedId} from '../../../util/draftUtils'
 import {getReleaseIdFromReleaseDocumentId} from '../../util/getReleaseIdFromReleaseDocumentId'
-import {getReleaseDocumentIntent} from './getReleaseDocumentIntent'
+import {getReleaseDocumentIntent, getReleaseDocumentPerspective} from './getReleaseDocumentIntent'
 
 const RELEASE_ID = '_.releases.rTest'
 const RELEASE_NAME = getReleaseIdFromReleaseDocumentId(RELEASE_ID)
@@ -93,5 +93,25 @@ describe('getReleaseDocumentIntent', () => {
       ['variant', 'variant:alpha-audience'],
       ['perspective', 'published'],
     ])
+  })
+})
+
+describe('getReleaseDocumentPerspective', () => {
+  it('opens a version in its release', () => {
+    expect(getReleaseDocumentPerspective({releaseId: RELEASE_ID})).toEqual({
+      perspectiveName: RELEASE_NAME,
+      variantName: undefined,
+    })
+  })
+
+  it('selects the variant the version targets, as the intent links it', () => {
+    const {variantName} = getReleaseDocumentPerspective({
+      releaseId: RELEASE_ID,
+      variantId: '_.variants.nordic',
+    })
+    const {searchParams} = getReleaseDocumentIntent({...base, variantId: '_.variants.nordic'})
+
+    expect(variantName).toBeDefined()
+    expect(searchParams).toContainEqual(['variant', variantName])
   })
 })
