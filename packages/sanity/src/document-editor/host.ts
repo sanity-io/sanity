@@ -15,6 +15,12 @@ import {type _PaneMenuGroup, type _PaneMenuItem, type _PaneMenuNode} from './pan
  */
 export interface DocumentEditorFeatures {
   backButton: boolean
+  /**
+   * Whether the header shows the document's perspectives (published, drafts, releases and other
+   * versions), which switch the version the editor shows. Defaults to `true`. A tool that decides
+   * the version itself, like the releases tool, turns it off.
+   */
+  perspectivePicker?: boolean
   resizablePanes: boolean
   reviewChanges: boolean
   splitPanes: boolean

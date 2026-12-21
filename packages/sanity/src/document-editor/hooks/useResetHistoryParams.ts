@@ -1,12 +1,14 @@
 import {useEffect, useRef, useEffectEvent} from 'react'
 import {usePerspective} from 'sanity'
 
-import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
-import {EMPTY_PARAMS} from './constants'
+import {EMPTY_PARAMS} from '../constants'
+import {usePaneRouter} from './usePaneRouter'
 
 /**
  * This hooks takes care of resetting the history related params when the perspective changes.
- * It needs to be placed in a stable component, like the `DocumentPane`, which won't be unmounted when the perspective changes.
+ * It needs to be placed in a stable component, like Structure's `DocumentPane` or `DocumentEditor`, which won't be unmounted when the perspective changes.
+ *
+ * @internal
  */
 export function useResetHistoryParams() {
   const {params = EMPTY_PARAMS, setParams} = usePaneRouter()
