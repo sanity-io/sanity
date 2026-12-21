@@ -15,12 +15,12 @@ import {
   isPausedCardinalityOneRelease,
 } from '../../../../../core/util/releaseUtils'
 import {isDraftVersion} from '../../../../../core/util/versionsUtils'
+import {type DocumentBannerDescription} from '../../../../../document-editor/banners/types'
 import {getNavigationBadges} from '../../../../../document-editor/header/DocumentPanelNavigation/badges/getNavigationBadges'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {useDocumentPane} from '../../useDocumentPane'
 import {getDisplayedVariantTarget, useFormBannersAllowed} from './bannerConditions'
-import {type DocumentBannerDescription} from './types'
 
 /**
  * Whether editing the draft would override the document's scheduled draft: both belong to the

@@ -29,7 +29,7 @@ vi.mock('./DocumentStatusLine', () => ({DocumentStatusLine: () => <div />}))
 vi.mock('./DocumentBadges', () => ({DocumentBadges: () => <div />}))
 vi.mock('./useResizeObserver', () => ({useResizeObserver: vi.fn()}))
 
-const mockUseDocumentPane = useDocumentEditor as MockedFunction<typeof useDocumentEditor>
+const mockUseDocumentEditor = useDocumentEditor as MockedFunction<typeof useDocumentEditor>
 const mockUsePaneRouter = usePaneRouter as MockedFunction<typeof usePaneRouter>
 
 describe('DocumentStatusBar', () => {
@@ -46,7 +46,7 @@ describe('DocumentStatusBar', () => {
   })
 
   it('keeps Manage versions when the published perspective has no published document', async () => {
-    mockUseDocumentPane.mockReturnValue({
+    mockUseDocumentEditor.mockReturnValue({
       editState: {ready: true, published: null},
       revisionNotFound: false,
       targetDocumentState: {status: 'ready', targetDocument: null},
@@ -62,7 +62,7 @@ describe('DocumentStatusBar', () => {
 
   it('leaves out Manage versions with the default config, where the inventory is off', async () => {
     const DefaultProvider = await createTestProvider()
-    mockUseDocumentPane.mockReturnValue({
+    mockUseDocumentEditor.mockReturnValue({
       editState: {ready: true, published: null},
       revisionNotFound: false,
       targetDocumentState: {status: 'ready', targetDocument: null},
@@ -78,7 +78,7 @@ describe('DocumentStatusBar', () => {
     const InventoryOffProvider = await createTestProvider({
       config: {beta: {documentGroupInventory: {enabled: false}}},
     })
-    mockUseDocumentPane.mockReturnValue({
+    mockUseDocumentEditor.mockReturnValue({
       editState: {ready: true, published: null},
       revisionNotFound: false,
       targetDocumentState: {status: 'ready', targetDocument: null},

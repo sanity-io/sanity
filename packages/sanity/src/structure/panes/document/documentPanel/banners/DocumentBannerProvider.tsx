@@ -1,6 +1,11 @@
 import {type ReactNode} from 'react'
 import {DocumentBannerContext} from 'sanity/_singletons'
 
+import {
+  type DocumentBannerDescription,
+  type DocumentBannerId,
+  type ShownDocumentBanner,
+} from '../../../../../document-editor/banners/types'
 import {useArchivedReleaseDocumentBanner} from './ArchivedReleaseDocumentBanner'
 import {useCanvasLinkedBanner} from './CanvasLinkedBanner'
 import {useChooseNewDocumentDestinationBanner} from './ChooseNewDocumentDestinationBanner'
@@ -16,11 +21,6 @@ import {useRevisionNotFoundBanner} from './RevisionNotFoundBanner'
 import {useScheduledDraftOverrideBanner} from './ScheduledDraftOverrideBanner'
 import {useScheduledReleaseBanner} from './ScheduledReleaseBanner'
 import {useSeeDraftBanner} from './SeeDraftBanner'
-import {
-  type DocumentBannerDescription,
-  type DocumentBannerId,
-  type ShownDocumentBanner,
-} from './types'
 import {useUnpublishedDocumentBanner} from './UnpublishedDocumentBanner'
 import {useVariantDefinitionNotFoundBanner} from './VariantDefinitionNotFoundBanner'
 

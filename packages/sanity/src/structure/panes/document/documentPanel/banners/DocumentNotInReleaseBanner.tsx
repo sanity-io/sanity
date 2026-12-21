@@ -17,11 +17,11 @@ import {isGoingToUnpublish} from '../../../../../core/releases/util/isGoingToUnp
 import {isAgentBundleName} from '../../../../../core/store/agent/createAgentBundlesStore'
 import {isNewDocument} from '../../../../../core/store/document/isNewDocument'
 import {isSystemBundle} from '../../../../../core/util/draftUtils'
+import {BannerAction} from '../../../../../document-editor/banners/Banner'
+import {type DocumentBannerDescription} from '../../../../../document-editor/banners/types'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {useDocumentPane} from '../../useDocumentPane'
-import {BannerAction} from './Banner'
 import {isScheduledRelease} from './bannerConditions'
-import {type DocumentBannerDescription} from './types'
 
 // How long to wait after user hit the "Add to release"-button before displaying the "waiting…" toast
 const TOAST_DELAY = 1000

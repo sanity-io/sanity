@@ -14,13 +14,13 @@ import {
   DISCARD_CHANGES_DISABLED_REASON,
   PUBLISH_DISABLED_REASON,
 } from '../../../../../document-editor/actions/documentActions/operationDisabledReasons'
+import {type DocumentBannerDescription} from '../../../../../document-editor/banners/types'
 import {Button} from '../../../../../ui-components/button/Button'
 import {hasObsoleteDraft} from '../../../../hasObsoleteDraft'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {useDocumentPane} from '../../useDocumentPane'
 import {ResolvedLiveEdit} from './__telemetry__/DraftLiveEditBanner.telemetry'
 import {useIsFormView} from './bannerConditions'
-import {type DocumentBannerDescription} from './types'
 
 /**
  * A draft is left over while the draft model is off, or for a live-edit type (base or

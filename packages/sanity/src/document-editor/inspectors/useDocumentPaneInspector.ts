@@ -1,0 +1,194 @@
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
+import {type DocumentInspector} from 'sanity'
+
+import {useWorkspace} from '../../core/studio/workspace'
+import {
+  resolveChangesInspectorTab,
+  INSPECT_ACTION_PREFIX,
+  HISTORY_INSPECTOR_NAME,
+} from '../constants'
+import {type DocumentEditorPaneRouterValue} from '../hooks/usePaneRouter'
+import {type DocumentEditorFeatures} from '../host'
+import {type PaneMenuItem} from '../paneMenuNodes'
+import {type DocumentHistoryOpenPath} from './__telemetry__/documentHistory.telemetry'
+import {useDocumentHistoryTelemetry} from './useDocumentHistoryTelemetry'
+
+export function useDocumentPaneInspector({
+  documentId,
+  documentType,
+  features,
+  params,
+  setParams,
+}: {
+  params: NonNullable<DocumentEditorPaneRouterValue['params']>
+  documentId: string
+  documentType: string
+  features: Pick<DocumentEditorFeatures, 'reviewChanges'>
+  setParams: (params: Record<string, string | undefined>) => void
+}) {
+  const workspace = useWorkspace()
+  const inspectorsResolver = workspace.document.inspectors
+
+  const inspectors: DocumentInspector[] = useMemo(
+    () => inspectorsResolver({documentId, documentType}),
+    [documentId, documentType, inspectorsResolver],
+  )
+
+  const [inspectorName, setInspectorName] = useState<string | null>(() => params.inspect || null)
+
+  // Handle inspector name changes from URL
+  const inspectParamRef = useRef<string | undefined>(params.inspect)
+  useEffect(() => {
+    if (inspectParamRef.current !== params.inspect) {
+      inspectParamRef.current = params.inspect
+      setInspectorName(params.inspect || null)
+    }
+  }, [params.inspect])
+
+  const currentInspector = useMemo(
+    () => inspectors?.find((i) => i.name === inspectorName),
+    [inspectors, inspectorName],
+  )
+  const historyInspector = useMemo(
+    () => inspectors.find((i) => i.name === HISTORY_INSPECTOR_NAME),
+    [inspectors],
+  )
+
+  const changesOpen = currentInspector?.name === HISTORY_INSPECTOR_NAME
+  const activeTab = resolveChangesInspectorTab(params.changesInspectorTab)
+
+  const {recordOpenIntent, recordOpenTab} = useDocumentHistoryTelemetry({changesOpen, activeTab})
+
+  const closeInspector = useCallback(
+    (closeInspectorName?: string) => {
+      const inspector = closeInspectorName && inspectors.find((i) => i.name === closeInspectorName)
+
+      if (closeInspectorName && !inspector) {
+        console.warn(`No inspector named "${closeInspectorName}"`)
+        return
+      }
+
+      if (!currentInspector) {
+        return
+      }
+
+      if (inspector) {
+        const result = inspector.onClose?.({params}) ?? {params}
+
+        setInspectorName(null)
+        inspectParamRef.current = undefined
+
+        setParams({...result.params, inspect: undefined})
+
+        return
+      }
+
+      if (currentInspector) {
+        const result = currentInspector.onClose?.({params}) ?? {params}
+
+        setInspectorName(null)
+        inspectParamRef.current = undefined
+
+        setParams({...result.params, inspect: undefined})
+      }
+    },
+    [currentInspector, inspectors, params, setParams],
+  )
+
+  const openInspector = useCallback(
+    (nextInspectorName: string, paneParams?: Record<string, string>) => {
+      const nextInspector = inspectors.find((i) => i.name === nextInspectorName)
+
+      if (!nextInspector) {
+        console.warn(`No inspector named "${nextInspectorName}"`)
+        return
+      }
+
+      // if the inspector is already open, only update params
+      if (currentInspector?.name === nextInspector.name) {
+        setParams({...params, ...paneParams, inspect: nextInspector.name})
+        return
+      }
+
+      let currentParams = params
+
+      if (currentInspector) {
+        const closeResult = nextInspector.onClose?.({params: currentParams}) ?? {
+          params: currentParams,
+        }
+
+        currentParams = closeResult.params
+      }
+
+      const result = nextInspector.onOpen?.({params: currentParams}) ?? {params: currentParams}
+
+      setInspectorName(nextInspector.name)
+      inspectParamRef.current = nextInspector.name
+
+      const nextParams: Record<string, string | undefined> = {
+        ...result.params,
+        ...paneParams,
+        inspect: nextInspector.name,
+      }
+
+      if (nextInspector.name === HISTORY_INSPECTOR_NAME) {
+        recordOpenTab(resolveChangesInspectorTab(nextParams.changesInspectorTab))
+      }
+
+      setParams(nextParams)
+    },
+    [currentInspector, inspectors, params, recordOpenTab, setParams],
+  )
+  const handleHistoryClose = useCallback(() => {
+    if (historyInspector) {
+      closeInspector(historyInspector.name)
+    }
+  }, [closeInspector, historyInspector])
+
+  const handleHistoryOpen = useCallback(
+    (openPath: DocumentHistoryOpenPath) => {
+      if (!features.reviewChanges) {
+        return
+      }
+
+      if (historyInspector) {
+        recordOpenIntent(openPath)
+        openInspector(historyInspector.name, {changesInspectorTab: 'review'})
+      }
+    },
+    [features.reviewChanges, openInspector, historyInspector, recordOpenIntent],
+  )
+
+  const handleInspectorAction = useCallback(
+    (item: PaneMenuItem) => {
+      if (typeof item.action !== 'string') return false
+      const nextInspectorName = item.action.slice(INSPECT_ACTION_PREFIX.length)
+      const nextInspector = inspectors.find((i) => i.name === nextInspectorName)
+
+      if (nextInspector) {
+        if (nextInspector.name === inspectorName) {
+          closeInspector(nextInspector.name)
+        } else {
+          if (nextInspector.name === HISTORY_INSPECTOR_NAME) {
+            recordOpenIntent('pane_menu')
+          }
+          openInspector(nextInspector.name)
+        }
+        return true
+      }
+      return false
+    },
+    [closeInspector, inspectorName, inspectors, openInspector, recordOpenIntent],
+  )
+
+  return {
+    changesOpen,
+    currentInspector,
+    inspectors,
+    closeInspector,
+    openInspector,
+    handleHistoryClose,
+    handleHistoryOpen,
+    handleInspectorAction,
+  }
+}

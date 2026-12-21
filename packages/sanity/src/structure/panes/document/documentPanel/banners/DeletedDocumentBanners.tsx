@@ -7,11 +7,11 @@ import {useRouter} from 'sanity/router'
 import {Text} from 'ui5'
 
 import {useDocumentOperation} from '../../../../../core/hooks/useDocumentOperation'
+import {BannerAction} from '../../../../../document-editor/banners/Banner'
+import {type DocumentBannerDescription} from '../../../../../document-editor/banners/types'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {useDocumentPane} from '../../useDocumentPane'
-import {BannerAction} from './Banner'
 import {getArchivedSelectedRelease, useFormBannersAllowed, useIsFormView} from './bannerConditions'
-import {type DocumentBannerDescription} from './types'
 
 /**
  * The document was deleted. Restore brings back its last revision. It does not wait for the

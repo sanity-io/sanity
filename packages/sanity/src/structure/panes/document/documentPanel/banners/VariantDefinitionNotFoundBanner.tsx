@@ -3,9 +3,9 @@ import {useTranslation} from 'sanity/i18n'
 import {Text} from 'ui5'
 
 import {useSetVariant} from '../../../../../core/perspective/useSetVariant'
+import {type DocumentBannerDescription} from '../../../../../document-editor/banners/types'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {useVariantBannerCase} from './bannerConditions'
-import {type DocumentBannerDescription} from './types'
 
 /**
  * Shown when the variant requested via the router sticky param matches no `system.variant`

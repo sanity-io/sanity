@@ -3,9 +3,9 @@ import {Translate, useTranslation} from 'sanity/i18n'
 import {Text} from 'ui5'
 
 import {usePausedScheduledDraft} from '../../../../../core/singleDocRelease/hooks/usePausedScheduledDraft'
+import {type DocumentBannerDescription} from '../../../../../document-editor/banners/types'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {useDocumentPane} from '../../useDocumentPane'
-import {type DocumentBannerDescription} from './types'
 
 /** The pane shows a scheduled draft that is paused. */
 export function usePausedScheduledDraftBanner(): DocumentBannerDescription | null {

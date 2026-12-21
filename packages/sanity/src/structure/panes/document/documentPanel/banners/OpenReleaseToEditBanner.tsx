@@ -13,10 +13,10 @@ import {getReleaseIdFromReleaseDocumentId} from '../../../../../core/releases/ut
 import {getReleaseTone} from '../../../../../core/releases/util/getReleaseTone'
 import {getVersionFromId, isSystemBundle, isVersionId} from '../../../../../core/util/draftUtils'
 import {isCardinalityOneRelease} from '../../../../../core/util/releaseUtils'
+import {type DocumentBannerDescription} from '../../../../../document-editor/banners/types'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {useDocumentPane} from '../../useDocumentPane'
 import {useFormBannersAllowed} from './bannerConditions'
-import {type DocumentBannerDescription} from './types'
 
 function VersionBadge({
   displayTitle,

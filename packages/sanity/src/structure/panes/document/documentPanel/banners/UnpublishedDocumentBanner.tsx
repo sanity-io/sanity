@@ -9,10 +9,10 @@ import {VersionInlineBadge} from '../../../../../core/releases/components/Versio
 import {isReleaseDocument} from '../../../../../core/releases/store/types'
 import {getReleaseTone} from '../../../../../core/releases/util/getReleaseTone'
 import {isGoingToUnpublish} from '../../../../../core/releases/util/isGoingToUnpublish'
+import {type DocumentBannerDescription} from '../../../../../document-editor/banners/types'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {useDocumentPane} from '../../useDocumentPane'
 import {useFormBannersAllowed} from './bannerConditions'
-import {type DocumentBannerDescription} from './types'
 
 function VersionBadge({
   children,

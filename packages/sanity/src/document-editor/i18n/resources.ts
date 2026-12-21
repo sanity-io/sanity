@@ -139,6 +139,22 @@ const documentEditorLocaleStrings = defineLocalesResources('document-editor', {
   /** The title for the close group button on the split pane on the document panel header */
   'buttons.split-pane-close-group-button.title': 'Close pane group',
 
+  /** The description for the changes banner */
+  'changes.banner.description':
+    'Showing the history for the <strong>{{perspective}}</strong> version of this document.',
+  /** The tooltip for the changes banner */
+  'changes.banner.tooltip':
+    'This view shows the changes that occurred in a specific version of this document. Select a different version to see its changes',
+  /** The label for the history tab in the changes inspector */
+  'changes.tab.history': 'History',
+  /** The label for the review tab in the changes inspector */
+  'changes.tab.review-changes': 'Review changes',
+
+  /** The string used to label draft documents */
+  'compare-versions.status.draft': 'Draft',
+  /** The string used to label published documents */
+  'compare-versions.status.published': 'Published',
+
   /** The text in the "Cancel" button in the confirm delete dialog that cancels the action and closes the dialog */
   'confirm-delete-dialog.cancel-button.text': 'Cancel',
   /** Used in `confirm-delete-dialog.cdr-summary.title` */
@@ -244,6 +260,35 @@ const documentEditorLocaleStrings = defineLocalesResources('document-editor', {
   /** The text shown if a document's title via a preview value cannot be determined due to an unknown schema type */
   'doc-title.unknown-schema-type.text': 'Unknown schema type: {{schemaType}}',
 
+  /** Accessibility label for the close button of the "Inspect" inspector */
+  'document-inspector.close-button.aria-label': 'Close inspector',
+  /** Tooltip text shown for the close button of the document inspector */
+  'document-inspector.close-button.tooltip': 'Close',
+  /** Accessibility label and tooltip of the button on the top line of the "Inspect" inspector, which copies the whole document */
+  'document-inspector.copy-document-button.label': 'Copy document',
+  /** Accessibility label and tooltip of the button of a line in the "Inspect" inspector, right after it copied the line's value */
+  'document-inspector.copy-value-button.copied': 'Copied',
+  /** Accessibility label and tooltip of the button that copies the value of a line in the "Inspect" inspector */
+  'document-inspector.copy-value-button.label': 'Copy value',
+  /** Title of the toast shown when the "Inspect" inspector could not copy a line's value */
+  'document-inspector.copy-value-toast.title-failed': 'Failed to copy value',
+  /** Accessibility label for the close button shown when an inspector panel failed to render */
+  'document-inspector.error.close-button.aria-label': 'Close panel',
+  /** Text explaining that the inspector panel failed to render */
+  'document-inspector.error.description': 'An error occurred while rendering this panel.',
+  /** Label for the button that attempts to render the inspector panel again */
+  'document-inspector.error.retry-button.text': 'Retry',
+  /** The title shown in the inspector panel header when the panel failed to render */
+  'document-inspector.error.title': 'Something went wrong',
+  /** Title of the "Inspect" inspector, shown in its header and in the menu item that opens it */
+  'document-inspector.menu-item.title': 'Inspect',
+  /** the placeholder text for the search input of the "Inspect" inspector */
+  'document-inspector.search.placeholder': 'Search',
+  /** The "parsed" view mode, meaning the JSON is searchable, collapsible etc */
+  'document-inspector.view-mode.parsed': 'Parsed',
+  /** The "raw" view mode, meaning the JSON is presented syntax-highlighted, but with no other features - optimal for copying */
+  'document-inspector.view-mode.raw-json': 'Raw JSON',
+
   /** Label of the releases menu trigger in the document header when no release is selected */
   'document-panel-navigation.releases.button.text': 'Releases',
   /** Placeholder of the search field in the releases menu of the document header */
@@ -312,6 +357,45 @@ const documentEditorLocaleStrings = defineLocalesResources('document-editor', {
   /** The label describing singleton documents */
   'document.singleton.label': 'Singleton',
 
+  /** The description for the events inspector when we can't load the document so we default to compare with published */
+  'events.compare-with-published.description':
+    "We're unable to load the changes for this document, probably due to history retention policy of your plan, this shows you how the <strong>{{version}}</strong> version compares to the <strong>published</strong> version.",
+  /** The title for the events inspector when we can't load the document so we default to compare with published */
+  'events.compare-with-published.title': 'Comparing with published',
+  /**The title for the menu items that will be shown when expanding a publish release event to inspect the document */
+  'events.inspect.release': 'Inspect <VersionBadge>{{releaseTitle}}</VersionBadge> document',
+  /**The title for the menu items that will be shown when expanding a publish draft event to inspect the draft document*/
+  'events.open.draft': 'Open <VersionBadge>draft</VersionBadge> document',
+  /**The title for the menu items that will be shown when expanding a publish release event to inspect the release*/
+  'events.open.release': 'Open <VersionBadge>{{releaseTitle}}</VersionBadge> release',
+
+  /** The text for the add reference item in the incoming references input */
+  'incoming-references-input.add-reference-item': 'Add item',
+  /** The aria-label for the incoming references list */
+  'incoming-references-input.list-label': 'Incoming references of type {{type}}',
+  /** The text for the no items in the incoming references input */
+  'incoming-references-input.no-items': 'No items',
+  /** The text for the reference from in the incoming references input */
+  'incoming-references-input.reference-from': 'Reference from {{type}}',
+  /** The text for the schema type not found in the incoming references input */
+  'incoming-references-input.schema-type-not-found': 'Schema type {{type}} not found',
+  /** The text for the type to search in the incoming references input */
+  'incoming-references-input.type-to-search': 'Type to search',
+  /** The text for the loading state in the incoming references input */
+  'incoming-references-input.types-loading': 'Loading documents...',
+  /** The text for the loading state in the incoming references input */
+  'incoming-references-input.types-loading-cross-dataset': 'Loading cross dataset documents...',
+  /** The text for the no references defined in the incoming references input */
+  'incoming-references-input.types-not-defined':
+    'No incoming references defined for this type, see the docs for more information.',
+
+  /** The text shown if there are no incoming references in the inspector */
+  'incoming-references-pane.no-references': 'No incoming references found.',
+  /** The text shown if there are no incoming references for a type */
+  'incoming-references-pane.no-references-found': 'No references of this type found.',
+  /** The text shown if there is no schema type found for a document in the incoming references pane */
+  'incoming-references-pane.schema-type-not-found': 'Schema type {{type}} not found',
+
   /** Text shown on back button visible on smaller breakpoints */
   'pane-header.back-button.text': 'Back',
 
@@ -332,6 +416,17 @@ const documentEditorLocaleStrings = defineLocalesResources('document-editor', {
   'status-bar.document-status-pulse.status.saved.text': 'Saved',
   /** Label for button when status is syncing */
   'status-bar.document-status-pulse.status.syncing.text': 'Saving...',
+
+  /** The aria label for the menu button in the timeline item */
+  'timeline-item.menu-button.aria-label': 'Open action menu',
+  /** The text for the tooltip in menu button the timeline item */
+  'timeline-item.menu-button.tooltip': 'Actions',
+  /** The text for the collapse action in the timeline item menu */
+  'timeline-item.menu.action-collapse': 'Collapse',
+  /** The text for the expand action in the timeline item menu */
+  'timeline-item.menu.action-expand': 'Expand',
+  /** The text for the published event menu tooltip when the release is not found */
+  'timeline-item.not-found-release.tooltip': 'Release with id "{{releaseId}}" not found',
 })
 
 /**

@@ -10,14 +10,14 @@ import {useCanvasCompanionDoc} from '../../../../../core/canvas/actions/useCanva
 import {useCanvasNavigate} from '../../../../../core/canvas/useCanvasNavigate'
 import {useNavigateToCanvasDoc} from '../../../../../core/canvas/useNavigateToCanvasDoc'
 import {getDocumentVariantType} from '../../../../../core/util/getDocumentVariantType'
+import {BannerAction} from '../../../../../document-editor/banners/Banner'
+import {type DocumentBannerDescription} from '../../../../../document-editor/banners/types'
 import {Button} from '../../../../../ui-components/button/Button'
 import {Popover} from '../../../../../ui-components/popover/Popover'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {useDocumentPane} from '../../useDocumentPane'
-import {BannerAction} from './Banner'
 import {useFormBannersAllowed} from './bannerConditions'
 import {image} from './CanvasLinkedBanner.css'
-import {type DocumentBannerDescription} from './types'
 
 const CANVAS_IMAGE_URL =
   'https://cdn.sanity.io/images/pyrmmpch/production/b47224e2f3a7d1747e43b9da1ac31739250e628b-632x376.png'

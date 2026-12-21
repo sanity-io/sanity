@@ -5,14 +5,14 @@ import {useCurrentUser, useListFormat, useWorkspace} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
 import {Text} from 'ui5'
 
+import {BannerAction} from '../../../../../document-editor/banners/Banner'
+import {type DocumentBannerDescription} from '../../../../../document-editor/banners/types'
 import {AskToEditDialogOpened} from '../../../../components/requestPermissionDialog/__telemetry__/RequestPermissionDialog.telemetry'
 import {RequestPermissionDialog} from '../../../../components/requestPermissionDialog/RequestPermissionDialog'
 import {useRoleRequestsStatus} from '../../../../components/requestPermissionDialog/useRoleRequestsStatus'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {useDocumentPane} from '../../useDocumentPane'
-import {BannerAction} from './Banner'
 import {useFormBannersAllowed} from './bannerConditions'
-import {type DocumentBannerDescription} from './types'
 
 type RequiredPermission = 'update' | 'create'
 

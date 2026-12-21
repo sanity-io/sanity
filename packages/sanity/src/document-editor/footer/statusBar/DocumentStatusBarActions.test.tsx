@@ -38,7 +38,7 @@ vi.mock('../../../core/tasks/plugin/TasksFooterOpenTasks', () => {
   return {default: () => <div data-testid="tasks-footer-open-tasks" />}
 })
 
-const mockUseDocumentPane = useDocumentEditor as MockedFunction<typeof useDocumentEditor>
+const mockUseDocumentEditor = useDocumentEditor as MockedFunction<typeof useDocumentEditor>
 const mockUsePaneRouter = usePaneRouter as MockedFunction<typeof usePaneRouter>
 
 const PUBLISH_ACTION: ResolvedAction = {
@@ -108,7 +108,7 @@ beforeAll(async () => {
 describe('DocumentStatusBarActions', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    mockUseDocumentPane.mockReturnValue(buildDocumentPaneValue())
+    mockUseDocumentEditor.mockReturnValue(buildDocumentPaneValue())
     mockUsePaneRouter.mockReturnValue({params: {}, setParams: vi.fn()} as never)
   })
 
@@ -133,7 +133,7 @@ describe('DocumentStatusBarActions', () => {
   describe('live-edit documents', () => {
     beforeEach(() => {
       const value = buildDocumentPaneValue()
-      mockUseDocumentPane.mockReturnValue({
+      mockUseDocumentEditor.mockReturnValue({
         ...value,
         editState: {...value.editState!, liveEdit: true, liveEditSchemaType: true, draft: null},
       })
@@ -165,7 +165,7 @@ describe('DocumentStatusBarActions', () => {
       const value = buildDocumentPaneValue()
       // A variant that is published but not yet drafted: the variant's version slot forces
       // `liveEdit`, but the schema type is not live edit.
-      mockUseDocumentPane.mockReturnValue({
+      mockUseDocumentEditor.mockReturnValue({
         ...value,
         editState: {
           ...value.editState!,

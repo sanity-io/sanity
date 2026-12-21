@@ -1,6 +1,11 @@
 import {render, screen} from '@testing-library/react'
 import {beforeEach, describe, expect, expectTypeOf, it, type Mock, vi} from 'vitest'
 
+import {
+  type DocumentBannerDescription,
+  type DocumentBannerId,
+} from '../../../../../../document-editor/banners/types'
+import {useDocumentBanner} from '../../../../../../document-editor/banners/useDocumentBanner'
 import {useArchivedReleaseDocumentBanner} from '../ArchivedReleaseDocumentBanner'
 import {useCanvasLinkedBanner} from '../CanvasLinkedBanner'
 import {useChooseNewDocumentDestinationBanner} from '../ChooseNewDocumentDestinationBanner'
@@ -18,9 +23,7 @@ import {useRevisionNotFoundBanner} from '../RevisionNotFoundBanner'
 import {useScheduledDraftOverrideBanner} from '../ScheduledDraftOverrideBanner'
 import {useScheduledReleaseBanner} from '../ScheduledReleaseBanner'
 import {useSeeDraftBanner} from '../SeeDraftBanner'
-import {type DocumentBannerDescription, type DocumentBannerId} from '../types'
 import {useUnpublishedDocumentBanner} from '../UnpublishedDocumentBanner'
-import {useDocumentBanner} from '../useDocumentBanner'
 import {useVariantDefinitionNotFoundBanner} from '../VariantDefinitionNotFoundBanner'
 
 vi.mock('../ArchivedReleaseDocumentBanner', () => ({useArchivedReleaseDocumentBanner: vi.fn()}))
