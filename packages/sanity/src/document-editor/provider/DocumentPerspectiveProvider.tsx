@@ -2,12 +2,12 @@ import {type ReactNode} from 'react'
 import {usePerspective} from 'sanity'
 import {useRouter} from 'sanity/router'
 
-import {getDefaultVariant} from '../../../core/perspective/getDefaultVariant'
-import {PerspectiveProvider} from '../../../core/perspective/PerspectiveProvider'
-import {useDocumentVersions} from '../../../core/releases/hooks/useDocumentVersions'
-import {getPublishedId} from '../../../core/util/draftUtils'
-import {EMPTY_ARRAY} from '../../../core/util/empty'
-import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
+import {getDefaultVariant} from '../../core/perspective/getDefaultVariant'
+import {PerspectiveProvider} from '../../core/perspective/PerspectiveProvider'
+import {useDocumentVersions} from '../../core/releases/hooks/useDocumentVersions'
+import {getPublishedId} from '../../core/util/draftUtils'
+import {EMPTY_ARRAY} from '../../core/util/empty'
+import {usePaneRouter} from '../hooks/usePaneRouter'
 import {getScheduledDraftForLane} from './getScheduledDraftForLane'
 
 /**

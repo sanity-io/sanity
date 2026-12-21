@@ -3,9 +3,9 @@ import {type ComponentType, type ReactNode, StrictMode} from 'react'
 import {type EditStateFor, useWorkspace} from 'sanity'
 import {beforeAll, expect, it} from 'vitest'
 
-import {stubMessageBusHost} from '../../../../../test/testUtils/stubMessageBusHost'
-import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
-import {WorkspaceProvider} from '../../../../core/studio/workspace'
+import {stubMessageBusHost} from '../../../../test/testUtils/stubMessageBusHost'
+import {createTestProvider} from '../../../../test/testUtils/TestProvider'
+import {WorkspaceProvider} from '../../../core/studio/workspace'
 import {useDocumentApplicationContext} from '../useDocumentApplicationContext'
 
 // The mock workspace's project and dataset.

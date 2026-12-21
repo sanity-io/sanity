@@ -6,16 +6,16 @@ import {PaneRouterContext, PerspectiveContext} from 'sanity/_singletons'
 import {route, RouterProvider, type RouterState} from 'sanity/router'
 import {afterEach, beforeAll, beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
-import {activeCardinalityOneRelease} from '../../../../core/releases/__fixtures__/release.fixture'
-import {useDocumentVersions} from '../../../../core/releases/hooks/useDocumentVersions'
-import {type VersionInfoDocumentStub} from '../../../../core/releases/store/types'
-import {createMockVariant} from '../../../../core/variants/__fixtures__/createMockVariant'
-import {perspectiveContextValueMock} from '../../../__mocks__/usePerspective.mock'
-import {type PaneRouterContextValue} from '../../../components/paneRouter/types'
+import {createTestProvider} from '../../../../test/testUtils/TestProvider'
+import {perspectiveContextValueMock} from '../../../core/perspective/__mocks__/usePerspective.mock'
+import {activeCardinalityOneRelease} from '../../../core/releases/__fixtures__/release.fixture'
+import {useDocumentVersions} from '../../../core/releases/hooks/useDocumentVersions'
+import {type VersionInfoDocumentStub} from '../../../core/releases/store/types'
+import {createMockVariant} from '../../../core/variants/__fixtures__/createMockVariant'
+import {type DocumentEditorPaneRouterValue} from '../../hooks/usePaneRouter'
 import {DocumentPerspectiveProvider} from '../DocumentPerspectiveProvider'
 
-vi.mock('../../../../core/releases/hooks/useDocumentVersions', async (importOriginal) => ({
+vi.mock('../../../core/releases/hooks/useDocumentVersions', async (importOriginal) => ({
   ...(await importOriginal()),
   useDocumentVersions: vi.fn(),
 }))
@@ -53,7 +53,7 @@ afterEach(() => {
   vi.clearAllMocks()
 })
 
-function paneRouter(params: Record<string, string | undefined>): PaneRouterContextValue {
+function paneRouter(params: Record<string, string | undefined>): DocumentEditorPaneRouterValue {
   return {
     index: 0,
     groupIndex: 0,
