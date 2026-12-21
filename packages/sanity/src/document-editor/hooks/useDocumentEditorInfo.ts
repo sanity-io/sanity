@@ -3,7 +3,6 @@ import {DocumentPaneInfoContext} from 'sanity/_singletons'
 
 /**
  * The stable part of the document pane context, which changes less often than the full value.
- * Structure's `useDocumentPaneInfo()` reads the same context.
  *
  * @internal
  */
