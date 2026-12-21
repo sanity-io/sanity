@@ -28,10 +28,13 @@
   transition-delay: 40ms;
 }
 
-@starting-style {
-  .reveal {
-    opacity: 0;
-    transform: translateY(4px);
+/* Wrapped in `@supports` to work around a Chrome 117–121 crash on cached stylesheet reload (crbug.com/1508254) */
+@supports (display: block) {
+  @starting-style {
+    .reveal {
+      opacity: 0;
+      transform: translateY(4px);
+    }
   }
 }
 
@@ -58,9 +61,11 @@
     transition: opacity 200ms ease;
   }
 
-  @starting-style {
-    .reveal {
-      transform: none;
+  @supports (display: block) {
+    @starting-style {
+      .reveal {
+        transform: none;
+      }
     }
   }
 

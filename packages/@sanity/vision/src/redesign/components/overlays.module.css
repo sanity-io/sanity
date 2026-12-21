@@ -32,28 +32,33 @@
     filter 200ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-@starting-style {
-  .promptBar,
-  .promptStatus,
-  .snippet,
-  .copyButton svg {
-    opacity: 0;
+/* Wrapped in `@supports` to work around a Chrome 117–121 crash on cached stylesheet reload (crbug.com/1508254) */
+@supports (display: block) {
+  @starting-style {
+    .promptBar,
+    .promptStatus,
+    .snippet,
+    .copyButton svg {
+      opacity: 0;
+    }
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @starting-style {
-    .promptBar {
-      transform: translateY(-4px);
-    }
+  @supports (display: block) {
+    @starting-style {
+      .promptBar {
+        transform: translateY(-4px);
+      }
 
-    .promptStatus {
-      transform: translateY(-2px);
-    }
+      .promptStatus {
+        transform: translateY(-2px);
+      }
 
-    .copyButton svg {
-      transform: scale(0.5);
-      filter: blur(2px);
+      .copyButton svg {
+        transform: scale(0.5);
+        filter: blur(2px);
+      }
     }
   }
 }
