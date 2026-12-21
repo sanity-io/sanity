@@ -56,6 +56,7 @@ export default defineConfig({
       'packages/@repo/stable-suggestion',
       'packages/@repo/bundle-manager',
       'packages/@repo/package.bundle',
+      'packages/@repo/split-schema-spike',
       'packages/@repo/utils',
       // The release scripts' pure helpers, such as the dist-tag ordering the release workflows rely on
       'scripts',

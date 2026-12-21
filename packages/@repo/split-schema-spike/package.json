@@ -1,0 +1,45 @@
+{
+  "name": "@repo/split-schema-spike",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Spike: split sanity.schema.ts (data model + validation) from sanity.config.ts (Studio form) for headless validation bundles",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./model": "./src/model.ts",
+    "./form": "./src/form.ts",
+    "./headless": "./src/headless.ts",
+    "./build": "./src/build.ts",
+    "./agent-metadata": "./src/agentMetadata.ts",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "report": "node --experimental-strip-types scripts/report.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@sanity/schema": "workspace:*",
+    "@sanity/types": "workspace:*",
+    "@sanity/validation": "workspace:*"
+  },
+  "devDependencies": {
+    "@pandacss/vite": "catalog:",
+    "@repo/test-config": "workspace:*",
+    "@repo/tsconfig": "workspace:*",
+    "@sanity/client": "catalog:",
+    "@sanity/icons": "^5.4.1",
+    "@sanity/ui": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "groq-js": "^2.0.4",
+    "react": "catalog:",
+    "rolldown": "~1.3.4",
+    "sanity": "workspace:*",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "node": ">=22.21"
+  }
+}

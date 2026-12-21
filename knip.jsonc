@@ -208,6 +208,16 @@
       // in packages/sanity/src/_exports/tombstones/manifest.json, which knip can't trace
       "ignoreDependencies": ["@sanity/client"],
     },
+    "packages/@repo/split-schema-spike": {
+      // The harnesses and the impure fixture are loaded by path, not imported
+      "entry": [
+        "test/node.mjs",
+        "test/worker.mjs",
+        "fixtures/sanity.config.ts",
+        "fixtures/impure.schema.ts",
+      ],
+      "project": ["src/**/*.ts", "fixtures/**/*.{ts,tsx}", "scripts/**/*.ts", "test/**/*.{ts,mjs}"],
+    },
     "packages/@repo/utils": {
       "project": ["src/**/*.ts"],
     },
