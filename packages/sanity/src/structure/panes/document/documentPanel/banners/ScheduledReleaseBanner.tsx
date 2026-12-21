@@ -9,11 +9,11 @@ import {getReleaseTone} from '../../../../../core/releases/util/getReleaseTone'
 import {usePauseToEditScheduledDraft} from '../../../../../core/singleDocRelease/hooks/usePauseToEditScheduledDraft'
 import {getVersionFromId} from '../../../../../core/util/draftUtils'
 import {isCardinalityOneRelease} from '../../../../../core/util/releaseUtils'
+import {BannerAction} from '../../../../../document-editor/banners/Banner'
+import {type DocumentBannerDescription} from '../../../../../document-editor/banners/types'
 import {useDocumentTitle} from '../../../../../document-editor/hooks/useDocumentTitle'
 import {useDocumentPane} from '../../useDocumentPane'
-import {BannerAction} from './Banner'
 import {getDisplayedVariantTarget, isScheduledRelease} from './bannerConditions'
-import {type DocumentBannerDescription} from './types'
 
 /** The displayed version belongs to the selected release, which is scheduled and so locked. */
 export function useScheduledReleaseBanner(): DocumentBannerDescription | null {

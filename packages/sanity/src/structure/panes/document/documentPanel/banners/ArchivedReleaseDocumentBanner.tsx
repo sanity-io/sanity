@@ -9,9 +9,9 @@ import {LATEST} from '../../../../../core/releases/util/const'
 import {getReleaseIdFromReleaseDocumentId} from '../../../../../core/releases/util/getReleaseIdFromReleaseDocumentId'
 import {getReleaseTone} from '../../../../../core/releases/util/getReleaseTone'
 import {isCardinalityOneRelease} from '../../../../../core/util/releaseUtils'
+import {type DocumentBannerDescription} from '../../../../../document-editor/banners/types'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../../../i18n'
-import {type DocumentBannerDescription} from './types'
 
 function VersionBadge({
   children,

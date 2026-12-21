@@ -3,10 +3,10 @@ import {isDeprecatedSchemaType} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
 import {Text} from 'ui5'
 
+import {type DocumentBannerDescription} from '../../../../../document-editor/banners/types'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {useDocumentPane} from '../../useDocumentPane'
 import {useFormBannersAllowed} from './bannerConditions'
-import {type DocumentBannerDescription} from './types'
 
 /** The document's schema type is deprecated, for the reason the type gives. */
 export function useDeprecatedDocumentTypeBanner(): DocumentBannerDescription | null {

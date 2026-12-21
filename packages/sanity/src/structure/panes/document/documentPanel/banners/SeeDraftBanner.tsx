@@ -4,12 +4,12 @@ import {Text} from 'ui5'
 
 import {getTargetSiblings} from '../../../../../core/hooks/useTargetDocumentState'
 import {useSetPerspective} from '../../../../../core/perspective/useSetPerspective'
+import {type DocumentBannerDescription} from '../../../../../document-editor/banners/types'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {shouldShowSeeDraftBanner} from '../../../../shouldShowSeeDraftBanner'
 import {useDocumentPane} from '../../useDocumentPane'
 import {useFormBannersAllowed} from './bannerConditions'
-import {type DocumentBannerDescription} from './types'
 
 /** A published document can be edited in the drafts perspective (see `shouldShowSeeDraftBanner`). */
 export function useSeeDraftBanner(): DocumentBannerDescription | null {

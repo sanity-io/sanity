@@ -9,6 +9,7 @@ import {
   isPublishedPerspective,
   isReleaseScheduledOrScheduling,
 } from '../../../../../core/releases/util/util'
+import {isScheduledRelease} from '../../../../../document-editor/banners/isScheduledRelease'
 import {useDocumentPane} from '../../useDocumentPane'
 import {getActiveView} from '../getActiveView'
 import {getVariantBannerCase, type VariantBannerCase} from './getVariantBannerCase'
@@ -28,9 +29,7 @@ export function useFormBannersAllowed(): boolean {
   return useIsFormView() && !isPermissionsLoading
 }
 
-export function isScheduledRelease(perspective: TargetPerspective): perspective is ReleaseDocument {
-  return isReleaseDocument(perspective) && isReleaseScheduledOrScheduling(perspective)
-}
+export {isScheduledRelease}
 
 /** The selected release, when it is archived. */
 export function getArchivedSelectedRelease(

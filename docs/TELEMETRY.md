@@ -76,6 +76,7 @@ src/
   document-editor/
     actions/documentActions/__telemetry__/documentActions.telemetry.ts
     header/__telemetry__/copyDocument.telemetry.ts
+    inspectors/__telemetry__/documentHistory.telemetry.ts
     ...
   structure/
     panes/document/__telemetry__/documentPanes.telemetry.ts

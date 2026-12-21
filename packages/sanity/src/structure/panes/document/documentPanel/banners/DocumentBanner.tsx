@@ -1,6 +1,6 @@
-import {Banner} from './Banner'
-import {type DocumentBannerDescription} from './types'
-import {useDocumentBanner} from './useDocumentBanner'
+import {Banner} from '../../../../../document-editor/banners/Banner'
+import {type DocumentBannerDescription} from '../../../../../document-editor/banners/types'
+import {useDocumentBanner} from '../../../../../document-editor/banners/useDocumentBanner'
 
 /** Renders a banner from its description. */
 export function DocumentBannerView({banner}: {banner: DocumentBannerDescription | null}) {

@@ -91,13 +91,14 @@ const ANCESTOR_PORTAL_ELEMENT = vi.hoisted(() => 'test-ancestor-portal')
 
 // Portals by name, as `ConfirmDeleteDialog` in the document group inspector does, and reads the
 // pane's banner, as the document group inspector does to step its Create variant down.
-vi.mock('../../documentInspector/DocumentInspectorPanel', async () => {
+vi.mock('../../../../../document-editor/inspectors/DocumentInspectorPanel', async () => {
   const {Portal} = await import('@sanity/ui')
   const {DOCUMENT_PANEL_PORTAL_ELEMENT} = await import('../../../../constants')
   const {usePerspective} = await import('sanity')
-  const {useDocumentBanner} = await import('../banners/useDocumentBanner')
+  const {useDocumentBanner} =
+    await import('../../../../../document-editor/banners/useDocumentBanner')
   const {bannerOffersAddToRelease} =
-    await import('../../inspectors/documentGroup/bannerOffersAddToRelease')
+    await import('../../../../../document-editor/inspectors/documentGroup/bannerOffersAddToRelease')
 
   function InspectorBanner() {
     const banner = useDocumentBanner()

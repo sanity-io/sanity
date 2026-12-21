@@ -15,10 +15,10 @@ import {ReleaseTitle} from '../../../../../core/releases/components/ReleaseTitle
 import {VersionInlineBadge} from '../../../../../core/releases/components/VersionInlineBadge'
 import {isReleaseDocument} from '../../../../../core/releases/store/types'
 import {getReleaseTone} from '../../../../../core/releases/util/getReleaseTone'
+import {type DocumentBannerDescription} from '../../../../../document-editor/banners/types'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {mustChooseNewDocumentDestination} from '../../../../mustChooseNewDocumentDestination'
 import {useDocumentPane} from '../../useDocumentPane'
-import {type DocumentBannerDescription} from './types'
 
 function ReleaseInactiveVersionBadge({
   children,
