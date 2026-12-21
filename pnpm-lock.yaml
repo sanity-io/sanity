@@ -1621,8 +1621,8 @@ importers:
         version: 7.2.5
     devDependencies:
       '@portabletext/markdown':
-        specifier: ^2.9.7
-        version: 2.9.7
+        specifier: ^2.10.2
+        version: 2.10.2
       '@repo/test-config':
         specifier: workspace:*
         version: link:../test-config
@@ -7596,8 +7596,8 @@ packages:
     resolution: {integrity: sha512-TLlWrsLT6kXUeE4Fn6KWW+NMOBB/epT5qZiD92+15cJje6R7xmmQ/orCwViSicCiQ77t1/zwguilCUzdNB4XDA==}
     engines: {node: '>=20.19 <22 || >=22.12'}
 
-  '@portabletext/markdown@2.9.7':
-    resolution: {integrity: sha512-4jeD9IEokdFZVJ8bYEdHHEPgG142hha/XSUS4uoJ00I6U4zV6VlzdRJrQ8Q/FeXkF2iB67Cp00CYPKila2T60w==}
+  '@portabletext/markdown@2.10.2':
+    resolution: {integrity: sha512-8SjSlgftp+RD2YiomBQw7speHVfRuTM2IOfMPgIqq5hUvUyAvmi6N9D4ZSAZfkir31bv8f6JkHeX+61xbizAVQ==}
     engines: {node: '>=22.12'}
 
   '@portabletext/patches@4.0.0':
@@ -20355,7 +20355,7 @@ snapshots:
       '@portabletext/toolkit': 5.0.2
       markdown-it: 14.3.3
 
-  '@portabletext/markdown@2.9.7':
+  '@portabletext/markdown@2.10.2':
     dependencies:
       '@mdit/plugin-alert': 2.2.0(markdown-it@15.0.3)
       '@portabletext/schema': 3.1.2
