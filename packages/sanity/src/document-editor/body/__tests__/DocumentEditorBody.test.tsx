@@ -6,68 +6,48 @@ import {type PerspectiveContextValue, type ReleaseDocument, type SystemVariant} 
 import {DocumentPaneInfoContext, PerspectiveContext} from 'sanity/_singletons'
 import {test as baseTest, beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
-import {documentEditorUsEnglishLocaleBundle} from '../../../../../document-editor/i18n'
-import {perspectiveContextValueMock} from '../../../../__mocks__/usePerspective.mock'
-import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
-import {structureUsEnglishLocaleBundle} from '../../../../i18n'
-import {useStructureTool} from '../../../../useStructureTool'
+import {createTestProvider} from '../../../../test/testUtils/TestProvider'
+import {perspectiveContextValueMock} from '../../../core/perspective/__mocks__/usePerspective.mock'
 import {mockDocumentEditorHost} from '../../__mocks__/documentEditorHost.mock'
 import {DOCUMENT_GROUP_INSPECTOR_NAME} from '../../constants'
-import {useDocumentPane} from '../../useDocumentPane'
-import {DocumentPanel} from '../DocumentPanel'
+import {type DocumentEditorContextValue, useDocumentEditor} from '../../hooks/useDocumentEditor'
+import {usePaneRouter} from '../../hooks/usePaneRouter'
+import {type DocumentEditorFeatures} from '../../host'
+import {documentEditorUsEnglishLocaleBundle} from '../../i18n'
+import {DocumentEditorBody} from '../DocumentEditorBody'
 
-vi.mock('../../../../components/pane/usePane', () => ({
-  usePane: vi.fn(() => ({collapsed: false})),
-}))
-
-vi.mock('../../../../components/pane/usePaneLayout', () => ({
-  usePaneLayout: vi.fn(() => ({collapsed: false})),
-}))
-
-vi.mock('../../../../components/paneRouter/usePaneRouter', () => ({
+vi.mock('../../hooks/usePaneRouter', () => ({
   usePaneRouter: vi.fn(() => ({params: {}, groupIndex: 0, routerPanesState: []})),
 }))
 
-vi.mock('../../../../useStructureTool', () => ({
-  useStructureTool: vi.fn(() => ({features: {resizablePanes: true, splitPanes: true}})),
-}))
+vi.mock('../../hooks/useDocumentEditor', () => ({useDocumentEditor: vi.fn()}))
 
-vi.mock('../../useDocumentPane', () => ({
-  useDocumentPane: vi.fn(),
-}))
-
-vi.mock('../../../../../document-editor/hooks/useDocumentEditor', async () => {
-  const {useDocumentPane: mockedUseDocumentPane} = await import('../../useDocumentPane')
-  return {useDocumentEditor: mockedUseDocumentPane}
-})
-
-vi.mock('../../../../../document-editor/banners/hasObsoleteDraft', () => ({
+vi.mock('../../banners/hasObsoleteDraft', () => ({
   hasObsoleteDraft: vi.fn(() => ({result: false})),
 }))
 
-vi.mock('../../../../../document-editor/header/DocumentPanelSubHeader', () => ({
+vi.mock('../../header/DocumentPanelSubHeader', () => ({
   DocumentPanelSubHeader: () => null,
 }))
 
-vi.mock('../../../../../document-editor/footer/statusBar/DocumentStatusBar', () => ({
+vi.mock('../../footer/statusBar/DocumentStatusBar', () => ({
   DocumentStatusBar: (props: {actionsBoxRef?: Ref<HTMLDivElement>}) => (
     <div data-testid="document-status-bar" ref={props.actionsBoxRef} />
   ),
 }))
 
-vi.mock('../../../../../document-editor/hooks/useDocumentTitle', () => ({
+vi.mock('../../hooks/useDocumentTitle', () => ({
   useDocumentTitle: () => ({title: 'Test document'}),
 }))
 
 const portalBoundaryCapture = vi.hoisted(() => ({current: null as HTMLElement | null}))
 
-vi.mock('../../../../../document-editor/body/form/FormView', async () => {
+vi.mock('../form/FormView', async () => {
   const {useState} = await import('react')
   const {createPortal} = await import('react-dom')
   const {usePortal} = await import('@sanity/ui')
   const {usePortalBoundary} =
-    await import('../../../../../core/components/portalBoundary/usePortalBoundary')
+    await import('../../../core/components/portalBoundary/usePortalBoundary')
 
   return {
     FormView: function MockFormView() {
@@ -97,14 +77,13 @@ const ANCESTOR_PORTAL_ELEMENT = vi.hoisted(() => 'test-ancestor-portal')
 
 // Portals by name, as `ConfirmDeleteDialog` in the document group inspector does, and reads the
 // pane's banner, as the document group inspector does to step its Create variant down.
-vi.mock('../../../../../document-editor/inspectors/DocumentInspectorPanel', async () => {
+vi.mock('../../inspectors/DocumentInspectorPanel', async () => {
   const {Portal} = await import('@sanity/ui')
-  const {DOCUMENT_PANEL_PORTAL_ELEMENT} = await import('../../../../constants')
+  const {DOCUMENT_PANEL_PORTAL_ELEMENT} = await import('../../constants')
   const {usePerspective} = await import('sanity')
-  const {useDocumentBanner} =
-    await import('../../../../../document-editor/banners/useDocumentBanner')
+  const {useDocumentBanner} = await import('../../banners/useDocumentBanner')
   const {bannerOffersAddToRelease} =
-    await import('../../../../../document-editor/inspectors/documentGroup/bannerOffersAddToRelease')
+    await import('../../inspectors/documentGroup/bannerOffersAddToRelease')
 
   function InspectorBanner() {
     const banner = useDocumentBanner()
@@ -134,24 +113,19 @@ vi.mock('../../../../../document-editor/inspectors/DocumentInspectorPanel', asyn
   }
 })
 
-vi.mock('../../../../../core/releases/store/useArchivedReleases', async (importOriginal) => ({
+vi.mock('../../../core/releases/store/useArchivedReleases', async (importOriginal) => ({
   ...(await importOriginal()),
   useArchivedReleases: vi.fn(() => ({data: []})),
 }))
-vi.mock('../../../../../core/hooks/useFilteredReleases', async (importOriginal) => ({
+vi.mock('../../../core/hooks/useFilteredReleases', async (importOriginal) => ({
   ...(await importOriginal()),
   useFilteredReleases: vi.fn(() => ({currentReleases: [], notCurrentReleases: []})),
 }))
-vi.mock(
-  '../../../../../core/singleDocRelease/hooks/usePausedScheduledDraft',
-  async (importOriginal) => ({
-    ...(await importOriginal()),
-    usePausedScheduledDraft: vi.fn(() => ({isPaused: false})),
-  }),
-)
+vi.mock('../../../core/singleDocRelease/hooks/usePausedScheduledDraft', async (importOriginal) => ({
+  ...(await importOriginal()),
+  usePausedScheduledDraft: vi.fn(() => ({isPaused: false})),
+}))
 
-const mockUseDocumentPane = vi.mocked(useDocumentPane)
-const mockUseStructureTool = vi.mocked(useStructureTool)
 const mockUsePaneRouter = vi.mocked(usePaneRouter)
 
 const publishedPerspectiveContextValue = {
@@ -163,6 +137,23 @@ const splitPanesFeatures = {resizablePanes: true, splitPanes: true}
 const collapsedLayoutFeatures = {resizablePanes: false, splitPanes: false}
 
 const host = mockDocumentEditorHost()
+
+// The panel reads the document from `useDocumentEditor()`, and the host's features from it.
+let documentEditorValue: DocumentEditorContextValue
+let hostFeatures: Partial<DocumentEditorFeatures> = splitPanesFeatures
+
+function mockDocumentEditor(value: DocumentEditorContextValue) {
+  documentEditorValue = value
+}
+
+function mockFeatures(features: Partial<DocumentEditorFeatures>) {
+  hostFeatures = features
+}
+
+vi.mocked(useDocumentEditor).mockImplementation(() => ({
+  ...documentEditorValue,
+  host: mockDocumentEditorHost({features: {...host.features, ...hostFeatures}}),
+}))
 
 function documentPaneValue() {
   return {
@@ -179,14 +170,14 @@ function documentPaneValue() {
     permissions: {granted: true},
     isPermissionsLoading: true,
     targetDocumentState: {status: 'ready', targetDocument: {_id: 'doc-1'}},
-  } as unknown as ReturnType<typeof useDocumentPane>
+  } as unknown as DocumentEditorContextValue
 }
 
 // The footer and the usual banners read the pane's info context, as they do inside a document pane
 function renderDocumentPanel(setActionsBoxElement = vi.fn(), paneInfo: object = {host}) {
   return (
     <DocumentPaneInfoContext.Provider value={paneInfo as never}>
-      <DocumentPanel
+      <DocumentEditorBody
         headerHeight={0}
         rootElement={null}
         setActionsBoxElement={setActionsBoxElement}
@@ -196,19 +187,17 @@ function renderDocumentPanel(setActionsBoxElement = vi.fn(), paneInfo: object = 
 }
 
 async function renderPanel(ui: ReactElement = renderDocumentPanel()) {
-  mockUseDocumentPane.mockReturnValue(documentPaneValue())
+  mockDocumentEditor(documentPaneValue())
   const wrapper = await createTestProvider({
-    resources: [structureUsEnglishLocaleBundle, documentEditorUsEnglishLocaleBundle],
+    resources: [documentEditorUsEnglishLocaleBundle],
   })
   return render(ui, {wrapper})
 }
 
-describe('DocumentPanel form persistence', () => {
+describe('DocumentEditorBody form persistence', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    mockUseStructureTool.mockReturnValue({
-      features: splitPanesFeatures,
-    } as ReturnType<typeof useStructureTool>)
+    mockFeatures(splitPanesFeatures)
   })
 
   it('keeps the form mounted when an inspector takes over a collapsed layout', async () => {
@@ -218,9 +207,7 @@ describe('DocumentPanel form persistence', () => {
     expect(screen.getByTestId('form-state')).toHaveTextContent('1')
     expect(screen.getByTestId('document-panel-form-view')).toBeVisible()
 
-    mockUseStructureTool.mockReturnValue({
-      features: collapsedLayoutFeatures,
-    } as ReturnType<typeof useStructureTool>)
+    mockFeatures(collapsedLayoutFeatures)
     rerender(renderDocumentPanel())
 
     const formView = screen.getByTestId('document-panel-form-view')
@@ -233,9 +220,7 @@ describe('DocumentPanel form persistence', () => {
     expect(formView).toContainElement(fullscreenPte)
     expect(fullscreenPte).not.toBeVisible()
 
-    mockUseStructureTool.mockReturnValue({
-      features: splitPanesFeatures,
-    } as ReturnType<typeof useStructureTool>)
+    mockFeatures(splitPanesFeatures)
     rerender(renderDocumentPanel())
 
     expect(screen.getByTestId('document-panel-form-view')).toBeVisible()
@@ -244,12 +229,10 @@ describe('DocumentPanel form persistence', () => {
   })
 })
 
-describe('DocumentPanel footer', () => {
+describe('DocumentEditorBody footer', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    mockUseStructureTool.mockReturnValue({
-      features: splitPanesFeatures,
-    } as ReturnType<typeof useStructureTool>)
+    mockFeatures(splitPanesFeatures)
   })
 
   it('renders the document footer below the form, beside the inspector', async () => {
@@ -271,13 +254,11 @@ describe('DocumentPanel footer', () => {
   })
 })
 
-describe('DocumentPanel portal boundary', () => {
+describe('DocumentEditorBody portal boundary', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     portalBoundaryCapture.current = null
-    mockUseStructureTool.mockReturnValue({
-      features: splitPanesFeatures,
-    } as ReturnType<typeof useStructureTool>)
+    mockFeatures(splitPanesFeatures)
   })
 
   it('declares the document scroll container as the boundary for portaled popovers', async () => {
@@ -292,11 +273,11 @@ describe('DocumentPanel portal boundary', () => {
 const inspectorPortalTest = baseTest
   .extend('features', () => splitPanesFeatures)
   .extend('renderPanelWithFeatures', ({features}) => {
-    mockUseStructureTool.mockReturnValue({features} as ReturnType<typeof useStructureTool>)
+    mockFeatures(features)
     return renderPanel
   })
 
-describe('DocumentPanel inspector portal', () => {
+describe('DocumentEditorBody inspector portal', () => {
   inspectorPortalTest(
     'renders dialogs portaled from an inspector into the document panel portal',
     async ({renderPanelWithFeatures}) => {
@@ -346,12 +327,10 @@ describe('DocumentPanel inspector portal', () => {
   })
 })
 
-describe('DocumentPanel banners', () => {
+describe('DocumentEditorBody banners', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    mockUseStructureTool.mockReturnValue({
-      features: splitPanesFeatures,
-    } as ReturnType<typeof useStructureTool>)
+    mockFeatures(splitPanesFeatures)
   })
 
   function deletedDocumentPaneValue({isDeleted}: {isDeleted: boolean}) {
@@ -360,12 +339,12 @@ describe('DocumentPanel banners', () => {
       editState: {ready: true, draft: null, published: null, version: null},
       isDeleted,
       isDeleting: false,
-    } as unknown as ReturnType<typeof useDocumentPane>
+    } as unknown as DocumentEditorContextValue
   }
 
   async function renderBanners() {
     const wrapper = await createTestProvider({
-      resources: [structureUsEnglishLocaleBundle, documentEditorUsEnglishLocaleBundle],
+      resources: [documentEditorUsEnglishLocaleBundle],
     })
     return render(
       <PerspectiveContext.Provider value={publishedPerspectiveContextValue}>
@@ -376,7 +355,7 @@ describe('DocumentPanel banners', () => {
   }
 
   it('shows the deleted document banner instead of the choose destination banner', async () => {
-    mockUseDocumentPane.mockReturnValue(deletedDocumentPaneValue({isDeleted: true}))
+    mockDocumentEditor(deletedDocumentPaneValue({isDeleted: true}))
 
     await renderBanners()
 
@@ -386,7 +365,7 @@ describe('DocumentPanel banners', () => {
   })
 
   it('shows only the choose destination banner when the document was never created', async () => {
-    mockUseDocumentPane.mockReturnValue(deletedDocumentPaneValue({isDeleted: false}))
+    mockDocumentEditor(deletedDocumentPaneValue({isDeleted: false}))
 
     await renderBanners()
 
@@ -423,12 +402,10 @@ const scheduledDraftRelease: ReleaseDocument = {
   },
 }
 
-describe('DocumentPanel scheduled draft banners', () => {
+describe('DocumentEditorBody scheduled draft banners', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    mockUseStructureTool.mockReturnValue({
-      features: splitPanesFeatures,
-    } as ReturnType<typeof useStructureTool>)
+    mockFeatures(splitPanesFeatures)
   })
 
   function renderInPerspective(perspective: Partial<PerspectiveContextValue>) {
@@ -437,7 +414,7 @@ describe('DocumentPanel scheduled draft banners', () => {
 
   async function renderBannersIn(perspective: PerspectiveContextValue) {
     const wrapper = await createTestProvider({
-      resources: [structureUsEnglishLocaleBundle, documentEditorUsEnglishLocaleBundle],
+      resources: [documentEditorUsEnglishLocaleBundle],
     })
     return render(
       <PerspectiveContext.Provider value={perspective}>
@@ -461,7 +438,7 @@ describe('DocumentPanel scheduled draft banners', () => {
         variant,
         siblings: {published: undefined, draft: undefined, version},
       },
-    } as unknown as ReturnType<typeof useDocumentPane>
+    } as unknown as DocumentEditorContextValue
   }
 
   const scheduledDraftPerspective: Partial<PerspectiveContextValue> = {
@@ -473,7 +450,7 @@ describe('DocumentPanel scheduled draft banners', () => {
   }
 
   it('shows the scheduled banner for the scheduled version of the base document', async () => {
-    mockUseDocumentPane.mockReturnValue(
+    mockDocumentEditor(
       versionPaneValue({
         _id: 'versions.rScheduled.doc-1',
         _system: {bundleId: 'rScheduled', group: {_ref: 'doc-1', _weak: true}},
@@ -486,7 +463,7 @@ describe('DocumentPanel scheduled draft banners', () => {
   })
 
   it('shows the scheduled banner for the scheduled version of a variant', async () => {
-    mockUseDocumentPane.mockReturnValue(
+    mockDocumentEditor(
       versionPaneValue(
         {
           _id: 'versions.scope-loyal.doc-1',
@@ -529,12 +506,10 @@ const summerRelease: ReleaseDocument = {
  * inventory is open: it is the view's one filled button, and the inventory's Create variant steps
  * down to a secondary button while it shows.
  */
-describe('DocumentPanel Add to release', () => {
+describe('DocumentEditorBody Add to release', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    mockUseStructureTool.mockReturnValue({
-      features: splitPanesFeatures,
-    } as ReturnType<typeof useStructureTool>)
+    mockFeatures(splitPanesFeatures)
   })
 
   const releasePerspective: PerspectiveContextValue = {
@@ -599,7 +574,7 @@ describe('DocumentPanel Add to release', () => {
               siblings,
             }
           : {status: 'variant-missing', variant: loyalVariant, bundle: 'rSummer', siblings},
-    } as unknown as ReturnType<typeof useDocumentPane>
+    } as unknown as DocumentEditorContextValue
   }
 
   const cases: {lane: Lane; content: Content; extra: Extra; inventoryOpen: boolean}[] = []
@@ -616,7 +591,7 @@ describe('DocumentPanel Add to release', () => {
   it.each(cases)(
     '$lane document, $content, extra: $extra, inventory open: $inventoryOpen',
     async ({lane, content, extra, inventoryOpen}) => {
-      mockUseDocumentPane.mockReturnValue(paneValue({lane, content, extra}))
+      mockDocumentEditor(paneValue({lane, content, extra}))
       mockUsePaneRouter.mockReturnValue({
         params: inventoryOpen ? {inspect: DOCUMENT_GROUP_INSPECTOR_NAME} : {},
         setParams: vi.fn(),
@@ -625,7 +600,7 @@ describe('DocumentPanel Add to release', () => {
       } as unknown as ReturnType<typeof usePaneRouter>)
 
       const wrapper = await createTestProvider({
-        resources: [structureUsEnglishLocaleBundle, documentEditorUsEnglishLocaleBundle],
+        resources: [documentEditorUsEnglishLocaleBundle],
         // The open beta banner layout (one filled action) only shows with Variants on
         config: {beta: {variants: {enabled: true}}},
       })
@@ -660,9 +635,9 @@ describe('DocumentPanel Add to release', () => {
   )
 
   it('tells the inventory that nothing can be added to a scheduled release', async () => {
-    mockUseDocumentPane.mockReturnValue(paneValue({lane: 'base', content: 'draft', extra: 'none'}))
+    mockDocumentEditor(paneValue({lane: 'base', content: 'draft', extra: 'none'}))
     const wrapper = await createTestProvider({
-      resources: [structureUsEnglishLocaleBundle, documentEditorUsEnglishLocaleBundle],
+      resources: [documentEditorUsEnglishLocaleBundle],
       config: {beta: {variants: {enabled: true}}},
     })
     render(
@@ -688,12 +663,10 @@ describe('DocumentPanel Add to release', () => {
   })
 })
 
-describe('DocumentPanel variant published without a draft', () => {
+describe('DocumentEditorBody variant published without a draft', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    mockUseStructureTool.mockReturnValue({
-      features: splitPanesFeatures,
-    } as ReturnType<typeof useStructureTool>)
+    mockFeatures(splitPanesFeatures)
     // The usual banners below the variant ones read the router's pane state too
     mockUsePaneRouter.mockReturnValue({
       params: {},
@@ -726,11 +699,11 @@ describe('DocumentPanel variant published without a draft', () => {
         siblings: {published: undefined, draft: undefined, version: undefined},
         creatableTarget: {id: 'versions.scope-loyal-drafts.doc-1', scopeId: 'scope-loyal-drafts'},
       },
-    } as unknown as ReturnType<typeof useDocumentPane>
-    mockUseDocumentPane.mockReturnValue(paneValue)
+    } as unknown as DocumentEditorContextValue
+    mockDocumentEditor(paneValue)
 
     const wrapper = await createTestProvider({
-      resources: [structureUsEnglishLocaleBundle, documentEditorUsEnglishLocaleBundle],
+      resources: [documentEditorUsEnglishLocaleBundle],
       config: {beta: {variants: {enabled: true}}},
     })
     render(

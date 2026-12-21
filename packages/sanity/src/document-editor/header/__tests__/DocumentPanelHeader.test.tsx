@@ -81,7 +81,13 @@ const mockUsePaneRouter = usePaneRouter as Mock<typeof usePaneRouter>
 let wrapper: React.ComponentType<{children: React.ReactNode}>
 
 const host = mockDocumentEditorHost({
-  features: {backButton: false, resizablePanes: true, reviewChanges: true, splitViews: false},
+  features: {
+    backButton: false,
+    resizablePanes: true,
+    reviewChanges: true,
+    splitPanes: false,
+    splitViews: false,
+  },
 })
 
 function documentPaneValue(): Partial<DocumentEditorContextValue> {

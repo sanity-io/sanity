@@ -3,42 +3,47 @@ import {clsx} from 'clsx'
 import {type Dispatch, type SetStateAction, useEffect, useMemo, useRef, useState} from 'react'
 import {Flex, Box} from 'ui5'
 
-import {PortalBoundaryProvider} from '../../../../core/components/portalBoundary/PortalBoundaryProvider'
-import {ScrollContainer} from '../../../../core/components/scroll/scrollContainer'
-import {LegacyLayerProvider} from '../../../../core/components/transitional/LegacyLayerProvider'
-import {VirtualizerScrollInstanceProvider} from '../../../../core/form/inputs/arrays/ArrayOfObjectsInput/List/VirtualizerScrollInstanceProvider'
-import {DocumentBanner} from '../../../../document-editor/banners/DocumentBanner'
-import {DocumentBannerProvider} from '../../../../document-editor/banners/DocumentBannerProvider'
-import {FormView} from '../../../../document-editor/body/form/FormView'
-import {DocumentPanelFooter} from '../../../../document-editor/footer/DocumentPanelFooter'
-import {getActiveView} from '../../../../document-editor/getActiveView'
-import {DocumentPanelSubHeader} from '../../../../document-editor/header/DocumentPanelSubHeader'
-import {DocumentInspectorPanel} from '../../../../document-editor/inspectors/DocumentInspectorPanel'
-import {PaneContent} from '../../../components/pane/PaneContent'
-import {usePane} from '../../../components/pane/usePane'
-import {usePaneLayout} from '../../../components/pane/usePaneLayout'
-import {DOCUMENT_PANEL_PORTAL_ELEMENT} from '../../../constants'
-import {useStructureTool} from '../../../useStructureTool'
-import {useDocumentPane} from '../useDocumentPane'
-import {useReferenceChangedBanner} from './banners/ReferenceChangedBanner'
-import {documentBox, scroller, scrollerEnabled} from './DocumentPanel.css'
+import {PortalBoundaryProvider} from '../../core/components/portalBoundary/PortalBoundaryProvider'
+import {ScrollContainer} from '../../core/components/scroll/scrollContainer'
+import {LegacyLayerProvider} from '../../core/components/transitional/LegacyLayerProvider'
+import {VirtualizerScrollInstanceProvider} from '../../core/form/inputs/arrays/ArrayOfObjectsInput/List/VirtualizerScrollInstanceProvider'
+import {DocumentBanner} from '../banners/DocumentBanner'
+import {DOCUMENT_PANEL_PORTAL_ELEMENT} from '../constants'
+import {DocumentPanelFooter} from '../footer/DocumentPanelFooter'
+import {getActiveView} from '../getActiveView'
+import {DocumentPanelSubHeader} from '../header/DocumentPanelSubHeader'
+import {useDocumentEditor} from '../hooks/useDocumentEditor'
+import {usePaneLayoutState, usePaneState} from '../hooks/usePaneState'
+import {DocumentInspectorPanel} from '../inspectors/DocumentInspectorPanel'
+import {documentBox, scroller, scrollerEnabled} from './DocumentEditorBody.css'
+import {FormView} from './form/FormView'
 
-interface DocumentPanelProps {
+interface DocumentEditorBodyProps {
   headerHeight: number | null
   rootElement: HTMLDivElement | null
   setActionsBoxElement: Dispatch<SetStateAction<HTMLDivElement | null>>
 }
 
-export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
+/** The body of the document pane: banners, the form or the active view, the footer and the inspector. */
+export function DocumentEditorBody(props: DocumentEditorBodyProps) {
   const {headerHeight, rootElement, setActionsBoxElement} = props
-  const {activeViewId, displayed, documentId, editState, inspector, value, views, schemaType} =
-    useDocumentPane()
+  const {
+    activeViewId,
+    displayed,
+    documentId,
+    editState,
+    host,
+    inspector,
+    value,
+    views,
+    schemaType,
+  } = useDocumentEditor()
 
-  const {collapsed: layoutCollapsed} = usePaneLayout()
-  const {collapsed} = usePane()
+  const {collapsed: layoutCollapsed} = usePaneLayoutState()
+  const {collapsed} = usePaneState()
   const parentPortal = usePortal()
-  const {features} = useStructureTool()
-  const referenceChangedBanner = useReferenceChangedBanner()
+  const {features} = host
+  const {DocumentBannerProvider, PaneContent} = host.components
   const [_portalElement, setPortalElement] = useState<HTMLDivElement | null>(null)
   const [documentScrollElement, setDocumentScrollElement] = useState<HTMLDivElement | null>(null)
   const [footerElement, setFooterElement] = useState<HTMLDivElement | null>(null)
@@ -121,7 +126,7 @@ export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
   }
 
   return (
-    <DocumentBannerProvider referenceChangedBanner={referenceChangedBanner}>
+    <DocumentBannerProvider>
       <PaneContent>
         <Flex height="100%">
           <div
