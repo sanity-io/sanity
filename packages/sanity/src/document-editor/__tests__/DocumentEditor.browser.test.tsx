@@ -52,6 +52,14 @@ const articleDraft: SanityDocument = {
   summary: 'Everything that ships with the spring launch.',
 }
 
+const OTHER_DOCUMENT_ID = 'article-2'
+
+const otherArticleDraft: SanityDocument = {
+  ...articleDraft,
+  _id: `drafts.${OTHER_DOCUMENT_ID}`,
+  title: 'Summer launch article',
+}
+
 /** Registers what `structureTool()` registers for the editor that this test needs. */
 const editorDefaults = definePlugin({
   name: 'test-document-editor-defaults',
@@ -73,7 +81,10 @@ function createDocumentClient() {
       return undefined
     },
   })
-  const documents: Record<string, SanityDocument> = {[articleDraft._id]: articleDraft}
+  const documents: Record<string, SanityDocument> = {
+    [articleDraft._id]: articleDraft,
+    [otherArticleDraft._id]: otherArticleDraft,
+  }
   // The real client answers asynchronously, and the document pair subscribes to its listener in
   // several places before the first event arrives
   Object.assign(client.observable, {
@@ -168,6 +179,22 @@ function ControlledEditor() {
   )
 }
 
+function DocumentSwitcher() {
+  const [documentId, setDocumentId] = useState(DOCUMENT_ID)
+  return (
+    <>
+      <button onClick={() => setDocumentId(OTHER_DOCUMENT_ID)} type="button">
+        Open the other article
+      </button>
+      <DocumentEditor
+        defaultParams={{inspect: VALIDATION_INSPECTOR_NAME}}
+        documentId={documentId}
+        documentType="article"
+      />
+    </>
+  )
+}
+
 describe('DocumentEditor', () => {
   it('renders the header, the form and the document actions outside Structure', async () => {
     await renderEditor(<DocumentEditor documentId={DOCUMENT_ID} documentType="article" />)
@@ -215,5 +242,23 @@ describe('DocumentEditor', () => {
       .toHaveValue('Spring launch article')
     await expect.element(editor.getByTestId('document-perspective-list')).not.toBeInTheDocument()
     await expect.element(editor.getByTestId('action-publish')).toBeInTheDocument()
+  })
+
+  it('starts the next document from the default params, not the params of the previous one', async () => {
+    await renderEditor(<DocumentSwitcher />)
+
+    await expect
+      .element(page.getByRole('complementary').getByText('No validation errors'))
+      .toBeInTheDocument()
+    await page.getByRole('complementary').getByRole('button', {name: 'Close'}).click()
+    await expect.element(page.getByRole('complementary')).not.toBeInTheDocument()
+
+    await page.getByRole('button', {name: 'Open the other article'}).click()
+    await expect
+      .element(page.getByTestId('document-pane').getByRole('textbox', {name: 'Title'}))
+      .toHaveValue('Summer launch article')
+    await expect
+      .element(page.getByRole('complementary').getByText('No validation errors'))
+      .toBeInTheDocument()
   })
 })

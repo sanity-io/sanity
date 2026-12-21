@@ -59,7 +59,8 @@ const DocumentEditor = lazy(() => import('../document-editor/DocumentEditor.lazy
 
 - **Params.** There is no pane router, so `DocumentEditor` provides `PaneRouterContext` itself and
   keeps the pane's params (the open inspector, the selected view, the history revision) in memory.
-  Pass `params` and `onParamsChange` to own them, or `defaultParams` to only seed them. Sticky
+  Pass `params` and `onParamsChange` to own them, or `defaultParams` to only seed them: params kept
+  in memory start over from `defaultParams` when `documentId` or `documentType` changes. Sticky
   params, like `displayInlineChanges`, still go to the studio router.
 - **Links.** Child and reference links, and editing a reference, navigate the `edit` intent, so they
   open the document wherever the studio resolves intents. Split panes, closing the pane and the back

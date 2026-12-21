@@ -66,6 +66,8 @@ export const DocumentEditor = memo(function DocumentEditor(props: DocumentEditor
 
   return (
     <StandalonePaneRouterProvider
+      // The params in memory (inspector, revisions, focused field, view) belong to one document
+      key={`${editorProps.documentType}-${editorProps.documentId}`}
       defaultParams={defaultParams}
       onClose={onClose}
       onParamsChange={onParamsChange}
