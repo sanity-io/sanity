@@ -12,7 +12,6 @@ import {useInsufficientPermissionBanner} from './InsufficientPermissionBanner'
 import {useObsoleteDraftBanner} from './ObsoleteDraftBanner'
 import {useOpenReleaseToEditBanner} from './OpenReleaseToEditBanner'
 import {usePausedScheduledDraftBanner} from './PausedScheduledDraftBanner'
-import {useReferenceChangedBanner} from './ReferenceChangedBanner'
 import {useRevisionNotFoundBanner} from './RevisionNotFoundBanner'
 import {useScheduledDraftOverrideBanner} from './ScheduledDraftOverrideBanner'
 import {useScheduledReleaseBanner} from './ScheduledReleaseBanner'
@@ -48,7 +47,14 @@ function isBannerId(
  * registered under its banner's id, so no two banners share an id, and the order of the ids is
  * the priority: the first banner that applies wins.
  */
-export function DocumentBannerProvider({children}: {children: ReactNode}) {
+export function DocumentBannerProvider({
+  children,
+  referenceChangedBanner = null,
+}: {
+  children: ReactNode
+  /** Structure decides this banner, since it watches the parent pane's reference field. */
+  referenceChangedBanner?: DocumentBannerDescription | null
+}) {
   const banners: Record<DocumentBannerId, DocumentBannerDescription | null> = {
     'archived-release': useArchivedReleaseDocumentBanner(),
     'deleted-document': useDeletedDocumentBanner(),
@@ -62,7 +68,7 @@ export function DocumentBannerProvider({children}: {children: ReactNode}) {
     'scheduled-draft-override': useScheduledDraftOverrideBanner(),
     'insufficient-permission': useInsufficientPermissionBanner(),
     'revision-not-found': useRevisionNotFoundBanner(),
-    'reference-changed': useReferenceChangedBanner(),
+    'reference-changed': referenceChangedBanner,
     'deprecated-document-type': useDeprecatedDocumentTypeBanner(),
     'canvas-linked': useCanvasLinkedBanner(),
     'archived-selected-release': useArchivedSelectedReleaseBanner(),

@@ -18,6 +18,7 @@ import {DocumentInspectorPanel} from '../documentInspector/DocumentInspectorPane
 import {useDocumentPane} from '../useDocumentPane'
 import {DocumentBanner} from './banners/DocumentBanner'
 import {DocumentBannerProvider} from './banners/DocumentBannerProvider'
+import {useReferenceChangedBanner} from './banners/ReferenceChangedBanner'
 import {documentBox, scroller, scrollerEnabled} from './DocumentPanel.css'
 import {getActiveView} from './getActiveView'
 import {DocumentPanelSubHeader} from './header/DocumentPanelSubHeader'
@@ -37,6 +38,7 @@ export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
   const {collapsed} = usePane()
   const parentPortal = usePortal()
   const {features} = useStructureTool()
+  const referenceChangedBanner = useReferenceChangedBanner()
   const [_portalElement, setPortalElement] = useState<HTMLDivElement | null>(null)
   const [documentScrollElement, setDocumentScrollElement] = useState<HTMLDivElement | null>(null)
   const [footerElement, setFooterElement] = useState<HTMLDivElement | null>(null)
@@ -119,7 +121,7 @@ export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
   }
 
   return (
-    <DocumentBannerProvider>
+    <DocumentBannerProvider referenceChangedBanner={referenceChangedBanner}>
       <PaneContent>
         <Flex height="100%">
           <div

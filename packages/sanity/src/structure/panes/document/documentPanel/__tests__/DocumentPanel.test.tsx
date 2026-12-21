@@ -11,6 +11,7 @@ import {perspectiveContextValueMock} from '../../../../__mocks__/usePerspective.
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureUsEnglishLocaleBundle} from '../../../../i18n'
 import {useStructureTool} from '../../../../useStructureTool'
+import {mockDocumentEditorHost} from '../../__mocks__/documentEditorHost.mock'
 import {DOCUMENT_GROUP_INSPECTOR_NAME} from '../../constants'
 import {useDocumentPane} from '../../useDocumentPane'
 import {DocumentPanel} from '../DocumentPanel'
@@ -154,9 +155,12 @@ const publishedPerspectiveContextValue = {
 const splitPanesFeatures = {resizablePanes: true, splitPanes: true}
 const collapsedLayoutFeatures = {resizablePanes: false, splitPanes: false}
 
+const host = mockDocumentEditorHost()
+
 function documentPaneValue() {
   return {
     activeViewId: 'form',
+    host,
     displayed: {_id: 'doc-1', _type: 'simpleBlock'},
     documentId: 'doc-1',
     editState: {ready: true, draft: null, published: null, version: undefined},
@@ -171,13 +175,16 @@ function documentPaneValue() {
   } as unknown as ReturnType<typeof useDocumentPane>
 }
 
-function renderDocumentPanel(setActionsBoxElement = vi.fn()) {
+// The footer and the usual banners read the pane's info context, as they do inside a document pane
+function renderDocumentPanel(setActionsBoxElement = vi.fn(), paneInfo: object = {host}) {
   return (
-    <DocumentPanel
-      headerHeight={0}
-      rootElement={null}
-      setActionsBoxElement={setActionsBoxElement}
-    />
+    <DocumentPaneInfoContext.Provider value={paneInfo as never}>
+      <DocumentPanel
+        headerHeight={0}
+        rootElement={null}
+        setActionsBoxElement={setActionsBoxElement}
+      />
+    </DocumentPaneInfoContext.Provider>
   )
 }
 
@@ -722,10 +729,7 @@ describe('DocumentPanel variant published without a draft', () => {
           selectedVariants: [loyalVariant],
         }}
       >
-        {/* The usual banners read the pane's info context, as they do inside a document pane */}
-        <DocumentPaneInfoContext.Provider value={paneValue as never}>
-          {renderDocumentPanel()}
-        </DocumentPaneInfoContext.Provider>
+        {renderDocumentPanel(undefined, paneValue)}
       </PerspectiveContext.Provider>,
       {wrapper},
     )
