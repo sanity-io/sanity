@@ -539,6 +539,7 @@ export const customPlugins = defineType({
               plugins: {
                 ...props.plugins,
                 markdown: {
+                  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
                   config: {
                     // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
                     boldDecorator: ({schema}) =>
@@ -611,6 +612,7 @@ export const customPlugins = defineType({
                   plugins: {
                     ...props.plugins,
                     markdown: {
+                      // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
                       config: {
                         ...props.plugins.markdown,
                         boldDecorator: undefined,

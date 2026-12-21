@@ -191,11 +191,13 @@ const sharedSettings = ({projectId}: {projectId: string}) => {
       presentationTool({
         allowOrigins: ['https://*.sanity.dev', 'http://localhost:*'],
         previewUrl: {
+          // oxlint-disable-next-line no-deprecated -- legacy previewUrl config
           origin:
             process.env.SANITY_STUDIO_PREVIEW_IFRAME_ORIGIN ??
             (process.env.NODE_ENV === 'development'
               ? 'http://localhost:3334'
               : 'https://test-studio-preview-iframe.sanity.dev'),
+          // oxlint-disable-next-line no-deprecated -- legacy previewUrl config
           preview: '/',
         },
         resolve: {

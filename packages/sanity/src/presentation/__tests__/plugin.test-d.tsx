@@ -131,17 +131,21 @@ describe('presentationTool()', () => {
     describe('deprecated legacy options', () => {
       test('can pass object with origin', () => {
         assertType<PreviewUrlOption>({
+          // oxlint-disable-next-line no-deprecated -- tests deprecated legacy option
           origin: 'http://localhost:3000',
         })
       })
       test('can pass object with preview', () => {
         assertType<PreviewUrlOption>({
+          // oxlint-disable-next-line no-deprecated -- tests deprecated legacy option
           preview: '/',
         })
       })
       test('can pass object with origin, and preview', () => {
         assertType<PreviewUrlOption>({
+          // oxlint-disable-next-line no-deprecated -- tests deprecated legacy option
           origin: 'http://localhost:3000',
+          // oxlint-disable-next-line no-deprecated -- tests deprecated legacy option
           preview: '/',
         })
       })
@@ -154,6 +158,7 @@ describe('presentationTool()', () => {
       })
       test('can pass object with draftMode', () => {
         assertType<PreviewUrlOption>({
+          // oxlint-disable-next-line no-deprecated -- tests deprecated legacy option
           draftMode: {
             // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
             enable: '/api/draft-mode/enable',

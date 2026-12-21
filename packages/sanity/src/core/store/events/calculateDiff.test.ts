@@ -54,6 +54,7 @@ describe('calculateDiff', () => {
         type: 'createDocumentVersion',
         timestamp: '2025-12-04T15:21:51Z',
         documentId: '43bfd2c2-565a-4c17-b6d2-243b8538384a',
+        // oxlint-disable-next-line no-deprecated -- legacy event fixture
         releaseId: '',
         versionId: 'drafts.43bfd2c2-565a-4c17-b6d2-243b8538384a',
         versionRevisionId: '9b52f140-fb84-4e82-82ed-c5d80ed2422a',
@@ -169,6 +170,7 @@ describe('calculateDiff', () => {
         type: 'createDocumentVersion',
         timestamp: '2025-12-04T15:25:52Z',
         documentId: '6ee654a6-d6a4-4f68-84a6-4b9c06789c4d',
+        // oxlint-disable-next-line no-deprecated -- legacy event fixture
         releaseId: '',
         versionId: 'drafts.6ee654a6-d6a4-4f68-84a6-4b9c06789c4d',
         versionRevisionId: 'f6266dd2-f0c8-4621-ac46-5efb6d53de39',
@@ -297,6 +299,7 @@ describe('calculateDiff', () => {
         type: 'createDocumentVersion',
         timestamp: '2025-12-04T15:58:23Z',
         documentId: '102042fa-0115-4c2c-aa61-23cca17b9ad8',
+        // oxlint-disable-next-line no-deprecated -- legacy event fixture
         releaseId: '',
         versionId: 'drafts.102042fa-0115-4c2c-aa61-23cca17b9ad8',
         versionRevisionId: '4318b535-f950-460e-b334-cd84c054804c',

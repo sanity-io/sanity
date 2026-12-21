@@ -87,16 +87,16 @@ vi.mock('../../../../preview/streams/visibilityChange', async () => {
   return {visibilityChange$: EMPTY}
 })
 vi.mock('../../../../store/debugParams/debugParams', async () => {
-  const {of} = await import('rxjs')
-  return {debugParams$: of([]), debugRolesParam$: of([])}
+  const rxjs = await import('rxjs')
+  return {debugParams$: rxjs.of([]), debugRolesParam$: rxjs.of([])}
 })
 
 vi.mock('../../../../store/connection-status/connection-status-store', async (importOriginal) => {
   const mod = await importOriginal<typeof ConnectionStatusStoreMod>()
-  const {of} = await import('rxjs')
+  const rxjs = await import('rxjs')
   return {
     ...mod,
-    createConnectionStatusStore: () => ({connectionStatus$: of(mod.CONNECTING)}),
+    createConnectionStatusStore: () => ({connectionStatus$: rxjs.of(mod.CONNECTING)}),
   }
 })
 

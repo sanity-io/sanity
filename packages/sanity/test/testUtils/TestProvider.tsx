@@ -35,8 +35,8 @@ import {getMockWorkspace} from './getMockWorkspaceFromConfig'
 vi.mock('../../src/core/hooks/useUpsellData', async (importOriginal) => {
   const original = await importOriginal<typeof UpsellDataModule>()
   // `vi.mock` factories are hoisted above this module's imports, so the module is loaded here
-  const {of} = await import('rxjs')
-  const upsellData$ = of<UpsellDataResult>({upsellData: null, hasError: false})
+  const rxjs = await import('rxjs')
+  const upsellData$ = rxjs.of<UpsellDataResult>({upsellData: null, hasError: false})
   // A disabled request settles with its fallback. Cache by the fallback's identity so a stable
   // fixture keeps one observable, the same way the real hook memoizes it.
   const fallbacks = new WeakMap<UpsellData, typeof upsellData$>()
@@ -57,7 +57,7 @@ vi.mock('../../src/core/hooks/useUpsellData', async (importOriginal) => {
       if (!fallbackData) return {upsellData$, telemetryLogs}
       let fallback$ = fallbacks.get(fallbackData)
       if (!fallback$) {
-        fallback$ = of<UpsellDataResult>({upsellData: fallbackData, hasError: false})
+        fallback$ = rxjs.of<UpsellDataResult>({upsellData: fallbackData, hasError: false})
         fallbacks.set(fallbackData, fallback$)
       }
       return {upsellData$: fallback$, telemetryLogs}

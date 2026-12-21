@@ -563,7 +563,9 @@ describe('Preview URL machine', () => {
                 previewMode: {
                   enable: '/api/draft-mode/enable',
                   shareAccess: true,
+                  // oxlint-disable-next-line no-deprecated -- tests deprecated option
                   check: '/api/draft-mode/check',
+                  // oxlint-disable-next-line no-deprecated -- tests deprecated option
                   disable: '/api/draft-mode/disable',
                 },
               },
@@ -586,6 +588,7 @@ describe('Preview URL machine', () => {
               allowOption: ['http://localhost:*'],
               previewUrlOption: {
                 initial: 'http://localhost:3000',
+                // oxlint-disable-next-line no-deprecated -- tests legacy draftMode option
                 draftMode: {
                   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
                   enable: '/api/draft-mode/enable',
