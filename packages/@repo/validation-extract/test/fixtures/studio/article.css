@@ -1,0 +1,4 @@
+.custom-headline-input {
+  border: 1px solid var(--card-border-color);
+  padding: 8px;
+}

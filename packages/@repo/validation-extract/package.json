@@ -1,0 +1,48 @@
+{
+  "name": "@repo/validation-extract",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Strict-boundary (Mode 1) Rolldown validation extractor spike for headless execution",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./runtime": "./src/runtime.ts",
+    "./hydrate": "./src/hydrate.ts",
+    "./runner": "./src/runner.ts",
+    "./oxlint-plugin": "./src/lint/oxlintPlugin.mjs",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@sanity/schema": "workspace:*",
+    "@sanity/types": "workspace:*",
+    "@sanity/validation": "workspace:*",
+    "oxc-parser": "catalog:",
+    "vite": "catalog:"
+  },
+  "devDependencies": {
+    "@pandacss/vite": "catalog:",
+    "@repo/test-config": "workspace:*",
+    "@repo/tsconfig": "workspace:*",
+    "@sanity/client": "catalog:",
+    "@sanity/icons": "^5.4.1",
+    "@sanity/ui": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "oxlint": "^1.98.0",
+    "react": "catalog:",
+    "rxjs": "^7.8.2",
+    "sanity": "workspace:*",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "node": ">=22.21"
+  }
+}

@@ -211,6 +211,10 @@
     "packages/@repo/utils": {
       "project": ["src/**/*.ts"],
     },
+    "packages/@repo/validation-extract": {
+      "entry": ["test/parity.worker.mjs"],
+      "project": ["src/**/*.{ts,mjs}", "test/**/*.{ts,tsx,mjs}"],
+    },
     "examples/studios/movies-studio": {
       "ignoreFiles": ["resolveProductionUrl.ts"],
     },
