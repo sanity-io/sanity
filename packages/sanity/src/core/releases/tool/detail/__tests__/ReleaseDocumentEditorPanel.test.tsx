@@ -22,28 +22,23 @@ import {type DocumentInRelease} from '../types'
 import {documentsInRelease} from './__mocks__/useBundleDocuments.mock'
 
 // The editor itself is covered by the document editor's own tests. This stand-in shows what the
-// panel renders it with, and the perspective it renders in.
-vi.mock('../../../../../document-editor/DocumentEditor.lazy', async () => {
-  const {usePerspective} = await import('../../../../perspective/usePerspective')
-  return {
-    default: function MockDocumentEditor(props: {
-      documentId: string
-      documentType: string
-      features?: {perspectivePicker?: boolean}
-    }) {
-      const {selectedPerspectiveName} = usePerspective()
-      return (
-        <div
-          data-testid="mock-document-editor"
-          data-document-id={props.documentId}
-          data-document-type={props.documentType}
-          data-perspective={selectedPerspectiveName}
-          data-perspective-picker={String(props.features?.perspectivePicker)}
-        />
-      )
-    },
-  }
-})
+// panel renders it with.
+vi.mock('../../../../../document-editor/DocumentEditor.lazy', () => ({
+  default: function MockDocumentEditor(props: {
+    documentId: string
+    documentType: string
+    features?: {perspectivePicker?: boolean}
+  }) {
+    return (
+      <div
+        data-testid="mock-document-editor"
+        data-document-id={props.documentId}
+        data-document-type={props.documentType}
+        data-perspective-picker={String(props.features?.perspectivePicker)}
+      />
+    )
+  },
+}))
 
 vi.mock('../../components/ReleaseDocumentPreview', () => ({
   ReleaseDocumentPreview: vi.fn(({documentId}) => (
@@ -86,29 +81,42 @@ const documents = [releaseRow('article-1', 'article'), releaseRow('author-1', 'a
 
 const router = route.create('/', [route.create('/:releaseId'), route.intents('/intents')])
 
-/** A router that applies the navigations, so the selection round-trips through the URL. */
+/**
+ * A router that applies the navigations, so the selection round-trips through the URL. It shows
+ * the studio perspective the last navigation asked for.
+ */
 function StatefulRouter({children}: {children: ReactNode}) {
   const [state, setState] = useState<RouterState>({releaseId: RELEASE_NAME})
+  const [search, setSearch] = useState('')
   return (
     <RouterProvider
-      onNavigate={({path}) => setState(router.decode(path) ?? {})}
+      onNavigate={({path}) => {
+        setState(router.decode(path) ?? {})
+        setSearch(new URL(path, 'http://localhost').search)
+      }}
       router={router}
       state={state}
     >
       {children}
+      <output data-testid="studio-perspective">
+        {new URLSearchParams(search).get('perspective') ?? ''}
+      </output>
     </RouterProvider>
   )
 }
 
 /** The documents table and the editor panel, wired as the release detail page wires them. */
 function ReleaseDocuments({release}: {release: ReleaseDocument}) {
-  const {selectedDocumentId, selectDocument} = useReleaseDocumentSelection()
+  const {selectedDocumentId, openDocument, closeDocument} = useReleaseDocumentSelection({
+    release,
+    documents,
+  })
   return (
     <>
       <div style={{height: '400px'}}>
         <ReleaseSummary
           documents={documents}
-          onEditDocument={selectDocument}
+          onEditDocument={openDocument}
           release={release}
           selectedDocumentId={selectedDocumentId}
         />
@@ -119,8 +127,7 @@ function ReleaseDocuments({release}: {release: ReleaseDocument}) {
             ? findReleaseDocument(documents, selectedDocumentId)
             : undefined
         }
-        onClose={() => selectDocument(undefined)}
-        release={release}
+        onClose={closeDocument}
       />
       <output data-testid="selected-document">{selectedDocumentId ?? ''}</output>
     </>
@@ -150,7 +157,7 @@ describe('ReleaseDocumentEditorPanel', () => {
     mockUseDocumentVersions.mockReturnValue({data: [], versions: [], error: null, loading: false})
   })
 
-  it('opens the document of a row in the editor panel, in the release perspective', async () => {
+  it('opens the document of a row in the editor panel, and selects the release as the studio perspective', async () => {
     await renderTest(activeASAPRelease)
 
     expect(screen.queryByTestId('release-document-editor-panel')).not.toBeInTheDocument()
@@ -166,7 +173,7 @@ describe('ReleaseDocumentEditorPanel', () => {
     const editor = await within(panel).findByTestId('mock-document-editor')
     expect(editor).toHaveAttribute('data-document-id', 'author-1')
     expect(editor).toHaveAttribute('data-document-type', 'author')
-    expect(editor).toHaveAttribute('data-perspective', RELEASE_NAME)
+    expect(screen.getByTestId('studio-perspective')).toHaveTextContent(RELEASE_NAME)
     expect(editor).toHaveAttribute('data-perspective-picker', 'true')
     expect(
       screen.getByTestId(`edit-document-button-versions.${RELEASE_NAME}.author-1`),

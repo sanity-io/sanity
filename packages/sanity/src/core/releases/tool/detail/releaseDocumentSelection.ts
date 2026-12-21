@@ -1,6 +1,10 @@
+import {type ReleaseDocument} from '@sanity/client'
 import {useCallback} from 'react'
 import {type SearchParam, useRouter} from 'sanity/router'
 
+import {getDocumentVersionVariantId} from '../../../util/getDocumentVersionVariant'
+import {getVariantId} from '../../../variants/tool/util'
+import {getReleaseDocumentPerspective} from '../components/getReleaseDocumentIntent'
 import {type DocumentInRelease} from './types'
 
 /**
@@ -48,27 +52,50 @@ export function findReleaseDocument(
 /**
  * The document of the release open in the release detail page's editor panel, kept in the
  * `document` search param so that the browser's back button closes the panel and the URL can be
- * shared.
+ * shared. Opening a document also selects its release, and the variant its version targets, as the
+ * studio's perspective, so the editor shows that version and its perspective picker and variant
+ * menu work as they do in Structure.
  *
  * @internal
  */
-export function useReleaseDocumentSelection(): {
+export function useReleaseDocumentSelection({
+  release,
+  documents,
+}: {
+  release: ReleaseDocument | undefined
+  documents: DocumentInRelease[]
+}): {
   selectedDocumentId: string | undefined
-  selectDocument: (documentId: string | undefined) => void
+  openDocument: (documentId: string) => void
+  closeDocument: () => void
 } {
   const {navigate, state} = useRouter()
   const selectedDocumentId = getSelectedReleaseDocumentId(state._searchParams)
 
-  const selectDocument = useCallback(
-    (documentId: string | undefined) => {
-      if (documentId === getSelectedReleaseDocumentId(state._searchParams)) return
+  const openDocument = useCallback(
+    (documentId: string) => {
+      const row = findReleaseDocument(documents, documentId)
+      if (!row || !release) return
+      const variantRef = getDocumentVersionVariantId({_system: row.document._system})
+      const {perspectiveName, variantName} = getReleaseDocumentPerspective({
+        releaseId: release._id,
+        variantId: variantRef ? getVariantId(variantRef) : undefined,
+      })
       navigate({
-        ...state,
-        _searchParams: withSelectedReleaseDocument(state._searchParams, documentId),
+        state: {
+          ...state,
+          _searchParams: withSelectedReleaseDocument(state._searchParams, documentId),
+        },
+        stickyParams: {perspective: perspectiveName, variant: variantName ?? null},
       })
     },
-    [navigate, state],
+    [documents, navigate, release, state],
   )
 
-  return {selectedDocumentId, selectDocument}
+  const closeDocument = useCallback(() => {
+    if (!getSelectedReleaseDocumentId(state._searchParams)) return
+    navigate({...state, _searchParams: withSelectedReleaseDocument(state._searchParams, undefined)})
+  }, [navigate, state])
+
+  return {selectedDocumentId, openDocument, closeDocument}
 }

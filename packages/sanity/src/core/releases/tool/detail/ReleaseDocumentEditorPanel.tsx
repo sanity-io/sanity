@@ -1,4 +1,3 @@
-import {type ReleaseDocument} from '@sanity/client'
 import {CloseIcon} from '@sanity/icons/Close'
 import {Card} from '@sanity/ui'
 import {type CSSProperties, lazy, Suspense} from 'react'
@@ -8,13 +7,8 @@ import {Button} from '../../../../ui-components/button/Button'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {Resizable} from '../../../components/resizer/Resizable'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
-import {PerspectiveProvider} from '../../../perspective/PerspectiveProvider'
 import {getPublishedId} from '../../../util/draftUtils'
-import {EMPTY_ARRAY} from '../../../util/empty'
-import {getDocumentVersionVariantId} from '../../../util/getDocumentVersionVariant'
-import {getVariantId} from '../../../variants/tool/util'
 import {releasesLocaleNamespace} from '../../i18n'
-import {getReleaseDocumentPerspective} from '../components/getReleaseDocumentIntent'
 import {type DocumentInRelease} from './types'
 
 // The only edge from src/core into src/document-editor, and it must stay a dynamic import: the
@@ -27,7 +21,6 @@ const EDITOR_FEATURES = {perspectivePicker: true}
 const CARD_STYLE: CSSProperties = {flexDirection: 'column', height: '100%'}
 
 interface ReleaseDocumentEditorPanelProps {
-  release: ReleaseDocument
   /** The row of the version to edit. Nothing renders without one. */
   document: DocumentInRelease | undefined
   onClose: () => void
@@ -35,27 +28,18 @@ interface ReleaseDocumentEditorPanelProps {
 
 /**
  * The editor of a document version in the release, beside the documents table of the release
- * detail page. The editor shows the version in the release, whatever the studio's perspective is.
- * The header keeps its perspective picker for now, which changes the studio's perspective, not the
- * version this panel shows.
+ * detail page. It follows the studio's perspective, as Structure does: opening a document selects
+ * the release, and the version's variant, as the studio's perspective, so the header's perspective
+ * picker and variant menu switch the version the panel shows.
  *
  * @internal
  */
-export function ReleaseDocumentEditorPanel({
-  release,
-  document,
-  onClose,
-}: ReleaseDocumentEditorPanelProps) {
+export function ReleaseDocumentEditorPanel({document, onClose}: ReleaseDocumentEditorPanelProps) {
   const {t} = useTranslation(releasesLocaleNamespace)
 
   if (!document) return null
 
-  const {_id: versionId, _type: documentType, _system} = document.document
-  const variantRef = getDocumentVersionVariantId({_system})
-  const {perspectiveName, variantName} = getReleaseDocumentPerspective({
-    releaseId: release._id,
-    variantId: variantRef ? getVariantId(variantRef) : undefined,
-  })
+  const {_id: versionId, _type: documentType} = document.document
 
   return (
     <Resizable
@@ -82,21 +66,15 @@ export function ReleaseDocumentEditorPanel({
           />
         </Flex>
         <Flex flexBasis="0%" flexDirection="column" flexGrow={1} style={{minHeight: 0}}>
-          <PerspectiveProvider
-            selectedPerspectiveName={perspectiveName}
-            selectedVariantName={variantName}
-            excludedPerspectives={EMPTY_ARRAY}
-          >
-            <Suspense fallback={<LoadingBlock fill title={t('document-editor-panel.loading')} />}>
-              <DocumentEditor
-                key={versionId}
-                documentId={getPublishedId(versionId)}
-                documentType={documentType}
-                features={EDITOR_FEATURES}
-                onClose={onClose}
-              />
-            </Suspense>
-          </PerspectiveProvider>
+          <Suspense fallback={<LoadingBlock fill title={t('document-editor-panel.loading')} />}>
+            <DocumentEditor
+              key={versionId}
+              documentId={getPublishedId(versionId)}
+              documentType={documentType}
+              features={EDITOR_FEATURES}
+              onClose={onClose}
+            />
+          </Suspense>
         </Flex>
       </Card>
     </Resizable>
