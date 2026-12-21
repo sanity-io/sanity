@@ -167,7 +167,7 @@ describe('ReleaseDocumentEditorPanel', () => {
     expect(editor).toHaveAttribute('data-document-id', 'author-1')
     expect(editor).toHaveAttribute('data-document-type', 'author')
     expect(editor).toHaveAttribute('data-perspective', RELEASE_NAME)
-    expect(editor).toHaveAttribute('data-perspective-picker', 'false')
+    expect(editor).toHaveAttribute('data-perspective-picker', 'true')
     expect(
       screen.getByTestId(`edit-document-button-versions.${RELEASE_NAME}.author-1`),
     ).toHaveAttribute('aria-pressed', 'true')
