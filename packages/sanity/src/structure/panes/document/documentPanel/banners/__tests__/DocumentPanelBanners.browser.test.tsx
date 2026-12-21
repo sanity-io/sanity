@@ -38,29 +38,35 @@ import {useActiveReleases} from '../../../../../../core/releases/store/useActive
 import {useArchivedReleases} from '../../../../../../core/releases/store/useArchivedReleases'
 import {useScheduledDraftDocument} from '../../../../../../core/singleDocRelease/hooks/useScheduledDraftDocument'
 import {useDocumentStore} from '../../../../../../core/store/datastores'
+import {useArchivedReleaseDocumentBanner} from '../../../../../../document-editor/banners/ArchivedReleaseDocumentBanner'
+import {useCanvasLinkedBanner} from '../../../../../../document-editor/banners/CanvasLinkedBanner'
+import {useChooseNewDocumentDestinationBanner} from '../../../../../../document-editor/banners/ChooseNewDocumentDestinationBanner'
+import {
+  useArchivedSelectedReleaseBanner,
+  useDeletedDocumentBanner,
+} from '../../../../../../document-editor/banners/DeletedDocumentBanners'
+import {useDeprecatedDocumentTypeBanner} from '../../../../../../document-editor/banners/DeprecatedDocumentTypeBanner'
+import {DocumentBannerView} from '../../../../../../document-editor/banners/DocumentBanner'
+import {useDocumentNotInReleaseBanner} from '../../../../../../document-editor/banners/DocumentNotInReleaseBanner'
+import {
+  type NotInVariantBannerCase,
+  useNotInVariantBanner,
+} from '../../../../../../document-editor/banners/DocumentNotInVariantBanner'
+import {useInsufficientPermissionBanner} from '../../../../../../document-editor/banners/InsufficientPermissionBanner'
+import {useObsoleteDraftBanner} from '../../../../../../document-editor/banners/ObsoleteDraftBanner'
+import {useOpenReleaseToEditBanner} from '../../../../../../document-editor/banners/OpenReleaseToEditBanner'
+import {useRevisionNotFoundBanner} from '../../../../../../document-editor/banners/RevisionNotFoundBanner'
+import {useScheduledDraftOverrideBanner} from '../../../../../../document-editor/banners/ScheduledDraftOverrideBanner'
+import {useScheduledReleaseBanner} from '../../../../../../document-editor/banners/ScheduledReleaseBanner'
+import {useSeeDraftBanner} from '../../../../../../document-editor/banners/SeeDraftBanner'
+import {useUnpublishedDocumentBanner} from '../../../../../../document-editor/banners/UnpublishedDocumentBanner'
+import {useVariantDefinitionNotFoundBanner} from '../../../../../../document-editor/banners/VariantDefinitionNotFoundBanner'
 import {type PaneRouterContextValue} from '../../../../../components/paneRouter/types'
 import {type Panes} from '../../../../../structureResolvers/useResolvedPanes'
 import {type PaneNode} from '../../../../../types'
 import {CREATE_VARIANT_PARAM, DOCUMENT_GROUP_INSPECTOR_NAME} from '../../../constants'
 import {type DocumentPaneContextValue} from '../../../DocumentPaneContext'
-import {useArchivedReleaseDocumentBanner} from '../ArchivedReleaseDocumentBanner'
-import {useCanvasLinkedBanner} from '../CanvasLinkedBanner'
-import {useChooseNewDocumentDestinationBanner} from '../ChooseNewDocumentDestinationBanner'
-import {useArchivedSelectedReleaseBanner, useDeletedDocumentBanner} from '../DeletedDocumentBanners'
-import {useDeprecatedDocumentTypeBanner} from '../DeprecatedDocumentTypeBanner'
-import {DocumentBannerView} from '../DocumentBanner'
-import {useDocumentNotInReleaseBanner} from '../DocumentNotInReleaseBanner'
-import {type NotInVariantBannerCase, useNotInVariantBanner} from '../DocumentNotInVariantBanner'
-import {useInsufficientPermissionBanner} from '../InsufficientPermissionBanner'
-import {useObsoleteDraftBanner} from '../ObsoleteDraftBanner'
-import {useOpenReleaseToEditBanner} from '../OpenReleaseToEditBanner'
 import {useReferenceChangedBanner} from '../ReferenceChangedBanner'
-import {useRevisionNotFoundBanner} from '../RevisionNotFoundBanner'
-import {useScheduledDraftOverrideBanner} from '../ScheduledDraftOverrideBanner'
-import {useScheduledReleaseBanner} from '../ScheduledReleaseBanner'
-import {useSeeDraftBanner} from '../SeeDraftBanner'
-import {useUnpublishedDocumentBanner} from '../UnpublishedDocumentBanner'
-import {useVariantDefinitionNotFoundBanner} from '../VariantDefinitionNotFoundBanner'
 
 // Mocked at the source modules: the banners import the internals among these relatively, and the
 // `sanity` barrel re-exports the public ones from the same modules, so both paths see the fixtures.

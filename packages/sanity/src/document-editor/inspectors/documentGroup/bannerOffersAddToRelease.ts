@@ -1,6 +1,6 @@
 import {type TargetPerspective} from '../../../core/perspective/types'
 import {isSystemBundle} from '../../../core/util/draftUtils'
-import {isScheduledRelease} from '../../banners/isScheduledRelease'
+import {isScheduledRelease} from '../../banners/bannerConditions'
 import {type DocumentBannerId} from '../../banners/types'
 
 /**

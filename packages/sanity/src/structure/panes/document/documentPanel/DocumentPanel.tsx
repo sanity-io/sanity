@@ -7,8 +7,11 @@ import {PortalBoundaryProvider} from '../../../../core/components/portalBoundary
 import {ScrollContainer} from '../../../../core/components/scroll/scrollContainer'
 import {LegacyLayerProvider} from '../../../../core/components/transitional/LegacyLayerProvider'
 import {VirtualizerScrollInstanceProvider} from '../../../../core/form/inputs/arrays/ArrayOfObjectsInput/List/VirtualizerScrollInstanceProvider'
+import {DocumentBanner} from '../../../../document-editor/banners/DocumentBanner'
+import {DocumentBannerProvider} from '../../../../document-editor/banners/DocumentBannerProvider'
 import {FormView} from '../../../../document-editor/body/form/FormView'
 import {DocumentPanelFooter} from '../../../../document-editor/footer/DocumentPanelFooter'
+import {getActiveView} from '../../../../document-editor/getActiveView'
 import {DocumentPanelSubHeader} from '../../../../document-editor/header/DocumentPanelSubHeader'
 import {DocumentInspectorPanel} from '../../../../document-editor/inspectors/DocumentInspectorPanel'
 import {PaneContent} from '../../../components/pane/PaneContent'
@@ -17,11 +20,8 @@ import {usePaneLayout} from '../../../components/pane/usePaneLayout'
 import {DOCUMENT_PANEL_PORTAL_ELEMENT} from '../../../constants'
 import {useStructureTool} from '../../../useStructureTool'
 import {useDocumentPane} from '../useDocumentPane'
-import {DocumentBanner} from './banners/DocumentBanner'
-import {DocumentBannerProvider} from './banners/DocumentBannerProvider'
 import {useReferenceChangedBanner} from './banners/ReferenceChangedBanner'
 import {documentBox, scroller, scrollerEnabled} from './DocumentPanel.css'
-import {getActiveView} from './getActiveView'
 
 interface DocumentPanelProps {
   headerHeight: number | null
