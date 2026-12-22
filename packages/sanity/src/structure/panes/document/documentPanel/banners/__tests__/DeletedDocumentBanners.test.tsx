@@ -1,7 +1,7 @@
 import {act, render, screen, waitFor} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {useState} from 'react'
-import {firstValueFrom, Subject} from 'rxjs'
+import {firstValueFrom, NEVER, Subject} from 'rxjs'
 import {type ReleaseDocument, usePerspective} from 'sanity'
 import {route, RouterProvider} from 'sanity/router'
 import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
@@ -210,8 +210,8 @@ describe('restoring the most recent revision', () => {
     )
   }
 
-  /** Clicks the restore button, leaving the request for the last revision pending. */
-  async function clickRestore(documentId: string) {
+  /** Renders the banner of a deleted document, with the request for its last revision pending. */
+  async function renderDeletedDocument(documentId: string, options?: {isLoading: boolean}) {
     const revision = new Subject<{documents: {_id: string; _type: string}[]}>()
     const client = createMockSanityClientAsClient({
       requests: {
@@ -220,6 +220,9 @@ describe('restoring the most recent revision', () => {
       },
     })
     const sendAction = vi.spyOn(client.observable, 'action')
+    if (options?.isLoading) {
+      vi.spyOn(client.observable, 'getDocuments').mockReturnValue(NEVER)
+    }
 
     mockUseDocumentPane.mockReturnValue({
       ...PANE,
@@ -239,13 +242,24 @@ describe('restoring the most recent revision', () => {
       resources: [structureUsEnglishLocaleBundle],
     })
     render(<StructureTool />, {wrapper})
-    await userEvent.click(screen.getByRole('button', {name: 'Restore most recent revision'}))
 
-    return {revision, sendAction}
+    return {
+      button: screen.getByRole('button', {name: 'Restore most recent revision'}),
+      revision,
+      sendAction,
+    }
   }
 
+  it('cannot restore before the document has loaded', async () => {
+    const {button} = await renderDeletedDocument('loading', {isLoading: true})
+
+    expect(button).toBeDisabled()
+  })
+
   it('restores the document when resolving the intent unmounts the document pane', async () => {
-    const {revision, sendAction} = await clickRestore('restored')
+    const {button, revision, sendAction} = await renderDeletedDocument('restored')
+    await waitFor(() => expect(button).toBeEnabled())
+    await userEvent.click(button)
 
     await act(async () => revision.next({documents: [{_id: 'drafts.restored', _type: 'settings'}]}))
 
@@ -265,8 +279,9 @@ describe('restoring the most recent revision', () => {
   })
 
   it('stays on the deleted document when the restore fails, so that it can be retried', async () => {
-    const {revision, sendAction} = await clickRestore('failed')
-    const button = screen.getByRole('button', {name: 'Restore most recent revision'})
+    const {button, revision, sendAction} = await renderDeletedDocument('failed')
+    await waitFor(() => expect(button).toBeEnabled())
+    await userEvent.click(button)
     expect(button).toBeDisabled()
 
     await act(async () => revision.error(new Error('Failed to load the revision')))

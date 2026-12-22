@@ -79,7 +79,7 @@ function RestoreDocumentAction() {
 
   return (
     <BannerAction
-      disabled={isRestoring}
+      disabled={isRestoring || Boolean(restore.disabled)}
       onClick={handleRestore}
       text={t('banners.deleted-document-banner.restore-button.text')}
     />
