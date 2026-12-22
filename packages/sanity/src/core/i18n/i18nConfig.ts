@@ -6,6 +6,7 @@ import {localeBundlesReducer, localeDefReducer} from '../config/configPropertyRe
 import {resolveConfigProperty} from '../config/resolveConfigProperty'
 import {type PluginOptions, type WorkspaceOptions} from '../config/types'
 import {createSanityI18nBackend} from './backend'
+import {documentEditorUsEnglishLocaleBundle} from './bundles/document-editor'
 import {DEBUG_I18N, maybeWrapT} from './debug'
 import {studioLocaleNamespace} from './localeNamespaces'
 import {defaultLocale} from './locales'
@@ -40,7 +41,12 @@ export function prepareI18n(
     context,
     propertyName: 'i18n.bundles',
     reducer: localeBundlesReducer,
-    initialValue: normalizeResourceBundles(locales),
+    initialValue: [
+      ...normalizeResourceBundles(locales),
+      // Registered here and not in the default locale, because the fallback i18n instance loads all
+      // of that locale's bundles on the screens before a workspace, which never render the editor.
+      documentEditorUsEnglishLocaleBundle,
+    ],
   })
 
   return createI18nApi({

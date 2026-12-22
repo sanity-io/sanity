@@ -1,9 +1,12 @@
+import {defineLocalesResources} from '../../helpers'
+
 /**
  * Defined locale strings for the document editor, in US English.
  *
  * @internal
  */
-const documentEditorLocaleStrings = {
+// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
+const documentEditorLocaleStrings = defineLocalesResources('document-editor', {
   /** The text for when a form is hidden */
   'document-view.form-view.form-hidden': 'This form is hidden',
   /** Fallback title shown when a form title is not provided */
@@ -35,6 +38,6 @@ const documentEditorLocaleStrings = {
   'panes.document-header-title.new.text': 'New {{schemaType}}',
   /** The error text on the document list pane */
   'panes.document-list-pane.error.text': 'Encountered an error while fetching documents.',
-}
+})
 
 export default documentEditorLocaleStrings

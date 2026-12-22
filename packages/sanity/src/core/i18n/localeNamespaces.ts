@@ -31,8 +31,7 @@ export const copyPasteLocalNamespace = 'copy-paste' as const
 export const feedbackLocaleNamespace = 'feedback' as const
 
 /**
- * The namespace for the document editor's strings. The plugins that render the editor register its
- * bundle (`bundles/document-editor`).
+ * The namespace for the document editor's strings (`bundles/document-editor`).
  *
  * @internal
  * @hidden
