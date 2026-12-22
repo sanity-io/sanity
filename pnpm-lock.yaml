@@ -2505,7 +2505,7 @@ importers:
         version: 3.0.9
       '@sanity/comlink':
         specifier: ^4.0.3
-        version: 4.0.3
+        version: 4.1.2
       '@sanity/diff':
         specifier: workspace:*
         version: link:../@sanity/diff
@@ -2549,8 +2549,8 @@ importers:
         specifier: workspace:*
         version: link:../@sanity/mutator
       '@sanity/presentation-comlink':
-        specifier: ^2.2.3
-        version: 2.2.3(@sanity/types@packages+@sanity+types)
+        specifier: ^2.2.6
+        version: 2.2.6(@sanity/types@packages+@sanity+types)(vitest@5.1.2)
       '@sanity/preview-url-secret':
         specifier: ^4.1.5
         version: 4.1.5(@sanity/client@8.18.0)
@@ -8301,8 +8301,8 @@ packages:
     resolution: {integrity: sha512-cvoxvd7ZPs5/TK30yoX6F82GNmIPVg9sVy06PUTWkVnY4m1NpCiTUj+zCQpf8JQdn7c2J9FHytrmnEHNWXDDZw==}
     engines: {node: '>=18.0.0'}
 
-  '@sanity/comlink@4.0.3':
-    resolution: {integrity: sha512-gCnltbeB8BmXVLSr/6XHAA3tQmhJDMKXufOVRXYxAhIEv+5n9CtnxupjY5IzmdI+7v+G67TZV/8zCQhvaFlVww==}
+  '@sanity/comlink@4.1.2':
+    resolution: {integrity: sha512-Ci/zlZQBOLst/NQIV/AJGyjQCmlpd6Z0fvXyda+9Jz2xUeT1S7jRWH+4P5xIj/QKTc/L/UGWsYr5eOfuy2yPBg==}
     engines: {node: '>=20.19 <22 || >=22.12'}
 
   '@sanity/core-loader@2.3.0':
@@ -8436,8 +8436,8 @@ packages:
       vite:
         optional: true
 
-  '@sanity/presentation-comlink@2.2.3':
-    resolution: {integrity: sha512-XRsLYFNq6DhMm+Ddt+lWzV4nuARmteYAYHrrbKFzpOpt9hCBsLjWbvTELxohEzhIFNoxbVBaRcY6GDB1/ANRFw==}
+  '@sanity/presentation-comlink@2.2.6':
+    resolution: {integrity: sha512-fKRzVRKbd2cgEXZJf3aKPD0fP9M0ESMxg1iJgKqLSzRwz+JeGlwcO/tcsXkep4wP2S63yza/hzJjT9d9I4ihKw==}
     engines: {node: '>=20.19 <22 || >=22.12'}
 
   '@sanity/preview-url-secret@4.1.5':
@@ -21226,7 +21226,7 @@ snapshots:
 
   '@sanity/color@3.0.9': {}
 
-  '@sanity/comlink@4.0.3':
+  '@sanity/comlink@4.1.2':
     dependencies:
       rxjs: 7.8.2
       uuid: 14.0.3
@@ -21235,8 +21235,8 @@ snapshots:
   '@sanity/core-loader@2.3.0(@sanity/types@packages+@sanity+types)(typescript@7.1.2)(vitest@5.1.2)':
     dependencies:
       '@sanity/client': 8.18.0(vitest@5.1.2)
-      '@sanity/comlink': 4.0.3
-      '@sanity/presentation-comlink': 2.2.3(@sanity/types@packages+@sanity+types)
+      '@sanity/comlink': 4.1.2
+      '@sanity/presentation-comlink': 2.2.6(@sanity/types@packages+@sanity+types)(vitest@5.1.2)
       '@sanity/visual-editing-csm': 3.0.19(@sanity/client@8.18.0)(@sanity/types@packages+@sanity+types)(typescript@7.1.2)
       '@sanity/visual-editing-types': 2.1.1(@sanity/client@8.18.0)(@sanity/types@packages+@sanity+types)
     transitivePeerDependencies:
@@ -21377,7 +21377,7 @@ snapshots:
 
   '@sanity/message-protocol@0.24.0':
     dependencies:
-      '@sanity/comlink': 4.0.3
+      '@sanity/comlink': 4.1.2
 
   '@sanity/migrate@8.0.6(vitest@5.1.2)(xstate@5.33.5)':
     dependencies:
@@ -21426,14 +21426,15 @@ snapshots:
       - rollup
       - webpack
 
-  '@sanity/presentation-comlink@2.2.3(@sanity/types@packages+@sanity+types)':
+  '@sanity/presentation-comlink@2.2.6(@sanity/types@packages+@sanity+types)(vitest@5.1.2)':
     dependencies:
-      '@sanity/client': 7.28.0
-      '@sanity/comlink': 4.0.3
-      '@sanity/visual-editing-types': 2.1.1(@sanity/client@7.28.0)(@sanity/types@packages+@sanity+types)
+      '@sanity/client': 8.18.0(vitest@5.1.2)
+      '@sanity/comlink': 4.1.2
+      '@sanity/visual-editing-types': 2.1.1(@sanity/client@8.18.0)(@sanity/types@packages+@sanity+types)
       xstate: 5.33.5
     transitivePeerDependencies:
       - '@sanity/types'
+      - vitest
 
   '@sanity/preview-url-secret@4.1.5(@sanity/client@8.18.0)':
     dependencies:
@@ -21548,7 +21549,7 @@ snapshots:
     dependencies:
       '@sanity/bifur-client': 2.0.2
       '@sanity/client': 8.18.0(vitest@5.1.2)
-      '@sanity/comlink': 4.0.3
+      '@sanity/comlink': 4.1.2
       '@sanity/diff-match-patch': 3.2.1
       '@sanity/diff-patch': 7.0.0
       '@sanity/id-utils': 2.0.0
@@ -21691,12 +21692,6 @@ snapshots:
       - '@sanity/types'
       - typescript
 
-  '@sanity/visual-editing-types@2.1.1(@sanity/client@7.28.0)(@sanity/types@packages+@sanity+types)':
-    dependencies:
-      '@sanity/client': 7.28.0
-    optionalDependencies:
-      '@sanity/types': link:packages/@sanity/types
-
   '@sanity/visual-editing-types@2.1.1(@sanity/client@8.18.0)(@sanity/types@packages+@sanity+types)':
     dependencies:
       '@sanity/client': 8.18.0(vitest@5.1.2)
@@ -21705,10 +21700,10 @@ snapshots:
 
   '@sanity/visual-editing@6.2.1(@sanity/client@8.18.0)(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)(typescript@7.1.2)(vitest@5.1.2)':
     dependencies:
-      '@sanity/comlink': 4.0.3
+      '@sanity/comlink': 4.1.2
       '@sanity/icons': 5.4.1(react@19.3.1)
       '@sanity/mutate': 0.18.4(vitest@5.1.2)(xstate@5.33.5)
-      '@sanity/presentation-comlink': 2.2.3(@sanity/types@packages+@sanity+types)
+      '@sanity/presentation-comlink': 2.2.6(@sanity/types@packages+@sanity+types)(vitest@5.1.2)
       '@sanity/preview-url-secret': 4.1.5(@sanity/client@8.18.0)
       '@sanity/types': link:packages/@sanity/types
       '@sanity/ui': 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
