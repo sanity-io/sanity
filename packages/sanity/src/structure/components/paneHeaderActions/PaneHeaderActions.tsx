@@ -5,7 +5,11 @@ import {Flex} from 'ui5'
 
 import {useTemplates} from '../../../core/hooks/useTemplates'
 import {EMPTY_ARRAY, EMPTY_OBJECT} from '../../../core/util/empty'
-import {isMenuNodeButton, isNotMenuNodeButton, resolveMenuNodes} from '../../menuNodes'
+import {
+  isMenuNodeButton,
+  isNotMenuNodeButton,
+  resolveMenuNodes,
+} from '../../../document-editor/header/menuNodes'
 import {
   type PaneMenuItem,
   type PaneMenuItemGroup,

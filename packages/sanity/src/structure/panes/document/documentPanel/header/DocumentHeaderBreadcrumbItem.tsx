@@ -6,12 +6,12 @@ import {useRouter, useRouterState} from 'sanity/router'
 
 import {getDefaultVariant} from '../../../../../core/perspective/getDefaultVariant'
 import {useDocumentPreviewValues} from '../../../../../core/tasks/hooks/useDocumentPreviewValues'
+import {DocumentPaneNavigated} from '../../../../../document-editor/header/__telemetry__/focus.telemetry'
 import {Button} from '../../../../../ui-components/button/Button'
 import {LOADING_PANE} from '../../../../constants'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {type Panes} from '../../../../structureResolvers/useResolvedPanes'
 import {type RouterPanes} from '../../../../types'
-import {DocumentPaneNavigated} from './__telemetry__/focus.telemetry'
 
 export function DocumentHeaderBreadcrumbItem({
   paneData,

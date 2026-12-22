@@ -9,12 +9,12 @@ import {test as baseTest, describe, expect, type Mock, onTestFinished, vi} from 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
 import {useTargetScopeId} from '../../../../../../core/hooks/useTargetScopeId'
 import {useDocumentStore} from '../../../../../../core/store/datastores'
+import {DocumentBannerView} from '../../../../../../document-editor/banners/DocumentBanner'
 import {LOADING_PANE} from '../../../../../constants'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
 import {type Panes} from '../../../../../structureResolvers/useResolvedPanes'
 import {type PaneNode} from '../../../../../types'
 import {useDocumentPane} from '../../../useDocumentPane'
-import {DocumentBannerView} from '../DocumentBanner'
 import {useReferenceChangedBanner} from '../ReferenceChangedBanner'
 
 vi.mock('sanity', async () => {
@@ -35,6 +35,10 @@ vi.mock('../../../../../components/paneRouter/usePaneRouter', () => ({
 }))
 
 vi.mock('../../../useDocumentPane', () => ({useDocumentPane: vi.fn()}))
+vi.mock('../../../../../../document-editor/hooks/useDocumentEditor', async () => {
+  const {useDocumentPane: mockedUseDocumentPane} = await import('../../../useDocumentPane')
+  return {useDocumentEditor: mockedUseDocumentPane}
+})
 
 vi.mock('../../../../../../core/hooks/useTargetScopeId', async (importOriginal) => {
   const actual = await importOriginal<{useTargetScopeId: typeof useTargetScopeId}>()

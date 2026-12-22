@@ -53,6 +53,7 @@ import {
 } from '../../../core/util/releaseUtils'
 import {useUnique} from '../../../core/util/useUnique'
 import {useCreatableVariantInitialValue} from '../../../core/variants/hooks/useCreatableVariantInitialValue'
+import {useDocumentPaneInspector} from '../../../document-editor/inspectors/useDocumentPaneInspector'
 import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
 import {type PaneMenuItem} from '../../types'
 import {
@@ -70,7 +71,6 @@ import {useDocumentApplicationContext} from './useDocumentApplicationContext'
 import {useDocumentHistory} from './useDocumentHistory'
 import {useDocumentInitialLoadTelemetry} from './useDocumentInitialLoadTelemetry'
 import {useDocumentPaneInitialValue} from './useDocumentPaneInitialValue'
-import {useDocumentPaneInspector} from './useDocumentPaneInspector'
 import {usePreviewUrl} from './usePreviewUrl'
 
 /**

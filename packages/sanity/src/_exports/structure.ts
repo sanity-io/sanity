@@ -1,10 +1,10 @@
-export {type ConfirmDeleteDialogProps} from '../structure/components/confirmDeleteDialog/ConfirmDeleteDialog'
-export {defineIncomingReferenceDecoration} from '../structure/components/incomingReferencesDecoration/defineIncomingReferenceDecoration'
-export {isIncomingReferenceCreation} from '../structure/components/incomingReferencesDecoration/isIncomingReferenceCreation'
+export {type ConfirmDeleteDialogProps} from '../structure/components/StructureConfirmDeleteDialog'
 export {
+  defineIncomingReferenceDecoration,
   type IncomingReferenceAction,
   type IncomingReferencesOptions,
-} from '../structure/components/incomingReferencesDecoration/types'
+  isIncomingReferenceCreation,
+} from '../structure/incomingReferencesDecoration'
 export {PaneLayout} from '../structure/components/pane/PaneLayout'
 export {usePaneRouter} from '../structure/components/paneRouter/usePaneRouter'
 export {structureLocaleNamespace} from '../structure/i18n'

@@ -73,8 +73,12 @@ src/
     form/__telemetry__/form.telemetry.ts
     studio/__telemetry__/performance.telemetry.ts
     ...
+  document-editor/
+    actions/documentActions/__telemetry__/documentActions.telemetry.ts
+    header/__telemetry__/copyDocument.telemetry.ts
+    inspectors/__telemetry__/documentHistory.telemetry.ts
+    ...
   structure/
-    documentActions/__telemetry__/documentActions.telemetry.ts
     panes/document/__telemetry__/documentPanes.telemetry.ts
     panes/documentList/__telemetry__/documentListSearch.telemetry.ts
     ...

@@ -1,6 +1,6 @@
 export {Pane} from '../../structure/components/pane/Pane'
 export {PaneContent} from '../../structure/components/pane/PaneContent'
-export {DocumentInspectorHeader} from '../../structure/panes/document/documentInspector/DocumentInspectorHeader'
+export {DocumentInspectorHeader} from '../../structure/panes/document/DocumentInspectorHeader'
 export {useDocumentPane} from '../../structure/panes/document/useDocumentPane'
 export {useDocumentTitle} from '../../structure/panes/document/useDocumentTitle'
 export {usePaneOptions} from '../../structure/panes/document/usePaneOptions'

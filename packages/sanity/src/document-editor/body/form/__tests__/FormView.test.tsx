@@ -68,7 +68,7 @@ vi.mock('../../../hooks/useDocumentTitle', () => ({
   useDocumentTitle: vi.fn(() => ({title: 'Test Title'})),
 }))
 
-const mockUseDocumentPane = useDocumentEditor as MockedFunction<typeof useDocumentEditor>
+const mockUseDocumentEditor = useDocumentEditor as MockedFunction<typeof useDocumentEditor>
 const mockUseDocumentTitle = useDocumentTitle as MockedFunction<typeof useDocumentTitle>
 const mockFocusFirstDescendant = focusFirstDescendant as Mock<typeof focusFirstDescendant>
 
@@ -161,13 +161,13 @@ const test = baseTest.extend<FormViewFixtures>({
   // oxlint-disable-next-line no-empty-pattern
   setDocumentPane: async ({}, consume) => {
     const setDocumentPane = (overrides: Partial<DocumentPaneValue> = {}) => {
-      mockUseDocumentPane.mockReturnValue(buildDocumentPaneValue(overrides))
+      mockUseDocumentEditor.mockReturnValue(buildDocumentPaneValue(overrides))
     }
     // Apply a baseline value so tests that render without explicitly
     // configuring the document pane don't crash on undefined return values.
     setDocumentPane()
     await consume(setDocumentPane)
-    mockUseDocumentPane.mockReset()
+    mockUseDocumentEditor.mockReset()
   },
   // oxlint-disable-next-line no-empty-pattern
   renderFormView: async ({}, consume) => {

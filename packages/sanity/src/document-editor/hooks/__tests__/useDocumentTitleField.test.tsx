@@ -42,7 +42,7 @@ function schemaType(name: string): ObjectSchemaType {
   return type
 }
 
-const mockUseDocumentPane = vi.mocked(useDocumentEditor)
+const mockUseDocumentEditor = vi.mocked(useDocumentEditor)
 
 function paneState(
   overrides: Partial<DocumentEditorContextValue> = {},
@@ -58,7 +58,7 @@ function paneState(
 
 describe('useDocumentTitleField', () => {
   beforeEach(() => {
-    mockUseDocumentPane.mockReturnValue(paneState())
+    mockUseDocumentEditor.mockReturnValue(paneState())
   })
 
   it('resolves the select.title field and focuses it through the pane', () => {
@@ -67,7 +67,7 @@ describe('useDocumentTitleField', () => {
       onPathOpen: vi.fn(() => calls.push('open')),
       onFocus: vi.fn(() => calls.push('focus')),
     })
-    mockUseDocumentPane.mockReturnValue(state)
+    mockUseDocumentEditor.mockReturnValue(state)
 
     const {result} = renderHook(() => useDocumentTitleField())
 
@@ -83,7 +83,7 @@ describe('useDocumentTitleField', () => {
   })
 
   it('is not editable on a read-only form', () => {
-    mockUseDocumentPane.mockReturnValue(
+    mockUseDocumentEditor.mockReturnValue(
       paneState({formState: {readOnly: true} as DocumentEditorContextValue['formState']}),
     )
 
@@ -94,7 +94,7 @@ describe('useDocumentTitleField', () => {
   })
 
   it('is not editable before the form state exists', () => {
-    mockUseDocumentPane.mockReturnValue(paneState({formState: null}))
+    mockUseDocumentEditor.mockReturnValue(paneState({formState: null}))
 
     const {result} = renderHook(() => useDocumentTitleField())
 
@@ -103,7 +103,7 @@ describe('useDocumentTitleField', () => {
 
   it('has no field when the title comes from prepare() and several fields', () => {
     const state = paneState({schemaType: schemaType('person')})
-    mockUseDocumentPane.mockReturnValue(state)
+    mockUseDocumentEditor.mockReturnValue(state)
 
     const {result} = renderHook(() => useDocumentTitleField())
 

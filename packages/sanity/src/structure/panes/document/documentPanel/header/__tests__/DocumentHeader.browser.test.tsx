@@ -12,14 +12,14 @@ import {stubMessageBusHost} from '../../../../../../../test/testUtils/stubMessag
 import {useSchema} from '../../../../../../core/hooks/useSchema'
 import {useValuePreview} from '../../../../../../core/preview/useValuePreview'
 import {useDocumentPreviewValues} from '../../../../../../core/tasks/hooks/useDocumentPreviewValues'
+import {DocumentHeaderTitle} from '../../../../../../document-editor/header/DocumentHeaderTitle'
+import {FavoriteToggle} from '../../../../../../document-editor/header/FavoriteToggle'
 import {type PaneRouterContextValue} from '../../../../../components/paneRouter/types'
 import {type Panes} from '../../../../../structureResolvers/useResolvedPanes'
 import {type PaneNode} from '../../../../../types'
 import {mockDocumentEditorHost} from '../../../__mocks__/documentEditorHost.mock'
 import {type DocumentPaneContextValue} from '../../../DocumentPaneContext'
 import {DocumentHeaderBreadcrumb} from '../DocumentHeaderBreadcrumb'
-import {DocumentHeaderTitle} from '../DocumentHeaderTitle'
-import {FavoriteToggle} from '../FavoriteToggle'
 
 // The hooks are internals, so the components import them relatively; mock the source modules.
 vi.mock('../../../../../../core/preview/useValuePreview', async (importOriginal) => {

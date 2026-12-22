@@ -16,13 +16,13 @@ import {isGoingToUnpublish} from '../../../../../core/releases/util/isGoingToUnp
 import {isPublishedPerspective} from '../../../../../core/releases/util/util'
 import {useDocumentStore} from '../../../../../core/store/datastores'
 import {getPublishedId} from '../../../../../core/util/draftUtils'
+import {useFormBannersAllowed} from '../../../../../document-editor/banners/bannerConditions'
+import {type DocumentBannerDescription} from '../../../../../document-editor/banners/types'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {useResolvedPanesList} from '../../../../structureResolvers/useResolvedPanesList'
 import {isDocumentPaneNode} from '../../../../utils'
 import {useDocumentPane} from '../../useDocumentPane'
-import {useFormBannersAllowed} from './bannerConditions'
-import {type DocumentBannerDescription} from './types'
 
 interface ParentReferenceInfo {
   loading: boolean

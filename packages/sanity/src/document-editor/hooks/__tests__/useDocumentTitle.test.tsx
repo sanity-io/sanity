@@ -36,7 +36,7 @@ vi.mock('../../../core/preview/utils/prepareForPreview', async (importOriginal) 
   prepareForPreview: vi.fn(),
 }))
 
-const mockUseDocumentPane = useDocumentEditor as MockedFunction<typeof useDocumentEditor>
+const mockUseDocumentEditor = useDocumentEditor as MockedFunction<typeof useDocumentEditor>
 const mockUseValuePreview = useValuePreview as MockedFunction<typeof useValuePreview>
 const mockPrepareForPreview = prepareForPreview as MockedFunction<typeof prepareForPreview>
 
@@ -99,7 +99,7 @@ describe('useDocumentTitle', () => {
 
   beforeEach(() => {
     vi.clearAllMocks()
-    mockUseDocumentPane.mockReturnValue(defaultDocumentPaneValue as DocumentEditorContextValue)
+    mockUseDocumentEditor.mockReturnValue(defaultDocumentPaneValue as DocumentEditorContextValue)
     mockUseValuePreview.mockReturnValue({
       error: undefined,
       value: {title: 'Test Document'},
@@ -119,7 +119,7 @@ describe('useDocumentTitle', () => {
   })
 
   it('should return "New {schemaType.title}" when preview has no title for base value', async () => {
-    mockUseDocumentPane.mockReturnValue({
+    mockUseDocumentEditor.mockReturnValue({
       ...defaultDocumentPaneValue,
       value: baseValue,
       editState: null,
@@ -145,7 +145,7 @@ describe('useDocumentTitle', () => {
   })
 
   it('should return "New {schemaType.name}" when schemaType has no title', async () => {
-    mockUseDocumentPane.mockReturnValue({
+    mockUseDocumentEditor.mockReturnValue({
       ...defaultDocumentPaneValue,
       schemaType: {name: 'testSchema'}, // No title
       value: baseValue,
@@ -195,7 +195,7 @@ describe('useDocumentTitle', () => {
   })
 
   it('should return undefined title when connecting and not subscribed', async () => {
-    mockUseDocumentPane.mockReturnValue({
+    mockUseDocumentEditor.mockReturnValue({
       ...defaultDocumentPaneValue,
       connectionState: 'connecting',
       isDeleted: true,
@@ -223,7 +223,7 @@ describe('useDocumentTitle', () => {
       title: 'Version Title',
     }
 
-    mockUseDocumentPane.mockReturnValue({
+    mockUseDocumentEditor.mockReturnValue({
       ...defaultDocumentPaneValue,
       value: versionDocument,
     } as unknown as DocumentEditorContextValue)
@@ -263,7 +263,7 @@ describe('useDocumentTitle', () => {
       _system: {delete: true},
     }
 
-    mockUseDocumentPane.mockReturnValue({
+    mockUseDocumentEditor.mockReturnValue({
       ...defaultDocumentPaneValue,
       value: versionDocument,
       editState: {
@@ -305,7 +305,7 @@ describe('useDocumentTitle', () => {
       title: 'Version Title',
     }
 
-    mockUseDocumentPane.mockReturnValue({
+    mockUseDocumentEditor.mockReturnValue({
       ...defaultDocumentPaneValue,
       value: versionDocument,
       editState: {
@@ -340,7 +340,7 @@ describe('useDocumentTitle', () => {
       title: 'Draft Title',
     }
 
-    mockUseDocumentPane.mockReturnValue({
+    mockUseDocumentEditor.mockReturnValue({
       ...defaultDocumentPaneValue,
       value: draftDocument,
     } as unknown as DocumentEditorContextValue)
@@ -379,7 +379,7 @@ describe('useDocumentTitle', () => {
       title: 'Published Title',
     }
 
-    mockUseDocumentPane.mockReturnValue({
+    mockUseDocumentEditor.mockReturnValue({
       ...defaultDocumentPaneValue,
       value: publishedDocument,
     } as unknown as DocumentEditorContextValue)
@@ -409,7 +409,7 @@ describe('useDocumentTitle', () => {
   })
 
   it('should enable preview with base value for new documents', async () => {
-    mockUseDocumentPane.mockReturnValue({
+    mockUseDocumentEditor.mockReturnValue({
       ...defaultDocumentPaneValue,
       value: baseValue,
       editState: null,
@@ -441,7 +441,7 @@ describe('useDocumentTitle', () => {
   })
 
   it('should handle reconnecting state with document value', async () => {
-    mockUseDocumentPane.mockReturnValue({
+    mockUseDocumentEditor.mockReturnValue({
       ...defaultDocumentPaneValue,
       connectionState: 'reconnecting',
     } as DocumentEditorContextValue)
@@ -466,7 +466,7 @@ describe('useDocumentTitle', () => {
       title: 'Deleted Document Title',
     }
 
-    mockUseDocumentPane.mockReturnValue({
+    mockUseDocumentEditor.mockReturnValue({
       ...defaultDocumentPaneValue,
       isDeleted: true,
       lastRevisionDocument,
