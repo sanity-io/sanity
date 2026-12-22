@@ -31,6 +31,8 @@ export interface ConfigErrorScreenProps {
    */
   projectId?: string
   dataset?: string
+  /** An existing dataset to suggest instead of the missing one. */
+  suggestedDataset?: string
   isStaging: boolean
 }
 
@@ -44,7 +46,7 @@ export interface ConfigErrorScreenProps {
  * @internal
  */
 export function ConfigErrorScreen(props: ConfigErrorScreenProps): React.ReactElement {
-  const {error, projectId, dataset, isStaging} = props
+  const {error, projectId, dataset, suggestedDataset, isStaging} = props
   const manageBaseUrl = isStaging ? 'https://sanity.work' : 'https://sanity.io'
 
   const {visibleWorkspaces} = useVisibleWorkspaces()
@@ -93,6 +95,7 @@ export function ConfigErrorScreen(props: ConfigErrorScreenProps): React.ReactEle
     <DatasetNotFoundScreen
       projectId={projectId}
       dataset={dataset}
+      suggestedDataset={suggestedDataset}
       manageBaseUrl={manageBaseUrl}
       onChooseAnotherWorkspace={onChooseAnotherWorkspace}
     />
@@ -162,8 +165,8 @@ function ConfigErrorLayout(props: {
   errorLabel: string
   heading: string
   message: React.ReactNode
+  suggestion?: React.ReactNode
   hint: React.ReactNode
-  details: React.ReactNode
   action: React.ReactNode
   onChooseAnotherWorkspace?: () => void
 }) {
@@ -181,7 +184,13 @@ function ConfigErrorLayout(props: {
             <Text size={2} muted as="div" trim={true}>
               {props.message}
             </Text>
-            {props.details}
+            {props.suggestion && (
+              <Card border padding={4} radius={2} tone="primary">
+                <Text size={2} weight="semibold" as="div" trim={true}>
+                  {props.suggestion}
+                </Text>
+              </Card>
+            )}
             <Text size={1} muted as="div" trim={true}>
               {props.hint}
             </Text>
@@ -190,28 +199,6 @@ function ConfigErrorLayout(props: {
           </VStack>
         </Box>
       </Flex>
-    </Card>
-  )
-}
-
-/** Labeled key/value rows for the configured project/dataset values. */
-function ConfigDetails(props: {rows: Array<{label: string; value?: string}>}) {
-  const rows = props.rows.filter((row): row is {label: string; value: string} => Boolean(row.value))
-  if (rows.length === 0) return null
-  return (
-    <Card border radius={2} padding={3} tone="transparent">
-      <VStack gap={3}>
-        {rows.map((row) => (
-          <VStack key={row.label} gap={2}>
-            <Text size={0} muted weight="medium" as="div" trim={true}>
-              {row.label}
-            </Text>
-            <Text size={1} as="div" trim={true}>
-              <InlineCode>{row.value}</InlineCode>
-            </Text>
-          </VStack>
-        ))}
-      </VStack>
     </Card>
   )
 }
@@ -238,7 +225,6 @@ function ProjectNotFoundScreen(props: {
           "The Studio is configured for a project that doesn't exist, or that you don't have access to."
         )
       }
-      details={null}
       hint={
         <>
           Check that the <InlineCode>projectId</InlineCode> in your Studio config is correct. You
@@ -263,10 +249,11 @@ function ProjectNotFoundScreen(props: {
 function DatasetNotFoundScreen(props: {
   projectId?: string
   dataset?: string
+  suggestedDataset?: string
   manageBaseUrl: string
   onChooseAnotherWorkspace?: () => void
 }) {
-  const {projectId, dataset, manageBaseUrl, onChooseAnotherWorkspace} = props
+  const {projectId, dataset, suggestedDataset, manageBaseUrl, onChooseAnotherWorkspace} = props
 
   const datasetsUrl = useMemo(
     () =>
@@ -281,18 +268,26 @@ function DatasetNotFoundScreen(props: {
       errorLabel="Dataset not found"
       heading="Dataset not found"
       onChooseAnotherWorkspace={onChooseAnotherWorkspace}
-      message="The Studio is configured for a dataset that doesn't exist, or that you don't have access to."
-      details={
-        <ConfigDetails
-          rows={[
-            {label: 'Project ID', value: projectId},
-            {label: 'Dataset', value: dataset},
-          ]}
-        />
+      message={
+        projectId && dataset ? (
+          <>
+            No dataset named <InlineCode>{dataset}</InlineCode> exists in the project{' '}
+            <InlineCode>{projectId}</InlineCode>, or you don&apos;t have access to it.
+          </>
+        ) : (
+          "The Studio is configured for a dataset that doesn't exist, or that you don't have access to."
+        )
+      }
+      suggestion={
+        suggestedDataset && (
+          <>
+            Did you mean <InlineCode>{suggestedDataset}</InlineCode>?
+          </>
+        )
       }
       hint={
         <>
-          Check that the <InlineCode>dataset</InlineCode> in your Studio config is correct, or
+          Check that the <InlineCode>dataset</InlineCode> in your Sanity config is correct, or
           create it in Manage.
         </>
       }
