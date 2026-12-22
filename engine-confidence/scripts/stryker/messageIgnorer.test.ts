@@ -22,7 +22,7 @@ async function mutantsOf(source: string) {
   const instrumenter = new Instrumenter(silentLogger)
   const result = await instrumenter.instrument(
     [{name: 'example.ts', content: source, mutate: true}],
-    {plugins: null, excludedMutations: [], ignorers: [messageIgnorer]},
+    {plugins: null, legacyDecorators: true, excludedMutations: [], ignorers: [messageIgnorer]},
   )
   return result.mutants.map((mutant) => ({
     mutatorName: mutant.mutatorName,

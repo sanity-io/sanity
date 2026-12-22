@@ -29,40 +29,40 @@ catalog:
   '@oddbird/popover-polyfill': ^0.7.3
   '@optique/core': ^1.4.0
   '@optique/run': ^1.4.0
-  '@pandacss/dev': ^2.7.0
-  '@pandacss/vite': ^2.7.0
-  '@playwright/test': 1.65.2
+  '@pandacss/dev': ^2.8.0
+  '@pandacss/vite': ^2.8.0
+  '@playwright/test': 1.66.1
   '@sanity/client': ^8.18.0
   '@sanity/migrate': ^8.0.6
-  '@sanity/pandacss-tsdown-plugin': ^0.4.2
+  '@sanity/pandacss-tsdown-plugin': ^0.4.3
   '@sanity/schema-descriptor-utils': 1.4.0
   '@sanity/sdk': ^3.22.0
   '@sanity/sdk-react': ^3.22.0
   '@sanity/telemetry': ^1.1.0
-  '@sanity/tsdown-config': ^0.35.6
+  '@sanity/tsdown-config': ^0.36.0
   '@sanity/ui': ^4.4.16
-  '@types/node': ^26.6.11
-  '@types/react': ^19.3.3
+  '@types/node': ^26.6.12
+  '@types/react': ^19.3.4
   '@types/react-dom': ^19.3.0
   '@types/react-is': ^19.3.0
-  '@vitejs/plugin-react': ^6.3.1
+  '@vitejs/plugin-react': ^6.4.0
   '@vitest/browser-playwright': ^5.1.2
-  cobe: ^2.1.0
+  cobe: ^2.2.1
   dequal: ^2.0.3
   esbuild: ^0.28.2
-  fast-check: ^4.11.0
+  fast-check: ^5.0.1
   get-it: ^9.8.0
-  jsdom: ^31.0.1
-  oxc-parser: ^0.163.0
-  oxc-transform-react: ^0.163.0
-  playwright: 1.65.2
+  jsdom: ^31.3.0
+  oxc-parser: ^0.164.0
+  oxc-transform-react: ^0.164.0
+  playwright: 1.66.1
   react: ^19.3.1
   react-dom: ^19.3.1
   react-focus-lock: ^2.13.7
   react-is: ^19.3.1
   react-rx: ^7.1.0
-  rimraf: ^6.1.4
-  storybook: ^11.0.5
+  rimraf: ^6.1.6
+  storybook: ^11.1.0
   styled-components: ^6.7.0
   # Exact version on purpose (like @sanity/workbench): bumps are explicit so published
   # packages ship the version we validated instead of whatever the alpha dist-tag points to
@@ -72,7 +72,7 @@ catalog:
   '@tsdown/css': ^0.23.11
   'css-modules-content-mapper': ^1.0.1
   typescript: ^7.1.2
-  vite: ^8.4.4
+  vite: ^8.4.5
   vitest: ^5.1.2
   vitest-browser-react: ^2.3.0
   zod: ^4.6.7
@@ -99,6 +99,8 @@ minimumReleaseAgeExclude:
   - '@vite/*'
   - '@vitejs/plugin-react'
   - '@portabletext/*'
+  # The Panda CSS packages and native compiler bindings release in lockstep
+  - '@pandacss/*'
   - '@sanity/*'
   - '@sanity-labs/*'
   - '@yuku-codegen/*'
@@ -177,6 +179,43 @@ minimumReleaseAgeExclude:
   - 'yuku'
   # Fresh patch; exclude so 4.6.7 can install before the age gate
   - 'zod@4.6.7'
+  # Fresh releases required by the current dependency update; pruned once they pass the age gate
+  - '@anthropic-ai/sdk@1.24.0'
+  - '@conventional-changelog/git-client@3.2.1'
+  - '@conventional-changelog/template@1.4.2'
+  - '@formatjs/intl-segmenter@12.3.7'
+  - '@microsoft/api-extractor@7.61.2'
+  - '@microsoft/api-extractor-model@7.33.20'
+  - '@rushstack/node-core-library@5.26.0'
+  - '@rushstack/terminal@0.24.12'
+  - '@rushstack/ts-command-line@5.3.22'
+  - '@oxc-project/types@0.164.0'
+  - '@sentry/browser@11.29.0'
+  - '@sentry/browser-utils@11.29.0'
+  - '@sentry/core@11.29.0'
+  - '@sentry/feedback@11.29.0'
+  - '@sentry/react@11.29.0'
+  - '@sentry/replay@11.29.0'
+  - '@sentry/replay-canvas@11.29.0'
+  - '@simple-libs/stream-utils@2.0.1'
+  - '@storybook/addon-vitest@11.1.0'
+  - '@storybook/builder-vite@11.1.0'
+  - '@storybook/react@11.1.0'
+  - '@storybook/react-vite@11.1.0'
+  - '@ts-morph/common@0.30.0'
+  - '@uiw/codemirror-extensions-basic-setup@4.25.15'
+  - '@uiw/react-codemirror@4.25.15'
+  - 'browserslist@4.30.0'
+  - 'conventional-changelog-conventionalcommits@10.4.3'
+  - 'conventional-commits-parser@7.1.6'
+  - 'deeks@3.2.3'
+  - 'i18next@27.2.16'
+  - 'json-2-csv@5.7.4'
+  - 'oxc-parser@0.164.0'
+  - 'react-i18next@18.0.4'
+  - 'rimraf@6.1.6'
+  - 'storybook@11.1.0'
+  - 'ts-morph@29.0.1'
 
 overrides:
   # `linkWorkspacePackages: deep` stops linking a dependency's range once a release bumps the
@@ -202,8 +241,9 @@ trustPolicyExclude:
   # @pierre/diffs (which has never shipped provenance)
   - '@pierre/theme@2.1.0'
   - rxjs@7.8.2
-  # 67.0.0 was published without the provenance evidence earlier majors carry
-  - vercel@67.0.0
+  # Published without the provenance evidence earlier majors carry; unversioned on purpose so
+  # future bumps don't break
+  - vercel
   # Published without the provenance evidence earlier releases carry (@sanity/cli deps);
   # unversioned on purpose so future Renovate bumps don't break
   - '@vercel/error-utils'
