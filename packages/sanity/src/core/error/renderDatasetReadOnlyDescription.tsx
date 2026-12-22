@@ -1,7 +1,7 @@
 import {type ReactNode} from 'react'
 
-import {type TFunction} from '../i18n/types'
 import {Translate} from '../i18n/Translate'
+import {type TFunction} from '../i18n/types'
 
 function ManageDatasetsLink({children, projectId}: {children?: ReactNode; projectId: string}) {
   return (
@@ -23,11 +23,6 @@ export function renderDatasetReadOnlyDescription(
   projectId: string,
 ): ReactNode {
   return (
-    <Translate
-      t={t}
-      i18nKey={i18nKey}
-      components={components}
-      componentProps={{projectId}}
-    />
+    <Translate t={t} i18nKey={i18nKey} components={components} componentProps={{projectId}} />
   )
 }

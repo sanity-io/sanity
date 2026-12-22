@@ -2,11 +2,11 @@ import {useTelemetry} from '@sanity/telemetry/react'
 import {useToast} from '@sanity/ui/toast'
 import {useCallback, useEffect, useMemo} from 'react'
 
+import {renderDatasetReadOnlyDescription} from '../error/renderDatasetReadOnlyDescription'
 import {useClient} from '../hooks/useClient'
 import {useSchema} from '../hooks/useSchema'
 import {useTemplates} from '../hooks/useTemplates'
 import {useTranslation} from '../i18n/hooks/useTranslation'
-import {renderDatasetReadOnlyDescription} from '../error/renderDatasetReadOnlyDescription'
 import {
   createDocumentPreviewStore,
   type DocumentPreviewStore,
