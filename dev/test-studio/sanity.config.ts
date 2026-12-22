@@ -69,6 +69,7 @@ import {StegaDebugger} from './schema/debug/components/DebugStega'
 import {CustomNavigator} from './schema/presentation/CustomNavigator'
 import {types as presentationNextSanitySchemaTypes} from './schema/presentation/next-sanity'
 import {types as presentationPreviewKitSchemaTypes} from './schema/presentation/preview-kit'
+import {SERVER_VALIDATED_TYPE_NAMES, serverValidatedTypes} from './serverValidation/schemaTypes'
 import {newDocumentOptions} from './structure/resolveNewDocumentOptions'
 import {singletons} from './structure/resolveSingletons'
 import {structure} from './structure/resolveStructure'
@@ -995,5 +996,27 @@ export default defineConfig([
     auth: sanitySandboxAuth,
     basePath: '/document-form-only',
     plugins: [documentFormOnly()],
+  },
+  {
+    name: 'server-validation',
+    title: 'Server validation',
+    subtitle: 'Validated by a shared bundle in a worker and in Functions',
+    projectId: 'ppsg7ml5',
+    dataset: 'test',
+    ...envConfig.production,
+    auth: sanitySandboxAuth,
+    basePath: '/server-validation',
+    schema: {types: serverValidatedTypes},
+    plugins: [structureTool(), visionTool()],
+    beta: {
+      serverValidation: {
+        enabled: true,
+        types: SERVER_VALIDATED_TYPE_NAMES,
+        createWorker: () =>
+          new Worker(new URL('./serverValidation/studio.worker.ts', import.meta.url), {
+            type: 'module',
+          }),
+      },
+    },
   },
 ]) as WorkspaceOptions[]

@@ -2671,6 +2671,20 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   'search.recent-searches-label': 'Recent searches',
   /** Accessibility label for the search results section, shown when the user has typed valid terms */
   'search.search-results-aria-label': 'Search results',
+
+  /** Server validation status of a document in a list: the server found errors */
+  'server-validation.status.invalid_one': 'The server found {{count}} validation error',
+  /** Server validation status of a document in a list: the server found errors */
+  'server-validation.status.invalid_other': 'The server found {{count}} validation errors',
+  /** Server validation status of a document in a list: an async check has not finished */
+  'server-validation.status.pending': 'Validation checks are still running on the server',
+  /** Server validation status of a document in a list: the stamp is for an older revision */
+  'server-validation.status.stale': 'The server has not validated the latest revision yet',
+  /** Server validation status of a document in a list: no stamp exists yet */
+  'server-validation.status.unverified': 'The server has not validated this document yet',
+  /** Server validation status of a document in a list: valid on the server */
+  'server-validation.status.valid': 'Valid on the server',
+
   /** Accessibility label for the navbar status button */
   'status-button.aria-label': 'Configuration status',
 

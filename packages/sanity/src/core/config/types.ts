@@ -1869,4 +1869,24 @@ export interface BetaFeatures {
   releaseBackgroundListeners?: {
     enabled?: boolean
   }
+  /**
+   * Validate documents of the given types with a shared validation bundle instead of in the
+   * Studio. The bundle runs in a Web Worker while you edit, and on the server, which stores the
+   * result for every revision of a document as a validation stamp. Publishing, on its own or in a
+   * release, waits until the stamp for the revision being published is `valid`.
+   *
+   * This is a proof of concept. Only enable it to test in development.
+   */
+  serverValidation?: ServerValidationConfig
+}
+
+/**
+ * @internal
+ */
+export interface ServerValidationConfig {
+  enabled?: boolean
+  /** The document types the bundle validates. Other types keep Studio validation. */
+  types?: string[]
+  /** Starts the Web Worker that serves the bundle with `serveValidationWorker`. */
+  createWorker?: () => Worker
 }
