@@ -19,20 +19,20 @@ import {
   useRef,
   useState,
 } from 'react'
-import {
-  type FIXME,
-  type GeneralPreviewLayoutKey,
-  getPublishedId,
-  PreviewCard,
-  SanityDefaultPreview,
-  useDocumentPresence,
-  useDocumentPreviewStore,
-  useEditState,
-  useNumberFormat,
-  useSchema,
-} from 'sanity'
+import {type GeneralPreviewLayoutKey, useNumberFormat} from 'sanity'
 import {Text, Box, Flex, Icon} from 'ui5'
 
+import {DocumentVersionsStatusIndicator} from '../../../core/components/documentStatusIndicator/DocumentVersionsStatusIndicator'
+import {PreviewCard} from '../../../core/components/previewCard/PreviewCard'
+import {type FIXME} from '../../../core/FIXME'
+import {useEditState} from '../../../core/hooks/useEditState'
+import {useSchema} from '../../../core/hooks/useSchema'
+import {SanityDefaultPreview} from '../../../core/preview/components/SanityDefaultPreview'
+import {useDocumentVersions} from '../../../core/releases/hooks/useDocumentVersions'
+import {useDocumentPreviewStore} from '../../../core/store/datastores'
+import {useDocumentPresence} from '../../../core/store/presence/useDocumentPresence'
+import {getPublishedId} from '../../../core/util/draftUtils'
+import {DOCUMENT_GROUP_INSPECTOR_NAME} from '../../panes/document/constants'
 import {MissingSchemaType} from '../MissingSchemaType'
 import {usePaneRouter} from '../paneRouter/usePaneRouter'
 import {PaneItemPreview} from './PaneItemPreview'
@@ -45,6 +45,7 @@ interface PaneItemProps {
   pressed?: boolean
   selected?: boolean
   sortOrder?: Pick<SortOrdering, 'by'>
+  singletonDocumentId?: string
   title?: string
   value?: PreviewValue | SanityDocument
   schemaType?: SchemaType
@@ -79,6 +80,7 @@ export function PaneItem(props: PaneItemProps) {
     schemaType,
     selected,
     sortOrder,
+    singletonDocumentId,
     title,
     value,
     margin,
@@ -88,8 +90,18 @@ export function PaneItem(props: PaneItemProps) {
   const schema = useSchema()
   const documentPreviewStore = useDocumentPreviewStore()
   const numberFormat = useNumberFormat()
-  const {ChildLink} = usePaneRouter()
-  const documentPresence = useDocumentPresence(id)
+  const {ChildLink, groupIndex, routerPanesState} = usePaneRouter()
+  // The document pane to the right has the document group inventory (Manage versions) open: the
+  // next document opens with it open too, so going down the list does not close it. Closing it
+  // removes the param from that pane, and with it the carrying.
+  const isDocument = Boolean(value && isSanityDocument(value))
+  const childParameters =
+    isDocument &&
+    routerPanesState[groupIndex + 1]?.[0]?.params?.inspect === DOCUMENT_GROUP_INSPECTOR_NAME
+      ? {inspect: DOCUMENT_GROUP_INSPECTOR_NAME}
+      : undefined
+  const documentId = singletonDocumentId ?? id
+  const documentPresence = useDocumentPresence(documentId)
   const hasSchemaType = Boolean(schemaType && schemaType.name && schema.get(schemaType.name))
   const [clicked, setClicked] = useState<boolean>(false)
 
@@ -103,6 +115,7 @@ export function PaneItem(props: PaneItemProps) {
         <PaneItemPreview
           documentPreviewStore={documentPreviewStore}
           icon={getIconWithFallback(icon, schemaType, DocumentIcon)}
+          inventoryChildId={id}
           layout={layout}
           schemaType={schemaType}
           sortOrder={sortOrder}
@@ -120,6 +133,7 @@ export function PaneItem(props: PaneItemProps) {
             {typeof count === 'number' && (
               <Badge data-testid="pane-item-count">{numberFormat.format(count)}</Badge>
             )}
+            {singletonDocumentId && <SingletonStatusIndicator documentId={singletonDocumentId} />}
             <Box style={{opacity: 0.5}}>
               <Icon muted size={1} icon={ChevronRightIcon} style={{margin: '-0.375rem'}} />
             </Box>
@@ -135,9 +149,11 @@ export function PaneItem(props: PaneItemProps) {
     documentPreviewStore,
     hasSchemaType,
     icon,
+    id,
     layout,
     numberFormat,
     schemaType,
+    singletonDocumentId,
     sortOrder,
     title,
     value,
@@ -174,7 +190,9 @@ export function PaneItem(props: PaneItemProps) {
       __unstable_focusRing
       as={ChildLink as FIXME}
       childId={id}
+      childParameters={childParameters}
       data-as="a"
+      data-pane-item-row=""
       margin={margin}
       marginBottom={marginBottom}
       marginTop={marginTop}
@@ -189,11 +207,19 @@ export function PaneItem(props: PaneItemProps) {
       tone="inherit"
     >
       {preview}
-      {preloading && schemaType?.name && value && isSanityDocument(value) && (
-        <PreloadDocumentPane documentId={id} documentType={schemaType.name} />
-      )}
+      {preloading &&
+        schemaType?.name &&
+        (singletonDocumentId || (value && isSanityDocument(value))) && (
+          <PreloadDocumentPane documentId={documentId} documentType={schemaType.name} />
+        )}
     </PreviewCard>
   )
+}
+
+function SingletonStatusIndicator(props: {documentId: string}) {
+  const {versions} = useDocumentVersions({documentId: getPublishedId(props.documentId)})
+
+  return <DocumentVersionsStatusIndicator documentVersions={versions} />
 }
 
 function PreloadDocumentPane(props: {documentId: string; documentType: string}) {

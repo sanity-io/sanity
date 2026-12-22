@@ -8,12 +8,15 @@ import {uuid} from '@sanity/uuid'
 import {dequal} from 'dequal/lite'
 import {
   type ActorRefFromLogic,
+  and,
   assign,
+  enqueueActions,
   fromObservable,
   fromPromise,
   raise,
   setup,
   type SnapshotFrom,
+  stateIn,
 } from 'xstate'
 
 import {queryRequestMethod} from '../../util/queryRequestMethod'
@@ -37,6 +40,12 @@ export const MAX_HISTORY_ENTRIES = 100
 export const MAX_KEPT_RESULTS = 10
 /** Results larger than this (as compact JSON) are neither compared nor kept once superseded */
 export const MAX_COMPARED_RESULT_BYTES = 1_000_000
+/**
+ * Connection attempts in a row the Live Content API may fail before the subscription gives up.
+ * The client retries a failing connection once a second and never errors on its own, so without
+ * a limit a broken endpoint is called forever and nothing says so
+ */
+export const MAX_LIVE_RECONNECTS = 3
 
 export interface QueryRunnerContext {
   tabId: string
@@ -52,7 +61,10 @@ export interface QueryRunnerContext {
   /** URL of the request `syncTags` were computed for */
   syncTagsUrl: string | undefined
   reason: FetchReason
+  /** When the latest fetch started, as wall-clock time for the history entry */
   startedAt: number
+  /** The same moment on the `performance.now()` clock, which round trips are measured with */
+  startedClock: number
   /** URL of the latest request, available as soon as a fetch starts */
   url: string | undefined
   result: unknown
@@ -61,13 +73,28 @@ export interface QueryRunnerContext {
   history: FetchHistoryEntry[]
   liveClient: SanityClient | undefined
   liveError: Error | undefined
+  /**
+   * Whether the subscription is connected: the Live Content API sent its welcome, and neither a
+   * reconnect nor a go-away since. A change made before then refetches nothing
+   */
+  liveConnected: boolean
+  /** Connection attempts that failed in a row, since the latest welcome */
+  liveReconnects: number
+  /**
+   * What the paused subscription heard that would have refetched the query: the matched sync
+   * tags of every relevant event and the latest event's id, replayed as one refetch on resume
+   */
+  liveMissed: {matchedTags: SyncTag[]; eventId: string | undefined} | undefined
 }
 
 export type QueryRunnerEvent =
   | {type: 'fetch'; request: QueryRequest; reason: FetchReason}
   | {type: 'cancel'}
   | {type: 'clear'}
+  /** Starts the subscription, or resumes a paused one when the client is the same */
   | {type: 'live.enable'; client: SanityClient}
+  /** Keeps the subscription but stops refetching, remembering relevant events instead */
+  | {type: 'live.pause'}
   | {type: 'live.disable'}
 
 export interface QueryRunnerInput {
@@ -76,6 +103,49 @@ export interface QueryRunnerInput {
 
 function toError(value: unknown): Error {
   return value instanceof Error ? value : new Error(String(value))
+}
+
+function liveEventId(event: LiveEvent | undefined): string | undefined {
+  return event && 'id' in event && typeof event.id === 'string' ? event.id : undefined
+}
+
+/**
+ * Whether the subscription is connected once it has delivered `event`: the welcome comes once
+ * the connection reports changes, and a reconnect or a go-away (the server closed or turned down
+ * the connection) means it reports none until the next welcome
+ */
+function isLiveConnectedAfter(event: LiveEvent | undefined, connected: boolean): boolean {
+  if (event?.type === 'welcome') return true
+  if (event?.type === 'reconnect' || event?.type === 'goaway') return false
+  return connected
+}
+
+/** The failed connection attempts in a row once `event` arrived: a welcome ends the streak */
+function liveReconnectsAfter(event: LiveEvent | undefined, reconnects: number): number {
+  if (event?.type === 'welcome') return 0
+  if (event?.type === 'reconnect') return reconnects + 1
+  return reconnects
+}
+
+/**
+ * The sync tags a live event matched, when it should refetch the tab's query: an empty list for
+ * a restart, `null` for an irrelevant event
+ */
+function relevantLiveTags(
+  context: QueryRunnerContext,
+  event: LiveEvent | undefined,
+  {paused}: {paused: boolean},
+): SyncTag[] | null {
+  if (context.request === undefined) return null
+  // A paused subscription has already connected, so a welcome means it reconnected, and changes
+  // made while it was down sent no message
+  if (paused && event?.type === 'welcome') return []
+  const matched = getLiveRefetchTags(event, context.syncTags)
+  if (matched === null) return null
+  // The tags belong to the response shown; a message matching them says nothing about a
+  // different request in flight, which would only be restarted by it. A restart (no tags)
+  // replays whatever the current request is
+  return matched.length === 0 || context.request.url === context.syncTagsUrl ? matched : null
 }
 
 function appendHistory(
@@ -115,7 +185,9 @@ function compareWithPrevious(
  * (sync tag) subscription. The `request` region owns the fetch lifecycle; a new `fetch` event
  * while one is in flight aborts it through the promise actor's signal and starts over. The `live`
  * region subscribes to the Live Content API while enabled and raises a `fetch` whenever an event
- * carries a sync tag from the last response.
+ * carries a sync tag from the last response. While paused (its tab is in the background) the
+ * subscription stays up but only remembers relevant events, and resuming refetches once if any
+ * arrived.
  */
 export const queryRunnerMachine = setup({
   types: {} as {
@@ -130,7 +202,7 @@ export const queryRunnerMachine = setup({
     >(({input, signal}) =>
       fetchWithNetwork(input.request.client, input.request.query, input.request.params, {
         filterResponse: false,
-        resultSourceMap: input.request.includeSourceMap || undefined,
+        resultSourceMap: input.request.resultSourceMap,
         // Per request: the client ignores a configured `useCdn` while it signs in with a cookie
         useCdn: input.request.useCdn,
         // The live event that triggered the refetch, so the CDN does not answer from its cache
@@ -150,9 +222,12 @@ export const queryRunnerMachine = setup({
     storeRequest: assign({
       request: ({context, event}) => (event.type === 'fetch' ? event.request : context.request),
       reason: ({context, event}) => (event.type === 'fetch' ? event.reason : context.reason),
+      // Any fetch brings the result up to date, so the events a paused subscription heard are moot
+      liveMissed: undefined,
     }),
     markStarted: assign({
       startedAt: () => Date.now(),
+      startedClock: () => performance.now(),
       url: ({context}) => context.request?.url,
       error: undefined,
     }),
@@ -177,6 +252,11 @@ export const queryRunnerMachine = setup({
         event.type === 'live.enable' ? event.client : context.liveClient,
       liveError: undefined,
     }),
+    clearLiveMissed: assign({liveMissed: undefined}),
+    trackLiveConnection: assign(({context}, params: {liveEvent: LiveEvent | undefined}) => ({
+      liveConnected: isLiveConnectedAfter(params.liveEvent, context.liveConnected),
+      liveReconnects: liveReconnectsAfter(params.liveEvent, context.liveReconnects),
+    })),
   },
 }).createMachine({
   id: 'queryRunner',
@@ -189,6 +269,7 @@ export const queryRunnerMachine = setup({
     syncTagsUrl: undefined,
     reason: {type: 'manual'},
     startedAt: 0,
+    startedClock: 0,
     url: undefined,
     result: undefined,
     error: undefined,
@@ -196,6 +277,9 @@ export const queryRunnerMachine = setup({
     history: [],
     liveClient: undefined,
     liveError: undefined,
+    liveConnected: false,
+    liveReconnects: 0,
+    liveMissed: undefined,
   }),
   states: {
     request: {
@@ -221,7 +305,7 @@ export const queryRunnerMachine = setup({
               target: 'settled',
               actions: assign(({context, event}) => {
                 const {response, network} = event.output
-                const e2eMs = Date.now() - context.startedAt
+                const e2eMs = performance.now() - context.startedClock
                 const meta: VisionResponseMeta = {
                   url: context.request?.url || '',
                   method:
@@ -287,7 +371,7 @@ export const queryRunnerMachine = setup({
                     params: context.request?.params ?? {},
                     status: 'error',
                     ms: undefined,
-                    e2eMs: Date.now() - context.startedAt,
+                    e2eMs: performance.now() - context.startedClock,
                     errorMessage: error.message,
                     network: undefined,
                     result: undefined,
@@ -312,51 +396,134 @@ export const queryRunnerMachine = setup({
       initial: 'off',
       states: {
         off: {
-          entry: assign({liveError: undefined}),
+          entry: assign({
+            liveError: undefined,
+            liveConnected: false,
+            liveReconnects: 0,
+            liveMissed: undefined,
+          }),
           on: {
             'live.enable': {target: 'on', actions: 'storeLiveClient'},
           },
         },
         on: {
+          initial: 'active',
+          // A new subscription, which connects once its welcome arrives
+          entry: assign({liveConnected: false, liveReconnects: 0}),
           invoke: {
             src: 'liveEvents',
             input: ({context}) => ({client: context.liveClient as SanityClient}),
-            onSnapshot: {
-              guard: ({context, event}) => {
-                if (context.request === undefined) return false
-                const matched = getLiveRefetchTags(event.snapshot.context, context.syncTags)
-                if (matched === null) return false
-                // The tags belong to the response shown; a message matching them says nothing
-                // about a different request in flight, which would only be restarted by it. A
-                // restart (no tags) replays whatever the current request is
-                return matched.length === 0 || context.request.url === context.syncTagsUrl
+            onSnapshot: [
+              // The connection keeps failing: stop retrying and report it
+              {
+                guard: ({context, event}) =>
+                  liveReconnectsAfter(event.snapshot.context, context.liveReconnects) >=
+                  MAX_LIVE_RECONNECTS,
+                target: 'failed',
+                actions: assign({
+                  liveError: () =>
+                    new Error(
+                      `Could not connect to the live events endpoint after ${MAX_LIVE_RECONNECTS} attempts`,
+                    ),
+                  liveConnected: false,
+                }),
               },
-              actions: raise(({context, event}) => {
-                const liveEvent = event.snapshot.context
-                const eventId =
-                  liveEvent && 'id' in liveEvent && typeof liveEvent.id === 'string'
-                    ? liveEvent.id
-                    : undefined
-                return {
-                  type: 'fetch' as const,
-                  request: context.request as QueryRequest,
-                  reason: {
-                    type: 'live' as const,
-                    matchedTags: getLiveRefetchTags(liveEvent, context.syncTags) || [],
-                    ...(eventId === undefined ? {} : {eventId}),
+              {
+                guard: and([
+                  stateIn({live: {on: 'active'}}),
+                  ({context, event}) =>
+                    relevantLiveTags(context, event.snapshot.context, {paused: false}) !== null,
+                ]),
+                actions: [
+                  {
+                    type: 'trackLiveConnection',
+                    params: ({event}) => ({liveEvent: event.snapshot.context}),
                   },
-                }
-              }),
-            },
+                  raise(({context, event}) => {
+                    const liveEvent = event.snapshot.context
+                    const eventId = liveEventId(liveEvent)
+                    return {
+                      type: 'fetch' as const,
+                      request: context.request as QueryRequest,
+                      reason: {
+                        type: 'live' as const,
+                        matchedTags: relevantLiveTags(context, liveEvent, {paused: false}) ?? [],
+                        ...(eventId === undefined ? {} : {eventId}),
+                      },
+                    }
+                  }),
+                ],
+              },
+              {
+                guard: and([
+                  stateIn({live: {on: 'paused'}}),
+                  ({context, event}) =>
+                    relevantLiveTags(context, event.snapshot.context, {paused: true}) !== null,
+                ]),
+                actions: [
+                  {
+                    type: 'trackLiveConnection',
+                    params: ({event}) => ({liveEvent: event.snapshot.context}),
+                  },
+                  assign({
+                    liveMissed: ({context, event}) => {
+                      const liveEvent = event.snapshot.context
+                      const matched = relevantLiveTags(context, liveEvent, {paused: true}) ?? []
+                      const previous = context.liveMissed?.matchedTags ?? []
+                      return {
+                        matchedTags: [...new Set([...previous, ...matched])],
+                        eventId: liveEventId(liveEvent) ?? context.liveMissed?.eventId,
+                      }
+                    },
+                  }),
+                ],
+              },
+              // An event that refetches nothing still tells whether the subscription is connected
+              {
+                actions: {
+                  type: 'trackLiveConnection',
+                  params: ({event}) => ({liveEvent: event.snapshot.context}),
+                },
+              },
+            ],
             onError: {
               target: 'failed',
-              actions: assign({liveError: ({event}) => toError(event.error)}),
+              actions: assign({liveError: ({event}) => toError(event.error), liveConnected: false}),
             },
           },
           on: {
             'live.disable': {target: 'off'},
-            // A new client (for instance after switching dataset) needs a new subscription
-            'live.enable': {target: 'on', reenter: true, actions: 'storeLiveClient'},
+            'live.enable': [
+              // Back on the same subscription: resume, catching up on what it heard while paused
+              {
+                guard: ({context, event}) => event.client === context.liveClient,
+                target: '.active',
+              },
+              // A new client (for instance after switching dataset) needs a new subscription
+              {target: 'on', reenter: true, actions: ['storeLiveClient', 'clearLiveMissed']},
+            ],
+          },
+          states: {
+            active: {
+              // One refetch for everything heard while paused, and none when nothing relevant was
+              entry: enqueueActions(({context, enqueue}) => {
+                const missed = context.liveMissed
+                if (!missed || context.request === undefined) return
+                enqueue.raise({
+                  type: 'fetch',
+                  request: context.request,
+                  reason: {
+                    type: 'live',
+                    matchedTags: missed.matchedTags,
+                    ...(missed.eventId === undefined ? {} : {eventId: missed.eventId}),
+                  },
+                })
+              }),
+              on: {
+                'live.pause': {target: 'paused'},
+              },
+            },
+            paused: {},
           },
         },
         failed: {
@@ -384,4 +551,9 @@ export function selectRequestStatus(snapshot: QueryRunnerSnapshot): RequestStatu
 
 export function selectIsFetching(snapshot: QueryRunnerSnapshot): boolean {
   return snapshot.matches({request: 'fetching'})
+}
+
+/** Live refetching is on and its subscription connected, so changes from now on refetch */
+export function selectLiveConnected(snapshot: QueryRunnerSnapshot): boolean {
+  return snapshot.matches({live: 'on'}) && snapshot.context.liveConnected
 }

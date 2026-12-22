@@ -22,9 +22,11 @@ vi.mock('./CodeDiff', () => ({
 }))
 
 vi.mock('sanity', () => ({
-  defineLocaleResourceBundle: (bundle: unknown) => bundle,
   defineLocalesResources: (_namespace: string, resources: unknown) => resources,
   useSchema: () => undefined,
+}))
+vi.mock('sanity/i18n', () => ({
+  defineLocaleResourceBundle: (bundle: unknown) => bundle,
   useTranslation: () => ({
     t: (key: string, options?: Record<string, unknown>) =>
       options ? `${key}:${JSON.stringify(options)}` : key,
@@ -109,12 +111,7 @@ function createClient(respond: (options: RequestOptions) => unknown, replies: un
   return {client, request, prompt}
 }
 
-function Harness(props: {
-  client: MutateTabClient
-  dataset?: string
-  result?: unknown
-  onApplied?: () => void
-}) {
+function Harness(props: {client: MutateTabClient; dataset?: string; result?: unknown}) {
   const mutate = useMutatePanel()
   return (
     <MutateTab
@@ -123,7 +120,6 @@ function Harness(props: {
       dataset={props.dataset ?? 'test'}
       hiddenFields={['_rev', '_updatedAt']}
       mutate={mutate}
-      onApplied={props.onApplied ?? (() => undefined)}
       result={props.result}
     />
   )
@@ -162,8 +158,7 @@ describe('MutateTab', () => {
     const {client, request} = createClient((options) =>
       options.query.dryRun ? DRY_RUN : {transactionId: 'tx-1', results: DRY_RUN.results},
     )
-    const onApplied = vi.fn()
-    renderTab({client, onApplied})
+    renderTab({client})
 
     write(PATCH)
     expect(button('vision-mutate-apply').disabled).toBe(true)
@@ -200,7 +195,6 @@ describe('MutateTab', () => {
       query: {returnIds: 'true', visibility: 'sync', autoGenerateArrayKeys: 'true'},
     })
     expect(request.mock.calls[1][0].query).not.toHaveProperty('dryRun')
-    expect(onApplied).toHaveBeenCalledTimes(1)
     expect(screen.getByTestId('vision-mutate-applied').textContent).toBe(
       'vision.mutate.applied:{"dataset":"test","transactionId":"tx-1","count":3}',
     )
@@ -314,8 +308,7 @@ describe('MutateTab', () => {
         options.query.dryRun ? dryRun : {transactionId: 'tx-2', results: dryRun.results},
       [{mutations: generated}],
     )
-    const onApplied = vi.fn()
-    renderTab({client, onApplied, result: [{_id: 'a', _type: 'post', title: 'Old'}]})
+    renderTab({client, result: [{_id: 'a', _type: 'post', title: 'Old'}]})
     write('[{"delete": {"id": "b"}}]')
 
     fireEvent.click(screen.getByTestId('vision-mutate-generate'))
@@ -326,13 +319,14 @@ describe('MutateTab', () => {
     })
     fireEvent.keyDown(field, {key: 'Enter'})
 
-    await waitFor(() => expect(screen.queryByTestId('vision-mutate-generate-bar')).toBeNull())
+    // The generated mutations replace the ones written, and their dry run is the one shown. The
+    // editor takes the text in an effect after the commit that closes the bar, so wait for that.
+    await waitFor(() => expect(JSON.parse(editor().value)).toEqual(generated))
+    expect(screen.queryByTestId('vision-mutate-generate-bar')).toBeNull()
     expect(prompt.mock.calls[0][0].instructionParams).toMatchObject({
       request: 'Change the title of the documents I am looking at to foobar',
       documents: '- a (post)',
     })
-    // The generated mutations replace the ones written, and their dry run is the one shown
-    expect(JSON.parse(editor().value)).toEqual(generated)
     const preview = screen.getByTestId('vision-mutate-preview-result')
     expect(
       within(preview)
@@ -345,7 +339,6 @@ describe('MutateTab', () => {
     await screen.findByTestId('vision-mutate-applied')
     expect(request.mock.calls[1][0]).toMatchObject({body: {mutations: generated}})
     expect(request.mock.calls[1][0].query).not.toHaveProperty('dryRun')
-    expect(onApplied).toHaveBeenCalledTimes(1)
   })
 
   it('offers the last attempt when the dry run turns every generated one down', async () => {

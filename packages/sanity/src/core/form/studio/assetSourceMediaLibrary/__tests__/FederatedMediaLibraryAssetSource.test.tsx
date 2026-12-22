@@ -53,6 +53,32 @@ const VIEW: FederatedAssetSourceView = {
   title: 'Media Library',
   remote: {name: 'ml-app', entry: 'https://ml.example/mf-manifest.json'},
   moduleId: 'ml-app/views/picker/asset_source',
+  interface: {
+    id: 'ml-app-picker',
+    surface: 'asset_source',
+    name: 'picker',
+    title: 'Media Library',
+    version: '1',
+    moduleId: 'views/picker',
+    metadata: null,
+    entry: 'https://ml.example',
+    application: {
+      id: 'ml-app',
+      type: 'coreApp',
+      isLocal: false,
+      name: 'media-library',
+      title: 'Media Library',
+      reference: '',
+      icon: null,
+      isSingleton: false,
+      visibility: 'default',
+      externalUrl: null,
+      createdAt: '',
+      updatedAt: '',
+      slug: null,
+      organizationId: 'test-org-id',
+    },
+  },
 }
 
 const ASSET_SOURCE: AssetSource = {

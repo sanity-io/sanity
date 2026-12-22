@@ -1,9 +1,7 @@
 import {type ReleaseDocument} from '@sanity/client'
-import {
-  type PerspectiveContextValue,
-  type SystemVariant,
-  type VersionInfoDocumentStub,
-} from 'sanity'
+import {type PerspectiveContextValue, type SystemVariant} from 'sanity'
+
+import {type VersionInfoDocumentStub} from '../../../../../../../core/releases/store/types'
 
 /** The document every fixture version belongs to. */
 export const GROUP_ID = 'article-1'
@@ -61,7 +59,7 @@ export function createVariant(name: string, title: string, type?: string): Syste
     _createdAt: '2026-01-01T00:00:00Z',
     _updatedAt: '2026-01-01T00:00:00Z',
     _rev: `rev-${name}`,
-    conditions: {audience: name},
+    conditions: [{_key: 'audience', name: 'audience', value: name}],
     priority: 0,
     metadata: {title, ...(type ? {type} : {})},
   }

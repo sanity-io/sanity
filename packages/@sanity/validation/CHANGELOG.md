@@ -2,6 +2,37 @@
 
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+## [7.0.0](https://github.com/sanity-io/sanity/compare/v6.28.0...v7.0.0) (2026-12-08)
+
+### ⚠ BREAKING CHANGES
+
+* ⁶🤷⁷ ([#16057](https://github.com/sanity-io/sanity/issues/16057))
+* **engines:** set node baseline to 22.21 ([#17291](https://github.com/sanity-io/sanity/issues/17291))
+
+### Features
+
+* ⁶🤷⁷ ([#16057](https://github.com/sanity-io/sanity/issues/16057)) ([bd23c88](https://github.com/sanity-io/sanity/commit/bd23c8869687f89fd2b16fe53d600f0f9f713ef7))
+
+### Miscellaneous Chores
+
+* **engines:** set node baseline to 22.21 ([#17291](https://github.com/sanity-io/sanity/issues/17291)) ([ef1e7ae](https://github.com/sanity-io/sanity/commit/ef1e7ae1bae154182b5ff9cf2fec369975dcc07f))
+## [6.26.0](https://github.com/sanity-io/sanity/compare/v6.25.0...v6.26.0) (2026-12-01)
+
+### Features
+
+* **validation:** accept locally known reference types ([#16713](https://github.com/sanity-io/sanity/issues/16713)) ([e0974c6](https://github.com/sanity-io/sanity/commit/e0974c6b82eb2318fd895ba71b788c99ba80a241))
+## [6.25.0](https://github.com/sanity-io/sanity/compare/v6.24.0...v6.25.0) (2026-11-24)
+
+### Bug Fixes
+
+* **validation:** satisfy oxlint no-unsafe-class-instance-assignment ([#16383](https://github.com/sanity-io/sanity/issues/16383)) ([48ef048](https://github.com/sanity-io/sanity/commit/48ef048560493e3dcd7296378d4f51c9105d6e15))
+## [6.24.0](https://github.com/sanity-io/sanity/compare/v6.23.0...v6.24.0) (2026-11-17)
+
+### Bug Fixes
+
+* **validation:** keep rule levels when adding the unknown-fields check ([#15876](https://github.com/sanity-io/sanity/issues/15876)) ([042ba2f](https://github.com/sanity-io/sanity/commit/042ba2fb419673c9025d669b8737830e876e16de))
+* **validation:** match stored asset extensions in accept rules ([#15781](https://github.com/sanity-io/sanity/issues/15781)) ([ca01bab](https://github.com/sanity-io/sanity/commit/ca01babd7ea1b91fccfebd6f03ad041a1ebc978a))
+* **validation:** reject uri() hosts that percent-decode to forbidden characters ([#15815](https://github.com/sanity-io/sanity/issues/15815)) ([a83d5ba](https://github.com/sanity-io/sanity/commit/a83d5ba7f67ae01665634978085ce6a71b429b6d))
 ## [6.23.0](https://github.com/sanity-io/sanity/compare/v6.22.0...v6.23.0) (2026-11-10)
 
 ### Features

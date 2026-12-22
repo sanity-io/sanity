@@ -1,15 +1,15 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {Button} from '@sanity/ui'
-import {Tooltip} from '@sanity/ui/tooltip'
-import {useTranslation} from 'sanity'
-import {Text} from 'ui5'
+import {useTranslation} from 'sanity/i18n'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {type ResolvedRequest} from '../../hooks/useResolvedRequest'
+import {usePerspectiveNotSentMessage} from '../PerspectiveNotSentNotice'
+import {VisionTooltip} from '../VisionTooltip'
 import {usePerspectiveOptionName} from './OptionFields'
 
 /** The fields of the Options panel the button can show */
-export type RevealedOption = 'apiVersion' | 'perspective'
+export type RevealedOption = 'apiVersion' | 'cdnBlocked' | 'dataset' | 'perspective' | 'variant'
 
 export interface ApiVersionButtonProps {
   resolved: Pick<
@@ -20,6 +20,7 @@ export interface ApiVersionButtonProps {
     | 'useCdn'
     | 'isCdnBlockedByPerspective'
     | 'tabPerspective'
+    | 'unsupportedPerspective'
   >
   /** Shows a field in the Options panel */
   onReveal: (option: RevealedOption) => void
@@ -28,7 +29,8 @@ export interface ApiVersionButtonProps {
 /**
  * The API version the tab's requests go out with, and whether they go to the API CDN, next to
  * Fetch, so it is in view while the Options panel is collapsed or scrolled away. Pressing it
- * shows the field that changes it: the perspective while it keeps the queries off the CDN.
+ * shows the field that changes it: while the perspective keeps the queries off the CDN, the notice that
+ * says so, with its action in focus.
  */
 export function ApiVersionButton({resolved, onReveal}: ApiVersionButtonProps) {
   const {t} = useTranslation(visionLocaleNamespace)
@@ -36,6 +38,8 @@ export function ApiVersionButton({resolved, onReveal}: ApiVersionButtonProps) {
     resolved
   const perspectiveName = usePerspectiveOptionName(resolved.tabPerspective)
   const cdnBlocked = isValidApiVersion && isCdnBlockedByPerspective
+  const perspectiveNotSent = usePerspectiveNotSentMessage(resolved)
+  const perspectiveSkipped = isValidApiVersion && perspectiveNotSent !== undefined
   let tooltip = useCdn
     ? t('vision.api-version.tooltip-cdn', {version: apiVersion})
     : t('vision.api-version.tooltip', {version: apiVersion})
@@ -45,28 +49,28 @@ export function ApiVersionButton({resolved, onReveal}: ApiVersionButtonProps) {
       version: apiVersion,
       perspective: perspectiveName,
     })
+  } else if (perspectiveSkipped) {
+    tooltip = t('vision.api-version.tooltip-perspective-not-sent', {
+      version: apiVersion,
+      perspective: perspectiveName,
+    })
   } else if (isApiVersionLocked) {
     tooltip = t('vision.api-version.tooltip-locked', {version: apiVersion})
   }
 
   return (
-    <Tooltip
-      animate
-      content={
-        <Text size={1} as="div" trim={true}>
-          {tooltip}
-        </Text>
-      }
-      placement="top"
-      portal
-    >
+    <VisionTooltip content={tooltip} placement="top">
       <Button
         data-cdn-blocked={cdnBlocked || undefined}
+        data-perspective-not-sent={perspectiveSkipped || undefined}
         data-testid="vision-api-version-button"
         fontSize={1}
-        icon={cdnBlocked ? WarningOutlineIcon : undefined}
+        icon={cdnBlocked || perspectiveSkipped ? WarningOutlineIcon : undefined}
         mode="bleed"
-        onClick={() => onReveal(cdnBlocked ? 'perspective' : 'apiVersion')}
+        onClick={() => {
+          if (cdnBlocked) onReveal('cdnBlocked')
+          else onReveal(perspectiveSkipped ? 'perspective' : 'apiVersion')
+        }}
         padding={2}
         text={
           isValidApiVersion
@@ -75,8 +79,8 @@ export function ApiVersionButton({resolved, onReveal}: ApiVersionButtonProps) {
               })
             : t('vision.api-version.button-invalid')
         }
-        tone={isValidApiVersion && !cdnBlocked ? 'default' : 'caution'}
+        tone={isValidApiVersion && !cdnBlocked && !perspectiveSkipped ? 'default' : 'caution'}
       />
-    </Tooltip>
+    </VisionTooltip>
   )
 }

@@ -1,9 +1,12 @@
-import {Button, Card, Stack} from '@sanity/ui'
+import {Card, Stack} from '@sanity/ui'
 import {useCallback, useEffect, useRef, useState} from 'react'
-import {type Schema, useSchema, useTranslation} from 'sanity'
-import {Text, Flex} from 'ui5'
+import {type Schema, useSchema} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
+import {Text, Flex, Button} from 'ui5'
 
+import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
+import {useAiFeatures} from '../../aiFeatures'
 import {reportAiCreditsGranted, reportAiCreditsLimit, useAiCredits} from '../../hooks/useAiCredits'
 import {type AiCredits, type AiCreditsClient, readAiCreditsLimit} from '../../util/aiCredits'
 import {
@@ -21,7 +24,10 @@ import {
 } from '../../util/mutations'
 import {summarizeSchema} from '../../util/schemaSummary'
 import {AiCreditsStatus} from '../AiCreditsStatus'
+import {useAiCreditsUpsell} from '../AiCreditsUpsellContext'
+import * as overlays from '../overlays.module.css'
 import {PromptRow} from '../PromptRow'
+import * as styles from '../redesign.module.css'
 
 type GenerateStatus =
   | {type: 'idle'}
@@ -66,12 +72,16 @@ export function GenerateMutationsBar(props: GenerateMutationsBarProps) {
   const [status, setStatus] = useState<GenerateStatus>({type: 'idle'})
   const controllerRef = useRef<AbortController | null>(null)
   const credits = useAiCredits(client)
+  const upsell = useAiCreditsUpsell()
+  const {generateMutations: enabled} = useAiFeatures()
 
   useEffect(() => () => controllerRef.current?.abort(), [])
 
+  const telemetry = useVisionTelemetry()
   const generate = useCallback(async () => {
     const description = request.trim()
-    if (!description) return
+    if (!description || !enabled) return
+    telemetry.agentAction('generate-mutations')
     controllerRef.current?.abort()
     const controller = new AbortController()
     controllerRef.current = controller
@@ -97,7 +107,10 @@ export function GenerateMutationsBar(props: GenerateMutationsBarProps) {
     } catch (error) {
       if (controller.signal.aborted) return
       const limit = readAiCreditsLimit(error)
-      if (limit) reportAiCreditsLimit(client, limit)
+      if (limit) {
+        reportAiCreditsLimit(client, limit)
+        upsell?.requestTurnedDown(limit)
+      }
       setStatus({
         type: 'failed',
         message: error instanceof Error ? error.message : String(error),
@@ -105,7 +118,18 @@ export function GenerateMutationsBar(props: GenerateMutationsBarProps) {
         limit,
       })
     }
-  }, [client, dataset, mutationOptions, onGenerated, request, result, schema])
+  }, [
+    client,
+    dataset,
+    enabled,
+    mutationOptions,
+    onGenerated,
+    request,
+    result,
+    schema,
+    telemetry,
+    upsell,
+  ])
 
   const generating = status.type === 'generating'
   const lastAttempt = status.type === 'failed' ? status.lastAttempt : undefined
@@ -115,7 +139,13 @@ export function GenerateMutationsBar(props: GenerateMutationsBarProps) {
   const atLimit = shownCredits?.granted === false
 
   return (
-    <Card border data-testid="vision-mutate-generate-bar" padding={2} radius={2}>
+    <Card
+      className={overlays.promptBar}
+      border
+      data-testid="vision-mutate-generate-bar"
+      padding={2}
+      radius={2}
+    >
       <Stack gap={2}>
         <PromptRow
           label={t('vision.mutate.generate.label')}
@@ -128,12 +158,19 @@ export function GenerateMutationsBar(props: GenerateMutationsBarProps) {
           value={request}
         />
         {status.type === 'idle' && !atLimit && (
-          <Text muted size={0} as="div" trim={true}>
+          <Text className={overlays.promptStatus} muted size={0} as="div" trim={true}>
             {t('vision.mutate.generate.description')}
           </Text>
         )}
         {status.type === 'generating' && (
-          <Text data-testid="vision-mutate-generate-progress" muted size={1} as="div" trim={true}>
+          <Text
+            className={overlays.promptStatus}
+            data-testid="vision-mutate-generate-progress"
+            muted
+            size={1}
+            as="div"
+            trim={true}
+          >
             {status.attempt > 1
               ? t('vision.mutate.generate.progress-retry', {
                   attempt: status.attempt,
@@ -143,7 +180,13 @@ export function GenerateMutationsBar(props: GenerateMutationsBarProps) {
           </Text>
         )}
         {status.type === 'failed' && !atLimit && (
-          <Card data-testid="vision-mutate-generate-error" padding={3} radius={2} tone="critical">
+          <Card
+            className={overlays.promptStatus}
+            data-testid="vision-mutate-generate-error"
+            padding={3}
+            radius={2}
+            tone="critical"
+          >
             <Stack gap={3}>
               <Text size={1} weight="medium" as="div" trim={true} tone="critical">
                 {t('vision.mutate.generate.failed')}
@@ -155,10 +198,9 @@ export function GenerateMutationsBar(props: GenerateMutationsBarProps) {
                 <Flex>
                   <Button
                     data-testid="vision-mutate-generate-open-anyway"
-                    fontSize={1}
-                    mode="ghost"
+                    // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                    level="secondary"
                     onClick={() => onOpenAttempt(toText(lastAttempt))}
-                    padding={2}
                     text={t('vision.generate.open-anyway')}
                   />
                 </Flex>

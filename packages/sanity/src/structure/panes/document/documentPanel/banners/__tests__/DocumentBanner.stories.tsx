@@ -1,4 +1,5 @@
 import {type Meta, type StoryObj} from '@storybook/react-vite'
+import {expect, within} from 'storybook/test'
 
 import {DocumentBannerStory} from './DocumentBannerStory'
 
@@ -14,4 +15,11 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const States: Story = {}
+/** TestWrapper suspends on the mock workspace. */
+export const States: Story = {
+  play: async ({canvasElement}) => {
+    const canvas = within(canvasElement)
+    const actions = await canvas.findAllByRole('button', {name: 'Review'})
+    await expect(actions).toHaveLength(5)
+  },
+}

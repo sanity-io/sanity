@@ -5,9 +5,10 @@ import {prefixPath} from './patch'
 import {type FormPatch, type PatchArg} from './types'
 
 /**
+ * A list of form patches that an input passes to its `onChange` callback.
+ * Create one with `PatchEvent.from`, and add patches with `prepend` and `append`.
  *
- * @hidden
- * @beta
+ * @public
  */
 export class PatchEvent {
   static from(input: PatchArg | PatchEvent): PatchEvent {

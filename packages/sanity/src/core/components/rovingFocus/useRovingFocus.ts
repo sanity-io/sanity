@@ -36,8 +36,6 @@ function getFocusableElements(element: HTMLElement) {
  *   )
  * }
  * ```
- *
- *
  * @hidden
  * @beta
  */

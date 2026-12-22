@@ -14,48 +14,46 @@ import {
   useMemo,
   useRef,
   useState,
+  useEffectEvent,
 } from 'react'
 import {
-  DivergencesProvider,
   type DocumentActionsContext,
   type DocumentFieldAction,
   type EditStateFor,
-  EMPTY_ARRAY,
-  getCreatableVariantTarget,
-  getDefaultVariant,
-  getDocumentVersionType,
-  getPublishedId,
-  getReleaseIdFromReleaseDocumentId,
-  isCardinalityOneRelease,
-  isGoingToUnpublish,
-  isPausedCardinalityOneRelease,
-  isPerspectiveWriteable,
-  isVersionId,
-  ParseErrorsProvider,
   type PartialContext,
-  pathToString,
-  selectUpstreamVersion,
-  useActiveReleases,
-  useCopyPaste,
-  useCreatableVariantInitialValue,
-  useDocumentDivergences,
-  useDocumentForm,
-  useDocumentIdStack,
   usePerspective,
-  useSchema,
-  useSource,
-  useTargetDocumentState,
-  useUnique,
   useWorkspace,
 } from 'sanity'
 import {DocumentPaneContext, DocumentPaneInfoContext} from 'sanity/_singletons'
 import {useRouter} from 'sanity/router'
-import {useEffectEvent} from 'use-effect-event'
 
+import {getDocumentVersionType} from '../../../core/config/document/useConfiguredDocumentActionIds'
+import {pathToString} from '../../../core/field/paths/helpers'
+import {
+  DivergencesProvider,
+  useDocumentDivergences,
+} from '../../../core/form/contexts/DivergencesProvider'
+import {ParseErrorsProvider} from '../../../core/form/studio/contexts/ParseErrors'
+import {useDocumentForm} from '../../../core/form/useDocumentForm'
+import {useDocumentIdStack} from '../../../core/hooks/useDocumentIdStack'
+import {useSchema} from '../../../core/hooks/useSchema'
+import {useTargetDocumentState} from '../../../core/hooks/useTargetDocumentState'
+import {isPerspectiveWriteable} from '../../../core/perspective/isPerspectiveWriteable'
+import {useActiveReleases} from '../../../core/releases/store/useActiveReleases'
+import {getReleaseIdFromReleaseDocumentId} from '../../../core/releases/util/getReleaseIdFromReleaseDocumentId'
+import {isGoingToUnpublish} from '../../../core/releases/util/isGoingToUnpublish'
+import {selectUpstreamVersion} from '../../../core/store/document/selectUpstreamVersion'
+import {EventsProvider} from '../../../core/store/events/EventsProvider'
+import {useCopyPaste} from '../../../core/studio/copyPaste/CopyPasteProvider'
+import {getPublishedId, isVersionId} from '../../../core/util/draftUtils'
+import {EMPTY_ARRAY} from '../../../core/util/empty'
+import {
+  isCardinalityOneRelease,
+  isPausedCardinalityOneRelease,
+} from '../../../core/util/releaseUtils'
+import {useUnique} from '../../../core/util/useUnique'
+import {useCreatableVariantInitialValue} from '../../../core/variants/hooks/useCreatableVariantInitialValue'
 import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
-import {DocumentTitle} from '../../components/structureTool/StructureTitle'
-import {useDiffViewRouter} from '../../diffView/hooks/useDiffViewRouter'
-import {useDeletedDocumentLastRevision} from '../../hooks/useDeletedDocumentLastRevision'
 import {type PaneMenuItem} from '../../types'
 import {
   InlineChangesSwitchedOff,
@@ -66,48 +64,19 @@ import {
   type DocumentPaneContextValue,
   type DocumentPaneInfoContextValue,
 } from './DocumentPaneContext'
-import {
-  type DocumentPaneProviderProps as DocumentPaneProviderWrapperProps,
-  type HistoryStoreProps,
-} from './types'
+import {type DocumentPaneProviderProps} from './types'
 import {useDocumentApplicationContext} from './useDocumentApplicationContext'
+import {useDocumentHistory} from './useDocumentHistory'
 import {useDocumentInitialLoadTelemetry} from './useDocumentInitialLoadTelemetry'
 import {useDocumentPaneInitialValue} from './useDocumentPaneInitialValue'
 import {useDocumentPaneInspector} from './useDocumentPaneInspector'
 import {usePreviewUrl} from './usePreviewUrl'
 
-interface DocumentPaneProviderProps extends DocumentPaneProviderWrapperProps {
-  historyStore: HistoryStoreProps
-}
-
 /**
  * @internal
  */
 export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
-  const {
-    children,
-    index,
-    pane,
-    paneKey,
-    onFocusPath,
-    onSetMaximizedPane,
-    maximized = false,
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    forcedVersion,
-    historyStore,
-  } = props
-  const {
-    // oxlint-disable-next-line no-deprecated -- part of the deprecated legacy document timeline
-    store: timelineStore,
-    error: timelineError,
-    ready: timelineReady,
-    revisionDocument,
-    onOlderRevision,
-    sinceDocument,
-    isPristine,
-    revisionId,
-    lastNonDeletedRevId,
-  } = historyStore
+  const {children, index, pane, paneKey, onFocusPath, onSetMaximizedPane, maximized = false} = props
 
   const schema = useSchema()
   const {setDocumentMeta} = useCopyPaste()
@@ -119,8 +88,7 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
       unstable_languageFilter: languageFilterResolver,
       drafts: {enabled: draftsEnabled},
     },
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  } = useSource()
+  } = useWorkspace()
   const telemetry = useTelemetry()
   const router = useRouter()
   const paneRouter = usePaneRouter()
@@ -138,7 +106,22 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
   const documentType = options.type
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   const params = useUnique(paneRouter.params) || EMPTY_PARAMS
-  const perspective = usePerspective()
+  const {selectedReleaseId, selectedPerspectiveName, selectedPerspective} = usePerspective()
+  const {eventsStore, historyStore} = useDocumentHistory({
+    documentId: documentIdRaw,
+    documentType,
+    params,
+  })
+  const {
+    error: timelineError,
+    ready: timelineReady,
+    revisionDocument,
+    onOlderRevision,
+    sinceDocument,
+    isPristine,
+    revisionId,
+    lastNonDeletedRevId,
+  } = historyStore
 
   const workspace = useWorkspace()
   const advancedVersionControlEnabled = workspace.advancedVersionControl.enabled
@@ -146,26 +129,12 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
 
   const enhancedObjectDialogEnabled = true
 
-  const {selectedReleaseId, selectedPerspectiveName} = useMemo(() => {
-    // TODO: COREL - Remove this after updating sanity-assist to use <PerspectiveProvider>
-    if (forcedVersion) {
-      return forcedVersion
-    }
-
-    return {
-      selectedPerspectiveName: perspective.selectedPerspectiveName,
-      selectedReleaseId: perspective.selectedReleaseId,
-    }
-  }, [forcedVersion, perspective.selectedPerspectiveName, perspective.selectedReleaseId])
-
   const {data: releases = EMPTY_ARRAY} = useActiveReleases()
   const selectedRelease = selectedReleaseId
     ? releases.find(
         (release) => getReleaseIdFromReleaseDocumentId(release._id) === selectedReleaseId,
       )
     : undefined
-
-  const diffViewRouter = useDiffViewRouter()
 
   // Resolution state of the document targeted by the selected perspective and variant — the
   // single source for in-pane consumers (initial value, read-only derivation, banners, footer,
@@ -195,12 +164,10 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
     handleHistoryClose,
     handleHistoryOpen,
     handleInspectorAction,
-    inspectOpen,
-    handleLegacyInspectClose,
   } = useDocumentPaneInspector({documentId, documentType, params, setParams: setPaneParams})
 
   const [isDeleting, setIsDeleting] = useState(false)
-  const {lastRevisionDocument} = useDeletedDocumentLastRevision()
+  const lastRevisionDocument = eventsStore.revision?.document || null
 
   /**
    * Determine if the current document is deleted.
@@ -237,17 +204,6 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
 
   const schemaType = schema.get(documentType) as ObjectSchemaType | undefined
 
-  // When a variant is requested, the form is editable only once the variant target has resolved:
-  // `variant-missing` shows the not-in-variant banner offering to create it,
-  // `variant-definition-document-not-found` is an invalid selection, and `resolving` covers
-  // target transitions while the pane is mounted (initial mounts are gated in DocumentPane).
-  // Exception: a creatable missing draft variant (server-advertised id) is editable — typing
-  // creates the document seeded from the published sibling.
-  const isVariantTargetReadOnly =
-    Boolean(getDefaultVariant(perspective.selectedVariantNames)) &&
-    targetDocumentState.status !== 'ready' &&
-    !getCreatableVariantTarget(targetDocumentState)
-
   const getIsReadOnly = useCallback(
     (editState: EditStateFor): boolean => {
       const isDeleted = getIsDeleted(editState)
@@ -260,10 +216,9 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
         seeingHistoryDocument ||
         isDeleting ||
         isDeleted ||
-        isVariantTargetReadOnly ||
         (!isPaused &&
           !isPerspectiveWriteable({
-            selectedPerspective: perspective.selectedPerspective,
+            selectedPerspective: selectedPerspective,
             isDraftModelEnabled,
             schemaType,
           }).result)
@@ -274,8 +229,7 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
       isDeleting,
       isDraftModelEnabled,
       params.rev,
-      perspective.selectedPerspective,
-      isVariantTargetReadOnly,
+      selectedPerspective,
       schemaType,
       selectedRelease,
     ],
@@ -420,7 +374,7 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
    * Previously, visiting studio URLs with timeline params would display the 'current' document and then
    * 'snap' in the older revision, which was disorienting and could happen mid-edit.
    *
-   * In the event that the timeline cannot be loaded due to TimelineController errors or blocked requests,
+   * In the event that the timeline cannot be loaded due to events store errors or blocked requests,
    * we skip this readiness check to ensure that users aren't locked out of editing. Trying to select
    * a timeline revision in this instance will display an error localized to the popover itself.
    */
@@ -439,13 +393,6 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
     () => getDisplayed(value),
     [getDisplayed, value],
   )
-
-  const {previousId} = useDocumentIdStack({
-    strict: true,
-    displayed,
-    documentId,
-    editState,
-  })
 
   const setTimelineRange = useCallback(
     (newSince: string, newRev: string | null) => {
@@ -475,36 +422,23 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
 
   const handleMenuAction = useCallback(
     async (item: PaneMenuItem) => {
+      if (typeof item.action === 'function') {
+        item.action(item.params)
+        return true
+      }
+
       if (item.action === 'production-preview' && previewUrl) {
         window.open(previewUrl)
         return true
       }
 
       if (item.action === 'reviewChanges') {
-        handleHistoryOpen()
+        handleHistoryOpen('pane_menu')
         return true
       }
 
-      if (
-        item.action === 'inspect' ||
-        (typeof item.action === 'string' && item.action.startsWith(INSPECT_ACTION_PREFIX))
-      ) {
+      if (typeof item.action === 'string' && item.action.startsWith(INSPECT_ACTION_PREFIX)) {
         handleInspectorAction(item)
-      }
-
-      if (item.action === 'compareVersions' && typeof previousId !== 'undefined') {
-        diffViewRouter.navigateDiffView({
-          mode: 'version',
-          previousDocument: {
-            type: documentType,
-            id: previousId,
-          },
-          nextDocument: {
-            type: documentType,
-            id: value._id,
-          },
-        })
-        return true
       }
 
       if (item.action === 'toggleInlineChanges') {
@@ -514,16 +448,7 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
 
       return false
     },
-    [
-      previewUrl,
-      previousId,
-      documentType,
-      handleHistoryOpen,
-      handleInspectorAction,
-      diffViewRouter,
-      value._id,
-      toggleInlineChanges,
-    ],
+    [previewUrl, handleHistoryOpen, handleInspectorAction, toggleInlineChanges],
   )
 
   useEffect(() => {
@@ -575,7 +500,6 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
         onPathOpen: handlePathOpen,
         onHistoryClose: handleHistoryClose,
         onHistoryOpen: handleHistoryOpen,
-        onInspectClose: handleLegacyInspectClose,
         onMenuAction: handleMenuAction,
         onPaneClose: handlePaneClose,
         onPaneSplit: handlePaneSplit,
@@ -587,7 +511,6 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
         openInspector,
         openPath,
         index,
-        inspectOpen,
         validation,
         menuItemGroups: menuItemGroups || [],
         paneKey,
@@ -604,8 +527,6 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
         isDeleting,
         isDeleted,
         timelineError,
-        // oxlint-disable-next-line no-deprecated -- part of the deprecated legacy document timeline
-        timelineStore,
         title,
         value,
         // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
@@ -644,7 +565,6 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
       handlePathOpen,
       handleHistoryClose,
       handleHistoryOpen,
-      handleLegacyInspectClose,
       handleMenuAction,
       handlePaneClose,
       handlePaneSplit,
@@ -656,7 +576,6 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
       openInspector,
       openPath,
       index,
-      inspectOpen,
       validation,
       menuItemGroups,
       paneKey,
@@ -672,7 +591,6 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
       isDeleting,
       isDeleted,
       timelineError,
-      timelineStore,
       title,
       value,
       selectedReleaseId,
@@ -756,7 +674,6 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
     pathRef.current = paramPath
 
     return undefined
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- pre-existing violation, to be fixed in a follow-up
   }, [paramPath, ready])
 
   // Disable when `formState` or `schemaType` is transiently absent
@@ -769,20 +686,16 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
       : {enabled: false}
 
   return (
-    <DocumentPaneInfoContext.Provider value={documentPaneInfo}>
-      <DocumentPaneContext.Provider value={documentPane}>
-        <DivergencesProvider {...divergencesProps}>
-          <DivergenceAutofocus onProgrammaticFocus={onProgrammaticFocus} />
-          <DocumentTitle
-            isDeleted={isDeleted}
-            displayed={displayed}
-            ready={ready}
-            schemaType={schemaType}
-          />
-          <ParseErrorsProvider>{children}</ParseErrorsProvider>
-        </DivergencesProvider>
-      </DocumentPaneContext.Provider>
-    </DocumentPaneInfoContext.Provider>
+    <EventsProvider value={eventsStore}>
+      <DocumentPaneInfoContext.Provider value={documentPaneInfo}>
+        <DocumentPaneContext.Provider value={documentPane}>
+          <DivergencesProvider {...divergencesProps}>
+            <DivergenceAutofocus onProgrammaticFocus={onProgrammaticFocus} />
+            <ParseErrorsProvider>{children}</ParseErrorsProvider>
+          </DivergencesProvider>
+        </DocumentPaneContext.Provider>
+      </DocumentPaneInfoContext.Provider>
+    </EventsProvider>
   )
 }
 
@@ -794,18 +707,14 @@ const DivergenceAutofocus: ComponentType<
     ? divergenceNavigator.state.focusedDivergence
     : undefined
 
-  const focusDivergentPath = useEffectEvent(() => {
-    if (
-      divergenceNavigator.enabled &&
-      typeof divergenceNavigator.state.focusedDivergence !== 'undefined'
-    ) {
-      onProgrammaticFocus(pathFromString(divergenceNavigator.state.focusedDivergence))
+  const focusDivergentPath = useEffectEvent((divergence: typeof focusedDivergence) => {
+    if (typeof divergence !== 'undefined') {
+      onProgrammaticFocus(pathFromString(divergence))
     }
   })
 
   useEffect(() => {
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- pre-existing violation, to be fixed in a follow-up
-    focusDivergentPath()
+    focusDivergentPath(focusedDivergence)
   }, [focusedDivergence])
 
   return null

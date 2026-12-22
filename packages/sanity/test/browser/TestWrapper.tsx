@@ -1,4 +1,5 @@
 import {type SanityClient} from '@sanity/client'
+import {ResourceProvider} from '@sanity/sdk-react'
 import {Card, LayerProvider, ThemeProvider} from '@sanity/ui'
 import {buildTheme, type RootTheme} from '@sanity/ui/theme'
 import {ToastProvider} from '@sanity/ui/toast'
@@ -7,24 +8,23 @@ import memoize from 'lodash-es/memoize.js'
 import noop from 'lodash-es/noop.js'
 import {type ComponentProps, type ReactNode, Suspense, use, useState} from 'react'
 import {
-  ChangeConnectorRoot,
-  ColorSchemeProvider,
-  CopyPasteProvider,
   defineConfig,
-  EMPTY_ARRAY,
-  type LocaleResourceBundle,
   type PluginOptions,
-  ResourceCacheProvider,
   type SchemaTypeDefinition,
   type SingleWorkspace,
-  SourceProvider,
-  UserColorManagerProvider,
   type WorkspaceOptions,
-  WorkspaceProvider,
+  CopyPasteProvider,
 } from 'sanity'
+import {ColorSchemeProvider} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {type LocaleResourceBundle} from 'sanity/i18n'
 
+import {ChangeConnectorRoot} from '../../src/core/changeIndicators/overlay/ChangeConnectorRoot'
 import {AssetLimitUpsellProvider} from '../../src/core/limits/context/assets/AssetLimitUpsellProvider'
 import {PerspectiveProvider} from '../../src/core/perspective/PerspectiveProvider'
+import {ResourceCacheProvider} from '../../src/core/store/ResourceCacheProvider'
+import {WorkspaceProvider} from '../../src/core/studio/workspace'
+import {UserColorManagerProvider} from '../../src/core/user-color/provider'
+import {EMPTY_ARRAY} from '../../src/core/util/empty'
 import {route} from '../../src/router/route'
 import {RouterProvider} from '../../src/router/RouterProvider'
 import {Pane} from '../../src/structure/components/pane/Pane'
@@ -50,6 +50,8 @@ interface TestWrapperProps {
    * (`form.components`, `studio.components`) the test wants exercised.
    */
   plugins?: PluginOptions[]
+  /** Root options for the mock workspace, e.g. `tools` or a root-only flag such as `tasks` */
+  workspaceOptions?: Partial<WorkspaceOptions>
 }
 const studioThemeConfig: RootTheme = buildTheme()
 
@@ -70,8 +72,10 @@ const getCachedMockWorkspace = memoize(
     betaFeatures: WorkspaceOptions['beta'] | undefined,
     i18nBundles: LocaleResourceBundle[] = EMPTY_ARRAY,
     plugins: PluginOptions[] = EMPTY_ARRAY,
+    workspaceOptions?: Partial<WorkspaceOptions>,
   ) => {
     const config = defineConfig({
+      ...workspaceOptions,
       name: 'default',
       projectId: 'test',
       dataset: 'test',
@@ -94,7 +98,7 @@ const getCachedMockWorkspace = memoize(
  * Sanity client and a mock workspace.
  */
 export const TestWrapper = (props: TestWrapperProps): React.JSX.Element | null => {
-  const {children, schemaTypes, betaFeatures, i18nBundles, plugins} = props
+  const {children, schemaTypes, betaFeatures, i18nBundles, plugins, workspaceOptions} = props
   const [client] = useState(() => createMockSanityClient() as unknown as SanityClient)
 
   return (
@@ -105,6 +109,7 @@ export const TestWrapper = (props: TestWrapperProps): React.JSX.Element | null =
         betaFeatures={betaFeatures}
         i18nBundles={i18nBundles}
         plugins={plugins}
+        workspaceOptions={workspaceOptions}
       >
         {children}
       </TestWrapperContents>
@@ -117,9 +122,17 @@ const TestWrapperContents = (
     client: SanityClient
   },
 ): React.JSX.Element | null => {
-  const {children, schemaTypes, betaFeatures, i18nBundles, plugins, client} = props
+  const {children, schemaTypes, betaFeatures, i18nBundles, plugins, workspaceOptions, client} =
+    props
   const mockWorkspace = use(
-    getCachedMockWorkspace(client, schemaTypes, betaFeatures, i18nBundles, plugins),
+    getCachedMockWorkspace(
+      client,
+      schemaTypes,
+      betaFeatures,
+      i18nBundles,
+      plugins,
+      workspaceOptions,
+    ),
   )
 
   if (!mockWorkspace) {
@@ -132,8 +145,14 @@ const TestWrapperContents = (
         <ToastProvider>
           <LayerProvider>
             <WorkspaceProvider workspace={mockWorkspace}>
-              <ResourceCacheProvider>
-                <SourceProvider source={mockWorkspace.unstable_sources[0]}>
+              {/* The App SDK instance WorkspaceLoader mounts for the Studio's primary workspace */}
+              <ResourceProvider
+                projectId={mockWorkspace.projectId}
+                dataset={mockWorkspace.dataset}
+                requestTagPrefix="studio"
+                fallback={null}
+              >
+                <ResourceCacheProvider>
                   <AssetLimitUpsellProvider>
                     <CopyPasteProvider>
                       <ColorSchemeProvider>
@@ -160,8 +179,8 @@ const TestWrapperContents = (
                       </ColorSchemeProvider>
                     </CopyPasteProvider>
                   </AssetLimitUpsellProvider>
-                </SourceProvider>
-              </ResourceCacheProvider>
+                </ResourceCacheProvider>
+              </ResourceProvider>
             </WorkspaceProvider>
           </LayerProvider>
         </ToastProvider>

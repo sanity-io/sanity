@@ -1,5 +1,5 @@
-import {getApplicationOrigin} from '@sanity/sdk/_internal'
-import {type DashboardTopics, type ValueOf} from '@sanity/sdk/dashboard'
+import {toDashboardViews} from '@sanity/sdk/_internal'
+import {type AssetSourceView, type DashboardTopics, type ValueOf} from '@sanity/sdk/dashboard'
 
 import {getMessageBusConnection} from '../../../store/messageBus/getMessageBusConnection'
 import {type FederatedAssetSourceView} from './types'
@@ -37,90 +37,76 @@ function toManifestUrl(origin: string): string {
   return new URL(MANIFEST_FILENAME, origin.endsWith('/') ? origin : `${origin}/`).href
 }
 
-/** The subset of a deployment's interface records the mapping reads. */
-interface InterfaceRecord {
-  moduleId: string
-  name: string
-  title: string
-  type: string
-}
-
-function toViews(
-  application: {id: string; name: string; title: string},
-  origin: string | null,
-  interfaces: readonly InterfaceRecord[] | null | undefined,
-): FederatedAssetSourceView[] {
-  if (origin === null) return []
-  const views: FederatedAssetSourceView[] = []
-  for (const extension of interfaces ?? []) {
-    if (extension.type !== ASSET_SOURCE_SLOT) continue
-    const moduleId = `${application.id}/${extension.moduleId}`
-    views.push({
-      applicationId: application.id,
-      applicationName: application.name,
-      applicationTitle: application.title,
-      name: extension.name,
-      title: extension.title,
-      remote: {name: application.id, entry: toManifestUrl(origin)},
-      // Deployed interface records carry `views/<name>`; the expose path adds
-      // the component slot (`asset_source` is its only component).
-      moduleId: moduleId.endsWith(`/${ASSET_SOURCE_SLOT}`)
-        ? moduleId
-        : `${moduleId}/${ASSET_SOURCE_SLOT}`,
-    })
+function toFederatedView(view: AssetSourceView): FederatedAssetSourceView {
+  const {application, moduleId} = view
+  return {
+    applicationId: application.id,
+    applicationName: application.name,
+    applicationTitle: application.title,
+    name: view.name,
+    title: view.title,
+    interface: view,
+    remote: {name: application.id, entry: toManifestUrl(view.entry)},
+    // The SDK's `moduleId` is `<application id>/views/<name>` for deployed
+    // interface records; the expose path adds the component slot
+    // (`asset_source` is its only component).
+    moduleId: moduleId.endsWith(`/${ASSET_SOURCE_SLOT}`)
+      ? moduleId
+      : `${moduleId}/${ASSET_SOURCE_SLOT}`,
   }
-  return views
 }
 
 /**
- * Every `asset_source` view among the published applications, mapped the same
- * way `useApplications()` in `@sanity/sdk-react` derives each view's loadable
- * module ref (which needs an SDK instance context the Studio does not have).
+ * Every `asset_source` view among the published applications, shaped by the
+ * SDK's `toDashboardViews`, which `useApplications()` in `@sanity/sdk-react`
+ * also builds on but which needs an SDK instance context the Studio does not have.
+ *
+ * An application served by a local dev server shadows deployed applications
+ * and installations with the same name, so a developer running an app locally
+ * gets its local views instead of (not alongside) the deployed ones.
  */
 function findAssetSourceViews(entries: ApplicationsList): FederatedAssetSourceView[] {
-  return entries.flatMap((entry) => {
-    if ('type' in entry) {
-      // An application (`'studio' | 'coreApp'`), deployed or served locally.
-      // Deployed interface records are only loadable once the application is
-      // built with a federation manifest; local dev servers always are.
-      const loadable = 'local' in entry || entry.config?.mfManifest !== undefined
-      return toViews(
-        entry,
-        getApplicationOrigin(entry),
-        loadable ? entry.activeDeployment?.interfaces : null,
-      )
-    }
-    // A third-party installation: interfaces live on the record itself and
-    // the origin derives from the installed application.
-    const {application} = entry
-    return toViews(
-      {id: entry.id, name: application.name, title: application.title},
-      getApplicationOrigin({
-        externalUrl: null,
-        slug: application.slug,
-        isSingleton: true,
-        organizationId: application.organizationId,
-      }),
-      entry.interfaces,
-    )
+  const localNames = new Set(
+    entries.flatMap((entry) => ('type' in entry && 'local' in entry ? [entry.name] : [])),
+  )
+  return toDashboardViews(entries).flatMap((view) => {
+    if (view.surface !== ASSET_SOURCE_SLOT) return []
+    const {application} = view
+    const local = application.type !== 'installation' && application.isLocal
+    if (!local && localNames.has(application.name)) return []
+    return [toFederatedView(view)]
   })
 }
 
 /**
- * The brokered `asset_source` views currently published by the workbench, or
- * `undefined` when the Studio is not running as a federated remote inside the
- * workbench (no message bus).
- *
- * Read synchronously off the bus's state topic because `prepareConfig`
- * resolves asset sources once: on a cold start in which the workbench has not
- * yet published `applications.list`, this returns `[]` — callers must resolve
- * that to today's iframe behavior, never to a missing Media Library source.
+ * The state of the workbench's `applications.list` topic, as read by
+ * {@link discoverFederatedAssetSourceViews}:
+ * - `standalone`: no message bus, the Studio is not running inside the workbench.
+ * - `pending`: the workbench has not published the list yet (cold start).
+ * - `failed`: the workbench published an error instead of the list.
+ * - `published`: the list, mapped to its `asset_source` views.
  *
  * @internal
  */
-export function getCurrentFederatedAssetSourceViews(): FederatedAssetSourceView[] | undefined {
+export type FederatedAssetSourceDiscovery =
+  | {status: 'standalone'}
+  | {status: 'pending'}
+  | {status: 'failed'}
+  | {status: 'published'; views: FederatedAssetSourceView[]}
+
+/**
+ * Reads the brokered `asset_source` views synchronously off the bus's state
+ * topic, because `prepareConfig` resolves asset sources once. Anything but
+ * `published` must resolve to today's iframe behavior, never to a missing
+ * Media Library source.
+ *
+ * @internal
+ */
+export function discoverFederatedAssetSourceViews(): FederatedAssetSourceDiscovery {
   const connection = getMessageBusConnection()
-  if (!connection) return undefined
+  if (!connection) return {status: 'standalone'}
   const result = connection.subscribe('applications.list').getCurrent()
-  return result?.ok ? findAssetSourceViews(result.value) : []
+  if (!result) return {status: 'pending'}
+  if (!result.ok) return {status: 'failed'}
+  return {status: 'published', views: findAssetSourceViews(result.value)}
 }

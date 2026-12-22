@@ -1,6 +1,6 @@
 import {combineLatest, map, type Observable} from 'rxjs'
 
-import {type DocumentVariantType, getDocumentVariantType} from '../../util/getDocumentVariantType'
+import {type DocumentVariantType} from '../../util/getDocumentVariantType'
 import {mergeEditEvents} from './getEditEvents'
 import {
   type DocumentGroupEvent,
@@ -11,7 +11,7 @@ import {
 import {addParentToEvents, sortEvents, squashLiveEditEvents, updateVersionEvents} from './utils'
 
 interface CreateEventsObservableOptions {
-  documentId: string
+  documentVariantType$: Observable<DocumentVariantType>
   events$: Observable<EventsObservableValue>
   remoteEdits$: Observable<(UpdateLiveDocumentEvent | EditDocumentVersionEvent)[]>
   expandedEvents$: Observable<EditDocumentVersionEvent[]>
@@ -61,18 +61,24 @@ export function createEventsObservable({
   events$,
   remoteEdits$,
   expandedEvents$,
-  documentId,
+  documentVariantType$,
 }: CreateEventsObservableOptions) {
-  const documentVariantType = getDocumentVariantType(documentId)
-  return combineLatest([events$, remoteEdits$, expandedEvents$]).pipe(
-    map(([{events, nextCursor, loading, error}, remoteEdits, expandedEvents]) => ({
-      events: applyVariantTransforms(
-        mergeEditEvents(sortEvents({remoteEdits, events, expandedEvents})),
+  return combineLatest([documentVariantType$, events$, remoteEdits$, expandedEvents$]).pipe(
+    map(
+      ([
         documentVariantType,
-      ),
-      nextCursor,
-      loading,
-      error,
-    })),
+        {events, nextCursor, loading, error},
+        remoteEdits,
+        expandedEvents,
+      ]) => ({
+        events: applyVariantTransforms(
+          mergeEditEvents(sortEvents({remoteEdits, events, expandedEvents})),
+          documentVariantType,
+        ),
+        nextCursor,
+        loading,
+        error,
+      }),
+    ),
   )
 }

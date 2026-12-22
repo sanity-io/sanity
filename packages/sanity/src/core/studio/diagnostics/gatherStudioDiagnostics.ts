@@ -15,6 +15,11 @@ import {
 
 import {hasSanityPackageInImportMap} from '../../environment/importMap'
 import {type ApiNetworkDiagnostic, getApiNetworkDiagnostic} from '../../network/isUsingLegacyHttp'
+import {
+  getListenerCounts,
+  type ListenerCounts,
+  resolveUncountedFetch,
+} from '../../network/listenerCount'
 import {type SchemaDiagnostics} from './getStudioConfigurationDiagnostics'
 import {getStylesDiagnostics, type StylesDiagnostics} from './getStylesDiagnostics'
 import {
@@ -66,7 +71,7 @@ export interface RequestDiagnostic {
   timedOut: boolean
 }
 
-/** @internal */
+/** @hidden @alpha */
 export interface StudioDiagnostics {
   browser: {
     colorDepth?: number
@@ -102,6 +107,7 @@ export interface StudioDiagnostics {
       first: ListenDiagnostic
       secondWhileFirstOpen: ListenDiagnostic
     }
+    listeners?: ListenerCounts
     protocol: ApiNetworkDiagnostic
     requestHistory: RequestPerformanceSnapshot
     requests: RequestDiagnostic[]
@@ -186,12 +192,16 @@ async function runStudioDiagnostics({
 }: StudioDiagnosticsOptions): Promise<StudioDiagnostics> {
   const startedAt = new Date()
   const startedAtMeasurement = performance.now()
+  const listeners = getListenerCounts()
   const diagnosticClient = client.withConfig({maxRetries: 0, useCdn: false})
   const requestTarget = {dataset: studio.dataset, projectId: studio.projectId}
   const requestHistoryBeforeDiagnostics =
     getRequestHistory?.(requestTarget) ?? createEmptyRequestHistory(requestTarget, startedAt)
   const protocol = await firstValueFrom(getApiNetworkDiagnostic(diagnosticClient))
-  const listen = await runListenDiagnostics(diagnosticClient, requestTimeout)
+  const listen = await runListenDiagnostics(
+    diagnosticClient.withConfig({resolveFetch: resolveUncountedFetch}),
+    requestTimeout,
+  )
   const {geoIpCountry, requests} = await runRequestDiagnostics(diagnosticClient, requestTimeout)
   const clientConfig = diagnosticClient.config()
   const browser = getBrowserDiagnostics()
@@ -209,7 +219,7 @@ async function runStudioDiagnostics({
     diagnosticVersion: 1,
     durationMs: elapsedSince(startedAtMeasurement),
     generatedAt: generatedAt.toISOString(),
-    network: {geoIpCountry, listen, protocol, requestHistory, requests, shard},
+    network: {geoIpCountry, listen, listeners, protocol, requestHistory, requests, shard},
     schema,
     startedAt: startedAt.toISOString(),
     studio: {
@@ -462,6 +472,7 @@ async function requestConstantQuery(
   const {token, withCredentials} = await client.getAuth({signal})
   const headers = new Headers(config.headers)
   if (token) headers.set('Authorization', `Bearer ${token}`)
+  // oxlint-disable-next-line no-deprecated -- preserves client hostname check
   if (!config.useProjectHostname && config.projectId) {
     headers.set('X-Sanity-Project-ID', config.projectId)
   }

@@ -1,29 +1,39 @@
-import {focusFirstDescendant, Spinner} from '@sanity/ui'
-import {type FormEvent, useCallback, useEffect, useMemo, useState, type RefAttributes} from 'react'
+import {focusFirstDescendant} from '@sanity/ui'
+import {
+  type FormEvent,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type RefAttributes,
+  useEffectEvent,
+} from 'react'
 import {tap} from 'rxjs/operators'
 import {
-  createPatchChannel,
-  Delay,
   type DocumentMutationEvent,
   type DocumentRebaseEvent,
-  FormBuilder,
-  FormContainer,
   type FormDocumentValue,
-  FormRow,
-  fromMutationPatches,
-  getTargetScopeId,
   type PatchMsg,
-  PresenceOverlay,
-  useConditionalToast,
-  useDocumentPresence,
-  useDocumentStore,
   usePerspective,
-  useTranslation,
 } from 'sanity'
-import {Text, Flex, Box} from 'ui5'
-import {useEffectEvent} from 'use-effect-event'
+import {useTranslation} from 'sanity/i18n'
+import {Spinner, Text, Flex, Box} from 'ui5'
 
+import {Delay} from '../../../../../core/components/Delay'
+import {FormContainer} from '../../../../../core/form/components/layout/FormContainer'
+import {FormRow} from '../../../../../core/form/components/layout/FormRow'
+import {createPatchChannel} from '../../../../../core/form/patch/PatchChannel'
+import {FormBuilder} from '../../../../../core/form/studio/FormBuilder'
+import {fromMutationPatches} from '../../../../../core/form/utils/mutationPatch'
+import {useConditionalToast} from '../../../../../core/hooks/useConditionalToast'
+import {getTargetScopeId} from '../../../../../core/hooks/useTargetDocumentState'
+import {PresenceOverlay} from '../../../../../core/presence/overlay/PresenceOverlay'
+import {useDocumentStore} from '../../../../../core/store/datastores'
+import {useDocumentPresence} from '../../../../../core/store/presence/useDocumentPresence'
+import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../../../i18n'
+import {CREATE_VARIANT_PARAM} from '../../constants'
+import {isDocumentLoading} from '../../isDocumentLoading'
 import {useDocumentPane} from '../../useDocumentPane'
 import {useDocumentTitle} from '../../useDocumentTitle'
 import {useDocumentTitleField} from '../useDocumentTitleField'
@@ -60,12 +70,12 @@ export function FormView(props: FormViewProps & RefAttributes<HTMLFormElement>) 
     onSetCollapsedFieldSet,
     onSetActiveFieldGroup,
     openPath,
-    inspectOpen,
     compareValue,
     hasUpstreamVersion,
     focusPath,
     syncState,
     targetDocumentState,
+    revisionId,
   } = useDocumentPane()
   const {selectedPerspective} = usePerspective()
   const documentStore = useDocumentStore()
@@ -137,11 +147,18 @@ export function FormView(props: FormViewProps & RefAttributes<HTMLFormElement>) 
 
   useConditionalToast(syncToastParams)
 
+  // The pair streams the events of its draft, published and release version documents together,
+  // and their patches share paths and keys, so the form only gets the patches of the document it
+  // shows. An older revision gets none.
+  const displayedId = revisionId ? undefined : value?._id
+
   useEffect(() => {
     const sub = documentStore.pair
       .documentEvents(documentId, documentType, scopeId)
       .pipe(
         tap((event) => {
+          if (event.type !== 'mutation' && event.type !== 'rebase') return
+          if (!displayedId || event.document?._id !== displayedId) return
           if (event.type === 'mutation') {
             patchChannel.publish(prepareMutationEvent(event))
           }
@@ -156,7 +173,7 @@ export function FormView(props: FormViewProps & RefAttributes<HTMLFormElement>) 
     return () => {
       sub.unsubscribe()
     }
-  }, [documentId, documentStore, documentType, patchChannel, scopeId])
+  }, [documentId, documentStore, documentType, patchChannel, scopeId, displayedId])
 
   const hasRev = Boolean(value?._rev)
   const handleInitialValue = useEffectEvent(() => {
@@ -175,11 +192,17 @@ export function FormView(props: FormViewProps & RefAttributes<HTMLFormElement>) 
       handleInitialValue()
     }
     // React to changes in hasRev only
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- pre-existing violation, to be fixed in a follow-up
   }, [hasRev])
 
   const [formRef, setFormRef] = useState<null | HTMLFormElement>(null)
   const [hasFocusedAnyPath, setHasFocusedAnyPath] = useState(false)
+  // While the document inventory's Create variant form is open for the pane (see
+  // CREATE_VARIANT_PARAM), focus belongs to its Create button, and the form must not take it.
+  const createVariantRequested = Boolean(usePaneRouter().params?.[CREATE_VARIANT_PARAM])
+  // Once the pane opened for creating a variant, the form keeps away from focus: when the request
+  // closes (created or cancelled) focus is in the inventory, and taking it then would pull it out.
+  const [creatingVariant, setCreatingVariant] = useState(createVariantRequested)
+  if (createVariantRequested && !creatingVariant) setCreatingVariant(true)
 
   useEffect(() => {
     // Only auto-focus if no path has been focused yet.
@@ -188,7 +211,7 @@ export function FormView(props: FormViewProps & RefAttributes<HTMLFormElement>) 
     // auto-focusing the first descendant after blurring a path that was focused
     // for any reason (e.g. by this auto-focus mechanism itself, or by
     // navigating to a deep-link).
-    if (hasFocusedAnyPath || !ready || formState?.focusPath.length || !formRef) {
+    if (hasFocusedAnyPath || creatingVariant || !ready || formState?.focusPath.length || !formRef) {
       return undefined
     }
     if (focusFirstDescendant(formRef)) {
@@ -215,7 +238,7 @@ export function FormView(props: FormViewProps & RefAttributes<HTMLFormElement>) 
       observer.disconnect()
       ownerDocument.removeEventListener('focusin', handleFocusIn, true)
     }
-  }, [hasFocusedAnyPath, formRef, formState?.focusPath.length, ready])
+  }, [hasFocusedAnyPath, creatingVariant, formRef, formState?.focusPath.length, ready])
 
   useEffect(() => {
     if (focusPath.length !== 0) {
@@ -248,7 +271,7 @@ export function FormView(props: FormViewProps & RefAttributes<HTMLFormElement>) 
           data-testid="form-view"
           data-read-only={isReadOnly ? 'true' : undefined}
         >
-          {connectionState === 'connecting' && !editState?.draft && !editState?.published ? (
+          {isDocumentLoading(editState) ? (
             <Delay ms={300}>
               {/* TODO: replace with loading block */}
               <Flex
@@ -257,7 +280,11 @@ export function FormView(props: FormViewProps & RefAttributes<HTMLFormElement>) 
                 height="100%"
                 justifyContent="center"
               >
-                <Spinner muted />
+                <Spinner
+                  style={{
+                    color: 'var(--sui-foreground-low)',
+                  }}
+                />
                 <Box marginTop={3}>
                   <Text align="center" muted size={1} as="div" trim={true}>
                     {t('document-view.form-view.loading')}
@@ -283,7 +310,6 @@ export function FormView(props: FormViewProps & RefAttributes<HTMLFormElement>) 
               </FormRow>
               <FormBuilder
                 __internal_fieldActions={fieldActions}
-                __internal_inspectOpen={inspectOpen}
                 __internal_patchChannel={patchChannel}
                 changed={formState.changed}
                 collapsedFieldSets={collapsedFieldSets}

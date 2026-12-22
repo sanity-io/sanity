@@ -1,16 +1,14 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {render, screen, within} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
-import {
-  useActiveReleases,
-  useDocumentVersions,
-  usePerspective,
-  useScheduledDraftsEnabled,
-  type VersionInfoDocumentStub,
-} from 'sanity'
+import {usePerspective} from 'sanity'
 import {afterEach, beforeAll, beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../../../test/testUtils/TestProvider'
+import {useDocumentVersions} from '../../../../../../../../core/releases/hooks/useDocumentVersions'
+import {type VersionInfoDocumentStub} from '../../../../../../../../core/releases/store/types'
+import {useActiveReleases} from '../../../../../../../../core/releases/store/useActiveReleases'
+import {useScheduledDraftsEnabled} from '../../../../../../../../core/singleDocRelease/hooks/useScheduledDraftsEnabled'
 import {usePaneRouter} from '../../../../../../../components/paneRouter/usePaneRouter'
 import {usePerspectiveNavigator} from '../../../../../../../hooks/usePerspectiveNavigator'
 import {structureUsEnglishLocaleBundle} from '../../../../../../../i18n'
@@ -27,9 +25,21 @@ import {DocumentScheduledDraftsMenu} from '../DocumentScheduledDraftsMenu'
 
 vi.mock('sanity', async (importOriginal) => ({
   ...(await importOriginal()),
-  useActiveReleases: vi.fn(),
-  useDocumentVersions: vi.fn(),
   usePerspective: vi.fn(),
+}))
+
+vi.mock(
+  '../../../../../../../../core/releases/hooks/useDocumentVersions',
+  async (importOriginal) => ({
+    ...(await importOriginal()),
+    useDocumentVersions: vi.fn(),
+  }),
+)
+
+vi.mock('../../../../../../../../core/releases/store/useActiveReleases', () => ({
+  useActiveReleases: vi.fn(),
+}))
+vi.mock('../../../../../../../../core/singleDocRelease/hooks/useScheduledDraftsEnabled', () => ({
   useScheduledDraftsEnabled: vi.fn(),
 }))
 
@@ -108,7 +118,7 @@ describe('DocumentScheduledDraftsMenu', () => {
   beforeEach(() => {
     mockUseDocumentPane.mockReturnValue({documentId: GROUP_ID})
     mockUsePerspective.mockReturnValue(createPerspective())
-    mockUsePerspectiveNavigator.mockReturnValue({navigate})
+    mockUsePerspectiveNavigator.mockReturnValue({navigate, setVariant: vi.fn()})
     mockUsePaneRouter.mockReturnValue({params: {view: 'form'}, setParams})
     mockUseScheduledDraftsEnabled.mockReturnValue(true)
     const activeReleases = [release, decemberDraft, novemberDraft, variantDraft]
@@ -149,7 +159,7 @@ describe('DocumentScheduledDraftsMenu', () => {
     expect(screen.queryByTestId('document-scheduled-drafts-menu-button')).toBeNull()
   })
 
-  it('lists the scheduled drafts of the document by date, in one "Scheduled for:" section', async () => {
+  it('lists the scheduled drafts of the document by date, in one "Scheduled for" section', async () => {
     await renderMenu()
 
     expect(screen.getByTestId('document-scheduled-drafts-menu-button')).toHaveTextContent(
@@ -158,7 +168,7 @@ describe('DocumentScheduledDraftsMenu', () => {
     const menu = await openMenu()
 
     const section = within(menu).getByTestId('document-scheduled-drafts-menu-section-scheduled')
-    expect(section).toHaveTextContent('Scheduled for:')
+    expect(section).toHaveTextContent('Scheduled for')
     const november = within(section).getByTestId('document-scheduled-draft-rNovember')
     const december = within(section).getByTestId('document-scheduled-draft-rDecember')
     expect(november).toHaveTextContent('Nov 10, 2026')
@@ -232,11 +242,13 @@ describe('DocumentScheduledDraftsMenu', () => {
     const trigger = screen.getByTestId('document-scheduled-drafts-menu-button')
     expect(trigger).toHaveTextContent('Dec 15, 2026')
     expect(trigger.querySelector('[data-sanity-icon="unlock"]')).not.toBeNull()
-    expect(trigger.querySelector('[data-sanity-icon="clock"]')).toBeNull()
-    expect(trigger.closest('[data-ui="DropdownButton"]')).toHaveAttribute('data-tone', 'caution')
+    expect(trigger.querySelector('[data-sanity-icon="clock-small"]')).toBeNull()
+    // A selected pill takes its tone on the trigger itself, like a selected version chip
+    expect(trigger).toHaveAttribute('data-tone', 'caution')
+    expect(trigger).toHaveAttribute('data-selected')
   })
 
-  it('keeps the clock on the trigger for a scheduled draft that is not paused', async () => {
+  it('keeps the small clock on the trigger for a scheduled draft that is not paused', async () => {
     mockUsePerspective.mockReturnValue(
       createPerspective({
         selectedPerspective: novemberDraft,
@@ -247,16 +259,18 @@ describe('DocumentScheduledDraftsMenu', () => {
     await renderMenu()
 
     const trigger = screen.getByTestId('document-scheduled-drafts-menu-button')
-    expect(trigger.querySelector('[data-sanity-icon="clock"]')).not.toBeNull()
+    expect(trigger.querySelector('[data-sanity-icon="clock-small"]')).not.toBeNull()
     expect(trigger.querySelector('[data-sanity-icon="unlock"]')).toBeNull()
-    expect(trigger.closest('[data-ui="DropdownButton"]')).toHaveAttribute('data-tone', 'suggest')
+    // A selected pill takes its tone on the trigger itself, like a selected version chip
+    expect(trigger).toHaveAttribute('data-tone', 'suggest')
+    expect(trigger).toHaveAttribute('data-selected')
   })
 
   it('filters the scheduled drafts by date and says when nothing matches', async () => {
     await renderMenu()
 
     const menu = await openMenu()
-    const input = within(menu).getByPlaceholderText('Find')
+    const input = within(menu).getByPlaceholderText('Search scheduled drafts…')
 
     await userEvent.type(input, 'dec')
     expect(within(menu).getByTestId('document-scheduled-draft-rDecember')).toBeInTheDocument()

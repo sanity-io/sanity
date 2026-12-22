@@ -9,10 +9,10 @@
   },
   "devDependencies": {
     "@repo/tsconfig": "workspace:*",
-    "@sanity/ailf": "^7.42.2",
+    "@sanity/ailf": "^7.42.3",
     "sanity": "workspace:*"
   },
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22.21"
   }
 }

@@ -1,6 +1,6 @@
-import {type LiveEvent, type RawQueryResponse, type SanityClient} from '@sanity/client'
-import {Subject} from 'rxjs'
-import {describe, expect, it} from 'vitest'
+import {createClient, type LiveEvent, type RawQueryResponse} from '@sanity/client'
+import {concat, NEVER, of, Subject} from 'rxjs'
+import {afterEach, describe, expect, it, vi} from 'vitest'
 import {createActor, fromObservable, fromPromise, waitFor} from 'xstate'
 
 import {QUERY_URL_SIZE_LIMIT} from '../../util/queryRequestMethod'
@@ -9,9 +9,22 @@ import {
   MAX_COMPARED_RESULT_BYTES,
   MAX_HISTORY_ENTRIES,
   MAX_KEPT_RESULTS,
+  MAX_LIVE_RECONNECTS,
   queryRunnerMachine,
+  selectLiveConnected,
 } from './queryRunnerMachine'
 import {type QueryRequest} from './types'
+
+function createTestClient() {
+  return createClient({
+    projectId: 'test',
+    dataset: 'test',
+    apiVersion: '2025-02-19',
+    useCdn: false,
+  })
+}
+
+const testClient = createTestClient()
 
 interface Deferred {
   request: QueryRequest
@@ -65,10 +78,10 @@ function createHarness() {
   actor.start()
 
   const request = (overrides: Partial<QueryRequest> = {}): QueryRequest => ({
-    client: {} as SanityClient,
+    client: testClient,
     query: '*[_type == "author"]',
     params: {},
-    includeSourceMap: false,
+    resultSourceMap: undefined,
     useCdn: false,
     url: 'https://example.api.sanity.io/v2025-02-19/data/query/test?query=*',
     ...overrides,
@@ -133,6 +146,66 @@ describe('queryRunnerMachine', () => {
       status: 'ok',
       ms: 12,
       network,
+    })
+  })
+
+  describe('against a 200 response from the network', () => {
+    afterEach(() => {
+      vi.unstubAllGlobals()
+    })
+
+    function fetchThroughNetwork(response: Response) {
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async () => response),
+      )
+      const actor = createActor(queryRunnerMachine, {input: {tabId: 'tab-1'}})
+      actor.start()
+      actor.send({
+        type: 'fetch',
+        request: {
+          client: testClient,
+          query: '*[0]',
+          params: {},
+          resultSourceMap: undefined,
+          useCdn: false,
+          url: 'https://example.api.sanity.io/v2025-02-19/data/query/test?query=*[0]',
+        },
+        reason: {type: 'manual'},
+      })
+      return actor
+    }
+
+    it('fails, and records an error, when the body is not JSON', async () => {
+      const actor = fetchThroughNetwork(
+        new Response('<html><body>502 Bad Gateway</body></html>', {
+          status: 200,
+          headers: {'content-type': 'text/html'},
+        }),
+      )
+      const snapshot = await waitFor(actor, (s) => s.matches({request: 'failed'}))
+
+      expect(snapshot.context.error?.message).toContain('The response was not valid JSON')
+      expect(snapshot.context.result).toBeUndefined()
+      expect(snapshot.context.history).toHaveLength(1)
+      expect(snapshot.context.history[0]).toMatchObject({
+        status: 'error',
+        errorMessage: expect.stringContaining('The response was not valid JSON'),
+      })
+    })
+
+    it('settles a query that returned null as a success', async () => {
+      const actor = fetchThroughNetwork(
+        new Response(JSON.stringify({query: '*[0]', result: null, ms: 1}), {
+          status: 200,
+          headers: {'content-type': 'application/json'},
+        }),
+      )
+      const snapshot = await waitFor(actor, (s) => s.matches({request: 'settled'}))
+
+      expect(snapshot.context.error).toBeUndefined()
+      expect(snapshot.context.result).toBeNull()
+      expect(snapshot.context.history[0]).toMatchObject({status: 'ok'})
     })
   })
 
@@ -222,6 +295,20 @@ describe('queryRunnerMachine', () => {
     expect(harness.snapshot().context.result).toBe('kept')
   })
 
+  it('drops the response of a cancelled fetch that still arrives', async () => {
+    const harness = createHarness()
+
+    harness.actor.send({type: 'fetch', request: harness.request(), reason: {type: 'manual'}})
+    harness.actor.send({type: 'cancel'})
+    harness.fetches[0].resolve({result: 'stale'})
+    await Promise.resolve()
+
+    const {context} = harness.snapshot()
+    expect(harness.snapshot().matches({request: 'idle'})).toBe(true)
+    expect(context.result).toBeUndefined()
+    expect(context.history).toHaveLength(0)
+  })
+
   it('restores the settled request when a later fetch is cancelled', async () => {
     const harness = createHarness()
     const first = harness.request({query: '*[_type == "a"]', url: 'https://x/a'})
@@ -242,7 +329,7 @@ describe('queryRunnerMachine', () => {
     expect(context.url).toBe('https://x/a')
 
     // A live restart replays the request whose result is shown, not the cancelled one
-    harness.actor.send({type: 'live.enable', client: {} as SanityClient})
+    harness.actor.send({type: 'live.enable', client: testClient})
     harness.liveEvents.next({type: 'restart', id: 'r'})
     expect(harness.fetches[2].request).toBe(first)
   })
@@ -262,7 +349,7 @@ describe('queryRunnerMachine', () => {
     expect(context.syncTags).toBeUndefined()
     expect(context.history).toHaveLength(1)
 
-    harness.actor.send({type: 'live.enable', client: {} as SanityClient})
+    harness.actor.send({type: 'live.enable', client: testClient})
     harness.liveEvents.next({type: 'restart', id: 'r'})
     harness.liveEvents.next({type: 'message', id: '1', tags: ['s1:a']})
     expect(harness.fetches).toHaveLength(1)
@@ -279,7 +366,7 @@ describe('queryRunnerMachine', () => {
     await waitFor(harness.actor, (snapshot) => snapshot.matches({request: 'failed'}))
     expect(harness.snapshot().context.meta).toBeUndefined()
 
-    harness.actor.send({type: 'live.enable', client: {} as SanityClient})
+    harness.actor.send({type: 'live.enable', client: testClient})
     harness.liveEvents.next({type: 'message', id: '1', tags: ['s1:other']})
     expect(harness.fetches).toHaveLength(2)
     harness.liveEvents.next({type: 'message', id: '2', tags: ['s1:a']})
@@ -305,7 +392,7 @@ describe('queryRunnerMachine', () => {
     expect(harness.snapshot().context.syncTags).toBeUndefined()
 
     // A change to the first query's documents says nothing about the second query
-    harness.actor.send({type: 'live.enable', client: {} as SanityClient})
+    harness.actor.send({type: 'live.enable', client: testClient})
     harness.liveEvents.next({type: 'message', id: '1', tags: ['s1:a']})
     expect(harness.fetches).toHaveLength(2)
     // A restart still replays the failed request, as it does for any request
@@ -413,7 +500,7 @@ describe('queryRunnerMachine', () => {
     harness.fetches[0].resolve({result: 1, syncTags: ['s1:a', 's1:b']})
     await waitFor(harness.actor, (snapshot) => snapshot.matches({request: 'settled'}))
 
-    harness.actor.send({type: 'live.enable', client: {} as SanityClient})
+    harness.actor.send({type: 'live.enable', client: testClient})
     expect(harness.snapshot().matches({live: 'on'})).toBe(true)
     expect(harness.liveSubscriptionCount()).toBe(1)
 
@@ -451,7 +538,7 @@ describe('queryRunnerMachine', () => {
     harness.actor.send({type: 'fetch', request: harness.request(), reason: {type: 'manual'}})
     harness.fetches[0].resolve({result: 1, syncTags: ['s1:a']})
     await waitFor(harness.actor, (snapshot) => snapshot.matches({request: 'settled'}))
-    harness.actor.send({type: 'live.enable', client: {} as SanityClient})
+    harness.actor.send({type: 'live.enable', client: testClient})
 
     // Another query is fetched while the first response is still the one shown
     const other = harness.request({query: '*[_type == "book"]', url: 'https://other'})
@@ -480,7 +567,7 @@ describe('queryRunnerMachine', () => {
 
   it('refetches on a restart event and ignores events without a prior fetch', () => {
     const harness = createHarness()
-    harness.actor.send({type: 'live.enable', client: {} as SanityClient})
+    harness.actor.send({type: 'live.enable', client: testClient})
     harness.liveEvents.next({type: 'restart', id: 'r'})
     expect(harness.fetches).toHaveLength(0)
 
@@ -505,7 +592,7 @@ describe('queryRunnerMachine', () => {
     harness.fetches[0].resolve({result: 1, syncTags: ['s1:a']})
     await waitFor(harness.actor, (snapshot) => snapshot.matches({request: 'settled'}))
 
-    harness.actor.send({type: 'live.enable', client: {} as SanityClient})
+    harness.actor.send({type: 'live.enable', client: testClient})
     harness.liveEvents.next({type: 'message', id: 'event-7', tags: ['s1:a']})
     expect(harness.fetches).toHaveLength(2)
     expect(harness.fetches[1].request).toBe(request)
@@ -515,7 +602,7 @@ describe('queryRunnerMachine', () => {
   it('refetches after the live connection reconnects, since changes in between sent nothing', () => {
     const harness = createHarness()
     harness.actor.send({type: 'fetch', request: harness.request(), reason: {type: 'manual'}})
-    harness.actor.send({type: 'live.enable', client: {} as SanityClient})
+    harness.actor.send({type: 'live.enable', client: testClient})
     harness.liveEvents.next({type: 'welcome'})
     expect(harness.fetches).toHaveLength(1)
     harness.liveEvents.next({type: 'reconnect'})
@@ -523,10 +610,63 @@ describe('queryRunnerMachine', () => {
     expect(harness.snapshot().context.reason).toEqual({type: 'live', matchedTags: []})
   })
 
+  it('is connected from the welcome of its subscription until a reconnect, go-away or stop', () => {
+    const harness = createHarness()
+    const connected = () => selectLiveConnected(harness.snapshot())
+    harness.actor.send({type: 'live.enable', client: createTestClient()})
+    expect(harness.snapshot().matches({live: 'on'})).toBe(true)
+    expect(connected()).toBe(false)
+
+    harness.liveEvents.next({type: 'welcome'})
+    expect(connected()).toBe(true)
+    harness.liveEvents.next({type: 'message', id: '1', tags: ['s1:a']})
+    expect(connected()).toBe(true)
+
+    harness.liveEvents.next({type: 'reconnect'})
+    expect(connected()).toBe(false)
+    harness.liveEvents.next({type: 'welcome'})
+    expect(connected()).toBe(true)
+    harness.liveEvents.next({type: 'goaway', id: '2', reason: 'connection limit reached'})
+    expect(connected()).toBe(false)
+    harness.liveEvents.next({type: 'welcome'})
+
+    // A paused subscription stays up, and a welcome while paused is a reconnect that connects it
+    harness.actor.send({type: 'live.pause'})
+    expect(connected()).toBe(true)
+    harness.liveEvents.next({type: 'reconnect'})
+    expect(connected()).toBe(false)
+    harness.liveEvents.next({type: 'welcome'})
+    expect(connected()).toBe(true)
+
+    // Another client means another subscription, which has to connect first
+    harness.actor.send({type: 'live.enable', client: createTestClient()})
+    expect(connected()).toBe(false)
+    harness.liveEvents.next({type: 'welcome'})
+    expect(connected()).toBe(true)
+
+    harness.actor.send({type: 'live.disable'})
+    expect(connected()).toBe(false)
+    expect(harness.snapshot().context.liveConnected).toBe(false)
+  })
+
+  it('is connected when its subscription replays the welcome as it subscribes', () => {
+    // The client shares a connection between subscribers, and replays its welcome to later ones
+    const machine = queryRunnerMachine.provide({
+      actors: {
+        liveEvents: fromObservable(() => concat(of<LiveEvent>({type: 'welcome'}), NEVER)),
+      },
+    })
+    const actor = createActor(machine, {input: {tabId: 'tab-1'}})
+    actor.start()
+    actor.send({type: 'live.enable', client: testClient})
+    expect(selectLiveConnected(actor.getSnapshot())).toBe(true)
+    actor.stop()
+  })
+
   it('resubscribes when live is re-enabled with a new client and stops when disabled', () => {
     const harness = createHarness()
-    harness.actor.send({type: 'live.enable', client: {} as SanityClient})
-    harness.actor.send({type: 'live.enable', client: {} as SanityClient})
+    harness.actor.send({type: 'live.enable', client: createTestClient()})
+    harness.actor.send({type: 'live.enable', client: createTestClient()})
     expect(harness.liveSubscriptionCount()).toBe(2)
 
     harness.actor.send({type: 'live.disable'})
@@ -534,16 +674,165 @@ describe('queryRunnerMachine', () => {
     expect(harness.liveEvents.observed).toBe(false)
   })
 
+  describe('while paused', () => {
+    async function liveHarness() {
+      const harness = createHarness()
+      const client = createTestClient()
+      harness.actor.send({type: 'fetch', request: harness.request(), reason: {type: 'manual'}})
+      harness.fetches[0].resolve({result: 1, syncTags: ['s1:a', 's1:b']})
+      await waitFor(harness.actor, (snapshot) => snapshot.matches({request: 'settled'}))
+      harness.actor.send({type: 'live.enable', client})
+      harness.liveEvents.next({type: 'welcome'})
+      return {harness, client}
+    }
+
+    it('keeps the subscription but buffers relevant events instead of refetching', async () => {
+      const {harness} = await liveHarness()
+      harness.actor.send({type: 'live.pause'})
+      expect(harness.snapshot().matches({live: {on: 'paused'}})).toBe(true)
+
+      harness.liveEvents.next({type: 'message', id: '1', tags: ['s1:other']})
+      expect(harness.snapshot().context.liveMissed).toBeUndefined()
+      harness.liveEvents.next({type: 'message', id: '2', tags: ['s1:a']})
+      harness.liveEvents.next({type: 'message', id: '3', tags: ['s1:b', 's1:a']})
+      expect(harness.fetches).toHaveLength(1)
+      expect(harness.liveEvents.observed).toBe(true)
+      expect(harness.liveSubscriptionCount()).toBe(1)
+      expect(harness.snapshot().context.liveMissed).toEqual({
+        matchedTags: ['s1:a', 's1:b'],
+        eventId: '3',
+      })
+    })
+
+    it('buffers restart and welcome events, which mean changes may have been missed', async () => {
+      const {harness} = await liveHarness()
+      harness.actor.send({type: 'live.pause'})
+      harness.liveEvents.next({type: 'welcome'})
+      expect(harness.snapshot().context.liveMissed).toEqual({matchedTags: [], eventId: undefined})
+
+      harness.liveEvents.next({type: 'restart', id: 'r'})
+      expect(harness.fetches).toHaveLength(1)
+      expect(harness.snapshot().context.liveMissed).toEqual({matchedTags: [], eventId: 'r'})
+    })
+
+    it('refetches once on resume when relevant events arrived', async () => {
+      const {harness, client} = await liveHarness()
+      harness.actor.send({type: 'live.pause'})
+      harness.liveEvents.next({type: 'message', id: '1', tags: ['s1:a']})
+      harness.liveEvents.next({type: 'message', id: '2', tags: ['s1:b']})
+
+      harness.actor.send({type: 'live.enable', client})
+      expect(harness.snapshot().matches({live: {on: 'active'}})).toBe(true)
+      expect(harness.fetches).toHaveLength(2)
+      expect(harness.snapshot().context.reason).toEqual({
+        type: 'live',
+        matchedTags: ['s1:a', 's1:b'],
+        eventId: '2',
+      })
+      expect(harness.snapshot().context.liveMissed).toBeUndefined()
+      expect(harness.liveSubscriptionCount()).toBe(1)
+
+      // Live again: the next relevant event refetches straight away
+      harness.liveEvents.next({type: 'message', id: '3', tags: ['s1:a']})
+      expect(harness.fetches).toHaveLength(3)
+    })
+
+    it('stays live without refetching on resume when nothing relevant arrived', async () => {
+      const {harness, client} = await liveHarness()
+      harness.actor.send({type: 'live.pause'})
+      harness.liveEvents.next({type: 'message', id: '1', tags: ['s1:other']})
+
+      harness.actor.send({type: 'live.enable', client})
+      expect(harness.snapshot().matches({live: {on: 'active'}})).toBe(true)
+      expect(harness.fetches).toHaveLength(1)
+      // The reconnect a paused subscription buffers is a plain no-op while active
+      harness.liveEvents.next({type: 'welcome'})
+      expect(harness.fetches).toHaveLength(1)
+    })
+
+    it('drops the buffer when another fetch runs first', async () => {
+      const {harness, client} = await liveHarness()
+      harness.actor.send({type: 'live.pause'})
+      harness.liveEvents.next({type: 'message', id: '1', tags: ['s1:a']})
+      harness.actor.send({type: 'fetch', request: harness.request(), reason: {type: 'resume'}})
+      expect(harness.snapshot().context.liveMissed).toBeUndefined()
+
+      harness.actor.send({type: 'live.enable', client})
+      expect(harness.fetches).toHaveLength(2)
+    })
+
+    it('clears the buffer when live is stopped', async () => {
+      const {harness, client} = await liveHarness()
+      harness.actor.send({type: 'live.pause'})
+      harness.liveEvents.next({type: 'message', id: '1', tags: ['s1:a']})
+      harness.actor.send({type: 'live.disable'})
+      expect(harness.snapshot().matches({live: 'off'})).toBe(true)
+      expect(harness.snapshot().context.liveMissed).toBeUndefined()
+      expect(harness.liveEvents.observed).toBe(false)
+
+      harness.actor.send({type: 'live.enable', client})
+      expect(harness.fetches).toHaveLength(1)
+    })
+
+    it('starts over with a new subscription and no buffer for a new client', async () => {
+      const {harness} = await liveHarness()
+      harness.actor.send({type: 'live.pause'})
+      harness.liveEvents.next({type: 'message', id: '1', tags: ['s1:a']})
+
+      harness.actor.send({type: 'live.enable', client: createTestClient()})
+      expect(harness.liveSubscriptionCount()).toBe(2)
+      expect(harness.snapshot().context.liveMissed).toBeUndefined()
+      expect(harness.fetches).toHaveLength(1)
+    })
+  })
+
   it('reports live subscription errors and recovers when re-enabled', () => {
     const harness = createHarness()
-    harness.actor.send({type: 'live.enable', client: {} as SanityClient})
+    harness.actor.send({type: 'live.enable', client: testClient})
+    harness.liveEvents.next({type: 'welcome'})
     harness.liveEvents.error(new Error('offline'))
 
     expect(harness.snapshot().matches({live: 'failed'})).toBe(true)
     expect(harness.snapshot().context.liveError?.message).toBe('offline')
+    expect(harness.snapshot().context.liveConnected).toBe(false)
 
     harness.actor.send({type: 'live.disable'})
     expect(harness.snapshot().matches({live: 'off'})).toBe(true)
     expect(harness.snapshot().context.liveError).toBeUndefined()
+  })
+
+  it('gives up after repeated failed connection attempts and retries when re-enabled', () => {
+    const harness = createHarness()
+    harness.actor.send({type: 'live.enable', client: testClient})
+
+    for (let attempt = 1; attempt < MAX_LIVE_RECONNECTS; attempt++) {
+      harness.liveEvents.next({type: 'reconnect'})
+      expect(harness.snapshot().matches({live: 'on'})).toBe(true)
+    }
+    harness.liveEvents.next({type: 'reconnect'})
+
+    expect(harness.snapshot().matches({live: 'failed'})).toBe(true)
+    expect(harness.snapshot().context.liveError?.message).toContain('live events endpoint')
+    expect(harness.liveEvents.observed).toBe(false)
+
+    harness.actor.send({type: 'live.enable', client: testClient})
+    expect(harness.snapshot().matches({live: 'on'})).toBe(true)
+    expect(harness.snapshot().context.liveError).toBeUndefined()
+    expect(harness.liveSubscriptionCount()).toBe(2)
+  })
+
+  it('counts only the failed connection attempts since the last welcome', () => {
+    const harness = createHarness()
+    harness.actor.send({type: 'live.enable', client: testClient})
+
+    for (let round = 0; round < MAX_LIVE_RECONNECTS; round++) {
+      for (let attempt = 1; attempt < MAX_LIVE_RECONNECTS; attempt++) {
+        harness.liveEvents.next({type: 'reconnect'})
+      }
+      harness.liveEvents.next({type: 'welcome'})
+    }
+
+    expect(harness.snapshot().matches({live: 'on'})).toBe(true)
+    expect(harness.snapshot().context.liveConnected).toBe(true)
   })
 })

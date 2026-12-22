@@ -1,7 +1,8 @@
 import {ReadOnlyIcon} from '@sanity/icons/ReadOnly'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {useMemo, useState} from 'react'
-import {Translate, useCurrentUser, useListFormat, useTranslation, useWorkspace} from 'sanity'
+import {useCurrentUser, useListFormat, useWorkspace} from 'sanity'
+import {Translate, useTranslation} from 'sanity/i18n'
 import {Text} from 'ui5'
 
 import {AskToEditDialogOpened} from '../../../../components/requestPermissionDialog/__telemetry__/RequestPermissionDialog.telemetry'
@@ -9,22 +10,65 @@ import {RequestPermissionDialog} from '../../../../components/requestPermissionD
 import {useRoleRequestsStatus} from '../../../../components/requestPermissionDialog/useRoleRequestsStatus'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {useDocumentPane} from '../../useDocumentPane'
-import {Banner} from './Banner'
+import {BannerAction} from './Banner'
+import {useFormBannersAllowed} from './bannerConditions'
+import {type DocumentBannerDescription} from './types'
 
-interface InsufficientPermissionBannerProps {
-  requiredPermission: 'update' | 'create'
-}
+type RequiredPermission = 'update' | 'create'
 
 function Roles({roleList}: {children?: React.ReactNode; roleList?: React.ReactNode}) {
   return roleList
 }
 
-export function InsufficientPermissionBanner({
-  requiredPermission,
-}: InsufficientPermissionBannerProps) {
+/** The current user may not edit the document (or create it, when it does not exist yet). */
+export function useInsufficientPermissionBanner(): DocumentBannerDescription | null {
+  const {permissions, value} = useDocumentPane()
+  const allowed = useFormBannersAllowed()
+
+  if (!allowed || permissions?.granted) return null
+
+  return {
+    icon: ReadOnlyIcon,
+    testId: 'permission-check-banner',
+    content: <MissingPermissionText requiredPermission={value._createdAt ? 'update' : 'create'} />,
+    action: <AskToEditAction />,
+  }
+}
+
+function MissingPermissionText({requiredPermission}: {requiredPermission: RequiredPermission}) {
+  const currentUser = useCurrentUser()
+  const listFormat = useListFormat({style: 'short'})
+  const {t} = useTranslation(structureLocaleNamespace)
+
+  const currentUserRoles = currentUser?.roles || []
+  const roleTitles = currentUserRoles.map((role) => role.title)
+  const roles = listFormat
+    .formatToParts(roleTitles)
+    .map((part) =>
+      part.type === 'element' ? <code key={part.value}>{part.value}</code> : part.value,
+    )
+
+  return (
+    <Text size={1} weight="medium" as="div" trim={true}>
+      <Translate
+        t={t}
+        i18nKey="banners.permission-check-banner.missing-permission"
+        components={{Roles}}
+        componentProps={{roleList: roles}}
+        values={{count: roles.length, roles: roleTitles}}
+        context={requiredPermission}
+      />
+    </Text>
+  )
+}
+
+/** Lets a viewer ask for a role that can edit, when the workspace has Ask to edit on. */
+function AskToEditAction() {
   const currentUser = useCurrentUser()
   const workspace = useWorkspace()
   const {documentId, schemaType} = useDocumentPane()
+  const {t} = useTranslation(structureLocaleNamespace)
+  const telemetry = useTelemetry()
 
   const askToEditEnabled = workspace.document.askToEdit.enabled({
     documentId,
@@ -45,60 +89,36 @@ export function InsufficientPermissionBanner({
   const isOnlyViewer = currentUserRoles.length === 1 && currentUserRoles[0].name === 'viewer'
   const [showRequestPermissionDialog, setShowRequestPermissionDialog] = useState(false)
 
-  const listFormat = useListFormat({style: 'short'})
-  const {t} = useTranslation(structureLocaleNamespace)
-  const telemetry = useTelemetry()
-
-  const roleTitles = currentUserRoles.map((role) => role.title)
-  const roles = listFormat
-    .formatToParts(roleTitles)
-    .map((part) =>
-      part.type === 'element' ? <code key={part.value}>{part.value}</code> : part.value,
-    )
-
-  const showAskToEditAction =
+  const showAskToEditAction = Boolean(
     askToEditEnabled &&
     isOnlyViewer &&
     roleRequestStatus &&
     !requestStatusError &&
-    !requestStatusLoading
+    !requestStatusLoading,
+  )
 
   return (
     <>
-      <Banner
-        content={
-          <Text size={1} weight="medium" as="div" trim={true}>
-            <Translate
-              t={t}
-              i18nKey="banners.permission-check-banner.missing-permission"
-              components={{Roles}}
-              componentProps={{roleList: roles}}
-              values={{count: roles.length, roles: roleTitles}}
-              context={requiredPermission}
-            />
-          </Text>
-        }
-        action={
-          showAskToEditAction
-            ? {
-                onClick: requestPending
-                  ? undefined
-                  : () => {
-                      setShowRequestPermissionDialog(true)
-                      telemetry.log(AskToEditDialogOpened)
-                    },
-                text: requestPending
-                  ? t('banners.permission-check-banner.request-permission-button.sent')
-                  : t('banners.permission-check-banner.request-permission-button.text'),
-                tone: requestPending ? 'default' : 'primary',
-                disabled: requestPending,
-                mode: requestPending ? 'bleed' : undefined,
-              }
-            : undefined
-        }
-        data-testid="permission-check-banner"
-        icon={ReadOnlyIcon}
-      />
+      {showAskToEditAction && (
+        <BannerAction
+          onClick={
+            requestPending
+              ? undefined
+              : () => {
+                  setShowRequestPermissionDialog(true)
+                  telemetry.log(AskToEditDialogOpened)
+                }
+          }
+          text={
+            requestPending
+              ? t('banners.permission-check-banner.request-permission-button.sent')
+              : t('banners.permission-check-banner.request-permission-button.text')
+          }
+          tone={requestPending ? 'default' : 'primary'}
+          disabled={requestPending}
+          mode={requestPending ? 'bleed' : undefined}
+        />
+      )}
       {showRequestPermissionDialog && (
         <RequestPermissionDialog
           onClose={() => setShowRequestPermissionDialog(false)}

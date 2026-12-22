@@ -2,7 +2,7 @@ import {type SanityClient} from '@sanity/client'
 import {type SanityDocument} from '@sanity/types'
 import {
   concat,
-  type ConnectableObservable,
+  connectable,
   defer,
   EMPTY,
   firstValueFrom,
@@ -13,7 +13,7 @@ import {
   throwError,
   timer,
 } from 'rxjs'
-import {buffer, filter, map, publish, takeWhile} from 'rxjs/operators'
+import {buffer, filter, map, takeWhile} from 'rxjs/operators'
 import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
 import {createMockSanityClient} from '../../../../../test/mocks/mockSanityClient'
@@ -90,11 +90,12 @@ function createSubscription(
     typeName = 'movie',
     currentUser,
     documentId = 'example-id',
-    listener,
+    // most cases drive the document through the mocked `editState` of the document pair
+    listener = 'document',
     observeDocument = () => EMPTY,
   } = options
 
-  const stream = validation(
+  const source$ = validation(
     {
       client,
       getClient,
@@ -111,12 +112,11 @@ function createSubscription(
     undefined,
     undefined,
     listener,
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  ).pipe(publish())
+  )
 
   // Publish and connect this for the tests
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  ;(stream as ConnectableObservable<unknown>).connect()
+  const stream = connectable(source$, {connector: () => new Subject(), resetOnDisconnect: false})
+  stream.connect()
 
   // Create a subject we can use to notify via `done.next()`
   const done = new Subject<void>()
@@ -160,7 +160,7 @@ function createVersionSubscription(
 ) {
   const getClient = () => client
 
-  const stream = validation(
+  const source$ = validation(
     {
       client,
       getClient,
@@ -172,12 +172,14 @@ function createVersionSubscription(
     {publishedId: 'example-id', draftId: 'drafts.example-id', versionId},
     'movie',
     'version',
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  ).pipe(publish())
+    undefined,
+    undefined,
+    'document',
+  )
 
   // Publish and connect this for the tests
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  ;(stream as ConnectableObservable<unknown>).connect()
+  const stream = connectable(source$, {connector: () => new Subject(), resetOnDisconnect: false})
+  stream.connect()
 
   // Create a subject we can use to notify via `done.next()`
   const done = new Subject<void>()
@@ -965,7 +967,7 @@ describe('validation', () => {
       },
     )
 
-    it('keeps the document pair and the global listener in separate cache entries', () => {
+    it('keeps the document pair and the global listener in separate cache entries, the global one by default', () => {
       const client = getMockClient()
       mockEditState.mockImplementation(() => EMPTY)
       const publishedId = `movie-${Math.random().toString(36).slice(2)}`
@@ -980,23 +982,23 @@ describe('validation', () => {
         currentUser: null,
       }
 
-      const pairValidation = validation(ctx, idPair, 'movie', 'draft')
-      const globalValidation = validation(
+      const globalValidation = validation(ctx, idPair, 'movie', 'draft')
+      const pairValidation = validation(
         ctx,
         idPair,
         'movie',
         'draft',
         undefined,
         undefined,
-        'global',
+        'document',
       )
 
-      expect(globalValidation).not.toBe(pairValidation)
-      expect(validation(ctx, idPair, 'movie', 'draft', undefined, undefined, 'document')).toBe(
-        pairValidation,
-      )
+      expect(pairValidation).not.toBe(globalValidation)
       expect(validation(ctx, idPair, 'movie', 'draft', undefined, undefined, 'global')).toBe(
         globalValidation,
+      )
+      expect(validation(ctx, idPair, 'movie', 'draft', undefined, undefined, 'document')).toBe(
+        pairValidation,
       )
     })
   })

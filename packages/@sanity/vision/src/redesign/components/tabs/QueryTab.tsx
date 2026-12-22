@@ -2,57 +2,93 @@ import {Tab, TabList} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import {useSelector} from '@xstate/react'
 import debounce from 'lodash-es/debounce.js'
-import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
-import {useTranslation} from 'sanity'
+import {useCallback, useEffect, useMemo, useRef, useState, useEffectEvent} from 'react'
+import {useTranslation} from 'sanity/i18n'
 import {Box, Flex} from 'ui5'
-import {useEffectEvent} from 'use-effect-event'
 
+import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
+import {type VisionQueryRunData} from '../../../__telemetry__/vision.telemetry'
 import {type VisionCodeMirrorHandle} from '../../../codemirror/VisionCodeMirror'
 import {useVariantsEnabled} from '../../../hooks/useVariantsEnabled'
 import {visionLocaleNamespace} from '../../../i18n'
+import {useAutoFormatOnResize} from '../../hooks/useAutoFormatOnResize'
 import {useContentSize} from '../../hooks/useContentSize'
+import {useCopiedFeedback} from '../../hooks/useCopiedFeedback'
 import {useCopyToClipboard} from '../../hooks/useCopyToClipboard'
 import {useFollowNavbarPerspective} from '../../hooks/useFollowNavbarPerspective'
 import {useLiveSubscription} from '../../hooks/useLiveSubscription'
 import {useOnValueChange} from '../../hooks/useOnValueChange'
 import {useQueryRequestBuilder} from '../../hooks/useQueryRequestBuilder'
+import {useSharedTabSync} from '../../hooks/useSharedTabSync'
 import {useVisionDocumentEvents} from '../../hooks/useVisionDocumentEvents'
-import {selectIsFetching} from '../../store/queryRunnerMachine'
-import {type FetchReason, type VisionTab, type VisionTabOptions} from '../../store/types'
+import {selectIsFetching, selectLiveConnected} from '../../store/queryRunnerMachine'
+import {
+  type FetchReason,
+  type QueryRequest,
+  type VisionTab,
+  type VisionTabOptions,
+} from '../../store/types'
 import {
   usePendingEdits,
+  useSavedQueriesApi,
   useVisionActor,
   useVisionExperience,
   useVisionSelector,
-  type VisionLayout,
 } from '../../store/VisionActorContext'
 import {
-  isPanelExpanded,
   selectDatasets,
   selectOpenDrawer,
   selectParamsView,
+  selectSourceMapRequest,
+  selectWorkspaceDataset,
 } from '../../store/visionMachine'
+import {fetchOnOpenReason} from '../../util/aiQueryChange'
 import {cx} from '../../util/cx'
+import {formatParams} from '../../util/formatParams'
 import {type TextRange} from '../../util/groqFunctions'
 import {type QueryLintFinding} from '../../util/groqLint'
-import {
-  extractQueryParams,
-  formatGroq,
-  type GroqQueryParam,
-  GroqSyntaxError,
-} from '../../util/groqWasm'
-import {addMissingParams, missingParamNames} from '../../util/paramsPrefill'
+import {formatGroq, GroqSyntaxError} from '../../util/groqWasm'
 import {parseQueryPaste} from '../../util/parseQueryPaste'
-import {parsedQueryToTabInit} from '../../util/savedQueryTab'
+import {findLinkedSharedQuery, parsedQueryToTabInit} from '../../util/savedQueryTab'
 import {type VisionShortcutId} from '../../util/shortcuts'
+import {useQueryTabSplitSizes} from '../queryTabLayout'
 import * as styles from '../redesign.module.css'
+import {isParamsContentTarget} from '../request/paramsContent'
 import {RequestPanel} from '../request/RequestPanel'
 import {ResizableSplit} from '../ResizableSplit'
 import {type QueryEdit} from '../response/FunctionsTab'
 import {ResponsePanel} from '../response/ResponsePanel'
 import {getQueryTabId, QUERY_TAB_PANEL_ID} from './QueryTabBar'
+import {useQueryTabShown, useTabElementId} from './queryTabShown'
 
 const MIN_PANE_SIZE = {columns: 280, stacked: 160}
+
+/** Fetch and the fetch shortcut. Reloads and setting changes are not query runs. */
+function recordedQueryRun(reason: FetchReason, hasParams: boolean): VisionQueryRunData | null {
+  switch (reason.type) {
+    case 'manual':
+      return {mode: 'fetch', trigger: 'button', hasParams}
+    case 'shortcut':
+      return {mode: 'fetch', trigger: 'shortcut', hasParams}
+    case 'options':
+    case 'load':
+    case 'resume':
+    case 'generated':
+    case 'paste':
+    case 'link':
+    case 'live':
+      return null
+    default: {
+      const unhandled: never = reason
+      return unhandled
+    }
+  }
+}
+
+/** Whether `request`, built under the current options, differs from `sent` in what the options set */
+function hasOtherOptions(request: QueryRequest, sent: QueryRequest): boolean {
+  return request.url !== sent.url || request.resultSourceMap !== sent.resultSourceMap
+}
 
 function countLines(text: string): number {
   let lines = 1
@@ -68,8 +104,6 @@ function countLines(text: string): number {
 const DEFAULT_REQUEST_SHARE = {columns: 0.5, stacked: 0.6}
 /** Params are parsed on every change, so typing is debounced like in the classic tool */
 const PARAMS_DEBOUNCE_MS = 333
-/** How long a query goes unedited before its referenced params are prefilled into the JSON editor */
-const PARAMS_PREFILL_DEBOUNCE_MS = 333
 /**
  * A tab opened for a generated query lays out over its first frames (the split measures its
  * container), so the editor's width counts once it has stayed the same this many frames
@@ -79,41 +113,74 @@ const MAX_LAYOUT_FRAMES = 30
 
 type MobilePane = 'request' | 'response'
 
-interface QueryTabProps {
+export interface QueryTabProps {
+  /**
+   * Whether the tab's panels play their entry transitions the first time it is shown. Only the
+   * tab shown when the tool opens does: a tab opened or switched to afterwards appears at once
+   */
+  animateFirstShow: boolean
   tab: VisionTab
   /** The tool's root element; keyboard shortcuts and pastes outside it are ignored */
   rootElement: HTMLDivElement | null
 }
 
 /**
- * One open tab: the request and response columns, wired to the tab's query runner actor. Only
- * the active tab is mounted, so this component also owns the keyboard shortcuts and the
- * paste-a-query-URL handler.
+ * One open tab: the request and response columns, wired to the tab's query runner actor. Every
+ * open tab stays mounted, the others hidden in an `<Activity>` boundary whose effects are torn
+ * down, so the shown tab alone handles the keyboard shortcuts and the paste-a-query-URL handler
+ * (both registered in effects), and its live subscription and fetches pause while it is hidden.
  */
-export function QueryTab({tab, rootElement}: QueryTabProps) {
+export function QueryTab({animateFirstShow, tab, rootElement}: QueryTabProps) {
   const {t} = useTranslation(visionLocaleNamespace)
   const toast = useToast()
   const copyToClipboard = useCopyToClipboard()
   const actorRef = useVisionActor()
   const {layout} = useVisionExperience()
   const datasets = useVisionSelector(selectDatasets)
+  const workspaceDataset = useVisionSelector(selectWorkspaceDataset)
+  const telemetry = useVisionTelemetry()
   const runnerRef = useVisionSelector((snapshot) => snapshot.context.runners[tab.id])
   const loadRevision = useVisionSelector((snapshot) => snapshot.context.loadRevisions[tab.id] || 0)
+  const syncRevision = useVisionSelector((snapshot) => snapshot.context.syncRevisions[tab.id] || 0)
 
+  const tabElementId = useTabElementId()
   const [splitContainer, setSplitContainer] = useState<HTMLDivElement | null>(null)
+  // A hidden tab is shown again with `display: none` lifted, which starts every
+  // `@starting-style` transition inside it over. They are switched off for the frames around a
+  // reveal (and a first show, unless the tab animates it), as the tab was already on screen
+  const shown = useQueryTabShown()
+  const [wasShown, setWasShown] = useState(shown)
+  const [revealing, setRevealing] = useState(!animateFirstShow)
+  if (shown !== wasShown) {
+    setWasShown(shown)
+    if (shown) setRevealing(true)
+  }
+  useEffect(() => {
+    if (!shown || !revealing) return undefined
+    let next = 0
+    const first = requestAnimationFrame(() => {
+      next = requestAnimationFrame(() => setRevealing(false))
+    })
+    return () => {
+      cancelAnimationFrame(first)
+      cancelAnimationFrame(next)
+    }
+  }, [revealing, shown])
   const splitContainerSize = useContentSize(splitContainer)
   // Dragged sizes are remembered per layout: a column width makes no sense as a stacked height
-  const [splitSizes, setSplitSizes] = useState<Partial<Record<VisionLayout, number>>>({})
+  const {splitSizes, setSplitSizes, splitSnapped, setSplitSnapped} = useQueryTabSplitSizes()
   const [mobilePane, setMobilePane] = useState<MobilePane>('request')
 
   const queryEditorRef = useRef<VisionCodeMirrorHandle>(null)
   const paramsEditorRef = useRef<VisionCodeMirrorHandle>(null)
-  // The query editor's diagnostics, listed in the response column's Lint panel
+  // The query editor's diagnostics, listed in the request column's Lint tab
   const [lintFindings, setLintFindings] = useState<QueryLintFinding[]>([])
 
-  const {resolved, params, request, buildRequest} = useQueryRequestBuilder(tab)
+  const {resolved, params, request, blocker, buildRequest} = useQueryRequestBuilder(tab)
+  const sourceMapPreference = useVisionSelector(selectSourceMapRequest)
   const isVariantsEnabled = useVariantsEnabled()
   const isFetching = useSelector(runnerRef, selectIsFetching)
+  const liveConnected = useSelector(runnerRef, selectLiveConnected)
 
   const setQuery = useCallback(
     (query: string) => actorRef.send({type: 'tab.setQuery', id: tab.id, query}),
@@ -125,16 +192,11 @@ export function QueryTab({tab, rootElement}: QueryTabProps) {
   )
   const setParams = useMemo(() => debounce(setParamsNow, PARAMS_DEBOUNCE_MS), [setParamsNow])
   useEffect(() => () => setParams.flush(), [setParams])
-  // Save and Export (in the menu and in the sidebar) commit a params edit still waiting in the
-  // debounce before they read the tab, as Run does
+  // Export, Share and closing the tab commit a params edit still waiting in the debounce before
+  // they read the tab, as Run does
   const pendingEdits = usePendingEdits()
   useEffect(() => pendingEdits.register(() => setParams.flush()), [pendingEdits, setParams])
-  // Collapsing the Params panel unmounts its editor, and expanding it seeds a new one from the
-  // tab; an edit still waiting in the debounce is committed first so the new editor shows it
-  const paramsExpanded = useVisionSelector((snapshot) => isPanelExpanded(snapshot, 'params'))
-  useOnValueChange(paramsExpanded, (expanded) => {
-    if (!expanded) setParams.flush()
-  })
+  const flushParams = useCallback(() => setParams.flush(), [setParams])
   // Switching between the editor and the form unmounts one and mounts the other from the tab
   const paramsView = useVisionSelector(selectParamsView)
   useOnValueChange(paramsView, () => setParams.flush())
@@ -147,44 +209,6 @@ export function QueryTab({tab, rootElement}: QueryTabProps) {
     },
     [setParams, setParamsNow],
   )
-
-  // A query that stops changing for a moment has the params it references ($foo, $bar)
-  // prefilled into the JSON params editor, as empty placeholders, without touching any key
-  // already there. The form view has its own, richer inference (groq-js based, with types) and
-  // is unaffected: paramsEditorRef is only set while the JSON view is mounted
-  const prefillParams = useEffectEvent(async (query: string) => {
-    if (!paramsEditorRef.current) return
-    let referenced: GroqQueryParam[]
-    try {
-      referenced = await extractQueryParams(query)
-    } catch {
-      return // the query does not parse yet; nothing reliable to prefill from
-    }
-    if (referenced.length === 0) return
-    // The wasm module loads lazily; re-check everything that could have changed meanwhile: the
-    // query may have moved on, or the params panel may have collapsed or switched to the form.
-    // An edit still waiting in the params debounce is committed first, so a key just typed in
-    // is read rather than clobbered by a snapshot taken before it
-    if (!paramsEditorRef.current) return
-    setParams.flush()
-    const latest = actorRef.getSnapshot().context.tabs.find((it) => it.id === tab.id)
-    if (!latest || latest.query !== query) return
-    const missing = missingParamNames(
-      referenced.map((param) => param.name),
-      latest.rawParams,
-      t,
-    )
-    if (!missing || missing.length === 0) return
-    const nextRawParams = addMissingParams(latest.rawParams, missing)
-    if (nextRawParams === latest.rawParams) return
-    paramsEditorRef.current.resetEditorContent(nextRawParams)
-    setParamsNow(nextRawParams)
-  })
-  useEffect(() => {
-    const timeoutId = setTimeout(() => void prefillParams(tab.query), PARAMS_PREFILL_DEBOUNCE_MS)
-    return () => clearTimeout(timeoutId)
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- useEffectEvent callbacks must not be listed
-  }, [tab.query])
 
   // The request a fetch of the tab's own query should carry right now: params typed within the
   // debounce window belong to it, so they are committed first and the request is built from what
@@ -201,32 +225,69 @@ export function QueryTab({tab, rootElement}: QueryTabProps) {
     (reason: FetchReason): boolean => {
       const current = buildCurrentRequest()
       if (!current) return false
+      const recorded = recordedQueryRun(reason, Object.keys(current.params).length > 0)
+      if (recorded) telemetry.queryRun(recorded)
       runnerRef.send({type: 'fetch', request: current, reason})
       // On a phone the result lives behind the other pane; bring it forward
       if (layout === 'mobile') setMobilePane('response')
       return true
     },
-    [buildCurrentRequest, layout, runnerRef],
+    [buildCurrentRequest, layout, runnerRef, telemetry],
   )
-  const cancel = useCallback(() => runnerRef.send({type: 'cancel'}), [runnerRef])
-  const refetchAfterMutations = useCallback(() => {
-    run({type: 'mutation'})
-  }, [run])
+  const cancel = useCallback(() => {
+    telemetry.queryCancelled('fetch')
+    runnerRef.send({type: 'cancel'})
+  }, [runnerRef, telemetry])
   const setOptions = useCallback(
     (options: Partial<VisionTabOptions>) =>
       actorRef.send({type: 'tab.setOptions', id: tab.id, options}),
     [actorRef, tab.id],
   )
-  // Live is an alternative to Fetch: it fetches the current request (live refetches replay the
-  // runner's last one, which may date from before the options or the query changed), and then
-  // refetches automatically until stopped
+  // The navbar follows through `setOptions` and must not count as the user changing a setting
+  const changeOptions = useCallback(
+    (options: Partial<VisionTabOptions>) => {
+      if (options.datasetMode !== undefined || options.dataset !== undefined) {
+        const mode = options.datasetMode ?? tab.options.datasetMode
+        const dataset =
+          mode === 'auto' ? workspaceDataset : (options.dataset ?? tab.options.dataset)
+        if (dataset !== resolved.dataset) telemetry.datasetChanged()
+      }
+      if ('perspective' in options && options.perspective !== tab.options.perspective) {
+        telemetry.perspectiveChanged()
+      }
+      if (options.variant !== undefined && options.variant !== tab.options.variant) {
+        telemetry.optionToggled('variant', options.variant === 'global')
+      }
+      if (
+        options.includeSourceMap !== undefined &&
+        options.includeSourceMap !== tab.options.includeSourceMap
+      ) {
+        telemetry.optionToggled('source-map', options.includeSourceMap)
+      }
+      if (options.useCdn !== undefined && options.useCdn !== tab.options.useCdn) {
+        telemetry.optionToggled('cdn', options.useCdn)
+      }
+      setOptions(options)
+    },
+    [resolved.dataset, setOptions, tab.options, telemetry, workspaceDataset],
+  )
+  // Live only starts listening: the shown result stays until a relevant change refetches the
+  // runner's last request, or until Fetch. Stopping it fetches nothing either
   const toggleAutoRefetch = useCallback(() => {
     if (tab.autoRefetch) {
       actorRef.send({type: 'tab.setAutoRefetch', id: tab.id, autoRefetch: false})
-    } else if (run({type: 'live-start'})) {
-      actorRef.send({type: 'tab.setAutoRefetch', id: tab.id, autoRefetch: true})
+      telemetry.queryCancelled('listen')
+      return
     }
-  }, [actorRef, run, tab.autoRefetch, tab.id])
+    const current = buildCurrentRequest()
+    if (!current) return
+    telemetry.queryRun({
+      mode: 'listen',
+      trigger: 'button',
+      hasParams: Object.keys(current.params).length > 0,
+    })
+    actorRef.send({type: 'tab.setAutoRefetch', id: tab.id, autoRefetch: true})
+  }, [actorRef, buildCurrentRequest, tab.autoRefetch, tab.id, telemetry])
 
   // Formats a query to wrap at the width the editor has, so it needs no sideways scrolling.
   // Formatting changes the line count, and with it the line-number gutter's width and whether a
@@ -256,10 +317,26 @@ export function QueryTab({tab, rootElement}: QueryTabProps) {
     setQuery(formatted)
   }, [actorRef, formatForEditor, setQuery, tab])
 
+  const autoFormatOnResize = useVisionSelector(
+    (snapshot) => snapshot.context.editor.autoFormatOnResize,
+  )
+  const autoFormatPending = useAutoFormatOnResize({
+    container: splitContainer,
+    layout,
+    editorRef: queryEditorRef,
+    enabled: autoFormatOnResize,
+    query: tab.query,
+    getQuery: () => actorRef.getSnapshot().context.tabs.find((it) => it.id === tab.id)?.query ?? '',
+    formatForEditor,
+    onFormatted: setQuery,
+  })
+
   const prettify = useCallback(async () => {
     try {
       await formatQuery()
+      telemetry.queryPrettified('success')
     } catch (error) {
+      telemetry.queryPrettified('error')
       toast.push({
         closable: true,
         description: error instanceof GroqSyntaxError ? error.message : undefined,
@@ -267,17 +344,42 @@ export function QueryTab({tab, rootElement}: QueryTabProps) {
         title: t('vision.query.prettify.failed'),
       })
     }
-  }, [formatQuery, t, toast])
+  }, [formatQuery, t, telemetry, toast])
 
-  const copyQuery = useCallback(
-    () => void copyToClipboard(tab.query, t('vision.query.copied')),
-    [copyToClipboard, t, tab.query],
-  )
+  // The Copy buttons in the editors' corners read Copied after a copy, rather than a toast saying so
+  const {copied, markCopied} = useCopiedFeedback<'query' | 'params'>()
+  const copyQuery = useCallback(() => {
+    void copyToClipboard(tab.query).then((didCopy) => {
+      if (!didCopy) return
+      markCopied('query')
+      telemetry.copied('query')
+    })
+  }, [copyToClipboard, markCopied, tab.query, telemetry])
+  // The params as they are now, with an edit still waiting in the debounce
+  const readLatestParams = useCallback(() => {
+    setParams.flush()
+    const latest = actorRef.getSnapshot().context.tabs.find((it) => it.id === tab.id)
+    return latest?.rawParams ?? tab.rawParams
+  }, [actorRef, setParams, tab.id, tab.rawParams])
+  const copyParams = useCallback(() => {
+    void copyToClipboard(readLatestParams()).then((didCopy) => {
+      if (!didCopy) return
+      markCopied('params')
+      telemetry.copied('params')
+    })
+  }, [copyToClipboard, markCopied, readLatestParams, telemetry])
+  // Formats the params in the JSON editor; the form has nothing to format
+  const formatParamsJson = useCallback(() => {
+    if (!paramsEditorRef.current) return
+    const formatted = formatParams(readLatestParams())
+    if (formatted === null) return
+    paramsEditorRef.current.resetEditorContent(formatted)
+    setParamsNow(formatted)
+  }, [readLatestParams, setParamsNow])
 
-  // A lint finding or a function declaration picked on a phone, from the response pane or from the
-  // sidebar's drawer: the editor is `display: none` behind the one, and inert under the other,
-  // which covers the tool, so it cannot take focus until the request pane shows and the drawer
-  // has closed
+  // A lint finding or a function declaration picked on a phone, where the editor is `display: none`
+  // behind the response pane, or inert under a sidebar drawer, which covers the tool: it cannot
+  // take focus until the request pane shows and the drawer has closed
   const pendingRevealRef = useRef<TextRange | null>(null)
   const drawerOpen = useVisionSelector((snapshot) => selectOpenDrawer(snapshot) !== null)
   const revealRange = useCallback(
@@ -314,11 +416,28 @@ export function QueryTab({tab, rootElement}: QueryTabProps) {
     runnerRef.send({type: 'clear'})
   })
 
-  useLiveSubscription({
-    runnerRef,
-    dataset: resolved.dataset,
-    enabled: tab.autoRefetch && resolved.supportsSyncTags,
+  const syncEditorsFromTab = () => {
+    if (queryEditorRef.current && queryEditorRef.current.getContent() !== tab.query) {
+      queryEditorRef.current.applyRemoteContent(tab.query)
+    }
+    if (paramsEditorRef.current && paramsEditorRef.current.getContent() !== tab.rawParams) {
+      paramsEditorRef.current.applyRemoteContent(tab.rawParams)
+    }
+    setParams.cancel()
+  }
+  const syncEditorsOnShow = useEffectEvent(syncEditorsFromTab)
+  useEffect(() => {
+    syncEditorsOnShow()
+  }, [])
+  useOnValueChange(syncRevision, syncEditorsFromTab)
+
+  const {queries} = useSavedQueriesApi()
+  useSharedTabSync({
     tabId: tab.id,
+    sharedId: findLinkedSharedQuery(tab, queries)?._key,
+    queryEditorRef,
+    paramsEditorRef,
+    buildUrl: (query, rawParams) => buildRequest(query, rawParams)?.url,
   })
 
   // A tab that refetches automatically resumes with a current result when it mounts. After a
@@ -326,20 +445,25 @@ export function QueryTab({tab, rootElement}: QueryTabProps) {
   // automatic refetching applies anyway is caught up on: the options may have changed while the
   // tab was in the background (a navbar perspective change reaches every tab), so the last
   // request is fetched again under the current ones. Query and params typed in the editors but
-  // never run stay unsent, as they do while the tab is shown
-  const resumeAutoRefetch = useEffectEvent(() => {
-    if (!tab.autoRefetch) return
-    const lastRequest = runnerRef.getSnapshot().context.request
+  // never run stay unsent, as they do while the tab is shown. A tab that does not refetch
+  // cancels a fetch still in flight when the options changed meanwhile
+  const resumeTab = useEffectEvent(() => {
+    const runnerSnapshot = runnerRef.getSnapshot()
+    const lastRequest = runnerSnapshot.context.request
+    if (!tab.autoRefetch) {
+      if (lastRequest && selectIsFetching(runnerSnapshot)) {
+        const current = buildRequest(lastRequest.query, JSON.stringify(lastRequest.params))
+        if (!current || hasOtherOptions(current, lastRequest)) runnerRef.send({type: 'cancel'})
+      }
+      return
+    }
     if (!lastRequest) {
       const current = buildCurrentRequest()
       if (current) runnerRef.send({type: 'fetch', request: current, reason: {type: 'resume'}})
       return
     }
     const current = buildRequest(lastRequest.query, JSON.stringify(lastRequest.params))
-    if (
-      current &&
-      (current.url !== lastRequest.url || current.includeSourceMap !== lastRequest.includeSourceMap)
-    ) {
+    if (current && hasOtherOptions(current, lastRequest)) {
       runnerRef.send({type: 'fetch', request: current, reason: {type: 'resume'}})
     }
   })
@@ -355,7 +479,8 @@ export function QueryTab({tab, rootElement}: QueryTabProps) {
     const source = actorRef.getSnapshot().context.fetchOnOpen[tab.id]
     if (!source) return
     actorRef.send({type: 'tab.fetchedOnOpen', id: tab.id})
-    if (source === 'generated') {
+    const reason = fetchOnOpenReason(source)
+    if (reason.type === 'generated') {
       let previousColumns: number | undefined
       let settledFrames = 0
       for (let frame = 0; frame < MAX_LAYOUT_FRAMES; frame++) {
@@ -367,15 +492,22 @@ export function QueryTab({tab, rootElement}: QueryTabProps) {
       }
       await formatQuery().catch(() => undefined)
     }
-    run({type: source})
+    run(reason)
   })
   useEffect(() => {
-    resumeAutoRefetch()
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- once per tab mount; useEffectEvent callbacks must not be listed
+    resumeTab()
   }, [])
+  // After the resume above, whose fetch makes the paused subscription's catch-up refetch moot
+  useLiveSubscription({
+    runnerRef,
+    dataset: resolved.dataset,
+    enabled: tab.autoRefetch && resolved.supportsSyncTags,
+    tabId: tab.id,
+    onFailed: () => actorRef.send({type: 'tab.setAutoRefetch', id: tab.id, autoRefetch: false}),
+  })
   useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect -- a tab opened with fetch-on-open runs its query once, when it mounts
     if (fetchOnOpen) void fetchOpenedQuery()
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- useEffectEvent callbacks must not be listed
   }, [fetchOnOpen])
 
   // While refetching automatically, a request that changed outside the editors is fetched right
@@ -383,23 +515,28 @@ export function QueryTab({tab, rootElement}: QueryTabProps) {
   // which the load has just cleared)
   const refetchKey = `${loadRevision}|${JSON.stringify([
     resolved.apiVersion,
+    // An unfinished API version resolves to the default, so only the flag shows it has changed
+    resolved.isValidApiVersion,
     resolved.dataset,
     resolved.perspective,
     resolved.variant,
     resolved.useCdn,
-    tab.options.includeSourceMap,
+    tab.options.includeSourceMap && sourceMapPreference,
   ])}`
   useOnValueChange(refetchKey, (key, previous) => {
-    if (!tab.autoRefetch) return
     const loaded = key.split('|', 1)[0] !== previous.split('|', 1)[0]
     // A load that fetches on its own (a generated query, a pasted URL) is not fetched twice
     if (loaded && fetchOnOpen) return
     // Built like a manual run, so params typed just before an option changed come along (after
     // a load there is nothing waiting: the edit that belonged to the replaced params was cancelled)
-    const current = buildCurrentRequest()
+    const current = tab.autoRefetch ? buildCurrentRequest() : null
     if (current) {
       runnerRef.send({type: 'fetch', request: current, reason: {type: loaded ? 'load' : 'options'}})
+      return
     }
+    // A fetch still in flight was sent with the previous options, and its response would land
+    // under the new ones. A load has cleared the runner already
+    if (!loaded) runnerRef.send({type: 'cancel'})
   })
 
   // A stored scheduled drafts choice already reads as global where this workspace has no
@@ -408,16 +545,21 @@ export function QueryTab({tab, rootElement}: QueryTabProps) {
 
   useVisionDocumentEvents({
     rootElement,
-    onShortcut: (shortcut: VisionShortcutId) => {
+    onShortcut: (shortcut: VisionShortcutId, event: KeyboardEvent) => {
+      // Copy and Format act on the params while the params panel has focus, else on the query
+      const inParams = isParamsContentTarget(event.target)
+      telemetry.shortcutUsed(shortcut)
       switch (shortcut) {
         case 'fetch':
           run({type: 'shortcut'})
           break
         case 'prettify':
-          void prettify()
+          if (inParams) formatParamsJson()
+          else void prettify()
           break
         case 'copy-query':
-          copyQuery()
+          if (inParams) copyParams()
+          else copyQuery()
           break
         default: {
           const unhandled: never = shortcut
@@ -430,6 +572,7 @@ export function QueryTab({tab, rootElement}: QueryTabProps) {
       if (!parsed) {
         return false
       }
+      telemetry.queryUrlPasted()
       actorRef.send({
         type: 'tab.load',
         id: tab.id,
@@ -482,18 +625,28 @@ export function QueryTab({tab, rootElement}: QueryTabProps) {
 
   const requestPanel = (
     <RequestPanel
+      autoFormatPending={autoFormatPending}
       buildRequest={buildRequest}
       formatForEditor={formatForEditor}
       isFetching={isFetching}
+      liveConnected={liveConnected}
       onCancel={cancel}
+      copied={copied}
+      onCopyParams={copyParams}
       onCopyQuery={copyQuery}
+      onFormatParams={formatParamsJson}
+      lintFindings={lintFindings}
+      onEditQuery={editQuery}
       onLintFindings={setLintFindings}
-      onOptionsChange={setOptions}
+      onOptionsChange={changeOptions}
       onParamsChange={setParams}
+      onParamsFlush={flushParams}
       onParamsReplace={replaceParams}
-      onPrettify={() => void prettify()}
+      onRevealRange={revealRange}
+      onFormatQuery={() => void prettify()}
       onQueryChange={setQuery}
       onRun={() => run({type: 'manual'})}
+      onParamsSubmit={() => run({type: 'shortcut'})}
       onToggleAutoRefetch={toggleAutoRefetch}
       params={params}
       paramsEditorRef={paramsEditorRef}
@@ -505,10 +658,9 @@ export function QueryTab({tab, rootElement}: QueryTabProps) {
   )
   const responsePanel = (
     <ResponsePanel
-      lintFindings={lintFindings}
-      onEditQuery={editQuery}
-      onMutationsApplied={refetchAfterMutations}
-      onRevealRange={revealRange}
+      blocker={blocker}
+      formatForEditor={formatForEditor}
+      params={params.valid ? params.parsed : undefined}
       request={request}
       resolved={resolved}
       runnerRef={runnerRef}
@@ -518,8 +670,10 @@ export function QueryTab({tab, rootElement}: QueryTabProps) {
 
   const panelProps = {
     'aria-labelledby': getQueryTabId(tab.id),
+    'className': cx(revealing && styles.queryTabRevealing),
     'data-testid': 'vision-query-tab',
-    'id': QUERY_TAB_PANEL_ID,
+    'id': tabElementId(QUERY_TAB_PANEL_ID),
+    'ref': setSplitContainer,
     'role': 'tabpanel',
   } as const
 
@@ -530,18 +684,18 @@ export function QueryTab({tab, rootElement}: QueryTabProps) {
         <Flex borderBottom flexShrink={0} justifyContent="center" paddingY={1}>
           <TabList gap={1}>
             <Tab
-              aria-controls="vision-mobile-request-pane"
+              aria-controls={tabElementId('vision-mobile-request-pane')}
               fontSize={1}
-              id="vision-mobile-request-tab"
+              id={tabElementId('vision-mobile-request-tab')}
               label={t('query.label')}
               onClick={() => setMobilePane('request')}
               padding={2}
               selected={mobilePane === 'request'}
             />
             <Tab
-              aria-controls="vision-mobile-response-pane"
+              aria-controls={tabElementId('vision-mobile-response-pane')}
               fontSize={1}
-              id="vision-mobile-response-tab"
+              id={tabElementId('vision-mobile-response-tab')}
               label={t('result.label')}
               onClick={() => setMobilePane('response')}
               padding={2}
@@ -550,21 +704,23 @@ export function QueryTab({tab, rootElement}: QueryTabProps) {
           </TabList>
         </Flex>
         <Box
-          aria-labelledby="vision-mobile-request-tab"
-          className={cx(styles.paneFill, mobilePane !== 'request' && styles.hiddenPane)}
+          aria-labelledby={tabElementId('vision-mobile-request-tab')}
+          className={styles.paneFill}
           flexBasis="0%"
           flexGrow={1}
-          id="vision-mobile-request-pane"
+          hidden={mobilePane !== 'request'}
+          id={tabElementId('vision-mobile-request-pane')}
           role="tabpanel"
         >
           {requestPanel}
         </Box>
         <Box
-          aria-labelledby="vision-mobile-response-tab"
-          className={cx(styles.paneFill, mobilePane !== 'response' && styles.hiddenPane)}
+          aria-labelledby={tabElementId('vision-mobile-response-tab')}
+          className={styles.paneFill}
           flexBasis="0%"
           flexGrow={1}
-          id="vision-mobile-response-pane"
+          hidden={mobilePane !== 'response'}
+          id={tabElementId('vision-mobile-response-pane')}
           role="tabpanel"
         >
           {responsePanel}
@@ -583,17 +739,25 @@ export function QueryTab({tab, rootElement}: QueryTabProps) {
 
   // Both panes keep the minimum: the divider stops short of either, and a size dragged in a
   // wider window is clamped by the split for as long as the window is narrower (the request
-  // pane, with its three panels, wins when there is no room for both)
+  // pane wins when there is no room for both)
   return (
-    <Box {...panelProps} className={styles.splitPaneContainer} ref={setSplitContainer}>
+    <Box {...panelProps} className={cx(styles.splitPaneContainer, panelProps.className)}>
       <ResizableSplit
         key={layout}
         label={t('vision.split.request-response')}
         minSecondarySize={minSize}
         minSize={minSize}
-        onChange={(size) => setSplitSizes((sizes) => ({...sizes, [layout]: size}))}
-        onReset={() => setSplitSizes((sizes) => ({...sizes, [layout]: undefined}))}
+        onChange={(size, snapped) => {
+          setSplitSizes((sizes) => ({...sizes, [layout]: size}))
+          setSplitSnapped(snapped)
+        }}
+        onReset={() => {
+          setSplitSizes((sizes) => ({...sizes, [layout]: undefined}))
+          setSplitSnapped(false)
+        }}
         size={splitSizes[layout] ?? defaultSplitSize}
+        snapToCenter
+        snapped={splitSnapped}
         // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- layout mode, not user-facing text
         split={layout === 'stacked' ? 'horizontal' : 'vertical'}
         testId="vision-split"

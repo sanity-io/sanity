@@ -1,7 +1,7 @@
 import {TrashIcon} from '@sanity/icons/Trash'
 import {Stack} from '@sanity/ui'
 import {useId} from 'react'
-import {Flex, Box} from 'ui5'
+import {Flex, Box, Text} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
@@ -74,6 +74,9 @@ export function ConditionMappedRow(props: ConditionMappedRowProps): React.JSX.El
             testId="variant-form-condition-key"
           />
         </Box>
+        <Text muted size={1} as="div" trim={true}>
+          {t('dialog.create.conditions.is')}
+        </Text>
         <Box flexBasis="0%" flexGrow={1}>
           <ConditionMenuButton
             describedBy={!keyError && valueError ? errorId : undefined}

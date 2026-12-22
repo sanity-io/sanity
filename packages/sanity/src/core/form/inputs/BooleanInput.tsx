@@ -11,7 +11,6 @@ import {type BooleanInputProps} from '../types/inputProps'
 import {centerAlignedBox} from './BooleanInput.css'
 
 /**
- *
  * @hidden
  * @beta
  */

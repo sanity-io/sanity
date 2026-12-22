@@ -12,6 +12,7 @@ import {
   functionLibrary,
   type GroqEditorLabels,
   groqEditorLabels,
+  queryParamValues,
   querySchema,
 } from './groqEditorContext'
 import {
@@ -24,7 +25,7 @@ import {
   parseGroq,
 } from './groqFunctions'
 import {type GroqFinding, GroqSyntaxError, lintGroq} from './groqWasm'
-import {checkQuerySchema, type SchemaFinding} from './schemaCheck'
+import {checkQuerySchema, type ParamFindingTarget, type SchemaFinding} from './schemaCheck'
 
 /** Idle time after an edit before the query is linted again */
 const LINT_DELAY_MS = 500
@@ -43,6 +44,69 @@ export interface QueryLintFinding {
   message: string
   /** `groq-lint/<rule>`, or `groq` for a query that does not parse */
   source: string | undefined
+  /** Set when a param's value causes the finding: it is fixed in the params, not the query */
+  param?: ParamFindingTarget
+  /** The edit of the query that the finding's quick fix makes, when it has one */
+  fix?: {from: number; to: number; insert: string}
+}
+
+/** Marks the query's diagnostics that a param's value causes, which the query editor underlines lightly */
+export const PARAM_LINT_MARK_CLASS = 'cm-vision-paramLint'
+
+/**
+ * What the Lint panel needs from a diagnostic that CodeMirror does not keep: the param it is
+ * about, or the query edit of its quick fix, relative to the diagnostic's start (edits move it)
+ */
+const diagnosticTargets = new WeakMap<
+  Diagnostic,
+  {param?: ParamFindingTarget; fix?: {from: number; to: number; insert: string}}
+>()
+
+const SEVERITY_RANK: Record<LintSeverity, number> = {error: 3, warning: 2, info: 1, hint: 0}
+
+/** The most severe of the findings, or `undefined` when there are none */
+export function worstSeverity(findings: QueryLintFinding[]): LintSeverity | undefined {
+  let worst: LintSeverity | undefined
+  for (const {severity} of findings) {
+    if (worst === undefined || SEVERITY_RANK[severity] > SEVERITY_RANK[worst]) {
+      worst = severity
+    }
+  }
+  return worst
+}
+
+/** The text of a diagnostic as a reader sees it: how bad, which rule, what it says */
+function diagnosticText(diagnostic: Diagnostic): string {
+  return `${diagnostic.severity}\n${diagnostic.source ?? ''}\n${diagnostic.message}`
+}
+
+/**
+ * Drops every diagnostic that says what an earlier one on the same range says. A later copy
+ * underlines nothing more and adds one more identical row to the hover tooltip and the list.
+ */
+export function dedupeDiagnostics(diagnostics: readonly Diagnostic[]): Diagnostic[] {
+  const seen = new Set<string>()
+  return diagnostics.filter((diagnostic) => {
+    const key = `${diagnostic.from}:${diagnostic.to}\n${diagnosticText(diagnostic)}`
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
+}
+
+/**
+ * The rows of a hover tooltip, with the ones that repeat an earlier row's text left out. The
+ * tooltip shows every diagnostic whose range covers the hovered position, so diagnostics on
+ * overlapping ranges can say the same thing twice; the first row already says it.
+ */
+export function collapseRepeatedDiagnostics(diagnostics: readonly Diagnostic[]): Diagnostic[] {
+  const seen = new Set<string>()
+  return diagnostics.filter((diagnostic) => {
+    const key = diagnosticText(diagnostic)
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
 }
 
 function clamp(value: number, min: number, max: number): number {
@@ -129,10 +193,12 @@ function functionDiagnostics(
             actions: [
               {
                 name: labels.addFromLibrary,
-                apply: (view: EditorView) =>
+                apply: (view: EditorView) => {
+                  labels.onApplySuggestion?.()
                   view.dispatch({
                     changes: declarationInsertion(view.state.doc.toString(), saved.declaration),
-                  }),
+                  })
+                },
               },
             ],
           }
@@ -150,8 +216,21 @@ function schemaDiagnostics(
   labels: GroqEditorLabels | undefined,
 ): Diagnostic[] {
   return findings.map((finding) => {
-    const {suggestion} = finding
-    return {
+    const {suggestion, param} = finding
+    if (param) {
+      const diagnostic: Diagnostic = {
+        from: finding.from,
+        to: finding.to,
+        severity: 'warning',
+        message: finding.message,
+        renderMessage: () => renderMessage(finding.message),
+        source: `vision/${finding.rule}`,
+        markClass: PARAM_LINT_MARK_CLASS,
+      }
+      diagnosticTargets.set(diagnostic, {param})
+      return diagnostic
+    }
+    const diagnostic: Diagnostic = {
       from: finding.from,
       to: finding.to,
       severity: 'warning',
@@ -163,19 +242,31 @@ function schemaDiagnostics(
             actions: [
               {
                 name: labels.useSuggestion(suggestion.text),
-                apply: (view: EditorView, from: number) =>
+                apply: (view: EditorView, from: number) => {
+                  labels.onApplySuggestion?.()
                   view.dispatch({
                     changes: {
                       from: from + suggestion.from - finding.from,
                       to: from + suggestion.to - finding.from,
                       insert: suggestion.text,
                     },
-                  }),
+                  })
+                },
               },
             ],
           }
         : {}),
     }
+    if (suggestion) {
+      diagnosticTargets.set(diagnostic, {
+        fix: {
+          from: suggestion.from - finding.from,
+          to: suggestion.to - finding.from,
+          insert: suggestion.text,
+        },
+      })
+    }
+    return diagnostic
   })
 }
 
@@ -185,7 +276,12 @@ function editorDiagnostics(tree: GroqTree, query: string, state: EditorState): D
   const schema = state.facet(querySchema)
   return [
     ...functionDiagnostics(checkFunctions(tree, query, state.facet(functionLibrary)), labels),
-    ...(schema ? schemaDiagnostics(checkQuerySchema(tree, query, schema), labels) : []),
+    ...(schema
+      ? schemaDiagnostics(
+          checkQuerySchema(tree, query, schema, {params: state.facet(queryParamValues)}),
+          labels,
+        )
+      : []),
   ]
 }
 
@@ -206,24 +302,37 @@ export async function groqLintSource(view: {state: EditorState}): Promise<Diagno
   const tree = parseGroq(query)
   try {
     const findings = await lintGroq(query)
-    return [
-      ...toDiagnostics(findings, query.length),
-      ...editorDiagnostics(tree, query, state),
-    ].toSorted((a, b) => a.from - b.from || a.to - b.to)
+    return dedupeDiagnostics(
+      [...toDiagnostics(findings, query.length), ...editorDiagnostics(tree, query, state)].toSorted(
+        (a, b) => a.from - b.from || a.to - b.to,
+      ),
+    )
   } catch (error) {
     if (error instanceof GroqSyntaxError) {
       const explanation = explainDeclarationSyntaxError(tree, query, error.from)
       return [syntaxErrorDiagnostic(error, query.length, explanation)]
     }
-    return hasSyntaxErrors(tree) ? [] : editorDiagnostics(tree, query, state)
+    return hasSyntaxErrors(tree) ? [] : dedupeDiagnostics(editorDiagnostics(tree, query, state))
   }
 }
 
-/** The editor's current diagnostics, at their positions in the current document */
+/**
+ * The editor's current diagnostics, at their positions in the current document. A param value
+ * the query refers to in several places is one problem, fixed in one place: the first reference
+ * reports it, while the editor keeps underlining every reference.
+ */
 export function collectFindings(state: EditorState): QueryLintFinding[] {
   const findings: QueryLintFinding[] = []
+  const reportedParams = new Set<string>()
   forEachDiagnostic(state, (diagnostic, from, to) => {
     const line = state.doc.lineAt(from)
+    const target = diagnosticTargets.get(diagnostic)
+    if (target?.param) {
+      const {name, path} = target.param
+      const key = `${name}:${JSON.stringify(path)}\n${diagnosticText(diagnostic)}`
+      if (reportedParams.has(key)) return
+      reportedParams.add(key)
+    }
     findings.push({
       from,
       to,
@@ -232,6 +341,10 @@ export function collectFindings(state: EditorState): QueryLintFinding[] {
       severity: diagnostic.severity,
       message: diagnostic.message,
       source: diagnostic.source,
+      ...(target?.param ? {param: target.param} : {}),
+      ...(target?.fix
+        ? {fix: {...target.fix, from: from + target.fix.from, to: from + target.fix.to}}
+        : {}),
     })
   })
   return findings
@@ -249,10 +362,13 @@ export function createGroqLintExtensions(
     linter(groqLintSource, {
       delay: LINT_DELAY_MS,
       // A function saved to the library or removed from it changes what the query's calls know,
-      // and another schema what its types and fields are checked against
+      // another schema what its types and fields are checked against, and other params the types
+      // `_type == $type` narrows to
       needsRefresh: (update) =>
         update.startState.facet(functionLibrary) !== update.state.facet(functionLibrary) ||
-        update.startState.facet(querySchema) !== update.state.facet(querySchema),
+        update.startState.facet(querySchema) !== update.state.facet(querySchema) ||
+        update.startState.facet(queryParamValues) !== update.state.facet(queryParamValues),
+      tooltipFilter: collapseRepeatedDiagnostics,
     }),
     keymap.of(lintKeymap),
     EditorView.updateListener.of((update) => {

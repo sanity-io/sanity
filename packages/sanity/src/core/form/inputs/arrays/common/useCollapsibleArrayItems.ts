@@ -1,6 +1,6 @@
 import {type ArraySchemaType, isKeySegment, type Path} from '@sanity/types'
-import {useCallback, useContext, useMemo, useState} from 'react'
-import {SourceContext} from 'sanity/_singletons'
+import {useCallback, use, useMemo, useState} from 'react'
+import {WorkspaceContext} from 'sanity/_singletons'
 
 import {initialCollapseArrayItems} from '../../../../config/configPropertyReducers'
 
@@ -46,8 +46,8 @@ function isUsableLimit(value: unknown): value is number {
  * turning collapsing off, which is what `false` is for.
  */
 function useItemLimit(schemaType: ArraySchemaType, layout: 'list' | 'grid'): number {
-  const source = useContext(SourceContext)
-  const collapseItems = source?.form?.arrays?.collapseItems ?? initialCollapseArrayItems
+  const workspace = use(WorkspaceContext)
+  const collapseItems = workspace?.form?.arrays?.collapseItems ?? initialCollapseArrayItems
   const fieldLimit = schemaType.options?.collapseItemsAfter
 
   if (fieldLimit === false) return NO_LIMIT

@@ -1,10 +1,11 @@
 import {CloseIcon} from '@sanity/icons/Close'
 import {UnpublishIcon} from '@sanity/icons/Unpublish'
-import {Card, Label} from '@sanity/ui'
-import {Menu, MenuDivider} from '@sanity/ui/menu'
+import {Card} from '@sanity/ui'
+import {MenuDivider} from '@sanity/ui/menu'
 import {memo, useMemo, useState} from 'react'
-import {Box} from 'ui5'
+import {Box, Eyebrow} from 'ui5'
 
+import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
 import {ContextMenuButton} from '../../../../components/contextMenuButton/ContextMenuButton'
@@ -213,7 +214,9 @@ const DocumentActionsInner = memo(
                   <>
                     {showDiscardVersion && <MenuDivider />}
                     <Box padding={3} paddingBottom={2}>
-                      <Label size={1}>{t('menu.group.when-releasing')}</Label>
+                      <Eyebrow size={1} as="div" trim>
+                        {t('menu.group.when-releasing')}
+                      </Eyebrow>
                     </Box>
                     {variantId ? (
                       <VariantUnpublishMenuItem

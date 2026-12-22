@@ -95,4 +95,42 @@ describe('createOperation', () => {
     expect(payload.target).not.toHaveProperty('range')
     expect(payload.target).not.toHaveProperty('fieldValue')
   })
+
+  test('reports a comment once it has been created, and not when creation fails', async () => {
+    const onCreateSuccess = vi.fn()
+    const created = vi.fn().mockResolvedValue(undefined)
+
+    await createOperation({
+      activeTool: undefined,
+      client: createClient(created),
+      comment: fieldComment,
+      currentUser,
+      versionId: 'drafts.doc-1',
+      documentType: 'article',
+      getNotificationValue: () => undefined,
+      onCreateError: () => undefined,
+      onCreateSuccess,
+      workspace: 'default',
+    })
+    expect(onCreateSuccess).toHaveBeenCalledOnce()
+
+    const onCreateError = vi.fn()
+    const failed = vi.fn().mockRejectedValue(new Error('failed'))
+    await expect(
+      createOperation({
+        activeTool: undefined,
+        client: createClient(failed),
+        comment: fieldComment,
+        currentUser,
+        versionId: 'drafts.doc-1',
+        documentType: 'article',
+        getNotificationValue: () => undefined,
+        onCreateError,
+        onCreateSuccess,
+        workspace: 'default',
+      }),
+    ).rejects.toThrow('failed')
+    expect(onCreateSuccess).toHaveBeenCalledOnce()
+    expect(onCreateError).toHaveBeenCalledOnce()
+  })
 })

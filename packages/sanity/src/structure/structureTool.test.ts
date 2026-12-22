@@ -1,18 +1,19 @@
 import {
   type ConfigContext,
-  createSchema,
-  defaultLocale,
   type DocumentBadgeComponent,
   type DocumentBadgesContext,
   type DocumentInspector,
   type DocumentInspectorContext,
-  type LocaleSource,
 } from 'sanity'
+import {type LocaleSource} from 'sanity/i18n'
 import {describe, expect, it} from 'vitest'
 
+import {defaultLocale} from '../core/i18n/locales'
+import {createSchema} from '../core/schema/createSchema'
 import {useLiveEditBadge} from './documentBadges/LiveEditBadge'
 import {useSingletonBadge} from './documentBadges/SingletonBadge'
 import {documentGroupInspector} from './panes/document/inspectors/documentGroup'
+import {inspectInspector} from './panes/document/inspectors/inspect'
 import {structureTool} from './structureTool'
 
 const stubContext: ConfigContext = {
@@ -104,6 +105,10 @@ describe('inspectors', () => {
     expect(resolveInspectors([], documentGroupInventoryContext)).toContain(documentGroupInspector)
   })
 
+  it('lists the document group inspector first, so the inventory leads the document menu', () => {
+    expect(resolveInspectors([], documentGroupInventoryContext)[0]).toBe(documentGroupInspector)
+  })
+
   it('preserves inspectors added by other plugins', () => {
     expect(resolveInspectors([pluginInspector], documentGroupInventoryContext)[0]).toBe(
       pluginInspector,
@@ -116,6 +121,21 @@ describe('inspectors', () => {
 
     expect(secondTool).toEqual(firstTool)
     expect(secondTool.filter((inspector) => inspector === documentGroupInspector)).toHaveLength(1)
+  })
+
+  it.each([
+    ['disabled', inspectorContext],
+    ['enabled', documentGroupInventoryContext],
+  ])('adds the inspect inspector last, with the document group inventory %s', (_, context) => {
+    expect(resolveInspectors([pluginInspector], context).at(-1)).toBe(inspectInspector)
+  })
+
+  it('adds the inspect inspector exactly once when several structure tools are configured', () => {
+    const firstTool = resolveInspectors([], inspectorContext)
+    const secondTool = resolveInspectors(firstTool, inspectorContext)
+
+    expect(secondTool).toEqual(firstTool)
+    expect(secondTool.filter((inspector) => inspector === inspectInspector)).toHaveLength(1)
   })
 })
 

@@ -1,8 +1,7 @@
 import {type ReleaseDocument, type ReleaseType} from '@sanity/client'
-import {Card, Spinner} from '@sanity/ui'
+import {Card} from '@sanity/ui'
 import {type JSX, type RefObject, useMemo} from 'react'
-import {styled} from 'styled-components'
-import {Flex, VStack} from 'ui5'
+import {Flex, Spinner, VStack} from 'ui5'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {CreateReleaseMenuItem} from '../../../releases/components/CreateReleaseMenuItem'
@@ -14,7 +13,9 @@ import {useWorkspace} from '../../../studio/workspace'
 import {isCardinalityOneRelease} from '../../../util/releaseUtils'
 import {type ReleasesNavMenuItemPropsGetter} from '../../types'
 import {FilterNoMatches} from '../FilterNoMatches'
+import {MenuSectionDivider} from '../MenuSectionDivider'
 import {AgentBundleMenuItem} from './AgentBundleMenuItem'
+import {stickyBottomCard, stickyTopCard} from './ReleasesList.css'
 import {getRangePosition, ReleasesMenuItem, type LayerRange} from './ReleasesMenuItem'
 import {ReleaseTypeMenuSection} from './ReleaseTypeMenuSection'
 import {ScheduledDraftsMenuItem} from './ScheduledDraftsMenuItem'
@@ -22,20 +23,6 @@ import {type ScrollElement} from './useScrollIndicatorVisibility'
 import {ViewContentReleasesMenuItem} from './ViewContentReleasesMenuItem'
 
 const orderedReleaseTypes: ReleaseType[] = ['asap', 'scheduled', 'undecided']
-
-const StickyCard = styled(Card)`
-  position: sticky;
-  z-index: 2;
-  background: var(--card-bg-color);
-`
-
-const StickyTopCard = styled(StickyCard)`
-  top: 0;
-`
-
-const StickyBottomCard = styled(StickyCard)`
-  bottom: 0;
-`
 
 function matchesPerspectiveFilter(label: string, normalizedQuery: string): boolean {
   return label.toLowerCase().includes(normalizedQuery)
@@ -50,6 +37,7 @@ export function ReleasesList({
   scrollElementRef,
   menuItemProps,
   onNavigateToRelease,
+  variantsEnabled = false,
   filterQuery = '',
 }: {
   areReleasesEnabled: boolean
@@ -61,6 +49,8 @@ export function ReleasesList({
   menuItemProps?: ReleasesNavMenuItemPropsGetter
   /** Called when a release's detail link is followed. Without it, releases have no link. */
   onNavigateToRelease?: () => void
+  /** The variants beta's layout: rules between groups and a leading icon column. */
+  variantsEnabled?: boolean
   filterQuery?: string
 }): JSX.Element {
   const {t} = useTranslation()
@@ -140,7 +130,11 @@ export function ReleasesList({
   if (loading) {
     return (
       <Flex padding={4} justifyContent="center" data-testid="spinner">
-        <Spinner muted />
+        <Spinner
+          style={{
+            color: 'var(--sui-foreground-low)',
+          }}
+        />
       </Flex>
     )
   }
@@ -164,19 +158,41 @@ export function ReleasesList({
     showPublished || showDrafts || showAgentBundle || (areReleasesEnabled && hasReleaseMatches)
 
   if (isFiltering && !hasMatches) {
-    return <FilterNoMatches filter={filterQuery.trim()} />
+    return <FilterNoMatches filter={filterQuery.trim()} variantsEnabled={variantsEnabled} />
   }
 
+  // Rules go between groups, never after the last one. The pinned groups carry their own, so it
+  // stays with them while the releases scroll under them: the header's below it when releases
+  // follow, the footer's above it. A scrolling group draws one above itself unless it comes first
+  // or right below the header.
+  const showTop = showPublished || showDrafts
+  const showBottom = !isFiltering
+  const firstReleaseType = areReleasesEnabled
+    ? orderedReleaseTypes.find((releaseType) => sortedReleaseTypeReleases[releaseType].length > 0)
+    : undefined
+  const hasScrollingGroups =
+    variantsEnabled && (Boolean(showAgentBundle && agentBundles[0]) || Boolean(firstReleaseType))
+
   return (
-    <Card radius={3}>
-      {(showPublished || showDrafts) && (
-        <StickyTopCard borderBottom padding={1}>
+    // Without the pinned footer, the last group's 4px plus these 4px keep the rows 8px from the
+    // menu's bottom edge
+    <Card radius={3} paddingBottom={variantsEnabled && !showBottom ? 1 : 0}>
+      {showTop && (
+        <Card
+          className={stickyTopCard}
+          data-menu-pinned="top"
+          borderBottom={!variantsEnabled}
+          padding={variantsEnabled ? undefined : 1}
+          paddingX={variantsEnabled ? 2 : undefined}
+          paddingY={variantsEnabled ? 1 : undefined}
+        >
           <VStack gap={1}>
             {showPublished && (
               <ReleasesMenuItem
                 rangePosition={rangePosition(0)}
                 release={PUBLISHED}
                 menuItemProps={menuItemProps}
+                joinsSectionBelow={!showAgentBundle}
               />
             )}
             {showDrafts && (
@@ -184,15 +200,22 @@ export function ReleasesList({
                 rangePosition={rangePosition(1)}
                 release={LATEST}
                 menuItemProps={menuItemProps}
+                joinsSectionBelow={!showAgentBundle}
               />
             )}
           </VStack>
-        </StickyTopCard>
+          {hasScrollingGroups && <MenuSectionDivider placement="end" />}
+        </Card>
       )}
       {showAgentBundle && agentBundles[0] && (
-        <Card borderBottom padding={1}>
+        <Card
+          borderBottom={!variantsEnabled}
+          padding={variantsEnabled ? undefined : 1}
+          paddingX={variantsEnabled ? 2 : undefined}
+          paddingY={variantsEnabled ? 1 : undefined}
+        >
           <VStack gap={1}>
-            <AgentBundleMenuItem bundle={agentBundles[0]} />
+            <AgentBundleMenuItem bundle={agentBundles[0]} variantsEnabled={variantsEnabled} />
           </VStack>
         </Card>
       )}
@@ -207,23 +230,41 @@ export function ReleasesList({
               currentGlobalBundleMenuItemRef={scrollElementRef}
               menuItemProps={menuItemProps}
               onNavigateToRelease={onNavigateToRelease}
+              showDivider={
+                variantsEnabled &&
+                (Boolean(showAgentBundle && agentBundles[0]) || releaseType !== firstReleaseType)
+              }
+              variantsEnabled={variantsEnabled}
               showStackLine={showStackLine}
             />
           ))}
         </VStack>
       )}
       {!isFiltering && (
-        <StickyBottomCard borderTop paddingY={1} paddingX={2}>
+        // 8px below the last row: the menu's bottom inset
+        <Card
+          className={stickyBottomCard}
+          data-menu-pinned="bottom"
+          borderTop={!variantsEnabled}
+          paddingX={2}
+          paddingTop={1}
+          paddingBottom={variantsEnabled ? 2 : 1}
+        >
+          {variantsEnabled && <MenuSectionDivider placement="start" />}
           <VStack gap={1}>
-            <ScheduledDraftsMenuItem />
+            <ScheduledDraftsMenuItem
+              text={variantsEnabled ? t('release.menu.scheduled-drafts-variants') : undefined}
+            />
             {areReleasesEnabled && (
               <>
-                <ViewContentReleasesMenuItem />
+                <ViewContentReleasesMenuItem
+                  text={variantsEnabled ? t('release.menu.view-releases-variants') : undefined}
+                />
                 <CreateReleaseMenuItem onCreateRelease={handleOpenBundleDialog} />
               </>
             )}
           </VStack>
-        </StickyBottomCard>
+        </Card>
       )}
     </Card>
   )

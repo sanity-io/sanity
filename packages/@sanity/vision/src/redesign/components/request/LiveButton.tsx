@@ -1,12 +1,12 @@
 import {StopIcon} from '@sanity/icons/Stop'
 import {SyncIcon} from '@sanity/icons/Sync'
-import {Button} from '@sanity/ui'
-import {Tooltip} from '@sanity/ui/tooltip'
-import {useId} from 'react'
-import {useTranslation} from 'sanity'
-import {Text, VisuallyHidden} from 'ui5'
+import {useTranslation} from 'sanity/i18n'
+import {Button, Text} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
+import * as styles from '../redesign.module.css'
+import {StableLabel} from '../StableLabel'
+import {VisionTooltip} from '../VisionTooltip'
 
 export interface LiveButtonProps {
   /** The tab refetches automatically */
@@ -15,59 +15,50 @@ export interface LiveButtonProps {
   supported: boolean
   /** There is a request to fetch, as for the Fetch button */
   canFetch: boolean
+  /** The Live Content API subscription is connected, so changes from now on refetch */
+  connected: boolean
   onToggle: () => void
 }
 
 /**
- * Live fetch, an alternative to Fetch: fetches the query, then fetches again whenever the
- * documents in the result change (through the Live Content API's sync tags), until Stop live
+ * Live fetch: fetches the last request again whenever the documents in its result change
+ * (through the Live Content API's sync tags), until Stop live. Turning it on or off fetches nothing.
+ * While on, `data-live-status` says whether the subscription has connected yet: the button reads
+ * Stop live from the click on, and a change made before the connection refetches nothing
  */
-export function LiveButton({active, supported, canFetch, onToggle}: LiveButtonProps) {
+export function LiveButton({active, supported, canFetch, connected, onToggle}: LiveButtonProps) {
   const {t} = useTranslation(visionLocaleNamespace)
-  const hintId = useId()
   const live = active && supported
-  const label = live ? t('vision.live.stop') : t('vision.live.button')
+  const startLabel = t('vision.live.button')
+  const stopLabel = t('vision.live.stop')
   let tooltip = t('vision.query.auto-refetch.unsupported')
   if (supported) tooltip = live ? t('vision.live.button.stop') : t('vision.live.button.start')
   const unavailable = !supported
 
   return (
-    <Tooltip
-      animate
-      content={
-        <Text size={1} as="div" trim={true}>
-          {tooltip}
-        </Text>
-      }
-      placement="top"
-      portal
-    >
+    <VisionTooltip content={tooltip} placement="top">
       {/*
         A disabled button gets neither pointer events nor focus, so while the API version has no
-        sync tags the wrapper stands in for it, as a disabled button described by the reason
+        sync tags the button is only marked disabled: it keeps its tooltip, which says why
       */}
-      <span
-        aria-describedby={unavailable ? hintId : undefined}
+      <Button
         aria-disabled={unavailable || undefined}
-        aria-label={unavailable ? label : undefined}
-        role={unavailable ? 'button' : undefined}
-        tabIndex={unavailable ? 0 : undefined}
+        className={styles.unavailableButton}
+        data-live-status={live ? (connected ? 'connected' : 'connecting') : undefined}
+        data-testid="vision-auto-refetch"
+        // Like Fetch it needs something to fetch, but a running session can always be stopped
+        disabled={!unavailable && !live && !canFetch}
+        iconStart={live ? StopIcon : SyncIcon}
+        // Idle matches the copy buttons. Stop stays a solid critical button.
+        // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+        level={live ? 'primary' : 'tertiary'}
+        onClick={unavailable ? undefined : onToggle}
+        tone={live ? 'critical' : 'neutral'}
       >
-        <Button
-          aria-hidden={unavailable || undefined}
-          data-testid="vision-auto-refetch"
-          // Like Fetch it needs something to fetch, but a running session can always be stopped
-          disabled={unavailable || (!live && !canFetch)}
-          gap={2}
-          icon={live ? StopIcon : SyncIcon}
-          mode={live ? 'default' : 'ghost'}
-          onClick={onToggle}
-          padding={2}
-          text={label}
-          tone={live ? 'critical' : 'default'}
-        />
-        {unavailable && <VisuallyHidden id={hintId}>{tooltip}</VisuallyHidden>}
-      </span>
-    </Tooltip>
+        <Text size={1} trim weight="medium">
+          <StableLabel labels={[startLabel, stopLabel]} value={live ? stopLabel : startLabel} />
+        </Text>
+      </Button>
+    </VisionTooltip>
   )
 }

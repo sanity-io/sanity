@@ -903,8 +903,8 @@ describe('validateDocument', () => {
     ])
     const document = createDocument({_type: 'article', title: 'Short'})
     const {client} = createMockClient()
-    const fallbackI18n = getFallbackLocaleSource()
-    const i18n = {...fallbackI18n, t: vi.fn(fallbackI18n.t)}
+    const i18n = {...getFallbackLocaleSource()}
+    const t = vi.spyOn(i18n, 't')
     const workspace = {getClient: () => client, i18n, schema}
 
     const [headlessMarkers, workspaceMarkers] = await Promise.all([
@@ -914,7 +914,7 @@ describe('validateDocument', () => {
     ])
 
     expect(workspaceMarkers).toEqual(headlessMarkers)
-    expect(i18n.t).toHaveBeenCalledWith('validation:string.minimum-length', {minLength: 10})
+    expect(t).toHaveBeenCalledWith('validation:string.minimum-length', {minLength: 10})
   })
 
   it('disables user validators through the workspace compatibility helper', async () => {

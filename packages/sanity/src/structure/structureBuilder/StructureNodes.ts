@@ -160,7 +160,7 @@ export type CollectionBuilder =
  */
 export type Child = Collection | CollectionBuilder | ChildResolver
 
-/** @internal */
+/** @hidden @alpha */
 export type Builder =
   | CollectionBuilder
   | ComponentBuilder

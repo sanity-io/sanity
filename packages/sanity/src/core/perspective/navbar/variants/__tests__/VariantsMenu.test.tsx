@@ -34,6 +34,14 @@ const variantOperationsMock = vi.hoisted(() => ({
   deleteVariant: vi.fn(),
 }))
 
+const telemetryMock = vi.hoisted(() => ({
+  log: vi.fn(),
+}))
+
+vi.mock('@sanity/telemetry/react', () => ({
+  useTelemetry: vi.fn(() => telemetryMock),
+}))
+
 vi.mock('../../../../perspective/useSetVariant', () => ({
   useSetVariant: vi.fn(() => setVariant),
 }))
@@ -113,6 +121,15 @@ describe('VariantsMenu', () => {
     return view
   }
 
+  /**
+   * The menu moves the focus to its selected row one animation frame after it opens. Typing before
+   * that frame loses the first characters to the row, so wait for it, then type in the field.
+   */
+  async function typeInFilter(text: string) {
+    await waitFor(() => expect(document.activeElement).toHaveAttribute('data-ui', 'MenuItem'))
+    await userEvent.type(screen.getByPlaceholderText('Search variant definitions…'), text)
+  }
+
   it('marks the variant selected by the perspective provider', async () => {
     perspectiveContextValueMock.selectedVariants = [variantAlphaAudience]
     perspectiveContextValueMock.selectedVariantNames = [getVariantId(variantAlphaAudience._id)]
@@ -132,8 +149,8 @@ describe('VariantsMenu', () => {
   it('labels the filter input', async () => {
     await renderMenu()
 
-    expect(screen.getByLabelText('Find audience')).toBe(
-      screen.getByPlaceholderText('Find audience'),
+    expect(screen.getByLabelText('Search variant definitions…')).toBe(
+      screen.getByPlaceholderText('Search variant definitions…'),
     )
   })
 
@@ -143,6 +160,21 @@ describe('VariantsMenu', () => {
     expect(screen.getByTestId('view-all')).toHaveAttribute('href', `/intent/${VARIANTS_INTENT}`)
   })
 
+  it('reports following the detail link of a variant', async () => {
+    await renderMenu()
+
+    await userEvent
+      .setup()
+      .click(screen.getByTestId(`variant-detail-link-${getVariantId(variantAlphaAudience._id)}`))
+
+    expect(telemetryMock.log).toHaveBeenCalledTimes(1)
+    expect(telemetryMock.log).toHaveBeenCalledWith(
+      expect.objectContaining({name: 'Variant Detail Link Clicked'}),
+      {location: 'navbar_menu'},
+    )
+    expect(setVariant).not.toHaveBeenCalled()
+  })
+
   it('names the unselected option Default', async () => {
     await renderMenu()
 
@@ -150,11 +182,9 @@ describe('VariantsMenu', () => {
   })
 
   it('filters the default option with the rest of the list', async () => {
-    const user = userEvent.setup()
-
     await renderMenu()
 
-    await user.type(screen.getByPlaceholderText('Find audience'), 'alpha')
+    await typeInFilter('alpha')
 
     expect(screen.queryByTestId('variant-default')).not.toBeInTheDocument()
     expect(
@@ -163,11 +193,9 @@ describe('VariantsMenu', () => {
   })
 
   it('keeps the default option when the query matches its label', async () => {
-    const user = userEvent.setup()
-
     await renderMenu()
 
-    await user.type(screen.getByPlaceholderText('Find audience'), 'default')
+    await typeInFilter('default')
 
     expect(screen.getByTestId('variant-default')).toBeInTheDocument()
     expect(
@@ -177,11 +205,9 @@ describe('VariantsMenu', () => {
   })
 
   it('shows a message when the filter matches nothing', async () => {
-    const user = userEvent.setup()
-
     await renderMenu()
 
-    await user.type(screen.getByPlaceholderText('Find audience'), 'zzz')
+    await typeInFilter('zzz')
 
     expect(screen.getByTestId('perspective-filter-no-matches')).toHaveTextContent(
       'Nothing matches "zzz"',
@@ -257,6 +283,10 @@ describe('VariantsMenu', () => {
       type: 'language',
       variantId: createdVariant._id,
     })
+    expect(telemetryMock.log).toHaveBeenCalledWith(
+      expect.objectContaining({name: 'Variant Definition Created'}),
+      {location: 'navbar_menu', conditionCount: 1},
+    )
     expect(
       screen.queryByRole('dialog', {name: 'Create variant definition'}),
     ).not.toBeInTheDocument()

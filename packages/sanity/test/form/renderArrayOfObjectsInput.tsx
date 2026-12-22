@@ -3,19 +3,18 @@ import {vi} from 'vitest'
 
 import {type FieldMember} from '../../src/core/form/store/types/members'
 import {type ArrayOfObjectsFormNode} from '../../src/core/form/store/types/nodes'
-import {
-  defaultRenderAnnotation,
-  defaultRenderBlock,
-  defaultRenderField,
-  defaultRenderInlineBlock,
-  defaultRenderInput,
-  defaultRenderItem,
-  defaultRenderPreview,
-} from '../../src/core/form/studio/defaults'
+import {defaultRenderField, defaultRenderInput} from '../../src/core/form/studio/defaults'
 import {
   type ArrayOfObjectsInputProps,
   type ComplexElementProps,
 } from '../../src/core/form/types/inputProps'
+import {
+  defaultRenderAnnotation,
+  defaultRenderBlock,
+  defaultRenderInlineBlock,
+  defaultRenderItem,
+  defaultRenderPreview,
+} from './defaults'
 import {renderInput, type TestRenderInputContext, type TestRenderInputProps} from './renderInput'
 import {type TestRenderProps} from './types'
 

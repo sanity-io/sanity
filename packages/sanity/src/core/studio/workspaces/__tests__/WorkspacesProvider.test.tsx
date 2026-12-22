@@ -4,6 +4,7 @@ import {describe, expect, it, vi} from 'vitest'
 
 import {type Config, type WorkspaceSummary} from '../../../config/types'
 import {type AuthStore} from '../../../store/auth/types'
+import {registeredListenerErrorHandler} from '../../../util/listenerErrorHandlers'
 import type * as RequestErrorChannelModule from '../../requestErrors/createRequestErrorChannel'
 import {WorkspacesProvider} from '../WorkspacesProvider'
 
@@ -21,6 +22,7 @@ const harness = vi.hoisted(() => ({
       ) => void)
     | undefined,
   corsOnResolved: undefined as (() => void) | undefined,
+  corsBasePath: undefined as string | undefined,
 }))
 
 vi.mock('../../../config/prepareConfig', () => ({
@@ -38,8 +40,9 @@ vi.mock('../../../config/prepareConfig', () => ({
 }))
 
 vi.mock('../CorsOriginErrorView', () => ({
-  CorsOriginErrorView: (props: {onResolved: () => void}) => {
+  CorsOriginErrorView: (props: {onResolved: () => void; basePath: string}) => {
     harness.corsOnResolved = props.onResolved
+    harness.corsBasePath = props.basePath
     return <div>cors</div>
   },
 }))
@@ -72,24 +75,12 @@ function invalidSessionError(projectId: string): ClientError {
   } as never)
 }
 
-type SourceEntry = WorkspaceSummary['__internal']['sources'][number]
-
-function source(projectId: string, logout: () => Promise<void>): SourceEntry {
-  return {projectId, auth: {logout} as AuthStore} as SourceEntry
-}
-
 function workspace(
   projectId: string,
   logout: () => Promise<void>,
-  nestedSources: SourceEntry[] = [],
+  basePath = '',
 ): WorkspaceSummary {
-  const root = source(projectId, logout)
-  return {
-    projectId,
-    auth: root.auth,
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    __internal: {sources: [root, ...nestedSources]},
-  } as WorkspaceSummary
+  return {projectId, basePath, auth: {logout} as AuthStore} as WorkspaceSummary
 }
 
 function renderProvider() {
@@ -149,16 +140,15 @@ describe('WorkspacesProvider forced logout', () => {
     harness.claimAuthStore = undefined
   })
 
-  it('logs out a nested source whose project differs from every root workspace', async () => {
-    const rootLogout = vi.fn(() => Promise.resolve())
-    const nestedLogout = vi.fn(() => Promise.resolve())
-    harness.workspaces = [workspace('rootproj', rootLogout, [source('nestedproj', nestedLogout)])]
-    harness.claimProjectId = 'nestedproj'
+  it('tells the auth store why it logs the user out', async () => {
+    const logout = vi.fn((_options?: {reason?: string}) => Promise.resolve())
+    harness.workspaces = [workspace('proja', logout)]
+    harness.claimProjectId = 'proja'
 
     renderProvider()
 
-    await waitFor(() => expect(nestedLogout).toHaveBeenCalledTimes(1))
-    expect(rootLogout).not.toHaveBeenCalled()
+    // The claim's error is `SIO-401-ANF`, a session the API does not know.
+    await waitFor(() => expect(logout).toHaveBeenCalledWith({reason: 'session-not-found'}))
   })
 
   it('does not log out again when a CORS takeover unmounts and remounts the claim provider', async () => {
@@ -182,5 +172,42 @@ describe('WorkspacesProvider forced logout', () => {
     })
     expect(screen.getByText('ready')).toBeInTheDocument()
     expect(logout).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('WorkspacesProvider CORS takeover', () => {
+  it('tells the CORS screen the path the studio is served under', async () => {
+    const logout = () => Promise.resolve()
+    harness.claimProjectId = undefined
+    harness.workspaces = [
+      workspace('proja', logout, '/studio/production'),
+      workspace('proja', logout, '/studio/staging'),
+    ]
+
+    renderProvider()
+    await act(async () => {
+      harness.onRequestFailure?.(
+        {type: 'cors', allowed: false, withCredentials: false},
+        {config: () => ({projectId: 'proja', dataset: 'test'})},
+      )
+    })
+
+    expect(screen.getByText('cors')).toBeInTheDocument()
+    expect(harness.corsBasePath).toBe('/studio')
+  })
+})
+
+describe('WorkspacesProvider listener error handler', () => {
+  it('registers its request error channel until it unmounts', async () => {
+    harness.claimProjectId = undefined
+    harness.workspaces = [workspace('listenproj', () => Promise.resolve())]
+    expect(registeredListenerErrorHandler()).toBeUndefined()
+
+    const view = renderProvider()
+    await screen.findByText('ready')
+    expect(registeredListenerErrorHandler()).toBeDefined()
+
+    view.unmount()
+    expect(registeredListenerErrorHandler()).toBeUndefined()
   })
 })

@@ -29,6 +29,14 @@ const publishedVariant = createVersion('variant-doc', {
   variants: [{_ref: '_.variants.a', _key: 'k-123'}],
 })
 
+const publishedVariantWithNullBundleId = createVersion('versions.sPublished.doc1', {
+  // Content Lake reports the published lane of a variant with `bundleId: null`.
+  // @ts-expect-error -- `bundleId` is typed as optional, but the API sends `null`.
+  bundleId: null,
+  scopeId: 'sPublished',
+  variants: [{_ref: '_.variants.a', _key: 'k-123'}],
+})
+
 const draftBase = createVersion('drafts.doc1', {bundleId: 'drafts'})
 
 const draftVariant = createVersion('drafts.variant-doc', {
@@ -61,6 +69,10 @@ describe('isPublishedVersion', () => {
       expect(isPublishedVersion(publishedVariant)).toBe(true)
     })
 
+    it('returns true for a published variant whose bundleId is null', () => {
+      expect(isPublishedVersion(publishedVariantWithNullBundleId)).toBe(true)
+    })
+
     it('returns false for drafts', () => {
       expect(isPublishedVersion(draftBase)).toBe(false)
       expect(isPublishedVersion(draftVariant)).toBe(false)
@@ -74,6 +86,9 @@ describe('isPublishedVersion', () => {
   describe('variant constraint', () => {
     it('returns true for a published variant matching the release id', () => {
       expect(isPublishedVersion(publishedVariant, {constraint: {variant: 'a'}})).toBe(true)
+      expect(
+        isPublishedVersion(publishedVariantWithNullBundleId, {constraint: {variant: 'a'}}),
+      ).toBe(true)
     })
 
     it('returns false for a published variant with a different release id', () => {
@@ -162,6 +177,11 @@ describe('readVersionType', () => {
     expect(readVersionType(publishedBase)).toBe('published')
   })
 
+  it('classifies a published variant as published whether its bundleId is missing or null', () => {
+    expect(readVersionType(publishedVariant)).toBe('published')
+    expect(readVersionType(publishedVariantWithNullBundleId)).toBe('published')
+  })
+
   it('classifies drafts as draft', () => {
     expect(readVersionType(draftBase)).toBe('draft')
     expect(readVersionType(draftVariant)).toBe('draft')
@@ -173,6 +193,15 @@ describe('readVersionType', () => {
 
   it('classifies agent versions as agent', () => {
     expect(readVersionType(agentVersion)).toBe('agent')
+  })
+
+  it('classifies a variant version in an agent bundle as agent, from its bundleId', () => {
+    const agentVariant = createVersion('versions.sAgent.doc1', {
+      bundleId: 'agent-x',
+      scopeId: 'sAgent',
+      variants: [{_ref: '_.variants.a', _key: 'k-123'}],
+    })
+    expect(readVersionType(agentVariant)).toBe('agent')
   })
 
   it('returns undefined for undefined input', () => {

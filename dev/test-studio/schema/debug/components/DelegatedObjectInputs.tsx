@@ -1,43 +1,30 @@
 import {Card} from '@sanity/ui'
 import {type ReactNode} from 'react'
 import {
-  ArrayOfObjectsInput,
   type ArrayOfObjectsInputProps,
-  ArrayOfOptionsInput,
-  ArrayOfPrimitivesInput,
   type ArrayOfPrimitivesInputProps,
-  BooleanInput,
   type BooleanInputProps,
-  CrossDatasetReferenceInput,
   type CrossDatasetReferenceInputProps,
-  DateInput,
   type DateInputProps,
-  DateTimeInput,
   type DateTimeInputProps,
-  EmailInput,
-  FileInput,
   type FileInputProps,
-  ImageInput,
   type ImageInputProps,
-  NumberInput,
   type NumberInputProps,
-  ObjectInput,
   type ObjectInputProps,
-  PortableTextInput,
   type PortableTextInputProps,
-  ReferenceInput,
   type ReferenceInputProps,
-  SelectInput,
-  SlugInput,
   type SlugInputProps,
-  StringInput,
   type StringInputProps,
-  TagsArrayInput,
-  TelephoneInput,
-  TextInput,
-  UniversalArrayInput,
-  UrlInput,
-  type UrlInputProps,
+  PortableTextInput,
+  ArrayOfObjectsInput,
+  ObjectInput,
+  ReferenceInput,
+  SlugInput,
+  StringInput,
+  ArrayOfPrimitivesInput,
+  DateTimeInput,
+  FileInput,
+  ImageInput,
 } from 'sanity'
 
 /* These ensure that all the native inputs are exported and assignable to defineField.components.input*/
@@ -52,21 +39,13 @@ function DelegateBorder({children}: {children?: ReactNode | undefined}) {
 export function DelegatedUniversalArrayInput(
   props: ArrayOfObjectsInputProps | ArrayOfPrimitivesInputProps,
 ) {
-  return (
-    <DelegateBorder>
-      <UniversalArrayInput {...props} />
-    </DelegateBorder>
-  )
+  return <DelegateBorder>{props.renderDefault(props)}</DelegateBorder>
 }
 
 export function DelegatedArrayOfOptionsInput(
   props: ArrayOfObjectsInputProps | ArrayOfPrimitivesInputProps,
 ) {
-  return (
-    <DelegateBorder>
-      <ArrayOfOptionsInput {...props} />
-    </DelegateBorder>
-  )
+  return <DelegateBorder>{props.renderDefault(props)}</DelegateBorder>
 }
 
 export function DelegatedArrayOfPrimitivesInput(props: ArrayOfPrimitivesInputProps) {
@@ -86,28 +65,15 @@ export function DelegatedArrayOfObjectsInput(props: ArrayOfObjectsInputProps) {
 }
 
 export function DelegatedTagsArrayInput(props: ArrayOfPrimitivesInputProps) {
-  // lets just live with the need to cast here
-  return (
-    <DelegateBorder>
-      <TagsArrayInput {...(props as ArrayOfPrimitivesInputProps<string>)} />
-    </DelegateBorder>
-  )
+  return <DelegateBorder>{props.renderDefault(props)}</DelegateBorder>
 }
 
 export function DelegatedBooleanInput(props: BooleanInputProps) {
-  return (
-    <DelegateBorder>
-      <BooleanInput {...props} />
-    </DelegateBorder>
-  )
+  return <DelegateBorder>{props.renderDefault(props)}</DelegateBorder>
 }
 
 export function DelegatedDateInput(props: DateInputProps) {
-  return (
-    <DelegateBorder>
-      <DateInput {...props} />
-    </DelegateBorder>
-  )
+  return <DelegateBorder>{props.renderDefault(props)}</DelegateBorder>
 }
 
 export function DelegatedDatetimeInput(props: DateTimeInputProps) {
@@ -119,11 +85,7 @@ export function DelegatedDatetimeInput(props: DateTimeInputProps) {
 }
 
 export function DelegatedNumberInput(props: NumberInputProps) {
-  return (
-    <DelegateBorder>
-      <NumberInput {...props} />
-    </DelegateBorder>
-  )
+  return <DelegateBorder>{props.renderDefault(props)}</DelegateBorder>
 }
 
 export function DelegatedReferenceInput(props: ReferenceInputProps) {
@@ -135,11 +97,7 @@ export function DelegatedReferenceInput(props: ReferenceInputProps) {
 }
 
 export function DelegatedCrossDatasetReferenceInput(props: CrossDatasetReferenceInputProps) {
-  return (
-    <DelegateBorder>
-      <CrossDatasetReferenceInput {...props} />
-    </DelegateBorder>
-  )
+  return <DelegateBorder>{props.renderDefault(props)}</DelegateBorder>
 }
 
 export function DelegatedFileInput(props: FileInputProps) {
@@ -183,43 +141,23 @@ export function DelegatedStringInput(props: StringInputProps) {
 }
 
 export function DelegatedTextInput(props: StringInputProps) {
-  return (
-    <DelegateBorder>
-      <TextInput {...props} />
-    </DelegateBorder>
-  )
+  return <DelegateBorder>{props.renderDefault(props)}</DelegateBorder>
 }
 
 export function DelegatedTelephoneInput(props: StringInputProps) {
-  return (
-    <DelegateBorder>
-      <TelephoneInput {...props} />
-    </DelegateBorder>
-  )
+  return <DelegateBorder>{props.renderDefault(props)}</DelegateBorder>
 }
 
 export function DelegatedEmailInput(props: StringInputProps) {
-  return (
-    <DelegateBorder>
-      <EmailInput {...props} />
-    </DelegateBorder>
-  )
+  return <DelegateBorder>{props.renderDefault(props)}</DelegateBorder>
 }
 
 export function DelegatedSelectInput(props: StringInputProps) {
-  return (
-    <DelegateBorder>
-      <SelectInput {...props} />
-    </DelegateBorder>
-  )
+  return <DelegateBorder>{props.renderDefault(props)}</DelegateBorder>
 }
 
-export function DelegatedUrlInput(props: UrlInputProps) {
-  return (
-    <DelegateBorder>
-      <UrlInput {...props} />
-    </DelegateBorder>
-  )
+export function DelegatedUrlInput(props: StringInputProps) {
+  return <DelegateBorder>{props.renderDefault(props)}</DelegateBorder>
 }
 
 export function DelegatedPTEInput(props: ArrayOfObjectsInputProps) {

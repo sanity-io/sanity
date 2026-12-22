@@ -24,7 +24,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@google-cloud/storage": "^7.22.0",
+    "@google-cloud/storage": "^9.1.0",
     "@optique/core": "catalog:",
     "@optique/run": "catalog:",
     "@repo/utils": "workspace:*",
@@ -41,6 +41,6 @@
     "vitest": "catalog:"
   },
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22.21"
   }
 }

@@ -147,6 +147,68 @@ describe.each([false, true])('reference types with compiled schema=%s', (compile
     expect(results[1]).toMatchObject({complete: true, markers: []})
   })
 
+  it('checks locally known target types without making reference requests', async () => {
+    const {client, request} = createClient({entity: 'knowledgePage'})
+    const localTypes = new Map([
+      ['page', 'knowledgePage'],
+      ['entity', 'designEntity'],
+    ])
+    const getLocalReferenceType = vi.fn((id: string) => localTypes.get(id))
+    const results = await validateDocuments({
+      client,
+      schema,
+      getLocalReferenceType,
+      documents: [
+        document('drafts.one', {owningPageRef: reference('page')}),
+        document('drafts.two', {owningPageRef: reference('entity')}),
+      ],
+    })
+
+    expect(results[0]).toMatchObject({complete: true, markers: []})
+    expect(results[1]).toMatchObject({
+      complete: true,
+      markers: [
+        expect.objectContaining({
+          code: validationMarkerCodes.referenceTargetTypeMismatch,
+          details: {
+            referenceId: 'entity',
+            actualType: 'designEntity',
+            allowedTypes: ['knowledgePage'],
+          },
+        }),
+      ],
+    })
+    expect(getLocalReferenceType).toHaveBeenCalledTimes(2)
+    expect(request).not.toHaveBeenCalled()
+  })
+
+  it('keeps the usual lookup for release versions and targets unavailable locally', async () => {
+    const {client} = createClient({
+      'page': 'knowledgePage',
+      'published': 'knowledgePage',
+      'versions.release.page': 'designEntity',
+    })
+    const localTypes = new Map([['page', 'knowledgePage']])
+    const [published, version, missing] = await validateDocuments({
+      client,
+      schema,
+      getLocalReferenceType: (id) => localTypes.get(id),
+      documents: [
+        document('drafts.one', {owningPageRef: reference('published')}),
+        document('versions.release.two', {owningPageRef: reference('page')}),
+        document('drafts.three', {owningPageRef: reference('missing')}),
+      ],
+    })
+
+    expect(published).toMatchObject({complete: true, markers: []})
+    expect(version.markers).toEqual([
+      expect.objectContaining({code: validationMarkerCodes.referenceTargetTypeMismatch}),
+    ])
+    expect(missing.markers).toEqual([
+      expect.objectContaining({code: validationMarkerCodes.referenceNotPublished}),
+    ])
+  })
+
   it('checks self-references locally without requiring the document to be published', async () => {
     const {client, request} = createClient({})
     const result = await validateDocument({

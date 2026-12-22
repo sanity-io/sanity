@@ -1,6 +1,5 @@
 import {type EditableReleaseDocument} from '@sanity/client'
 import {
-  type FieldDefinition,
   type InitialValueResolverContext,
   type ObjectSchemaType,
   type SanityDocument,
@@ -8,9 +7,7 @@ import {
   type ValidationMarker,
 } from '@sanity/types'
 import {validateItem} from '@sanity/validation/_internal'
-import {useEffect, useMemo, useRef, useState} from 'react'
-import {styled} from 'styled-components'
-import {useEffectEvent} from 'use-effect-event'
+import {useEffect, useMemo, useRef, useState, useEffectEvent} from 'react'
 
 import {ChangeIndicatorsTracker} from '../../../changeIndicators/tracker'
 import {SuppressFormRowGutter} from '../../../form/components/layout/FormRow'
@@ -32,20 +29,17 @@ import {DEFAULT_MAX_RECURSION_DEPTH, resolveInitialValueForType} from '../../../
 import {EMPTY_ARRAY} from '../../../util/empty'
 import {isRecord} from '../../../util/isRecord'
 import {
-  RELEASE_METADATA_FORM_ID,
-  RELEASE_METADATA_TYPE_NAME,
-  compileReleaseMetadataSchema,
-} from '../../metadata/compileReleaseMetadataType'
-import {
   asReleaseMetadata,
   mergeReleaseMetadata,
   readFieldValues,
   toReleaseMetadataRecord,
   type ReleaseMetadataRecord,
 } from '../../metadata/mergeReleaseMetadata'
-import {useReleaseMetadataFieldsEnabled} from '../../metadata/useReleaseMetadataFieldsEnabled'
+import {RELEASE_METADATA_FORM_ID} from '../../metadata/releaseMetadataFormType'
+import {useReleaseCustomMetadataFields} from '../../metadata/useReleaseCustomMetadataFields'
+import {RELEASE_METADATA_TYPE_NAME} from '../../schema/releaseMetadata'
+import {metadataFormAlign} from './ReleaseMetadataForm.css'
 
-const NO_FIELDS: readonly FieldDefinition[] = []
 const NO_MARKERS: ValidationMarker[] = []
 const VALIDATION_FAILED_MESSAGE = 'Release metadata validation failed'
 
@@ -100,17 +94,6 @@ function sameConfiguredFields(
 function isSeedableInitialValue(value: unknown): boolean {
   return value !== undefined && value !== null && value !== ''
 }
-
-// Title and Description use the dialog gap. The gutter is off for these rows
-// (see SuppressFormRowGutter), so the stack only has to match that gap. A field
-// header already pads its label by --space-2, so that pad counts as part of it.
-const MetadataFormAlign = styled.div`
-  margin-block-start: calc(var(--space-2) * -1);
-
-  & > [data-ui='VStack'] {
-    gap: calc(var(--space-5) - var(--space-2));
-  }
-`
 
 function ReleaseMetadataFieldsForm(
   props: ReleaseMetadataFieldsFormProps,
@@ -258,12 +241,10 @@ function ReleaseMetadataFieldsForm(
     return () => {
       active = false
     }
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- reportValidity is a useEffectEvent and must stay out of the dependency array
   }, [client, compiled.schema, compiled.schemaType, currentUser, fieldNames, formValue, i18n])
 
   useEffect(() => {
     reportValidity(valid)
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- reportValidity is a useEffectEvent and must stay out of the dependency array
   }, [valid])
 
   const handleChange = useFormPatchHandler(formValue, (next) => {
@@ -299,7 +280,7 @@ function ReleaseMetadataFieldsForm(
   return (
     <ChangeIndicatorsTracker>
       <SuppressFormRowGutter>
-        <MetadataFormAlign data-testid="release-metadata-form-align">
+        <div className={metadataFormAlign} data-testid="release-metadata-form-align">
           <FormBuilder
             __internal_patchChannel={patchChannel}
             id="root"
@@ -327,42 +308,24 @@ function ReleaseMetadataFieldsForm(
             hasBaseVariant={false}
             changesOpen={false}
           />
-        </MetadataFormAlign>
+        </div>
       </SuppressFormRowGutter>
     </ChangeIndicatorsTracker>
   )
 }
 
-function ReleaseMetadataFields(
-  props: ReleaseMetadataFormProps & {fields: readonly FieldDefinition[]},
-): React.JSX.Element | null {
-  const {fields, onValidityChange} = props
+export function ReleaseMetadataForm(props: ReleaseMetadataFormProps): React.JSX.Element | null {
+  const {fields, schemaType} = useReleaseCustomMetadataFields()
   const schema = useSchema()
-  const compiled = useMemo(() => compileReleaseMetadataSchema(fields, schema), [fields, schema])
-  const fieldNames = useMemo(
-    () => compiled?.schemaType.fields.map((field) => field.name) ?? [],
-    [compiled],
-  )
+  const {onValidityChange} = props
+  const compiled = useMemo(() => (schemaType ? {schema, schemaType} : null), [schema, schemaType])
+  const fieldNames = useMemo(() => fields.map((field) => field.name), [fields])
+
   useEffect(() => {
     if (compiled) return
-    // Nothing accepted, or compilation failed. Do not leave create/save waiting.
     onValidityChange?.(true)
   }, [compiled, onValidityChange])
+
   if (!compiled) return null
   return <ReleaseMetadataFieldsForm {...props} compiled={compiled} fieldNames={fieldNames} />
-}
-
-export function ReleaseMetadataForm(props: ReleaseMetadataFormProps): React.JSX.Element | null {
-  const enabled = useReleaseMetadataFieldsEnabled()
-  const fields = useWorkspace().releases?.metadata?.fields ?? NO_FIELDS
-  const {onValidityChange} = props
-  const activeFields = enabled ? fields : NO_FIELDS
-
-  useEffect(() => {
-    if (activeFields.length > 0) return
-    onValidityChange?.(true)
-  }, [activeFields.length, onValidityChange])
-
-  if (activeFields.length === 0) return null
-  return <ReleaseMetadataFields {...props} fields={activeFields} />
 }

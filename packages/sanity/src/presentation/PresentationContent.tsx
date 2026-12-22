@@ -4,9 +4,10 @@ import {
   type PropsWithChildren,
   type SetStateAction,
 } from 'react'
-import {type CommentIntentGetter, type SanityDocument} from 'sanity'
+import {type SanityDocument} from 'sanity'
 import {CommentsIntentContext} from 'sanity/_singletons'
 
+import {type CommentIntentGetter} from '../core/comments/types'
 import {ContentEditor} from './editor/ContentEditor'
 import {DisplayedDocumentBroadcasterProvider} from './loader/DisplayedDocumentBroadcaster'
 import {Panel} from './panels/Panel'

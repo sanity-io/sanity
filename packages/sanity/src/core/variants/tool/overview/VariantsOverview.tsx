@@ -1,4 +1,5 @@
 import {AddIcon} from '@sanity/icons/Add'
+import {useTelemetry} from '@sanity/telemetry/react'
 import {Card} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import {use, useCallback, useMemo, useState} from 'react'
@@ -8,6 +9,7 @@ import {Text, Container, Flex, VStack} from 'ui5'
 import {Button} from '../../../../ui-components/button/Button'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {DocumentTable} from '../../../releases/tool/components/Table/DocumentTable'
+import {VariantsToolFiltered} from '../../__telemetry__/variants.telemetry'
 import {CreateVariantDialog} from '../../components/dialog/CreateVariantDialog'
 import {useVariantsMode} from '../../contexts/mode/useVariantsMode'
 import {useVariantsUpsell} from '../../contexts/upsell/useVariantsUpsell'
@@ -23,8 +25,15 @@ import {
   getVariantId,
   variantMatchesConditionFilters,
 } from '../util'
+import {MigrateVariantConditionsButton} from './MigrateVariantConditionsButton'
 import {VariantConditionFilters} from './VariantConditionFilters'
 import {VariantMenuButton} from './VariantMenuButton'
+import {
+  useVariantsBetaFeedback,
+  VariantsBetaBanner,
+  VariantsFeedbackButton,
+  VariantsFeedbackDialog,
+} from './VariantsBetaFeedback'
 import {VariantsEmptyState} from './VariantsEmptyState'
 import {type TableVariant, variantsOverviewColumnDefs} from './VariantsOverviewColumnDefs'
 
@@ -44,9 +53,26 @@ export function VariantsOverview(): React.JSX.Element {
   const mode = use(useVariantsMode())
   const {handleOpenDialog: handleOpenUpsellDialog, upsellDialogOpen} = useVariantsUpsell()
   const toast = useToast()
+  const telemetry = useTelemetry()
   const {data: variants, error, loading} = useAllVariants()
   const [isCreateVariantDialogOpen, setIsCreateVariantDialogOpen] = useState(false)
   const [conditionFilters, setConditionFilters] = useState<Record<string, string[]>>({})
+  // Open beta: a banner invites feedback until dismissed, then an icon in the header takes over
+  const betaFeedback = useVariantsBetaFeedback()
+
+  const handleConditionFiltersChange = useCallback(
+    (nextFilters: Record<string, string[]>) => {
+      setConditionFilters(nextFilters)
+      telemetry.log(VariantsToolFiltered, {
+        location: 'variants_overview',
+        activeFilterCount: Object.values(nextFilters).reduce(
+          (count, values) => count + values.length,
+          0,
+        ),
+      })
+    },
+    [telemetry],
+  )
 
   const handleCreateVariant = useCallback(() => {
     if (mode === null) {
@@ -110,6 +136,10 @@ export function VariantsOverview(): React.JSX.Element {
   )
 
   const hasVariants = variantsList.length > 0
+  const needMigrationVariants = useMemo(
+    () => variantsList.filter((variant) => variant.needsMigration),
+    [variantsList],
+  )
   const hasActiveConditionFilters = useMemo(
     () => Object.values(conditionFilters).some((values) => values.length > 0),
     [conditionFilters],
@@ -195,9 +225,25 @@ export function VariantsOverview(): React.JSX.Element {
                   {t('overview.description')}
                 </Text>
               </VStack>
-              {createVariantButton}
+              <Flex alignItems="center" flexShrink={0} gap={2}>
+                {betaFeedback.bannerDismissed && (
+                  <VariantsFeedbackButton onClick={betaFeedback.openDialog} />
+                )}
+                {needMigrationVariants.length > 0 ? (
+                  <MigrateVariantConditionsButton variants={needMigrationVariants} />
+                ) : (
+                  createVariantButton
+                )}
+              </Flex>
             </Flex>
           </Card>
+
+          {!betaFeedback.bannerDismissed && (
+            <VariantsBetaBanner
+              onDismiss={betaFeedback.dismissBanner}
+              onFeedback={betaFeedback.openDialog}
+            />
+          )}
 
           {error && (
             <Card flex="none" marginBottom={4} padding={3} tone="critical">
@@ -226,7 +272,7 @@ export function VariantsOverview(): React.JSX.Element {
           facets.length > 0 ? (
             <VariantConditionFilters
               facets={facets}
-              onChange={setConditionFilters}
+              onChange={handleConditionFiltersChange}
               value={conditionFilters}
             />
           ) : undefined
@@ -238,16 +284,19 @@ export function VariantsOverview(): React.JSX.Element {
         rowActions={renderRowActions}
         rowId={VARIANT_TABLE_ROW_ID}
         rows={rows}
-        searchPlaceholder={t('overview.search.placeholder')}
+        searchPlaceholder={tStudio('variants.definitions.search.placeholder')}
         searchPredicate={searchPredicate}
       />
 
       {isCreateVariantDialogOpen && (
         <CreateVariantDialog
+          location="variants_overview"
           onCancel={() => setIsCreateVariantDialogOpen(false)}
           onSubmit={handleOnCreateVariant}
         />
       )}
+
+      {betaFeedback.dialogOpen && <VariantsFeedbackDialog onClose={betaFeedback.closeDialog} />}
     </Flex>
   )
 }

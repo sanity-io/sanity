@@ -1,12 +1,15 @@
 import {type ComponentType} from 'react'
 
-import {type SanityDocument} from '../documents/types'
-import {type Path} from '../paths/types'
 import {type ReferenceFilterOptions} from '../reference/types'
 import {type PreviewConfig} from '../schema/preview'
 import {type ObjectSchemaType} from '../schema/types'
 
-/** @beta */
+/**
+ * The stored value of a cross-dataset reference: the `_ref` document ID plus the `_dataset` and
+ * `_projectId` the document lives in.
+ *
+ * @public
+ */
 export interface CrossDatasetReferenceValue {
   _type: string
   _dataset: string
@@ -16,36 +19,25 @@ export interface CrossDatasetReferenceValue {
   _weak?: boolean
 }
 
-/** @beta */
-export interface WeakCrossDatasetReferenceValue extends CrossDatasetReferenceValue {
-  _weak: true
-}
-
-/** @beta */
-export type CrossDatasetReferenceFilterSearchOptions = {
-  filter?: string
-  params?: Record<string, unknown>
-  tag?: string
-}
-
-/** @beta */
-export type CrossDatasetReferenceFilterResolver = (options: {
-  document: SanityDocument
-  parent?: Record<string, unknown> | Record<string, unknown>[]
-  parentPath: Path
-}) => CrossDatasetReferenceFilterSearchOptions | Promise<CrossDatasetReferenceFilterSearchOptions>
-
-/** @beta */
+/**
+ * A document type a cross-dataset reference can point to, with the title, icon and preview
+ * configuration used to display the referenced document.
+ *
+ * @public
+ */
 export interface CrossDatasetType {
   type: string
   title?: string
   icon: ComponentType
   preview: PreviewConfig
-  /** @deprecated Unused. Configuring search is no longer supported for cross-dataset references. */
-  __experimental_search?: ObjectSchemaType['__experimental_search']
 }
 
-/** @beta */
+/**
+ * The schema type of a cross-dataset reference field. Its `to` array lists the
+ * {@link CrossDatasetType | types} it can reference in the given `dataset`.
+ *
+ * @public
+ */
 export interface CrossDatasetReferenceSchemaType extends Omit<ObjectSchemaType, 'options'> {
   jsonType: 'object'
   to: CrossDatasetType[]

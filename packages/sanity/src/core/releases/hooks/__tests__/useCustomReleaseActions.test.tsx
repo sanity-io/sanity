@@ -2,21 +2,20 @@ import {renderHook} from '@testing-library/react'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {type ReleaseActionComponent} from '../../../config/releases/actions'
-import {type Source} from '../../../config/types'
-import {useSource} from '../../../studio/source'
+import {type Workspace} from '../../../config/types'
+import {useWorkspace} from '../../../studio/workspace'
 import {activeASAPRelease} from '../../__fixtures__/release.fixture'
 import {documentsInRelease} from '../../tool/detail/__tests__/__mocks__/useBundleDocuments.mock'
 import {type DocumentInRelease} from '../../tool/detail/types'
 import {useCustomReleaseActions} from '../useCustomReleaseActions'
 
-vi.mock('../../../studio/source', () => ({useSource: vi.fn()}))
+vi.mock('../../../studio/workspace', () => ({useWorkspace: vi.fn()}))
 
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const mockedUseSource = vi.mocked(useSource)
+const mockedUseWorkspace = vi.mocked(useWorkspace)
 
-function createMockSource(releases?: Partial<NonNullable<Source['releases']>>): Source {
+function createMockWorkspace(releases?: Partial<NonNullable<Workspace['releases']>>): Workspace {
   if (!releases) {
-    return {releases: undefined} as Source
+    return {releases: undefined} as Workspace
   }
 
   return {
@@ -25,7 +24,7 @@ function createMockSource(releases?: Partial<NonNullable<Source['releases']>>): 
       actions: vi.fn().mockReturnValue([]),
       ...releases,
     },
-  } as Source
+  } as Workspace
 }
 
 describe('useCustomReleaseActions', () => {
@@ -47,30 +46,30 @@ describe('useCustomReleaseActions', () => {
     vi.clearAllMocks()
   })
 
-  it('should return empty array when source.releases.actions is not defined', () => {
-    mockedUseSource.mockReturnValue(createMockSource())
+  it('should return empty array when workspace.releases.actions is not defined', () => {
+    mockedUseWorkspace.mockReturnValue(createMockWorkspace())
 
     const {result} = renderHook(() => useCustomReleaseActions(mockRelease, mockDocuments))
 
     expect(result.current).toEqual([])
   })
 
-  it('should return empty array when source.releases is not defined', () => {
-    mockedUseSource.mockReturnValue(createMockSource())
+  it('should return empty array when workspace.releases is not defined', () => {
+    mockedUseWorkspace.mockReturnValue(createMockWorkspace())
 
     const {result} = renderHook(() => useCustomReleaseActions(mockRelease, mockDocuments))
 
     expect(result.current).toEqual([])
   })
 
-  it('should call source.releases.actions with release and documents when defined', () => {
+  it('should call workspace.releases.actions with release and documents when defined', () => {
     const mockReturnValue = mockReleaseActions.map((action) =>
       action({release: mockRelease, documents: mockDocuments}),
     )
     const mockActionsFunction = vi.fn().mockReturnValue(mockReturnValue)
 
-    mockedUseSource.mockReturnValue(
-      createMockSource({
+    mockedUseWorkspace.mockReturnValue(
+      createMockWorkspace({
         actions: mockActionsFunction,
       }),
     )
@@ -84,11 +83,11 @@ describe('useCustomReleaseActions', () => {
     expect(result.current).toEqual(mockReturnValue)
   })
 
-  it('should call source.releases.actions with empty documents array when documents not provided', () => {
+  it('should call workspace.releases.actions with empty documents array when documents not provided', () => {
     const mockActionsFunction = vi.fn().mockReturnValue(mockReleaseActions)
 
-    mockedUseSource.mockReturnValue(
-      createMockSource({
+    mockedUseWorkspace.mockReturnValue(
+      createMockWorkspace({
         actions: mockActionsFunction,
       }),
     )
@@ -105,8 +104,8 @@ describe('useCustomReleaseActions', () => {
   it('should memoize the result and not call actions function again on re-render with same inputs', () => {
     const mockActionsFunction = vi.fn().mockReturnValue(mockReleaseActions)
 
-    mockedUseSource.mockReturnValue(
-      createMockSource({
+    mockedUseWorkspace.mockReturnValue(
+      createMockWorkspace({
         actions: mockActionsFunction,
       }),
     )
@@ -126,8 +125,8 @@ describe('useCustomReleaseActions', () => {
   it('should call actions function again when release changes', () => {
     const mockActionsFunction = vi.fn().mockReturnValue(mockReleaseActions)
 
-    mockedUseSource.mockReturnValue(
-      createMockSource({
+    mockedUseWorkspace.mockReturnValue(
+      createMockWorkspace({
         actions: mockActionsFunction,
       }),
     )
@@ -161,8 +160,8 @@ describe('useCustomReleaseActions', () => {
   it('should call actions function again when documents change', () => {
     const mockActionsFunction = vi.fn().mockReturnValue(mockReleaseActions)
 
-    mockedUseSource.mockReturnValue(
-      createMockSource({
+    mockedUseWorkspace.mockReturnValue(
+      createMockWorkspace({
         actions: mockActionsFunction,
       }),
     )
@@ -190,12 +189,12 @@ describe('useCustomReleaseActions', () => {
     })
   })
 
-  it('should call actions function again when source changes', () => {
+  it('should call actions function again when the workspace changes', () => {
     const mockActionsFunction1 = vi.fn().mockReturnValue(mockReleaseActions)
     const mockActionsFunction2 = vi.fn().mockReturnValue([])
 
-    mockedUseSource.mockReturnValueOnce(
-      createMockSource({
+    mockedUseWorkspace.mockReturnValueOnce(
+      createMockWorkspace({
         actions: mockActionsFunction1,
       }),
     )
@@ -205,9 +204,9 @@ describe('useCustomReleaseActions', () => {
     expect(mockActionsFunction1).toHaveBeenCalledTimes(1)
     expect(result.current).toEqual(mockReleaseActions)
 
-    // Change the source
-    mockedUseSource.mockReturnValueOnce(
-      createMockSource({
+    // Change the workspace
+    mockedUseWorkspace.mockReturnValueOnce(
+      createMockWorkspace({
         actions: mockActionsFunction2,
       }),
     )

@@ -34,7 +34,9 @@ function hasAbsolutePath(
   return 'absolutePath' in a
 }
 
-/** @internal */
+/**
+ * @hidden
+ * @beta */
 export const FormInput = memo(function FormInput(
   props: (ArrayOfObjectsInputProps | ObjectInputProps) &
     (FormInputRelativePathArg | FormInputAbsolutePathArg) & {
@@ -53,10 +55,10 @@ export const FormInput = memo(function FormInput(
     <FormInputInner
       {...props}
       absolutePath={absolutePath}
-      destinationRenderAnnotation={props.renderAnnotation || NullRender}
-      destinationRenderBlock={props.renderBlock || NullRender}
+      destinationRenderAnnotation={props.renderAnnotation || nullRender}
+      destinationRenderBlock={props.renderBlock || nullRender}
       destinationRenderField={props.renderField}
-      destinationRenderInlineBlock={props.renderInlineBlock || NullRender}
+      destinationRenderInlineBlock={props.renderInlineBlock || nullRender}
       destinationRenderInput={props.renderInput}
       destinationRenderItem={props.renderItem}
       destinationRenderPreview={props.renderPreview}
@@ -291,7 +293,7 @@ function FormInputInner(
 // release of v3, in order to not introduce breaking changes.
 // They are still required in this inner internal component.
 // Ignoring string literal because it is a developer error
-function NullRender() {
+function nullRender() {
   // oxlint-disable-next-line i18next/no-literal-string
   return <>Missing destination render function</>
 }

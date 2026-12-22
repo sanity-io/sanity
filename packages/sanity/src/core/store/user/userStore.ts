@@ -1,7 +1,6 @@
 import {type SanityClient} from '@sanity/client'
 import {type CurrentUser, type User} from '@sanity/types'
 import DataLoader from 'dataloader'
-import raf from 'raf'
 
 import {isRecord} from '../../util/isRecord'
 
@@ -18,6 +17,13 @@ const INTERNAL_USER_IDS: User[] = [
     imageUrl: 'https://public.sanity.io/logos/favicon-192.png',
   },
 ]
+
+/**
+ * How long loads are collected before they are sent: about one frame, so the avatars and previews
+ * that mount together share a request. A timer rather than `requestAnimationFrame`, because the
+ * store also runs outside the browser (the CLI, SSR) and frames stop in a hidden tab.
+ */
+const BATCH_WINDOW_MS = 16
 
 /**
  * @hidden
@@ -71,7 +77,7 @@ export function createUserStore({client: _client, currentUser}: UserStoreOptions
       return userIds.map((id) => users[id] || null)
     },
     {
-      batchScheduleFn: (cb) => raf(cb),
+      batchScheduleFn: (dispatch) => setTimeout(dispatch, BATCH_WINDOW_MS),
       /**
        * User IDs are generally 9 bytes long, but external user IDs may be longer.
        * In order to keep the HTTP header size below ~8KB, we limit the batch size.

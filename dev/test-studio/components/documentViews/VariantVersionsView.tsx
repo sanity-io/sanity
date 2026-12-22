@@ -1,25 +1,27 @@
+import {type SanityClient} from '@sanity/client'
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {Button, Card, Dialog, Inline} from '@sanity/ui'
-import {Code} from '@sanity/ui/code'
 import {useCallback, useMemo, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {catchError, combineLatest, map, of, type Observable} from 'rxjs'
 import {
+  useClient,
+  useDateTimeFormat,
+  usePerspective,
+  useDocumentPreviewStore,
+  useDocumentVersions,
+} from 'sanity'
+import {
   getDefaultVariant,
   getPublishedId,
   getReleaseIdFromReleaseDocumentId,
-  getTargetDocument,
   getVariantTitle,
   isRecord,
   useActiveReleases,
-  useClient,
-  useDateTimeFormat,
-  useDocumentPreviewStore,
-  useDocumentVersions,
-  usePerspective,
   VARIANTS_STUDIO_CLIENT_OPTIONS,
-} from 'sanity'
-import {Text, Box, Grid, VStack, Icon, Link} from 'ui5'
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {getTargetDocument} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {Code, Text, Box, Grid, VStack, Icon, Link} from 'ui5'
 
 const DOCUMENT_QUERY = '*[_id == $id][0]'
 
@@ -65,8 +67,7 @@ const INITIAL_DOCUMENT_JSON_STATE: DocumentJsonState = {
   loading: true,
 }
 
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-function buildDocumentQueryUrl(client: ReturnType<typeof useClient>, documentId: string): string {
+function buildDocumentQueryUrl(client: SanityClient, documentId: string): string {
   const searchParams = new URLSearchParams()
   searchParams.set('query', DOCUMENT_QUERY)
   searchParams.set('$id', JSON.stringify(documentId))
@@ -249,9 +250,7 @@ function observeFullDocument(
   documentPreviewStore: ReturnType<typeof useDocumentPreviewStore>,
   id: string,
 ): Observable<unknown> {
-  return documentPreviewStore.unstable_observeDocument(id, {
-    apiVersion: VARIANTS_STUDIO_CLIENT_OPTIONS.apiVersion,
-  })
+  return documentPreviewStore.observeDocument(id)
 }
 
 function DocumentJsonDialog(props: {documentId: string; label: string; onClose: () => void}) {
@@ -298,7 +297,7 @@ function DocumentJsonDialog(props: {documentId: string; label: string; onClose: 
           </Text>
         )}
         {!loading && !error && (
-          <Code language="json" size={1}>
+          <Code language="json" size={1} trim>
             {JSON.stringify(document, null, 2)}
           </Code>
         )}

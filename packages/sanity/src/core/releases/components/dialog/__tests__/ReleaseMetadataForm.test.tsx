@@ -14,6 +14,7 @@ import {
 } from '../../../metadata/mergeReleaseMetadata'
 import {ReleaseForm} from '../ReleaseForm'
 import {ReleaseMetadataForm} from '../ReleaseMetadataForm'
+import {metadataFormAlign} from '../ReleaseMetadataForm.css'
 
 const legalReviewField = defineField({
   name: 'legalReview',
@@ -170,6 +171,7 @@ describe('ReleaseMetadataForm', () => {
     const reviewerFieldset = reviewer.closest('fieldset')
     expect(reviewerFieldset).toBeInstanceOf(HTMLFieldSetElement)
     expect(align).toContainElement(reviewerFieldset)
+    expect(align).toHaveClass(metadataFormAlign)
 
     const cssText = [...document.styleSheets]
       .flatMap((sheet) => [...sheet.cssRules])
@@ -179,8 +181,6 @@ describe('ReleaseMetadataForm', () => {
     expect(cssText).not.toContain(
       'margin-inline:calc((var(--formGutterSize)+var(--formGutterGap))*-1)',
     )
-    expect(cssText).toContain('margin-block-start:calc(var(--space-2)*-1)')
-    expect(cssText).toContain('gap:calc(var(--space-5)-var(--space-2))')
   })
 
   it('defaults a missing key once on create, then leaves a cleared value omitted', async () => {

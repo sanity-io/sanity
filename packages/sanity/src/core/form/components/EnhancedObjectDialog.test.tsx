@@ -1,6 +1,9 @@
-import {render} from '@testing-library/react'
+import {type Path} from '@sanity/types'
+import {render, screen} from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
+import {NestedDialogOpened} from '../studio/tree-editing/__telemetry__/nestedObjects.telemetry'
 import {EnhancedObjectDialog} from './EnhancedObjectDialog'
 
 const close = vi.fn()
@@ -9,23 +12,24 @@ const log = vi.fn()
 
 let mockState: {isTop: boolean; stack: {id: string; path: (string | {_key: string})[]}[]}
 
+// The real hook falls back to a fresh array when no DialogStackProvider is mounted,
+// so the mock deliberately returns a new array on every render.
 vi.mock('../../hooks/useDialogStack', () => ({
   useDialogStack: () => ({
     dialogId: 'dialog-1',
     topEntry: mockState.stack[mockState.stack.length - 1] ?? null,
-    stack: mockState.stack,
+    stack: [...mockState.stack],
     isTop: mockState.isTop,
     close,
     navigateTo,
   }),
 }))
 
-vi.mock('../useFormBuilder', () => ({
-  useFormBuilder: () => ({__internal: {inspectOpen: false}}),
-}))
+// The real hook reads the logger off a context, so the mock keeps one stable instance.
+const telemetryLogger = {log}
 
 vi.mock('@sanity/telemetry/react', () => ({
-  useTelemetry: () => ({log}),
+  useTelemetry: () => telemetryLogger,
 }))
 
 // Keep the real useGlobalKeyDown (it registers the window keydown listener under
@@ -40,7 +44,12 @@ vi.mock('@sanity/ui', async (importActual) => ({
 // preserve the other real exports (e.g. Button used by DialogBreadcrumbs).
 vi.mock('../../../ui-components/dialog/Dialog', async (importActual) => ({
   ...((await importActual()) as Record<string, unknown>),
-  Dialog: ({children}: {children: React.ReactNode}) => <div data-testid="dialog">{children}</div>,
+  Dialog: ({children, onClose}: {children: React.ReactNode; onClose?: () => void}) => (
+    <div data-testid="dialog">
+      <button type="button" aria-label="Close" data-testid="dialog-close" onClick={onClose} />
+      {children}
+    </div>
+  ),
 }))
 vi.mock('../../components/popoverDialog/PopoverDialog', async (importActual) => ({
   ...((await importActual()) as Record<string, unknown>),
@@ -56,6 +65,18 @@ function renderDialog() {
     <EnhancedObjectDialog type="dialog" header="Header" width={1}>
       <div />
     </EnhancedObjectDialog>,
+  )
+}
+
+function ObjectInput(_props: {path?: Path; absolutePath?: Path}) {
+  return <div />
+}
+
+function objectDialog(props: {path?: Path; absolutePath?: Path}) {
+  return (
+    <EnhancedObjectDialog type="dialog" header="Header" width={1}>
+      <ObjectInput {...props} />
+    </EnhancedObjectDialog>
   )
 }
 
@@ -148,5 +169,93 @@ describe('EnhancedObjectDialog: Cmd/Ctrl+ArrowUp handler', () => {
 
     expect(close).not.toHaveBeenCalled()
     expect(navigateTo).not.toHaveBeenCalled()
+  })
+})
+
+describe('EnhancedObjectDialog: open telemetry', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    mockState = {isTop: true, stack: []}
+  })
+
+  afterEach(() => {
+    document.body.innerHTML = ''
+  })
+
+  it('logs the serialized field path of the object being opened', () => {
+    render(objectDialog({path: ['arr', {_key: 'k'}, 'title']}))
+
+    expect(log).toHaveBeenCalledWith(NestedDialogOpened, {path: 'arr[_key=="k"].title'})
+  })
+
+  it('prefers the absolute path over the relative one', () => {
+    render(objectDialog({path: ['title'], absolutePath: ['body', {_key: 'block'}, 'title']}))
+
+    expect(log).toHaveBeenCalledWith(NestedDialogOpened, {path: 'body[_key=="block"].title'})
+  })
+
+  it('logs an empty path when the child exposes none', () => {
+    render(objectDialog({}))
+
+    expect(log).toHaveBeenCalledWith(NestedDialogOpened, {path: ''})
+  })
+
+  it('logs once per open, not once per render', () => {
+    const {rerender} = render(objectDialog({path: ['arr', {_key: 'k'}]}))
+
+    rerender(objectDialog({path: ['arr', {_key: 'k'}]}))
+
+    expect(log).toHaveBeenCalledTimes(1)
+  })
+
+  it('logs once when the stack empties while the dialog stays mounted', () => {
+    const {rerender} = render(objectDialog({path: ['arr', {_key: 'k'}]}))
+
+    mockState.stack = [{id: 'dialog-1', path: ['arr', {_key: 'k'}]}]
+    rerender(objectDialog({path: ['arr', {_key: 'k'}]}))
+
+    // navigateTo filters out entries at or below the target depth, so selecting this dialog's own
+    // breadcrumb drops its entry and empties the stack without unmounting it.
+    mockState.stack = []
+    rerender(objectDialog({path: ['arr', {_key: 'k'}]}))
+
+    expect(log).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('EnhancedObjectDialog: header close button', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  afterEach(() => {
+    document.body.innerHTML = ''
+  })
+
+  it('steps back to the parent dialog when a nested dialog is closed with the header button', async () => {
+    mockState = {
+      isTop: true,
+      stack: [
+        {id: 'dialog-0', path: ['sections', {_key: 'a'}]},
+        {id: 'dialog-1', path: ['sections', {_key: 'a'}, 'photos', {_key: 'b'}]},
+      ],
+    }
+    renderDialog()
+
+    // The button hands its click event to `onClose`, which must not read as "close all"
+    await userEvent.click(screen.getByTestId('dialog-close'))
+
+    expect(close).toHaveBeenCalledTimes(1)
+    expect(close).toHaveBeenCalledWith({toParent: true})
+  })
+
+  it('closes the dialog when the header button is used on the only dialog in the stack', async () => {
+    mockState = {isTop: true, stack: [{id: 'dialog-1', path: ['sections', {_key: 'a'}]}]}
+    renderDialog()
+
+    await userEvent.click(screen.getByTestId('dialog-close'))
+
+    expect(close).toHaveBeenCalledTimes(1)
+    expect(close).toHaveBeenCalledWith()
   })
 })

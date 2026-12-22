@@ -3,12 +3,12 @@ import {isKeySegment, type Path, type SchemaType} from '@sanity/types'
 // oxlint-disable-next-line no-restricted-imports
 import {Badge, Button, Inline, useElementSize} from '@sanity/ui'
 // oxlint-disable-next-line no-restricted-imports
-import {Menu, MenuItem} from '@sanity/ui/menu'
+import {MenuItem} from '@sanity/ui/menu'
 import {isEqual} from '@sanity/util/paths'
 import {
   type PropsWithChildren,
   useCallback,
-  useContext,
+  use,
   useMemo,
   useState,
   type RefAttributes,
@@ -16,6 +16,7 @@ import {
 import {EnhancedObjectDialogScrollContext} from 'sanity/_singletons'
 import {Text, Box, Flex, PressArea} from 'ui5'
 
+import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {useFormValue} from '../../contexts/FormValue'
 import {useBreadcrumbPreview} from '../../hooks/useBreadcrumbPreview'
@@ -232,7 +233,7 @@ export function DialogBreadcrumbs({
   onClose,
 }: DialogBreadcrumbsProps): React.JSX.Element | null {
   const {onPathFocus, onPathOpen} = useFormCallbacks()
-  const scrollToTop = useContext(EnhancedObjectDialogScrollContext)
+  const scrollToTop = use(EnhancedObjectDialogScrollContext)
   const {schemaType: documentSchemaType} = useFormBuilder()
   const documentValue = useFormValue([])
   const [rootElement, setRootElement] = useState<HTMLDivElement | null>(null)
@@ -359,6 +360,10 @@ export function DialogBreadcrumbs({
             popover={{
               placement: 'bottom-start',
               portal: true,
+              // The breadcrumbs render in the dialog header, outside the dialog's scrolling
+              // content, which is the nearest boundary element. Measured against it the button
+              // always counts as hidden, and the menu would render with `display: none`.
+              referenceBoundary: rootElement ?? undefined,
             }}
             menu={
               <Menu>

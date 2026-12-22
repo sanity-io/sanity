@@ -5,17 +5,32 @@ import {
 } from '@sanity/client'
 import {useMemo} from 'react'
 import {useObservable, useObservableSubject} from 'react-rx'
-import {distinctUntilChanged, filter, map, merge, type Observable, of, scan, tap} from 'rxjs'
+import {
+  catchError,
+  distinctUntilChanged,
+  EMPTY,
+  filter,
+  map,
+  merge,
+  type Observable,
+  of,
+  scan,
+  tap,
+} from 'rxjs'
 
 import {
   type AddonDatasetQueryEvent,
   type AddonDatasetQueryStatusEvent,
   followAddonDatasetQuery,
+  type QueryListenerEvent,
 } from '../../store/addonDatasetListener/createAddonDatasetListenerStore'
 import {getPublishedId, isDraftId} from '../../util/draftUtils'
 import {type CommentDocument, type CommentsType, type Loadable} from '../types'
 import {buildCommentsQuery, matchesCommentsQuery} from './buildCommentsQuery'
-import {type CommentsApiListenerStore} from './createCommentsApiListenerStore'
+import {
+  type CommentsApiEmptyEvent,
+  type CommentsApiListenerStore,
+} from './createCommentsApiListenerStore'
 import {commentsReducer, type CommentsReducerAction, type CommentsReducerState} from './reducer'
 
 type DocumentId = string
@@ -60,7 +75,15 @@ interface CommentsStoreState extends CommentsReducerState {
   error: Error | null
 }
 
-type CommentsStoreAction = CommentsReducerAction | AddonDatasetQueryStatusEvent
+/** The listener reported no store. Stop loading and clear the error, but keep local comments. */
+interface CommentsSettledAction {
+  type: 'settled'
+}
+
+type CommentsStoreAction =
+  | CommentsReducerAction
+  | AddonDatasetQueryStatusEvent
+  | CommentsSettledAction
 
 const LOADING_STATE: CommentsStoreState = {comments: {}, loading: true, error: null}
 const IDLE_STATE: CommentsStoreState = {comments: {}, loading: false, error: null}
@@ -177,6 +200,8 @@ function commentsStoreReducer(
       return state.loading ? state : {...state, loading: true}
     case 'error':
       return {...state, error: action.error, loading: false}
+    case 'settled':
+      return state.loading || state.error ? {...state, loading: false, error: null} : state
     case 'COMMENTS_SET':
       return {
         ...state,
@@ -234,17 +259,32 @@ export function useCommentsStore(opts: CommentsStoreOptions): CommentsStoreRetur
       query,
       params,
     )
-    const remoteActions$ = listenerStore.events.pipe(
-      followAddonDatasetQuery<CommentDocument, CollaborationCommentDocument>(fetchComments),
-      map((event) => queryEventToOutcome(event, scope, transactionsIdMap)),
-      filter((outcome) => outcome !== null),
-      tap(({latestTransactionReceivedFor}) => {
-        // Let the consumer know that the latest transaction it started has been received
-        if (latestTransactionReceivedFor) {
-          onLatestTransactionIdReceived(latestTransactionReceivedFor)
-        }
-      }),
-      map(({action}) => action),
+    const remoteActions$ = merge(
+      // No organization store yet: there is nothing to fetch. Settling keeps comments that were
+      // added locally, such as one whose creation failed and can still be retried.
+      listenerStore.events.pipe(
+        filter((event): event is CommentsApiEmptyEvent => event.type === 'empty'),
+        map((): CommentsSettledAction => ({type: 'settled'})),
+        // A listener error must reach the query below, which reports it as an `error` action,
+        // rather than error the merged state from here
+        catchError(() => EMPTY),
+      ),
+      listenerStore.events.pipe(
+        filter(
+          (event): event is QueryListenerEvent<CollaborationCommentDocument> =>
+            event.type !== 'empty',
+        ),
+        followAddonDatasetQuery<CommentDocument, CollaborationCommentDocument>(fetchComments),
+        map((event) => queryEventToOutcome(event, scope, transactionsIdMap)),
+        filter((outcome) => outcome !== null),
+        tap(({latestTransactionReceivedFor}) => {
+          // Let the consumer know that the latest transaction it started has been received
+          if (latestTransactionReceivedFor) {
+            onLatestTransactionIdReceived(latestTransactionReceivedFor)
+          }
+        }),
+        map(({action}) => action),
+      ),
     )
 
     return merge(remoteActions$, localActions$).pipe(

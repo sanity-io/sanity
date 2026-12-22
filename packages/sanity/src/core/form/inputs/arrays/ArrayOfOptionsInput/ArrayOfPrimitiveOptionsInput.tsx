@@ -81,6 +81,9 @@ export function ArrayOfPrimitiveOptionsInput(props: ArrayOfPrimitivesInputProps)
       <Grid
         gap={2}
         gridTemplateColumns={`repeat(${isGrid ? Math.min(options.length, 4) : 1}, minmax(0, 1fr))`}
+        // The field's focus ref lands here, and a div only takes `focus()` (and scrolls into
+        // view) with a tabIndex. -1 keeps the checkboxes the only tab stops.
+        tabIndex={-1}
         {...elementProps}
       >
         {options.map((option, index) => {

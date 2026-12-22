@@ -2,6 +2,81 @@
 
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+## [7.1.0](https://github.com/sanity-io/sanity/compare/v7.0.0...v7.1.0) (2026-12-15)
+
+### Features
+
+* **vision:** show service worker answered queries in the Network tab ([#17393](https://github.com/sanity-io/sanity/issues/17393)) ([1fc0172](https://github.com/sanity-io/sanity/commit/1fc01726b7be7de41f221b132980c739e3167788))
+
+### Bug Fixes
+
+* **core:** rename the ui5 css variables the prefixed tokens bump missed ([#17316](https://github.com/sanity-io/sanity/issues/17316)) ([72cd19d](https://github.com/sanity-io/sanity/commit/72cd19d2a536d74b3fdf1f991047795cde64007d))
+* **deps:** update dependency motion to ^15.0.2 ([#17338](https://github.com/sanity-io/sanity/issues/17338)) ([1efd145](https://github.com/sanity-io/sanity/commit/1efd14502f51cfb7585e7e52e832f75ba71c0f5d))
+* **deps:** update dependency xstate to ^5.33.5 ([#17339](https://github.com/sanity-io/sanity/issues/17339)) ([25ee7d4](https://github.com/sanity-io/sanity/commit/25ee7d4213798a734e7e2dc9dc6478e2789e9713))
+* **deps:** update storybook monorepo to ^11.0.2 ([#17324](https://github.com/sanity-io/sanity/issues/17324)) ([5f4718d](https://github.com/sanity-io/sanity/commit/5f4718dccbbbceefb4b3924d9bc79fd2a11b521e))
+* **deps:** update storybook monorepo to ^11.0.5 ([#17341](https://github.com/sanity-io/sanity/issues/17341)) ([cc44dde](https://github.com/sanity-io/sanity/commit/cc44dde6d76906a9bd592ec49088d591378d0957))
+* **vision:** replace @sanity/ui code with lazy-loaded @pierre/highlights ([#17310](https://github.com/sanity-io/sanity/issues/17310)) ([e08c54b](https://github.com/sanity-io/sanity/commit/e08c54b56dee30fe979c8025d5668460ff08cd32))
+## [7.0.0](https://github.com/sanity-io/sanity/compare/v6.28.0...v7.0.0) (2026-12-08)
+
+### ⚠ BREAKING CHANGES
+
+* ⁶🤷⁷ ([#16057](https://github.com/sanity-io/sanity/issues/16057))
+* **engines:** set node baseline to 22.21 ([#17291](https://github.com/sanity-io/sanity/issues/17291))
+
+### Features
+
+* ⁶🤷⁷ ([#16057](https://github.com/sanity-io/sanity/issues/16057)) ([bd23c88](https://github.com/sanity-io/sanity/commit/bd23c8869687f89fd2b16fe53d600f0f9f713ef7))
+* **vision:** give every view-mode menu item an icon and always list documents ([#17296](https://github.com/sanity-io/sanity/issues/17296)) ([69ce514](https://github.com/sanity-io/sanity/commit/69ce514a09fa2fa04ca2e177f1dffceed18e1d88))
+* **vision:** put the view-mode switcher first in its toolbar row ([#17297](https://github.com/sanity-io/sanity/issues/17297)) ([da9c5cb](https://github.com/sanity-io/sanity/commit/da9c5cb1882f104972899262fa29f600e2697ca5))
+
+### Bug Fixes
+
+* **vision:** restore tab order and let the view menu size to its label ([#17295](https://github.com/sanity-io/sanity/issues/17295)) ([2e5df8e](https://github.com/sanity-io/sanity/commit/2e5df8eba859ab6eddaf1b365d3f8ef8722a6a82))
+
+### Miscellaneous Chores
+
+* **engines:** set node baseline to 22.21 ([#17291](https://github.com/sanity-io/sanity/issues/17291)) ([ef1e7ae](https://github.com/sanity-io/sanity/commit/ef1e7ae1bae154182b5ff9cf2fec369975dcc07f))
+## [6.28.0](https://github.com/sanity-io/sanity/compare/v6.27.0...v6.28.0) (2026-12-08)
+
+### Bug Fixes
+
+* **deps:** update dependency @sanity/icons to ^5.4.1 ([#17244](https://github.com/sanity-io/sanity/issues/17244)) ([d3be447](https://github.com/sanity-io/sanity/commit/d3be4477815078947e80bd9e7d3173a7b2d794af))
+## [6.26.0](https://github.com/sanity-io/sanity/compare/v6.25.0...v6.26.0) (2026-12-01)
+
+### Features
+
+* **vision:** drop the beta.redesign warning and make the option a type error ([#16568](https://github.com/sanity-io/sanity/issues/16568)) ([7c3761b](https://github.com/sanity-io/sanity/commit/7c3761b9dd420dd32f178acc531196ac0fe1625d))
+* **vision:** record usage of every classic vision action ([#16555](https://github.com/sanity-io/sanity/issues/16555)) ([5e2baa9](https://github.com/sanity-io/sanity/commit/5e2baa93b3fb98b1d55a530be7d56f450c2f1deb))
+* **vision:** remove the redesigned vision beta ([#16560](https://github.com/sanity-io/sanity/issues/16560)) ([997f2aa](https://github.com/sanity-io/sanity/commit/997f2aa135cf87e9d781dcfc40c81b834dad4bcc))
+* **vision:** stamp telemetry events with the package version ([#16586](https://github.com/sanity-io/sanity/issues/16586)) ([5c22983](https://github.com/sanity-io/sanity/commit/5c22983c5609af552af81b05b613f376a7d181b0))
+
+### Bug Fixes
+
+* **core:** fall back for unknown route and stored values used as lookup keys ([#16273](https://github.com/sanity-io/sanity/issues/16273)) ([ed1b6b2](https://github.com/sanity-io/sanity/commit/ed1b6b2ea2526102132d4638c4fc5af60b266260))
+* **core:** read preferences the instance cannot store as unset instead of throwing ([#16703](https://github.com/sanity-io/sanity/issues/16703)) ([56dd103](https://github.com/sanity-io/sanity/commit/56dd10353cf3807179e6ca23ba4b5855fbac476a))
+* **deps:** update codemirror ([#16692](https://github.com/sanity-io/sanity/issues/16692)) ([d5933c8](https://github.com/sanity-io/sanity/commit/d5933c832bc76b896f04da9e43e413688ea1b46c))
+## [6.25.0](https://github.com/sanity-io/sanity/compare/v6.24.0...v6.25.0) (2026-11-24)
+
+### Bug Fixes
+
+* **deps:** update dependency groq-js to ^2.0.2 ([#16207](https://github.com/sanity-io/sanity/issues/16207)) ([cc5e59c](https://github.com/sanity-io/sanity/commit/cc5e59c3399f13eddc8a87d1c29fce8337c67994))
+* **deps:** update dependency groq-js to ^2.0.3 ([#16210](https://github.com/sanity-io/sanity/issues/16210)) ([21574f9](https://github.com/sanity-io/sanity/commit/21574f955cd0b8166d738adba47acebcae9bae77))
+## [6.24.0](https://github.com/sanity-io/sanity/compare/v6.23.0...v6.24.0) (2026-11-17)
+
+### Features
+
+* **core:** read and write Studio preferences through the App SDK ([#16061](https://github.com/sanity-io/sanity/issues/16061)) ([d50d964](https://github.com/sanity-io/sanity/commit/d50d96424b3978196c75d0a291d9725ec85fa67f))
+* **vision:** record adoption of classic query operations ([#16074](https://github.com/sanity-io/sanity/issues/16074)) ([8dd2263](https://github.com/sanity-io/sanity/commit/8dd226352f995c5ddc1e23e8817eea8e15c7df72))
+
+### Bug Fixes
+
+* **deps:** update dependency @sanity/icons to ^5.3.0 ([#16010](https://github.com/sanity-io/sanity/issues/16010)) ([d55268c](https://github.com/sanity-io/sanity/commit/d55268cfd8cf0a76d1fada5daae1df00e2c674ee))
+* **deps:** update dependency @sanity/icons to ^5.4.0 ([#16130](https://github.com/sanity-io/sanity/issues/16130)) ([7c3b7e7](https://github.com/sanity-io/sanity/commit/7c3b7e75df4c7c5304e0c626020995563afdf96c))
+* **deps:** update dependency motion to ^14.12.0 ([#15961](https://github.com/sanity-io/sanity/issues/15961)) ([b06551e](https://github.com/sanity-io/sanity/commit/b06551ee1a48c310e9c213f75f511dd4b1f55f39))
+* **deps:** update dependency motion to ^14.13.0 ([#16054](https://github.com/sanity-io/sanity/issues/16054)) ([dd1106a](https://github.com/sanity-io/sanity/commit/dd1106af21de8d21661ed9e6016a21eb81350280))
+* **deps:** update dependency motion to ^14.14.0 ([#16125](https://github.com/sanity-io/sanity/issues/16125)) ([76ac983](https://github.com/sanity-io/sanity/commit/76ac983a24bc7fb1c46e81f7ed500e3b69219e6d))
+* **deps:** update dependency xstate to ^5.33.4 ([#15938](https://github.com/sanity-io/sanity/issues/15938)) ([91510b1](https://github.com/sanity-io/sanity/commit/91510b17258eec4a18e8ba2d1baf8c34b004ca69))
+* **vision:** match gutter background to editor and only highlight active line number ([#15577](https://github.com/sanity-io/sanity/issues/15577)) ([ca01867](https://github.com/sanity-io/sanity/commit/ca01867f20199060315a2a77405ab92c7877c383))
 ## [6.23.0](https://github.com/sanity-io/sanity/compare/v6.22.0...v6.23.0) (2026-11-10)
 
 ### Features

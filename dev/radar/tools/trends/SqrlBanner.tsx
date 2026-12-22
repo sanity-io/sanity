@@ -1,12 +1,12 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {ChevronUpIcon} from '@sanity/icons/ChevronUp'
-import {Badge, Button, Card, Spinner} from '@sanity/ui'
+import {Badge, Button, Card} from '@sanity/ui'
 import {ParentSize} from '@visx/responsive'
 import {useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {catchError, combineLatest, map, type Observable, of} from 'rxjs'
 import {useDocumentStore} from 'sanity'
-import {Text, Flex, Grid, VStack, Link} from 'ui5'
+import {Spinner, Text, Flex, Grid, VStack, Link} from 'ui5'
 
 import {CALIBRATION_EXPLAINER, type TrendTag} from './data'
 import {type DebugSource} from './debugData'
@@ -19,9 +19,11 @@ import {
   hostNote,
   orderedPillars,
   pillarLabelFor,
+  regressedInputPoints,
   regressedInputs,
   shapeSqrlSeries,
   SQRL_LATEST_QUERY,
+  SQRL_SERIES_BREAKS,
   SQRL_SERIES_QUERY,
   sqrlChanges,
   type SqrlChange,
@@ -97,8 +99,12 @@ function ChangeRow(props: {change: SqrlChange | null; label: string}) {
 
 function Headline(props: {latest: SqrlLatest; series: SqrlPoint[]; asOfMs: number}) {
   const {latest, series, asOfMs} = props
-  const changes = sqrlChanges(series, latest.score, asOfMs)
   const committedMs = new Date(latest.git.committedAt).getTime()
+  const changes = sqrlChanges(
+    series,
+    latest.score,
+    Number.isFinite(committedMs) ? committedMs : asOfMs,
+  )
   return (
     <VStack gap={3}>
       <div
@@ -171,6 +177,7 @@ function RegressedInputs(props: {latest: SqrlLatest}) {
       </Text>
     )
   }
+  const hasChangePoints = regressed.some((input) => typeof input.changePoints30d === 'number')
   return (
     <Card tone="critical" border padding={3} radius={2} data-testid="sqrl-regressed-inputs">
       <VStack gap={3}>
@@ -192,14 +199,15 @@ function RegressedInputs(props: {latest: SqrlLatest}) {
                 trim={true}
                 tone="critical"
               >
-                {formatSignedPoints(input.contributionPoints)} pts
+                {formatSignedPoints(regressedInputPoints(input))} pts
               </Text>
             </Flex>
           ))}
         </VStack>
         <Text size={0} muted as="div" trim={true} tone="critical">
-          Last 7 runs worse than the prior 21; points are the input&apos;s contribution against the
-          reference.
+          {hasChangePoints
+            ? "Last 7 runs worse than the prior 21; points are the input's contribution to the 30-day change."
+            : "Last 7 runs worse than the prior 21; points are the input's contribution against the reference."}
         </Text>
       </VStack>
     </Card>
@@ -298,7 +306,13 @@ function Summary(props: {
       ) : (
         <ParentSize debounceTime={50} style={{height: CHART_HEIGHT}}>
           {({width}) => (
-            <SqrlChart points={visibleSeries} tags={tags} width={width} height={CHART_HEIGHT} />
+            <SqrlChart
+              points={visibleSeries}
+              tags={tags}
+              breaks={SQRL_SERIES_BREAKS}
+              width={width}
+              height={CHART_HEIGHT}
+            />
           )}
         </ParentSize>
       )}
@@ -336,7 +350,11 @@ export function SqrlBanner(props: {
         />
         {state.status === 'loading' && (
           <Flex alignItems="center" justifyContent="center" padding={4}>
-            <Spinner muted />
+            <Spinner
+              style={{
+                color: 'var(--sui-foreground-low)',
+              }}
+            />
           </Flex>
         )}
         {state.status === 'error' && (

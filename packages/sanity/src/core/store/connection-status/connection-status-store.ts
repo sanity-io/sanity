@@ -29,12 +29,12 @@ const isUnauthorized = (error: unknown) =>
   (error instanceof WebSocketError || error instanceof RpcError) &&
   error.code === ERROR_CODES.UNAUTHORIZED
 
-/** @internal */
+/** @hidden @alpha */
 export type ConnectingStatus = {
   type: 'connecting'
 }
 
-/** @internal */
+/** @hidden @alpha */
 export type ErrorStatus = {
   type: 'error'
   error: Error
@@ -44,12 +44,12 @@ export type ErrorStatus = {
   retryAt: Date | null
 }
 
-/** @internal */
+/** @hidden @alpha */
 export type RetryingStatus = {
   type: 'retrying'
 }
 
-/** @internal */
+/** @hidden @alpha */
 export type ConnectedStatus = {type: 'connected'; lastHeartbeat: Date}
 
 /** @internal */

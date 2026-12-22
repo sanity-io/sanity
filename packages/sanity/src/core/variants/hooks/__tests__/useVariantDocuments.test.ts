@@ -19,9 +19,9 @@ const validateDocumentWithReferencesMock = vi.hoisted(() =>
 )
 
 const documentPreviewStoreMock = vi.hoisted(() => ({
-  unstable_observeDocumentIdSet: vi.fn(() => of({status: 'connected' as const, documentIds: []})),
-  unstable_observeDocument: vi.fn(() => of(null)),
-  unstable_observeDocumentPairAvailability: vi.fn(() =>
+  observeDocumentIdSet: vi.fn(() => of({status: 'connected' as const, documentIds: []})),
+  observeDocument: vi.fn(() => of(null)),
+  observeDocumentPairAvailability: vi.fn(() =>
     of({published: {available: true}, draft: {available: true}}),
   ),
 }))
@@ -39,12 +39,12 @@ describe('useVariantDocuments', () => {
   beforeEach(() => {
     resetBundleDocumentsCacheForTests()
     validateDocumentWithReferencesMock.mockClear()
-    documentPreviewStoreMock.unstable_observeDocumentIdSet.mockReset()
-    documentPreviewStoreMock.unstable_observeDocument.mockReset()
-    documentPreviewStoreMock.unstable_observeDocumentIdSet.mockReturnValue(
+    documentPreviewStoreMock.observeDocumentIdSet.mockReset()
+    documentPreviewStoreMock.observeDocument.mockReset()
+    documentPreviewStoreMock.observeDocumentIdSet.mockReturnValue(
       of({status: 'connected' as const, documentIds: []}),
     )
-    documentPreviewStoreMock.unstable_observeDocument.mockReturnValue(of(null))
+    documentPreviewStoreMock.observeDocument.mockReturnValue(of(null))
   })
 
   it('returns an empty result when no variant id is provided', async () => {
@@ -57,7 +57,7 @@ describe('useVariantDocuments', () => {
       results: [],
       error: null,
     })
-    expect(documentPreviewStoreMock.unstable_observeDocumentIdSet).not.toHaveBeenCalled()
+    expect(documentPreviewStoreMock.observeDocumentIdSet).not.toHaveBeenCalled()
   })
 
   it('queries variant membership with sanity::partOfVariant', async () => {
@@ -65,7 +65,7 @@ describe('useVariantDocuments', () => {
 
     renderHook(() => useVariantDocuments(variantAlphaAudience._id), {wrapper})
 
-    expect(documentPreviewStoreMock.unstable_observeDocumentIdSet).toHaveBeenCalledWith(
+    expect(documentPreviewStoreMock.observeDocumentIdSet).toHaveBeenCalledWith(
       'sanity::partOfVariant($variantId)',
       {variantId: 'alpha-audience'},
       {apiVersion: VARIANTS_STUDIO_CLIENT_OPTIONS.apiVersion},
@@ -88,12 +88,12 @@ describe('useVariantDocuments', () => {
       },
     }
 
-    documentPreviewStoreMock.unstable_observeDocumentIdSet.mockReturnValue(
+    documentPreviewStoreMock.observeDocumentIdSet.mockReturnValue(
       // @ts-expect-error -- pre-existing, fix later
       of({status: 'connected' as const, documentIds: [document._id]}),
     )
     // @ts-expect-error -- pre-existing, fix later
-    documentPreviewStoreMock.unstable_observeDocument.mockReturnValue(of(document))
+    documentPreviewStoreMock.observeDocument.mockReturnValue(of(document))
 
     const wrapper = await createTestProvider()
     const {result} = renderHook(() => useVariantDocuments(variantAlphaAudience._id), {wrapper})
@@ -102,9 +102,7 @@ describe('useVariantDocuments', () => {
       expect(result.current.results).toHaveLength(1)
     })
 
-    expect(documentPreviewStoreMock.unstable_observeDocument).toHaveBeenCalledWith(document._id, {
-      apiVersion: VARIANTS_STUDIO_CLIENT_OPTIONS.apiVersion,
-    })
+    expect(documentPreviewStoreMock.observeDocument).toHaveBeenCalledWith(document._id)
     expect(validateDocumentWithReferencesMock).toHaveBeenCalled()
     expect(result.current.results[0]?.validation.hasError).toBe(true)
     expect(result.current.results[0]?.validation.validation).toEqual([

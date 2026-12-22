@@ -1,12 +1,11 @@
 /**
  * Native URLPattern implementations compile a pattern's custom regexp groups with the RegExp `v`
- * (`unicodeSets`) flag, while `urlpattern-polyfill` still uses `u`. The `v` flag reserves
- * `( ) [ ] { } / - |` inside character classes, so regexps path-to-regexp v6 happily accepted —
- * `[a-z0-9-]+`, `[^/]+`, `[\w-]` — make `new URLPattern()` throw on a native implementation while
- * working on the polyfill.
+ * (`unicodeSets`) flag. The `v` flag reserves `( ) [ ] { } / - |` inside character classes, so
+ * regexps path-to-regexp v6 happily accepted — `[a-z0-9-]+`, `[^/]+`, `[\w-]` — make
+ * `new URLPattern()` throw.
  *
  * Escaping those characters produces a regexp that means the same thing and compiles under both
- * flags, so patterns behave the same on every implementation.
+ * `u` and `v`, so patterns studios wrote for path-to-regexp keep working.
  */
 
 /** `ClassSetSyntaxCharacter`s that must be escaped inside a `v`-mode character class. */

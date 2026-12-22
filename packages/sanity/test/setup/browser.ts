@@ -22,7 +22,7 @@ import '@repo/test-config/vitest/failOnReactDomPropWarnings'
 
 import {afterEach, beforeEach} from 'vitest'
 import {cleanup} from 'vitest-browser-react'
-import {page} from 'vitest/browser'
+import {page, server, userEvent} from 'vitest/browser'
 
 import {parkPointer, releaseFloatingUiSnapLock, removePointerPark} from '../browser/testHelpers'
 
@@ -56,6 +56,38 @@ beforeEach(async () => {
   await parkPointer()
 })
 
+// Playwright's Firefox driver sends a drag's `dragover` and `drop` without a pointer id, so
+// Firefox records them for pointer 0, while every other mouse event the driver sends is a pointer
+// of its own. Firefox keeps a hovering pointer at its last position and dispatches pointer
+// boundary events there after each layout change, so after a real drag pointer 0 stays at the
+// drop point, and every later test file on the same page gets `pointerover` and `:hover` on
+// whatever renders there while the mouse rests on the park. Only drag events move pointer 0, so
+// a test that started a real drag ends with one more drag, onto the park.
+let firefoxDragPointerOffPark = false
+if (server.browser === 'firefox') {
+  window.addEventListener(
+    'dragstart',
+    (event) => {
+      if (event.isTrusted) firefoxDragPointerOffPark = true
+    },
+    true,
+  )
+}
+
+async function dragFirefoxDragPointerOntoPark(park: HTMLElement): Promise<void> {
+  const handle = window.document.createElement('div')
+  handle.draggable = true
+  handle.style.cssText =
+    'position:fixed;right:40px;bottom:8px;width:16px;height:16px;z-index:2147483647'
+  window.document.body.appendChild(handle)
+  try {
+    await userEvent.dragAndDrop(page.elementLocator(handle), page.elementLocator(park))
+  } finally {
+    handle.remove()
+    firefoxDragPointerOffPark = false
+  }
+}
+
 // Unmount any rendered component trees between tests. Without this, each
 // test's render() stacks another tree in the DOM, so locators like
 // getByTestId('field-body') resolve ambiguously (or to a stale tree) in
@@ -81,7 +113,8 @@ afterEach(async () => {
   await cleanup()
   releaseFloatingUiSnapLock()
   await page.viewport(DEFAULT_VIEWPORT.width, DEFAULT_VIEWPORT.height)
-  await parkPointer()
+  const park = await parkPointer()
+  if (firefoxDragPointerOffPark) await dragFirefoxDragPointerOntoPark(park)
   removePointerPark()
 })
 

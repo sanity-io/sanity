@@ -53,8 +53,8 @@ describe('TasksStudioSidebar', () => {
   })
 
   it('reads as unavailable when the feature check failed, but can still be closed', async () => {
-    // A failed check leaves the plan unknown, so the sidebar fails closed like comments and
-    // scheduled publishing do, instead of exposing task creation
+    // A failed check leaves the plan unknown, so the sidebar fails closed like comments do,
+    // instead of exposing task creation
     await renderSidebar(null)
 
     expect(

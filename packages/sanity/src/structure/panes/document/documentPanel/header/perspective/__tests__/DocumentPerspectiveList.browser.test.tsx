@@ -1,22 +1,12 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {defineField, defineType} from '@sanity/types'
 import {type ReactNode} from 'react'
-import {
-  type EditStateFor,
-  getVersionFromId,
-  LocaleProvider,
-  type PerspectiveContextValue,
-  useActiveReleases,
-  useArchivedReleases,
-  useDocumentVersions,
-  type VersionInfoDocumentStub,
-} from 'sanity'
+import {type EditStateFor, type PerspectiveContextValue} from 'sanity'
 import {
   DocumentPaneContext,
   DocumentPaneInfoContext,
   PaneRouterContext,
   PerspectiveContext,
-  SingleDocReleaseContext,
 } from 'sanity/_singletons'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -24,6 +14,12 @@ import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../../test/browser/TestWrapper'
+import {LocaleProvider} from '../../../../../../../core/i18n/components/LocaleProvider'
+import {useDocumentVersions} from '../../../../../../../core/releases/hooks/useDocumentVersions'
+import {type VersionInfoDocumentStub} from '../../../../../../../core/releases/store/types'
+import {useActiveReleases} from '../../../../../../../core/releases/store/useActiveReleases'
+import {useArchivedReleases} from '../../../../../../../core/releases/store/useArchivedReleases'
+import {getVersionFromId} from '../../../../../../../core/util/draftUtils'
 import {type PaneRouterContextValue} from '../../../../../../components/paneRouter/types'
 import {type DocumentPaneContextValue} from '../../../../DocumentPaneContext'
 import {DocumentPerspectiveList} from '../DocumentPerspectiveList'
@@ -166,8 +162,6 @@ const paneRouter: PaneRouterContextValue = {
   createPathWithParams: () => '',
 }
 
-const singleDocRelease = {onSetScheduledDraftPerspective: noop}
-
 function editState(overrides: Partial<EditStateFor>): EditStateFor {
   return {
     id: DOCUMENT_ID,
@@ -202,15 +196,13 @@ function ListHarness(props: ListHarnessProps) {
   return (
     <LocaleProvider>
       <PerspectiveContext value={perspective}>
-        <SingleDocReleaseContext value={singleDocRelease}>
-          <PaneRouterContext value={paneRouter}>
-            <DocumentPaneInfoContext value={value}>
-              <DocumentPaneContext value={value}>
-                <div style={{display: 'flex', gap: 4}}>{children}</div>
-              </DocumentPaneContext>
-            </DocumentPaneInfoContext>
-          </PaneRouterContext>
-        </SingleDocReleaseContext>
+        <PaneRouterContext value={paneRouter}>
+          <DocumentPaneInfoContext value={value}>
+            <DocumentPaneContext value={value}>
+              <div style={{display: 'flex', gap: 4}}>{children}</div>
+            </DocumentPaneContext>
+          </DocumentPaneInfoContext>
+        </PaneRouterContext>
       </PerspectiveContext>
     </LocaleProvider>
   )

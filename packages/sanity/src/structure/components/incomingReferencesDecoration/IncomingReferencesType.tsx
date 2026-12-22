@@ -4,23 +4,19 @@ import {Card} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import {Suspense, use, useCallback, useEffect, useMemo, useState} from 'react'
 import {type ObservablePromise, useObservablePromise} from 'react-rx'
-import {
-  CommandList,
-  type CommandListRenderItemCallback,
-  DEFAULT_STUDIO_CLIENT_OPTIONS,
-  getDraftId,
-  getPublishedId,
-  isPublishedId,
-  LoadingBlock,
-  SanityDefaultPreview,
-  useClient,
-  useDocumentPreviewStore,
-  useSchema,
-  useSource,
-  useTranslation,
-} from 'sanity'
+import {useClient} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 import {Text, Flex, Box} from 'ui5'
 
+import {CommandList} from '../../../core/components/commandList/CommandList'
+import {type CommandListRenderItemCallback} from '../../../core/components/commandList/types'
+import {LoadingBlock} from '../../../core/components/loadingBlock/LoadingBlock'
+import {useSchema} from '../../../core/hooks/useSchema'
+import {SanityDefaultPreview} from '../../../core/preview/components/SanityDefaultPreview'
+import {useDocumentPreviewStore} from '../../../core/store/datastores'
+import {useWorkspace} from '../../../core/studio/workspace'
+import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../core/studioClient'
+import {getDraftId, getPublishedId, isPublishedId} from '../../../core/util/draftUtils'
 import {Button} from '../../../ui-components/button/Button'
 import {structureLocaleNamespace} from '../../i18n'
 import {useDocumentPane} from '../../panes/document/useDocumentPane'
@@ -54,8 +50,7 @@ export function IncomingReferencesType({
 }) {
   const documentPreviewStore = useDocumentPreviewStore()
   const {displayed} = useDocumentPane()
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {getClient} = useSource()
+  const {getClient} = useWorkspace()
   const displayedId = displayed?._id as string
   /**
    * `filter` is a function or a string, if it's a function it will get a new reference on every render

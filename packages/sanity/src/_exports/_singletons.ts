@@ -7,12 +7,14 @@ export {
   AssetLimitUpsellContext,
   type AssetLimitUpsellContextValue,
 } from '../_singletons/context/AssetLimitContext'
+export {BaseVariantComparisonContext} from '../_singletons/context/BaseVariantComparisonContext'
 export {CalendarContext} from '../_singletons/context/CalendarContext'
 export {
   ChangeIndicatorTrackerContextGetSnapshot,
   ChangeIndicatorTrackerContextStore,
 } from '../_singletons/context/ChangeIndicatorTrackerContexts'
 export {ColorSchemeSetValueContext} from '../_singletons/context/ColorSchemeSetValueContext'
+export {ColorSchemeSystemValueContext} from '../_singletons/context/ColorSchemeSystemValueContext'
 export {ColorSchemeValueContext} from '../_singletons/context/ColorSchemeValueContext'
 export {CommentInputContext} from '../_singletons/context/CommentInputContext'
 export {CommentInputContextV2} from '../_singletons/context/CommentInputContextV2'
@@ -36,9 +38,11 @@ export {
   type DialogStackContextValue,
   type DialogStackEntry,
 } from '../_singletons/context/DialogStackContext'
+export {CreateVariantInfoTooltipContext} from '../_singletons/context/CreateVariantInfoTooltipContext'
 export {DiffContext} from '../_singletons/context/DiffContext'
-export {DocumentActionPropsContext} from '../_singletons/context/DocumentActionPropsContext'
+export {DiffViewContext} from '../_singletons/context/DiffViewContext'
 export {DocumentActionsStateContext} from '../_singletons/context/DocumentActionsStateContext'
+export {DocumentBannerContext} from '../_singletons/context/DocumentBannerContext'
 export {DocumentChangeContext} from '../_singletons/context/DocumentChangeContext'
 export {
   DocumentDivergencesContext,
@@ -85,11 +89,11 @@ export {
   GetFormValueContext,
   type GetFormValueContextValue,
 } from '../_singletons/context/GetFormValueContext'
-export {HasUsedScheduledPublishingPromiseContext} from '../_singletons/context/HasUsedScheduledPublishingPromiseContext'
 export {
   HoveredFieldContext,
   type HoveredFieldContextValue,
 } from '../_singletons/context/HoveredFieldContext'
+export {InspectInspectorValueContext} from '../_singletons/context/InspectInspectorValueContext'
 export {IsLastPaneContext} from '../_singletons/context/IsLastPaneContext'
 export {
   LiveUserApplicationContext,
@@ -154,14 +158,6 @@ export {ResourceCacheContext} from '../_singletons/context/ResourceCacheContext'
 export {ReviewChangesContext} from '../_singletons/context/ReviewChangesContext'
 export {RouterContext} from '../_singletons/context/RouterContext'
 export {RouterHistoryContext} from '../_singletons/context/RouterHistoryContext'
-export {ScheduledPublishingEnabledContext} from '../_singletons/context/ScheduledPublishingEnabledContext'
-export {ScheduledPublishingModePromiseContext} from '../_singletons/context/ScheduledPublishingModePromiseContext'
-export {
-  SchedulePublishUpsellContext,
-  type SchedulePublishUpsellContextValue,
-} from '../_singletons/context/SchedulePublishingUpsellContext'
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-export {SchedulesContext} from '../_singletons/context/SchedulesContext'
 export {ScrollContext} from '../_singletons/context/ScrollContext'
 export {SearchContext} from '../_singletons/context/SearchContext'
 export {
@@ -170,6 +166,7 @@ export {
   type SelectedAnnotationsContextValue,
 } from '../_singletons/context/SelectedAnnotationsContext'
 export {
+  // oxlint-disable-next-line typescript/no-deprecated -- kept exported to avoid a breaking change; remove in the next major
   SingleDocReleaseContext,
   type SingleDocReleaseContextValue,
 } from '../_singletons/context/SingleDocReleaseContext'
@@ -181,8 +178,11 @@ export {
   SingleDocReleaseUpsellContext,
   type SingleDocReleaseUpsellContextValue,
 } from '../_singletons/context/SingleDocReleaseUpsellContext'
+export {
+  SortableItemHandleContext,
+  type SortableItemHandleContextValue,
+} from '../_singletons/context/SortableItemHandleContext'
 export {SortableItemIdContext} from '../_singletons/context/SortableItemIdContext'
-export {SourceContext} from '../_singletons/context/SourceContext'
 export {StructureToolContext} from '../_singletons/context/StructureToolContext'
 export {StudioAnnouncementContext} from '../_singletons/context/StudioAnnouncementsContext'
 export {StudioErrorHandlerContext} from '../_singletons/context/StudioErrorHandlerContext'
@@ -197,9 +197,9 @@ export {
   UnclaimedProjectContext,
   type UnclaimedProjectContextValue,
 } from '../_singletons/context/UnclaimedProjectContext'
-export {ValidationContext} from '../_singletons/context/ValidationContext'
 export {VariantsModePromiseContext} from '../_singletons/context/VariantsModePromiseContext'
 export {VariantsUpsellContext} from '../_singletons/context/VariantsUpsellContext'
+export {ValidationMarkersContext} from '../_singletons/context/ValidationMarkersContext'
 export {VirtualizerScrollInstanceContext} from '../_singletons/context/VirtualizerScrollInstanceContext'
 export {VisibleWorkspacesContext} from '../_singletons/context/VisibleWorkspacesContext'
 export {WorkspaceContext} from '../_singletons/context/WorkspaceContext'

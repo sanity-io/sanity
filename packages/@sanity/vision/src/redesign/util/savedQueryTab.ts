@@ -4,7 +4,7 @@ import JSON5 from 'json5'
 
 import {type QueryConfig} from '../../hooks/useSavedQueries'
 import {isPlainObject} from '../../util/isPlainObject'
-import {type ParsedQueryUrl} from '../../util/parseQueryUrl'
+import {parseQueryUrl, type ParsedQueryUrl} from '../../util/parseQueryUrl'
 import {type VisionTab, type VisionTabInit, type VisionTabOptions} from '../store/types'
 
 /**
@@ -25,7 +25,7 @@ export function parsedQueryToTabInit(parsed: ParsedQueryUrl): VisionTabInit {
   }
   if (parsed.isKnownDataset) {
     // A URL names its dataset, so the tab stops following the workspace's
-    options.datasetMode = 'pinned'
+    options.datasetMode = 'override'
     options.dataset = parsed.dataset
   }
   if (parsed.apiVersion) {
@@ -42,9 +42,48 @@ export function parsedQueryToTabInit(parsed: ParsedQueryUrl): VisionTabInit {
   return {query: parsed.query, rawParams: parsed.rawParams, options}
 }
 
+/**
+ * A saved query's URL, parsed, with the query and params of a shared one as its collaborators
+ * have edited them (`QueryConfig.query`), which its URL may not have caught up with
+ */
+export function parseSavedQuery(
+  saved: QueryConfig,
+  datasets: readonly string[],
+): ParsedQueryUrl | null {
+  const parsed = parseQueryUrl(saved.url, datasets)
+  if (!parsed) return null
+  return {
+    ...parsed,
+    query: saved.query ?? parsed.query,
+    rawParams: saved.rawParams ?? parsed.rawParams,
+  }
+}
+
 /** Like `parsedQueryToTabInit`, also applying the saved query's title (clearing a stale one) */
 export function savedQueryToTabInit(saved: QueryConfig, parsed: ParsedQueryUrl): VisionTabInit {
   return {...parsedQueryToTabInit(parsed), title: saved.title}
+}
+
+/**
+ * The shared query a tab is shared as (`VisionTab.sharedId`), while it is still shared and the
+ * current user is its author
+ */
+export function findSharedQuery(tab: VisionTab, queries: QueryConfig[]): QueryConfig | undefined {
+  const {sharedId} = tab
+  if (sharedId === undefined) return undefined
+  return queries.find(
+    (query) => query._key === sharedId && query.shared && query.isOwnedByCurrentUser,
+  )
+}
+
+/** The shared query a tab is linked to (`VisionTab.sharedId`) while it is still shared, whoever authored it */
+export function findLinkedSharedQuery(
+  tab: VisionTab,
+  queries: QueryConfig[],
+): QueryConfig | undefined {
+  const {sharedId} = tab
+  if (sharedId === undefined) return undefined
+  return queries.find((query) => query._key === sharedId && query.shared)
 }
 
 /** The request a tab would send right now, as far as a saved URL states it (`resolveRequestOptions`) */

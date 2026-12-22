@@ -52,7 +52,6 @@ function preventWheel(event: WheelEvent) {
   }
 }
 /**
- *
  * @hidden
  * @beta
  */

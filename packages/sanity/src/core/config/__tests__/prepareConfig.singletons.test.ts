@@ -3,7 +3,7 @@ import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {type ResolvedTemplate} from '../../templates/types'
 import {type DocumentActionComponent} from '../document/actions'
-import {createSourceFromConfig} from '../resolveConfig'
+import {createWorkspaceFromConfig} from '../resolveConfig'
 import {type DocumentActionsContext, type SingletonDefinition} from '../types'
 
 const projectId = 'ppsg7ml5'
@@ -30,7 +30,7 @@ const seoSchema = defineType({
 describe('prepareConfig — singleton registry validation', () => {
   it('rejects a singleton referencing a schema type that does not exist', async () => {
     await expect(
-      createSourceFromConfig({
+      createWorkspaceFromConfig({
         projectId,
         dataset,
         schema: {types: [settingsSchema]},
@@ -43,7 +43,7 @@ describe('prepareConfig — singleton registry validation', () => {
 
   it('rejects a singleton referencing a non-document schema type', async () => {
     await expect(
-      createSourceFromConfig({
+      createWorkspaceFromConfig({
         projectId,
         dataset,
         schema: {types: [settingsSchema, seoSchema]},
@@ -56,7 +56,7 @@ describe('prepareConfig — singleton registry validation', () => {
 
   it('rejects an empty `id`', async () => {
     await expect(
-      createSourceFromConfig({
+      createWorkspaceFromConfig({
         projectId,
         dataset,
         schema: {types: [settingsSchema]},
@@ -69,7 +69,7 @@ describe('prepareConfig — singleton registry validation', () => {
 
   it('rejects an empty `documentId`', async () => {
     await expect(
-      createSourceFromConfig({
+      createWorkspaceFromConfig({
         projectId,
         dataset,
         schema: {types: [settingsSchema]},
@@ -82,7 +82,7 @@ describe('prepareConfig — singleton registry validation', () => {
 
   it('rejects a `documentId` with the `drafts.` prefix', async () => {
     await expect(
-      createSourceFromConfig({
+      createWorkspaceFromConfig({
         projectId,
         dataset,
         schema: {types: [settingsSchema]},
@@ -95,7 +95,7 @@ describe('prepareConfig — singleton registry validation', () => {
 
   it('rejects a `documentId` with the `versions.` prefix', async () => {
     await expect(
-      createSourceFromConfig({
+      createWorkspaceFromConfig({
         projectId,
         dataset,
         schema: {types: [settingsSchema]},
@@ -110,7 +110,7 @@ describe('prepareConfig — singleton registry validation', () => {
 
   it('rejects a `documentId` containing illegal characters', async () => {
     await expect(
-      createSourceFromConfig({
+      createWorkspaceFromConfig({
         projectId,
         dataset,
         schema: {types: [settingsSchema]},
@@ -123,7 +123,7 @@ describe('prepareConfig — singleton registry validation', () => {
 
   it('rejects an `id` containing characters Structure Tool node ids disallow', async () => {
     await expect(
-      createSourceFromConfig({
+      createWorkspaceFromConfig({
         projectId,
         dataset,
         schema: {types: [settingsSchema]},
@@ -136,7 +136,7 @@ describe('prepareConfig — singleton registry validation', () => {
 
   it('rejects an `id` using the reserved `__edit__` prefix', async () => {
     await expect(
-      createSourceFromConfig({
+      createWorkspaceFromConfig({
         projectId,
         dataset,
         schema: {types: [settingsSchema]},
@@ -153,7 +153,7 @@ describe('prepareConfig — singleton registry validation', () => {
     // The default structure renders a document type list item keyed `article`
     // and a singleton item keyed `article` in the same list.
     await expect(
-      createSourceFromConfig({
+      createWorkspaceFromConfig({
         projectId,
         dataset,
         schema: {types: [settingsSchema, articleSchema]},
@@ -167,20 +167,20 @@ describe('prepareConfig — singleton registry validation', () => {
   it('allows an `id` matching a schema type name that a singleton claims', async () => {
     // The string shorthand always produces this shape. The claimed type is
     // filtered out of the default lists, so nothing collides.
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       schema: {types: [settingsSchema, articleSchema]},
       document: {singletons: ['settings']},
     })
 
-    expect(source.document.singletons).toEqual([
+    expect(workspace.document.singletons).toEqual([
       {id: 'settings', documentId: 'settings', schemaType: 'settings'},
     ])
   })
 
   it('rejects duplicate definition ids, listing every offender in a single error', async () => {
-    const error = await createSourceFromConfig({
+    const error = await createWorkspaceFromConfig({
       projectId,
       dataset,
       schema: {types: [settingsSchema, articleSchema]},
@@ -199,7 +199,7 @@ describe('prepareConfig — singleton registry validation', () => {
   })
 
   it('rejects duplicate document ids, listing every offender in a single error', async () => {
-    const error = await createSourceFromConfig({
+    const error = await createWorkspaceFromConfig({
       projectId,
       dataset,
       schema: {types: [settingsSchema, articleSchema]},
@@ -220,7 +220,7 @@ describe('prepareConfig — singleton registry validation', () => {
   })
 
   it('aggregates multiple validation failures rather than throwing on the first', async () => {
-    const error = await createSourceFromConfig({
+    const error = await createWorkspaceFromConfig({
       projectId,
       dataset,
       schema: {types: [settingsSchema]},
@@ -242,14 +242,14 @@ describe('prepareConfig — singleton registry validation', () => {
 })
 
 describe('prepareConfig — singleton registry resolution', () => {
-  it('exposes resolved definitions on `source.document.singletons`', async () => {
+  it('exposes resolved definitions on `workspace.document.singletons`', async () => {
     const definition: SingletonDefinition = {
       id: 'settingsSingleton',
       documentId: 'settingsDocument',
       schemaType: 'settings',
     }
 
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       schema: {types: [settingsSchema]},
@@ -258,11 +258,11 @@ describe('prepareConfig — singleton registry resolution', () => {
       },
     })
 
-    expect(source.document.singletons).toEqual([definition])
+    expect(workspace.document.singletons).toEqual([definition])
   })
 
   it('exposes an inherited `id` when the definition omits it', async () => {
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       schema: {types: [settingsSchema]},
@@ -271,13 +271,13 @@ describe('prepareConfig — singleton registry resolution', () => {
       },
     })
 
-    expect(source.document.singletons).toEqual([
+    expect(workspace.document.singletons).toEqual([
       {id: 'settingsDocument', documentId: 'settingsDocument', schemaType: 'settings'},
     ])
   })
 
   it('rejects an explicit `id` colliding with an inherited one', async () => {
-    const error = await createSourceFromConfig({
+    const error = await createWorkspaceFromConfig({
       projectId,
       dataset,
       schema: {types: [settingsSchema, articleSchema]},
@@ -296,7 +296,7 @@ describe('prepareConfig — singleton registry resolution', () => {
   })
 
   it('expands the string shorthand before exposing definitions', async () => {
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       schema: {types: [settingsSchema]},
@@ -305,23 +305,23 @@ describe('prepareConfig — singleton registry resolution', () => {
       },
     })
 
-    expect(source.document.singletons).toEqual([
+    expect(workspace.document.singletons).toEqual([
       {id: 'settings', documentId: 'settings', schemaType: 'settings'},
     ])
   })
 
   it('resolves to an empty registry when no singletons are configured', async () => {
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       schema: {types: [settingsSchema]},
     })
 
-    expect(source.document.singletons).toEqual([])
+    expect(workspace.document.singletons).toEqual([])
   })
 
   it('supports a resolver function receiving previously resolved definitions', async () => {
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       schema: {types: [settingsSchema, articleSchema]},
@@ -333,13 +333,13 @@ describe('prepareConfig — singleton registry resolution', () => {
       },
     })
 
-    expect(source.document.singletons).toEqual([
+    expect(workspace.document.singletons).toEqual([
       {id: 'promotedArticle', documentId: 'promotedArticle', schemaType: 'article'},
     ])
   })
 
   it('allows multiple singletons to share a schema type', async () => {
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       schema: {types: [articleSchema]},
@@ -351,7 +351,7 @@ describe('prepareConfig — singleton registry resolution', () => {
       },
     })
 
-    expect(source.document.singletons).toHaveLength(2)
+    expect(workspace.document.singletons).toHaveLength(2)
   })
 })
 
@@ -363,7 +363,7 @@ const settingsSingleton: SingletonDefinition = {
 
 describe('prepareConfig — singleton templates and new-document-options filtering', () => {
   it('replaces the plain per-type template with a tagged singleton template', async () => {
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       schema: {types: [settingsSchema, articleSchema]},
@@ -371,8 +371,8 @@ describe('prepareConfig — singleton templates and new-document-options filteri
     })
 
     // The singleton definition gets its own template, tagged with the
-    // definition id, keeping an initial-value source in `source.templates`.
-    const singletonTemplate = source.templates.find(
+    // definition id, keeping an initial-value source in `workspace.templates`.
+    const singletonTemplate = workspace.templates.find(
       (template) => template.singleton === 'settingsSingleton',
     )
     expect(singletonTemplate).toBeDefined()
@@ -381,15 +381,15 @@ describe('prepareConfig — singleton templates and new-document-options filteri
 
     // The plain per-type template is not generated for singleton-claimed
     // types…
-    expect(source.templates.find((template) => template.id === 'settings')).toBeUndefined()
+    expect(workspace.templates.find((template) => template.id === 'settings')).toBeUndefined()
     // …but is for ordinary types.
-    const articleTemplate = source.templates.find((template) => template.id === 'article')
+    const articleTemplate = workspace.templates.find((template) => template.id === 'article')
     expect(articleTemplate).toBeDefined()
     expect(articleTemplate?.singleton).toBeUndefined()
   })
 
   it('uses `definition.initialValue` for the singleton template, falling back to the schema type', async () => {
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       schema: {types: [settingsSchema, articleSchema]},
@@ -401,47 +401,47 @@ describe('prepareConfig — singleton templates and new-document-options filteri
       },
     })
 
-    const settingsTemplate = source.templates.find(
+    const settingsTemplate = workspace.templates.find(
       (template) => template.singleton === 'settingsSingleton',
     )
     expect(settingsTemplate?.value).toEqual({title: 'From the definition'})
 
     // No definition-level initial value → the schema type's applies.
-    const articleTemplate = source.templates.find(
+    const articleTemplate = workspace.templates.find(
       (template) => template.singleton === 'featuredArticle',
     )
     expect(articleTemplate?.value).toEqual({_type: 'article'})
   })
 
   it('removes the auto-generated new-document option for singleton schema types', async () => {
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       schema: {types: [settingsSchema, articleSchema]},
       document: {singletons: [settingsSingleton]},
     })
 
-    const globalOptions = source.document.resolveNewDocumentOptions({type: 'global'})
+    const globalOptions = workspace.document.resolveNewDocumentOptions({type: 'global'})
     const schemaTypes = new Set(globalOptions.map((item) => item.schemaType))
     expect(schemaTypes.has('settings')).toBe(false)
     expect(schemaTypes.has('article')).toBe(true)
   })
 
   it('filters the structure and document creation contexts too', async () => {
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       schema: {types: [settingsSchema, articleSchema]},
       document: {singletons: [settingsSingleton]},
     })
 
-    const structureOptions = source.document.resolveNewDocumentOptions({
+    const structureOptions = workspace.document.resolveNewDocumentOptions({
       type: 'structure',
       schemaType: 'settings',
     })
     expect(structureOptions).toEqual([])
 
-    const documentOptions = source.document.resolveNewDocumentOptions({
+    const documentOptions = workspace.document.resolveNewDocumentOptions({
       type: 'document',
       documentId: 'settingsDocument',
       schemaType: 'settings',
@@ -451,7 +451,7 @@ describe('prepareConfig — singleton templates and new-document-options filteri
   })
 
   it('keeps untagged user-defined templates for a schema type shared with a singleton', async () => {
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       schema: {
@@ -477,7 +477,7 @@ describe('prepareConfig — singleton templates and new-document-options filteri
       document: {singletons: [settingsSingleton]},
     })
 
-    const globalOptions = source.document.resolveNewDocumentOptions({type: 'global'})
+    const globalOptions = workspace.document.resolveNewDocumentOptions({type: 'global'})
     const templateIds = new Set(globalOptions.map((item) => item.templateId))
     // The explicit untagged templates are offered…
     expect(templateIds.has('settings-with-defaults')).toBe(true)
@@ -493,7 +493,7 @@ describe('prepareConfig — singleton templates and new-document-options filteri
     // doesn't expose the `singleton` tag, but the spread preserves it, so the
     // template keeps benefiting initial value resolution without becoming a
     // create option.
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       schema: {
@@ -508,18 +508,18 @@ describe('prepareConfig — singleton templates and new-document-options filteri
       document: {singletons: [settingsSingleton]},
     })
 
-    const settingsTemplate = source.templates.find(
+    const settingsTemplate = workspace.templates.find(
       (template) => template.singleton === 'settingsSingleton',
     )
     expect(settingsTemplate?.value).toEqual({title: 'Customised'})
 
-    const globalOptions = source.document.resolveNewDocumentOptions({type: 'global'})
+    const globalOptions = workspace.document.resolveNewDocumentOptions({type: 'global'})
     const templateIds = new Set(globalOptions.map((item) => item.templateId))
     expect(templateIds.has('settingsSingleton')).toBe(false)
   })
 
   it('drops singleton templates re-added by a newDocumentOptions reducer', async () => {
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       schema: {types: [settingsSchema, articleSchema]},
@@ -529,12 +529,12 @@ describe('prepareConfig — singleton templates and new-document-options filteri
       },
     })
 
-    const globalOptions = source.document.resolveNewDocumentOptions({type: 'global'})
+    const globalOptions = workspace.document.resolveNewDocumentOptions({type: 'global'})
     const templateIds = new Set(globalOptions.map((item) => item.templateId))
     expect(templateIds.has('settingsSingleton')).toBe(false)
     expect(templateIds.has('article')).toBe(true)
 
-    const structureOptions = source.document.resolveNewDocumentOptions({
+    const structureOptions = workspace.document.resolveNewDocumentOptions({
       type: 'structure',
       schemaType: 'settings',
     })
@@ -543,7 +543,7 @@ describe('prepareConfig — singleton templates and new-document-options filteri
 
   it('rejects an untagged template reusing a singleton definition id', async () => {
     await expect(
-      createSourceFromConfig({
+      createWorkspaceFromConfig({
         projectId,
         dataset,
         schema: {
@@ -565,7 +565,7 @@ describe('prepareConfig — singleton templates and new-document-options filteri
 
   it('rejects multiple templates tagged with the same singleton definition id', async () => {
     await expect(
-      createSourceFromConfig({
+      createWorkspaceFromConfig({
         projectId,
         dataset,
         schema: {
@@ -593,7 +593,7 @@ describe('prepareConfig — singleton templates and new-document-options filteri
 
   it('rejects a template tagged with an unregistered singleton definition id', async () => {
     await expect(
-      createSourceFromConfig({
+      createWorkspaceFromConfig({
         projectId,
         dataset,
         schema: {
@@ -628,10 +628,10 @@ describe('prepareConfig — singleton context injection', () => {
     consoleWarnSpy.mockRestore()
   })
 
-  async function createSingletonSource(
+  async function createSingletonWorkspace(
     onActionsContext: (receivedContext: DocumentActionsContext) => void,
   ) {
-    return createSourceFromConfig({
+    return createWorkspaceFromConfig({
       projectId,
       dataset,
       schema: {types: [settingsSchema, articleSchema]},
@@ -647,11 +647,11 @@ describe('prepareConfig — singleton context injection', () => {
 
   it('injects `context.singleton` for the published document id', async () => {
     let received: DocumentActionsContext | undefined
-    const source = await createSingletonSource((receivedContext) => {
+    const workspace = await createSingletonWorkspace((receivedContext) => {
       received = receivedContext
     })
 
-    source.document.actions({
+    workspace.document.actions({
       schemaType: 'settings',
       documentId: 'settingsDocument',
       versionType: 'published',
@@ -662,11 +662,11 @@ describe('prepareConfig — singleton context injection', () => {
 
   it('injects `context.singleton` for draft and version document ids', async () => {
     let received: DocumentActionsContext | undefined
-    const source = await createSingletonSource((receivedContext) => {
+    const workspace = await createSingletonWorkspace((receivedContext) => {
       received = receivedContext
     })
 
-    source.document.actions({
+    workspace.document.actions({
       schemaType: 'settings',
       documentId: 'drafts.settingsDocument',
       versionType: 'draft',
@@ -674,7 +674,7 @@ describe('prepareConfig — singleton context injection', () => {
     })
     expect(received?.singleton).toBe('settingsSingleton')
 
-    source.document.actions({
+    workspace.document.actions({
       schemaType: 'settings',
       documentId: 'versions.rRelease.settingsDocument',
       versionType: 'version',
@@ -685,11 +685,11 @@ describe('prepareConfig — singleton context injection', () => {
 
   it('leaves `context.singleton` undefined for unrelated documents', async () => {
     let received: DocumentActionsContext | undefined
-    const source = await createSingletonSource((receivedContext) => {
+    const workspace = await createSingletonWorkspace((receivedContext) => {
       received = receivedContext
     })
 
-    source.document.actions({
+    workspace.document.actions({
       schemaType: 'article',
       documentId: 'someArticle',
       versionType: 'published',
@@ -700,11 +700,11 @@ describe('prepareConfig — singleton context injection', () => {
 
   it('leaves `context.singleton` undefined (and warns) when the schema type does not match', async () => {
     let received: DocumentActionsContext | undefined
-    const source = await createSingletonSource((receivedContext) => {
+    const workspace = await createSingletonWorkspace((receivedContext) => {
       received = receivedContext
     })
 
-    source.document.actions({
+    workspace.document.actions({
       schemaType: 'article',
       documentId: 'settingsDocument',
       versionType: 'published',
@@ -719,7 +719,7 @@ describe('prepareConfig — singleton context injection', () => {
   it('injects `context.singleton` into badge, inspector, field action, comments, and ask-to-edit contexts', async () => {
     const receivedSingletons: Record<string, string | undefined> = {}
 
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       schema: {types: [settingsSchema]},
@@ -752,18 +752,18 @@ describe('prepareConfig — singleton context injection', () => {
       },
     })
 
-    source.document.badges({schemaType: 'settings', documentId: 'settingsDocument'})
-    source.document.inspectors({documentType: 'settings', documentId: 'settingsDocument'})
-    source.document.unstable_fieldActions({
+    workspace.document.badges({schemaType: 'settings', documentId: 'settingsDocument'})
+    workspace.document.inspectors({documentType: 'settings', documentId: 'settingsDocument'})
+    workspace.document.unstable_fieldActions({
       documentType: 'settings',
       documentId: 'settingsDocument',
-      schemaType: source.schema.get('settings')!,
+      schemaType: workspace.schema.get('settings')!,
     })
-    source.document.comments.enabled({
+    workspace.document.comments.enabled({
       documentType: 'settings',
       documentId: 'settingsDocument',
     })
-    source.document.askToEdit.enabled({
+    workspace.document.askToEdit.enabled({
       documentType: 'settings',
       documentId: 'settingsDocument',
     })
@@ -787,7 +787,7 @@ describe('prepareConfig — singleton duplicate action filtering', () => {
   })
 
   it('removes the duplicate action for singleton documents only', async () => {
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       schema: {types: [settingsSchema, articleSchema]},
@@ -797,7 +797,7 @@ describe('prepareConfig — singleton duplicate action filtering', () => {
       },
     })
 
-    const settingsActions = source.document.actions({
+    const settingsActions = workspace.document.actions({
       schemaType: 'settings',
       documentId: 'settingsDocument',
       versionType: 'published',
@@ -806,7 +806,7 @@ describe('prepareConfig — singleton duplicate action filtering', () => {
     expect(settingsActions.find((action) => action.action === 'duplicate')).toBeUndefined()
     expect(settingsActions.find((action) => action.action === 'publish')).toBeDefined()
 
-    const articleActions = source.document.actions({
+    const articleActions = workspace.document.actions({
       schemaType: 'article',
       documentId: 'someArticle',
       versionType: 'published',
@@ -816,7 +816,7 @@ describe('prepareConfig — singleton duplicate action filtering', () => {
   })
 
   it('cannot be bypassed by a user resolver that re-adds the duplicate action', async () => {
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       schema: {types: [settingsSchema]},
@@ -828,7 +828,7 @@ describe('prepareConfig — singleton duplicate action filtering', () => {
       },
     })
 
-    const settingsActions = source.document.actions({
+    const settingsActions = workspace.document.actions({
       schemaType: 'settings',
       documentId: 'settingsDocument',
       versionType: 'published',
@@ -847,7 +847,7 @@ const campaignSchema = defineType({
 
 describe('prepareConfig — `allowNonSingletonDocuments`', () => {
   it('keeps the plain per-type template for the singleton schema type', async () => {
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       schema: {types: [settingsSchema, campaignSchema]},
@@ -860,23 +860,23 @@ describe('prepareConfig — `allowNonSingletonDocuments`', () => {
     })
 
     // The plain template is generated as it would be without a singleton…
-    const campaignTemplate = source.templates.find((template) => template.id === 'campaign')
+    const campaignTemplate = workspace.templates.find((template) => template.id === 'campaign')
     expect(campaignTemplate).toMatchObject({
       schemaType: 'campaign',
       value: {title: 'Untitled campaign'},
     })
     expect(campaignTemplate?.singleton).toBeUndefined()
     // …alongside the singleton's own tagged template.
-    expect(source.templates.find((template) => template.singleton === 'spring')).toBeDefined()
+    expect(workspace.templates.find((template) => template.singleton === 'spring')).toBeDefined()
     // Singletons without the option still claim their type exclusively: the
     // only `settings` template is the singleton's own tagged one.
-    expect(source.templates.filter((template) => template.schemaType === 'settings')).toMatchObject(
-      [{singleton: 'settings'}],
-    )
+    expect(
+      workspace.templates.filter((template) => template.schemaType === 'settings'),
+    ).toMatchObject([{singleton: 'settings'}])
   })
 
   it('offers the plain template, but not the singleton template, as a create option', async () => {
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       schema: {types: [settingsSchema, campaignSchema]},
@@ -888,21 +888,21 @@ describe('prepareConfig — `allowNonSingletonDocuments`', () => {
       },
     })
 
-    const globalTemplateIds = source.document
+    const globalTemplateIds = workspace.document
       .resolveNewDocumentOptions({type: 'global'})
       .map((item) => item.templateId)
     expect(globalTemplateIds).toContain('campaign')
     expect(globalTemplateIds).not.toContain('spring')
     expect(globalTemplateIds).not.toContain('settings')
 
-    const structureTemplateIds = source.document
+    const structureTemplateIds = workspace.document
       .resolveNewDocumentOptions({type: 'structure', schemaType: 'campaign'})
       .map((item) => item.templateId)
     expect(structureTemplateIds).toEqual(['campaign'])
   })
 
   it('keeps the plain template when only one of several singletons sharing a type sets it', async () => {
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       schema: {types: [campaignSchema]},
@@ -914,14 +914,14 @@ describe('prepareConfig — `allowNonSingletonDocuments`', () => {
       },
     })
 
-    const globalTemplateIds = source.document
+    const globalTemplateIds = workspace.document
       .resolveNewDocumentOptions({type: 'global'})
       .map((item) => item.templateId)
     expect(globalTemplateIds).toEqual(['campaign'])
   })
 
   it('removes the plain template when the option is `false`', async () => {
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       schema: {types: [campaignSchema]},
@@ -932,13 +932,13 @@ describe('prepareConfig — `allowNonSingletonDocuments`', () => {
       },
     })
 
-    expect(source.templates.find((template) => template.id === 'campaign')).toBeUndefined()
-    expect(source.document.resolveNewDocumentOptions({type: 'global'})).toEqual([])
+    expect(workspace.templates.find((template) => template.id === 'campaign')).toBeUndefined()
+    expect(workspace.document.resolveNewDocumentOptions({type: 'global'})).toEqual([])
   })
 
   it('rejects an `id` equal to the schema type name, which the plain template and list item use', async () => {
     await expect(
-      createSourceFromConfig({
+      createWorkspaceFromConfig({
         projectId,
         dataset,
         schema: {types: [campaignSchema]},

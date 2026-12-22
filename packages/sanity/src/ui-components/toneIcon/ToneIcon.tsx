@@ -17,8 +17,8 @@ export const ToneIcon = ({
       style={
         {
           '--card-icon-color': `var(--card-badge-${tone}-icon-color)`,
-          '--icon-color': `var(--card-badge-${tone}-icon-color)`,
-        } as CSSProperties
+          '--sui-icon-color': `var(--card-badge-${tone}-icon-color)`,
+        } as CSSProperties & {'--sui-icon-color': string}
       }
     />
   )

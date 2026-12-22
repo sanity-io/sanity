@@ -2,7 +2,7 @@ import {buildTheme, type RootTheme} from '@sanity/ui/theme'
 import {of} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type Source, type WorkspaceSummary} from '../../../config/types'
+import {type Workspace, type WorkspaceSummary} from '../../../config/types'
 import {type AuthStore} from '../../../store/auth/types'
 import {type UserApplication} from '../../../store/userApplications'
 import {fetchCanDeployStudio} from '../canDeployStudio'
@@ -34,10 +34,10 @@ describe('registerStudioManifest', () => {
     id: 'app-123',
     type: 'studio',
     projectId: 'app-project',
-    urlType: 'internal',
-    appHost: 'test-studio',
-    // @ts-expect-error -- pre-existing, fix later
-    apiHost: 'https://api.sanity.io',
+    organizationId: 'org-1',
+    slug: 'test-studio',
+    externalUrl: null,
+    isLegacy: true,
   }
 
   beforeEach(() => {
@@ -73,11 +73,11 @@ describe('registerStudioManifest', () => {
       'schemaDescriptorId' in overrides ? overrides.schemaDescriptorId : 'schema-123'
     const mediaLibrary = overrides.mediaLibrary
 
-    const mockSource = {
+    const mockWorkspace = {
       __internal: {
         schemaDescriptorId: Promise.resolve(schemaDescriptorId),
       },
-    } as unknown as Source
+    } as unknown as Workspace
 
     const mockAuth: AuthStore = {
       state: of({
@@ -99,17 +99,7 @@ describe('registerStudioManifest', () => {
       customIcon: false,
       mediaLibrary,
       auth: mockAuth,
-      __internal: {
-        sources: [
-          {
-            name,
-            projectId,
-            dataset,
-            title,
-            source: of(mockSource),
-          },
-        ],
-      },
+      workspace$: of(mockWorkspace),
     } as unknown as WorkspaceSummary
   }
 
@@ -241,6 +231,16 @@ describe('registerStudioManifest', () => {
       expect(mockRequest).not.toHaveBeenCalled()
     })
 
+    it('should skip registration for a studio that is not legacy', async () => {
+      await registerStudioManifest(
+        {...mockUserApplication, isLegacy: false},
+        [createMockWorkspace()],
+        mockTheme,
+      )
+
+      expect(mockRequest).not.toHaveBeenCalled()
+    })
+
     it('should skip the POST when the user lacks the deployStudio grant', async () => {
       vi.mocked(fetchCanDeployStudio).mockResolvedValueOnce(false)
       const workspace = createMockWorkspace()
@@ -269,20 +269,6 @@ describe('registerStudioManifest', () => {
       const callArgs = mockRequest.mock.calls[0][0]
       expect(callArgs.body.value.workspaces).toHaveLength(1)
       expect(callArgs.body.value.workspaces[0].name).toBe('valid')
-    })
-  })
-
-  describe('workspace source resolution', () => {
-    it('should handle workspace with no sources', async () => {
-      const workspace = createMockWorkspace()
-      // Override to have empty sources
-      // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-      workspace.__internal.sources = []
-
-      await registerStudioManifest(mockUserApplication, [workspace], mockTheme)
-
-      // Should skip since no source means no schemaDescriptorId
-      expect(mockRequest).not.toHaveBeenCalled()
     })
   })
 

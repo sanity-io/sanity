@@ -1,17 +1,12 @@
-import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {EarthAmericasIcon} from '@sanity/icons/EarthAmericas'
-import {JsonIcon} from '@sanity/icons/Json'
-import {TransferIcon} from '@sanity/icons/Transfer'
-import {
-  type DocumentIdStack,
-  type DocumentInspector,
-  type DocumentInspectorMenuItem,
-  type TFunction,
-} from 'sanity'
+import {HighlightIcon} from '@sanity/icons/Highlight'
+import {type DocumentInspector} from 'sanity'
+import {type TFunction} from 'sanity/i18n'
 
+import {type CompareVersionsMenuItem} from '../../../core/diffView/hooks/useCompareVersionsMenuItem'
 import {type PaneMenuItem, type StructureToolFeatures} from '../../types'
-import {HiddenCheckmarkIcon} from './components/HiddenCheckmarkIcon'
 import {INSPECT_ACTION_PREFIX} from './constants'
+import {type DocumentInspectorMenuItems} from './DocumentInspectorMenuItemsResolver'
 
 interface GetMenuItemsParams {
   currentInspector?: DocumentInspector
@@ -19,10 +14,13 @@ interface GetMenuItemsParams {
   hasValue: boolean
   inspectors: DocumentInspector[]
   previewUrl?: string | null
-  documentIdStack?: DocumentIdStack
-  inspectorMenuItems: DocumentInspectorMenuItem[]
+  inspectorMenuItems: DocumentInspectorMenuItems
   t: TFunction
   displayInlineChanges: boolean
+  /**
+   * From `useCompareVersionsMenuItem()`. `null` leaves "Compare versions" out.
+   */
+  compareVersionsItem: CompareVersionsMenuItem | null
 }
 
 function getInspectorItems({
@@ -32,8 +30,8 @@ function getInspectorItems({
   inspectorMenuItems,
 }: GetMenuItemsParams): PaneMenuItem[] {
   return inspectors
-    .map((inspector, index) => {
-      const menuItem = inspectorMenuItems[index]
+    .map((inspector) => {
+      const menuItem = inspectorMenuItems[inspector.name]
 
       if (!menuItem || menuItem.hidden) return null
 
@@ -52,32 +50,8 @@ function getInspectorItems({
     .filter(Boolean) as PaneMenuItem[]
 }
 
-function getInspectItem({hasValue, t}: GetMenuItemsParams): PaneMenuItem {
-  return {
-    action: 'inspect',
-    group: 'inspectors',
-    title: t('document-inspector.menu-item.title'),
-    icon: JsonIcon,
-    disabled: !hasValue,
-    shortcut: 'Ctrl+Alt+I',
-  }
-}
-
-export function getCompareVersionsItem({
-  documentIdStack,
-  t,
-}: Pick<GetMenuItemsParams, 'documentIdStack' | 't'>): PaneMenuItem {
-  const disabled = typeof documentIdStack?.previousId === 'undefined' && {
-    reason: t('compare-versions.menu-item.disabled-reason'),
-  }
-
-  return {
-    action: 'compareVersions',
-    group: 'inspectors',
-    title: t('compare-versions.menu-item.title'),
-    icon: TransferIcon,
-    disabled,
-  }
+function getCompareVersionsItem({compareVersionsItem}: GetMenuItemsParams): PaneMenuItem | null {
+  return compareVersionsItem && {...compareVersionsItem, group: 'inspectors'}
 }
 
 function getInlineChangesItem({displayInlineChanges, t}: GetMenuItemsParams): PaneMenuItem {
@@ -85,9 +59,9 @@ function getInlineChangesItem({displayInlineChanges, t}: GetMenuItemsParams): Pa
     action: 'toggleInlineChanges',
     group: 'inspectors',
     title: t('toggle-inline-changes.menu-item.title'),
-    // The simplest way to render no icon, while preserving an icon-sized space, is to render a
-    // hidden icon.
-    icon: displayInlineChanges ? CheckmarkIcon : HiddenCheckmarkIcon,
+    icon: HighlightIcon,
+    // On shows as a selected row with a checkmark at its end, like the inspector toggles
+    selected: displayInlineChanges,
   }
 }
 
@@ -112,12 +86,5 @@ export function getMenuItems(params: GetMenuItemsParams): PaneMenuItem[] {
     getInlineChangesItem(params),
   ].filter(Boolean) as PaneMenuItem[]
 
-  return [
-    ...inspectorItems,
-
-    // TODO: convert to inspector or document view?
-    getInspectItem(params),
-
-    ...items,
-  ]
+  return [...inspectorItems, ...items]
 }

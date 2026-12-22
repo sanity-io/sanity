@@ -73,7 +73,7 @@ function legendRows() {
 }
 
 describe('collapsible object inside a fieldset', () => {
-  test('keeps the collapse control clear of the group label', async () => {
+  test('renders legible chevrons without overlapping field labels', async () => {
     const {settleChromaticEndState} = testHelpers()
     void render(<Harness />)
 
@@ -94,5 +94,16 @@ describe('collapsible object inside a fieldset', () => {
     expect(intersects(group.glyph, group.labelBox)).toBe(false)
     expect(intersects(object.glyph, object.labelBox)).toBe(false)
     expect(intersects(object.glyph, group.labelBox)).toBe(false)
+
+    // The icon's viewBox is padded, so it only stays legible at the icon size.
+    // At the label's 1em the painted triangle collapses to a few pixels.
+    expect(
+      Math.max(group.glyph.width, group.glyph.height),
+      'group chevron painted size',
+    ).toBeGreaterThan(5)
+    expect(
+      Math.max(object.glyph.width, object.glyph.height),
+      'object chevron painted size',
+    ).toBeGreaterThan(5)
   })
 })

@@ -7,8 +7,10 @@ import {type ResultViewCopy} from '../../../components/ResultView'
 import {ResultGraph} from './ResultGraph'
 
 vi.mock('sanity', () => ({
-  defineLocaleResourceBundle: (bundle: unknown) => bundle,
   defineLocalesResources: (_namespace: string, resources: unknown) => resources,
+}))
+vi.mock('sanity/i18n', () => ({
+  defineLocaleResourceBundle: (bundle: unknown) => bundle,
   useTranslation: () => ({
     t: (key: string, options?: Record<string, unknown>) =>
       options ? `${key}:${JSON.stringify(options)}` : key,
@@ -121,6 +123,23 @@ describe('ResultGraph', () => {
     const [x] = translate()
     fireEvent.keyDown(viewport, {key: 'ArrowRight'})
     expect(translate()[0]).toBe(x - 48)
+  })
+
+  it('glides to the view the zoom and fit buttons pick, and follows direct input at once', () => {
+    renderGraph()
+    const canvas = () => screen.getByTestId('vision-graph-canvas')
+    const viewport = screen.getByTestId('vision-result-graph')
+    expect(canvas().getAttribute('data-animate')).toBe('false')
+
+    fireEvent.click(screen.getByTestId('vision-graph-zoom-in'))
+    expect(canvas().getAttribute('data-animate')).toBe('true')
+    fireEvent.keyDown(viewport, {key: '+'})
+    expect(canvas().getAttribute('data-animate')).toBe('false')
+    fireEvent.click(screen.getByTestId('vision-graph-fit'))
+    expect(canvas().getAttribute('data-animate')).toBe('true')
+    fireEvent.pointerDown(viewport, {pointerId: 1, button: 0, clientX: 100, clientY: 100})
+    fireEvent.pointerMove(viewport, {pointerId: 1, clientX: 120, clientY: 100})
+    expect(canvas().getAttribute('data-animate')).toBe('false')
   })
 
   it('pans while its background is dragged', () => {

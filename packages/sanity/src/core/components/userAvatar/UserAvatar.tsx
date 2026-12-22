@@ -6,12 +6,19 @@ import {
   type AvatarSize,
   type AvatarStatus,
   Skeleton,
+  useTheme_v2 as useThemeV2,
 } from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
-import {type RefAttributes, Suspense, use, useMemo} from 'react'
+import {clsx} from 'clsx'
+import {
+  type ComponentProps,
+  type CSSProperties,
+  type RefAttributes,
+  Suspense,
+  use,
+  useMemo,
+} from 'react'
 import {type ObservablePromise, useObservablePromise} from 'react-rx'
 import {catchError, type Observable, of} from 'rxjs'
-import {css, styled} from 'styled-components'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {useUserStore} from '../../store/datastores'
@@ -20,6 +27,7 @@ import {getUserFromCurrentUser, type UserStore} from '../../store/user/userStore
 import {useUserColor} from '../../user-color/hooks'
 import {createObservableCache} from '../../util/createObservableCache'
 import {isRecord} from '../../util/isRecord'
+import {avatarSizeVar, avatarSkeleton} from './UserAvatar.css'
 
 interface AvatarSkeletonProps {
   $size?: AvatarSize
@@ -29,22 +37,32 @@ interface AvatarSkeletonProps {
  * A loading skeleton element representing a user avatar
  * @beta
  */
-export const AvatarSkeleton = styled(Skeleton)<AvatarSkeletonProps>((props) => {
-  const theme = getTheme_v2(props.theme)
-  const size = props.$size ?? 1
-  return css`
-    border-radius: 50%;
-    width: ${theme.avatar.sizes[size].size}px;
-    height: ${theme.avatar.sizes[size].size}px;
-  `
-})
+export function AvatarSkeleton(props: AvatarSkeletonProps & ComponentProps<typeof Skeleton>) {
+  const {$size, className, style, ...rest} = props
+  const {avatar} = useThemeV2()
+  const size = $size ?? 1
+
+  return (
+    <Skeleton
+      {...rest}
+      className={clsx(avatarSkeleton, className)}
+      style={{[avatarSizeVar]: `${avatar.sizes[size].size}px`, ...style} as CSSProperties}
+    />
+  )
+}
 
 /**
  * @hidden
- * @beta */
+ * @beta
+ */
 export interface UserAvatarProps {
   __unstable_hideInnerStroke?: AvatarProps['__unstable_hideInnerStroke']
   animateArrowFrom?: AvatarPosition
+  /**
+   * Leaves out the browser's own name tooltip. For an avatar whose name another label already
+   * gives, such as an avatar stack with its own tooltip and `aria-label`.
+   */
+  hideTitle?: boolean
   position?: AvatarPosition
   size?: AvatarSize
   status?: AvatarStatus
@@ -74,7 +92,8 @@ function nameToInitials(fullName: string) {
 
 /**
  * @hidden
- * @beta */
+ * @beta
+ */
 export function UserAvatar(props: UserAvatarProps) {
   const {user, withTooltip, ...restProps} = props
   // Untyped callers still pass legacy string sizes, which neither `Avatar` nor the skeletons take
@@ -109,7 +128,6 @@ function TooltipUserAvatar(props: Omit<UserAvatarProps, 'user'> & {user: User}) 
 function StaticUserAvatar(
   props: Omit<UserAvatarProps, 'user'> & {
     user: User
-    hideTitle?: boolean
   } & RefAttributes<HTMLDivElement>,
 ) {
   const {ref, user, animateArrowFrom, hideTitle, position, size, status, tone, ...restProps} = props

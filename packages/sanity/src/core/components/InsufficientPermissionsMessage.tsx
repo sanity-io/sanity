@@ -11,7 +11,7 @@ import {useTranslation} from '../i18n/hooks/useTranslation'
 // that export fails the build. may be due to a circular reference.
 import {Translate} from '../i18n/Translate'
 
-/** @internal */
+/** @hidden @alpha */
 export interface InsufficientPermissionsMessageProps {
   currentUser?: CurrentUser | null
   context:
@@ -47,7 +47,9 @@ function Roles({parts}: {parts?: ListFormatParts}) {
   )
 }
 
-/** @internal */
+/**
+ * @hidden
+ * @internal */
 export function InsufficientPermissionsMessage({
   currentUser,
   context,

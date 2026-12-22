@@ -1,22 +1,23 @@
 import {type SanityClient} from '@sanity/client'
 import {createDebug} from 'obug'
 
-import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../studioClient'
-
 const debug = createDebug('sanity:store')
 
 /**
- * User application from the API
+ * A studio from the applications API
  * @internal
  */
 export interface UserApplication {
   id: string
   type: string
-  projectId?: string
-  organizationId?: string
+  projectId: string
+  organizationId: string
   title?: string
-  urlType: 'internal' | 'external'
-  appHost: string
+  /** A hosted studio is served at `<slug>.sanity.studio` */
+  slug: string | null
+  /** Where an external studio is served, which takes precedence over `slug` */
+  externalUrl: string | null
+  isLegacy: boolean
 }
 
 /**
@@ -58,15 +59,17 @@ export function createUserApplicationCache(): UserApplicationCache {
         return Promise.all(appIds.map((id) => appCache[id]))
       }
 
-      const projectClient = client.withConfig(DEFAULT_STUDIO_CLIENT_OPTIONS)
-
-      const promise = projectClient
-        .request<UserApplication[]>({
+      // The applications API is only served on the experimental API version
+      const promise = client
+        .withConfig({apiVersion: 'vX'})
+        .request<{data: Omit<UserApplication, 'projectId'>[]}>({
           method: 'GET',
-          url: `/projects/${projectId}/user-applications`,
+          url: `/projects/${projectId}/applications`,
+          query: {type: 'studio', limit: 'none'},
           tag: 'user-application-cache.fetch-user-applications',
         })
-        .then((apps: UserApplication[]) => {
+        .then(({data}) => {
+          const apps = data.map((app) => ({...app, projectId}))
           // Store each app in the main cache and replace promise with resolved IDs
           projectIndex[projectId] = apps.map((app) => {
             appCache[app.id] = app

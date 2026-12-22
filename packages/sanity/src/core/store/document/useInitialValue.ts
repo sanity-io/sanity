@@ -10,7 +10,7 @@ import {useSchema} from '../../hooks/useSchema'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {classifyRequestError} from '../../studio/requestErrors/classify'
 import {useStudioErrorHandler} from '../../studio/requestErrors/useStudioErrorHandler'
-import {useSource} from '../../studio/source'
+import {useWorkspace} from '../../studio/workspace'
 import {getVersionId} from '../../util/draftUtils'
 import {useUnique} from '../../util/useUnique'
 import {useDocumentStore} from '../datastores'
@@ -133,13 +133,12 @@ export function useInitialValue(props: {
  * @internal
  */
 export function useInitialValueResolverContext(): InitialValueResolverContext {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const source = useSource()
+  const workspace = useWorkspace()
   const schema = useSchema()
   const currentUser = useCurrentUser()
   const projectId = useProjectId()
   const dataset = useDataset()
-  const getClient = source.getClient
+  const getClient = workspace.getClient
 
   return useMemo(() => {
     return {

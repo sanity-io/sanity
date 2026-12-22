@@ -11,5 +11,5 @@ import {CommentsEnabledContext} from 'sanity/_singletons'
  * @hidden
  */
 export function useCommentsEnabled(): boolean {
-  return use(CommentsEnabledContext)
+  return use(CommentsEnabledContext) === true
 }

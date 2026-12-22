@@ -2,7 +2,7 @@ import {BehaviorSubject, filter, firstValueFrom, of, ReplaySubject} from 'rxjs'
 import {type SchemaPluginOptions} from 'sanity'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {getMockSource} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
+import {getMockWorkspace} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
 import {type ItemChild} from '../../structureBuilder/ChildResolver'
 import {createStructureBuilder} from '../../structureBuilder/createStructureBuilder'
 import {type RouterPanes, type UnresolvedPaneNode} from '../../types'
@@ -29,9 +29,9 @@ const mockSchema: SchemaPluginOptions = {
  * shape that makes the `__edit__` prefix load-bearing.
  */
 async function getPageTreeStructure() {
-  const source = await getMockSource({config: {schema: mockSchema}})
+  const workspace = await getMockWorkspace({config: {schema: mockSchema}})
   // @ts-expect-error -- matches the cast in `resolveIntent.test.ts`
-  const S = createStructureBuilder({source})
+  const S = createStructureBuilder({workspace})
 
   const rootPaneNode = S.list()
     .title('Content')
@@ -134,9 +134,9 @@ describe('createResolvedPaneNodeStream', () => {
  * releases them, like a structure whose lists wait for a fetch.
  */
 async function getSlowStructure() {
-  const source = await getMockSource({config: {schema: mockSchema}})
+  const workspace = await getMockWorkspace({config: {schema: mockSchema}})
   // @ts-expect-error -- matches the cast in `resolveIntent.test.ts`
-  const S = createStructureBuilder({source})
+  const S = createStructureBuilder({workspace})
 
   const pagesList = new ReplaySubject<ItemChild>(1)
   const rootList = new ReplaySubject<UnresolvedPaneNode>(1)

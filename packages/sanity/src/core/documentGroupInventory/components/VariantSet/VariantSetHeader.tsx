@@ -1,25 +1,29 @@
-import {styled} from 'styled-components'
+import {useTheme_v2 as useThemeV2} from '@sanity/ui'
+import {clsx} from 'clsx'
+import {type ComponentProps, type CSSProperties} from 'react'
 
+import {mixToContrast} from '../../utils/contrast'
 import {VariantSetEntry} from './VariantSetEntry'
+import {headerCheckboxRestBorderVar, variantSetHeader} from './VariantSetHeader.css'
 
-export const VariantSetHeader = styled(VariantSetEntry)`
-  position: sticky;
-  inset-block-start: 0;
-  z-index: 2;
-  background-color: var(--card-muted-bg-color);
+/**
+ * A set's header row. Its checkbox sits in the same column as the rows' checkboxes, and its icon in
+ * the trailing column with the rows' marks. The header is also the group's collapse toggle.
+ */
+export function VariantSetHeader(props: ComponentProps<typeof VariantSetEntry>) {
+  const {className, style, ...rest} = props
+  const {color} = useThemeV2()
 
-  .variant-set-leading {
-    display: flex;
-    position: relative;
-    justify-content: center;
-    align-content: center;
-  }
-
-  /* After a checkbox, the icon shares its spot, and the checkbox is revealed in its place. */
-  * + .variant-set-icon {
-    position: absolute;
-    inset-inline-start: 50%;
-    inset-block-start: 50%;
-    transform: translate(-50%, -50%);
-  }
-`
+  return (
+    <VariantSetEntry
+      {...rest}
+      className={clsx(variantSetHeader, className)}
+      style={
+        {
+          [headerCheckboxRestBorderVar]: mixToContrast(color.fg, color.muted.bg, 3),
+          ...style,
+        } as CSSProperties
+      }
+    />
+  )
+}

@@ -30,9 +30,12 @@ declare module '@sanity/types' {
 
 export type {ValidationContext} from '@sanity/types'
 
+export type LocalReferenceTypeLookup = (id: string) => string | undefined
+
 export interface InternalValidationContext extends BaseValidationContext {
   __internal?: {
     getDocumentType?: (id: string) => Promise<string | undefined>
+    getLocalReferenceType?: LocalReferenceTypeLookup
     customValidation?: boolean
     customValidationConcurrencyLimiter?: {
       ready: (signal?: AbortSignal) => Promise<void>

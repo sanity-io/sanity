@@ -1,18 +1,15 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {Card} from '@sanity/ui'
 import {useMemo} from 'react'
-import {
-  getPreviewValueWithFallback,
-  getPublishedId,
-  PreviewCard,
-  SanityDefaultPreview,
-  Translate,
-  useSchema,
-  useTranslation,
-} from 'sanity'
+import {Translate, useTranslation} from 'sanity/i18n'
 import {StateLink} from 'sanity/router'
 import {Text, Flex, Box, Icon} from 'ui5'
 
+import {PreviewCard} from '../../core/components/previewCard/PreviewCard'
+import {useSchema} from '../../core/hooks/useSchema'
+import {SanityDefaultPreview} from '../../core/preview/components/SanityDefaultPreview'
+import {getPreviewValueWithFallback} from '../../core/preview/utils/getPreviewValueWithFallback'
+import {getPublishedId} from '../../core/util/draftUtils'
 import {presentationLocaleNamespace} from '../i18n'
 import {
   type MainDocumentState,
@@ -109,7 +106,7 @@ export function ContentEditor(props: {
   if (documentId && documentType) {
     const mainDocument = mainDocumentState?.document
     const isOtherThanMainDocument =
-      mainDocument !== undefined && getPublishedId(documentId) !== getPublishedId(mainDocument._id)
+      mainDocument && getPublishedId(documentId) !== getPublishedId(mainDocument._id)
 
     return (
       <Flex flexDirection="column" flexBasis="0%" flexGrow={1} height="100%">

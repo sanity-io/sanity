@@ -1,5 +1,6 @@
 import {BufferedDocument, Mutation} from '@sanity/mutator'
 import {type SanityDocument} from '@sanity/types'
+import {applyPatch, type RawPatch} from 'mendoza'
 import {BehaviorSubject, EMPTY, merge, type Observable, Subject} from 'rxjs'
 import {
   distinctUntilChanged,
@@ -37,6 +38,11 @@ interface CommitAction {
 
 type Action = MutationAction | CommitAction
 
+// Cancel rejects every queued commit; the commit handler already reports the error.
+function commitInBackground(bufferedDocument: BufferedDocument): void {
+  bufferedDocument.commit().catch(() => {})
+}
+
 /**
  * Represents "commit requests" from the mutator.
  * These are emitted from the BufferedDocument instance's `requestHandler` callback
@@ -56,6 +62,17 @@ export interface CommitRequest {
    * retrying, so this tells the requests of each instance apart.
    */
   owner?: CommitRequestOwner
+}
+
+/**
+ * The effects of an incoming mutation could not be applied to HEAD (`apply-failed`) or did not give
+ * a document (`not-a-document`), so HEAD was rebuilt from its mutations. Either means HEAD had
+ * drifted from Content Lake.
+ *
+ * @internal
+ */
+export interface EffectsFallbackEvent {
+  reason: 'apply-failed' | 'not-a-document'
 }
 
 /**
@@ -138,6 +155,9 @@ export const createObservableBufferedDocument = (listenerEvent$: Observable<List
 
   const commitRequests = new Subject<CommitRequest>()
 
+  // Incoming mutations whose effects could not be used, so HEAD was rebuilt from their mutations
+  const effectsFallbacks = new Subject<EffectsFallbackEvent>()
+
   // Instances a fresh snapshot has replaced. Marked before the consistency
   // flip that the replacement causes, so telemetry reacting to that flip
   // already sees the old instance as replaced.
@@ -147,6 +167,10 @@ export const createObservableBufferedDocument = (listenerEvent$: Observable<List
 
   const createInitialBufferedDocument = (initialSnapshot: SanityDocument | null) => {
     const bufferedDocument = new BufferedDocument(initialSnapshot)
+    // Build the copy of the stored document from the listener's Mendoza effects, which are
+    // Content Lake's own diff, instead of replaying its mutations through the mutator.
+    bufferedDocument.document.applyEffects = (doc, patch) => applyPatch(doc, patch as RawPatch)
+    bufferedDocument.document.onEffectsFallback = ({reason}) => effectsFallbacks.next({reason})
     latestBufferedDocument = bufferedDocument
     const owner: CommitRequestOwner = {
       isCurrent: () => !replacedBufferedDocuments.has(bufferedDocument),
@@ -211,7 +235,7 @@ export const createObservableBufferedDocument = (listenerEvent$: Observable<List
           // we received a new snapshot and already got an old one. When we receive a snapshot again
           // it is usually because the connection has been down. Attempt to save pending changes (if any)
           replacedBufferedDocuments.add(bufferedDocument)
-          void bufferedDocument.commit()
+          commitInBackground(bufferedDocument)
         }
         // mark as consistent when a new snapshot is received
         firstMutationReceivedAt = undefined
@@ -257,7 +281,7 @@ export const createObservableBufferedDocument = (listenerEvent$: Observable<List
         bufferedDocument.add(new Mutation({mutations: action.mutations}))
       }
       if (action.type === 'commit') {
-        void bufferedDocument.commit()
+        commitInBackground(bufferedDocument)
       }
     }),
     // We subscribe to this only for the side effects
@@ -272,12 +296,7 @@ export const createObservableBufferedDocument = (listenerEvent$: Observable<List
   const addMutation = (mutation: MutationPayload) => addMutations([mutation])
 
   const commit = () => {
-    currentBufferedDocument$
-      .pipe(
-        take(1),
-        tap((bufferedDocument) => bufferedDocument.commit()),
-      )
-      .subscribe()
+    currentBufferedDocument$.pipe(take(1), tap(commitInBackground)).subscribe()
   }
 
   // A stream of this document's snapshot
@@ -304,6 +323,7 @@ export const createObservableBufferedDocument = (listenerEvent$: Observable<List
     consistency$: consistency$.pipe(distinctUntilChanged(), publishReplay(1), refCount()),
     remoteSnapshot$,
     commitRequest$: commitRequests,
+    effectsFallback$: effectsFallbacks.asObservable(),
     addMutation,
     addMutations,
     commit,

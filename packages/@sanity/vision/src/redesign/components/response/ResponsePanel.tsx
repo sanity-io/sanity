@@ -1,61 +1,66 @@
-import {CopyIcon} from '@sanity/icons/Copy'
-import {DocumentSheetIcon} from '@sanity/icons/DocumentSheet'
+import {DocumentsIcon} from '@sanity/icons/Documents'
 import {JsonIcon} from '@sanity/icons/Json'
-import {Badge, Button, Card, Label, Tab, TabList} from '@sanity/ui'
+import {SchemaIcon} from '@sanity/icons/Schema'
+import {Badge, Card, Label} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
-import {Tooltip} from '@sanity/ui/tooltip'
 import {useSelector} from '@xstate/react'
-import {type ReactNode, useCallback, useEffect, useMemo} from 'react'
-import {useTranslation} from 'sanity'
+import {type ReactNode, useCallback, useMemo, useState} from 'react'
+import {type Schema, useSchema} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 import {Text, Box, Flex} from 'ui5'
 
+import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
+import {firstEditorLineStyle} from '../../../codemirror/editorMetrics'
 import {DelayedSpinner} from '../../../components/DelayedSpinner'
 import {QueryErrorDialog} from '../../../components/QueryErrorDialog'
 import {ResultView, type ResultViewCopy} from '../../../components/ResultView'
 import {visionLocaleNamespace} from '../../../i18n'
 import {describeKeypath} from '../../../util/getAtKeypath'
 import {canEncodeCsv, getCsvBlobUrl, getJsonBlobUrl} from '../../../util/getBlobUrl'
+import {useAiFeatures} from '../../aiFeatures'
 import {useCopyToClipboard} from '../../hooks/useCopyToClipboard'
+import {useOneOffSourceMap} from '../../hooks/useOneOffSourceMap'
+import {useQueryAgent} from '../../hooks/useQueryAgent'
 import {useQueryExplain} from '../../hooks/useQueryExplain'
 import {type ResolvedRequest} from '../../hooks/useResolvedRequest'
+import {useScrolledFromTop} from '../../hooks/useScrolledFromTop'
 import {type QueryRunnerRef, selectRequestStatus} from '../../store/queryRunnerMachine'
 import {
   type QueryRequest,
   type VisionResultView,
-  type VisionSavedFunction,
   type VisionTab,
   type VisionTabDrawer,
 } from '../../store/types'
-import {useSidebarBadges, useVisionActor, useVisionSelector} from '../../store/VisionActorContext'
-import {
-  selectFunctionLibrary,
-  selectOpenTabDrawer,
-  selectResultView,
-} from '../../store/visionMachine'
-import {parseGroq, readQueryFunctions, type TextRange} from '../../util/groqFunctions'
-import {type QueryLintFinding} from '../../util/groqLint'
+import {useTabDrawerSlot, useVisionActor, useVisionSelector} from '../../store/VisionActorContext'
+import {selectResultView, selectSourceMapEnabled} from '../../store/visionMachine'
+import {cx} from '../../util/cx'
+import {getAvailableRowFields} from '../../util/documentListFields'
+import {canImproveDocumentList, getRowTypes, parseDocumentList} from '../../util/documentListResult'
 import {haveSameQuery} from '../../util/queryRequest'
-import {ActionRail} from '../ActionRail'
+import {type RequestBlocker} from '../../util/requestBlocker'
+import {stringifyResultJson} from '../../util/stringifyResultJson'
+import {fetchSyncTagSourceMap} from '../../util/syncTagLookup'
 import {type CollapsiblePanelTab} from '../CollapsiblePanel'
+import {CopyButton} from '../CopyButton'
+import {useRequestBottomPanel, useResponseBottomPanel} from '../queryTabLayout'
 import * as styles from '../redesign.module.css'
 import {usePerspectiveOptionName} from '../request/OptionFields'
 import {SplitWithBottomPanel} from '../SplitWithBottomPanel'
 import {TabDrawerPortal} from '../TabDrawerPortal'
+import {useTabElementId} from '../tabs/queryTabShown'
+import {TreeViewIcon} from '../viewIcons'
 import {DeltaTab, useDeltaPanel} from './DeltaTab'
-import {DownloadButton} from './DownloadButton'
+import {DocumentListView} from './documentList/DocumentListView'
+import {FitDocumentListQuery} from './documentList/FitDocumentListQuery'
 import {ExplainTab} from './ExplainTab'
-import {FunctionsTab, type QueryEdit} from './FunctionsTab'
 import {HistoryTab} from './HistoryTab'
-import {LintTab} from './LintTab'
 import {MutateTab, useMutatePanel} from './MutateTab'
-import {NetworkTab} from './NetworkTab'
 import {ResponseMetaTab} from './ResponseMetaTab'
 import {ResultActionsMenu} from './ResultActionsMenu'
 import {ResultGraph} from './ResultGraph'
 import {ResultJson} from './ResultJson'
-import {SourceMapTab} from './SourceMapTab'
-
-const DEFAULT_BOTTOM_PANEL_SIZE = {columns: 220, stacked: 180, mobile: 160}
+import {type ResultViewOption, ResultViewMenu} from './ResultViewMenu'
+import {SourceMapTab, type SourceMapView} from './SourceMapTab'
 
 export interface ResponsePanelProps {
   tab: VisionTab
@@ -63,29 +68,21 @@ export interface ResponsePanelProps {
   resolved: ResolvedRequest
   /** What the tab would fetch right now; tells whether the shown result is for the current query */
   request: QueryRequest | null
-  /** The query editor's lint diagnostics, listed in the Lint panel */
-  lintFindings: QueryLintFinding[]
-  /** Shows part of the query (a lint finding, a function declaration) in the query editor */
-  onRevealRange: (range: TextRange) => void
-  /** Changes the query through its editor */
-  onEditQuery: (edit: QueryEdit) => void
-  /** Mutations were applied from the Mutate panel, and the result may have changed */
-  onMutationsApplied: () => void
+  /** Why there is no request, when there is none */
+  blocker: RequestBlocker | undefined
+  /** The tab's params, which Improve query starts from; undefined while they do not parse */
+  params: Record<string, unknown> | undefined
+  /** Formats a query for the query editor, as Prettify does */
+  formatForEditor: (query: string) => Promise<string>
 }
 
 export function ResponsePanel(props: ResponsePanelProps) {
-  const {
-    tab,
-    runnerRef,
-    resolved,
-    request,
-    lintFindings,
-    onRevealRange,
-    onEditQuery,
-    onMutationsApplied,
-  } = props
+  const {tab, runnerRef, resolved, request, blocker, params, formatForEditor} = props
   const {t} = useTranslation(visionLocaleNamespace)
+  const tabElementId = useTabElementId()
+  const resultContentId = tabElementId('vision-result-content')
   const toast = useToast()
+  const {state: panelState, setState: setPanelState} = useResponseBottomPanel()
 
   const status = useSelector(runnerRef, selectRequestStatus)
   const result = useSelector(runnerRef, (snapshot) => snapshot.context.result)
@@ -108,7 +105,6 @@ export function ResponsePanel(props: ResponsePanelProps) {
   const hiddenDiffFields = useVisionSelector(
     (snapshot) => snapshot.context.historyDiff.hiddenFields,
   )
-  const isLive = useSelector(runnerRef, (snapshot) => snapshot.matches({live: 'on'}))
 
   // A response stays on screen while a newer fetch is in flight, and its actions stay with it;
   // a failed fetch or a cleared tab drops `meta` together with the result
@@ -137,49 +133,134 @@ export function ResponsePanel(props: ResponsePanelProps) {
     [t, toast],
   )
 
+  const resolveSyncTags = useVisionSelector((snapshot) => snapshot.context.response.resolveSyncTags)
+  // Looked up with the client the shown result came from: its tags were computed for its dataset,
+  // which the tab's options may already have moved away from
+  const resultSourceMap = meta?.resultSourceMap
+  const syncTagLookup = useMemo(() => {
+    if (!resolveSyncTags || !settledRequest) return undefined
+    const {client, query, params} = settledRequest
+    return {
+      client,
+      query,
+      params,
+      result,
+      resultSourceMap,
+      // A result that dereferences does not show the documents it read; the source map does
+      loadSourceMap: (signal: AbortSignal | undefined) =>
+        fetchSyncTagSourceMap(client, query, params, signal),
+    }
+  }, [resolveSyncTags, result, resultSourceMap, settledRequest])
   const queryExplain = useQueryExplain(request)
+  const improveAgent = useQueryAgent({tab, client: resolved.client, formatForEditor})
+  const documentListAgent = useQueryAgent({tab, client: resolved.client, formatForEditor})
+  const {editQuery: aiEdit} = useAiFeatures()
   const perspectiveName = usePerspectiveOptionName(resolved.tabPerspective)
   const delta = useDeltaPanel()
   const mutate = useMutatePanel()
   const actorRef = useVisionActor()
-  const resultView = useVisionSelector(selectResultView)
-  const functionLibrary = useVisionSelector(selectFunctionLibrary)
-  const saveFunction = useCallback(
-    (fn: VisionSavedFunction) => actorRef.send({type: 'functions.save', fn}),
-    [actorRef],
+  const telemetry = useVisionTelemetry()
+  // The last view picked in any tab, JSON until one is. The result's shape never picks one.
+  const storedResultView = useVisionSelector(selectResultView)
+  const parsedDocuments = useMemo(
+    () => (hasResult && storedResultView === 'documents' ? parseDocumentList(result) : undefined),
+    [hasResult, result, storedResultView],
   )
-  const removeFunction = useCallback(
-    (id: string) => actorRef.send({type: 'functions.remove', id}),
-    [actorRef],
-  )
-  // A declaration without a namespace does not parse for the API; lint says so
-  const declaredFunctions = useMemo(
-    () =>
-      readQueryFunctions(parseGroq(tab.query), tab.query).declarations.filter(
-        (declaration) => declaration.namespace !== undefined,
-      ),
-    [tab.query],
-  )
+  const schema = useSchema() as Schema | undefined
+  const documentListImprovable = useMemo(() => {
+    if (!parsedDocuments) return false
+    const available = schema
+      ? getAvailableRowFields(schema, getRowTypes(parsedDocuments))
+      : undefined
+    return canImproveDocumentList(parsedDocuments, available)
+  }, [parsedDocuments, schema])
+  const settledQuery = settledRequest?.query ?? ''
+  // Documents picked for this query shows its guidance when the result is not a document list.
+  // Otherwise a remembered Documents shows such a result as JSON and stays remembered.
+  const [documentsPickedFor, setDocumentsPickedFor] = useState<string | undefined>(undefined)
+  const resultView =
+    parsedDocuments?.ok === false && documentsPickedFor !== settledQuery ? 'json' : storedResultView
   const setResultView = useCallback(
-    (view: VisionResultView) => actorRef.send({type: 'result.view', view}),
-    [actorRef],
+    (view: VisionResultView) => {
+      if (view !== resultView) telemetry.viewChanged('result', view)
+      setDocumentsPickedFor(view === 'documents' ? settledQuery : undefined)
+      actorRef.send({type: 'result.view', view})
+    },
+    [actorRef, resultView, settledQuery, telemetry],
   )
+  // The source map's view is the panel's own, and starts on the tree it always showed
+  const [sourceMapView, setSourceMapViewState] = useState<SourceMapView>('tree')
+  const setSourceMapView = useCallback(
+    (view: SourceMapView) => {
+      if (view !== sourceMapView) telemetry.viewChanged('source-map', view)
+      setSourceMapViewState(view)
+    },
+    [sourceMapView, telemetry],
+  )
+  // The result and its source map are shown the same ways, and every way is always offered:
+  // Documents explains a result it cannot list, and offers to change the query so it can
+  const resultViews = useMemo(
+    (): ResultViewOption<VisionResultView & SourceMapView>[] => [
+      {id: 'json', label: t('vision.result.view.json'), icon: JsonIcon},
+      {id: 'tree', label: t('vision.result.view.tree'), icon: TreeViewIcon},
+      {id: 'graph', label: t('vision.result.view.graph'), icon: SchemaIcon},
+      {id: 'documents', label: t('vision.result.view.documents'), icon: DocumentsIcon},
+    ],
+    [t],
+  )
+  const sourceMapContentId = tabElementId('vision-source-map-content')
+  const sourceMapEnabled = useVisionSelector(selectSourceMapEnabled)
+  const oneOffSourceMap = useOneOffSourceMap(request, meta)
+  const sourceMap = meta?.resultSourceMap ?? oneOffSourceMap.sourceMap
+  const hasSourceMap = sourceMap !== undefined
+  const {setState: setRequestPanelState} = useRequestBottomPanel()
+  const revealSourceMapOption = useCallback(() => {
+    setRequestPanelState((current) => ({...current, activeTabId: 'options', collapsed: false}))
+    // The Options tab's fields mount with the render that opens it
+    requestAnimationFrame(() => {
+      const field = document
+        .getElementById(tabElementId('vision-request-options-panel'))
+        ?.querySelector<HTMLInputElement>('[data-testid="vision-option-source-map"]')
+      if (!field) return
+      field.focus({focusVisible: true} as FocusOptions)
+      const row = field.closest('label')
+      row?.scrollIntoView?.({block: 'nearest'})
+      // A focus ring alone is easy to miss after a click elsewhere, so the row flashes once
+      row?.animate?.(
+        [
+          {outline: '2px solid var(--card-focus-ring-color)', outlineOffset: '4px'},
+          {outline: '2px solid transparent', outlineOffset: '4px'},
+        ],
+        {duration: 1600, easing: 'ease-out'},
+      )
+    })
+  }, [setRequestPanelState, tabElementId])
+  const resultFills =
+    hasResult &&
+    ((resultView === 'documents' && parsedDocuments !== undefined) ||
+      resultView === 'json' ||
+      resultView === 'graph')
+  const {scrolled: resultScrolled, setScroller: setResultScroller} = useScrolledFromTop()
   const copyToClipboard = useCopyToClipboard()
-  const copyResult = useCallback(
-    () => void copyToClipboard(JSON.stringify(result, null, 2), t('vision.result.copied')),
-    [copyToClipboard, result, t],
-  )
+  // Same text as the JSON view (depth-truncated / soft-capped); never a bare misleading `null`
+  const copyResult = useCallback(async () => {
+    const copied = await copyToClipboard(stringifyResultJson(result).text)
+    if (copied) telemetry.copied('result')
+    return copied
+  }, [copyToClipboard, result, telemetry])
   // Text is copied as it is (an ID, a slug) and everything else as indented JSON
   const copyValue = useMemo(
     (): ResultViewCopy => ({
       label: t('vision.result.copy-value'),
-      onCopy: (value, keypath) =>
-        void copyToClipboard(
-          typeof value === 'string' ? value : JSON.stringify(value, null, 2),
+      onCopy: (value, keypath) => {
+        const text = typeof value === 'string' ? value : stringifyResultJson(value).text
+        return copyToClipboard(
+          text,
           keypath
             ? t('vision.result.copied-value', {path: describeKeypath(keypath)})
             : t('vision.result.copied'),
-        ),
+        )
+      },
     }),
     [copyToClipboard, t],
   )
@@ -189,12 +270,15 @@ export function ResponsePanel(props: ResponsePanelProps) {
       {
         id: 'response',
         label: t('vision.panel.response'),
-        content: <ResponseMetaTab meta={meta} url={url} />,
-      },
-      {
-        id: 'network',
-        label: t('vision.panel.network'),
-        content: <NetworkTab meta={meta} perspectiveName={perspectiveName} resolved={resolved} />,
+        content: (
+          <ResponseMetaTab
+            meta={meta}
+            perspectiveName={perspectiveName}
+            resolved={resolved}
+            syncTagLookup={syncTagLookup}
+            url={url}
+          />
+        ),
       },
       {
         id: 'history',
@@ -214,53 +298,96 @@ export function ResponsePanel(props: ResponsePanelProps) {
         label: t('vision.panel.explain'),
         content: (
           <ExplainTab
-            canExplain={request !== null}
+            blocker={blocker}
             client={resolved.client}
             explanation={queryExplain.explanation}
+            improveAgent={improveAgent}
             onExplain={() => void queryExplain.explain()}
             onShowPlan={queryExplain.showPlan}
+            params={params}
             plan={queryExplain.plan}
+            tab={tab}
           />
         ),
       },
       {
         id: 'source-map',
         label: t('vision.panel.source-map'),
-        content: <SourceMapTab dataset={resultDataset} meta={meta} />,
+        fill: hasSourceMap && sourceMapView !== 'tree',
+        // Picks the view, above it; there is nothing to pick while there is no source map
+        toolbar: hasSourceMap ? (
+          <Flex alignItems="center" data-testid="vision-source-map-toolbar" gap={2} padding={2}>
+            <ResultViewMenu
+              onChange={setSourceMapView}
+              placement="bottom-start"
+              testId="vision-source-map-view"
+              value={sourceMapView}
+              views={resultViews}
+            />
+            {meta?.resultSourceMap === undefined && (
+              <Text data-testid="vision-source-map-one-off" muted size={1} trim={true}>
+                {t('vision.source-map.one-off')}
+              </Text>
+            )}
+          </Flex>
+        ) : undefined,
+        content: (
+          <SourceMapTab
+            copy={copyValue}
+            dataset={resultDataset}
+            id={sourceMapContentId}
+            onFetch={request ? oneOffSourceMap.fetch : undefined}
+            onRevealOption={revealSourceMapOption}
+            oneOff={oneOffSourceMap}
+            sourceMap={sourceMap}
+            view={sourceMapView}
+          />
+        ),
       },
     ],
     [
+      blocker,
+      copyValue,
+      hasSourceMap,
       hiddenDiffFields,
       history,
+      improveAgent,
       meta,
+      oneOffSourceMap,
+      params,
       perspectiveName,
       queryExplain,
       request,
       resolved,
       resultDataset,
+      revealSourceMapOption,
+      sourceMap,
+      setSourceMapView,
+      sourceMapContentId,
+      sourceMapView,
+      resultViews,
+      syncTagLookup,
       t,
+      tab,
       url,
     ],
   )
+  // The Content Source Map tab is hidden while its features are switched off, and the panel
+  // shows Result if it was the open one
+  const shownPanelTabs = sourceMapEnabled
+    ? panelTabs
+    : panelTabs.filter((panelTab) => panelTab.id !== 'source-map')
+  // The Content Source Map tab may be the open one when its features are switched off
+  const shownPanelState =
+    !sourceMapEnabled && panelState.activeTabId === 'source-map'
+      ? {...panelState, activeTabId: 'response'}
+      : panelState
 
   // The tab's tools open in the sidebar's drawer
-  const tabDrawer = useVisionSelector(selectOpenTabDrawer)
+  // The tool follows the drawer as it shows, so it comes and goes with the drawer
+  const {drawer: tabDrawer} = useTabDrawerSlot()
   const renderTabDrawer = (drawer: VisionTabDrawer): ReactNode => {
     switch (drawer) {
-      case 'lint':
-        return <LintTab findings={lintFindings} onReveal={onRevealRange} />
-      case 'functions':
-        return (
-          <FunctionsTab
-            declarations={declaredFunctions}
-            library={functionLibrary}
-            onEdit={onEditQuery}
-            onRemove={removeFunction}
-            onReveal={onRevealRange}
-            onSave={saveFunction}
-            query={tab.query}
-          />
-        )
       case 'delta':
         return <DeltaTab delta={delta} request={request} />
       case 'mutate':
@@ -271,7 +398,6 @@ export function ResponsePanel(props: ResponsePanelProps) {
             dataset={resolved.dataset}
             hiddenFields={hiddenDiffFields}
             mutate={mutate}
-            onApplied={onMutationsApplied}
             result={hasResult ? result : undefined}
           />
         )
@@ -282,173 +408,150 @@ export function ResponsePanel(props: ResponsePanelProps) {
     }
   }
 
-  // The sidebar shows how many lint findings and declared functions the tab has
-  const sidebarBadges = useSidebarBadges()
-  const lintCount = lintFindings.length
-  const lintTone = lintFindings.some((finding) => finding.severity === 'error')
-    ? 'critical'
-    : 'caution'
-  const functionCount = declaredFunctions.length
-  useEffect(() => {
-    sidebarBadges.set('lint', lintCount > 0 ? {count: lintCount, tone: lintTone} : undefined)
-    sidebarBadges.set(
-      'functions',
-      functionCount > 0 ? {count: functionCount, tone: 'default'} : undefined,
-    )
-  }, [functionCount, lintCount, lintTone, sidebarBadges])
-  useEffect(
-    () => () => {
-      sidebarBadges.set('lint', undefined)
-      sidebarBadges.set('functions', undefined)
-    },
-    [sidebarBadges],
-  )
-
   return (
     <>
       {tabDrawer && <TabDrawerPortal>{renderTabDrawer(tabDrawer)}</TabDrawerPortal>}
       <SplitWithBottomPanel
-        defaultBottomSize={DEFAULT_BOTTOM_PANEL_SIZE}
-        footer={
-          <ActionRail testId="vision-result-actions">
-            <DownloadButton
-              download="query-result.json"
-              getBlobUrl={hasResult ? getJsonUrl : undefined}
-              icon={JsonIcon}
-              label={t('vision.result.export-json')}
-              testId="vision-export-json"
-            />
-            <DownloadButton
-              download="query-result.csv"
-              getBlobUrl={canExportCsv ? getCsvUrl : undefined}
-              icon={DocumentSheetIcon}
-              label={t('vision.result.export-csv')}
-              onUnavailable={reportCsvUnavailable}
-              testId="vision-export-csv"
-              tooltip={
-                hasResult && !canExportCsv
-                  ? t('result.save-result-as-csv.not-csv-encodable')
-                  : undefined
-              }
-            />
-            <ResultActionsMenu
-              hasResult={hasResult}
-              result={result}
-              resultIsCurrent={resultIsCurrent}
-              tab={tab}
-            />
-          </ActionRail>
-        }
+        column="response"
+        fitOnTabDoubleClick
         id="vision-response"
-        tabs={panelTabs}
+        onStateChange={setPanelState}
+        state={shownPanelState}
+        tabs={shownPanelTabs}
         testId="vision-response-panel"
       >
         <Card
           className={styles.resultContainer}
+          // The shown result stays while a newer fetch is in flight, and dims if that takes long
+          data-refreshing={hasResult && status === 'fetching'}
           data-testid="vision-result"
+          display="flex"
           tone={status === 'failed' ? 'critical' : 'default'}
         >
-          <Box className={styles.resultLabel}>
-            <Flex alignItems="center" gap={2}>
-              <Label muted size={1}>
-                {t('result.label')}
-              </Label>
-              {isLive && (
-                <Badge fontSize={0} tone="positive">
-                  {t('vision.live.active')}
-                </Badge>
-              )}
-              <Box flexBasis="0%" flexGrow={1} />
-              {hasResult && (
-                <Flex alignItems="center" className={styles.labelActions} gap={1}>
-                  <TabList aria-label={t('vision.result.view.label')} gap={1}>
-                    <Tab
-                      aria-controls="vision-result-content"
-                      fontSize={1}
-                      id="vision-result-view-tree"
-                      label={t('vision.result.view.tree')}
-                      onClick={() => setResultView('tree')}
-                      padding={2}
-                      selected={resultView === 'tree'}
-                    />
-                    <Tab
-                      aria-controls="vision-result-content"
-                      fontSize={1}
-                      id="vision-result-view-json"
-                      label={t('vision.result.view.json')}
-                      onClick={() => setResultView('json')}
-                      padding={2}
-                      selected={resultView === 'json'}
-                    />
-                    <Tab
-                      aria-controls="vision-result-content"
-                      fontSize={1}
-                      id="vision-result-view-graph"
-                      label={t('vision.result.view.graph')}
-                      onClick={() => setResultView('graph')}
-                      padding={2}
-                      selected={resultView === 'graph'}
-                    />
-                  </TabList>
-                  <Tooltip
-                    animate
-                    content={
-                      <Text size={1} as="div" trim={true}>
-                        {t('vision.result.copy')}
-                      </Text>
-                    }
-                    placement="bottom"
-                    portal
-                  >
-                    <Button
-                      aria-label={t('vision.result.copy')}
-                      data-testid="vision-copy-result"
-                      fontSize={1}
-                      icon={CopyIcon}
-                      mode="bleed"
-                      onClick={copyResult}
-                      padding={2}
-                    />
-                  </Tooltip>
-                </Flex>
-              )}
+          <div
+            className={cx(styles.paneToolbar, styles.paneToolbarMain)}
+            data-scrolled={resultScrolled}
+            data-testid="vision-result-toolbar"
+          >
+            <Label className={styles.paneToolbarLabel} muted size={1}>
+              {t('result.label')}
+            </Label>
+            <Flex alignItems="center" data-testid="vision-result-actions" gap={1}>
+              <ResultViewMenu onChange={setResultView} value={resultView} views={resultViews} />
+              <CopyButton
+                disabled={!hasResult}
+                label={t('vision.result.copy')}
+                onCopy={copyResult}
+                testId="vision-copy-result"
+              />
+              <ResultActionsMenu
+                csvUnavailableHint={
+                  hasResult && !canExportCsv
+                    ? t('result.save-result-as-csv.not-csv-encodable')
+                    : undefined
+                }
+                getCsvUrl={canExportCsv ? getCsvUrl : undefined}
+                getJsonUrl={hasResult ? getJsonUrl : undefined}
+                hasResult={hasResult}
+                onCsvUnavailable={reportCsvUnavailable}
+                result={result}
+                resultIsCurrent={resultIsCurrent}
+                tab={tab}
+              />
             </Flex>
-          </Box>
-          {hasResult && resultView === 'json' ? (
-            <ResultJson id="vision-result-content" value={result} />
-          ) : hasResult && resultView === 'graph' ? (
-            <ResultGraph copy={copyValue} id="vision-result-content" value={result} />
-          ) : (
-            <Box id="vision-result-content" padding={3} paddingTop={5}>
-              {status === 'fetching' && (
-                <Box marginTop={3}>
-                  <DelayedSpinner />
-                </Box>
-              )}
-              {status === 'failed' && error && (
-                <QueryErrorDialog
-                  apiVersion={failedConfig?.apiVersion ?? resolved.apiVersion}
-                  error={error}
-                  perspective={failedConfig ? failedConfig.perspective : resolved.perspective}
-                  variant={
-                    failedConfig
-                      ? typeof failedConfig.variant === 'string'
-                        ? failedConfig.variant
-                        : undefined
-                      : resolved.variant
-                  }
-                />
-              )}
-              {hasResult && resultView === 'tree' && (
-                <ResultView copy={copyValue} data={result} datasetName={resultDataset} />
-              )}
-              {status === 'idle' && (
-                <Text muted size={1} as="div" trim={true}>
-                  {t('vision.result.empty')}
-                </Text>
-              )}
-            </Box>
-          )}
+          </div>
+          <div
+            className={styles.paneScroll}
+            // JSON, Graph and Documents scroll or pan inside their own box
+            data-fill={resultFills ? '' : undefined}
+            // Each view starts at its top
+            key={resultFills ? resultView : 'scroll'}
+            ref={setResultScroller}
+          >
+            {hasResult && parsedDocuments && resultView === 'documents' ? (
+              <DocumentListView
+                className={styles.resultView}
+                datasetName={resultDataset}
+                id={resultContentId}
+                parsed={parsedDocuments}
+                action={
+                  aiEdit &&
+                  (documentListAgent.status.type === 'running' ||
+                    (resultIsCurrent && documentListImprovable)) ? (
+                    <FitDocumentListQuery
+                      agent={documentListAgent}
+                      client={resolved.client}
+                      params={params}
+                      parsed={parsedDocuments}
+                      result={result}
+                      tab={tab}
+                    />
+                  ) : undefined
+                }
+              />
+            ) : hasResult && resultView === 'json' ? (
+              <ResultJson
+                className={styles.resultView}
+                id={resultContentId}
+                label={t('vision.result.editor')}
+                value={result}
+              />
+            ) : hasResult && resultView === 'graph' ? (
+              <ResultGraph
+                className={styles.resultView}
+                copy={copyValue}
+                id={resultContentId}
+                value={result}
+              />
+            ) : (
+              <Box
+                className={hasResult && resultView === 'tree' ? styles.treeContent : undefined}
+                id={resultContentId}
+                paddingBottom={3}
+                // The empty state takes its top offset from the query editor's first line instead
+                paddingTop={status === 'idle' ? 0 : 3}
+                paddingX={3}
+              >
+                {status === 'fetching' && (
+                  <Box className={styles.resultSpinner} marginTop={3}>
+                    <DelayedSpinner />
+                  </Box>
+                )}
+                {status === 'failed' && error && (
+                  <div className={styles.resultEnter}>
+                    <QueryErrorDialog
+                      apiVersion={failedConfig?.apiVersion ?? resolved.apiVersion}
+                      error={error}
+                      perspective={failedConfig ? failedConfig.perspective : resolved.perspective}
+                      variant={
+                        failedConfig
+                          ? typeof failedConfig.variant === 'string'
+                            ? failedConfig.variant
+                            : undefined
+                          : resolved.variant
+                      }
+                    />
+                  </div>
+                )}
+                {hasResult && resultView === 'tree' && (
+                  <div className={styles.resultView}>
+                    <ResultView copy={copyValue} data={result} datasetName={resultDataset} />
+                  </div>
+                )}
+                {status === 'idle' && (
+                  <Text
+                    as="div"
+                    data-testid="vision-result-empty"
+                    muted
+                    size={1}
+                    style={firstEditorLineStyle}
+                  >
+                    {t('vision.result.empty')}
+                  </Text>
+                )}
+              </Box>
+            )}
+          </div>
         </Card>
       </SplitWithBottomPanel>
     </>

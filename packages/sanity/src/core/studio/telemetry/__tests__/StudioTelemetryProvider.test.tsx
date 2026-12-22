@@ -66,6 +66,7 @@ describe('StudioTelemetryProvider', () => {
   let capturedStoreOptions: {
     sendEvents?: (batch: unknown[]) => Promise<void>
     sendBeacon?: (batch: unknown[]) => boolean
+    resolveConsent?: () => Promise<unknown>
   }
 
   const mockLog = vi.fn()
@@ -99,13 +100,12 @@ describe('StudioTelemetryProvider', () => {
     releases: {enabled: true},
     tasks: {enabled: true},
     scheduledDrafts: {enabled: true},
-    scheduledPublishing: {enabled: true, __internal__workspaceEnabled: false},
     mediaLibrary: {enabled: false},
     apps: {canvas: {enabled: true}},
     beta: {
       variants: {enabled: false},
       documentGroupInventory: {enabled: false},
-      eventsAPI: {documents: true, releases: false},
+      eventsAPI: {releases: false},
     },
     announcements: {enabled: true},
     document: {drafts: {enabled: true}},
@@ -225,7 +225,7 @@ describe('StudioTelemetryProvider', () => {
     )
   })
 
-  it('enriches events with context in sendBeacon callback', () => {
+  it('enriches events with context in sendBeacon callback', async () => {
     // Mock navigator.sendBeacon
     const mockSendBeacon = vi.fn().mockReturnValue(true)
     vi.stubGlobal('navigator', {
@@ -243,8 +243,10 @@ describe('StudioTelemetryProvider', () => {
     )
 
     // Get the captured sendBeacon callback
-    const {sendBeacon} = capturedStoreOptions
+    const {sendBeacon, resolveConsent} = capturedStoreOptions
     expect(sendBeacon).toBeDefined()
+    mockClient.request.mockResolvedValueOnce({status: 'granted'})
+    await resolveConsent!()
 
     // Create test batch
     const testBatch = [{name: 'Beacon Event', properties: {test: true}}]
@@ -268,6 +270,48 @@ describe('StudioTelemetryProvider', () => {
       pluginCount: 3,
       schemaTypeCount: 3,
     })
+
+    vi.unstubAllGlobals()
+  })
+
+  it.each([['denied'], ['unset'], [undefined]])(
+    'does not send the beacon when consent is %s',
+    async (status) => {
+      const mockSendBeacon = vi.fn().mockReturnValue(true)
+      vi.stubGlobal('navigator', {...navigator, sendBeacon: mockSendBeacon})
+
+      render(
+        <DeferredTelemetryProvider>
+          <StudioTelemetryProvider>
+            <div>Test Child</div>
+          </StudioTelemetryProvider>
+        </DeferredTelemetryProvider>,
+      )
+      const {sendBeacon, resolveConsent} = capturedStoreOptions
+      mockClient.request.mockResolvedValueOnce(status === undefined ? {} : {status})
+      await resolveConsent!()
+
+      expect(sendBeacon!([{name: 'Beacon Event'}])).toBe(false)
+      expect(mockSendBeacon).not.toHaveBeenCalled()
+
+      vi.unstubAllGlobals()
+    },
+  )
+
+  it('does not send the beacon before consent has resolved', () => {
+    const mockSendBeacon = vi.fn().mockReturnValue(true)
+    vi.stubGlobal('navigator', {...navigator, sendBeacon: mockSendBeacon})
+
+    render(
+      <DeferredTelemetryProvider>
+        <StudioTelemetryProvider>
+          <div>Test Child</div>
+        </StudioTelemetryProvider>
+      </DeferredTelemetryProvider>,
+    )
+
+    expect(capturedStoreOptions.sendBeacon!([{name: 'Beacon Event'}])).toBe(false)
+    expect(mockSendBeacon).not.toHaveBeenCalled()
 
     vi.unstubAllGlobals()
   })
@@ -392,6 +436,8 @@ describe('StudioTelemetryProvider', () => {
     // Mock window properties
     vi.stubGlobal('window', {
       ...window,
+      addEventListener: window.addEventListener.bind(window),
+      removeEventListener: window.removeEventListener.bind(window),
       devicePixelRatio: 2,
       innerHeight: 800,
       innerWidth: 1200,
@@ -521,7 +567,6 @@ describe('StudioTelemetryProvider', () => {
       releases: undefined,
       tasks: undefined,
       scheduledDrafts: undefined,
-      scheduledPublishing: {enabled: true},
       mediaLibrary: undefined,
       apps: undefined,
       beta: undefined,
@@ -546,12 +591,10 @@ describe('StudioTelemetryProvider', () => {
         releasesLimit: undefined,
         tasksEnabled: undefined,
         scheduledDraftsEnabled: undefined,
-        scheduledPublishingExplicitlyEnabled: undefined,
         mediaLibraryEnabled: undefined,
         canvasEnabled: undefined,
         variantsEnabled: undefined,
         documentGroupInventoryEnabled: undefined,
-        eventsApiDocumentsEnabled: undefined,
         eventsApiReleasesEnabled: undefined,
         announcementsEnabled: undefined,
         partialIndexingEnabled: undefined,
@@ -565,7 +608,6 @@ describe('StudioTelemetryProvider', () => {
       ...mockWorkspace,
       mediaLibrary: {enabled: true},
       releases: {enabled: false, limit: 5},
-      scheduledPublishing: {enabled: true, __internal__workspaceEnabled: true},
       search: {strategy: 'groqLegacy', unstable_partialIndexing: {enabled: true}},
       form: {file: {directUploads: false}, image: {directUploads: false}},
     } as never)
@@ -584,7 +626,6 @@ describe('StudioTelemetryProvider', () => {
         mediaLibraryEnabled: true,
         releasesEnabled: false,
         releasesLimit: 5,
-        scheduledPublishingExplicitlyEnabled: true,
         searchStrategy: 'groqLegacy',
         partialIndexingEnabled: true,
         fileDirectUploadsEnabled: false,
@@ -593,13 +634,48 @@ describe('StudioTelemetryProvider', () => {
     )
   })
 
+  it.each([
+    ['installed', [{name: '@sanity/scheduled-publishing'}], true],
+    [
+      'installed inside another plugin',
+      [{name: 'bundle', plugins: [{name: '@sanity/scheduled-publishing'}]}],
+      true,
+    ],
+    ['not installed', [{name: 'root-plugin'}], false],
+    ['only the old `scheduled-publishing` 1.x plugin', [{name: 'scheduled-publishing'}], false],
+  ])(
+    'reports whether the scheduled publishing plugin is installed: %s',
+    (_, plugins, installed) => {
+      vi.mocked(useWorkspace).mockReturnValue({
+        ...mockWorkspace,
+        __internal: {options: {plugins}},
+      } as never)
+
+      render(
+        <DeferredTelemetryProvider>
+          <StudioTelemetryProvider>
+            <div>Test Child</div>
+          </StudioTelemetryProvider>
+        </DeferredTelemetryProvider>,
+      )
+
+      expect(mockLog).toHaveBeenCalledWith(
+        WorkspaceFeaturesObserved,
+        expect.objectContaining({
+          scheduledPublishingEnabled: installed,
+          scheduledPublishingExplicitlyEnabled: installed,
+        }),
+      )
+    },
+  )
+
   it('reads the resolved documentGroupInventory flag when explicitly enabled', () => {
     vi.mocked(useWorkspace).mockReturnValue({
       ...mockWorkspace,
       beta: {
         variants: {enabled: false},
         documentGroupInventory: {enabled: true},
-        eventsAPI: {documents: true, releases: false},
+        eventsAPI: {releases: false},
       },
     } as never)
 
@@ -717,13 +793,12 @@ describe('StudioTelemetryProvider', () => {
       releasesLimit: undefined,
       tasksEnabled: true,
       scheduledDraftsEnabled: true,
-      scheduledPublishingEnabled: true,
+      scheduledPublishingEnabled: false,
       scheduledPublishingExplicitlyEnabled: false,
       mediaLibraryEnabled: false,
       canvasEnabled: true,
       variantsEnabled: false,
       documentGroupInventoryEnabled: false,
-      eventsApiDocumentsEnabled: true,
       eventsApiReleasesEnabled: false,
       announcementsEnabled: true,
       draftsEnabled: true,
@@ -746,30 +821,9 @@ describe('StudioTelemetryProvider', () => {
     expect(mockLog).toHaveBeenCalledWith(DeprecatedConfigUsageObserved, {
       deprecatedWorkspaceLogo: false,
       deprecatedStudioComponentsLogo: false,
-      deprecatedBetaCreate: false,
-      deprecatedBetaFormEnhancedObjectDialog: false,
-      deprecatedScheduledPublishingShowReleasesBanner: false,
-      deprecatedThemeAvatar: false,
-      deprecatedThemeButton: false,
-      deprecatedThemeContainer: false,
-      deprecatedThemeFocusRing: false,
-      deprecatedThemeInput: false,
-      deprecatedThemeLayer: false,
-      deprecatedThemeMedia: false,
-      deprecatedThemeRadius: false,
-      deprecatedThemeShadows: false,
-      deprecatedThemeSpace: false,
-      deprecatedThemeStyles: false,
-      deprecatedLegacyThemeScreenMediumBreak: false,
-      deprecatedLegacyThemeScreenDefaultBreak: false,
-      deprecatedLegacyThemeScreenLargeBreak: false,
-      deprecatedLegacyThemeScreenXlargeBreak: false,
       deprecatedPresentationPreviewModeCheck: false,
       deprecatedPresentationPreviewModeDisable: false,
-      deprecatedPresentationUnstableShowUnsafeShareUrl: false,
       deprecatedArrayOptionsDirection: false,
-      deprecatedArrayOptionsTreeEditing: false,
-      deprecatedCrossDatasetReferenceExperimentalSearch: false,
     })
   })
 })

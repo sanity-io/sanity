@@ -44,6 +44,11 @@ Reference targets are checked against the field's `to` types by default.
 Set `validateReferenceTypes: false` to disable these checks and their network reads.
 If a target's type cannot be checked, validation is marked incomplete.
 
+If you already have some target documents in memory, pass `getLocalReferenceType` to
+`validateDocuments`. The callback receives the reference ID and returns the target's type.
+Return `undefined` to let validation look up the target as usual.
+When validating release versions, the validator uses the release's lookup.
+
 ## Cancellation
 
 ```ts

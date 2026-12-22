@@ -1,7 +1,6 @@
 import {type StackablePerspective} from '@sanity/client'
 import {
   type DraftId,
-  DRAFTS_FOLDER,
   getDraftId,
   getPublishedId,
   getVersionFromId,
@@ -10,15 +9,13 @@ import {
   isPublishedId,
   isVersionId,
   type PublishedId,
-  VERSION_FOLDER,
 } from '@sanity/client/csm'
-import {type SanityDocument, type SanityDocumentLike} from '@sanity/types'
+import {type SanityDocumentLike} from '@sanity/types'
 
 import {isNonNullable} from './isNonNullable'
 
 export {
   type DraftId,
-  DRAFTS_FOLDER,
   getDraftId,
   getPublishedId,
   getVersionFromId,
@@ -27,11 +24,7 @@ export {
   isPublishedId,
   isVersionId,
   type PublishedId,
-  VERSION_FOLDER,
 }
-
-const PATH_SEPARATOR = '.'
-const DRAFTS_PREFIX = `${DRAFTS_FOLDER}${PATH_SEPARATOR}`
 
 /**
  *
@@ -60,11 +53,6 @@ const DRAFTS_PREFIX = `${DRAFTS_FOLDER}${PATH_SEPARATOR}`
  */
 export function documentIdEquals(documentId: string, equalsDocumentId: string): boolean {
   return getPublishedId(documentId) === getPublishedId(equalsDocumentId)
-}
-
-/** @internal */
-export function isDraft(document: SanityDocumentLike): boolean {
-  return isDraftId(document._id)
 }
 
 /**
@@ -169,30 +157,6 @@ export function idMatchesPerspective(
   })
 }
 
-/** @internal */
-export function createDraftFrom(document: SanityDocument): SanityDocument {
-  return {
-    ...document,
-    _id: getDraftId(document._id),
-  }
-}
-
-/** @internal */
-export function newDraftFrom(document: SanityDocument): SanityDocument {
-  return {
-    ...document,
-    _id: DRAFTS_PREFIX,
-  }
-}
-
-/** @internal */
-export function createPublishedFrom(document: SanityDocument): SanityDocument {
-  return {
-    ...document,
-    _id: getPublishedId(document._id),
-  }
-}
-
 /**
  * Takes a list of documents and collates draft/published pairs into single entries
  * `{id: <published id>, draft?: <draft document>, published?: <published document>}`
@@ -200,7 +164,8 @@ export function createPublishedFrom(document: SanityDocument): SanityDocument {
  * Note: because Map is ordered by insertion key the resulting array will be ordered by whichever
  * version appeared first
  *
- * @internal
+ * @hidden
+ * @alpha
  */
 export interface CollatedHit<T extends {_id: string} = {_id: string}> {
   id: string
@@ -210,7 +175,9 @@ export interface CollatedHit<T extends {_id: string} = {_id: string}> {
   versions: T[]
 }
 
-/** @internal */
+/**
+ * @hidden
+ * @internal */
 export function collate<T extends {_id: string; _type: string}>(documents: T[]): CollatedHit<T>[] {
   const byId = documents.reduce((res, doc) => {
     const publishedId = getPublishedId(doc._id)

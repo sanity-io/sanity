@@ -56,9 +56,9 @@ export function getReleaseEvents({
   documentPreviewStore,
   eventsAPIEnabled,
 }: getReleaseEventsOpts) {
-  const observeDocument$ = documentPreviewStore.unstable_observeDocument(releaseId, {
-    apiVersion: RELEASES_STUDIO_CLIENT_OPTIONS.apiVersion,
-  }) as Observable<ReleaseDocument | undefined>
+  const observeDocument$ = documentPreviewStore.observeDocument(releaseId) as Observable<
+    ReleaseDocument | undefined
+  >
 
   const editEvents$ = getReleaseEditEvents({client, observeDocument$})
 
@@ -81,7 +81,7 @@ export function getReleaseEvents({
   const documentsCount$ = eventsAPIEnabled
     ? of(0)
     : documentPreviewStore
-        .unstable_observeDocumentIdSet(
+        .observeDocumentIdSet(
           groqFilter,
           {releaseId: getReleaseIdFromReleaseDocumentId(releaseId)},
           {

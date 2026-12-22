@@ -1,3 +1,6 @@
+import {existsSync, readFileSync} from 'node:fs'
+import path from 'node:path'
+
 import {type StrykerMutantStatus} from '@repo/utils/engine-confidence'
 import {describe, expect, test} from 'vitest'
 
@@ -5,10 +8,11 @@ import {
   contextHashOf,
   describeExclusionProblems,
   type ExclusionEntry,
-  ExclusionRegisterError,
+  findStaleExclusions,
   matchExclusions,
   readExclusions,
 } from './exclusions'
+import {repositoryRoot} from './paths'
 import {mergeStrykerReports, type TargetReport} from './stryker/mergeReports'
 import {type StrykerMutant} from './stryker/report'
 
@@ -177,21 +181,67 @@ describe('mergeStrykerReports with exclusions', () => {
   })
 })
 
-describe('ExclusionRegisterError', () => {
+describe('describeExclusionProblems', () => {
   test('lists every entry that no longer fits with what to do about it', () => {
     const problems = [
       {kind: 'stale' as const, entry: entryOf({originalSnippet: '[0]'})},
       {kind: 'detected' as const, entry: entryOf()},
     ]
 
-    const error = new ExclusionRegisterError(problems)
-
-    expect(error.message).toContain('2 problems')
     expect(describeExclusionProblems(problems)).toEqual([
       expect.stringContaining('`[0]` -> `["Stryker was here"]`: matches no mutant'),
       expect.stringContaining('a test detected, so it can be caught: remove the entry'),
     ])
-    expect(error.message).toContain(describeExclusionProblems(problems)[0])
+  })
+})
+
+describe('findStaleExclusions', () => {
+  const readSource = (file: string) => (file === FILE ? SOURCE : undefined)
+
+  test('accepts entries whose snippet and context are still in the source', () => {
+    const entries = [entryOf(), entryOf({contextHash: secondOccurrenceHash()})]
+
+    expect(findStaleExclusions(entries, readSource)).toEqual([])
+  })
+
+  test('agrees with matchExclusions on which entries match a mutant', () => {
+    const entries = [
+      entryOf({contextHash: secondOccurrenceHash()}),
+      entryOf({contextHash: 'deadbeef00'}),
+    ]
+    const matched = matchExclusions(
+      [targetReportOf([emptyArrayMutant('2', 2, 'Survived')])],
+      entries,
+    )
+
+    expect(matched.problems.map(({entry}) => entry)).toEqual(
+      findStaleExclusions(entries, readSource).map(({entry}) => entry),
+    )
+  })
+
+  test('reports a changed snippet, a changed context and a missing file as stale', () => {
+    const entries = [
+      entryOf({originalSnippet: '[0]'}),
+      entryOf({contextHash: 'deadbeef00'}),
+      entryOf({file: 'packages/@sanity/mutator/src/gone.ts'}),
+    ]
+
+    expect(findStaleExclusions(entries, readSource).map((problem) => problem.kind)).toEqual([
+      'stale',
+      'stale',
+      'stale',
+    ])
+  })
+
+  test('finds no stale entry in the committed register', () => {
+    const readCommittedSource = (file: string) => {
+      const sourcePath = path.join(repositoryRoot, file)
+      return existsSync(sourcePath) ? readFileSync(sourcePath, 'utf8') : undefined
+    }
+
+    expect(
+      describeExclusionProblems(findStaleExclusions(readExclusions(), readCommittedSource)),
+    ).toEqual([])
   })
 })
 
@@ -215,7 +265,7 @@ describe('the committed register', () => {
   test('has the reviewed entries, each with a reason and no duplicates', () => {
     const entries = readExclusions()
 
-    expect(entries).toHaveLength(201)
+    expect(entries).toHaveLength(198)
     expect(entries.every((entry) => entry.reason.length > 0)).toBe(true)
     const keys = entries.map((entry) =>
       JSON.stringify([

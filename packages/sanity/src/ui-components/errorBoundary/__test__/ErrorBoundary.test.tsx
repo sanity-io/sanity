@@ -66,7 +66,7 @@ describe('ErrorBoundary', () => {
         <ThemeProvider theme={studioTheme}>
           <LocaleProviderBase
             projectId={'test'}
-            sourceId={'test'}
+            workspaceName={'test'}
             locales={locales}
             i18next={i18next}
           >

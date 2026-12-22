@@ -266,7 +266,7 @@ async function checkProperty(
   failedRunErrors = []
   try {
     await fc.assert(
-      fc.asyncProperty(runs, async ([start, operations]) => {
+      fc.property(runs, async ([start, operations]) => {
         try {
           await run(start, operations)
         } catch (error) {

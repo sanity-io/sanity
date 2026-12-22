@@ -214,6 +214,18 @@ test('INP interactions become point context, not a series', () => {
   expect(series[0].lines[0].points[0].interactions).toBe(62)
 })
 
+test('a scenario with a display name shows it in the title and keeps its id in the key', () => {
+  const base = inpRun({id: 'a', sha: 'sha-1', day: 0, inp: 88, count: 62})
+  const [series] = buildSeries([
+    {
+      ...base,
+      scenarios: (base.scenarios ?? []).map((entry) => ({...entry, scenario: 'visionFetch'})),
+    },
+  ])
+  expect(series.title).toBe('Vision tool - fetch query · INP')
+  expect(series.key).toBe('pageload:visionFetch:INP')
+})
+
 test('merged INP points keep the median interaction count', () => {
   const series = buildSeries([
     inpRun({id: 'a1', sha: 'sha-1', day: 0, inp: 88, count: 40}),

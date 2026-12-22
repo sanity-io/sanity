@@ -1,0 +1,4 @@
+# Installed with npm, outside the pnpm workspace, see playwright.config.ts
+!package-lock.json
+/results
+/playwright-report

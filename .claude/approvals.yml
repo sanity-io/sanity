@@ -1,0 +1,50 @@
+version: 1
+rules:
+  - purpose: "Review setup, agent instructions and CI changes: Claude never approves, and a person with write access who isn't an author must"
+    paths:
+      [
+        "**/REVIEW.md",
+        "CLAUDE.md",
+        "AGENTS.md",
+        "CODEOWNERS",
+        "**/.claude/**",
+        "**/.agents/**",
+        "**/.codex/**",
+        "**/.cursor/**",
+        ".github/**",
+      ]
+    nested: inherit
+    verdict: {claude: comments, seats: [{count: 1, from: [humans, "!pr/authors"]}]}
+  - purpose: "Every change except dependency manifests takes one person who isn't an author"
+    paths:
+      [
+        "**",
+        "!**/package.json",
+        "!pnpm-lock.yaml",
+        "!pnpm-workspace.yaml",
+        "!packages/@repo/test-dts-exports/test/fixtures/*.test-d.ts",
+      ]
+    nested: inherit
+    verdict: {claude: comments, seats: [{count: 1, from: [humans, "!pr/authors"]}]}
+  - purpose: "Generated dts export fixtures take one person who isn't an author, unless squiggler-app only regenerates them with pnpm generate:dts-exports on main or next-major, and then Claude approves with no person"
+    paths: ["packages/@repo/test-dts-exports/test/fixtures/*.test-d.ts"]
+    nested: inherit
+    verdict: {claude: comments, seats: [{count: 1, from: [humans, "!pr/authors"]}]}
+    override:
+      - {
+          if: "ALL pr/authors = bot:squiggler-app AND (pr/base = 'main' OR pr/base = 'next-major') AND repo/dts_exports_only = allowed",
+          verdict: {claude: approves, seats: 0},
+        }
+  - purpose: "Dependency manifests take one person who isn't an author, unless squiggler-app only bumps allowlisted Sanity packages, or only rewrites inlinedDependencies with pnpm generate:dts-exports, on main or next-major, and then Claude approves with no person"
+    paths: ["**/package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]
+    nested: inherit
+    verdict: {claude: comments, seats: [{count: 1, from: [humans, "!pr/authors"]}]}
+    override:
+      - {
+          if: "ALL pr/authors = bot:squiggler-app AND (pr/base = 'main' OR pr/base = 'next-major') AND rule/files_changed = pr/files_changed AND rule/files_added = pr/files_added AND rule/files_removed = pr/files_removed AND repo/sanity_deps_only = allowed",
+          verdict: {claude: approves, seats: 0},
+        }
+      - {
+          if: "ALL pr/authors = bot:squiggler-app AND (pr/base = 'main' OR pr/base = 'next-major') AND repo/dts_exports_only = allowed",
+          verdict: {claude: approves, seats: 0},
+        }

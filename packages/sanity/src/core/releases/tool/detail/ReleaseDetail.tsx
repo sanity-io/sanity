@@ -8,6 +8,7 @@ import {Text, Box, Flex, VStack, Icon} from 'ui5'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useWorkspace} from '../../../studio/workspace'
+import {isCardinalityOneRelease} from '../../../util/releaseUtils'
 import {releasesLocaleNamespace} from '../../i18n'
 import {useActiveReleases} from '../../store/useActiveReleases'
 import {useArchivedReleases} from '../../store/useArchivedReleases'
@@ -29,8 +30,10 @@ export function ReleaseDetail() {
   const router = useRouter()
   const [inspector, setInspector] = useState<ReleaseInspector | undefined>(undefined)
   const {t} = useTranslation(releasesLocaleNamespace)
+  const {beta, releases} = useWorkspace()
   // Behind beta.variants the action cluster moves to the top rail and the footer is dropped.
-  const variantsEnabled = Boolean(useWorkspace().beta?.variants?.enabled)
+  const variantsEnabled = Boolean(beta?.variants?.enabled)
+  const releasesEnabled = Boolean(releases?.enabled)
   const {releaseId: releaseIdRaw}: ReleasesRouterState = router.state
   const releaseId = decodeURIComponent(releaseIdRaw || '')
   const {data, loading} = useActiveReleases()
@@ -43,9 +46,15 @@ export function ReleaseDetail() {
   } = useReleaseDocuments(releaseId)
   const releaseEvents = useReleaseEvents(releaseId)
 
+  // With content releases off, the tool lists scheduled drafts only: a link to a release reads as
+  // not found, like a release that does not exist.
   const releaseInDetail = data
     .concat(archivedReleases)
-    .find((candidate) => getReleaseIdFromReleaseDocumentId(candidate._id) === releaseId)
+    .find(
+      (candidate) =>
+        getReleaseIdFromReleaseDocumentId(candidate._id) === releaseId &&
+        (releasesEnabled || isCardinalityOneRelease(candidate)),
+    )
 
   const isNotFound = !loading && !releaseInDetail
 

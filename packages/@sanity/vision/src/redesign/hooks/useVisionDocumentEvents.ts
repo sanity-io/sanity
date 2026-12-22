@@ -1,5 +1,4 @@
-import {useEffect} from 'react'
-import {useEffectEvent} from 'use-effect-event'
+import {useEffect, useEffectEvent} from 'react'
 
 import {isVisionPasteTarget} from '../../util/isVisionPasteTarget'
 import {matchVisionShortcut, type VisionShortcutId} from '../util/shortcuts'
@@ -7,7 +6,8 @@ import {matchVisionShortcut, type VisionShortcutId} from '../util/shortcuts'
 interface VisionDocumentEventsOptions {
   /** Events outside this element (other studio UI, dialogs) are ignored */
   rootElement: HTMLElement | null
-  onShortcut: (shortcut: VisionShortcutId) => void
+  /** Receives the shortcut and its key event, whose target is the element that has focus */
+  onShortcut: (shortcut: VisionShortcutId, event: KeyboardEvent) => void
   /**
    * Receives pasted text; returning `true` claims the paste (it is not inserted), so anything
    * that is not a query URL still pastes natively.
@@ -32,7 +32,7 @@ export function useVisionDocumentEvents({
     if (!shortcut) return
     event.preventDefault()
     event.stopPropagation()
-    onShortcut(shortcut)
+    onShortcut(shortcut, event)
   })
 
   const handlePaste = useEffectEvent((event: ClipboardEvent) => {
@@ -51,6 +51,5 @@ export function useVisionDocumentEvents({
       document.removeEventListener('keydown', onKeyDown)
       document.removeEventListener('paste', onPasteEvent)
     }
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- useEffectEvent callbacks must not be listed
   }, [])
 }

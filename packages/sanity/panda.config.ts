@@ -29,5 +29,29 @@ export default defineConfig({
   // Lets a studio verify that the static stylesheet loaded, e.g. with auto-updates
   globalCss: {
     '#sanity': {'--static-css-file-loaded-studio': 'true'},
+    // A color scheme change (`startColorSchemeTransition`) crossfades the whole page, with clicks
+    // going through to the page underneath rather than the transition's overlay
+    ':root:active-view-transition-type(sanity-color-scheme)::view-transition': {
+      pointerEvents: 'none',
+    },
+    ':root:active-view-transition-type(sanity-color-scheme)::view-transition-group(root)': {
+      'animationDuration': '300ms',
+      'animationTimingFunction': 'ease',
+      '@media (prefers-reduced-motion: reduce)': {
+        animation: 'none',
+      },
+    },
+    // The presentation tool's document list (`src/presentation/editor/DocumentListPane.tsx`): the
+    // structure `Pane` inside it sets `max-width` inline, which takes `!important` to override. It
+    // cannot come from a `css()` call: there an `!important` value compiles to a class name that
+    // the generated stylesheet has no rule for.
+    '[data-presentation-document-list-pane] > div': {
+      maxWidth: 'none !important',
+    },
+  },
+  // Custom property the document group inventory's scroll mask animates
+  // (`src/core/documentGroupInventory/components/Body.css.ts`), which needs it registered
+  globalVars: {
+    '--end-mask-color': {syntax: '<color>', inherits: false, initialValue: '#000'},
   },
 } satisfies Config)

@@ -46,7 +46,42 @@ it('renders the heading, the dev details card and the error actions', async () =
   await expect.element(screen.getByText('Event ID: evt_fixture_01')).toBeVisible()
   await expect.element(screen.getByText('Developer tip')).not.toBeInTheDocument()
   await expect.element(screen.getByRole('button', {name: 'Retry'})).toBeEnabled()
-  await expect.element(screen.getByRole('button', {name: 'Copy error details'})).toBeEnabled()
+  await expect.element(screen.getByRole('button', {name: 'View error details'})).toBeEnabled()
+
+  await settleChromaticEndState()
+})
+
+it('shows the error details in a dialog with copy and close buttons', async () => {
+  await render(<FallbackErrorScreenHarness error={fixtureError('Cannot read schema type')} />)
+
+  await page
+    .getByTestId('studio-error-screen')
+    .getByRole('button', {name: 'View error details'})
+    .click()
+
+  const dialog = page.getByTestId('error-details-dialog')
+  await expect.element(dialog.getByText('Error details', {exact: true})).toBeVisible()
+  const details = dialog.getByTestId('error-details')
+  await expect.element(details).toMatchTextContent('"message": "Cannot read schema type"')
+  await expect.element(details).toMatchTextContent('"eventId": "evt_fixture_01"')
+  await expect.element(dialog.getByRole('button', {name: 'Copy to clipboard'})).toBeEnabled()
+  await expect.element(dialog.getByRole('button', {name: 'Close', exact: true})).toBeEnabled()
+
+  await settleChromaticEndState()
+})
+
+it('closes the error details dialog with the close button', async () => {
+  await render(<FallbackErrorScreenHarness error={fixtureError('Cannot read schema type')} />)
+
+  await page
+    .getByTestId('studio-error-screen')
+    .getByRole('button', {name: 'View error details'})
+    .click()
+  const dialog = page.getByTestId('error-details-dialog')
+  await expect.element(dialog).toBeVisible()
+
+  await dialog.getByRole('button', {name: 'Close', exact: true}).click()
+  await expect.element(dialog).not.toBeInTheDocument()
 
   await settleChromaticEndState()
 })

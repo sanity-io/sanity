@@ -1,13 +1,15 @@
 import {ArrowLeftIcon} from '@sanity/icons/ArrowLeft'
 import {memo, useMemo} from 'react'
-import {CapabilityGate, useTranslation} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 
+import {CapabilityGate} from '../../../../../core/components/CapabilityGate'
 import {Button} from '../../../../../ui-components/button/Button'
 import {PaneHeader} from '../../../../components/pane/PaneHeader'
 import {usePane} from '../../../../components/pane/usePane'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {useStructureTool} from '../../../../useStructureTool'
+import {isDocumentLoading} from '../../isDocumentLoading'
 import {useDocumentPane} from '../../useDocumentPane'
 import {DocumentHeaderTabs} from './DocumentHeaderTabs'
 import {DocumentHeaderTitle} from './DocumentHeaderTitle'
@@ -18,7 +20,7 @@ import {FavoriteToggle} from './FavoriteToggle'
  * This component will render inside the document panel and not with the DocumentPanelHeader
  */
 export const DocumentPanelSubHeader = memo(function DocumentPanelHeader() {
-  const {editState, connectionState, views, documentId, displayed} = useDocumentPane()
+  const {editState, views, documentId, displayed} = useDocumentPane()
   const {features} = useStructureTool()
   const {index, BackLink} = usePaneRouter()
 
@@ -67,7 +69,7 @@ export const DocumentPanelSubHeader = memo(function DocumentPanelHeader() {
 
   return (
     <PaneHeader
-      loading={connectionState === 'connecting' && !editState?.draft && !editState?.published}
+      loading={isDocumentLoading(editState)}
       title={title}
       tabs={tabs}
       tabIndex={tabIndex}

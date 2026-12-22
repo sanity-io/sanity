@@ -3,8 +3,8 @@
  *
  * Handles three types of datasets:
  * - PR datasets (`pr-<number>-<browser>-<run-id>`): deleted when the PR is closed.
- *   An open PR keeps its latest run when that run is younger than 5 days, and
- *   deletes every earlier run. A run that is 5 days old or older is deleted even
+ *   An open PR keeps its latest run when that run is younger than 3 days, and
+ *   deletes every earlier run. A run that is 3 days old or older is deleted even
  *   while the PR is open. `-comments` addons are not deleted directly; removing
  *   the dataset they attach to removes them.
  * - Main datasets (`main-<browser>-<run-id>`): deleted when older than 24 hours
@@ -37,7 +37,7 @@ interface CleanupCounts {
 // Names like `pr-12225-extra` match none of the run patterns and are left alone.
 const UNRECOGNIZED_PR_DATASET_PATTERN = /^pr-\d+-/
 // Match dataset names like `main-chromium-22576482973`
-const MAIN_DATASET_PATTERN = /^main-(chromium|firefox)-/
+const MAIN_DATASET_PATTERN = /^main-(chromium|firefox|older-browsers)-/
 // Match dataset names like `cursor_ci_f167bd`, created by agents running the
 // suite from a Cursor Cloud VM (see AGENTS.md). They are meant to be deleted by
 // whoever created them; this is the backstop for the ones that are not.

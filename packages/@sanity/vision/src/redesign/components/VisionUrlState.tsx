@@ -1,11 +1,10 @@
 import {useToast} from '@sanity/ui/toast'
-import {useEffect, useRef} from 'react'
-import {useTranslation} from 'sanity'
+import {useEffect, useRef, useEffectEvent} from 'react'
+import {useTranslation} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
-import {useEffectEvent} from 'use-effect-event'
 
 import {visionLocaleNamespace} from '../../i18n'
-import {parseQueryUrl} from '../../util/parseQueryUrl'
+import {parseQueryUrlResult, type QueryUrlProblem} from '../../util/parseQueryUrl'
 import {useQueryRequestBuilder} from '../hooks/useQueryRequestBuilder'
 import {resolveRequestOptions, useRequestEnvironment} from '../hooks/useResolvedRequest'
 import {type VisionTab} from '../store/types'
@@ -40,9 +39,32 @@ export function VisionUrlState({tab}: {tab: VisionTab}) {
   // What this component last wrote or read, so its own writes are not read back as a link
   const knownUrlRef = useRef<string | null | undefined>(undefined)
 
+  const describeProblem = (problem: QueryUrlProblem): string => {
+    switch (problem.reason) {
+      case 'invalid-api-version':
+        return t('vision.saved.link-invalid-api-version', {apiVersion: problem.apiVersion})
+      case 'invalid-params':
+        return t('vision.saved.link-invalid-params', {param: `$${problem.param}`})
+      case 'missing-query':
+        return t('vision.saved.link-missing-query')
+      case 'not-a-query-url':
+        return t('vision.saved.link-not-a-query-url')
+      default:
+        return problem satisfies never
+    }
+  }
+
   const openLinkedRequest = useEffectEvent((url: string) => {
-    const parsed = parseQueryUrl(url, datasets)
-    if (!parsed) return
+    const result = parseQueryUrlResult(url, datasets)
+    if ('problem' in result) {
+      toast.push({
+        closable: true,
+        status: 'warning',
+        title: describeProblem(result.problem),
+      })
+      return
+    }
+    const {parsed} = result
     const existing = actorRef
       .getSnapshot()
       .context.tabs.find((candidate) =>
@@ -70,7 +92,6 @@ export function VisionUrlState({tab}: {tab: VisionTab}) {
     if (!linkedUrl || linkedUrl === knownUrlRef.current) return
     knownUrlRef.current = linkedUrl
     openLinkedRequest(linkedUrl)
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- useEffectEvent callbacks must not be listed
   }, [linkedUrl])
 
   const writeUrl = useEffectEvent((url: string | null) => {
@@ -85,7 +106,6 @@ export function VisionUrlState({tab}: {tab: VisionTab}) {
   useEffect(() => {
     const timer = setTimeout(() => writeUrl(activeUrl), WRITE_DELAY_MS)
     return () => clearTimeout(timer)
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- useEffectEvent callbacks must not be listed
   }, [activeUrl])
 
   return null

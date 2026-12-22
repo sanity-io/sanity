@@ -7,10 +7,23 @@ import {
   type AssetSourceOpenInSourceResult,
 } from '@sanity/types'
 
+import {createLazyComponent} from '../../../components/lazy/createLazyComponent'
 import {type FederatedAssetSourceView} from '../federatedAssetSource/types'
-import {FederatedMediaLibraryAssetSource} from './federated/FederatedMediaLibraryAssetSource'
-import {MediaLibraryAssetSource} from './shared/MediaLibraryAssetSource'
+import {type MediaLibraryAssetSourceIframeResolution} from './__telemetry__/mediaLibraryAssetSource.telemetry'
 import {MediaLibraryUploader} from './uploader'
+
+// Same as the dataset asset source: the picker dialogs (iframe, comlink, the federated view)
+// load when opened. The federated source imports the shared dialog itself, so both are split.
+// These two facades are what an asset source's `component` renders, so they are also the handle
+// on which dialog a resolved config wired.
+export const MediaLibraryAssetSource = createLazyComponent(
+  () => import('./shared/MediaLibraryAssetSource.lazy'),
+  {fallback: null},
+)
+export const FederatedMediaLibraryAssetSource = createLazyComponent(
+  () => import('./federated/FederatedMediaLibraryAssetSource.lazy'),
+  {fallback: null},
+)
 
 // Default name for the Media Library asset source
 // This is used to identify assets created from the Media Library in the openInSource function,
@@ -73,6 +86,58 @@ export function createSanityMediaLibraryFileSource(
     icon: props.icon || DocumentIcon,
     Uploader: MediaLibraryUploader,
     openInSource,
+  }
+}
+
+/**
+ * Props for the iframe Media Library source factories that `prepareConfig`
+ * uses: the public factory props plus why the federated view is not used.
+ *
+ * @internal
+ */
+export interface CreateIframeSanityMediaLibrarySourceProps extends CreateSanityMediaLibrarySourceProps {
+  resolution: MediaLibraryAssetSourceIframeResolution
+}
+
+/**
+ * {@link createSanityMediaLibraryImageSource}, reporting `resolution` in the
+ * `Media Library Asset Source Resolved` telemetry event when the source opens.
+ *
+ * @internal
+ */
+export function createIframeSanityMediaLibraryImageSource(
+  props: CreateIframeSanityMediaLibrarySourceProps,
+): AssetSource {
+  return {
+    ...createSanityMediaLibraryImageSource(props),
+    component: (sourceProps: AssetSourceComponentProps) => (
+      <MediaLibraryAssetSource
+        {...sourceProps}
+        libraryId={props.libraryId}
+        resolution={props.resolution}
+      />
+    ),
+  }
+}
+
+/**
+ * {@link createSanityMediaLibraryFileSource}, reporting `resolution` in the
+ * `Media Library Asset Source Resolved` telemetry event when the source opens.
+ *
+ * @internal
+ */
+export function createIframeSanityMediaLibraryFileSource(
+  props: CreateIframeSanityMediaLibrarySourceProps,
+): AssetSource {
+  return {
+    ...createSanityMediaLibraryFileSource(props),
+    component: (sourceProps: AssetSourceComponentProps) => (
+      <MediaLibraryAssetSource
+        {...sourceProps}
+        libraryId={props.libraryId}
+        resolution={props.resolution}
+      />
+    ),
   }
 }
 

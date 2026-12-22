@@ -1,32 +1,33 @@
 import {type ReleaseDocument} from '@sanity/client'
-import {ClockIcon} from '@sanity/icons/Clock'
 import {UnlockIcon} from '@sanity/icons/Unlock'
 import {useCallback, useMemo, useState} from 'react'
+import {usePerspective} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
+
+import {ReleaseAvatar} from '../../../../../../../core/releases/components/ReleaseAvatar'
+import {useDocumentVersions} from '../../../../../../../core/releases/hooks/useDocumentVersions'
+import {isReleaseDocument} from '../../../../../../../core/releases/store/types'
+import {useActiveReleases} from '../../../../../../../core/releases/store/useActiveReleases'
+import {getReleaseIdFromReleaseDocumentId} from '../../../../../../../core/releases/util/getReleaseIdFromReleaseDocumentId'
+import {getReleaseTone} from '../../../../../../../core/releases/util/getReleaseTone'
+import {useScheduledDraftsEnabled} from '../../../../../../../core/singleDocRelease/hooks/useScheduledDraftsEnabled'
+import {getPublishedId} from '../../../../../../../core/util/draftUtils'
 import {
-  DEFAULT_VARIANT_TYPE_KEY,
-  getPublishedId,
-  getReleaseIdFromReleaseDocumentId,
-  getReleaseTone,
   isCardinalityOneRelease,
   isPausedCardinalityOneRelease,
-  isReleaseDocument,
-  ReleaseAvatar,
-  useActiveReleases,
-  useDocumentVersions,
-  usePerspective,
-  useScheduledDraftsEnabled,
-  useTranslation,
-} from 'sanity'
-
+} from '../../../../../../../core/util/releaseUtils'
+import {DEFAULT_VARIANT_TYPE_KEY} from '../../../../../../../core/variants/util/variantType'
 import {MenuItem} from '../../../../../../../ui-components/menuItem/MenuItem'
 import {usePaneRouter} from '../../../../../../components/paneRouter/usePaneRouter'
 import {usePerspectiveNavigator} from '../../../../../../hooks/usePerspectiveNavigator'
 import {structureLocaleNamespace} from '../../../../../../i18n'
 import {useDocumentPane} from '../../../../useDocumentPane'
 import {getNavigationBadges} from '../badges/getNavigationBadges'
+import {ClockSmallIcon} from '../ClockSmallIcon'
 import {DropdownButton} from '../DropdownButton'
 import {DocumentNavigationMenu} from '../menu/DocumentNavigationMenu'
 import {useSelectedVariant} from '../variants/useSelectedVariant'
+import {pausedIcon} from './DocumentScheduledDraftsMenu.css'
 import {getPublishDate, useFormatPublishDateTime} from './useFormatPublishDateTime'
 
 /** When a scheduled draft goes out. Undated ones sort last. */
@@ -47,7 +48,7 @@ function ScheduledDraftMenuItem(props: {
   return (
     <MenuItem
       data-testid={`document-scheduled-draft-${getReleaseIdFromReleaseDocumentId(release._id)}`}
-      icon={<ReleaseAvatar padding={2} release={release} />}
+      icon={<ReleaseAvatar padding={0} release={release} />}
       iconRight={isPausedCardinalityOneRelease(release) ? UnlockIcon : undefined}
       onClick={handleClick}
       pressed={isSelected}
@@ -129,7 +130,13 @@ export function DocumentScheduledDraftsMenu() {
       button={
         <DropdownButton
           data-testid="document-scheduled-drafts-menu-button"
-          icon={isPausedCardinalityOneRelease(selectedScheduledDraft) ? UnlockIcon : ClockIcon}
+          icon={
+            isPausedCardinalityOneRelease(selectedScheduledDraft) ? (
+              <UnlockIcon className={pausedIcon} />
+            ) : (
+              ClockSmallIcon
+            )
+          }
           onClear={selectedScheduledDraft ? handleClear : undefined}
           tone={selectedScheduledDraft ? getReleaseTone(selectedScheduledDraft) : undefined}
           text={
@@ -139,7 +146,7 @@ export function DocumentScheduledDraftsMenu() {
           }
         />
       }
-      filterPlaceholder={t('document-panel-navigation.filter-placeholder')}
+      filterPlaceholder={t('document-panel-navigation.scheduled-drafts.filter-placeholder')}
       filterQuery={filterQuery}
       onFilterChange={setFilterQuery}
       sections={[

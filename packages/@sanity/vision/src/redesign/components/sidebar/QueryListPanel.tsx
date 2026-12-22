@@ -1,38 +1,41 @@
-import {AddIcon} from '@sanity/icons/Add'
 import {EditIcon} from '@sanity/icons/Edit'
+import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {RetrieveIcon} from '@sanity/icons/Retrieve'
 import {SearchIcon} from '@sanity/icons/Search'
-import {TrashIcon} from '@sanity/icons/Trash'
 import {UnpublishIcon} from '@sanity/icons/Unpublish'
-import {UsersIcon} from '@sanity/icons/Users'
-import {Button, Card, Dialog, TextInput} from '@sanity/ui'
-import {Code} from '@sanity/ui/code'
-import {Menu, MenuButton, MenuDivider, MenuItem} from '@sanity/ui/menu'
+import {Button, Card, TextInput} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
-import {Tooltip} from '@sanity/ui/tooltip'
 import {type KeyboardEvent, useCallback, useMemo, useRef, useState} from 'react'
-import {ContextMenuButton, UserAvatar, useDateTimeFormat, useTranslation} from 'sanity'
-import {Text, Box, Flex} from 'ui5'
+import {useDateTimeFormat, UserAvatar} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
+import {Code, Text, Box, Flex, IconButton} from 'ui5'
 
+import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {type QueryConfig} from '../../../hooks/useSavedQueries'
 import {visionLocaleNamespace} from '../../../i18n'
-import {type ParsedQueryUrl, parseQueryUrl} from '../../../util/parseQueryUrl'
-import {useOnValueChange} from '../../hooks/useOnValueChange'
-import {useQueryRequestBuilder} from '../../hooks/useQueryRequestBuilder'
-import {resolveRequestOptions, useRequestEnvironment} from '../../hooks/useResolvedRequest'
-import {useSaveCurrentQuery} from '../../hooks/useSaveCurrentQuery'
-import {type VisionDrawer, type VisionTab} from '../../store/types'
+import {type ParsedQueryUrl} from '../../../util/parseQueryUrl'
+import {
+  type RequestEnvironment,
+  resolveRequestOptions,
+  useRequestEnvironment,
+} from '../../hooks/useResolvedRequest'
+import {type VisionTab} from '../../store/types'
 import {useSavedQueriesApi, useVisionActor, useVisionSelector} from '../../store/VisionActorContext'
 import {selectActiveTab, selectDatasets} from '../../store/visionMachine'
-import {savedQueryToTabInit, tabMatchesParsedQuery} from '../../util/savedQueryTab'
+import {cx} from '../../util/cx'
+import {
+  findLinkedSharedQuery,
+  findSharedQuery,
+  parseSavedQuery,
+  savedQueryToTabInit,
+  tabMatchesParsedQuery,
+} from '../../util/savedQueryTab'
 import * as styles from '../redesign.module.css'
+import {VisionMenu, VisionMenuButton, VisionMenuDivider, VisionMenuItem} from '../VisionMenu'
+import * as sidebarStyles from './sidebar.module.css'
 
-interface QueryListPanelProps {
-  mode: VisionDrawer
-}
-
-/** A saved query with its URL parsed once, so rendering and matching do not parse it again */
+/** A shared query with its URL parsed once, so rendering and matching do not parse it again */
 interface QueryListItem {
   query: QueryConfig
   parsed: ParsedQueryUrl | null
@@ -40,34 +43,53 @@ interface QueryListItem {
   preview: string
 }
 
-export function QueryListPanel({mode}: QueryListPanelProps) {
+// A saved URL is the request its tab sent, so tabs are matched through the request they would
+// send now (the navbar's perspective for `global`, the variants API version while a variant is selected)
+function findMatchingTab(
+  tabs: VisionTab[],
+  parsed: ParsedQueryUrl,
+  environment: RequestEnvironment,
+): VisionTab | undefined {
+  return tabs.find((tab) =>
+    tabMatchesParsedQuery(tab, parsed, resolveRequestOptions(tab.options, environment)),
+  )
+}
+
+/** Whether a query is one the current user shared, so a tab can be shared as it */
+function isOwnSharedQuery(query: QueryConfig): boolean {
+  return Boolean(query.shared && query.isOwnedByCurrentUser)
+}
+
+/**
+ * The Shared tabs drawer, listing the tabs stored as shared queries, which everyone using the
+ * dataset can open. A tab opened or loaded from a shared tab is linked to it
+ * (`VisionTab.sharedId`), as is the tab the author shared it from.
+ */
+export function QueryListPanel() {
   const {t} = useTranslation(visionLocaleNamespace)
   const toast = useToast()
   const actorRef = useVisionActor()
+  const telemetry = useVisionTelemetry()
   const activeTab = useVisionSelector(selectActiveTab)
   const tabs = useVisionSelector((snapshot) => snapshot.context.tabs)
   const datasets = useVisionSelector(selectDatasets)
   const environment = useRequestEnvironment()
-  const requestBuilder = useQueryRequestBuilder(activeTab)
-  const {queries, updateQuery, deleteQuery, deleteQueryError, moving, shareQuery, unshareQuery} =
-    useSavedQueriesApi()
-  const {saveCurrent, canSave} = useSaveCurrentQuery(activeTab, requestBuilder)
+  const {queries, updateSharedQuery, unshareQuery} = useSavedQueriesApi()
   const formatDate = useDateTimeFormat({dateStyle: 'medium', timeStyle: 'short'})
 
   const [search, setSearch] = useState('')
   const [editingKey, setEditingKey] = useState<string | null>(null)
   const [editingTitle, setEditingTitle] = useState('')
-  const [shareCandidate, setShareCandidate] = useState<QueryConfig | null>(null)
 
   const items = useMemo((): QueryListItem[] => {
     return queries
-      .filter((query) => (mode === 'shared' ? query.shared : !query.shared))
+      .filter((query) => query.shared)
       .map((query) => {
-        const parsed = parseQueryUrl(query.url, datasets)
+        const parsed = parseSavedQuery(query, datasets)
         const preview = (parsed?.query || '').split('\n')[0].split('{')[0].trim()
         return {query, parsed, preview}
       })
-  }, [datasets, mode, queries])
+  }, [datasets, queries])
 
   const visibleItems = useMemo(() => {
     const term = search.trim().toLowerCase()
@@ -79,18 +101,13 @@ export function QueryListPanel({mode}: QueryListPanelProps) {
     )
   }, [items, search])
 
-  // A saved URL is the request its tab sent, so tabs are matched through the request they would
-  // send now (the navbar's perspective for `global`, the variants API version while a variant is selected)
+  // The tab shared as a shared tab shows it even after it changed; any other query is shown by
+  // a tab that would send the same request
   const findTabShowing = useCallback(
-    (parsed: ParsedQueryUrl) =>
-      tabs.find((tab: VisionTab) =>
-        tabMatchesParsedQuery(tab, parsed, resolveRequestOptions(tab.options, environment)),
-      ),
+    ({query, parsed}: QueryListItem) =>
+      (isOwnSharedQuery(query) ? tabs.find((tab) => tab.sharedId === query._key) : undefined) ??
+      (parsed === null ? undefined : findMatchingTab(tabs, parsed, environment)),
     [environment, tabs],
-  )
-  const isOpenInTab = useCallback(
-    (parsed: ParsedQueryUrl | null) => parsed !== null && findTabShowing(parsed) !== undefined,
-    [findTabShowing],
   )
 
   const reportError = useCallback(
@@ -105,12 +122,7 @@ export function QueryListPanel({mode}: QueryListPanelProps) {
     [t, toast],
   )
 
-  // `deleteQuery` resolves either way and reports failures through this state instead
-  useOnValueChange(deleteQueryError, (error) => {
-    if (error) reportError(error)
-  })
-
-  // What the tab a saved query was loaded into cannot reproduce is worth saying: a dataset the
+  // What the tab a shared tab was loaded into cannot reproduce is worth saying: a dataset the
   // tool does not know (another project's URL, or a dataset the user cannot see) leaves the tab
   // on its own dataset, and a variant the navbar does not have selected is not sent, since a tab
   // cannot pin one (its option follows the navbar or sends none); where the workspace has
@@ -146,26 +158,43 @@ export function QueryListPanel({mode}: QueryListPanelProps) {
   )
 
   const openInNewTab = useCallback(
-    ({query, parsed}: QueryListItem) => {
+    (item: QueryListItem) => {
+      const {query, parsed} = item
       if (!parsed) return
-      const existing = findTabShowing(parsed)
+      telemetry.sharedTab('open')
+      const own = isOwnSharedQuery(query)
+      const existing = findTabShowing(item)
       if (existing) {
         actorRef.send({type: 'tab.select', id: existing.id})
+        // A tab showing a query the user shared, and shared as nothing else, is that shared tab;
+        // one showing someone else's is linked to it unless it is linked to another one
+        if (own ? !findSharedQuery(existing, queries) : !findLinkedSharedQuery(existing, queries)) {
+          actorRef.send({type: 'tab.setSharedId', id: existing.id, sharedId: query._key})
+        }
       } else {
-        actorRef.send({type: 'tab.add', tab: savedQueryToTabInit(query, parsed)})
+        actorRef.send({
+          type: 'tab.add',
+          tab: {...savedQueryToTabInit(query, parsed), sharedId: query._key},
+        })
         warnAboutUnrepresentable(parsed)
       }
     },
-    [actorRef, findTabShowing, warnAboutUnrepresentable],
+    [actorRef, findTabShowing, queries, telemetry, warnAboutUnrepresentable],
   )
 
+  // Loading a shared tab links the tab to it, and makes it that shared tab when the user shared it
   const loadIntoCurrentTab = useCallback(
     ({query, parsed}: QueryListItem) => {
       if (!parsed) return
-      actorRef.send({type: 'tab.load', id: activeTab.id, tab: savedQueryToTabInit(query, parsed)})
+      telemetry.sharedTab('load')
+      actorRef.send({
+        type: 'tab.load',
+        id: activeTab.id,
+        tab: {...savedQueryToTabInit(query, parsed), sharedId: query._key},
+      })
       warnAboutUnrepresentable(parsed)
     },
-    [actorRef, activeTab.id, warnAboutUnrepresentable],
+    [actorRef, activeTab.id, telemetry, warnAboutUnrepresentable],
   )
 
   // Enter and Escape unmount the rename field while it has focus; a blur delivered on the way
@@ -192,43 +221,50 @@ export function QueryListPanel({mode}: QueryListPanelProps) {
       const title = editingTitle.trim()
       if (!title || title === query.title) return
       try {
-        await updateQuery({...query, title})
+        await updateSharedQuery({...query, title})
       } catch (err) {
         reportError(err)
+        return
       }
+      telemetry.sharedTab('rename')
+      // The tab shared as it takes the new title too, open or closed, so it is not shown as
+      // changed by it
+      actorRef.send({type: 'sharedQuery.renamed', sharedId: query._key, title})
     },
-    [editingTitle, reportError, updateQuery],
+    [actorRef, editingTitle, reportError, telemetry, updateSharedQuery],
   )
 
-  const handleConfirmShare = useCallback(async () => {
-    if (!shareCandidate) return
-    const candidate = shareCandidate
-    setShareCandidate(null)
-    try {
-      await shareQuery(candidate._key)
-      toast.push({closable: true, status: 'success', title: t('save-query.shared-success')})
-    } catch (err) {
-      reportError(err)
-    }
-  }, [reportError, shareCandidate, shareQuery, t, toast])
-
+  // Unsharing deletes the shared query; the tab shared as it stays where it is, open or in
+  // Restore tabs, unlinked, and a query no open or closed tab shows is opened in one, so that
+  // unsharing never loses it
   const handleUnshare = useCallback(
-    async (query: QueryConfig) => {
+    async ({query, parsed}: QueryListItem) => {
       try {
         await unshareQuery(query._key)
-        toast.push({closable: true, status: 'success', title: t('save-query.unshared-success')})
       } catch (err) {
-        reportError(err)
+        toast.push({
+          closable: true,
+          status: 'error',
+          title: t('vision.tabs.unshare-failed'),
+          description: err instanceof Error ? err.message : String(err),
+        })
+        return
       }
+      const {tabs: openTabs, closedTabs} = actorRef.getSnapshot().context
+      const keptTabs = [...openTabs, ...closedTabs.map(({tab}) => tab)]
+      const isKept =
+        keptTabs.some((tab) => tab.sharedId === query._key) ||
+        (parsed !== null && findMatchingTab(keptTabs, parsed, environment) !== undefined)
+      actorRef.send({type: 'sharedQuery.unshared', sharedId: query._key})
+      if (!isKept && parsed) {
+        actorRef.send({type: 'tab.add', tab: savedQueryToTabInit(query, parsed)})
+        warnAboutUnrepresentable(parsed)
+      }
+      telemetry.sharedTab('unshare')
+      toast.push({closable: true, status: 'success', title: t('vision.tabs.unshare-success')})
     },
-    [reportError, t, toast, unshareQuery],
+    [actorRef, environment, t, telemetry, toast, unshareQuery, warnAboutUnrepresentable],
   )
-
-  const emptyText = search.trim()
-    ? t('vision.saved.empty-search')
-    : mode === 'saved'
-      ? t('vision.saved.empty')
-      : t('vision.shared.empty')
 
   return (
     <Flex flexBasis="0%" flexDirection="column" flexGrow={1} minHeight="0">
@@ -237,55 +273,36 @@ export function QueryListPanel({mode}: QueryListPanelProps) {
           <TextInput
             fontSize={1}
             icon={SearchIcon}
-            onChange={(event) => setSearch(event.currentTarget.value)}
+            onChange={(event) => {
+              const next = event.currentTarget.value
+              if (!search && next) telemetry.sharedTabsSearched()
+              setSearch(next)
+            }}
             padding={2}
             placeholder={t('label.search-queries')}
             value={search}
           />
         </Box>
-        {mode === 'saved' && (
-          <Tooltip
-            animate
-            content={
-              <Text size={1} as="div" trim={true}>
-                {t('vision.saved.save-current')}
-              </Text>
-            }
-            portal
-          >
-            <Button
-              aria-label={t('vision.saved.save-current')}
-              data-testid="vision-save-current-query"
-              disabled={!canSave}
-              icon={AddIcon}
-              mode="ghost"
-              onClick={() => void saveCurrent()}
-              padding={2}
-            />
-          </Tooltip>
-        )}
       </Flex>
 
       <Box className={styles.scrollArea} flexBasis="0%" flexGrow={1}>
         {visibleItems.length === 0 ? (
           <Box padding={4}>
             <Text muted size={1} as="div" trim={true}>
-              {emptyText}
+              {search.trim() ? t('vision.saved.empty-search') : t('vision.shared.empty')}
             </Text>
           </Box>
         ) : (
           <Flex flexDirection="column" minWidth="0">
             {visibleItems.map((item) => {
-              const {query, parsed, preview} = item
-              const canMutate = !query.shared || query.isOwnedByCurrentUser
-              // A query on its way to the other list is left alone until it has arrived there
-              const isMoving = moving.includes(query._key)
+              const {query, preview} = item
               const isEditing = editingKey === query._key
-              const isOpen = isOpenInTab(parsed)
+              const isOpen = findTabShowing(item) !== undefined
 
               return (
                 <Card
                   borderBottom
+                  className={sidebarStyles.queryRow}
                   data-testid="vision-saved-query"
                   key={query._key}
                   padding={1}
@@ -310,7 +327,7 @@ export function QueryListPanel({mode}: QueryListPanelProps) {
                         </Box>
                       ) : (
                         <Button
-                          className={styles.listItemButton}
+                          className={cx(styles.listItemButton, sidebarStyles.pressable)}
                           data-testid="vision-saved-query-open"
                           justify="flex-start"
                           mode="bleed"
@@ -325,7 +342,9 @@ export function QueryListPanel({mode}: QueryListPanelProps) {
                             </Text>
                             {preview && (
                               <Box className={styles.previewCode}>
-                                <Code size={0}>{preview}</Code>
+                                <Code size={0} trim>
+                                  {preview}
+                                </Code>
                               </Box>
                             )}
                             <Flex alignItems="center" gap={2}>
@@ -340,60 +359,48 @@ export function QueryListPanel({mode}: QueryListPanelProps) {
                         </Button>
                       )}
                     </Box>
-                    <Box paddingTop={1}>
-                      <MenuButton
-                        button={<ContextMenuButton />}
-                        id={`vision-saved-query-menu-${query._key}`}
+                    <Box className={sidebarStyles.queryRowMenu} paddingTop={1}>
+                      <VisionMenuButton
+                        button={
+                          <IconButton
+                            aria-label={t('vision.actions.more')}
+                            icon={EllipsisHorizontalIcon}
+                            id={`vision-saved-query-menu-${query._key}`}
+                            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                            level="tertiary"
+                          />
+                        }
                         menu={
-                          <Menu>
-                            <MenuItem
+                          <VisionMenu>
+                            <VisionMenuItem
                               icon={LaunchIcon}
                               onClick={() => openInNewTab(item)}
                               text={t('vision.saved.open-in-new-tab')}
                             />
-                            <MenuItem
+                            <VisionMenuItem
                               icon={RetrieveIcon}
                               onClick={() => loadIntoCurrentTab(item)}
                               text={t('vision.saved.load-in-current-tab')}
                             />
-                            {canMutate && (
+                            {query.isOwnedByCurrentUser && (
                               <>
-                                <MenuDivider />
-                                <MenuItem
-                                  disabled={isMoving}
+                                <VisionMenuDivider />
+                                <VisionMenuItem
                                   icon={EditIcon}
                                   onClick={() => startRename(query)}
                                   text={t('vision.saved.rename')}
                                 />
-                                {query.shared ? (
-                                  <MenuItem
-                                    data-testid="vision-saved-query-unshare"
-                                    disabled={isMoving}
-                                    icon={UnpublishIcon}
-                                    onClick={() => void handleUnshare(query)}
-                                    text={t('action.unshare')}
-                                  />
-                                ) : (
-                                  <MenuItem
-                                    data-testid="vision-saved-query-share"
-                                    disabled={isMoving}
-                                    icon={UsersIcon}
-                                    onClick={() => setShareCandidate(query)}
-                                    text={t('label.share')}
-                                  />
-                                )}
-                                <MenuItem
-                                  disabled={isMoving}
-                                  icon={TrashIcon}
-                                  onClick={() => void deleteQuery(query._key)}
-                                  text={t('action.delete')}
-                                  tone="critical"
+                                <VisionMenuItem
+                                  data-testid="vision-shared-tab-unshare"
+                                  icon={UnpublishIcon}
+                                  onClick={() => void handleUnshare(item)}
+                                  text={t('vision.tabs.unshare')}
                                 />
                               </>
                             )}
-                          </Menu>
+                          </VisionMenu>
                         }
-                        popover={{animate: true, portal: true, placement: 'bottom-end'}}
+                        tooltip={t('vision.actions.more')}
                       />
                     </Box>
                   </Flex>
@@ -403,36 +410,6 @@ export function QueryListPanel({mode}: QueryListPanelProps) {
           </Flex>
         )}
       </Box>
-
-      {shareCandidate && (
-        <Dialog
-          animate
-          footer={
-            <Flex gap={2} justifyContent="flex-end" padding={3}>
-              <Button
-                mode="bleed"
-                onClick={() => setShareCandidate(null)}
-                text={t('action.query-cancel')}
-              />
-              <Button
-                onClick={() => void handleConfirmShare()}
-                text={t('action.save-shared-query')}
-                tone="primary"
-              />
-            </Flex>
-          }
-          header={t('label.share')}
-          id="vision-share-query-dialog"
-          onClose={() => setShareCandidate(null)}
-          width={0}
-        >
-          <Box padding={4}>
-            <Text size={1} as="div" trim={true}>
-              {t('save-query.share-warning')}
-            </Text>
-          </Box>
-        </Dialog>
-      )}
     </Flex>
   )
 }

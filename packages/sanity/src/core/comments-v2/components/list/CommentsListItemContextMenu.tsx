@@ -4,11 +4,11 @@ import {LinkIcon} from '@sanity/icons/Link'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {UndoIcon} from '@sanity/icons/Undo'
 import {Card} from '@sanity/ui'
-import {Menu, MenuDivider} from '@sanity/ui/menu'
-import {styled} from 'styled-components'
+import {MenuDivider} from '@sanity/ui/menu'
 import {Flex} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton, type MenuButtonProps} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {TooltipDelayGroupProvider} from '../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
@@ -20,6 +20,7 @@ import {commentsLocaleNamespace} from '../../i18n'
 import {type CommentReactionOption, type CommentStatus, type CommentsUIMode} from '../../types'
 import {ReactionIcon} from '../icons/ReactionIcon'
 import {CommentReactionsMenuButton} from '../reactions/CommentReactionsMenuButton'
+import {floatingCard} from './CommentsListItemContextMenu.css'
 
 const renderMenuButton = ({
   open,
@@ -42,12 +43,6 @@ const renderMenuButton = ({
 const POPOVER_PROPS: MenuButtonProps['popover'] = {
   placement: 'bottom-end',
 }
-
-const FloatingCard = styled(Card)`
-  &:empty {
-    display: none;
-  }
-`
 
 interface CommentsListItemContextMenuProps {
   canDelete: boolean | undefined
@@ -90,7 +85,14 @@ export function CommentsListItemContextMenu(props: CommentsListItemContextMenuPr
   return (
     <TooltipDelayGroupProvider>
       <Flex>
-        <FloatingCard display="flex" shadow={2} padding={1} radius={2} sizing="border">
+        <Card
+          className={floatingCard}
+          display="flex"
+          shadow={2}
+          padding={1}
+          radius={2}
+          sizing="border"
+        >
           {onReactionSelect && (
             <CommentReactionsMenuButton
               mode={mode}
@@ -170,7 +172,7 @@ export function CommentsListItemContextMenu(props: CommentsListItemContextMenuPr
               popover={POPOVER_PROPS}
             />
           )}
-        </FloatingCard>
+        </Card>
       </Flex>
     </TooltipDelayGroupProvider>
   )

@@ -88,29 +88,34 @@ export async function createSessionContext(
      * (pair with the mock's setRequireToken). Default `authenticated`.
      */
     auth?: 'authenticated' | 'logged-out'
+    /** The scenario's localStorage seed (BenchScenario.localStorage). */
+    localStorage?: (projectId: string) => Record<string, string>
   } = {},
 ): Promise<SessionContext> {
+  // Seed both project ids: the served dist's baked projectId decides which
+  // one it reads, and both sides must use the same (token) auth path for a
+  // symmetric comparison
+  const localStorage = [EXPERIMENT.projectId, REFERENCE.projectId].flatMap((projectId) => [
+    ...(options.auth === 'logged-out'
+      ? []
+      : [
+          {
+            name: `__studio_auth_token_${projectId}`,
+            value: JSON.stringify({token: FAKE_TOKEN, time: new Date().toISOString()}),
+          },
+        ]),
+    ...Object.entries(options.localStorage?.(projectId) ?? {}).map(([name, value]) => ({
+      name,
+      value,
+    })),
+  ])
   const context = await browser.newContext({
     // No ignoreHTTPSErrors here: the bench cert is made *valid* via the
     // SPKI allowlist launch flag (launchBrowser) — a bypassed-but-broken
     // cert would disable the browser HTTP cache and break warm loads
     storageState: {
       cookies: [],
-      origins:
-        options.auth === 'logged-out'
-          ? []
-          : [
-              {
-                origin: studioUrl,
-                // Seed tokens for both project ids: the served dist's baked
-                // projectId decides which one it reads, and both sides must use
-                // the same (token) auth path for a symmetric comparison
-                localStorage: [EXPERIMENT.projectId, REFERENCE.projectId].map((projectId) => ({
-                  name: `__studio_auth_token_${projectId}`,
-                  value: JSON.stringify({token: FAKE_TOKEN, time: new Date().toISOString()}),
-                })),
-              },
-            ],
+      origins: localStorage.length > 0 ? [{origin: studioUrl, localStorage}] : [],
     },
   })
 

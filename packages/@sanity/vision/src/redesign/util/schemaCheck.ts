@@ -34,10 +34,51 @@ export interface SchemaFinding {
   message: string
   /** The name that was probably meant, written in place of the range */
   suggestion?: {text: string; from: number; to: number}
+  /** Set when a param's value is what is wrong: the fix belongs in the params, not the query */
+  param?: ParamFindingTarget
+}
+
+/** A value inside a param, which a finding is about */
+export interface ParamFindingTarget {
+  /** The param's name, without `$` */
+  name: string
+  /** Where in the param's value the offending value is: `[]` for the value itself, `[1]` for an item */
+  path: (string | number)[]
+  /** The offending value */
+  value: string
+  /** The value that was probably meant */
+  suggestion?: string
+}
+
+/** A field name the query reads, and what it is read from */
+export interface FieldVisit {
+  /** The identifier naming the field */
+  from: number
+  to: number
+  /** The value the field is read from */
+  scope: Shape
+}
+
+export interface QuerySchemaOptions {
+  /**
+   * The values the query runs with: a `_type` compared to a parameter (`_type == $type`,
+   * `_type in $types`) is narrowed by the parameter's value, as a string literal would narrow it
+   */
+  params?: Readonly<Record<string, unknown>>
+  /** Called for every field name the query reads, with the value it reads it from */
+  onField?: (visit: FieldVisit) => void
+  /** Called for `*`, `@`, `^` and `->` with the value each stands for */
+  onValue?: (visit: ValueVisit) => void
+}
+
+export interface ValueVisit {
+  from: number
+  to: number
+  shape: Shape
 }
 
 /** The shape of a value as the schema knows it */
-type Shape =
+export type Shape =
   | {kind: 'unknown'}
   /** A string, number or boolean of this schema type */
   | {kind: 'value'; type: string}
@@ -133,7 +174,7 @@ function chainName(type: SchemaType): string[] {
   return names
 }
 
-function fieldsOf(type: SchemaType): {name: string; type: SchemaType}[] {
+export function fieldsOf(type: SchemaType): {name: string; type: SchemaType}[] {
   try {
     return 'fields' in type && Array.isArray(type.fields) ? type.fields : []
   } catch {
@@ -244,7 +285,7 @@ function stringValue(node: GroqNode, query: string): string | undefined {
   return text.slice(1, -1)
 }
 
-interface Context {
+interface Context extends QuerySchemaOptions {
   query: string
   schema: QuerySchema
   findings: SchemaFinding[]
@@ -252,16 +293,36 @@ interface Context {
   parents: Shape[]
 }
 
+/** A type name a `_type` condition names; `param` is the parameter whose value it is */
+interface TypeName {
+  name: string
+  node: GroqNode
+  param?: string
+  /** The item of the parameter's array value the name is, for `_type in $types` */
+  index?: number
+}
+
+/** A type name a string or parameter node holds */
+function typeNameOf(node: GroqNode, context: Context): TypeName | undefined {
+  if (node.name === 'Parameter') {
+    const param = textOf(context.query, node)
+    const value = context.params?.[param.slice(1)]
+    return typeof value === 'string' ? {name: value, node, param} : undefined
+  }
+  const name = stringValue(node, context.query)
+  return name === undefined ? undefined : {name, node}
+}
+
 /**
  * The document types a filter's condition pins `_type` to (`_type == "post"`,
- * `_type in ["post", "page"]`, joined with `&&` and `||`, in parentheses), with the string node
- * of each name; `null` when it does not pin them
+ * `_type in ["post", "page"]`, `_type == $type` with the parameter's value, joined with `&&` and
+ * `||`, in parentheses), with the node of each name; `null` when it does not pin them
  */
-function typeConstraint(nodes: GroqNode[], query: string): {name: string; node: GroqNode}[] | null {
+function typeConstraint(nodes: GroqNode[], context: Context): TypeName[] | null {
   const disjuncts = splitBy(nodes, 'Or').map((disjunct) => {
-    let constraint: {name: string; node: GroqNode}[] | null = null
+    let constraint: TypeName[] | null = null
     for (const conjunct of splitBy(disjunct, 'And')) {
-      const names = conjunctConstraint(conjunct, query)
+      const names = conjunctConstraint(conjunct, context)
       if (names === null) continue
       constraint =
         constraint === null
@@ -274,53 +335,75 @@ function typeConstraint(nodes: GroqNode[], query: string): {name: string; node: 
   return disjuncts.flatMap((disjunct) => disjunct ?? [])
 }
 
-function conjunctConstraint(
-  nodes: GroqNode[],
-  query: string,
-): {name: string; node: GroqNode}[] | null {
+function conjunctConstraint(nodes: GroqNode[], context: Context): TypeName[] | null {
+  const {query} = context
   if (nodes.length === 1 && nodes[0].name === 'ParenExpression') {
-    return typeConstraint(innerOf(nodes[0]), query)
+    return typeConstraint(innerOf(nodes[0]), context)
   }
   if (nodes.length !== 3) return null
   const [left, operator, right] = nodes
   const isType = (node: GroqNode) => node.name === 'Identifier' && textOf(query, node) === '_type'
   if (operator.name === 'EqualityOp' && textOf(query, operator) === '==') {
-    const string = isType(left) ? right : isType(right) ? left : undefined
-    const name = string ? stringValue(string, query) : undefined
-    return string && name !== undefined ? [{name, node: string}] : null
+    const value = isType(left) ? right : isType(right) ? left : undefined
+    const name = value ? typeNameOf(value, context) : undefined
+    return name ? [name] : null
+  }
+  if (operator.name === 'In' && isType(left) && right.name === 'Parameter') {
+    const param = textOf(query, right)
+    const values = context.params?.[param.slice(1)]
+    return Array.isArray(values) && values.every((value) => typeof value === 'string')
+      ? values.map((name: string, index: number) => ({name, node: right, param, index}))
+      : null
   }
   if (operator.name === 'In' && isType(left) && right.name === 'ArrayLiteral') {
     const items = innerOf(right).filter((item) => item.name !== ',')
-    const names = items.map((item) => ({name: stringValue(item, query), node: item}))
-    return names.every((entry) => entry.name !== undefined)
-      ? names.map((entry) => ({name: entry.name ?? '', node: entry.node}))
-      : null
+    const names = items.map((item) => typeNameOf(item, context))
+    return names.every((name) => name !== undefined) ? names : null
   }
   return null
 }
 
+/** Where an unknown type name came from, for the start of the message about it */
+function unknownTypeSubject({name, param}: TypeName): string {
+  return param ? `\`${param}\` is \`${JSON.stringify(name)}\`, but the` : 'The'
+}
+
+/** A suggestion for a type name, written in place of the string; a parameter's value is not in the query */
+function typeSuggestion(entry: TypeName, suggestion: string | undefined) {
+  if (entry.param) {
+    const param: ParamFindingTarget = {
+      name: entry.param.slice(1),
+      path: entry.index === undefined ? [] : [entry.index],
+      value: entry.name,
+      ...(suggestion ? {suggestion} : {}),
+    }
+    return {param}
+  }
+  return suggestion
+    ? {suggestion: {text: JSON.stringify(suggestion), from: entry.node.from, to: entry.node.to}}
+    : {}
+}
+
 /** The scope narrowed by a condition on `_type`, reporting type names nothing in it has */
 function narrow(scope: Shape, condition: GroqNode[], context: Context): Shape {
-  const constraint = typeConstraint(condition, context.query)
+  const constraint = typeConstraint(condition, context)
   if (!constraint) return scope
   const {documents} = context.schema
   if (scope.kind === 'documents') {
     const types: SchemaType[] = []
-    for (const {name, node} of constraint) {
-      const type = documents.get(name)
+    for (const entry of constraint) {
+      const type = documents.get(entry.name)
       if (type) {
         types.push(type)
         continue
       }
-      const suggestion = closest(name, documents.keys())
+      const suggestion = closest(entry.name, documents.keys())
       context.findings.push({
         rule: 'unknown-type',
-        from: node.from,
-        to: node.to,
-        message: `The schema has no document type named \`${name}\`.${suggestion ? ` Did you mean \`${suggestion}\`?` : ''}`,
-        ...(suggestion
-          ? {suggestion: {text: JSON.stringify(suggestion), from: node.from, to: node.to}}
-          : {}),
+        from: entry.node.from,
+        to: entry.node.to,
+        message: `${unknownTypeSubject(entry)} schema has no document type named \`${entry.name}\`.${suggestion ? ` Did you mean \`${suggestion}\`?` : ''}`,
+        ...typeSuggestion(entry, suggestion),
       })
     }
     return types.length > 0 ? {kind: 'object', types: unique(types)} : UNKNOWN
@@ -328,7 +411,8 @@ function narrow(scope: Shape, condition: GroqNode[], context: Context): Shape {
   if (scope.kind === 'object') {
     const names = new Set(constraint.map((entry) => entry.name))
     const types = scope.types.filter((type) => names.has(type.name))
-    for (const {name, node} of constraint) {
+    for (const entry of constraint) {
+      const {name} = entry
       if (scope.types.some((type) => type.name === name) || documents.has(name)) continue
       const suggestion = closest(
         name,
@@ -336,12 +420,10 @@ function narrow(scope: Shape, condition: GroqNode[], context: Context): Shape {
       )
       context.findings.push({
         rule: 'unknown-type',
-        from: node.from,
-        to: node.to,
-        message: `Nothing here is of type \`${name}\`: it is ${quoteList(typeNames(scope))}.${suggestion ? ` Did you mean \`${suggestion}\`?` : ''}`,
-        ...(suggestion
-          ? {suggestion: {text: JSON.stringify(suggestion), from: node.from, to: node.to}}
-          : {}),
+        from: entry.node.from,
+        to: entry.node.to,
+        message: `${entry.param ? `\`${entry.param}\` is \`${JSON.stringify(name)}\`, but nothing` : 'Nothing'} here is of type \`${name}\`: it is ${quoteList(typeNames(scope))}.${suggestion ? ` Did you mean \`${suggestion}\`?` : ''}`,
+        ...typeSuggestion(entry, suggestion),
       })
     }
     return types.length > 0 ? {kind: 'object', types} : scope
@@ -378,6 +460,7 @@ interface Holder {
 /** The shape of field `name` of a value, reporting a field the value cannot have */
 function field(shape: Shape, nameNode: GroqNode, context: Context, holder?: Holder): Shape {
   const name = textOf(context.query, nameNode)
+  context.onField?.({from: nameNode.from, to: nameNode.to, scope: shape})
   switch (shape.kind) {
     case 'unknown':
     case 'documents':
@@ -532,6 +615,12 @@ function evaluateArguments(call: GroqNode, scope: Shape, context: Context): void
   for (const arg of splitBy(args, ',')) evaluate(arg, scope, context)
 }
 
+/** The `->` of a dereference, with the documents it reaches */
+function reportArrow(node: GroqNode, shape: Shape, context: Context): void {
+  const arrow = node.getChild('Deref') ?? node
+  context.onValue?.({from: arrow.from, to: arrow.to, shape})
+}
+
 /** A primary node followed by its postfix chain: `author->{name}`, `*[_type == "post"]` */
 function evaluateChain(nodes: GroqNode[], scope: Shape, context: Context): Shape {
   const [head, ...rest] = nodes
@@ -578,6 +667,15 @@ function evaluateChain(nodes: GroqNode[], scope: Shape, context: Context): Shape
     default:
       shape = UNKNOWN
   }
+  if (head.name === 'This' || head.name === 'Parent') {
+    context.onValue?.({from: head.from, to: head.to, shape})
+  }
+  // `*` stands for the documents the filters right after it leave
+  let everything = head.name === 'Everything'
+  const reportEverything = () => {
+    if (everything) context.onValue?.({from: head.from, to: head.to, shape})
+    everything = false
+  }
 
   let previous: GroqNode = head
   // The chain so far, which the next step applies to
@@ -586,6 +684,7 @@ function evaluateChain(nodes: GroqNode[], scope: Shape, context: Context): Shape
     dot,
   })
   for (const node of rest) {
+    if (node.name !== 'Filter') reportEverything()
     switch (node.name) {
       case 'DotAccess': {
         const name = node.getChild('Identifier')
@@ -594,9 +693,11 @@ function evaluateChain(nodes: GroqNode[], scope: Shape, context: Context): Shape
       }
       case 'Dereference':
         shape = dereference(shape, node, context, holder())
+        reportArrow(node, shape, context)
         break
       case 'DerefAccess': {
         shape = dereference(shape, node, context, holder())
+        reportArrow(node, shape, context)
         const name = node.getChild('Identifier')
         shape = name ? field(shape, name, context) : UNKNOWN
         break
@@ -615,34 +716,38 @@ function evaluateChain(nodes: GroqNode[], scope: Shape, context: Context): Shape
     }
     previous = node
   }
+  reportEverything()
   return shape
 }
 
 /**
  * An expression as the editor's grammar gives it, a flat run of chains and operators: checks
  * every chain, and returns the shape of one that stands alone. A pipe hands the shape before it
- * to `order()` and `score()`, whose arguments read its items.
+ * to `order()` and `score()`, whose arguments read its items and which leave the items as they
+ * were, so a later pipe, filter, slice or projection still reads the same items.
  */
 function evaluate(nodes: GroqNode[], scope: Shape, context: Context): Shape {
   const shapes: Shape[] = []
   let chain: GroqNode[] = []
   let piped: Shape | undefined
+  /** The shape of the chain so far, be it piped into a function or standing on its own */
+  const shapeOfChain = (): Shape => {
+    const [head, ...rest] = chain
+    if (!piped || (head.name !== 'FunctionCall' && head.name !== 'NamespacedCall')) {
+      return evaluateChain(chain, scope, context)
+    }
+    evaluateArguments(head, itemOf(piped), {...context, parents: [...context.parents, scope]})
+    let shape: Shape = piped
+    for (const node of rest) {
+      if (node.name === 'Filter') shape = applyFilter(shape, node, scope, context)
+      else if (node.name === 'Projection') shape = applyProjection(shape, node, scope, context)
+      else shape = UNKNOWN
+    }
+    return shape
+  }
   const close = () => {
     if (chain.length === 0) return
-    const [head, ...rest] = chain
-    if (piped && (head.name === 'FunctionCall' || head.name === 'NamespacedCall')) {
-      // `| order(…)` and `| score(…)` read each item and leave the items as they were
-      evaluateArguments(head, itemOf(piped), {...context, parents: [...context.parents, scope]})
-      let shape: Shape = piped
-      for (const node of rest) {
-        if (node.name === 'Filter') shape = applyFilter(shape, node, scope, context)
-        else if (node.name === 'Projection') shape = applyProjection(shape, node, scope, context)
-        else shape = UNKNOWN
-      }
-      shapes.push(shape)
-    } else {
-      shapes.push(evaluateChain(chain, scope, context))
-    }
+    shapes.push(shapeOfChain())
     piped = undefined
     chain = []
   }
@@ -657,7 +762,8 @@ function evaluate(nodes: GroqNode[], scope: Shape, context: Context): Shape {
       continue
     }
     if (node.name === 'Pipe') {
-      const before = chain.length > 0 ? evaluateChain(chain, scope, context) : shapes.pop()
+      // The chain before the pipe may itself be a piped stage (`| score(…)` before `| order(…)`)
+      const before = chain.length > 0 ? shapeOfChain() : shapes.pop()
       chain = []
       piped = before ?? UNKNOWN
       continue
@@ -672,17 +778,161 @@ function evaluate(nodes: GroqNode[], scope: Shape, context: Context): Shape {
   return alone && shapes.length === 1 ? shapes[0] : UNKNOWN
 }
 
-export function checkQuerySchema(
+/**
+ * Walks the whole query, also when it does not parse: the editor's grammar recovers from errors,
+ * and what it could not read is left unchecked
+ */
+function analyzeQuery(
   tree: GroqTree,
   query: string,
   schema: QuerySchema,
+  options: QuerySchemaOptions,
 ): SchemaFinding[] {
-  if (hasSyntaxErrors(tree)) return []
-  const context: Context = {query, schema, findings: [], parents: []}
+  const context: Context = {...options, query, schema, findings: [], parents: []}
   // Function bodies read their parameter, whose shape the query does not say
   const nodes = childrenOf(tree.topNode).filter(
     (node) => node.name !== 'FunctionDef' && node.name !== ';',
   )
-  evaluate(nodes, UNKNOWN, context)
+  try {
+    evaluate(nodes, UNKNOWN, context)
+  } catch {
+    // An error node where the evaluator expects an expression: what was read so far stands
+  }
   return context.findings
 }
+
+export function checkQuerySchema(
+  tree: GroqTree,
+  query: string,
+  schema: QuerySchema,
+  options: QuerySchemaOptions = {},
+): SchemaFinding[] {
+  if (hasSyntaxErrors(tree)) return []
+  return analyzeQuery(tree, query, schema, options)
+}
+
+/**
+ * Every field name the query reads, with the value it reads it from; works on a query that does
+ * not parse, as far as the editor's grammar recovers
+ */
+export function visitQueryFields(
+  tree: GroqTree,
+  query: string,
+  schema: QuerySchema,
+  params?: Readonly<Record<string, unknown>>,
+): FieldVisit[] {
+  const visits: FieldVisit[] = []
+  analyzeQuery(tree, query, schema, {params, onField: (visit) => visits.push(visit)})
+  return visits
+}
+
+/** Every field name the query reads, and every `*`, `@`, `^` and `->` with what it stands for */
+export function inspectQuery(
+  tree: GroqTree,
+  query: string,
+  schema: QuerySchema,
+  params?: Readonly<Record<string, unknown>>,
+): {fields: FieldVisit[]; values: ValueVisit[]} {
+  const fields: FieldVisit[] = []
+  const values: ValueVisit[] = []
+  analyzeQuery(tree, query, schema, {
+    params,
+    onField: (visit) => fields.push(visit),
+    onValue: (visit) => values.push(visit),
+  })
+  return {fields, values}
+}
+
+/** A field an object of one of a shape's types can hold, with every type that declares it */
+export interface ShapeField {
+  name: string
+  type: SchemaType
+  /** The types that declare the field, an inline object by the field that holds it */
+  owners: string[]
+}
+
+/**
+ * The fields a value of this shape holds, as far as the schema knows: those of its object types
+ * (of each item of an array), or a reference's own; empty when the schema does not say
+ */
+export function fieldsOfShape(shape: Shape): ShapeField[] {
+  switch (shape.kind) {
+    case 'array':
+      return fieldsOfShape(shape.of)
+    case 'object': {
+      const fields = new Map<string, ShapeField>()
+      for (const type of shape.types) {
+        const owner = type.name === 'object' ? (shape.label ?? type.name) : type.name
+        for (const candidate of fieldsOf(type)) {
+          const existing = fields.get(candidate.name)
+          if (existing) {
+            if (!existing.owners.includes(owner)) existing.owners.push(owner)
+          } else {
+            fields.set(candidate.name, {
+              name: candidate.name,
+              type: candidate.type,
+              owners: [owner],
+            })
+          }
+        }
+      }
+      return [...fields.values()]
+    }
+    case 'unknown':
+    case 'documents':
+    case 'reference':
+    case 'value':
+      return []
+    default: {
+      const unhandled: never = shape
+      return unhandled
+    }
+  }
+}
+
+/** A value's type as the hover shows it: `author`, `array of (book | author)`, `reference → author` */
+export function describeShape(shape: Shape): string {
+  switch (shape.kind) {
+    case 'unknown':
+      return 'unknown'
+    case 'value':
+      return shape.type
+    case 'object':
+      return typeNames(shape).join(' | ')
+    case 'documents':
+      return 'document'
+    case 'reference': {
+      const targets = unique(shape.types).map((type) => type.name)
+      return targets.length > 0 ? `reference → ${targets.join(' | ')}` : 'reference'
+    }
+    case 'array': {
+      const item = describeShape(shape.of)
+      return `array of ${item.includes(' | ') ? `(${item})` : item}`
+    }
+    default: {
+      const unhandled: never = shape
+      return unhandled
+    }
+  }
+}
+
+/**
+ * The `_type` values an object of this shape can have, or none when one of its types is an
+ * inline object, whose `_type` the schema does not name
+ */
+export function typeValuesOf(shape: Shape): string[] | undefined {
+  if (shape.kind === 'array') return typeValuesOf(shape.of)
+  if (shape.kind === 'reference') return ['reference']
+  if (shape.kind !== 'object' || shape.types.some((type) => type.name === 'object')) {
+    return undefined
+  }
+  return unique(shape.types).map((type) => type.name)
+}
+
+/** Whether a value of this shape is an object (or a reference, or an array of them) */
+export function isObjectShape(shape: Shape): boolean {
+  if (shape.kind === 'array') return isObjectShape(shape.of)
+  return shape.kind === 'object' || shape.kind === 'reference'
+}
+
+export {REFERENCE_FIELDS, SYSTEM_FIELDS}

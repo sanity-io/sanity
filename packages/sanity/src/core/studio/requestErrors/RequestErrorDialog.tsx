@@ -5,6 +5,10 @@ import {type ReactNode, startTransition, useCallback, useEffect, useState} from 
 import {Text, VStack, Flex, Box, Icon, Link} from 'ui5'
 
 import {Dialog} from '../../../ui-components/dialog/Dialog'
+import {classifyStall, type StallKind} from '../../network/classifyStall'
+import {getMeasuredApiProtocol} from '../../network/isUsingLegacyHttp'
+import {snapshot} from '../../network/listenerLedger'
+import {getTrackedStudioTabScope} from '../../network/studioTabs'
 import {reloadStudio} from '../reloadStudio'
 import {type RequestErrorClaim} from './types'
 
@@ -35,9 +39,46 @@ const NETWORK_TROUBLESHOOTING: {key: string; content: ReactNode}[] = [
       </>
     ),
   },
+  {key: 'tabs', content: 'Try closing other Studio tabs.'},
 ]
 
+const SUGGEST_CLOSING_TABS: Record<StallKind, boolean> = {
+  'unmeasured': true,
+  'not-listener-limit': false,
+  'this-tab-over-limit': true,
+  'this-tab-heavy': true,
+  'too-many-tabs': true,
+}
+
+async function shouldSuggestClosingTabs(): Promise<boolean> {
+  const scope = getTrackedStudioTabScope()
+  if (scope === undefined) return true
+  const ledgerSnapshot = await snapshot(scope)
+  const stallKind = classifyStall({
+    snapshot: ledgerSnapshot,
+    protocol: getMeasuredApiProtocol(scope),
+  })
+  return SUGGEST_CLOSING_TABS[stallKind]
+}
+
 function NetworkTroubleshooting() {
+  const [isTabsTipVisible, setIsTabsTipVisible] = useState(true)
+
+  useEffect(() => {
+    let isCancelled = false
+    void shouldSuggestClosingTabs().then((shouldSuggest) => {
+      if (isCancelled) return
+      setIsTabsTipVisible(shouldSuggest)
+    })
+    return () => {
+      isCancelled = true
+    }
+  }, [])
+
+  const tips = NETWORK_TROUBLESHOOTING.filter((tip) =>
+    tip.key === 'tabs' ? isTabsTipVisible : true,
+  )
+
   return (
     <Card border radius={2} padding={3} tone="transparent">
       <VStack gap={3}>
@@ -45,7 +86,7 @@ function NetworkTroubleshooting() {
           Troubleshooting
         </Text>
         <VStack as="ul" gap={3} style={{margin: 0, paddingLeft: '1.25em'}}>
-          {NETWORK_TROUBLESHOOTING.map((tip) => (
+          {tips.map((tip) => (
             <Box as="li" key={tip.key}>
               <Text size={1} muted as="div" trim={true}>
                 {tip.content}
@@ -91,8 +132,35 @@ export function useRetryCountdown(claim: {retryAfterSeconds?: number}): number {
   return secondsLeft
 }
 
+type GenericClaim = Exclude<RequestErrorClaim, {type: 'unauthorized' | 'rateLimited'}>
+
+const HEADINGS: Record<GenericClaim['type'], string> = {
+  networkError: 'Network error',
+  serverError: 'Server error',
+  listenerError: 'Connection error',
+}
+
+function errorMessage(claim: GenericClaim): string {
+  switch (claim.type) {
+    case 'serverError':
+      return claim.retryable
+        ? "The server ran into an issue and couldn't complete the request. You can try again, or reload the Studio."
+        : "The server ran into an issue and couldn't complete the request. Your last change may not have been saved. Reload the Studio to see the current state."
+    case 'listenerError':
+      return claim.retryable
+        ? 'The Studio lost its live connection to Sanity. You can try again, or reload the Studio.'
+        : "The Studio lost its live connection to Sanity and couldn't restore it. Content won't update live, and documents are read-only, until you reload the Studio."
+    case 'networkError':
+    default:
+      return claim.retryable
+        ? "Couldn't reach the Sanity servers. Check your network connection and try again."
+        : "Couldn't reach the Sanity servers. Your last change may not have been sent. Check your network connection and reload the Studio to see the current state."
+  }
+}
+
 /**
- * Studio dialog for claimed request errors (network / 5xx / 429).
+ * Studio dialog for claimed request errors (network / 5xx / 429 / a
+ * listener that failed irrecoverably).
  *
  * Button policy is driven by the caller's `retryable` assertion — the
  * call site knows whether re-running its request is safe; the studio
@@ -116,16 +184,8 @@ export function RequestErrorDialog(props: {
     return <RateLimitedDialog claim={claim} onRetry={onRetry} />
   }
 
-  const heading = claim.type === 'serverError' ? 'Server error' : 'Network error'
-
-  const message =
-    claim.type === 'serverError'
-      ? claim.retryable
-        ? "The server ran into an issue and couldn't complete the request. You can try again, or reload the Studio."
-        : "The server ran into an issue and couldn't complete the request. Your last change may not have been saved. Reload the Studio to see the current state."
-      : claim.retryable
-        ? "Couldn't reach the Sanity servers. Check your network connection and try again."
-        : "Couldn't reach the Sanity servers. Your last change may not have been sent. Check your network connection and reload the Studio to see the current state."
+  const heading = HEADINGS[claim.type]
+  const message = errorMessage(claim)
 
   return (
     <Dialog
@@ -160,7 +220,7 @@ export function RequestErrorDialog(props: {
           {message}
         </Text>
         {claim.type === 'networkError' ? <NetworkTroubleshooting /> : null}
-        {claim.type === 'serverError' ? (
+        {claim.type === 'serverError' || claim.type === 'listenerError' ? (
           <Text size={1} as="div" trim={true}>
             <Link
               href="https://status.sanity.io"

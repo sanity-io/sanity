@@ -124,7 +124,7 @@ describe('documentStore.pair.validation immediate scheduling', () => {
 
 describe('documentStore.pair.validation listener', () => {
   /**
-   * A document store, the preview store's `unstable_observeDocument` it reads global listener
+   * A document store, the preview store's `observeDocument` it reads global listener
    * documents from, and a draft of its own to validate.
    */
   function setupListener() {
@@ -132,7 +132,7 @@ describe('documentStore.pair.validation listener', () => {
     testId += 1
     const client = createMockSanityClientAsClient()
     const documentPreviewStore = createDocumentPreviewStore({client})
-    const observeDocument = vi.spyOn(documentPreviewStore, 'unstable_observeDocument')
+    const observeDocument = vi.spyOn(documentPreviewStore, 'observeDocument')
     const store = createDocumentStore({
       getClient: () => client,
       documentPreviewStore,
@@ -144,22 +144,22 @@ describe('documentStore.pair.validation listener', () => {
     return {draftId, store, observeDocument}
   }
 
-  it('follows the document through the preview store with the global listener', () => {
+  it.each([
+    {name: 'the global listener', options: {listener: 'global' as const}},
+    {name: 'no listener option', options: undefined},
+  ])('follows the document through the preview store with $name', ({options}) => {
     const {draftId, store, observeDocument} = setupListener()
 
-    store.pair.validation(draftId, 'movie', false, {listener: 'global'})
+    store.pair.validation(draftId, 'movie', false, options)
 
     expect(observeDocument).toHaveBeenCalledExactlyOnceWith(draftId)
     expect(editState).not.toHaveBeenCalled()
   })
 
-  it.each([
-    {name: 'the document listener', options: {listener: 'document' as const}},
-    {name: 'no listener option', options: undefined},
-  ])('checks out the document pair with $name', ({options}) => {
+  it('checks out the document pair with the document listener', () => {
     const {draftId, store, observeDocument} = setupListener()
 
-    store.pair.validation(draftId, 'movie', false, options)
+    store.pair.validation(draftId, 'movie', false, {listener: 'document'})
 
     expect(editState).toHaveBeenCalledExactlyOnceWith(
       expect.anything(),

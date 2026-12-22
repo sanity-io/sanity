@@ -1,11 +1,26 @@
-import {ConnectionFailedError, type SanityClient} from '@sanity/client'
-import {concat, defer, from, lastValueFrom, type Observable, of, Subject, throwError} from 'rxjs'
+import {ChannelError, ConnectionFailedError, type SanityClient} from '@sanity/client'
+import {
+  concat,
+  defer,
+  from,
+  lastValueFrom,
+  mergeMap,
+  type Observable,
+  of,
+  Subject,
+  throwError,
+  timer,
+} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, test, vi} from 'vitest'
 
 import {type StoreRequestErrorHandler} from '../requestErrorHandler'
 import {type ListenerEvent, getPairListener} from './getPairListener'
 import {type IdPair, type MutationEvent} from './types'
 import {DeadlineExceededError, OutOfSyncError} from './utils/sequentializeListenerEvents'
+
+vi.mock('./document-pair/getShardInfo', () => ({
+  getShardInfo$: vi.fn(() => of('test-shard')),
+}))
 
 function createMutationEvent(
   overrides: Partial<MutationEvent> & Pick<MutationEvent, 'documentId'>,
@@ -404,6 +419,96 @@ describe('getPairListener', () => {
       sub.unsubscribe()
     })
 
+    test('passes the welcome on after its snapshots', async () => {
+      const events: ListenerEvent[] = []
+      const sub = getPairListener(client, idPair).subscribe((e) => events.push(e))
+
+      listener$.next({type: 'welcome', listenerName: 'test'})
+      await nextTick()
+
+      expect(events.map((e) => e.type)).toEqual([
+        'snapshot',
+        'snapshot',
+        // once per stream: draft, published and version
+        'welcome',
+        'welcome',
+        'welcome',
+      ])
+
+      sub.unsubscribe()
+    })
+
+    // A connection event marks the document as connected, and the form editable. While the fetch
+    // it triggered is in flight, the pair still holds the documents from before the outage.
+    describe('holds the connection event until the snapshots it fetches arrive', () => {
+      function holdSnapshotFetches(mockClient: SanityClient) {
+        const fetches: Subject<unknown[]>[] = []
+        ;(
+          mockClient as unknown as {observable: {getDocuments: ReturnType<typeof vi.fn>}}
+        ).observable.getDocuments.mockImplementation(() => {
+          const fetch = new Subject<unknown[]>()
+          fetches.push(fetch)
+          return fetch
+        })
+        const release = (published: unknown, draft: unknown) => {
+          const fetch = fetches.at(-1)!
+          fetch.next([published, draft])
+          fetch.complete()
+        }
+        return {fetches, release}
+      }
+
+      test('a welcome after the listener reconnected', async () => {
+        const {fetches, release} = holdSnapshotFetches(client)
+        const events: ListenerEvent[] = []
+        const sub = getPairListener(client, idPair).subscribe((e) => events.push(e))
+
+        listener$.next({type: 'reconnect'})
+        await nextTick()
+        release(publishedDoc, draftDoc)
+
+        listener$.next({type: 'welcome', listenerName: 'test'})
+        await nextTick()
+        expect(fetches).toHaveLength(2)
+        expect(events.filter((e) => e.type === 'welcome')).toEqual([])
+
+        release(publishedDoc, {...draftDoc, _rev: 'draft-rev-2'})
+        await nextTick()
+        expect(snapshotsOf(events, DRAFT_ID)).toEqual(['draft-rev', 'draft-rev-2'])
+        expect(events.slice(-3).map((e) => e.type)).toEqual(['welcome', 'welcome', 'welcome'])
+
+        sub.unsubscribe()
+      })
+
+      test('a reset of a live listener', async () => {
+        const {fetches, release} = holdSnapshotFetches(client)
+        const events: ListenerEvent[] = []
+        const sub = getPairListener(client, idPair).subscribe((e) => events.push(e))
+
+        listener$.next({type: 'welcome', listenerName: 'test'})
+        await nextTick()
+        release(publishedDoc, draftDoc)
+        const before = events.length
+
+        listener$.next({type: 'reset'})
+        await nextTick()
+        expect(fetches).toHaveLength(2)
+        expect(events.slice(before)).toEqual([])
+
+        release(publishedDoc, {...draftDoc, _rev: 'draft-rev-2'})
+        await nextTick()
+        expect(events.slice(before).map((e) => e.type)).toEqual([
+          'snapshot',
+          'snapshot',
+          'reset',
+          'reset',
+          'reset',
+        ])
+
+        sub.unsubscribe()
+      })
+    })
+
     test('welcomeback event does NOT trigger snapshot fetch', async () => {
       const getDocuments = (
         client as unknown as {observable: {getDocuments: ReturnType<typeof vi.fn>}}
@@ -421,6 +526,60 @@ describe('getPairListener', () => {
 
       // welcomeback means resume succeeded — no snapshot fetch needed
       expect(getDocuments.mock.calls.length).toBe(fetchCountAfterWelcome)
+
+      sub.unsubscribe()
+    })
+  })
+
+  describe('listener down before it welcomes', () => {
+    function getDocumentsOf(mockClient: SanityClient) {
+      return (mockClient as unknown as {observable: {getDocuments: ReturnType<typeof vi.fn>}})
+        .observable.getDocuments
+    }
+
+    test('fetches the snapshots after a reconnect that comes before any welcome', async () => {
+      const events: ListenerEvent[] = []
+      const sub = getPairListener(client, idPair).subscribe((e) => events.push(e))
+
+      listener$.next({type: 'reconnect'})
+      await nextTick()
+
+      expect(getDocumentsOf(client)).toHaveBeenCalledTimes(1)
+      // The reconnect goes first, so the snapshots are not mistaken for a live connection.
+      expect(events.map((e) => e.type)).toEqual([
+        'reconnect',
+        'reconnect',
+        'reconnect',
+        'snapshot',
+        'snapshot',
+      ])
+
+      sub.unsubscribe()
+    })
+
+    test('fetches the snapshots again once the listener welcomes', async () => {
+      const sub = getPairListener(client, idPair).subscribe()
+
+      listener$.next({type: 'reconnect'})
+      await nextTick()
+      expect(getDocumentsOf(client)).toHaveBeenCalledTimes(1)
+
+      listener$.next({type: 'welcome', listenerName: 'test'})
+      await nextTick()
+      expect(getDocumentsOf(client)).toHaveBeenCalledTimes(2)
+
+      sub.unsubscribe()
+    })
+
+    test('does not fetch the snapshots again when a live listener goes down', async () => {
+      const sub = getPairListener(client, idPair).subscribe()
+
+      listener$.next({type: 'welcome', listenerName: 'test'})
+      await nextTick()
+      listener$.next({type: 'reconnect'})
+      await nextTick()
+
+      expect(getDocumentsOf(client)).toHaveBeenCalledTimes(1)
 
       sub.unsubscribe()
     })
@@ -633,14 +792,61 @@ describe('getPairListener', () => {
       sub.unsubscribe()
     })
 
-    test('a non-401 rejected connection also propagates (listen only 401s in practice)', async () => {
-      const {client: mockClient} = createFailingClient(() => rejectedConnection(500))
+    test('a connection rejected with another 4xx also propagates', async () => {
+      const {client: mockClient} = createFailingClient(() => rejectedConnection(403))
       const errors: unknown[] = []
       const sub = getPairListener(mockClient, idPair).subscribe({error: (e) => errors.push(e)})
       await nextTick()
       expect(errors).toHaveLength(1)
       expect(errors[0]).toBeInstanceOf(ConnectionFailedError)
       sub.unsubscribe()
+    })
+
+    test('a connection rejected with a 5xx is reopened with backoff, and loads the snapshots meanwhile', async () => {
+      vi.useFakeTimers()
+      try {
+        // The EventSource reports a rejected connection asynchronously.
+        const {client: mockClient, connect} = createFailingClient(() =>
+          timer(0).pipe(mergeMap(() => rejectedConnection(500))),
+        )
+        const events: ListenerEvent[] = []
+        const errors: unknown[] = []
+        const sub = getPairListener(mockClient, idPair).subscribe({
+          next: (e) => events.push(e),
+          error: (e) => errors.push(e),
+        })
+        await vi.advanceTimersByTimeAsync(0)
+
+        expect(errors).toEqual([])
+        expect(events.filter((e) => e.type === 'snapshot')).toHaveLength(2)
+        await vi.advanceTimersByTimeAsync(1_000)
+        expect(connect).toHaveBeenCalledTimes(2)
+
+        sub.unsubscribe()
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+
+    test('a channel error is reopened with backoff instead of failing the document', async () => {
+      vi.useFakeTimers()
+      try {
+        const {client: mockClient, connect} = createFailingClient(() =>
+          throwError(
+            () => new ChannelError('Internal error', {error: {description: 'Internal error'}}),
+          ),
+        )
+        const errors: unknown[] = []
+        const sub = getPairListener(mockClient, idPair).subscribe({error: (e) => errors.push(e)})
+        await vi.advanceTimersByTimeAsync(1_000)
+
+        expect(errors).toEqual([])
+        expect(connect).toHaveBeenCalledTimes(2)
+
+        sub.unsubscribe()
+      } finally {
+        vi.useRealTimers()
+      }
     })
   })
 
@@ -858,6 +1064,155 @@ describe('getPairListener', () => {
       expect(getDocuments).toHaveBeenCalledTimes(2)
       expect(snapshotsOf(events, DRAFT_ID)).toEqual(['draft-rev', 'draft-rev-3'])
       expect(mutationsOf(events, DRAFT_ID)).toEqual(['draft-rev-3 -> draft-rev-4'])
+
+      sub.unsubscribe()
+    })
+  })
+
+  describe('listener timing telemetry', () => {
+    test('reports time to welcome on first welcome event with shard', async () => {
+      const welcomeTimeCalls: {durationMs: number; shard?: string}[] = []
+      const onListenerWelcomeTime = vi.fn((event) => welcomeTimeCalls.push(event))
+
+      const sub = getPairListener(client, idPair, {onListenerWelcomeTime}).subscribe()
+
+      // Should not have been called yet
+      expect(onListenerWelcomeTime).not.toHaveBeenCalled()
+
+      listener$.next({type: 'welcome', listenerName: 'test'})
+      await nextTick()
+
+      // Should be called once with a duration and shard
+      expect(onListenerWelcomeTime).toHaveBeenCalledTimes(1)
+      expect(welcomeTimeCalls[0].durationMs).toBeGreaterThanOrEqual(0)
+      expect(welcomeTimeCalls[0].shard).toBe('test-shard')
+
+      // Should NOT be called again on subsequent welcomes
+      listener$.next({type: 'reconnect'})
+      listener$.next({type: 'welcome', listenerName: 'test'})
+      await nextTick()
+
+      expect(onListenerWelcomeTime).toHaveBeenCalledTimes(1)
+
+      sub.unsubscribe()
+    })
+
+    test('reports time to resume on welcomeback after reconnect with shard', async () => {
+      const resumeTimeCalls: {durationMs: number; shard?: string}[] = []
+      const onListenerResumeTime = vi.fn((event) => resumeTimeCalls.push(event))
+
+      const sub = getPairListener(client, idPair, {onListenerResumeTime}).subscribe()
+
+      listener$.next({type: 'welcome', listenerName: 'test'})
+      await nextTick()
+
+      // Should not have been called yet
+      expect(onListenerResumeTime).not.toHaveBeenCalled()
+
+      // Reconnect followed by welcomeback
+      listener$.next({type: 'reconnect'})
+      listener$.next({type: 'welcomeback', listenerName: 'test'})
+      await nextTick()
+
+      // Should be called once with a duration and shard
+      expect(onListenerResumeTime).toHaveBeenCalledTimes(1)
+      expect(resumeTimeCalls[0].durationMs).toBeGreaterThanOrEqual(0)
+      expect(resumeTimeCalls[0].shard).toBe('test-shard')
+
+      sub.unsubscribe()
+    })
+
+    test('does not report resume time for welcomeback without prior reconnect', async () => {
+      const onListenerResumeTime = vi.fn()
+
+      const sub = getPairListener(client, idPair, {onListenerResumeTime}).subscribe()
+
+      listener$.next({type: 'welcome', listenerName: 'test'})
+      await nextTick()
+
+      // A welcomeback without a prior reconnect should not trigger resume time telemetry
+      listener$.next({type: 'welcomeback', listenerName: 'test'})
+      await nextTick()
+
+      expect(onListenerResumeTime).not.toHaveBeenCalled()
+
+      sub.unsubscribe()
+    })
+
+    test('reports resume payload count after welcomeback with shard', async () => {
+      const resumePayloadCalls: {mutationsAfterResumeCount: number; shard?: string}[] = []
+      const onListenerResumePayload = vi.fn((event) => resumePayloadCalls.push(event))
+
+      const sub = getPairListener(client, idPair, {onListenerResumePayload}).subscribe()
+
+      listener$.next({type: 'welcome', listenerName: 'test'})
+      await nextTick()
+
+      // Reconnect and welcomeback
+      listener$.next({type: 'reconnect'})
+      listener$.next({type: 'welcomeback', listenerName: 'test'})
+      await nextTick()
+
+      // Should not have been called yet (no mutations replayed)
+      expect(onListenerResumePayload).not.toHaveBeenCalled()
+
+      // Emit mutations that would be replayed during resume - use unique transaction IDs
+      // to avoid deduplication
+      listener$.next(
+        createMutationEvent({
+          documentId: DRAFT_ID,
+          transactionId: 'tx-replay-1',
+          previousRev: 'rev-1',
+          resultRev: 'rev-2',
+        }),
+      )
+      listener$.next(
+        createMutationEvent({
+          documentId: DRAFT_ID,
+          transactionId: 'tx-replay-2',
+          previousRev: 'rev-2',
+          resultRev: 'rev-3',
+        }),
+      )
+      listener$.next(
+        createMutationEvent({
+          documentId: PUBLISHED_ID,
+          transactionId: 'tx-replay-3',
+          previousRev: 'pub-rev-1',
+          resultRev: 'pub-rev-2',
+        }),
+      )
+
+      // A non-mutation event signals end of replay
+      listener$.next({type: 'reconnect'})
+      await nextTick()
+
+      expect(onListenerResumePayload).toHaveBeenCalledTimes(1)
+      expect(resumePayloadCalls[0].mutationsAfterResumeCount).toBe(3)
+      expect(resumePayloadCalls[0].shard).toBe('test-shard')
+
+      sub.unsubscribe()
+    })
+
+    test('reports zero-mutation resume payload', async () => {
+      const resumePayloadCalls: {mutationsAfterResumeCount: number; shard?: string}[] = []
+      const onListenerResumePayload = vi.fn((event) => resumePayloadCalls.push(event))
+
+      const sub = getPairListener(client, idPair, {onListenerResumePayload}).subscribe()
+
+      listener$.next({type: 'welcome', listenerName: 'test'})
+      await nextTick()
+
+      // Reconnect and welcomeback with no mutations replayed
+      listener$.next({type: 'reconnect'})
+      listener$.next({type: 'welcomeback', listenerName: 'test'})
+      listener$.next({type: 'reconnect'}) // End payload counting immediately
+      await nextTick()
+
+      // Should be called with count of 0 - zero is meaningful data
+      expect(onListenerResumePayload).toHaveBeenCalledTimes(1)
+      expect(resumePayloadCalls[0].mutationsAfterResumeCount).toBe(0)
+      expect(resumePayloadCalls[0].shard).toBe('test-shard')
 
       sub.unsubscribe()
     })

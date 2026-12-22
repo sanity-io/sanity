@@ -46,7 +46,7 @@ function setup() {
   const store = createDocumentStore({
     getClient: () => client,
     documentPreviewStore: {
-      unstable_observeDocumentPairAvailability: vi.fn(),
+      observeDocumentPairAvailability: vi.fn(),
     } as unknown as DocumentPreviewStore,
     historyStore: {} as unknown as HistoryStore,
     initialValueTemplates: [],

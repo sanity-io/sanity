@@ -4,7 +4,7 @@ import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {stubMessageBusHost} from '../../../../../test/testUtils/stubMessageBusHost'
 import {type WorkspaceSummary} from '../../../config/types'
-import {type UserApplicationCache} from '../../../store/userApplications'
+import {type UserApplication, type UserApplicationCache} from '../../../store/userApplications'
 import {findUserApplication} from '../liveUserApplication'
 
 // Mock window.location with origin and pathname
@@ -29,23 +29,25 @@ const createMockClient = (projectId: string) => {
   return client as unknown as SanityClient
 }
 
-// Mock cache factory - now takes client and extracts projectId from client.config()
-const createMockCache = (
-  appsByProject?: Record<
-    string,
-    Array<{id: string; urlType: string; appHost: string; type?: string; projectId?: string}>
-  >,
-): UserApplicationCache => {
+type StudioAddress = Pick<UserApplication, 'id'> &
+  Partial<Pick<UserApplication, 'slug' | 'externalUrl' | 'isLegacy'>>
+
+const toUserApplication = (app: StudioAddress, projectId: string): UserApplication => ({
+  type: 'studio',
+  organizationId: 'org-1',
+  slug: null,
+  externalUrl: null,
+  isLegacy: true,
+  projectId,
+  ...app,
+})
+
+const createMockCache = (appsByProject?: Record<string, StudioAddress[]>): UserApplicationCache => {
   return {
-    // @ts-expect-error -- pre-existing, fix later
     get: vi.fn((client: SanityClient) => {
-      const {projectId} = client.config()
+      const projectId = client.config().projectId ?? ''
       return Promise.resolve(
-        (appsByProject?.[projectId ?? ''] || []).map((app) => ({
-          ...app,
-          type: app.type || 'studio',
-          projectId: app.projectId || projectId,
-        })),
+        (appsByProject?.[projectId] || []).map((app) => toUserApplication(app, projectId)),
       )
     }),
   }
@@ -98,7 +100,7 @@ describe('findUserApplication', () => {
       mockWindowLocation('https://my-studio.sanity.studio')
 
       const cache = createMockCache({
-        proj1: [{id: 'app-123', urlType: 'internal', appHost: 'my-studio'}],
+        proj1: [{id: 'app-123', slug: 'my-studio'}],
       })
 
       const result = await findUserApplication(cache, createWorkspacesFromIds(['proj1']))
@@ -106,11 +108,23 @@ describe('findUserApplication', () => {
       expect(result?.id).toBe('app-123')
     })
 
+    it('matches a studio that is not legacy by its address', async () => {
+      mockWindowLocation('https://my-studio.sanity.studio')
+
+      const cache = createMockCache({
+        proj1: [{id: 'app-registry', slug: 'my-studio', isLegacy: false}],
+      })
+
+      const result = await findUserApplication(cache, createWorkspacesFromIds(['proj1']))
+
+      expect(result?.id).toBe('app-registry')
+    })
+
     it('does not match internal URL when origin differs', async () => {
       mockWindowLocation('https://other-studio.sanity.studio')
 
       const cache = createMockCache({
-        proj1: [{id: 'app-123', urlType: 'internal', appHost: 'my-studio'}],
+        proj1: [{id: 'app-123', slug: 'my-studio'}],
       })
 
       const result = await findUserApplication(cache, createWorkspacesFromIds(['proj1']))
@@ -124,7 +138,7 @@ describe('findUserApplication', () => {
       mockWindowLocation('https://my-studio.studio.sanity.work')
 
       const cache = createMockCache({
-        proj1: [{id: 'app-456', urlType: 'internal', appHost: 'my-studio'}],
+        proj1: [{id: 'app-456', slug: 'my-studio'}],
       })
 
       const result = await findUserApplication(
@@ -140,7 +154,7 @@ describe('findUserApplication', () => {
       mockWindowLocation('https://my-studio.sanity.studio')
 
       const cache = createMockCache({
-        proj1: [{id: 'app-456', urlType: 'internal', appHost: 'my-studio'}],
+        proj1: [{id: 'app-456', slug: 'my-studio'}],
       })
 
       // Workspace has staging apiHost, so app URL will be studio.sanity.work
@@ -158,7 +172,7 @@ describe('findUserApplication', () => {
       mockWindowLocation('https://my-studio.studio.sanity.work')
 
       const cache = createMockCache({
-        proj1: [{id: 'app-456', urlType: 'internal', appHost: 'my-studio'}],
+        proj1: [{id: 'app-456', slug: 'my-studio'}],
       })
 
       // Workspace has no apiHost (defaults to production)
@@ -174,7 +188,7 @@ describe('findUserApplication', () => {
       mockWindowLocation('https://cms.co', '/')
 
       const cache = createMockCache({
-        proj1: [{id: 'app-external', urlType: 'external', appHost: 'https://cms.co'}],
+        proj1: [{id: 'app-external', externalUrl: 'https://cms.co'}],
       })
 
       const result = await findUserApplication(cache, createWorkspacesFromIds(['proj1']))
@@ -186,7 +200,7 @@ describe('findUserApplication', () => {
       mockWindowLocation('https://cms.co', '/ui/documents')
 
       const cache = createMockCache({
-        proj1: [{id: 'app-with-path', urlType: 'external', appHost: 'https://cms.co/ui'}],
+        proj1: [{id: 'app-with-path', externalUrl: 'https://cms.co/ui'}],
       })
 
       const result = await findUserApplication(cache, createWorkspacesFromIds(['proj1']))
@@ -198,7 +212,7 @@ describe('findUserApplication', () => {
       mockWindowLocation('https://cms.co', '/other')
 
       const cache = createMockCache({
-        proj1: [{id: 'app-with-path', urlType: 'external', appHost: 'https://cms.co/ui'}],
+        proj1: [{id: 'app-with-path', externalUrl: 'https://cms.co/ui'}],
       })
 
       const result = await findUserApplication(cache, createWorkspacesFromIds(['proj1']))
@@ -210,7 +224,7 @@ describe('findUserApplication', () => {
       mockWindowLocation('http://localhost', '/')
 
       const cache = createMockCache({
-        proj1: [{id: 'app-localhost', urlType: 'external', appHost: 'http://localhost'}],
+        proj1: [{id: 'app-localhost', externalUrl: 'http://localhost'}],
       })
 
       const result = await findUserApplication(cache, createWorkspacesFromIds(['proj1']))
@@ -222,7 +236,7 @@ describe('findUserApplication', () => {
       mockWindowLocation('http://localhost:3000', '/')
 
       const cache = createMockCache({
-        proj1: [{id: 'app-localhost-port', urlType: 'external', appHost: 'http://localhost:3000'}],
+        proj1: [{id: 'app-localhost-port', externalUrl: 'http://localhost:3000'}],
       })
 
       const result = await findUserApplication(cache, createWorkspacesFromIds(['proj1']))
@@ -230,11 +244,23 @@ describe('findUserApplication', () => {
       expect(result?.id).toBe('app-localhost-port')
     })
 
+    it('matches an external studio by its URL even when it also has a slug', async () => {
+      mockWindowLocation('https://cms.co', '/')
+
+      const cache = createMockCache({
+        proj1: [{id: 'app-external', slug: 'my-studio', externalUrl: 'https://cms.co'}],
+      })
+
+      const result = await findUserApplication(cache, createWorkspacesFromIds(['proj1']))
+
+      expect(result?.id).toBe('app-external')
+    })
+
     it('does not match external URL when origin differs', async () => {
       mockWindowLocation('https://other.co', '/')
 
       const cache = createMockCache({
-        proj1: [{id: 'app-external', urlType: 'external', appHost: 'https://cms.co'}],
+        proj1: [{id: 'app-external', externalUrl: 'https://cms.co'}],
       })
 
       const result = await findUserApplication(cache, createWorkspacesFromIds(['proj1']))
@@ -248,8 +274,8 @@ describe('findUserApplication', () => {
       mockWindowLocation('https://my-studio.sanity.studio')
 
       const cache = createMockCache({
-        proj1: [{id: 'app-proj1', urlType: 'internal', appHost: 'other-studio'}],
-        proj2: [{id: 'app-proj2', urlType: 'internal', appHost: 'my-studio'}],
+        proj1: [{id: 'app-proj1', slug: 'other-studio'}],
+        proj2: [{id: 'app-proj2', slug: 'my-studio'}],
       })
 
       // Even though proj2 has a matching app, only proj1 (first workspace) is checked
@@ -265,7 +291,7 @@ describe('findUserApplication', () => {
       mockWindowLocation('https://my-studio.sanity.studio')
 
       const cache = createMockCache({
-        proj1: [{id: 'app-proj1', urlType: 'internal', appHost: 'my-studio'}],
+        proj1: [{id: 'app-proj1', slug: 'my-studio'}],
       })
 
       const result = await findUserApplication(cache, createWorkspacesFromIds(['proj1']))
@@ -278,7 +304,7 @@ describe('findUserApplication', () => {
       mockWindowLocation('https://my-studio.sanity.studio')
 
       const cache = createMockCache({
-        proj1: [{id: 'app-proj1', urlType: 'internal', appHost: 'my-studio'}],
+        proj1: [{id: 'app-proj1', slug: 'my-studio'}],
       })
 
       await findUserApplication(cache, createWorkspacesFromIds(['proj1']))
@@ -292,7 +318,7 @@ describe('findUserApplication', () => {
       mockWindowLocation('https://my-studio.sanity.studio')
 
       const cache = createMockCache({
-        proj1: [{id: 'app-proj1', urlType: 'internal', appHost: 'my-studio'}],
+        proj1: [{id: 'app-proj1', slug: 'my-studio'}],
       })
 
       // Create workspace with authenticated: false
@@ -335,7 +361,7 @@ describe('findUserApplication', () => {
           }
           if (projectId === 'proj2') {
             return Promise.resolve([
-              {id: 'app-proj2', urlType: 'internal' as const, appHost: 'my-studio', type: 'studio'},
+              toUserApplication({id: 'app-proj2', slug: 'my-studio'}, 'proj2'),
             ])
           }
           return Promise.resolve([])
@@ -367,8 +393,8 @@ describe('findUserApplication', () => {
 
       const cache = createMockCache({
         proj1: [
-          {id: 'app-1', urlType: 'internal', appHost: 'other-studio'},
-          {id: 'app-2', urlType: 'external', appHost: 'https://external.com'},
+          {id: 'app-1', slug: 'other-studio'},
+          {id: 'app-2', externalUrl: 'https://external.com'},
         ],
       })
 
@@ -381,7 +407,7 @@ describe('findUserApplication', () => {
   describe('with a message bus host', () => {
     // The app id `stubMessageBusHost` connects Studio as.
     const CONNECTED_APP_ID = 'studio'
-    const HOST_APP = {id: 'other-app', urlType: 'external', appHost: 'https://workbench.sanity.run'}
+    const HOST_APP = {id: 'other-app', externalUrl: 'https://workbench.sanity.run'}
 
     beforeEach(() => {
       stubMessageBusHost()
@@ -390,7 +416,17 @@ describe('findUserApplication', () => {
 
     it('matches the application Studio connected as, not the host origin', async () => {
       const cache = createMockCache({
-        proj1: [HOST_APP, {id: CONNECTED_APP_ID, urlType: 'internal', appHost: 'my-studio'}],
+        proj1: [HOST_APP, {id: CONNECTED_APP_ID, slug: 'my-studio'}],
+      })
+
+      const result = await findUserApplication(cache, createWorkspacesFromIds(['proj1']))
+
+      expect(result?.id).toBe(CONNECTED_APP_ID)
+    })
+
+    it('matches the application Studio connected as when it is not legacy', async () => {
+      const cache = createMockCache({
+        proj1: [HOST_APP, {id: CONNECTED_APP_ID, slug: 'my-studio', isLegacy: false}],
       })
 
       const result = await findUserApplication(cache, createWorkspacesFromIds(['proj1']))
@@ -408,15 +444,15 @@ describe('findUserApplication', () => {
   })
 
   describe('longest match consideration', () => {
-    it('returns the app with the longest matching appHost when multiple apps match', async () => {
+    it('returns the app with the longest matching address when multiple apps match', async () => {
       // User is at /ui/admin/settings, multiple apps could match
       mockWindowLocation('https://cms.co', '/ui/admin/settings')
 
       const cache = createMockCache({
         proj1: [
-          {id: 'app-short', urlType: 'external', appHost: 'https://cms.co'},
-          {id: 'app-medium', urlType: 'external', appHost: 'https://cms.co/ui'},
-          {id: 'app-long', urlType: 'external', appHost: 'https://cms.co/ui/admin'},
+          {id: 'app-short', externalUrl: 'https://cms.co'},
+          {id: 'app-medium', externalUrl: 'https://cms.co/ui'},
+          {id: 'app-long', externalUrl: 'https://cms.co/ui/admin'},
         ],
       })
 
@@ -430,8 +466,8 @@ describe('findUserApplication', () => {
       mockWindowLocation('https://cms.co', '/admin/settings')
 
       const cache = createMockCache({
-        proj1: [{id: 'app-short', urlType: 'external', appHost: 'https://cms.co'}],
-        proj2: [{id: 'app-long', urlType: 'external', appHost: 'https://cms.co/admin'}],
+        proj1: [{id: 'app-short', externalUrl: 'https://cms.co'}],
+        proj2: [{id: 'app-long', externalUrl: 'https://cms.co/admin'}],
       })
 
       const result = await findUserApplication(cache, createWorkspacesFromIds(['proj1', 'proj2']))
@@ -452,12 +488,12 @@ describe('findUserApplication', () => {
       expect(result).toBeUndefined()
     })
 
-    it('should not match when origin is a prefix of appHost but not the same domain', async () => {
-      // Ensures location "https://cms.co/" does not match appHost "https://cms.com"
+    it('should not match when origin is a prefix of the external URL but not the same domain', async () => {
+      // Ensures location "https://cms.co/" does not match "https://cms.com"
       mockWindowLocation('https://cms.co', '/')
 
       const cache = createMockCache({
-        proj1: [{id: 'app-wrong', urlType: 'external', appHost: 'https://cms.com'}],
+        proj1: [{id: 'app-wrong', externalUrl: 'https://cms.com'}],
       })
 
       const result = await findUserApplication(cache, createWorkspacesFromIds(['proj1']))
@@ -465,12 +501,12 @@ describe('findUserApplication', () => {
       expect(result).toBeUndefined()
     })
 
-    it('should match when user is at a subpath of appHost', async () => {
-      // User at "https://cms.co/admin/settings" should match appHost "https://cms.co/admin"
+    it('should match when user is at a subpath of the external URL', async () => {
+      // User at "https://cms.co/admin/settings" should match "https://cms.co/admin"
       mockWindowLocation('https://cms.co', '/admin/settings')
 
       const cache = createMockCache({
-        proj1: [{id: 'app-with-path', urlType: 'external', appHost: 'https://cms.co/admin'}],
+        proj1: [{id: 'app-with-path', externalUrl: 'https://cms.co/admin'}],
       })
 
       const result = await findUserApplication(cache, createWorkspacesFromIds(['proj1']))
@@ -478,12 +514,12 @@ describe('findUserApplication', () => {
       expect(result?.id).toBe('app-with-path')
     })
 
-    it('should not match when user is at a different path than appHost', async () => {
-      // User at "https://cms.co/other" should NOT match appHost "https://cms.co/admin"
+    it('should not match when user is at a different path than the external URL', async () => {
+      // User at "https://cms.co/other" should NOT match "https://cms.co/admin"
       mockWindowLocation('https://cms.co', '/other')
 
       const cache = createMockCache({
-        proj1: [{id: 'app-with-path', urlType: 'external', appHost: 'https://cms.co/admin'}],
+        proj1: [{id: 'app-with-path', externalUrl: 'https://cms.co/admin'}],
       })
 
       const result = await findUserApplication(cache, createWorkspacesFromIds(['proj1']))
@@ -495,7 +531,7 @@ describe('findUserApplication', () => {
       mockWindowLocation('https://cms.co', '/administrator')
 
       const cache = createMockCache({
-        proj1: [{id: 'app-admin', urlType: 'external', appHost: 'https://cms.co/admin'}],
+        proj1: [{id: 'app-admin', externalUrl: 'https://cms.co/admin'}],
       })
 
       const result = await findUserApplication(cache, createWorkspacesFromIds(['proj1']))

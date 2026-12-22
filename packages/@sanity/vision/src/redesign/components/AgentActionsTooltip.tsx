@@ -1,16 +1,15 @@
-import {type Placement, Stack} from '@sanity/ui'
-import {Tooltip} from '@sanity/ui/tooltip'
 import {type ReactElement} from 'react'
-import {useTranslation} from 'sanity'
-import {Text} from 'ui5'
+import {useTranslation} from 'sanity/i18n'
+import {type Placement, Text, VStack} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
+import {VisionTooltip} from './VisionTooltip'
 
 interface AgentActionsTooltipProps {
   /** What the control does; left out for a control whose own text says so */
   title?: string
   placement?: Placement
-  children: ReactElement
+  children: ReactElement<Record<string, unknown>>
 }
 
 /**
@@ -21,10 +20,9 @@ export function AgentActionsTooltip(props: AgentActionsTooltipProps) {
   const {title, placement = 'bottom', children} = props
   const {t} = useTranslation(visionLocaleNamespace)
   return (
-    <Tooltip
-      animate
+    <VisionTooltip
       content={
-        <Stack gap={2}>
+        <VStack gap={2}>
           {title && (
             <Text size={1} as="div" trim={true}>
               {title}
@@ -33,12 +31,11 @@ export function AgentActionsTooltip(props: AgentActionsTooltipProps) {
           <Text muted size={1} as="div" trim={true}>
             {t('vision.agent-actions.credits')}
           </Text>
-        </Stack>
+        </VStack>
       }
       placement={placement}
-      portal
     >
       {children}
-    </Tooltip>
+    </VisionTooltip>
   )
 }

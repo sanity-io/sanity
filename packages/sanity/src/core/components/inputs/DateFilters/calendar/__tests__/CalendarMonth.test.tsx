@@ -44,7 +44,7 @@ describe('CalendarMonth', () => {
       </ThemeProvider>,
     )
 
-    expect(getAllByDataUi(container, 'Label').map((label) => label.textContent)).toEqual([
+    expect(getAllByDataUi(container, 'Eyebrow').map((eyebrow) => eyebrow.textContent)).toEqual([
       'M',
       'T',
       'W',

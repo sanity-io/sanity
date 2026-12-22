@@ -52,7 +52,9 @@ export const getJsonBlobUrl = getMemoizedBlobUrlResolver('application/json', (in
 )
 
 export const getCsvBlobUrl = getMemoizedBlobUrlResolver('text/csv', (input) => {
-  return json2csv(Array.isArray(input) ? input : [input]).trim()
+  // Documents in one result need not share fields; without `emptyFieldValue` a missing field is
+  // written as the text `undefined` and a missing nested one as `null`.
+  return json2csv(Array.isArray(input) ? input : [input], {emptyFieldValue: ''}).trim()
 })
 
 /**

@@ -1,31 +1,55 @@
-import {PinIcon} from '@sanity/icons/Pin'
-import {PinRemovedIcon} from '@sanity/icons/PinRemoved'
-import {Button, Select, Stack, TextInput} from '@sanity/ui'
+import {CircleIcon} from '@sanity/icons/Circle'
+import {StackCompactIcon} from '@sanity/icons/StackCompact'
+import {Card, Stack} from '@sanity/ui'
+import {Autocomplete} from '@sanity/ui/autocomplete'
+import {MenuDivider} from '@sanity/ui/menu'
 import {Tooltip} from '@sanity/ui/tooltip'
-import {type ChangeEvent, useCallback, useId} from 'react'
+import {type ReactNode, useCallback, useEffect, useId, useMemo, useRef, useState} from 'react'
+import {usePerspective, useWorkspace} from 'sanity'
 import {
+  ReleaseAvatarIcon,
   getDefaultVariant,
   getVariantTitle,
-  usePerspective,
   useScheduledDraftsEnabled,
-  useTranslation,
-  useWorkspace,
-} from 'sanity'
-import {Text, Box, Flex, VisuallyHidden} from 'ui5'
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {useTranslation} from 'sanity/i18n'
+import {Text, Box, Flex, Icon, VisuallyHidden} from 'ui5'
 
-import {API_VERSIONS, VARIANTS_API_VERSION} from '../../../apiVersions'
+import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
+import {DEFAULT_API_VERSION, VARIANTS_API_VERSION} from '../../../apiVersions'
 import {useVariantsEnabled} from '../../../hooks/useVariantsEnabled'
 import {visionLocaleNamespace} from '../../../i18n'
+import {getDefaultPerspective} from '../../../util/defaultPerspective'
+import {prefixApiVersion} from '../../../util/prefixApiVersion'
 import {validateApiVersion} from '../../../util/validateApiVersion'
-import {
-  type VisionDatasetMode,
-  type VisionPerspective,
-  type VisionVariantMode,
-} from '../../store/types'
+import {type VisionPerspective, type VisionVariantMode} from '../../store/types'
+import {type ApiVersionOption, getApiVersionOptions} from '../../util/apiVersionOptions'
+import {cx} from '../../util/cx'
+import {API_CDN_DOCS_URL, PERSPECTIVES_DOCS_URL} from '../../util/docsUrls'
 import {getEffectivePerspective} from '../../util/tabPerspective'
+import {HelpPopover} from '../HelpPopover'
+import * as styles from '../redesign.module.css'
 import {SwitchField} from '../SwitchField'
+import {useTabElementId} from '../tabs/queryTabShown'
+import * as themeStyles from '../themeTokens.module.css'
+import {
+  OptionItemContent,
+  OptionMenuButton,
+  OptionMenuGroupLabel,
+  OptionMenuItem,
+  OptionMenuNoMatches,
+  OptionMenuSection,
+} from './OptionMenu'
 
-function FieldLabel({children, htmlFor}: {children: string; htmlFor: string}) {
+/** The label above an Options field; without `htmlFor` it names a field that labels itself */
+export function FieldLabel({children, htmlFor}: {children: string; htmlFor?: string}) {
+  if (!htmlFor) {
+    return (
+      <Text as="div" muted size={1} weight="medium" trim={true}>
+        {children}
+      </Text>
+    )
+  }
   return (
     <Text as="label" htmlFor={htmlFor} muted size={1} weight="medium" trim={true}>
       {children}
@@ -33,139 +57,133 @@ function FieldLabel({children, htmlFor}: {children: string; htmlFor: string}) {
   )
 }
 
-/** The perspectives a tab can pick by hand, in menu order; `global` and the API default come first */
-const OWN_PERSPECTIVES = ['raw', 'published', 'drafts'] as const
-
-interface DatasetFieldProps {
-  id: string
-  mode: VisionDatasetMode
-  /** The pinned dataset, shown (and pinned from) while following the workspace */
-  dataset: string
-  workspaceDataset: string
-  datasets: readonly string[]
-  onChange: (options: {datasetMode: VisionDatasetMode; dataset: string}) => void
-}
-
-/**
- * The dataset follows the workspace until one is pinned: pinning starts from the workspace's
- * dataset and enables the select, unpinning follows the workspace again.
- */
-export function DatasetField({
-  id,
-  mode,
-  dataset,
-  workspaceDataset,
-  datasets,
-  onChange,
-}: DatasetFieldProps) {
-  const {t} = useTranslation(visionLocaleNamespace)
-  const following = mode === 'workspace'
-  const toggleLabel = following
-    ? t('vision.options.dataset.pin')
-    : t('vision.options.dataset.use-workspace')
-
-  return (
-    <Stack gap={2}>
-      <FieldLabel htmlFor={id}>{t('settings.dataset-label')}</FieldLabel>
-      <Flex gap={1}>
-        <Box flexBasis="0%" flexGrow={1} minWidth="0">
-          <Select
-            data-testid={`${id}-select`}
-            disabled={following}
-            fontSize={1}
-            id={id}
-            onChange={(event: ChangeEvent<HTMLSelectElement>) =>
-              onChange({datasetMode: 'pinned', dataset: event.currentTarget.value})
-            }
-            padding={2}
-            value={following ? workspaceDataset : dataset}
-          >
-            {datasets.map((name) => (
-              <option key={name} value={name}>
-                {name}
-              </option>
-            ))}
-          </Select>
-        </Box>
-        <Tooltip
-          animate
-          content={
-            <Text size={1} as="div" trim={true}>
-              {toggleLabel}
-            </Text>
-          }
-          placement="bottom"
-          portal
-        >
-          <Button
-            aria-label={toggleLabel}
-            aria-pressed={!following}
-            data-testid={`${id}-${following ? 'pin' : 'follow'}`}
-            fontSize={1}
-            icon={following ? PinIcon : PinRemovedIcon}
-            mode="ghost"
-            onClick={() =>
-              onChange(
-                following
-                  ? {datasetMode: 'pinned', dataset: workspaceDataset}
-                  : {datasetMode: 'workspace', dataset},
-              )
-            }
-            padding={2}
-          />
-        </Tooltip>
-      </Flex>
-      <Text muted size={0} as="div" trim={true}>
-        {following
-          ? t('vision.options.dataset.follows-workspace')
-          : t('vision.options.dataset.pinned')}
-      </Text>
-    </Stack>
-  )
-}
-
 interface ApiVersionFieldProps {
   id: string
-  /** Any version; one not in `API_VERSIONS` shows up in the "Other" input */
+  /** Any version, listed or typed in */
   value: string
   /** Locked to `VARIANTS_API_VERSION` while a variant is selected in the navbar */
   locked: boolean
   onChange: (apiVersion: string) => void
+  /**
+   * Log when this change is the version a query runs against.
+   * Settings edits the default for new tabs and leaves this off.
+   */
+  trackQueryChanges?: boolean
 }
 
-export function ApiVersionField({id, value, locked, onChange}: ApiVersionFieldProps) {
+/**
+ * The API version: an autocomplete that lists today's date, the known versions newest dated
+ * first, `vX` and `v1`, and takes any other one typed in, flagging it while it is not a valid
+ * version
+ */
+export function ApiVersionField({
+  id,
+  value,
+  locked,
+  onChange,
+  trackQueryChanges = false,
+}: ApiVersionFieldProps) {
   const {t} = useTranslation(visionLocaleNamespace)
-  const isCustom = !API_VERSIONS.includes(value)
-  const isValid = validateApiVersion(value)
+  const elementId = useTabElementId()(id)
+  const telemetry = useVisionTelemetry()
+  const shownValue = locked ? VARIANTS_API_VERSION : value
+  const isValid = validateApiVersion(shownValue)
   const lockedHintId = useId()
+  const options = useMemo(() => getApiVersionOptions([value]), [value])
+  // The text the list opened with. Each keystroke is stored, so the query and the stored version
+  // are the same string while typing; remembering the opening text is what keeps that from
+  // matching every option.
+  const openQuery = useRef<string | null>(null)
+  const committedVersion = useRef(shownValue)
+  useEffect(() => {
+    committedVersion.current = shownValue
+  }, [shownValue])
+  // Autocomplete clears its query when `value` changes, which would show every option again.
+  // Hold the version the field opened with until the edit ends, and let the stored version move.
+  const [heldValue, setHeldValue] = useState<string | null>(null)
+  const [listQuery, setListQuery] = useState<string | null>(null)
+  // Typing narrows the list to the matching versions, without the group headings. Each keystroke
+  // is stored, so the query is compared with the version the field opened with, not the stored one.
+  const isFiltering = listQuery !== null && listQuery !== heldValue
+  const todayTitle = t('vision.options.api-version.today')
 
-  const handleSelect = useCallback(
-    (event: ChangeEvent<HTMLSelectElement>) => {
-      const next = event.currentTarget.value
-      // Start the "Other" input with the prefix, so the API version is typed the way it is sent
-      onChange(next === 'other' ? 'v' : next)
+  const change = useCallback(
+    (next: string) => {
+      if (next === value) return
+      if (trackQueryChanges && validateApiVersion(next)) {
+        telemetry.apiVersionChanged(!options.some((option) => option.value === next))
+      }
+      onChange(next)
     },
-    [onChange],
+    [onChange, options, telemetry, trackQueryChanges, value],
+  )
+
+  const filterOption = useCallback(
+    (query: string, option: ApiVersionOption) => {
+      // Opening fills the input with the current version, before that version has been edited
+      if (openQuery.current === null && query === committedVersion.current) {
+        openQuery.current = query
+      }
+      if (query === openQuery.current) return true
+      const normalized = query.trim().toLowerCase()
+      if (!normalized) return true
+      if (option.group === 'today' && todayTitle.toLowerCase().startsWith(normalized)) return true
+      return option.value.toLowerCase().replace(/^v/, '').includes(normalized.replace(/^v/, ''))
+    },
+    [todayTitle],
+  )
+
+  const renderOption = useCallback(
+    (option: ApiVersionOption) => {
+      const index = options.indexOf(option)
+      const startsGroup = !isFiltering && index > 0 && options[index - 1].group !== option.group
+      return (
+        <ApiVersionOptionItem
+          divider={startsGroup}
+          groupLabel={
+            startsGroup && option.group === 'dated'
+              ? t('vision.options.api-version.dated')
+              : undefined
+          }
+          subtitle={
+            option.group === 'today'
+              ? todayTitle
+              : option.note && t(API_VERSION_NOTE_KEYS[option.note])
+          }
+          testId={`${id}-option-${option.value}`}
+          title={option.value}
+        />
+      )
+    },
+    [id, isFiltering, options, t, todayTitle],
   )
 
   return (
     <Stack gap={2}>
-      <FieldLabel htmlFor={id}>{t('settings.api-version-label')}</FieldLabel>
+      <FieldLabel htmlFor={elementId}>{t('settings.api-version-label')}</FieldLabel>
+      {/*
+        Sanity UI 3's tooltip: the lock is explained on the input's wrapper, and Sanity UI 5's
+        tooltip opens only from a button or a link, which cannot hold an input
+      */}
       <Tooltip
         animate
+        arrow={false}
         content={
-          <Text size={1} as="div" trim={true}>
-            {t('settings.api-version-locked-for-variant', {apiVersion: VARIANTS_API_VERSION})}
-          </Text>
+          <Box className={themeStyles.themeTokens} padding={1}>
+            <Text as="div" size={1} trim={true}>
+              {t('settings.api-version-locked-for-variant', {apiVersion: VARIANTS_API_VERSION})}
+            </Text>
+          </Box>
         }
         disabled={!locked}
+        padding={1}
         placement="bottom"
         portal
       >
         {/*
-          A disabled select gets neither pointer events nor focus, so while the field is locked
+          A disabled input gets neither pointer events nor focus, so while the field is locked
           the wrapper stands in for it: the tooltip listens to the wrapper, and the wrapper takes
-          the select's place in the tab order as a group described by the reason for the lock,
+          the input's place in the tab order as a group described by the reason for the lock,
           so a keyboard user can reach it too
         */}
         <Box
@@ -180,45 +198,115 @@ export function ApiVersionField({id, value, locked, onChange}: ApiVersionFieldPr
               {t('settings.api-version-locked-for-variant', {apiVersion: VARIANTS_API_VERSION})}
             </VisuallyHidden>
           )}
-          <Select
+          <Autocomplete
+            customValidity={isValid ? undefined : t('settings.error.invalid-api-version')}
             data-testid={`${id}-select`}
             disabled={locked}
+            filterOption={filterOption}
             fontSize={1}
-            id={id}
-            onChange={handleSelect}
+            id={elementId}
+            maxLength={11}
+            onBlur={() => {
+              // Typed without the prefix, the version is stored the way it is sent
+              if (!locked && validateApiVersion(value)) change(prefixApiVersion(value))
+            }}
+            onChange={change}
+            onQueryChange={(query) => {
+              setListQuery(query)
+              // `null` is the list closing.
+              if (query === null) {
+                openQuery.current = null
+                setHeldValue(null)
+                return
+              }
+              if (locked) return
+              setHeldValue((current) => current ?? shownValue)
+              change(query)
+            }}
+            openButton
+            options={options}
             padding={2}
-            value={locked ? VARIANTS_API_VERSION : isCustom ? 'other' : value}
-          >
-            {API_VERSIONS.map((version) => (
-              <option key={version} value={version}>
-                {version}
-              </option>
-            ))}
-            <option value="other">{t('settings.other-api-version-label')}</option>
-          </Select>
+            placeholder={DEFAULT_API_VERSION}
+            popover={{
+              animate: true,
+              className: cx(styles.popoverScroll, themeStyles.themeTokens),
+              constrainSize: true,
+              fallbackPlacements: ['top-start'],
+              matchReferenceWidth: false,
+              placement: 'bottom-start',
+              portal: true,
+            }}
+            renderOption={renderOption}
+            value={heldValue ?? shownValue}
+          />
         </Box>
       </Tooltip>
-      {!locked && isCustom && (
-        <TextInput
-          aria-label={t('settings.custom-api-version-label')}
-          customValidity={isValid ? undefined : t('settings.error.invalid-api-version')}
-          data-testid={`${id}-custom`}
-          fontSize={1}
-          maxLength={11}
-          onChange={(event: ChangeEvent<HTMLInputElement>) =>
-            onChange(event.currentTarget.value || 'v')
-          }
-          padding={2}
-          placeholder="v2025-02-19"
-          value={value}
-        />
-      )}
     </Stack>
   )
 }
 
+interface ApiVersionOptionItemProps {
+  title: string
+  subtitle?: string
+  testId: string
+  /** Opens a new group with a divider, and with `groupLabel` as its heading when there is one */
+  divider: boolean
+  groupLabel?: string
+  /** Set by the autocomplete on the option it highlights */
+  selected?: boolean
+  disabled?: boolean
+  tabIndex?: number
+}
+
+/**
+ * An option of the API version list, in the item style of the other Options pickers. The
+ * autocomplete makes the whole option clickable, so a group's divider and heading swallow clicks
+ * rather than pick the version under them.
+ */
+function ApiVersionOptionItem({
+  title,
+  subtitle,
+  testId,
+  divider,
+  groupLabel,
+  selected,
+  disabled,
+  tabIndex,
+}: ApiVersionOptionItemProps) {
+  return (
+    <>
+      {divider && (
+        <div aria-hidden onClick={(event) => event.stopPropagation()}>
+          <Box paddingY={1}>
+            <MenuDivider />
+          </Box>
+          {groupLabel && <OptionMenuGroupLabel>{groupLabel}</OptionMenuGroupLabel>}
+        </div>
+      )}
+      <Card
+        data-as="button"
+        data-testid={testId}
+        disabled={disabled}
+        padding={1}
+        radius={2}
+        selected={selected}
+        tabIndex={tabIndex}
+        tone="inherit"
+      >
+        <OptionItemContent subtitle={subtitle} title={title} />
+      </Card>
+    </>
+  )
+}
+
+const API_VERSION_NOTE_KEYS = {
+  variants: 'vision.options.api-version.variants',
+  experimental: 'vision.options.api-version.experimental',
+  legacy: 'vision.options.api-version.legacy',
+} as const satisfies Record<ApiVersionOption['note'] & string, string>
+
 /** What the navbar's perspective is called right now: a release title, published, or drafts */
-function useGlobalPerspectiveName(): string {
+export function useGlobalPerspectiveName(): string {
   const {selectedPerspective, selectedPerspectiveName} = usePerspective()
   const isDraftModelEnabled = useWorkspace().document.drafts.enabled
   const releaseTitle =
@@ -226,13 +314,13 @@ function useGlobalPerspectiveName(): string {
   return releaseTitle ?? selectedPerspectiveName ?? (isDraftModelEnabled ? 'drafts' : 'published')
 }
 
-/** A tab's perspective as the perspective select names it, "Global (drafts)" for instance */
+/** A tab's perspective as the perspective menu names it, "Auto (drafts)" for instance */
 export function usePerspectiveOptionName(perspective: VisionPerspective): string {
   const {t} = useTranslation(visionLocaleNamespace)
   const globalName = useGlobalPerspectiveName()
   switch (perspective) {
     case 'global':
-      return t('vision.options.perspective.global', {name: globalName})
+      return t('vision.options.auto.button', {name: globalName})
     case 'scheduledDrafts':
       return t('settings.perspectives.scheduled-drafts')
     case undefined:
@@ -248,46 +336,216 @@ export function usePerspectiveOptionName(perspective: VisionPerspective): string
   }
 }
 
+/**
+ * A perspective's title in the perspective menu: "Published", "Drafts", "raw" and so on. Auto reads
+ * as the perspective it follows, "Auto (drafts)" for instance.
+ */
+export function usePerspectiveTitle(): (perspective: VisionPerspective) => string {
+  const {t} = useTranslation(visionLocaleNamespace)
+  const {t: tStudio} = useTranslation()
+  const globalName = useGlobalPerspectiveName()
+  return (perspective) => {
+    switch (perspective) {
+      case 'global':
+        return t('vision.options.auto.button', {name: globalName})
+      case 'published':
+        return tStudio('release.navbar.published')
+      case 'drafts':
+        return tStudio('release.navbar.drafts')
+      case 'raw':
+        return 'raw'
+      case undefined:
+        return t('settings.perspectives.default')
+      case 'scheduledDrafts':
+        return t('settings.perspectives.scheduled-drafts')
+      default: {
+        const unknownPerspective: never = perspective
+        return String(unknownPerspective)
+      }
+    }
+  }
+}
+
+const PUBLISHED = 'published'
+const DRAFTS = 'drafts'
+const SCHEDULED = 'scheduled'
+
+/** Trims a size 1 icon to the slot the release avatars take, as `ReleaseAvatarIcon` trims its own */
+const PERSPECTIVE_ICON_STYLE = {margin: '-0.3125rem'}
+
+/**
+ * The icon the perspective menu shows for a perspective: the published and drafts dots, the
+ * release avatar Auto resolves to, or the icons of the perspectives only Vision offers
+ */
+export function PerspectiveIcon({perspective}: {perspective: VisionPerspective}) {
+  const {selectedPerspective} = usePerspective()
+  switch (perspective) {
+    case 'global':
+      return <ReleaseAvatarIcon fontSize={2} release={selectedPerspective} size="small" />
+    case 'published':
+      return <ReleaseAvatarIcon fontSize={2} release={PUBLISHED} size="small" />
+    case 'drafts':
+      return <ReleaseAvatarIcon fontSize={2} release={DRAFTS} size="small" />
+    case 'raw':
+      return <Icon icon={StackCompactIcon} size={1} style={PERSPECTIVE_ICON_STYLE} />
+    case undefined:
+      return <Icon icon={CircleIcon} size={1} style={PERSPECTIVE_ICON_STYLE} />
+    case 'scheduledDrafts':
+      return <ReleaseAvatarIcon fontSize={2} releaseType={SCHEDULED} size="small" />
+    default: {
+      const unknownPerspective: never = perspective
+      return unknownPerspective
+    }
+  }
+}
+
+/** What the API version's default perspective is, under the perspective menu's API default option */
+function useDefaultPerspectiveSubtitle(apiVersion: string): string {
+  const {t} = useTranslation(visionLocaleNamespace)
+  const defaultPerspective = getDefaultPerspective(apiVersion)
+  return defaultPerspective
+    ? t('vision.options.perspective.default.subtitle-for-version', {
+        perspective: defaultPerspective,
+        apiVersion: prefixApiVersion(apiVersion.trim()),
+      })
+    : t('vision.options.perspective.default.subtitle')
+}
+
 interface PerspectiveSelectProps {
   id: string
   value: VisionPerspective
+  /** The API version the query runs against, which decides what the API default option reads */
+  apiVersion: string
   onChange: (perspective: VisionPerspective) => void
 }
 
-export function PerspectiveSelect({id, value, onChange}: PerspectiveSelectProps) {
+/**
+ * The perspective menu, laid out like the navbar's: Auto, the default, follows the navbar's
+ * perspective; published and drafts come next, then the perspectives only Vision offers
+ */
+export function PerspectiveSelect({id, value, apiVersion, onChange}: PerspectiveSelectProps) {
   const {t} = useTranslation(visionLocaleNamespace)
+  const elementId = useTabElementId()(id)
   const globalName = useGlobalPerspectiveName()
+  const perspectiveTitle = usePerspectiveTitle()
+  const defaultSubtitle = useDefaultPerspectiveSubtitle(apiVersion)
   const isScheduledDraftsEnabled = useScheduledDraftsEnabled()
-  // Shows what the request runs with: a stored scheduled drafts choice reads as Global where
+  const [query, setQuery] = useState('')
+  // Shows what the request runs with: a stored scheduled drafts choice reads as Auto where
   // this workspace has no scheduled drafts, and the option is not listed
   const shownValue = getEffectivePerspective(value, isScheduledDraftsEnabled)
+  const buttonText = usePerspectiveOptionName(shownValue)
+
+  const items: {
+    key: string
+    value: VisionPerspective
+    title: string
+    subtitle?: string
+    group: 'auto' | 'studio' | 'vision'
+  }[] = [
+    {
+      key: 'global',
+      value: 'global',
+      title: t('vision.options.auto'),
+      subtitle: t('vision.options.perspective.auto.subtitle', {name: globalName}),
+      group: 'auto',
+    },
+    {
+      key: 'published',
+      value: 'published',
+      title: perspectiveTitle('published'),
+      group: 'studio',
+    },
+    {
+      key: 'drafts',
+      value: 'drafts',
+      title: perspectiveTitle('drafts'),
+      group: 'studio',
+    },
+    {
+      key: 'raw',
+      value: 'raw',
+      title: perspectiveTitle('raw'),
+      subtitle: t('vision.options.perspective.raw.subtitle'),
+      group: 'vision',
+    },
+    {
+      key: 'default',
+      value: undefined,
+      title: perspectiveTitle(undefined),
+      subtitle: defaultSubtitle,
+      group: 'vision',
+    },
+    ...(isScheduledDraftsEnabled
+      ? [
+          {
+            key: 'scheduledDrafts',
+            value: 'scheduledDrafts' as const,
+            title: perspectiveTitle('scheduledDrafts'),
+            group: 'vision' as const,
+          },
+        ]
+      : []),
+  ]
+  const normalizedQuery = query.trim().toLowerCase()
+  const matching = items.filter(
+    (item) =>
+      !normalizedQuery ||
+      item.title.toLowerCase().includes(normalizedQuery) ||
+      item.key.toLowerCase().includes(normalizedQuery),
+  )
+  const renderItem = (item: (typeof items)[number]) => (
+    <OptionMenuItem
+      icon={<PerspectiveIcon perspective={item.value} />}
+      key={item.key}
+      onClick={() => onChange(item.value)}
+      selected={shownValue === item.value}
+      subtitle={item.subtitle}
+      testId={`${id}-item-${item.key}`}
+      title={item.title}
+    />
+  )
+  const groups = (['auto', 'studio', 'vision'] as const)
+    .map((group) => ({group, entries: matching.filter((item) => item.group === group)}))
+    .filter(({entries}) => entries.length > 0)
 
   return (
     <Stack gap={2}>
-      <FieldLabel htmlFor={id}>{t('settings.perspective-label')}</FieldLabel>
-      <Select
-        data-testid={`${id}-select`}
-        fontSize={1}
-        id={id}
-        onChange={(event: ChangeEvent<HTMLSelectElement>) => {
-          const next = event.currentTarget.value
-          onChange(next === 'default' ? undefined : (next as Exclude<VisionPerspective, undefined>))
-        }}
-        padding={2}
+      <Flex alignItems="center" gap={1}>
+        <FieldLabel htmlFor={elementId}>{t('settings.perspective-label')}</FieldLabel>
+        {/* The help button fills its container, so unwrapped it would take half the row */}
+        <Flex flexShrink={0}>
+          <HelpPopover
+            content={t('settings.perspectives.description')}
+            docsUrl={PERSPECTIVES_DOCS_URL}
+            label={t('vision.options.perspective.help')}
+            testId={`${id}-help`}
+            title={t('settings.perspectives.title')}
+          />
+        </Flex>
+      </Flex>
+      <OptionMenuButton
+        id={elementId}
+        onOpen={() => setQuery('')}
+        onSearchQueryChange={setQuery}
+        searchPlaceholder={t('vision.options.perspective.search-placeholder')}
+        searchQuery={query}
+        testId={id}
+        text={buttonText}
         value={shownValue ?? 'default'}
       >
-        <option value="global">{t('vision.options.perspective.global', {name: globalName})}</option>
-        <option value="default">{t('settings.perspectives.default')}</option>
-        <hr />
-        {OWN_PERSPECTIVES.map((perspective) => (
-          <option key={perspective} value={perspective}>
-            {perspective}
-          </option>
+        {groups.map(({group, entries}) => (
+          <OptionMenuSection
+            key={group}
+            title={group === 'vision' ? t('vision.options.perspective.more') : undefined}
+          >
+            {entries.map(renderItem)}
+          </OptionMenuSection>
         ))}
-        {isScheduledDraftsEnabled && (
-          <option value="scheduledDrafts">{t('settings.perspectives.scheduled-drafts')}</option>
+        {groups.length === 0 && (
+          <OptionMenuNoMatches>{t('vision.options.perspective.no-matches')}</OptionMenuNoMatches>
         )}
-      </Select>
+      </OptionMenuButton>
     </Stack>
   )
 }
@@ -298,25 +556,29 @@ interface UseCdnFieldProps {
   onChange: (useCdn: boolean) => void
   /** How the CDN answers the query */
   notes?: string[]
+  /** The short line under the switch; the Options pane leaves it to the help popover */
+  showSummary?: boolean
 }
 
 /** The `useCdn` switch: queries go to the cached API CDN instead of the live API */
-export function UseCdnField({testId, checked, onChange, notes = []}: UseCdnFieldProps) {
+export function UseCdnField({
+  testId,
+  checked,
+  onChange,
+  notes = [],
+  showSummary = true,
+}: UseCdnFieldProps) {
   const {t} = useTranslation(visionLocaleNamespace)
   return (
     <SwitchField
       checked={checked}
-      description={t('vision.options.use-cdn.description')}
+      description={showSummary ? t('vision.options.use-cdn.summary') : undefined}
+      info={[t('vision.options.use-cdn.description'), ...notes]}
+      infoDocsUrl={API_CDN_DOCS_URL}
       onChange={onChange}
       testId={testId}
       title={t('vision.options.use-cdn')}
-    >
-      {notes.map((note) => (
-        <Text data-testid={`${testId}-note`} key={note} size={1} as="div" trim={true}>
-          {note}
-        </Text>
-      ))}
-    </SwitchField>
+    />
   )
 }
 
@@ -327,12 +589,13 @@ interface VariantSelectProps {
 }
 
 /**
- * Sends the navbar's variant with the query, or none; picking another variant is not offered
- * here. Shown only where the navbar has a variant selector of its own: a workspace with variants
- * switched off has no variant to send, so there is nothing to choose.
+ * Sends the navbar's variant with the query (Auto), or none; picking another variant is not
+ * offered here. Shown only where the navbar has a variant selector of its own: a workspace with
+ * variants switched off has no variant to send, so there is nothing to choose.
  */
 export function VariantSelect({id, value, onChange}: VariantSelectProps) {
   const {t} = useTranslation(visionLocaleNamespace)
+  const elementId = useTabElementId()(id)
   const isVariantsEnabled = useVariantsEnabled()
   const {selectedVariants, selectedVariantNames} = usePerspective()
   const selectedVariant = getDefaultVariant(selectedVariants)
@@ -344,24 +607,40 @@ export function VariantSelect({id, value, onChange}: VariantSelectProps) {
 
   return (
     <Stack gap={2}>
-      <FieldLabel htmlFor={id}>{t('vision.options.variant-label')}</FieldLabel>
-      <Select
-        data-testid={`${id}-select`}
-        fontSize={1}
-        id={id}
-        onChange={(event: ChangeEvent<HTMLSelectElement>) =>
-          onChange(event.currentTarget.value === 'none' ? 'none' : 'global')
+      <FieldLabel htmlFor={elementId}>{t('vision.options.variant-label')}</FieldLabel>
+      <OptionMenuButton
+        id={elementId}
+        testId={id}
+        text={
+          value === 'none'
+            ? t('vision.options.variant.none')
+            : t('vision.options.auto.button', {
+                name: globalVariantName ?? t('vision.options.variant.none'),
+              })
         }
-        padding={2}
         value={value}
       >
-        <option value="global">
-          {globalVariantName
-            ? t('vision.options.variant.global', {name: globalVariantName})
-            : t('vision.options.variant.global-none')}
-        </option>
-        <option value="none">{t('vision.options.variant.none')}</option>
-      </Select>
+        <OptionMenuSection>
+          <OptionMenuItem
+            onClick={() => onChange('global')}
+            selected={value === 'global'}
+            subtitle={
+              globalVariantName
+                ? t('vision.options.variant.auto.subtitle', {name: globalVariantName})
+                : t('vision.options.variant.auto.subtitle-none')
+            }
+            testId={`${id}-item-global`}
+            title={t('vision.options.auto')}
+          />
+          <OptionMenuItem
+            onClick={() => onChange('none')}
+            selected={value === 'none'}
+            subtitle={t('vision.options.variant.none.subtitle')}
+            testId={`${id}-item-none`}
+            title={t('vision.options.variant.none')}
+          />
+        </OptionMenuSection>
+      </OptionMenuButton>
     </Stack>
   )
 }

@@ -3,28 +3,25 @@ import {useTelemetry} from '@sanity/telemetry/react'
 import {isValidationErrorMarker} from '@sanity/types'
 import {useToast} from '@sanity/ui/toast'
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
+import {type DocumentActionComponent, useCurrentUser, usePerspective} from 'sanity'
+import {useTranslation, type TFunction} from 'sanity/i18n'
+import {Text} from 'ui5'
+
+import {InsufficientPermissionsMessage} from '../../core/components/InsufficientPermissionsMessage'
+import {useDocumentOperation} from '../../core/hooks/useDocumentOperation'
+import {useEditState} from '../../core/hooks/useEditState'
+import {useRelativeTime} from '../../core/hooks/useRelativeTime'
+import {useSetImmediateValidation} from '../../core/hooks/useSetImmediateValidation'
+import {useSyncState} from '../../core/hooks/useSyncState'
 import {
-  type DocumentActionComponent,
-  getDefaultVariant,
   getPairTarget,
   getTargetScopeId,
   getTargetSiblings,
-  InsufficientPermissionsMessage,
-  isPublishedPerspective,
-  type TFunction,
-  useCurrentUser,
-  useDocumentOperation,
-  useDocumentPairPermissions,
-  useEditState,
-  usePerspective,
-  useRelativeTime,
-  useSetImmediateValidation,
-  useSyncState,
-  useTranslation,
-  useValidationStatus,
-} from 'sanity'
-import {Text} from 'ui5'
-
+} from '../../core/hooks/useTargetDocumentState'
+import {useValidationStatus} from '../../core/hooks/useValidationStatus'
+import {getDefaultVariant} from '../../core/perspective/getDefaultVariant'
+import {isPublishedPerspective} from '../../core/releases/util/util'
+import {useDocumentPairPermissions} from '../../core/store/grants/documentPairPermissions'
 import {structureLocaleNamespace} from '../i18n'
 import {useDocumentPane} from '../panes/document/useDocumentPane'
 import {
@@ -61,7 +58,7 @@ function AlreadyPublished({publishedAt}: {publishedAt: string}) {
 // React Compiler needs functions that are hooks to have the `use` prefix, pascal case are treated as a component, these are hooks even though they're confusingly named `DocumentActionComponent`
 /** @internal */
 export const usePublishAction: DocumentActionComponent = (props) => {
-  const {id, type, liveEdit, draft, published, release, version} = props
+  const {id, type, liveEdit, liveEditSchemaType, draft, published, release, version} = props
   const {selectedPerspective, selectedVariantNames} = usePerspective()
   const selectedVariantName = getDefaultVariant(selectedVariantNames)
   const [publishState, setPublishState] = useState<
@@ -84,7 +81,10 @@ export const usePublishAction: DocumentActionComponent = (props) => {
 
   const {publish} = useDocumentOperation(id, type, getPairTarget(targetDocumentState))
   const validationStatus = useValidationStatus(value._id, type, {listener: 'document'})
-  useSetImmediateValidation(value._id, type, !release, {enabled: publishScheduled})
+  useSetImmediateValidation(value._id, type, !release, {
+    enabled: publishScheduled,
+    listener: 'document',
+  })
   const syncState = useSyncState(id, type, scopeId)
   const editState = useEditState(documentId, documentType, 'default', scopeId)
   const {t} = useTranslation(structureLocaleNamespace)
@@ -101,6 +101,7 @@ export const usePublishAction: DocumentActionComponent = (props) => {
     type,
     version: scopeId,
     permission: 'publish',
+    listener: 'document',
   })
 
   const currentUser = useCurrentUser()
@@ -218,13 +219,21 @@ export const usePublishAction: DocumentActionComponent = (props) => {
     telemetry.log(DocumentPublished, {
       publishedImmediately,
       previouslyPublished,
+      isVariant: isVariantTarget,
     })
     if (shouldSetPublishScheduledRef.current) {
       setPublishScheduled(true)
     } else {
       doPublish()
     }
-  }, [publishedImmediately, previouslyPublished, telemetry, setPublishScheduled, doPublish])
+  }, [
+    publishedImmediately,
+    previouslyPublished,
+    isVariantTarget,
+    telemetry,
+    setPublishScheduled,
+    doPublish,
+  ])
 
   return useMemo(() => {
     if (isPublishedPerspective(selectedPerspective)) {
@@ -237,7 +246,36 @@ export const usePublishAction: DocumentActionComponent = (props) => {
       return null
     }
 
-    if (liveEdit && !version) {
+    // `liveEdit` forced by the selected variant's version slot, not by the schema.
+    const isForcedLiveEdit = Boolean(liveEdit && !liveEditSchemaType && selectedVariantName)
+    // Publishing a variant's draft removes the draft before its published copy has been observed,
+    // so for a moment the variant has neither. While our own publish is in flight (or just done)
+    // skip the live-edit early returns below and fall through to the in-progress state, otherwise
+    // the action would return nothing and hand the primary slot to the next action.
+    const isOwnPublishInFlight = isForcedLiveEdit && publishState !== null
+
+    if (
+      liveEdit &&
+      !version &&
+      !liveEditSchemaType &&
+      selectedVariantName &&
+      previouslyPublished &&
+      !isOwnPublishInFlight
+    ) {
+      // A variant that is published but not yet drafted: `liveEdit` is forced by the variant's
+      // version slot, not by the schema. Show what a base document that is published with no draft
+      // shows, a disabled Publish, so the action does not vanish and hand the primary slot to the
+      // next action. UnpublishAction checks `liveEditSchemaType` for the same reason.
+      return {
+        tone: 'default',
+        icon: PublishIcon,
+        label: t('action.publish.label'),
+        title: getDisabledReason('ALREADY_PUBLISHED', publishedInfo?._updatedAt, t),
+        disabled: true,
+      }
+    }
+
+    if (liveEdit && !version && !isOwnPublishInFlight) {
       // disable publish if liveEdit is true and we're not on a version
       // e.g. if liveEdit is true and we have a version, we want to allow publish
       // note that liveEdit is "forced" on version documents as a hack of sorts
@@ -311,6 +349,9 @@ export const usePublishAction: DocumentActionComponent = (props) => {
     selectedVariantName,
     release,
     liveEdit,
+    liveEditSchemaType,
+    publishedInfo?._updatedAt,
+    previouslyPublished,
     version,
     draft,
     published,

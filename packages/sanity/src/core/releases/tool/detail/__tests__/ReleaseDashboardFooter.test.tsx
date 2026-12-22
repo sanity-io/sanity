@@ -1,10 +1,12 @@
 import {render, screen, waitFor} from '@testing-library/react'
+import {userEvent} from '@testing-library/user-event'
 import {describe, expect, test} from 'vitest'
 
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
 import {
   activeASAPRelease,
   activeScheduledRelease,
+  activeUndecidedRelease,
   archivedScheduledRelease,
   publishedASAPRelease,
   scheduledRelease,
@@ -45,6 +47,19 @@ describe('ReleaseDashboardFooter', () => {
       await renderTest()
 
       expect(screen.getByTestId('publish-all-button')).toBeInTheDocument()
+    })
+  })
+
+  describe('for an active undecided release', () => {
+    test('shows publish all button up front and keeps schedule in the menu', async () => {
+      await renderTest({release: activeUndecidedRelease})
+
+      expect(screen.getByTestId('publish-all-button')).toBeInTheDocument()
+
+      await userEvent.click(screen.getByTestId('release-menu-button'))
+
+      expect(screen.getByTestId('schedule-button-menu-item')).toBeInTheDocument()
+      expect(screen.queryByTestId('publish-all-button-menu-item')).not.toBeInTheDocument()
     })
   })
 

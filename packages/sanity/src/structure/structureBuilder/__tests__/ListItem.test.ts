@@ -3,7 +3,7 @@ import {of} from 'rxjs'
 import {type SchemaPluginOptions} from 'sanity'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {getMockSource} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
+import {getMockWorkspace} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
 import {createStructureBuilder} from '../createStructureBuilder'
 import {type ListItem} from '../ListItem'
 import {type StructureBuilder} from '../types'
@@ -46,8 +46,8 @@ describe('ListItemBuilder count descriptor', () => {
 
   beforeEach(async () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {})
-    const source = await getMockSource({config: {schema: mockSchema}})
-    S = createStructureBuilder({source, perspectiveStack: []})
+    const workspace = await getMockWorkspace({config: {schema: mockSchema}})
+    S = createStructureBuilder({workspace, perspectiveStack: []})
   })
 
   afterEach(() => {
@@ -312,9 +312,9 @@ describe('raw list item count descriptor', () => {
 
   beforeEach(async () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {})
-    const source = await getMockSource({config: {schema: mockSchema}})
-    schema = source.schema
-    S = createStructureBuilder({source, perspectiveStack: []})
+    const workspace = await getMockWorkspace({config: {schema: mockSchema}})
+    schema = workspace.schema
+    S = createStructureBuilder({workspace, perspectiveStack: []})
   })
 
   afterEach(() => {
@@ -392,9 +392,9 @@ describe('serialized list item re-entering a list', () => {
 
   beforeEach(async () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {})
-    const source = await getMockSource({config: {schema: mockSchema}})
-    schema = source.schema
-    S = createStructureBuilder({source, perspectiveStack: []})
+    const workspace = await getMockWorkspace({config: {schema: mockSchema}})
+    schema = workspace.schema
+    S = createStructureBuilder({workspace, perspectiveStack: []})
   })
 
   afterEach(() => {

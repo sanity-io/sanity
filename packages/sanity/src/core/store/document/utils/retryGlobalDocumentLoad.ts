@@ -5,7 +5,7 @@ import {type MonoTypeOperatorFunction, retry, timer} from 'rxjs'
 const MAX_GLOBAL_DOCUMENT_LOAD_RETRIES = 3
 
 /**
- * Retries a document followed through the global listener (`unstable_observeDocument`) after a
+ * Retries a document followed through the global listener (`observeDocument`) after a
  * failed fetch or a dropped listener, three times with a growing delay, then lets the error
  * through. Hooks rethrow an errored stream during render, so a transient failure must not reach
  * them.

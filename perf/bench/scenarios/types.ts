@@ -80,6 +80,12 @@ export interface BenchScenario {
    * mutable state (see scenarios/fixtures/prng.ts).
    */
   fixture?: () => BenchDocument[]
+  /**
+   * Entries seeded into the studio origin's localStorage before the first
+   * load, per project id: the served dist's baked projectId decides which
+   * one it reads, so both sides' ids are seeded. Must be deterministic.
+   */
+  localStorage?: (projectId: string) => Record<string, string>
   /** Fields measured by interaction mode, in fixed execution order. */
   interactions: InteractionTarget[]
   /**

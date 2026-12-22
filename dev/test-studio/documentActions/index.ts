@@ -12,6 +12,7 @@ import {useTestCustomComponentAction} from './actions/TestCustomComponentAction'
 import {createTestCustomRestoreAction} from './actions/TestCustomRestoreAction'
 import {useTestModalDialogAction} from './actions/TestModalDialogAction'
 import {useTestPopoverDialogAction} from './actions/TestPopoverDialogAction'
+import {useTickingInspectorAction} from './actions/TickingInspectorAction'
 
 export const resolveDocumentActions: DocumentActionsResolver = (prev, {schemaType}) => {
   if (schemaType === 'documentActionsTest') {
@@ -34,6 +35,10 @@ export const resolveDocumentActions: DocumentActionsResolver = (prev, {schemaTyp
       }
       return action
     })
+  }
+
+  if (schemaType === 'inspectorMenuItemsTest') {
+    return [useTickingInspectorAction, ...prev]
   }
 
   if (schemaType === 'removeRestoreActionTest') {

@@ -169,7 +169,21 @@ async function activateFieldActionFromKeyboard(
   await expect.poll(() => Boolean(visibleFieldActionItem(itemName))).toBe(true)
   const item = visibleFieldActionItem(itemName)!
   const $item = page.elementLocator(item)
-  item.focus()
+  // MenuButton's Menu focuses index 0 via requestAnimationFrame on open (and on
+  // `<Activity>` reveal). Ensure `item` holds focus across two full frames so a
+  // late rAF cannot steal focus back to index 0 right before Enter.
+  await expect
+    .poll(async () => {
+      if (window.document.activeElement !== item) {
+        item.focus()
+        return false
+      }
+      await new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      )
+      return window.document.activeElement === item
+    })
+    .toBe(true)
   await expect.element($item).toHaveFocus()
   await userEvent.keyboard('{Enter}')
 }
@@ -194,7 +208,7 @@ async function expectFieldActionsMenuClosed() {
 }
 
 describe('Copy and pasting fields', () => {
-  const {mockClipboard, settleChromaticEndState} = testHelpers()
+  const {mockClipboard, settleChromaticEndState, waitForDocumentState} = testHelpers()
   let clipboard: {restore: () => void}
   afterEach(() => clipboard?.restore())
 
@@ -325,9 +339,13 @@ describe('Copy and pasting fields', () => {
       const $titleActions = page.getByTestId(fieldActionsId).getByTestId(fieldActionsTriggerId)
 
       // Keyboard path (focus + Enter) — same coverage as the object-field test.
+      await waitForDocumentState((state) => state?.title === 'A string to copy')
       await activateFieldActionFromKeyboard($titleActions, 'Copy field')
+      await expect.poll(async () => (await navigator.clipboard.read()).length).toBeGreaterThan(0)
+      await expectFieldActionsMenuClosed()
 
       await userEvent.fill(page.getByTestId('field-title').getByRole('textbox').element(), '')
+      await waitForDocumentState((state) => !state?.title)
 
       await activateFieldActionFromKeyboard($titleActions, 'Paste field')
 

@@ -35,7 +35,9 @@ import {
   parseDeclaration,
   readQueryFunctions,
 } from './groqFunctions'
-import {renderMessage} from './groqLint'
+import {element, renderDoc} from './groqHoverDoc'
+import {paramCompletions} from './groqParamCompletions'
+import {schemaFieldCompletions, typeHoverAt, typeValueCompletions} from './groqSchemaEditor'
 
 /** Completions open on their own once this much of a name is typed; Ctrl-Space opens them anytime */
 const MIN_TYPED_LENGTH = 2
@@ -50,42 +52,6 @@ const PIPE_BEFORE = /(?:^|[^|])\|\s*$/
  * dialog lists it as `EXTRACT_FUNCTION_SHORTCUT`.
  */
 const EXTRACT_FUNCTION_KEY = 'Alt-Enter'
-
-function element<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  className: string,
-  content?: string | Node,
-): HTMLElementTagNameMap[K] {
-  const node = document.createElement(tag)
-  node.className = className
-  if (content !== undefined) node.append(content)
-  return node
-}
-
-/** A function's documentation: its signature or declaration, then what it does and how to use it */
-function renderDoc(parts: {
-  code: string
-  description?: string
-  notes?: string[]
-  link?: {href: string; text: string}
-}): HTMLElement {
-  const dom = element('div', 'cm-vision-function-doc')
-  dom.append(element('pre', 'cm-vision-function-code', parts.code))
-  if (parts.description) {
-    dom.append(element('p', 'cm-vision-function-description', renderMessage(parts.description)))
-  }
-  for (const note of parts.notes ?? []) {
-    dom.append(element('p', 'cm-vision-function-note', renderMessage(note)))
-  }
-  if (parts.link) {
-    const link = element('a', 'cm-vision-function-link', parts.link.text)
-    link.href = parts.link.href
-    link.target = '_blank'
-    link.rel = 'noreferrer'
-    dom.append(link)
-  }
-  return dom
-}
 
 function renderBuiltinDoc(doc: GroqFunctionDoc, labels: GroqEditorLabels): HTMLElement {
   const notes: string[] = []
@@ -266,7 +232,9 @@ export function functionCompletions(context: CompletionContext): CompletionResul
  * Makes the selection a custom function when it is a projection that can be one, or with nothing
  * selected the projection around the cursor
  */
-export const extractSelectionToFunction: Command = (view) => {
+export const extractSelectionToFunction: Command = (view) => extractToFunction(view, 'shortcut')
+
+function extractToFunction(view: EditorView, via: 'button' | 'shortcut'): boolean {
   const extraction = extractFunction(
     view.state.doc.toString(),
     view.state.selection.main,
@@ -280,6 +248,7 @@ export const extractSelectionToFunction: Command = (view) => {
     scrollIntoView: true,
     userEvent: 'input.extract',
   })
+  view.state.facet(groqEditorLabels)?.onExtractFunction?.(via)
   view.focus()
   return true
 }
@@ -302,7 +271,7 @@ function extractTooltips(state: EditorState): readonly Tooltip[] {
         button.dataset.testid = 'vision-extract-function'
         // Keeps the editor focused and the selection in place until the click lands
         button.addEventListener('mousedown', (event) => event.preventDefault())
-        button.addEventListener('click', () => extractSelectionToFunction(view))
+        button.addEventListener('click', () => extractToFunction(view, 'button'))
         const dom = element('div', 'cm-vision-extract', button)
         return {dom}
       },
@@ -337,15 +306,28 @@ const functionEditorTheme = EditorView.baseTheme({
 
 /**
  * Custom functions in the query editor: hover documentation for every function called,
- * completions of function names (the library's declare themselves), and extracting a projection
+ * completions of function names (the library's declare themselves), schema-aware completions and
+ * hover for fields and `_type` names, and extracting a projection
  * to a function: with a button over a selected one, and with `Alt-Enter` for the selection or
  * the projection around the cursor
  */
 export function createGroqFunctionExtensions(labels: GroqEditorLabels): Extension[] {
   return [
     groqEditorLabels.of(labels),
-    hoverTooltip((view, pos, side) => functionHoverAt(view.state, pos, side)),
-    autocompletion({override: [functionCompletions], selectOnOpen: false, icons: false}),
+    hoverTooltip(
+      (view, pos, side) =>
+        functionHoverAt(view.state, pos, side) ?? typeHoverAt(view.state, pos, side),
+    ),
+    autocompletion({
+      override: [
+        paramCompletions,
+        typeValueCompletions,
+        schemaFieldCompletions,
+        functionCompletions,
+      ],
+      selectOnOpen: false,
+      icons: false,
+    }),
     extractTooltip,
     keymap.of([{key: EXTRACT_FUNCTION_KEY, run: extractSelectionToFunction}]),
     functionEditorTheme,

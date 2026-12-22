@@ -16,13 +16,6 @@ export function defineResolveAllowPatternsActor({
     const {initialUrl} = input
 
     /**
-     * Lazy load the URLPattern polyfill on-demand, if needed
-     */
-    if (typeof URLPattern === 'undefined') {
-      await import('urlpattern-polyfill')
-    }
-
-    /**
      * If no allow option is provided, we use the initial URL to infer the pattern
      */
     if (!allowOption) {

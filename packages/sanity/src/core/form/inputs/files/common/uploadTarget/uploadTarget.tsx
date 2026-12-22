@@ -18,7 +18,7 @@ import {Text, Flex, Box} from 'ui5'
 import {type FIXME} from '../../../../../FIXME'
 import {useClient} from '../../../../../hooks/useClient'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
-import {useSource} from '../../../../../studio/source'
+import {useWorkspace} from '../../../../../studio/workspace'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../../../studioClient'
 import {_isType} from '../../../../../util/schemaUtils'
 import {
@@ -94,8 +94,7 @@ export function uploadTarget<Props>(
     const {push: pushToast} = useToast()
     const {t} = useTranslation()
     const client = useClient(DEFAULT_STUDIO_CLIENT_OPTIONS)
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    const source = useSource()
+    const workspace = useWorkspace()
 
     const formBuilder = useFormBuilder()
 
@@ -112,12 +111,12 @@ export function uploadTarget<Props>(
     // Create default asset sources with Uploaders for drag-and-drop fallback
     // This mirrors the behavior in UploadPlaceholder.tsx
     const defaultImageAssetSource = useMemo(
-      () => createDatasetImageAssetSource({client, title: source.title || source.name}),
-      [client, source],
+      () => createDatasetImageAssetSource({client, title: workspace.title || workspace.name}),
+      [client, workspace],
     )
     const defaultFileAssetSource = useMemo(
-      () => createDatasetFileAssetSource({client, title: source.title || source.name}),
-      [client, source],
+      () => createDatasetFileAssetSource({client, title: workspace.title || workspace.name}),
+      [client, workspace],
     )
 
     const [filesToUpload, setFilesToUpload] = useState<File[]>([])

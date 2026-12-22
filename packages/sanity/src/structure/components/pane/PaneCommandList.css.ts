@@ -20,7 +20,7 @@ import {css} from '#styled-system/css'
  * keeps the plain `space[3]` padding and `overflow-y: auto`.
  */
 export const paneCommandList = css({
-  'paddingRight': 'var(--space-3)',
+  'paddingRight': 'var(--sui-space-3)',
 
   // Doubled class so `overflow-y` beats `CommandList`'s own `overflow-y: auto`, which
   // styled-components injects as a single class after this stylesheet

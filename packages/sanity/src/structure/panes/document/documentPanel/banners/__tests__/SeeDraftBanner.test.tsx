@@ -1,13 +1,16 @@
 import {type ObjectSchemaType} from '@sanity/types'
 import {render, screen, waitFor} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
-import {type TargetDocumentState, usePerspective, useSetPerspective} from 'sanity'
+import {usePerspective} from 'sanity'
 import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
+import {type TargetDocumentState} from '../../../../../../core/hooks/useTargetDocumentState'
+import {useSetPerspective} from '../../../../../../core/perspective/useSetPerspective'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
 import {useDocumentPane} from '../../../useDocumentPane'
-import {SeeDraftBanner} from '../SeeDraftBanner'
+import {DocumentBannerView} from '../DocumentBanner'
+import {useSeeDraftBanner} from '../SeeDraftBanner'
 
 vi.mock('../../../useDocumentPane', () => ({
   useDocumentPane: vi.fn(),
@@ -25,9 +28,13 @@ vi.mock('sanity', async () => {
   return {
     ...sanity,
     usePerspective: vi.fn(),
-    useSetPerspective: vi.fn(),
   }
 })
+
+// The banner imports the setter relatively (it is an internal), so the source module is mocked
+vi.mock('../../../../../../core/perspective/useSetPerspective', () => ({
+  useSetPerspective: vi.fn(),
+}))
 
 const {usePaneRouter} = vi.mocked(
   await import('../../../../../components/paneRouter/usePaneRouter'),
@@ -118,12 +125,20 @@ function mockDocumentPane({
   mockUseDocumentPane.mockReturnValue({
     targetDocumentState,
     schemaType: {name: 'author', liveEdit} as ObjectSchemaType,
+    views: [],
+    activeViewId: null,
+    isPermissionsLoading: false,
   } as unknown as ReturnType<typeof useDocumentPane>)
 }
 
-async function renderBanner() {
+function SeeDraftBanner() {
+  return <DocumentBannerView banner={useSeeDraftBanner()} />
+}
+
+async function renderBanner({variantsEnabled = false}: {variantsEnabled?: boolean} = {}) {
   const wrapper = await createTestProvider({
     resources: [structureUsEnglishLocaleBundle],
+    config: variantsEnabled ? {beta: {variants: {enabled: true}}} : undefined,
   })
 
   return render(<SeeDraftBanner />, {wrapper})
@@ -232,5 +247,21 @@ describe('SeeDraftBanner', () => {
     await renderBanner()
 
     expect(screen.queryByTestId('see-draft-banner')).not.toBeInTheDocument()
+  })
+
+  it('keeps the purple (suggest) tone with Variants off', async () => {
+    await renderBanner()
+
+    const banner = await screen.findByTestId('see-draft-banner')
+    expect(banner).toHaveAttribute('data-tone', 'suggest')
+  })
+
+  it('is neutral grey with Variants on, so it keeps a background', async () => {
+    await renderBanner({variantsEnabled: true})
+
+    const banner = await screen.findByTestId('see-draft-banner')
+    // `default` would paint the pane's own colour and the banner would have no visible fill
+    expect(banner).toHaveAttribute('data-tone', 'neutral')
+    expect(screen.getByRole('button', {name: 'View draft'})).toBeInTheDocument()
   })
 })

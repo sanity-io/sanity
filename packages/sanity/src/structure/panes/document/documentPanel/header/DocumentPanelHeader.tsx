@@ -4,9 +4,11 @@ import {CollapseIcon} from '@sanity/icons/Collapse'
 import {ExpandIcon} from '@sanity/icons/Expand'
 import {SplitVerticalIcon} from '@sanity/icons/SplitVertical'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
-import {getTheme_v2, rgba} from '@sanity/ui/theme'
+import {Card, useTheme_v2 as useThemeV2} from '@sanity/ui'
+import {rgba} from '@sanity/ui/theme'
+import {clsx} from 'clsx'
 import {
+  type ComponentProps,
   memo,
   useCallback,
   useDeferredValue,
@@ -14,19 +16,16 @@ import {
   useRef,
   useState,
   type RefAttributes,
+  type CSSProperties,
 } from 'react'
-import {
-  FieldPresenceInner,
-  type DocumentActionDescription,
-  useDocumentPresence,
-  useFieldActions,
-  useTranslation,
-  useZIndex,
-  useWorkspace,
-} from 'sanity'
-import {css, styled} from 'styled-components'
+import {type DocumentActionDescription, useWorkspace} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 import {Flex, Box} from 'ui5'
 
+import {useZIndex} from '../../../../../core/components/zOffsets/useZIndex'
+import {useFieldActions} from '../../../../../core/form/field/actions/useFieldActions'
+import {FieldPresenceInner} from '../../../../../core/presence/FieldPresence'
+import {useDocumentPresence} from '../../../../../core/store/presence/useDocumentPresence'
 import {Button} from '../../../../../ui-components/button/Button'
 import {TooltipDelayGroupProvider} from '../../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import {PaneContextMenuButton} from '../../../../components/pane/PaneContextMenuButton'
@@ -45,13 +44,19 @@ import {isMenuNodeButton, isNotMenuNodeButton, resolveMenuNodes} from '../../../
 import {useResolvedPanesList} from '../../../../structureResolvers/useResolvedPanesList'
 import {type PaneMenuItem} from '../../../../types'
 import {useStructureTool} from '../../../../useStructureTool'
+import {isDocumentLoading} from '../../isDocumentLoading'
 import {ActionDialogWrapper, ActionMenuListItem} from '../../statusBar/ActionMenuButton'
 import {useDocumentPane} from '../../useDocumentPane'
 import {DocumentPaneCollapsed, DocumentPaneMaximized} from './__telemetry__/focus.telemetry'
 import {CopyDocumentActions} from './CopyDocumentActions'
-import {DocumentGroupInventoryButton} from './DocumentGroupInventoryButton'
 import {DocumentHeaderTitle} from './DocumentHeaderTitle'
+import {
+  gradientFromColorVar,
+  horizontalScroller,
+  horizontalScrollerGradient,
+} from './DocumentPanelHeader.css'
 import {DocumentPanelNavigation} from './DocumentPanelNavigation/DocumentPanelNavigation'
+import {getHeaderPresence} from './getHeaderPresence'
 import {useChipScrollPosition} from './hook/useChipScrollPosition'
 import {DocumentPerspectiveList} from './perspective/DocumentPerspectiveList'
 
@@ -59,41 +64,18 @@ export interface DocumentPanelHeaderProps {
   menuItems: PaneMenuItem[]
 }
 
-const HorizontalScroller = styled(Card)<{$showGradient: boolean}>((props) => {
-  const theme = getTheme_v2(props.theme)
+function HorizontalScroller(props: ComponentProps<typeof Card> & {$showGradient: boolean}) {
+  const {$showGradient, className, style, ...rest} = props
+  const {color} = useThemeV2()
 
-  return css`
-    z-index: 1;
-    flex: 1;
-    position: relative;
-    > div {
-      /* scrollbar-width is not inherited, so it has to be set on the element that scrolls */
-      scrollbar-width: none;
-      &::-webkit-scrollbar {
-        width: 0;
-        height: 0;
-      }
-    }
-
-    ${
-      props.$showGradient &&
-      css`
-        &::after {
-          content: '';
-          display: block;
-          position: absolute;
-          top: 0;
-          right: 0;
-          bottom: 0;
-          width: 150px;
-          background: linear-gradient(to right, ${rgba(theme.color.bg, 0)}, var(--card-bg-color));
-          transition: 'opacity 300ms ease-out';
-          pointer-events: none;
-        }
-      `
-    }
-  `
-})
+  return (
+    <Card
+      {...rest}
+      className={clsx(horizontalScroller, $showGradient && horizontalScrollerGradient, className)}
+      style={{[gradientFromColorVar]: rgba(color.bg, 0), ...style} as CSSProperties}
+    />
+  )
+}
 
 export const DocumentPanelHeader = memo(function DocumentPanelHeader(
   _props: DocumentPanelHeaderProps & RefAttributes<HTMLDivElement>,
@@ -107,10 +89,11 @@ export const DocumentPanelHeader = memo(function DocumentPanelHeader(
     onSetMaximizedPane,
     menuItemGroups,
     schemaType,
-    connectionState,
+
     views,
     unstable_languageFilter,
     documentId,
+    value,
   } = useDocumentPane()
   const {features} = useStructureTool()
   const {beta} = useWorkspace()
@@ -166,9 +149,10 @@ export const DocumentPanelHeader = memo(function DocumentPanelHeader(
 
   const {t} = useTranslation(structureLocaleNamespace)
   const presence = useDocumentPresence(documentId)
+  // Only the people on the version this pane displays, not on any version of the document.
   const documentLevelPresence = useMemo(
-    () => presence.filter((p) => p.path.length === 0),
-    [presence],
+    () => getHeaderPresence(presence, value._id),
+    [presence, value._id],
   )
 
   const isMaximizedPane = useMemo(() => {
@@ -211,7 +195,7 @@ export const DocumentPanelHeader = memo(function DocumentPanelHeader(
         <PaneHeader
           border
           ref={ref}
-          loading={connectionState === 'connecting' && !editState?.draft && !editState?.published}
+          loading={isDocumentLoading(editState)}
           title={title}
           tabIndex={tabIndex}
           backButton={backButton}
@@ -280,7 +264,6 @@ export const DocumentPanelHeader = memo(function DocumentPanelHeader(
                   </>
                 )}
 
-                {hasDocumentGroupInventory && <DocumentGroupInventoryButton />}
                 <CopyDocumentActions />
                 {menuButtonNodes.map((item) => (
                   <PaneHeaderActionButton key={item.key} node={item} />

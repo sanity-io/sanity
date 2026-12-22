@@ -24,7 +24,7 @@ import {
 import {ObjectField} from './fields/ObjectField'
 import {PrimitiveField} from './fields/PrimitiveField'
 
-/** @internal */
+/** @hidden @alpha */
 export interface MemberFieldProps {
   member: FieldMember
   renderAnnotation?: RenderAnnotationCallback
@@ -47,7 +47,9 @@ function FieldBestEffortFallback() {
   )
 }
 
-/** @internal */
+/**
+ * @hidden
+ * @beta */
 export const MemberField = memo(function MemberField(props: MemberFieldProps) {
   const {member} = props
   return (

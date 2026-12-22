@@ -2,6 +2,7 @@ import {ClientError, type SanityClient} from '@sanity/client'
 import {act, renderHook} from '@testing-library/react'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
+import {type Grant} from '../../../store/grants/types'
 import {AddonDatasetProvider} from '../AddonDatasetProvider'
 import {type AddonDatasetContextValue} from '../types'
 import {useAddonDataset} from '../useAddonDataset'
@@ -24,6 +25,8 @@ vi.mock('../../../hooks/useClient', () => {
 const LIST_URL = '/projects/test-project/datasets?datasetProfile=comments&addonFor=production'
 const SETUP_URL = '/comments/production/setup'
 const ADDON_DATASET = 'production-comments'
+const GRANTS_URL = `/projects/test-project/datasets/${ADDON_DATASET}/acl`
+const GRANTS: Grant[] = [{filter: '_id in path("*")', permissions: ['create', 'read', 'update']}]
 
 function setupError(statusCode: number, error: string, message: string): ClientError {
   return new ClientError({
@@ -42,13 +45,26 @@ const LIMIT_ERROR = setupError(
 )
 
 /**
- * Answers the setup with `setup`, and the requests for the list of add-on datasets with the entries
- * of `listed` in turn, repeating the last one.
+ * Answers the setup with `setup`, and the requests for the list of add-on datasets and for the
+ * grants on the add-on dataset with the entries of `listed` and `grants` in turn, repeating the
+ * last one.
  */
-function respondWith({listed, setup}: {listed: string[][]; setup: () => Promise<unknown>}) {
+function respondWith({
+  listed,
+  setup,
+  grants = [GRANTS],
+}: {
+  listed: string[][]
+  setup: () => Promise<unknown>
+  grants?: Grant[][]
+}) {
   let listRequests = 0
+  let grantsRequests = 0
   mockRequest.mockImplementation(({url}) => {
     if (url === SETUP_URL) return setup()
+    if (url === GRANTS_URL) {
+      return Promise.resolve(grants[Math.min(grantsRequests++, grants.length - 1)])
+    }
     if (url !== LIST_URL) return Promise.reject(new Error(`Unexpected request to ${url}`))
     const names = listed[Math.min(listRequests++, listed.length - 1)]
     return Promise.resolve(names.map((name) => ({name})))
@@ -57,6 +73,10 @@ function respondWith({listed, setup}: {listed: string[][]; setup: () => Promise<
 
 function countListRequests(): number {
   return mockRequest.mock.calls.filter(([{url}]) => url === LIST_URL).length
+}
+
+function countGrantsRequests(): number {
+  return mockRequest.mock.calls.filter(([{url}]) => url === GRANTS_URL).length
 }
 
 async function renderReadyProvider() {
@@ -119,6 +139,48 @@ describe('AddonDatasetProvider', () => {
       expect(client?.config().dataset).toBe(ADDON_DATASET)
       expect(result.current.client).toBe(client)
       expect(result.current.isCreatingDataset).toBe(false)
+    })
+
+    it('waits for the grants on the new add-on dataset to be listed before using it', async () => {
+      respondWith({
+        listed: [[]],
+        setup: () => Promise.resolve({datasetName: ADDON_DATASET}),
+        // Right after the setup, the access control list of the add-on dataset has no grants yet
+        grants: [[], [], GRANTS],
+      })
+      const {result} = await renderReadyProvider()
+
+      const creation = startCreatingAddonDataset(result.current)
+      await act(() => vi.advanceTimersByTimeAsync(1_000))
+      expect(result.current.isCreatingDataset).toBe(true)
+      expect(result.current.client).toBeNull()
+
+      await act(() => vi.advanceTimersByTimeAsync(1_000))
+      const client = await creation
+
+      expect(client?.config().dataset).toBe(ADDON_DATASET)
+      expect(result.current.client).toBe(client)
+      expect(result.current.isCreatingDataset).toBe(false)
+      expect(countGrantsRequests()).toBe(3)
+    })
+
+    it('uses the new add-on dataset when its grants never get listed', async () => {
+      respondWith({
+        listed: [[]],
+        setup: () => Promise.resolve({datasetName: ADDON_DATASET}),
+        grants: [[]],
+      })
+      const {result} = await renderReadyProvider()
+
+      const creation = startCreatingAddonDataset(result.current)
+      await act(() => vi.advanceTimersByTimeAsync(60_000))
+      const client = await creation
+
+      expect(client?.config().dataset).toBe(ADDON_DATASET)
+      expect(result.current.isCreatingDataset).toBe(false)
+      const requests = mockRequest.mock.calls.length
+      await act(() => vi.advanceTimersByTimeAsync(60_000))
+      expect(mockRequest).toHaveBeenCalledTimes(requests)
     })
 
     it('fails with the setup error when the add-on dataset never gets listed', async () => {

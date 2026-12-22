@@ -1,6 +1,6 @@
 import {of, shareReplay} from 'rxjs'
 
-import {coreUiRenderingContext} from './coreUiRenderingContext'
+import {coreUiRenderingContext, storedCoreUiRenderingContext} from './coreUiRenderingContext'
 import {defaultRenderingContext} from './defaultRenderingContext'
 import {listCapabilities} from './listCapabilities'
 import {messageBusRenderingContext} from './messageBusRenderingContext'
@@ -26,6 +26,8 @@ export function createRenderingContextStore(urlSearch?: string): RenderingContex
   const renderingContext = of(undefined).pipe(
     coreUiRenderingContext(urlSearch),
     messageBusRenderingContext(),
+    // After the message bus, so a context kept from an earlier load never displaces a host on it.
+    storedCoreUiRenderingContext(),
     defaultRenderingContext(),
     shareReplay(1),
   )

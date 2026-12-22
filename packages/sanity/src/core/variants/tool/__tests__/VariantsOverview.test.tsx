@@ -7,9 +7,14 @@ import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 import {setupVirtualListEnv} from '../../../../../test/testUtils/setupVirtualListEnv'
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {type SingleWorkspace} from '../../../config/types'
-import {variantAlphaAudience, variantNorwegianMarket} from '../../__fixtures__/variants.fixture'
+import {
+  legacyVariantAlphaAudience,
+  variantAlphaAudience,
+  variantNorwegianMarket,
+} from '../../__fixtures__/variants.fixture'
 import {type VariantsMode} from '../../contexts/mode/types'
 import {variantsUsEnglishLocaleBundle} from '../../i18n'
+import {normalizeStoredVariant} from '../../store/normalizeStoredVariant'
 import {type EditableSystemVariant, type SystemVariant} from '../../types'
 import {VariantsOverview} from '../overview/VariantsOverview'
 import {getVariantId} from '../util'
@@ -31,6 +36,7 @@ const variantOperationsMock = vi.hoisted(() => ({
   createVariant: vi.fn(),
   updateVariant: vi.fn(),
   deleteVariant: vi.fn(),
+  migrateVariantConditions: vi.fn(),
 }))
 
 const variantPermissionsMock = vi.hoisted(() => ({
@@ -41,6 +47,14 @@ const documentCountsMock = vi.hoisted(() => ({
   data: null as Record<string, number> | null,
   loading: true,
   error: null as Error | null,
+}))
+
+const telemetryMock = vi.hoisted(() => ({
+  log: vi.fn(),
+}))
+
+vi.mock('@sanity/telemetry/react', () => ({
+  useTelemetry: vi.fn(() => telemetryMock),
 }))
 
 vi.mock('sanity/router', async (importOriginal) => ({
@@ -65,6 +79,7 @@ vi.mock('sanity/router', async (importOriginal) => ({
         ref={ref as Ref<HTMLAnchorElement>}
         href={state?.variantId ? `/variants/${state.variantId}` : '/variants'}
         onClick={(event) => {
+          rest.onClick?.(event)
           event.preventDefault()
           mockNavigate(state)
         }}
@@ -122,6 +137,7 @@ describe('VariantsOverview', () => {
       }),
     )
     variantOperationsMock.deleteVariant.mockResolvedValue(undefined)
+    variantOperationsMock.migrateVariantConditions.mockResolvedValue(undefined)
     variantPermissionsMock.checkWithPermissionGuard.mockResolvedValue(true)
   })
 
@@ -268,6 +284,10 @@ describe('VariantsOverview', () => {
     expect(mockNavigate).toHaveBeenCalledWith({
       variantId: getVariantId(variantAlphaAudience._id),
     })
+    expect(telemetryMock.log).toHaveBeenCalledWith(
+      expect.objectContaining({name: 'Variant Detail Link Clicked'}),
+      {location: 'variants_overview'},
+    )
   })
 
   it('deletes a variant from the row actions menu', async () => {
@@ -326,7 +346,7 @@ describe('VariantsOverview', () => {
     await waitFor(() => expect(screen.getAllByTestId('table-row')).toHaveLength(2))
 
     await user.click(screen.getByRole('button', {name: 'Add filter'}))
-    const filterPopover = (await screen.findByPlaceholderText('Find a dimension…')).closest(
+    const filterPopover = (await screen.findByPlaceholderText('Search dimensions…')).closest(
       '[data-ui="Popover"]',
     )
     if (!filterPopover) throw new Error('Filter popover not found')
@@ -351,6 +371,36 @@ describe('VariantsOverview', () => {
     expect(screen.queryByTestId('variants-empty-state')).not.toBeInTheDocument()
   })
 
+  it('reports every condition filter change with the number of active values', async () => {
+    setVariants([variantAlphaAudience, variantNorwegianMarket])
+    const user = userEvent.setup()
+
+    await renderOverview()
+
+    await waitFor(() => expect(screen.getAllByTestId('table-row')).toHaveLength(2))
+
+    await user.click(screen.getByRole('button', {name: 'Add filter'}))
+    await screen.findByLabelText('Search dimensions…')
+
+    await user.click(screen.getByTestId('variant-filter-dimension-audience'))
+    await user.click(screen.getByTestId('variant-filter-value-audience-alpha'))
+    await user.click(screen.getByTestId('variant-filter-dimension-locale'))
+    await user.click(screen.getByTestId('variant-filter-value-locale-en-US'))
+    await user.keyboard('{Escape}')
+    await user.click(screen.getByRole('button', {name: 'Remove filter Locale: en-US'}))
+    await user.click(screen.getByRole('button', {name: 'Clear filters'}))
+
+    const filterEvents = telemetryMock.log.mock.calls.filter(
+      ([event]) => event.name === 'Variants Tool Filtered',
+    )
+    expect(filterEvents.map(([, data]) => data)).toEqual([
+      {location: 'variants_overview', activeFilterCount: 1},
+      {location: 'variants_overview', activeFilterCount: 2},
+      {location: 'variants_overview', activeFilterCount: 1},
+      {location: 'variants_overview', activeFilterCount: 0},
+    ])
+  })
+
   it('exposes the add filter popover state, its toggles, and returns focus on Escape', async () => {
     setVariants([variantAlphaAudience, variantNorwegianMarket])
     const user = userEvent.setup()
@@ -366,7 +416,7 @@ describe('VariantsOverview', () => {
     await user.click(trigger)
 
     expect(trigger).toHaveAttribute('aria-expanded', 'true')
-    const search = await screen.findByLabelText('Find a dimension…')
+    const search = await screen.findByLabelText('Search dimensions…')
     await waitFor(() => expect(search).toHaveFocus())
     expect(document.getElementById(trigger.getAttribute('aria-controls') ?? '')).toHaveAttribute(
       'role',
@@ -450,6 +500,10 @@ describe('VariantsOverview', () => {
         variantId: getVariantId(createdVariant._id),
       })
     })
+    expect(telemetryMock.log).toHaveBeenCalledWith(
+      expect.objectContaining({name: 'Variant Definition Created'}),
+      {location: 'variants_overview', conditionCount: 1},
+    )
   })
 
   it('shows a mismatch error when a stored condition is not in the configured list', async () => {
@@ -515,6 +569,131 @@ describe('VariantsOverview', () => {
       expect(
         screen.getAllByText('Unable to load variant definitions').length,
       ).toBeGreaterThanOrEqual(1)
+    })
+  })
+
+  describe('conditions migration', () => {
+    const legacyVariant = normalizeStoredVariant(legacyVariantAlphaAudience)
+
+    it('shows the create action, not the migrate action, when every definition uses the array shape', async () => {
+      setVariants([variantAlphaAudience, variantNorwegianMarket])
+
+      await renderOverview()
+
+      expect(screen.queryByTestId('variants-migration-button')).not.toBeInTheDocument()
+      expect(screen.getByRole('button', {name: 'New variant definition'})).toBeInTheDocument()
+    })
+
+    it('replaces the create action with a migrate action that explains why on hover', async () => {
+      setVariants([legacyVariant, variantNorwegianMarket])
+
+      await renderOverview()
+
+      expect(screen.queryByRole('button', {name: 'New variant definition'})).not.toBeInTheDocument()
+      const action = screen.getByTestId('variants-migration-button')
+      expect(action).toHaveTextContent('Migrate documents')
+
+      await waitFor(() => expect(action).toBeEnabled())
+      await userEvent.hover(action)
+      expect(
+        await screen.findByText(
+          '1 variant definition still stores its conditions in an outdated format.',
+        ),
+      ).toBeInTheDocument()
+    })
+
+    it('migrates only the definitions that need it once the user confirms', async () => {
+      setVariants([legacyVariant, variantNorwegianMarket])
+
+      await renderOverview()
+
+      const action = screen.getByTestId('variants-migration-button')
+      await waitFor(() => expect(action).toBeEnabled())
+      await userEvent.click(action)
+
+      const dialog = await screen.findByTestId('migrate-variant-conditions-dialog')
+      expect(variantOperationsMock.migrateVariantConditions).not.toHaveBeenCalled()
+      await userEvent.click(within(dialog).getByRole('button', {name: 'Migrate'}))
+
+      await waitFor(() => {
+        expect(variantOperationsMock.migrateVariantConditions).toHaveBeenCalledWith([legacyVariant])
+      })
+      await waitFor(() => {
+        expect(screen.queryByTestId('migrate-variant-conditions-dialog')).not.toBeInTheDocument()
+      })
+    })
+
+    it('explains the migration and previews the definitions before migrating', async () => {
+      const secondLegacyVariant = {...variantNorwegianMarket, needsMigration: true}
+      setVariants([legacyVariant, secondLegacyVariant, variantAlphaAudience])
+
+      await renderOverview()
+
+      const action = screen.getByTestId('variants-migration-button')
+      await waitFor(() => expect(action).toBeEnabled())
+      await userEvent.click(action)
+
+      const dialog = await screen.findByTestId('migrate-variant-conditions-dialog')
+      expect(dialog).toHaveTextContent('Migrate 2 variant definitions')
+      expect(dialog).toHaveTextContent('conditions are now stored as a list instead of an object')
+      expect(
+        within(dialog).getByRole('link', {name: 'Read more (opens in a new tab)'}),
+      ).toHaveAttribute(
+        'href',
+        'https://www.sanity.io/docs/content-variants/migrating-variant-conditions',
+      )
+
+      const preview = within(dialog).getByTestId('migrate-variant-conditions-preview')
+      expect(preview).toHaveTextContent('Legacy alpha audience')
+      expect(preview).toHaveTextContent('audience: "alpha", locale: "en-US"')
+      expect(preview).toHaveTextContent('Norwegian market')
+      expect(preview).not.toHaveTextContent('Alpha audience')
+    })
+
+    it('does not migrate when the confirmation dialog is cancelled', async () => {
+      setVariants([legacyVariant])
+
+      await renderOverview()
+
+      const action = screen.getByTestId('variants-migration-button')
+      await waitFor(() => expect(action).toBeEnabled())
+      await userEvent.click(action)
+
+      const dialog = await screen.findByTestId('migrate-variant-conditions-dialog')
+      await userEvent.click(within(dialog).getByRole('button', {name: 'Cancel'}))
+
+      await waitFor(() => {
+        expect(screen.queryByTestId('migrate-variant-conditions-dialog')).not.toBeInTheDocument()
+      })
+      expect(variantOperationsMock.migrateVariantConditions).not.toHaveBeenCalled()
+    })
+
+    it('marks the rows of definitions that need migration', async () => {
+      setVariants([legacyVariant, variantNorwegianMarket])
+
+      await renderOverview()
+
+      await waitFor(() => {
+        expect(screen.getAllByTestId('table-row')).toHaveLength(2)
+      })
+      const indicators = screen.getAllByTestId('variant-needs-migration')
+      expect(indicators).toHaveLength(1)
+      expect(indicators[0]).toHaveAccessibleName(
+        'This variant definition uses an outdated conditions format and needs to be migrated',
+      )
+    })
+
+    it('disables the migrate action without permission to edit variant definitions', async () => {
+      variantPermissionsMock.checkWithPermissionGuard.mockResolvedValue(false)
+      setVariants([legacyVariant])
+
+      await renderOverview()
+
+      const action = screen.getByTestId('variants-migration-button')
+      await waitFor(() =>
+        expect(variantPermissionsMock.checkWithPermissionGuard).toHaveBeenCalled(),
+      )
+      expect(action).toBeDisabled()
     })
   })
 })

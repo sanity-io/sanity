@@ -1,8 +1,9 @@
 import {EditIcon} from '@sanity/icons/Edit'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Menu, MenuDivider} from '@sanity/ui/menu'
+import {MenuDivider} from '@sanity/ui/menu'
 import {useState} from 'react'
 
+import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {ContextMenuButton} from '../../../components/contextMenuButton/ContextMenuButton'
@@ -33,7 +34,11 @@ export function VariantMenuButton({
     isDeleteDialogOpen,
     isDeleting,
     variantTitle: dialogVariantTitle,
-  } = useVariantDeleteAction(variant._id, {documentCount, variantTitle})
+  } = useVariantDeleteAction(variant._id, {
+    documentCount,
+    location: 'variants_overview',
+    variantTitle,
+  })
 
   return (
     <>
@@ -62,6 +67,7 @@ export function VariantMenuButton({
       />
       {isEditDialogOpen && (
         <EditVariantDialog
+          location="variants_overview"
           onCancel={() => setIsEditDialogOpen(false)}
           onSubmit={() => setIsEditDialogOpen(false)}
           variant={variant}

@@ -23,6 +23,8 @@ export interface MockApiConfig {
   dataset: string
   /** TLS key/cert (PEM). Omit for a plain HTTP/1.1 listener (contract tests, bench:dev). */
   tls?: {key: string | Buffer; cert: string | Buffer}
+  /** Cap concurrent HTTP/2 streams per session, as the real API does at 100. No cap by default. */
+  maxConcurrentStreams?: number
 }
 
 export interface MockApiServer {
@@ -193,12 +195,18 @@ export function createMockApi(config: MockApiConfig): MockApiServer {
         record('project', json(req, res, 200, {}))
         return
       }
-      if (sub === '/user-applications') {
-        record('project', json(req, res, 200, []))
+      // The deployed-studio and Canvas app id lookups (userApplicationCache.ts, fetchCreateCompatibleAppId.ts)
+      if (sub === '/applications') {
+        record('project', json(req, res, 200, {data: [], nextCursor: null}))
         return
       }
       ledger.recordUnexpected(method, rawPath)
       record('project', json(req, res, 404, {error: 'not implemented in bench mock'}))
+      return
+    }
+    if (path === '/datasets' && method === 'GET') {
+      // `client.datasets.list()` on the project host (Vision's dataset picker)
+      record('project', json(req, res, 200, DATASETS))
       return
     }
     if (path === '/features' || path.startsWith('/features/')) {
@@ -210,7 +218,11 @@ export function createMockApi(config: MockApiConfig): MockApiServer {
       return
     }
     if (path === '/ping' || path.startsWith('/data/ping')) {
-      record('ping', json(req, res, 200, {pong: true}, {'x-sanity-shard': 'bench'}))
+      // As the real API does: the Studio reads its protocol off this request's resource timing
+      record(
+        'ping',
+        json(req, res, 200, {pong: true}, {'x-sanity-shard': 'bench', 'timing-allow-origin': '*'}),
+      )
       return
     }
     if (path === '/intake/telemetry-status') {
@@ -230,6 +242,24 @@ export function createMockApi(config: MockApiConfig): MockApiServer {
       // so it doesn't 404-retry-loop
       record('agent', 0)
       hub.connect(res, [], corsHeaders(req))
+      return
+    }
+    if (path === '/collaboration/comments/listen') {
+      // Comments listener — the comments API is the default since #15817, so every document
+      // the bench opens subscribes. Park it on an empty event stream: a 404 leaves the store
+      // in an error state (and logs a console error, which fails the session) for a dataset
+      // that has no comments anyway.
+      record('comments', 0)
+      hub.connect(res, [], corsHeaders(req))
+      return
+    }
+    if (path === '/collaboration/comments/query') {
+      // The same store's initial fetch. No scenario authors comments, so the honest answer
+      // is an empty result rather than a 404 the store would surface as an error.
+      record(
+        'comments',
+        json(req, res, 200, {ms: 0, query: url.searchParams.get('query') ?? '', result: []}),
+      )
       return
     }
 
@@ -316,7 +346,14 @@ export function createMockApi(config: MockApiConfig): MockApiServer {
     // closed mid-run and every other listener failed with
     // ERR_CONNECTION_CLOSED. The mock only listens on loopback, so the
     // protection is not needed here.
-    http2Options: {streamResetBurst: 1_000_000, streamResetRate: 1_000_000},
+    http2Options: {
+      streamResetBurst: 1_000_000,
+      streamResetRate: 1_000_000,
+      settings:
+        config.maxConcurrentStreams === undefined
+          ? undefined
+          : {maxConcurrentStreams: config.maxConcurrentStreams},
+    },
     routes: [],
     // bifur presence socket: parked unless a soak goes live (see presence.ts)
     upgradeHandler: presence.handleUpgrade,

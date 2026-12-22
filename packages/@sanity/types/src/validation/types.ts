@@ -1,8 +1,5 @@
 import {type SanityClient} from '@sanity/client'
-import {
-  type Asset as MediaLibraryAsset,
-  type AssetInstanceDocument,
-} from '@sanity/media-library-types'
+import {type MediaLibraryAsset, type MediaLibraryAssetInstance} from '@sanity/media-library-types'
 
 import {type SanityDocument} from '../documents/types'
 import {type ValidationMarker} from '../markers/types'
@@ -396,21 +393,6 @@ export interface ValidationError {
    * @deprecated prefer `path`
    */
   paths?: Path[]
-
-  /**
-   * @deprecated Unused. Was used to store the results from `.either()` /`.all()`
-   */
-  children?: ValidationMarker[]
-
-  /**
-   * @deprecated Unused. Was used to signal if this error came from an `.either()`/`.all()`.
-   */
-  operation?: 'AND' | 'OR'
-
-  /**
-   * @deprecated Unused. Was relevant when validation error was used as a class.
-   */
-  cloneWithMessage?(message: string): ValidationError
 }
 
 /** @public */
@@ -428,7 +410,7 @@ export interface CustomValidator<T = unknown> {
 }
 
 /** @public */
-export type MediaAssetTypes = AssetInstanceDocument['_type']
+export type MediaAssetTypes = MediaLibraryAssetInstance['_type']
 
 /** @public */
 export interface MediaValidator<T extends MediaAssetTypes = MediaAssetTypes> {
@@ -447,7 +429,9 @@ export interface MediaValidationValue<T extends MediaAssetTypes = MediaAssetType
     /**
      * The Media Library Asset.
      */
-    asset: MediaLibraryAsset & {currentVersion: Extract<AssetInstanceDocument, {_type: T}>}
+    asset: Omit<MediaLibraryAsset, 'currentVersion'> & {
+      currentVersion: Extract<MediaLibraryAssetInstance, {_type: T}>
+    }
   }
   /**
    * The field value which the media is used in.

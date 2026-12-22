@@ -43,6 +43,7 @@ function createSchemaType(options: {
     of: [{name: 'string', jsonType: 'string', type: {name: 'string', jsonType: 'string'}}],
     options: {collapseItemsAfter, layout},
     validation:
+      // oxlint-disable-next-line no-deprecated -- internal Rule._rules used by test fixture
       max === undefined ? undefined : [{_rules: [{flag: 'max' as const, constraint: max}]}],
   } as ArraySchemaType
 }

@@ -9,7 +9,6 @@ import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {createMockSanityClientAsClient} from '../../../../../test/mocks/mockSanityClient'
 import {LocaleProvider} from '../../../i18n/components/LocaleProvider'
 import {clearUnclaimedProjectSnooze} from '../../../store/auth/legacy/unclaimedProjectStorage'
-import {SourceProvider} from '../../source'
 import {useWorkspace, WorkspaceProvider} from '../../workspace'
 import {UnclaimedProjectNudge} from '../UnclaimedProjectNudge'
 import {ROBOT_PROVIDER, type UnclaimedProjectState} from '../useUnclaimedProject'
@@ -61,7 +60,6 @@ afterEach(() => {
  */
 function UnclaimedProjectNudgeHarness({state}: {state: UnclaimedProjectState}) {
   const workspace = useWorkspace()
-  const source = workspace.unstable_sources[0]
   const [copyClient] = useState(() =>
     createMockSanityClientAsClient({requests: {'/journey/unclaimed-project': COPY}}),
   )
@@ -69,21 +67,19 @@ function UnclaimedProjectNudgeHarness({state}: {state: UnclaimedProjectState}) {
     () => ({
       ...workspace,
       currentUser: workspace.currentUser && {...workspace.currentUser, provider: ROBOT_PROVIDER},
+      getClient: () => copyClient,
     }),
-    [workspace],
+    [copyClient, workspace],
   )
-  const copySource = useMemo(() => ({...source, getClient: () => copyClient}), [copyClient, source])
   const contextValue = useMemo(() => ({onClaim: () => undefined, state}), [state])
 
   return (
     <WorkspaceProvider workspace={robotWorkspace}>
-      <SourceProvider source={copySource}>
-        <LocaleProvider>
-          <UnclaimedProjectContext.Provider value={contextValue}>
-            <UnclaimedProjectNudge />
-          </UnclaimedProjectContext.Provider>
-        </LocaleProvider>
-      </SourceProvider>
+      <LocaleProvider>
+        <UnclaimedProjectContext.Provider value={contextValue}>
+          <UnclaimedProjectNudge />
+        </UnclaimedProjectContext.Provider>
+      </LocaleProvider>
     </WorkspaceProvider>
   )
 }

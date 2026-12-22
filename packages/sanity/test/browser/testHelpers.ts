@@ -362,6 +362,23 @@ async function reenterStaleWebkitHover(park: HTMLElement): Promise<void> {
 }
 
 /**
+ * Firefox, with the other test files' pages running in the same browser,
+ * re-evaluates `:hover` on its own after a re-render or a focus change under
+ * the stationary pointer and can set it on elements that are not under the
+ * pointer at all, without firing a single mouse event: every event still
+ * targets the park and `elementFromPoint` still returns it. The stale chain
+ * stays until the page's next real pointer move. Nothing outside the topmost
+ * park can be hovered while the pointer rests on it, so whenever the tree
+ * reads hovered, move the pointer onto the park again before reading it.
+ */
+async function hoveredAfterFirefoxResync(park: HTMLElement): Promise<Element[]> {
+  if (server.browser === 'firefox' && hoveredOutside(park).length > 0) {
+    await userEvent.hover(park)
+  }
+  return hoveredOutside(park)
+}
+
+/**
  * True while a mounted `TestForm` has a document validation run in flight;
  * the run ends in a form re-render with the resulting markers. Module state
  * published by `TestForm` (see `validationPending.ts`), kept out of the DOM
@@ -965,7 +982,7 @@ export function testHelpers() {
       const park = await parkPointer()
       if (server.browser === 'webkit') await reenterStaleWebkitHover(park)
       const parkedAt = performance.now()
-      const hovered = () => hoveredOutside(park).map(describeElement)
+      const hovered = async () => (await hoveredAfterFirefoxResync(park)).map(describeElement)
       await expect.poll(hovered).toEqual([])
 
       await expectStable(fieldActionsSig, 2)

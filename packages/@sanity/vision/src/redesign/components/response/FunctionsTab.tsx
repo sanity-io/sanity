@@ -1,11 +1,10 @@
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Badge, Button, Card, Label, Stack} from '@sanity/ui'
-import {Code} from '@sanity/ui/code'
-import {Tooltip} from '@sanity/ui/tooltip'
+import {Badge, Card, Label, Stack} from '@sanity/ui'
 import {useMemo} from 'react'
-import {useTranslation} from 'sanity'
-import {Text, Box, Flex} from 'ui5'
+import {useTranslation} from 'sanity/i18n'
+import {Code, Text, Box, Flex, IconButton, Button} from 'ui5'
 
+import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
 import {type VisionSavedFunction} from '../../store/types'
 import {cx} from '../../util/cx'
@@ -20,6 +19,7 @@ import {
 } from '../../util/groqFunctions'
 import {EXTRACT_FUNCTION_SHORTCUT} from '../../util/shortcuts'
 import * as styles from '../redesign.module.css'
+import {VisionTooltip} from '../VisionTooltip'
 
 const DECLARATION_EXAMPLE = 'fn my::author($ref) = $ref->{name, "slug": slug.current};'
 
@@ -47,10 +47,14 @@ function FunctionPreview({signature, body}: {signature: string; body: string}) {
   return (
     <Stack gap={2}>
       <Box className={styles.previewCode}>
-        <Code size={1}>{signature}</Code>
+        <Code size={1} trim>
+          {signature}
+        </Code>
       </Box>
       <Box className={styles.previewCode}>
-        <Code size={0}>{body}</Code>
+        <Code size={0} trim>
+          {body}
+        </Code>
       </Box>
     </Stack>
   )
@@ -64,6 +68,7 @@ function DeclaredFunction(props: {
 }) {
   const {declaration, saved, onSave, onReveal} = props
   const {t} = useTranslation(visionLocaleNamespace)
+  const telemetry = useVisionTelemetry()
   const upToDate = saved !== undefined && isSameDeclaration(saved.declaration, declaration.text)
 
   return (
@@ -73,7 +78,10 @@ function DeclaredFunction(props: {
         as="button"
         className={cx(styles.lintFindingButton, styles.shrinkable)}
         flex={1}
-        onClick={() => onReveal(declaration.range)}
+        onClick={() => {
+          telemetry.functionUsed('reveal')
+          onReveal(declaration.range)
+        }}
         paddingX={3}
         paddingY={2}
         radius={2}
@@ -92,10 +100,12 @@ function DeclaredFunction(props: {
         ) : (
           <Button
             data-testid="vision-function-save"
-            fontSize={1}
-            mode="ghost"
-            onClick={() => onSave({id: declaration.id, declaration: declaration.text})}
-            padding={2}
+            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+            level="secondary"
+            onClick={() => {
+              telemetry.functionUsed('save')
+              onSave({id: declaration.id, declaration: declaration.text})
+            }}
             text={saved ? t('vision.functions.update') : t('vision.functions.save')}
           />
         )}
@@ -113,6 +123,7 @@ function LibraryFunction(props: {
 }) {
   const {saved, query, declared, onEdit, onRemove} = props
   const {t} = useTranslation(visionLocaleNamespace)
+  const telemetry = useVisionTelemetry()
   const parsed = useMemo(() => parseDeclaration(saved.declaration), [saved.declaration])
 
   let action = null
@@ -120,10 +131,12 @@ function LibraryFunction(props: {
     action = (
       <Button
         data-testid="vision-function-add"
-        fontSize={1}
-        mode="ghost"
-        onClick={() => onEdit(declarationInsertion(query, saved.declaration))}
-        padding={2}
+        // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+        level="secondary"
+        onClick={() => {
+          telemetry.functionUsed('insert')
+          onEdit(declarationInsertion(query, saved.declaration))
+        }}
         text={t('vision.functions.add')}
       />
     )
@@ -131,10 +144,12 @@ function LibraryFunction(props: {
     action = (
       <Button
         data-testid="vision-function-replace"
-        fontSize={1}
-        mode="ghost"
-        onClick={() => onEdit({...declared.range, insert: saved.declaration})}
-        padding={2}
+        // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+        level="secondary"
+        onClick={() => {
+          telemetry.functionUsed('replace')
+          onEdit({...declared.range, insert: saved.declaration})
+        }}
         text={t('vision.functions.replace')}
       />
     )
@@ -156,27 +171,20 @@ function LibraryFunction(props: {
       </Box>
       <Flex alignItems="center" flexShrink={0} gap={1} paddingRight={1}>
         {action}
-        <Tooltip
-          animate
-          content={
-            <Text size={1} as="div" trim={true}>
-              {t('vision.functions.remove')}
-            </Text>
-          }
-          placement="top"
-          portal
-        >
-          <Button
+        <VisionTooltip content={t('vision.functions.remove')} placement="top">
+          <IconButton
             aria-label={t('vision.functions.remove')}
             data-testid="vision-function-remove"
-            fontSize={1}
             icon={TrashIcon}
-            mode="bleed"
-            onClick={() => onRemove(saved.id)}
-            padding={2}
+            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+            level="tertiary"
+            onClick={() => {
+              telemetry.functionUsed('remove')
+              onRemove(saved.id)
+            }}
             tone="critical"
           />
-        </Tooltip>
+        </VisionTooltip>
       </Flex>
     </Flex>
   )
@@ -212,7 +220,9 @@ export function FunctionsTab(props: FunctionsTabProps) {
                   shortcut: EXTRACT_FUNCTION_SHORTCUT.keys.join('+'),
                 })}
               </Text>
-              <Code size={1}>{DECLARATION_EXAMPLE}</Code>
+              <Code size={1} trim>
+                {DECLARATION_EXAMPLE}
+              </Code>
             </Stack>
           ) : (
             declarations.map((declaration) => (

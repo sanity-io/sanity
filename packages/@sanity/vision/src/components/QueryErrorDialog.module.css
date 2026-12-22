@@ -5,4 +5,20 @@
  */
 .errorCode.errorCode {
   color: var(--card-muted-fg-color);
+  /*
+   * An error message can be one very long line (a gateway's HTML page, a request URL carrying the
+   * whole query). Keep its line breaks, but wrap it inside the card instead of widening the
+   * scrolling result pane.
+   */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/*
+ * A query line with a marker line under it only lines up while neither is wrapped, so this one
+ * scrolls sideways inside the card instead.
+ */
+.errorCodeAligned.errorCodeAligned {
+  white-space: pre;
+  overflow-x: auto;
 }

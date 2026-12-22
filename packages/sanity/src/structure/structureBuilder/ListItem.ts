@@ -1,13 +1,10 @@
 import {type SchemaType} from '@sanity/types'
 import startCase from 'lodash-es/startCase.js'
 import {type Observable} from 'rxjs'
-import {
-  DEFAULT_STUDIO_CLIENT_OPTIONS,
-  type I18nTextRecord,
-  isRecord,
-  type SingletonDefinition,
-} from 'sanity'
+import {type I18nTextRecord, type SingletonDefinition} from 'sanity'
 
+import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../core/studioClient'
+import {isRecord} from '../../core/util/isRecord'
 import {type ChildResolver, type ItemChild} from './ChildResolver'
 import {HELP_URL, SerializeError} from './SerializeError'
 import {
@@ -125,6 +122,8 @@ export interface ListItem {
    * effect. See {@link ListItemCount}
    */
   count?: ListItemCount
+  /** Id of the singleton document this item opens. Set by `singleton()` */
+  singletonDocumentId?: string
 }
 
 /**
@@ -150,6 +149,8 @@ export interface UnserializedListItem {
   displayOptions?: ListItemDisplayOptions
   /** List item schema. See {@link SchemaType} */
   schemaType?: SchemaType | string
+  /** Set by `singleton()`: id of the singleton document, used to show its status in the list */
+  singletonDocumentId?: string
 }
 
 /**
@@ -292,7 +293,7 @@ export class ListItemBuilder implements Serializable<ListItem> {
    * @returns list item builder based on child provided. See {@link ListItemBuilder}
    */
   child(child: UnserializedListItemChild): ListItemBuilder {
-    return this.clone({child})
+    return this.clone({child, singletonDocumentId: undefined})
   }
 
   /**
@@ -309,7 +310,7 @@ export class ListItemBuilder implements Serializable<ListItem> {
    * @returns list item builder based on schema type provided. See {@link ListItemBuilder}
    */
   schemaType(schemaType: SchemaType | string): ListItemBuilder {
-    return this.clone({schemaType})
+    return this.clone({schemaType, singletonDocumentId: undefined})
   }
 
   /**
@@ -352,6 +353,7 @@ export class ListItemBuilder implements Serializable<ListItem> {
       schemaType: definition.schemaType,
       child:
         this.spec.child ?? this._context.getStructureBuilder().document().singleton(definition.id),
+      singletonDocumentId: definition.documentId,
     })
   }
 

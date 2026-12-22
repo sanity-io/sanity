@@ -1,18 +1,15 @@
 import {SparkleIcon} from '@sanity/icons/Sparkle'
 // oxlint-disable-next-line no-restricted-imports -- MenuItem with custom children not supported by ui-components
 import {MenuItem} from '@sanity/ui/menu'
-import {type CSSProperties, memo, useCallback} from 'react'
+import {memo, useCallback} from 'react'
 import {Text, Box, Flex, Icon} from 'ui5'
 
+import {MenuLeadingColumn} from '../../../../ui-components/menuLeadingColumn/MenuLeadingColumn'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type AgentBundle} from '../../../store/agent/createAgentBundlesStore'
 import {usePerspective} from '../../usePerspective'
 import {useSetPerspective} from '../../useSetPerspective'
-
-const iconStyle: CSSProperties & {'--icon-color': string} = {
-  '--icon-color': 'var(--card-badge-suggest-icon-color)',
-  'margin': '-0.375rem',
-}
+import {agentBundleIcon} from './AgentBundleMenuItem.css'
 
 /**
  * Renders a menu item for an active agent bundle in the global perspective
@@ -23,8 +20,11 @@ const iconStyle: CSSProperties & {'--icon-color': string} = {
  */
 export const AgentBundleMenuItem = memo(function AgentBundleMenuItem({
   bundle,
+  variantsEnabled = false,
 }: {
   bundle: AgentBundle
+  /** The variants beta's leading icon column, shared with the other menu rows. */
+  variantsEnabled?: boolean
 }) {
   const {t} = useTranslation()
   const setPerspective = useSetPerspective()
@@ -38,9 +38,17 @@ export const AgentBundleMenuItem = memo(function AgentBundleMenuItem({
   return (
     <MenuItem onClick={handleClick} padding={1} pressed={active} selected={active}>
       <Flex alignItems="flex-start" gap={1}>
-        <Box flexBasis="auto" flexGrow={0} flexShrink={0} paddingX={3} paddingY={2}>
-          <Icon size={1} style={iconStyle} icon={SparkleIcon} />
-        </Box>
+        {variantsEnabled ? (
+          <Box flexBasis="auto" flexGrow={0} flexShrink={0} style={{padding: '2px 2px 0'}}>
+            <MenuLeadingColumn>
+              <Icon size={1} className={agentBundleIcon} icon={SparkleIcon} />
+            </MenuLeadingColumn>
+          </Box>
+        ) : (
+          <Box flexBasis="auto" flexGrow={0} flexShrink={0} paddingX={3} paddingY={2}>
+            <Icon size={1} className={agentBundleIcon} icon={SparkleIcon} />
+          </Box>
+        )}
         <Flex
           flexBasis="0%"
           flexGrow={1}

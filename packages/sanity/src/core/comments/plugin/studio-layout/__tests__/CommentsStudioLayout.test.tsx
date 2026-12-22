@@ -1,4 +1,4 @@
-import {act, render, screen} from '@testing-library/react'
+import {act, render, screen, waitFor} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {Suspense} from 'react'
 import {preloadObservablePromise} from 'react-rx'
@@ -130,9 +130,15 @@ describe('CommentsStudioLayout', () => {
     await renderLayout()
     await settleMode('upsell')
 
-    await userEvent.click(screen.getByRole('button', {name: 'open upsell'}))
+    // The dialog loads lazily on open, and a render that suspends only resumes inside an awaited act
+    // oxlint-disable-next-line testing-library/no-unnecessary-act -- the dialog suspends on the click
+    await act(async () => {
+      await userEvent.click(screen.getByRole('button', {name: 'open upsell'}))
+    })
 
-    expect(await screen.findByRole('dialog')).toHaveTextContent('Comments need a bigger plan')
+    await waitFor(() => {
+      expect(screen.getByRole('dialog')).toHaveTextContent('Comments need a bigger plan')
+    })
   })
 
   it('never shows the upsell dialog on a plan with comments, whatever asks for it', async () => {
@@ -173,6 +179,8 @@ describe('CommentsStudioLayout', () => {
 
     await settleMode('upsell')
 
-    expect(await screen.findByRole('dialog')).toHaveTextContent('Comments need a bigger plan')
+    await waitFor(() => {
+      expect(screen.getByRole('dialog')).toHaveTextContent('Comments need a bigger plan')
+    })
   })
 })

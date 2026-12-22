@@ -39,6 +39,7 @@ export interface CommentOperationsHookOptions {
   getThreadLength?: (threadId: string) => number
   onCreate?: (comment: CommentPostPayload) => void
   onCreateError: (id: string, error: Error) => void
+  onCreateSuccess?: () => void
   onRemove?: (id: string) => void
   onTransactionStart: (commentDocumentId: string, transactionId: string) => void
   onUpdate?: (id: string, comment: CommentUpdatePayload) => void
@@ -61,6 +62,7 @@ export function useCommentOperations(
     getThreadLength,
     onCreate,
     onCreateError,
+    onCreateSuccess,
     onRemove,
     onTransactionStart,
     onUpdate,
@@ -106,6 +108,7 @@ export function useCommentOperations(
         getThreadLength,
         onCreate,
         onCreateError,
+        onCreateSuccess,
         workspace,
       })
     },
@@ -121,6 +124,7 @@ export function useCommentOperations(
       getThreadLength,
       onCreate,
       onCreateError,
+      onCreateSuccess,
       workspace,
     ],
   )

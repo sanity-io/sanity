@@ -52,7 +52,7 @@ describe('Resizable', () => {
 
     expect(root).toHaveAttribute('data-custom-root')
     expect(root).toHaveClass('sui-flex-basis', 'sui-flex-grow')
-    expect(root.style.getPropertyValue('--flex-basis')).toBe('25%')
-    expect(root.style.getPropertyValue('--flex-grow')).toBe('2')
+    expect(root.style.getPropertyValue('--sui-flex-basis')).toBe('25%')
+    expect(root.style.getPropertyValue('--sui-flex-grow')).toBe('2')
   })
 })

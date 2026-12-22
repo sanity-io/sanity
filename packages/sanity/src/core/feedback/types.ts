@@ -11,7 +11,12 @@ export interface FeedbackContextValue {
 /** @internal */
 export type Sentiment = 'happy' | 'neutral' | 'unhappy'
 
-/** Tags that are always sent regardless of where the dialog is used. */
+/**
+ * Tags that are always sent regardless of where the dialog is used.
+ *
+ * @hidden
+ * @alpha
+ */
 export interface BaseFeedbackTags {
   userAgent: string
   screenDensity: string
@@ -33,7 +38,12 @@ export interface BaseFeedbackTags {
   pluginsCount: number
 }
 
-/** Tags that update as the user navigates. */
+/**
+ * Tags that update as the user navigates.
+ *
+ * @hidden
+ * @alpha
+ */
 export interface DynamicFeedbackTags {
   activeTool: string
   activeWorkspace: string
@@ -42,10 +52,20 @@ export interface DynamicFeedbackTags {
   url: string
 }
 
-/** Matches Sentry's accepted tag value types. */
+/**
+ * Matches Sentry's accepted tag value types.
+ *
+ * @hidden
+ * @alpha
+ */
 export type TagValue = string | number | boolean
 
-/** The full feedback payload sent to Sentry. */
+/**
+ * The full feedback payload sent to Sentry.
+ *
+ * @hidden
+ * @alpha
+ */
 export interface FeedbackPayload {
   /**
    * Sentry DSN to send feedback to.

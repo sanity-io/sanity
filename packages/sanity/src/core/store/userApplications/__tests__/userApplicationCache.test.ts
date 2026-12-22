@@ -1,7 +1,6 @@
 import {type SanityClient} from '@sanity/client'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../studioClient'
 import {createUserApplicationCache, type UserApplication} from '../userApplicationCache'
 
 describe('userApplicationCache', () => {
@@ -43,40 +42,45 @@ describe('userApplicationCache', () => {
   })
 
   describe('get', () => {
-    const mockApps: UserApplication[] = [
+    const listedApps = [
       {
         id: 'app-1',
         type: 'studio',
-        projectId: 'proj-123',
-        urlType: 'internal',
-        appHost: 'studio-1',
+        organizationId: 'org-1',
+        slug: 'studio-1',
+        externalUrl: null,
+        isLegacy: true,
       },
       {
         id: 'app-2',
         type: 'studio',
-        projectId: 'proj-123',
-        urlType: 'external',
-        appHost: 'https://my-studio.example.com',
+        organizationId: 'org-1',
+        slug: null,
+        externalUrl: 'https://my-studio.example.com',
+        isLegacy: false,
       },
     ]
+    const mockApps: UserApplication[] = listedApps.map((app) => ({...app, projectId: 'proj-123'}))
+    const listResponse = (data: Omit<UserApplication, 'projectId'>[]) => ({data, nextCursor: null})
 
-    it('should configure client with DEFAULT_STUDIO_CLIENT_OPTIONS and fetch apps from API', async () => {
-      mockRequest.mockResolvedValueOnce(mockApps)
+    it("lists every studio in the client's project from the applications API", async () => {
+      mockRequest.mockResolvedValueOnce(listResponse(listedApps))
 
       const cache = createUserApplicationCache()
       const result = await cache.get(mockClient)
 
-      expect(mockWithConfig).toHaveBeenCalledWith(DEFAULT_STUDIO_CLIENT_OPTIONS)
+      expect(mockWithConfig).toHaveBeenCalledWith({apiVersion: 'vX'})
       expect(mockRequest).toHaveBeenCalledWith({
         method: 'GET',
-        url: '/projects/proj-123/user-applications',
+        url: '/projects/proj-123/applications',
+        query: {type: 'studio', limit: 'none'},
         tag: 'user-application-cache.fetch-user-applications',
       })
       expect(result).toEqual(mockApps)
     })
 
     it('should cache results and return cached on subsequent calls', async () => {
-      mockRequest.mockResolvedValueOnce(mockApps)
+      mockRequest.mockResolvedValueOnce(listResponse(listedApps))
 
       const cache = createUserApplicationCache()
 
@@ -96,7 +100,7 @@ describe('userApplicationCache', () => {
       mockRequest.mockImplementation(
         () =>
           new Promise((resolve) => {
-            setTimeout(() => resolve(mockApps), 50)
+            setTimeout(() => resolve(listResponse(listedApps)), 50)
           }),
       )
 
@@ -117,14 +121,14 @@ describe('userApplicationCache', () => {
       expect(result).toEqual([])
 
       // Cache should be cleared, so next call should retry
-      mockRequest.mockResolvedValueOnce(mockApps)
+      mockRequest.mockResolvedValueOnce(listResponse(listedApps))
       const result2 = await cache.get(mockClient)
       expect(result2).toEqual(mockApps)
       expect(mockRequest).toHaveBeenCalledTimes(2)
     })
 
     it('should handle empty project (no apps)', async () => {
-      mockRequest.mockResolvedValueOnce([])
+      mockRequest.mockResolvedValueOnce(listResponse([]))
 
       const emptyClient = createMockClient('proj-empty')
       const cache = createUserApplicationCache()
@@ -139,14 +143,13 @@ describe('userApplicationCache', () => {
     })
 
     it('should cache different projects independently', async () => {
-      const appsProject1: UserApplication[] = [
-        {id: 'app-p1', type: 'studio', projectId: 'proj-1', urlType: 'internal', appHost: 'p1'},
-      ]
-      const appsProject2: UserApplication[] = [
-        {id: 'app-p2', type: 'studio', projectId: 'proj-2', urlType: 'internal', appHost: 'p2'},
-      ]
+      const [listedApp1, listedApp2] = listedApps
+      const appsProject1: UserApplication[] = [{...listedApp1, projectId: 'proj-1'}]
+      const appsProject2: UserApplication[] = [{...listedApp2, projectId: 'proj-2'}]
 
-      mockRequest.mockResolvedValueOnce(appsProject1).mockResolvedValueOnce(appsProject2)
+      mockRequest
+        .mockResolvedValueOnce(listResponse([listedApp1]))
+        .mockResolvedValueOnce(listResponse([listedApp2]))
 
       const cache = createUserApplicationCache()
       const client1 = createMockClient('proj-1')

@@ -1,6 +1,6 @@
 import {createDebug, enabled, type Debugger} from 'obug'
 
-const rootName = 'scheduled-publishing:'
+const rootName = 'core:studio:timezones:'
 
 export function debugWithName(name: string): Debugger {
   const namespace = `${rootName}${name}`

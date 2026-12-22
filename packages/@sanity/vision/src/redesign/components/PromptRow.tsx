@@ -2,10 +2,11 @@ import {CloseIcon} from '@sanity/icons/Close'
 import {SparklesIcon} from '@sanity/icons/Sparkles'
 import {Button, TextInput} from '@sanity/ui'
 import {type KeyboardEvent} from 'react'
-import {useTranslation} from 'sanity'
-import {Box, Flex} from 'ui5'
+import {useTranslation} from 'sanity/i18n'
+import {Box, Flex, IconButton} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
+import * as styles from './redesign.module.css'
 
 export interface PromptRowProps {
   label: string
@@ -18,11 +19,23 @@ export interface PromptRowProps {
   pending: boolean
   /** `-request` and `-submit` are added for the field and the button */
   testIdPrefix: string
+  /** The button's text; Generate unless given */
+  submitText?: string
 }
 
 /** A description to generate from, with the button that generates: Enter submits, Escape closes */
 export function PromptRow(props: PromptRowProps) {
-  const {label, placeholder, value, onChange, onSubmit, onClose, pending, testIdPrefix} = props
+  const {
+    label,
+    placeholder,
+    value,
+    onChange,
+    onSubmit,
+    onClose,
+    pending,
+    testIdPrefix,
+    submitText,
+  } = props
   const {t} = useTranslation(visionLocaleNamespace)
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'Escape') {
@@ -63,16 +76,15 @@ export function PromptRow(props: PromptRowProps) {
         loading={pending}
         onClick={onSubmit}
         padding={2}
-        text={t('vision.generate.submit')}
+        text={submitText ?? t('vision.generate.submit')}
         tone="primary"
       />
-      <Button
+      <IconButton
         aria-label={t('vision.generate.close')}
-        fontSize={1}
         icon={CloseIcon}
-        mode="bleed"
+        // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+        level="tertiary"
         onClick={onClose}
-        padding={2}
       />
     </Flex>
   )

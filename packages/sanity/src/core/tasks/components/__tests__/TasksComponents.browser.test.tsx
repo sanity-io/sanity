@@ -191,7 +191,6 @@ const CREATE_TASK = taskDocument({
 
 function TargetWorkspaceBridge(props: {children: ReactNode}) {
   const workspace = useWorkspace()
-  const rootSource = workspace.unstable_sources[0]
   const history = useMemo(() => createMemoryHistory({initialEntries: ['/']}), [])
   const activeWorkspace = useMemo(
     () =>
@@ -208,28 +207,15 @@ function TargetWorkspaceBridge(props: {children: ReactNode}) {
         apiHost: workspace.apiHost,
         schema: workspace.schema,
         i18n: workspace.i18n,
-        comments: {v2: false},
+        i18next: workspace.__internal.i18next,
+        workspace$: of(workspace),
+        comments: workspace.comments,
         tasks: {enabled: true},
         scheduledDrafts: {enabled: false},
         variants: {enabled: false},
-        scheduledPublishing: {enabled: false},
         releases: {enabled: false},
-        __internal: {
-          sources: [
-            {
-              name: rootSource.name,
-              projectId: rootSource.projectId,
-              dataset: rootSource.dataset,
-              title: rootSource.title,
-              auth: rootSource.auth,
-              schema: rootSource.schema,
-              i18n: rootSource.i18n,
-              source: of(rootSource),
-            },
-          ],
-        },
       }) as unknown as WorkspaceSummary,
-    [rootSource, workspace],
+    [workspace],
   )
 
   return (

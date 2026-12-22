@@ -11,9 +11,9 @@ import {useCallback} from 'react'
 import {from, throwError} from 'rxjs'
 import {catchError, mergeMap} from 'rxjs/operators'
 
-import {type Source} from '../../../../config/types'
+import {type Workspace} from '../../../../config/types'
 import {type FIXME} from '../../../../FIXME'
-import {useSource} from '../../../../studio/source'
+import {useWorkspace} from '../../../../studio/workspace'
 import {useFormValue} from '../../../contexts/FormValue'
 import {GlobalDocumentReferenceInput} from '../../../inputs/GlobalDocumentReferenceInput/GlobalDocumentReferenceInput'
 import {type ObjectInputProps} from '../../../types/inputProps'
@@ -24,7 +24,7 @@ async function resolveUserDefinedFilter(
   options: ReferenceFilterOptions | undefined,
   document: SanityDocument,
   valuePath: Path,
-  getClient: Source['getClient'],
+  getClient: Workspace['getClient'],
 ): Promise<ReferenceFilterSearchOptions> {
   if (!options) {
     return {}
@@ -77,10 +77,9 @@ export function StudioGlobalDocumentReferenceInput(
   props: StudioGlobalDocumentReferenceInputProps,
 ): React.JSX.Element {
   const {path, schemaType} = props
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const source = useSource()
-  const getClient = source.getClient
-  const {strategy: searchStrategy} = source.search
+  const workspace = useWorkspace()
+  const getClient = workspace.getClient
+  const {strategy: searchStrategy} = workspace.search
 
   const globalDocumentReferenceStore = useGlobalDocumentReferenceStore()
   const referenceClient = globalDocumentReferenceStore.getClient(schemaType)

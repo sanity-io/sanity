@@ -337,7 +337,7 @@ export class MenuItemBuilder implements Serializable<MenuItem> {
   }
 }
 
-/** @internal */
+/** @hidden @alpha */
 export interface SortMenuItem extends MenuItem {
   params: {
     by: SortOrderingItem[]

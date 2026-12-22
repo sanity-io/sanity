@@ -21,7 +21,6 @@ import {perspectiveContextValueMock} from '../../src/core/perspective/__mocks__/
 import {ResourceCacheProvider} from '../../src/core/store/ResourceCacheProvider'
 import {ActiveWorkspaceMatcherProvider} from '../../src/core/studio/activeWorkspaceMatcher/ActiveWorkspaceMatcherProvider'
 import {CopyPasteProvider} from '../../src/core/studio/copyPaste/CopyPasteProvider'
-import {SourceProvider} from '../../src/core/studio/source'
 import {type UpsellData, type UpsellDataResult} from '../../src/core/studio/upsell/types'
 import {WorkspaceProvider} from '../../src/core/studio/workspace'
 import {route} from '../../src/router/route'
@@ -36,8 +35,8 @@ import {getMockWorkspace} from './getMockWorkspaceFromConfig'
 vi.mock('../../src/core/hooks/useUpsellData', async (importOriginal) => {
   const original = await importOriginal<typeof UpsellDataModule>()
   // `vi.mock` factories are hoisted above this module's imports, so the module is loaded here
-  const {of} = await import('rxjs')
-  const upsellData$ = of<UpsellDataResult>({upsellData: null, hasError: false})
+  const rxjs = await import('rxjs')
+  const upsellData$ = rxjs.of<UpsellDataResult>({upsellData: null, hasError: false})
   // A disabled request settles with its fallback. Cache by the fallback's identity so a stable
   // fixture keeps one observable, the same way the real hook memoizes it.
   const fallbacks = new WeakMap<UpsellData, typeof upsellData$>()
@@ -58,7 +57,7 @@ vi.mock('../../src/core/hooks/useUpsellData', async (importOriginal) => {
       if (!fallbackData) return {upsellData$, telemetryLogs}
       let fallback$ = fallbacks.get(fallbackData)
       if (!fallback$) {
-        fallback$ = of<UpsellDataResult>({upsellData: fallbackData, hasError: false})
+        fallback$ = rxjs.of<UpsellDataResult>({upsellData: fallbackData, hasError: false})
         fallbacks.set(fallbackData, fallback$)
       }
       return {upsellData$: fallback$, telemetryLogs}
@@ -99,6 +98,11 @@ export async function createTestProvider({
   const router = route.create('/', [route.intents('/intent')])
 
   await i18next.init()
+  // `prepareI18n` starts an `init()` of its own; a second `init()` resolves as soon as that one is
+  // in flight, before lazily loaded bundles (the studio strings, the structure bundle) have
+  // arrived, so wait for every configured namespace explicitly. Otherwise the first render under
+  // `LocaleProviderBase` suspends and synchronous assertions see the loading fallback.
+  await i18next.loadNamespaces(i18next.options.ns as string[])
 
   const routerState = {}
   const activeWorkspace = {
@@ -119,32 +123,35 @@ export async function createTestProvider({
     <RouterProvider router={router} state={routerState} onNavigate={noop}>
       {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
       <ThemeProvider theme={studioTheme}>
-        <LocaleProviderBase locales={locales} i18next={i18next} projectId="test" sourceId="test">
+        <LocaleProviderBase
+          locales={locales}
+          i18next={i18next}
+          projectId="test"
+          workspaceName="test"
+        >
           <ResourceCacheProvider>
             <ToastProvider>
               <LayerProvider>
                 <WorkspaceProvider workspace={workspace}>
-                  <SourceProvider source={workspace.unstable_sources[0]}>
-                    <ActiveWorkspaceMatcherProvider
-                      activeWorkspace={activeWorkspace}
-                      setActiveWorkspace={noop}
-                      history={history}
-                    >
-                      <ResolvedPanesProvider value={resolvedPanes}>
-                        <CopyPasteProvider>
-                          <ResourceCacheProvider>
-                            <AddonDatasetContext.Provider value={addonDatasetContextValue}>
-                              <PerspectiveContext.Provider value={perspectiveContextValueMock}>
-                                <DocumentLimitUpsellProvider>
-                                  <AssetLimitUpsellProvider>{children}</AssetLimitUpsellProvider>
-                                </DocumentLimitUpsellProvider>
-                              </PerspectiveContext.Provider>
-                            </AddonDatasetContext.Provider>
-                          </ResourceCacheProvider>
-                        </CopyPasteProvider>
-                      </ResolvedPanesProvider>
-                    </ActiveWorkspaceMatcherProvider>
-                  </SourceProvider>
+                  <ActiveWorkspaceMatcherProvider
+                    activeWorkspace={activeWorkspace}
+                    setActiveWorkspace={noop}
+                    history={history}
+                  >
+                    <ResolvedPanesProvider value={resolvedPanes}>
+                      <CopyPasteProvider>
+                        <ResourceCacheProvider>
+                          <AddonDatasetContext.Provider value={addonDatasetContextValue}>
+                            <PerspectiveContext.Provider value={perspectiveContextValueMock}>
+                              <DocumentLimitUpsellProvider>
+                                <AssetLimitUpsellProvider>{children}</AssetLimitUpsellProvider>
+                              </DocumentLimitUpsellProvider>
+                            </PerspectiveContext.Provider>
+                          </AddonDatasetContext.Provider>
+                        </ResourceCacheProvider>
+                      </CopyPasteProvider>
+                    </ResolvedPanesProvider>
+                  </ActiveWorkspaceMatcherProvider>
                 </WorkspaceProvider>
               </LayerProvider>
             </ToastProvider>

@@ -59,7 +59,8 @@ export const objectValidators: Validators = {
       throw new Error(`\`type\` was not provided in validation context`)
     }
 
-    const getDocumentType = (context as InternalValidationContext).__internal?.getDocumentType
+    const internal = (context as InternalValidationContext).__internal
+    const getDocumentType = internal?.getDocumentType
     const weak = 'weak' in type && type.weak
     if (weak && !getDocumentType) {
       return true
@@ -71,8 +72,13 @@ export const objectValidators: Validators = {
 
     const selfReference = document?._id && value._ref === getPublishedId(document._id as DocumentId)
     // A self-reference needs no lookup, even if the document is not published yet.
+    const localType = selfReference
+      ? document?._type
+      : internal?.getLocalReferenceType?.(value._ref)
     const exists =
-      selfReference || (await getDocumentExists({id: value._ref, signal: context.signal}))
+      selfReference ||
+      localType !== undefined ||
+      (await getDocumentExists({id: value._ref, signal: context.signal}))
     if (!exists && !weak) {
       return {
         code: validationMarkerCodes.referenceNotPublished,
@@ -82,7 +88,7 @@ export const objectValidators: Validators = {
     }
 
     if (exists && getDocumentType && isReferenceSchemaType(type)) {
-      const actualType = selfReference ? document?._type : await getDocumentType(value._ref)
+      const actualType = localType ?? (await getDocumentType(value._ref))
       if (!actualType) {
         throw new Error(`Could not read the type of referenced document "${value._ref}"`)
       }

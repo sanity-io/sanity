@@ -3,16 +3,18 @@ import {type DashboardTopics, type ValueOf} from '@sanity/sdk/dashboard'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {stubMessageBusHost} from '../../../../test/testUtils/stubMessageBusHost'
-import {FederatedMediaLibraryAssetSource} from '../../form/studio/assetSourceMediaLibrary/federated/FederatedMediaLibraryAssetSource'
-import {MediaLibraryAssetSource} from '../../form/studio/assetSourceMediaLibrary/shared/MediaLibraryAssetSource'
+import {
+  FederatedMediaLibraryAssetSource,
+  MediaLibraryAssetSource,
+} from '../../form/studio/assetSourceMediaLibrary/createAssetSource'
 import {createMockAuthStore} from '../../store/auth/mock/createMockAuthStore'
-import {createSourceFromConfig} from '../resolveConfig'
+import {createWorkspaceFromConfig} from '../resolveConfig'
 import {type SingleWorkspace} from '../types'
 
 /**
  * Composition tests: `federatedAssetSources` and the brokered views published
  * on the workbench message bus, resolved all the way through
- * `prepareConfig`/`createSourceFromConfig` into `form.file.assetSources` and
+ * `prepareConfig`/`createWorkspaceFromConfig` into `form.file.assetSources` and
  * `form.image.assetSources`. The reducer's own precedence/validation behavior
  * is covered in `configPropertyReducers.test.ts`; the bus-entry mapping in
  * `federatedAssetSource/__tests__/discovery.test.ts`.
@@ -23,7 +25,11 @@ type ApplicationsList = Extract<
   {ok: true}
 >['value']
 type ListedEntry = ApplicationsList[number]
-type ListedApplication = Extract<ListedEntry, {type: 'studio' | 'coreApp'}>
+// Only legacy studios are listed with a `manifest`; the fixtures describe deployed applications.
+type ListedApplication = Exclude<
+  Extract<ListedEntry, {type: 'studio' | 'coreApp'}>,
+  {manifest: unknown}
+>
 type Deployment = NonNullable<ListedApplication['activeDeployment']>
 type InterfaceRecord = NonNullable<Deployment['interfaces']>[number]
 
@@ -113,8 +119,8 @@ function workspaceConfig(overrides: Partial<SingleWorkspace>): SingleWorkspace {
 }
 
 async function resolveAssetSources(overrides: Partial<SingleWorkspace>) {
-  const source = await createSourceFromConfig(workspaceConfig(overrides))
-  return {file: source.form.file.assetSources, image: source.form.image.assetSources}
+  const workspace = await createWorkspaceFromConfig(workspaceConfig(overrides))
+  return {file: workspace.form.file.assetSources, image: workspace.form.image.assetSources}
 }
 
 /**
@@ -123,10 +129,20 @@ async function resolveAssetSources(overrides: Partial<SingleWorkspace>) {
  * the federated vs iframe implementation. Invoking it only builds the element
  * (no hooks run).
  */
-function mediaLibraryDialogComponent(sources: {name: string; component?: unknown}[]): unknown {
+function mediaLibraryDialogElement(sources: {name: string; component?: unknown}[]): {
+  type: unknown
+  props: Record<string, unknown>
+} {
   const source = sources.find((s) => s.name === 'sanity-media-library')
-  const render = source?.component as (props: unknown) => {type: unknown}
-  return render({}).type
+  const render = source?.component as (props: unknown) => {
+    type: unknown
+    props: Record<string, unknown>
+  }
+  return render({})
+}
+
+function mediaLibraryDialogComponent(sources: {name: string; component?: unknown}[]): unknown {
+  return mediaLibraryDialogElement(sources).type
 }
 
 beforeEach(() => {
@@ -253,5 +269,70 @@ describe('prepareConfig — federatedAssetSources composition', () => {
 
     expect(file.map((s) => s.name)).toEqual(['sanity-media-library', 'sanity-default'])
     expect(image.map((s) => s.name)).toEqual(['sanity-media-library', 'sanity-default'])
+  })
+})
+
+describe('prepareConfig — Media Library asset source resolution reported to telemetry', () => {
+  it('passes no resolution to the federated source, which reports its own outcome', async () => {
+    publishViews(defaultEntries())
+
+    const {file, image} = await resolveAssetSources({mediaLibrary: {enabled: true}})
+
+    for (const sources of [file, image]) {
+      const view = mediaLibraryDialogElement(sources)
+      expect(view.type).toBe(FederatedMediaLibraryAssetSource)
+      expect(view.props.resolution).toBeUndefined()
+    }
+  })
+
+  it.each([
+    {
+      name: 'the opt-out flag',
+      setup: () => publishViews(defaultEntries()),
+      federatedAssetSource: false,
+      resolution: {outcome: 'iframe_opt_out', reason: null},
+    },
+    {
+      name: 'a Studio outside the workbench',
+      setup: () => {},
+      federatedAssetSource: undefined,
+      resolution: {outcome: 'iframe_unsupported', reason: 'standalone_studio'},
+    },
+    {
+      name: 'a cold start before the application list is published',
+      setup: () => stubMessageBusHost(),
+      federatedAssetSource: undefined,
+      resolution: {outcome: 'iframe_fallback', reason: 'cold_start'},
+    },
+    {
+      name: 'an error published for the application list',
+      setup: () => stubMessageBusHost().publish('applications.list', {ok: false}),
+      federatedAssetSource: undefined,
+      resolution: {outcome: 'iframe_fallback', reason: 'applications_list_failed'},
+    },
+    {
+      name: 'an application list without a Media Library view',
+      setup: () =>
+        publishViews([appWithView({id: 'stock-app', name: 'stock-photos', viewName: 'stock'})]),
+      federatedAssetSource: undefined,
+      resolution: {outcome: 'iframe_fallback', reason: 'no_view'},
+    },
+  ])('passes the iframe source its resolution for $name', async (testCase) => {
+    testCase.setup()
+
+    const {file, image} = await resolveAssetSources({
+      mediaLibrary: {
+        enabled: true,
+        ...(testCase.federatedAssetSource === undefined
+          ? {}
+          : {__internal: {federatedAssetSource: testCase.federatedAssetSource}}),
+      },
+    })
+
+    for (const sources of [file, image]) {
+      const view = mediaLibraryDialogElement(sources)
+      expect(view.type).toBe(MediaLibraryAssetSource)
+      expect(view.props.resolution).toEqual(testCase.resolution)
+    }
   })
 })

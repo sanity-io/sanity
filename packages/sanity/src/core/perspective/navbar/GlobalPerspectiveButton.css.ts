@@ -4,8 +4,8 @@ import {css} from '#styled-system/css'
 const pillRadius = '9999px'
 
 /**
- * The height of the pill.
- * This is hardcoded to match the rest of the items in the navbar in height. It has 31px which then makes it into a 33px tall component when the border is applied.
+ * The height of the controls in the pill. With the border the chip is 33px tall, as tall as the
+ * classic releases pill.
  */
 const pillHeight = '31px'
 
@@ -24,7 +24,21 @@ export const perspectiveButtonCard = css({
   },
 })
 
-/** `fullWidth`: the chip fills its parent instead of fitting the trigger. */
+/**
+ * In the navbar row, whose buttons are 25px tall. Like the classic releases pill, the 33px chip
+ * overhangs them by 4px above and below, into the navbar's padding, so it does not make the
+ * navbar taller. The `&&` wins over the card's own margin.
+ */
+export const perspectiveButtonCardInline = css({
+  '&&': {
+    marginBlock: '-4px',
+  },
+})
+
+/**
+ * `fullWidth`: the chip fills its parent instead of fitting the trigger. The nav drawer stacks
+ * these chips, so they keep their full height there instead of overhanging their neighbours.
+ */
 export const perspectiveButtonCardFullWidth = css({
   '&&': {
     width: '100%',

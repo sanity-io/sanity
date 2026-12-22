@@ -1,8 +1,9 @@
 import {type SanityDocument} from '@sanity/client'
 import {RevertIcon} from '@sanity/icons/Revert'
+import {useTelemetry} from '@sanity/telemetry/react'
 import {type ObjectSchemaType} from '@sanity/types'
 import {Card} from '@sanity/ui'
-import {startTransition, useCallback, useContext, useMemo, useState} from 'react'
+import {startTransition, useCallback, use, useMemo, useState} from 'react'
 import {DiffContext} from 'sanity/_singletons'
 import {VStack} from 'ui5'
 
@@ -17,7 +18,9 @@ import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useDocumentPairPermissions} from '../../../store/grants/documentPairPermissions'
 import {useConditionalProperty} from '../../conditional-property/useConditionalProperty'
 import {type ChangeNode, type ObjectDiff} from '../../types'
+import {DocumentChangesReverted} from '../__telemetry__/diff.telemetry'
 import {buildObjectChangeList} from '../changes/buildChangeList'
+import {flattenChangeNode} from '../changes/helpers'
 import {undoChange} from '../changes/undoChange'
 import {useDocumentChange} from '../hooks/useDocumentChange'
 import {ChangeListWrapper} from './ChangeList.styled'
@@ -46,7 +49,8 @@ export function ChangeList({diff, fields, schemaType}: ChangeListProps): React.J
     schemaType.name,
     getPairTarget(targetDocumentState),
   )
-  const {path} = useContext(DiffContext)
+  const {path} = use(DiffContext)
+  const telemetry = useTelemetry()
   const isRoot = path.length === 0
   const [confirmRevertAllOpen, setConfirmRevertAllOpen] = useState(false)
   const [confirmRevertAllHover, setConfirmRevertAllHover] = useState(false)
@@ -78,6 +82,7 @@ export function ChangeList({diff, fields, schemaType}: ChangeListProps): React.J
     type: schemaType.name,
     version: scopeId,
     permission: 'update',
+    listener: 'document',
   })
 
   const allChanges = useMemo(
@@ -93,9 +98,13 @@ export function ChangeList({diff, fields, schemaType}: ChangeListProps): React.J
   const rootChange = allChanges[0]
 
   const revertAllChanges = useCallback(() => {
+    telemetry.log(DocumentChangesReverted, {
+      scope: 'all',
+      changeCount: flattenChangeNode(rootChange).length,
+    })
     undoChange(rootChange, diff, docOperations)
     setConfirmRevertAllOpen(false)
-  }, [rootChange, diff, docOperations])
+  }, [rootChange, diff, docOperations, telemetry])
 
   const handleRevertAllChangesClick = useCallback(() => {
     setConfirmRevertAllOpen(true)

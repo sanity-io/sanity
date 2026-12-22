@@ -29,6 +29,7 @@ import {
   usePortal,
 } from '@sanity/ui'
 import {toString as pathToString} from '@sanity/util/paths'
+import {clsx} from 'clsx'
 import {type ReactNode, Suspense, useCallback, useMemo, useRef, useState} from 'react'
 import {Box} from 'ui5'
 
@@ -36,6 +37,7 @@ import {ChangeIndicator} from '../../../changeIndicators/ChangeIndicator'
 import {PortalBoundaryProvider} from '../../../components/portalBoundary/PortalBoundaryProvider'
 import {usePortalBoundary} from '../../../components/portalBoundary/usePortalBoundary'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
+import {STUDIO_ROOT_PORTAL_ELEMENT} from '../../../studio/constants'
 import {EMPTY_ARRAY} from '../../../util/empty'
 import {ActivateOnFocus} from '../../components/ActivateOnFocus/ActivateOnFocus'
 import {type RenderCustomMarkers, type RenderBlockActionsCallback} from '../../types/_transitional'
@@ -52,6 +54,7 @@ import {useSetPortableTextMemberItemElementRef} from './contexts/PortableTextMem
 import {usePortableTextMemberSchemaTypes} from './contexts/PortableTextMemberSchemaTypes'
 import {SelectedAnnotationsProvider} from './contexts/SelectedAnnotationsContext'
 import {Editor} from './Editor'
+import {dropIndicator} from './Editor.styles.css'
 import {type PortableTextInputHotkeys, useHotkeys} from './hooks/useHotKeys'
 import {useTrackFocusPath} from './hooks/useTrackFocusPath'
 import {Annotation} from './object/Annotation'
@@ -703,13 +706,15 @@ export function Compositor(props: Omit<InputProps, 'schemaType' | 'arrayFunction
   const portal = usePortal()
   const portalElements = useMemo(
     () => ({
+      // Forwards only the studio root, so comments in nested editors keep their scroll boundary.
+      [STUDIO_ROOT_PORTAL_ELEMENT]: portal.elements?.[STUDIO_ROOT_PORTAL_ELEMENT],
       collapsed: wrapperElement,
       default: portal.element,
       editor: portalElement,
       expanded: portal.element,
     }),
 
-    [portal.element, portalElement, wrapperElement],
+    [portal.element, portal.elements, portalElement, wrapperElement],
   )
 
   // Scroll to the DOM element of the "opened" portable text member when relevant.
@@ -759,7 +764,11 @@ export function Compositor(props: Omit<InputProps, 'schemaType' | 'arrayFunction
                           />
                         </Portal>
                       </Box>
-                      <div data-border="" />
+                      <div
+                        data-border=""
+                        // Stable CSS hook for styling the Portable Text focus border. Public contract: do not rename or remove.
+                        data-sanity-portable-text-border=""
+                      />
                     </Root>
                   </ChangeIndicator>
                 </ActivateOnFocus>
@@ -774,17 +783,7 @@ export function Compositor(props: Omit<InputProps, 'schemaType' | 'arrayFunction
 
 function DropIndicator() {
   return (
-    <div
-      className="pt-drop-indicator"
-      contentEditable={false}
-      style={{
-        position: 'absolute',
-        width: '100%',
-        height: 1,
-        borderBottom: '1px solid currentColor',
-        zIndex: 5,
-      }}
-    >
+    <div className={clsx('pt-drop-indicator', dropIndicator)} contentEditable={false}>
       <span />
     </div>
   )

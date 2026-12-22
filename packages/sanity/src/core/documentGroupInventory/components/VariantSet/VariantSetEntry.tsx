@@ -1,47 +1,47 @@
-import {getTheme_v2 as getThemeV2} from '@sanity/ui/theme'
-import {css, styled} from 'styled-components'
+import {useTheme_v2 as useThemeV2} from '@sanity/ui'
+import {clsx} from 'clsx'
+import {type ComponentProps, type CSSProperties, type ElementType} from 'react'
 
-export const VariantSetEntry = styled.div(({theme}) => {
-  const {color, space} = getThemeV2(theme)
+import {mixToContrast} from '../../utils/contrast'
+import {
+  borderColorVar,
+  checkboxRestBorderVar,
+  fgColorVar,
+  focusRingColorVar,
+  space1Var,
+  space2Var,
+  space3Var,
+  variantSetEntry,
+} from './VariantSetEntry.css'
 
-  return css`
-    display: grid;
-    position: relative;
-    grid-column: 1 / -1;
-    grid-template-columns: subgrid;
-    padding: ${space[3]}px;
-    word-break: break-all;
-    align-items: center;
+/** The contrast of a resting checkbox's border against the row: the 3:1 minimum for a control. */
+const CHECKBOX_REST_CONTRAST = 3
 
-    * + & {
-      border-block-start: 1px solid ${color.border};
-    }
+/**
+ * A row of a set (and, through VariantSetHeader, its header). Selection follows the UI 5 blue
+ * ladder (see `selectionTokens`): pale blue for a checked row, strong blue with inverted text for
+ * the row of the version open in the form.
+ */
+export function VariantSetEntry(props: ComponentProps<'div'> & {as?: ElementType}) {
+  const {as: Component = 'div', className, style, ...rest} = props
+  const {color, space} = useThemeV2()
 
-    .atom {
-      display: flex;
-      justify-content: space-between;
-      gap: ${space[3]}px;
-      align-items: center;
-    }
-
-    .primary-action {
-      appearance: none;
-      position: absolute;
-      margin: 0;
-      padding: 0;
-      border: 0;
-      background: none;
-      inset: 0;
-      opacity: 0;
-    }
-
-    &:hover,
-    &:focus-within {
-      background-color: var(--card-muted-bg-color);
-    }
-
-    &:has(:checked) {
-      background-color: ${color.focusRing};
-    }
-  `
-})
+  return (
+    <Component
+      {...rest}
+      className={clsx(variantSetEntry, className)}
+      style={
+        {
+          [space1Var]: `${space[1]}px`,
+          [space2Var]: `${space[2]}px`,
+          [space3Var]: `${space[3]}px`,
+          [borderColorVar]: color.border,
+          [focusRingColorVar]: color.focusRing,
+          [fgColorVar]: color.fg,
+          [checkboxRestBorderVar]: mixToContrast(color.fg, color.bg, CHECKBOX_REST_CONTRAST),
+          ...style,
+        } as CSSProperties
+      }
+    />
+  )
+}

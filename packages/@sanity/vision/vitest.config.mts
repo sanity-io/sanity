@@ -1,4 +1,4 @@
-import {viteCssModules} from '@repo/css-modules-kit'
+import {viteCssModules} from '@repo/package.bundle/css-modules'
 import {sanityPandaCss} from '@repo/pandacss/vite'
 import {defineConfig} from '@repo/test-config/vitest'
 import viteReact from '@vitejs/plugin-react'
@@ -39,6 +39,11 @@ export default defineConfig({
       // Fail tests during which react-dom reports a prop leaking onto a DOM element
       '@repo/test-config/vitest/failOnReactDomPropWarnings',
       './test/setup/groqWasmFetch.ts',
+      './test/setup/cssEscape.ts',
+      './test/setup/resizeObserver.ts',
+      './test/setup/popover.ts',
+      './test/setup/ui5Polyfills.ts',
+      './test/setup/motionFeatures.ts',
     ],
   },
   plugins: [

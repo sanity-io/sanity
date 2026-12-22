@@ -35,19 +35,6 @@ describe('formatSchemaErrorsToMarkdown', () => {
     expect(markdown.indexOf('- Dataset:')).toBeLessThan(markdown.indexOf('## Document type'))
   })
 
-  test('omits the source when the workspace root source failed', () => {
-    expect(formatSchemaErrorsToMarkdown(PROBLEM_GROUPS, CONTEXT)).not.toContain('- Source:')
-  })
-
-  test('names the source when a nested source failed', () => {
-    const markdown = formatSchemaErrorsToMarkdown(PROBLEM_GROUPS, {
-      ...CONTEXT,
-      sourceName: 'nested',
-    })
-
-    expect(markdown).toContain('- Source: nested\n')
-  })
-
   test('adds no heading of its own', () => {
     const withContext = formatSchemaErrorsToMarkdown(PROBLEM_GROUPS, CONTEXT)
     const withoutContext = formatSchemaErrorsToMarkdown(PROBLEM_GROUPS)

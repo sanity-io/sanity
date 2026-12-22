@@ -1,5 +1,16 @@
 import {EMPTY} from 'rxjs'
-import {and, assign, fromObservable, fromPromise, not, sendParent, setup, stateIn} from 'xstate'
+import {
+  and,
+  assign,
+  emit,
+  enqueueActions,
+  fromObservable,
+  fromPromise,
+  not,
+  sendParent,
+  setup,
+  stateIn,
+} from 'xstate'
 
 import {type TargetPerspective} from '../../perspective/types'
 import {type ReleasesReducerState} from '../../releases/store/reducer'
@@ -29,10 +40,20 @@ interface VariantCreationContext {
   readOnly: boolean
   /** Whether the variants feature is switched on for this workspace. */
   enabled: boolean
+  /**
+   * Whether the form is open because of a request from outside the inventory (a `variantId` on
+   * `createVariant.request`), which is answered when the form closes.
+   */
+  requested: boolean
 }
 
 type VariantCreationEvents =
-  | {type: 'createVariant.request'}
+  /**
+   * Opens the form. A request from outside the inventory names the variant to pick, and is answered
+   * with `createVariant.requestAnswered` when the form it opened closes, or at once when the form
+   * cannot open.
+   */
+  | {type: 'createVariant.request'; variantId?: string}
   | {type: 'createVariant.cancel'}
   | {type: 'createVariant.selectVariant'; variantId: string | undefined}
   | {type: 'createVariant.selectBundle'; bundle: VariantCreationBundle | undefined}
@@ -44,6 +65,7 @@ export const variantCreationMachine = setup({
     context: VariantCreationContext
     events: VariantCreationEvents
     input: {readOnly?: boolean; enabled?: boolean} | undefined
+    emitted: {type: 'createVariant.requestAnswered'}
   },
   actors: {
     variants: fromObservable<VariantStoreState, unknown>(() => EMPTY),
@@ -63,6 +85,16 @@ export const variantCreationMachine = setup({
     isMutable: ({context}) => !context.readOnly && context.enabled,
     canRequestCreation: and(['isMutable']),
     canConfirmCreation: and(['isMutable', 'hasSelectedVariant', 'hasSelectedBundle']),
+    isExternalRequest: ({event}) =>
+      event.type === 'createVariant.request' && typeof event.variantId !== 'undefined',
+  },
+  actions: {
+    acceptRequest: assign(({context, event}) => {
+      if (event.type !== 'createVariant.request' || typeof event.variantId === 'undefined') {
+        return {}
+      }
+      return {requested: true, selectedVariantId: event.variantId}
+    }),
   },
 }).createMachine({
   id: 'variantCreation',
@@ -75,6 +107,7 @@ export const variantCreationMachine = setup({
     error: undefined,
     readOnly: input?.readOnly ?? false,
     enabled: input?.enabled ?? true,
+    requested: false,
   }),
   invoke: [
     {
@@ -94,24 +127,52 @@ export const variantCreationMachine = setup({
   states: {
     idle: {
       on: {
-        'createVariant.request': {
-          guard: 'canRequestCreation',
-          target: 'active',
-        },
+        'createVariant.request': [
+          {
+            guard: 'canRequestCreation',
+            target: 'active',
+            actions: 'acceptRequest',
+          },
+          // The form cannot open, so a request from outside is answered straight away
+          {
+            guard: 'isExternalRequest',
+            actions: emit({type: 'createVariant.requestAnswered'}),
+          },
+        ],
       },
     },
     active: {
       entry: sendParent({type: 'variantCreation.activated'}),
       exit: [
         sendParent({type: 'variantCreation.deactivated'}),
+        enqueueActions(({context, enqueue}) => {
+          if (context.requested) enqueue.emit({type: 'createVariant.requestAnswered'})
+        }),
         assign({
           selectedVariantId: undefined,
           selectedBundle: undefined,
           selectedBaseId: undefined,
           error: undefined,
+          requested: false,
         }),
       ],
       on: {
+        // A request while the form is already open picks its variant, and is answered when the
+        // form closes
+        // (only a request that names a variant: the header's own request has nothing to do here,
+        // so the header's Create variant button stays hidden while the form is open)
+        'createVariant.request': [
+          {
+            guard: and(['isExternalRequest', not(stateIn('#variantCreation.active.creating'))]),
+            actions: 'acceptRequest',
+          },
+          // While the variant is being created the selection is fixed, so the request only waits
+          // to be answered when the form closes
+          {
+            guard: 'isExternalRequest',
+            actions: assign({requested: true}),
+          },
+        ],
         'createVariant.cancel': '#variantCreation.idle',
         'createVariant.selectVariant': {
           guard: not(stateIn('#variantCreation.active.creating')),

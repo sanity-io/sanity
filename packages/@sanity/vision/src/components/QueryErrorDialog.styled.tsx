@@ -1,8 +1,20 @@
-import {Code} from '@sanity/ui/code'
-import {type ComponentProps} from 'react'
+import {Code, type CodeProps} from 'ui5'
 
 import * as styles from './QueryErrorDialog.module.css'
 
-export function ErrorCode(props: ComponentProps<typeof Code>) {
-  return <Code {...props} className={styles.errorCode} />
+type ErrorCodeProps = CodeProps & {
+  /** Keep columns aligned across lines: scroll sideways instead of wrapping. */
+  aligned?: boolean
+}
+
+export function ErrorCode({aligned, className, ...props}: ErrorCodeProps) {
+  return (
+    <Code
+      {...props}
+      className={[styles.errorCode, aligned ? styles.errorCodeAligned : undefined, className]
+        .filter(Boolean)
+        .join(' ')}
+      trim
+    />
+  )
 }

@@ -9,7 +9,7 @@ import {
 } from '@sanity/types'
 import {type Observable} from 'rxjs'
 
-/** @internal */
+/** @hidden @alpha */
 export type Id = string
 
 /**
@@ -51,9 +51,6 @@ export type FieldName = string
 export interface AvailabilityResponse {
   omitted: {id: string; reason: 'existence' | 'permission'}[]
 }
-
-/** @internal */
-export type AvailabilityReason = 'READABLE' | 'PERMISSION_DENIED' | 'NOT_FOUND'
 
 /**
  * @hidden
@@ -117,28 +114,9 @@ export interface DocumentStackAvailability {
 }
 
 /**
- * @hidden
- * @beta */
-export interface DraftsModelDocument<T extends SanityDocumentLike = SanityDocumentLike> {
-  id: string
-  type: string | null
-  draft: {
-    availability: DocumentAvailability
-    snapshot: T | undefined
-  }
-  published: {
-    availability: DocumentAvailability
-    snapshot: T | undefined
-  }
-  version?: {
-    availability: DocumentAvailability
-    snapshot: T | undefined
-  }
-}
-
-/**
  * Event emitted to notify preview subscribers when they need to refetch a document being previewed
- * - 'connected' means fetch now: the listener has connected, either for the first time or again after a connection loss, when changes may have been missed
+ * - 'connected' means fetch now: the listener has connected, either for the first time or again after a connection loss, when changes may have been missed,
+ *   or the listener is down and the subscriber has nothing loaded yet. Either way the subscriber loads from scratch
  * - 'mutation' will happen when a document has been mutated and the store needs to refetch a document
  * @hidden
  * @beta

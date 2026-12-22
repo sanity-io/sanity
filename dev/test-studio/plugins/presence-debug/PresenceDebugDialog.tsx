@@ -1,14 +1,14 @@
-import {Box, Button, Card, Dialog, Spinner} from '@sanity/ui'
+import {Box, Button, Card, Dialog} from '@sanity/ui'
 import {useCallback, useMemo, useState} from 'react'
 import {
   pathToString,
   type PresenceLocation,
-  UserAvatar,
   useCurrentUser,
-  usePresenceStore,
   useUserListWithPermissions,
+  UserAvatar,
+  usePresenceStore,
 } from 'sanity'
-import {Text, Flex, VStack} from 'ui5'
+import {Spinner, Text, Flex, VStack} from 'ui5'
 
 import {type PresenceDebugTarget} from './context'
 
@@ -84,7 +84,11 @@ export function PresenceDebugDialog(props: PresenceDebugDialogProps) {
 
         {loading && (
           <Flex justifyContent="center" padding={3}>
-            <Spinner muted />
+            <Spinner
+              style={{
+                color: 'var(--sui-foreground-low)',
+              }}
+            />
           </Flex>
         )}
 

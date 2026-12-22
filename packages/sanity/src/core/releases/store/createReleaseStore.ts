@@ -4,21 +4,19 @@ import {
   catchError,
   concat,
   concatWith,
-  count,
   filter,
-  from,
   merge,
   type Observable,
   of,
-  type OperatorFunction,
-  pipe,
+  ReplaySubject,
   scan,
-  shareReplay,
+  share,
   Subject,
   switchMap,
   tap,
+  timer,
 } from 'rxjs'
-import {distinctUntilChanged, map, startWith} from 'rxjs/operators'
+import {map, startWith} from 'rxjs/operators'
 
 import {listenQueryOnGlobalListener} from '../../store/document/listenQuery'
 import {type GlobalListenerStore} from '../../store/globalListener/createGlobalListenerStore'
@@ -74,13 +72,21 @@ export const INITIAL_RELEASES_STATE: ReleasesReducerState = {
 }
 
 /**
+ * How long the listener outlives its last subscriber. Covers a consumer that
+ * unsubscribes and resubscribes (a remount, StrictMode) without a refetch,
+ * while a store left behind by a workspace switch still lets go of its
+ * `/listen` stream.
+ */
+const TEARDOWN_GRACE_PERIOD = 5_000
+
+/**
  * The releases store is initialised lazily when first subscribed to. Upon subscription, it will
  * fetch a list of releases, and fetch it again whenever the global listener reports a change to a
  * release document.
  *
- * The store is not disposed of when all subscriptions are closed. After it has been initialised,
- * it will keep listening for the duration of the app's lifecycle. Subsequent subscriptions will be
- * given the latest state upon subscription.
+ * While subscribed, subsequent subscriptions are given the latest state upon subscription. Once
+ * the last subscription is closed the store keeps listening for {@link TEARDOWN_GRACE_PERIOD}
+ * and then releases the listener; the next subscription initialises it again.
  */
 export function createReleaseStore(context: {
   globalListenerStore: GlobalListenerStore
@@ -153,33 +159,17 @@ export function createReleaseStore(context: {
     filter((action): action is ReleasesReducerAction => typeof action !== 'undefined'),
     scan((state, action) => releasesReducer(state, action), INITIAL_RELEASES_STATE),
     startWith(INITIAL_RELEASES_STATE),
-    shareReplay(1),
+    share({
+      connector: () => new ReplaySubject(1),
+      resetOnRefCountZero: () => timer(TEARDOWN_GRACE_PERIOD),
+    }),
   )
-
-  const errorCount$ = state$.pipe(releaseStoreErrorCount(), shareReplay(1))
 
   const getMetadataStateForSlugs$ = createReleaseMetadataAggregator(client)
 
   return {
     state$,
-    errorCount$,
     getMetadataStateForSlugs$,
     dispatch,
   }
-}
-
-/**
- * @internal
- */
-function releaseStoreErrorCount(): OperatorFunction<ReleasesReducerState, number> {
-  return pipe(
-    switchMap(({releases}) =>
-      from(releases.values()).pipe(
-        filter((release) => release.state === 'active'),
-        filter((release) => typeof release.error !== 'undefined'),
-        count(),
-      ),
-    ),
-    distinctUntilChanged(),
-  )
 }

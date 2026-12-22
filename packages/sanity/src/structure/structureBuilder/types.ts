@@ -3,7 +3,7 @@ import {
   type ConfigContext,
   type InitialValueTemplateItem,
   type PerspectiveStack,
-  type Source,
+  type Workspace,
 } from 'sanity'
 
 import {type ComponentBuilder, type ComponentInput} from './Component'
@@ -75,7 +75,7 @@ export type UserComponent = React.ComponentType<{
  *
  * @public
  */
-export interface StructureContext extends Source {
+export interface StructureContext extends Workspace {
   /** Resolve document method
    * @returns a document node builder, or null/undefined if no document node should be returned.
    * See {@link DocumentBuilder}

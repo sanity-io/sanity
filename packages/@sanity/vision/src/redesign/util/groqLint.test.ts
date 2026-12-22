@@ -1,4 +1,4 @@
-import {setDiagnostics} from '@codemirror/lint'
+import {type Diagnostic, setDiagnostics} from '@codemirror/lint'
 import {EditorState} from '@codemirror/state'
 import {EditorView} from '@codemirror/view'
 import {Schema} from '@sanity/schema'
@@ -8,15 +8,21 @@ import {
   functionLibrary,
   type GroqEditorLabels,
   groqEditorLabels,
+  queryParamValues,
   querySchema,
 } from './groqEditorContext'
 import {
+  collapseRepeatedDiagnostics,
   collectFindings,
+  dedupeDiagnostics,
   groqLintSource,
+  PARAM_LINT_MARK_CLASS,
+  type QueryLintFinding,
   renderMessage,
   splitMessage,
   syntaxErrorDiagnostic,
   toDiagnostics,
+  worstSeverity,
 } from './groqLint'
 import * as groqWasm from './groqWasm'
 import {createQuerySchema} from './schemaCheck'
@@ -32,6 +38,12 @@ const EDITOR_LABELS: GroqEditorLabels = {
   extract: 'Extract to function',
   addFromLibrary: 'Declare it',
   useSuggestion: (suggestion) => `Use ${suggestion}`,
+  fieldOf: (types) => `Field of ${types}`,
+  systemField: 'System field',
+  documentType: 'Document type',
+  operatorReference: 'Operators',
+  paramValue: 'In params',
+  paramNotSet: 'Not in params',
 }
 
 function viewOf(doc: string) {
@@ -57,10 +69,14 @@ const SCHEMA = createQuerySchema(
 describe('schema findings', () => {
   it('lints the types and fields the schema does not have, with an action writing the suggestion', async () => {
     const query = '*[_type == "athor"]{nmae, "f": bestFriend.name}'
+    const onApplySuggestion = vi.fn()
     const view = new EditorView({
       state: EditorState.create({
         doc: query,
-        extensions: [groqEditorLabels.of(EDITOR_LABELS), querySchema.of(SCHEMA)],
+        extensions: [
+          groqEditorLabels.of({...EDITOR_LABELS, onApplySuggestion}),
+          querySchema.of(SCHEMA),
+        ],
       }),
     })
     const diagnostics = await groqLintSource(view)
@@ -71,10 +87,7 @@ describe('schema findings', () => {
         diagnostic.severity,
         diagnostic.actions?.map((action) => action.name),
       ]),
-    ).toEqual([
-      ['[_type == "athor"]', 'groq-lint/unlimited-query', 'warning', undefined],
-      ['"athor"', 'vision/unknown-type', 'warning', ['Use "author"']],
-    ])
+    ).toEqual([['"athor"', 'vision/unknown-type', 'warning', ['Use "author"']]])
 
     // With the type fixed, its fields are checked
     const fixed = diagnostics.find((diagnostic) => diagnostic.source === 'vision/unknown-type')
@@ -83,7 +96,6 @@ describe('schema findings', () => {
     expect(view.state.doc.toString()).toBe('*[_type == "author"]{nmae, "f": bestFriend.name}')
     const next = await groqLintSource(view)
     expect(next.map((diagnostic) => [diagnostic.source, diagnostic.actions?.[0].name])).toEqual([
-      ['groq-lint/unlimited-query', undefined],
       ['vision/unknown-field', 'Use name'],
       ['vision/not-a-reference', 'Use ->'],
     ])
@@ -92,6 +104,92 @@ describe('schema findings', () => {
     if (!reference?.actions) throw new Error('expected a reference suggestion')
     reference.actions[0].apply(view, reference.from, reference.to)
     expect(view.state.doc.toString()).toBe('*[_type == "author"]{nmae, "f": bestFriend->name}')
+    expect(onApplySuggestion).toHaveBeenCalledTimes(2)
+    view.destroy()
+  })
+
+  it('reports a param value the schema has no type for at the param, with the fix for the params', async () => {
+    const query = '*[_type == $type]{nmae}'
+    const view = new EditorView({
+      state: EditorState.create({
+        doc: query,
+        extensions: [
+          groqEditorLabels.of(EDITOR_LABELS),
+          querySchema.of(SCHEMA),
+          queryParamValues.of({type: 'athor'}),
+        ],
+      }),
+    })
+    const diagnostics = await groqLintSource(view)
+    const [typeDiagnostic] = diagnostics
+    expect(typeDiagnostic).toMatchObject({
+      source: 'vision/unknown-type',
+      markClass: PARAM_LINT_MARK_CLASS,
+    })
+    // Its fix is in the params, not in the query
+    expect(typeDiagnostic.actions).toBeUndefined()
+
+    const state = view.state.update(setDiagnostics(view.state, diagnostics)).state
+    expect(collectFindings(state)).toEqual([
+      expect.objectContaining({
+        source: 'vision/unknown-type',
+        param: {name: 'type', path: [], value: 'athor', suggestion: 'author'},
+      }),
+    ])
+    view.destroy()
+  })
+
+  it('lists a param value the query refers to in several places once, underlining every reference', async () => {
+    const query =
+      '*[_type in $types]{name, "friends": *[_type in $types && name == ^.name]{name}, "all": count(*[_type in $types])}'
+    const view = new EditorView({
+      state: EditorState.create({
+        doc: query,
+        extensions: [
+          groqEditorLabels.of(EDITOR_LABELS),
+          querySchema.of(SCHEMA),
+          queryParamValues.of({types: ['athor']}),
+        ],
+      }),
+    })
+    const diagnostics = await groqLintSource(view)
+    const unknownTypes = diagnostics.filter(
+      (diagnostic) => diagnostic.source === 'vision/unknown-type',
+    )
+    // One underline per `$types` in the query
+    expect(unknownTypes.map((diagnostic) => query.slice(diagnostic.from, diagnostic.to))).toEqual([
+      '$types',
+      '$types',
+      '$types',
+    ])
+    expect(new Set(unknownTypes.map((diagnostic) => diagnostic.from)).size).toBe(3)
+
+    // One problem in the Lint panel and the params, since it is one value to fix
+    const state = view.state.update(setDiagnostics(view.state, diagnostics)).state
+    expect(collectFindings(state).filter((finding) => finding.param)).toEqual([
+      expect.objectContaining({
+        from: query.indexOf('$types'),
+        source: 'vision/unknown-type',
+        param: {name: 'types', path: [0], value: 'athor', suggestion: 'author'},
+      }),
+    ])
+    view.destroy()
+  })
+
+  it('collects the quick fix of a query finding, at its offsets in the query', async () => {
+    const query = '*[_type == "author"]{nmae}'
+    const view = new EditorView({
+      state: EditorState.create({
+        doc: query,
+        extensions: [groqEditorLabels.of(EDITOR_LABELS), querySchema.of(SCHEMA)],
+      }),
+    })
+    const diagnostics = await groqLintSource(view)
+    const state = view.state.update(setDiagnostics(view.state, diagnostics)).state
+    const [finding] = collectFindings(state)
+    expect(finding.param).toBeUndefined()
+    const from = query.indexOf('nmae')
+    expect(finding.fix).toEqual({from, to: from + 4, insert: 'name'})
     view.destroy()
   })
 
@@ -116,10 +214,7 @@ describe('groqLintSource', () => {
         diagnostic.severity,
         query.slice(diagnostic.from, diagnostic.to),
       ]),
-    ).toEqual([
-      ['groq-lint/unlimited-query', 'warning', '[_type == "post" && author->name == "x"]'],
-      ['groq-lint/join-in-filter', 'error', 'author->'],
-    ])
+    ).toEqual([['groq-lint/join-in-filter', 'error', 'author->']])
   })
 
   it('reports a query that does not parse as a single error', async () => {
@@ -137,16 +232,19 @@ describe('groqLintSource', () => {
     ])
   })
 
-  it('warns about an unsliced query that is otherwise clean', async () => {
-    const query = '*[_type == "post"]{title}'
-    const diagnostics = await groqLintSource(viewOf(query))
-    expect(
-      diagnostics.map((diagnostic) => [
-        diagnostic.source,
-        query.slice(diagnostic.from, diagnostic.to),
-      ]),
-    ).toEqual([['groq-lint/unlimited-query', '[_type == "post"]']])
+  it('does not flag an unsliced query, which is what exploring a dataset starts from', async () => {
+    expect(await groqLintSource(viewOf('*[_type == "pokemon"]'))).toEqual([])
+    expect(await groqLintSource(viewOf('*[_type == "post"]{title}'))).toEqual([])
     expect(await groqLintSource(viewOf('*[_type == "post"][0...10]{title}'))).toEqual([])
+  })
+
+  it('still flags other groq-lint rules on an unsliced query', async () => {
+    const query = '*[_type == "pokemon" && trainer->name == "x"]'
+    const diagnostics = await groqLintSource(viewOf(query))
+    expect(diagnostics.map((diagnostic) => diagnostic.source)).toEqual(['groq-lint/join-in-filter'])
+    expect(
+      diagnostics.some((diagnostic) => diagnostic.source === 'groq-lint/unlimited-query'),
+    ).toBe(false)
   })
 
   it('leaves the wasm alone for a blank document, which every new tab starts as', async () => {
@@ -168,7 +266,6 @@ describe('groqLintSource', () => {
       ]),
     ).toEqual([
       ['vision/parameter-reuse', '$p'],
-      ['groq-lint/unlimited-query', '*'],
       ['vision/arity', 'count'],
     ])
     const rendered = diagnostics
@@ -190,23 +287,25 @@ describe('groqLintSource', () => {
   })
 
   it('offers to declare a library function the query calls without declaring it', async () => {
+    const onApplySuggestion = vi.fn()
     const library = [{id: 'ex::author', declaration: 'fn ex::author($ref) = $ref->{name}'}]
     const view = new EditorView({
       state: EditorState.create({
         doc: '*{"author": ex::author(author)}',
-        extensions: [functionLibrary.of(library), groqEditorLabels.of(EDITOR_LABELS)],
+        extensions: [
+          functionLibrary.of(library),
+          groqEditorLabels.of({...EDITOR_LABELS, onApplySuggestion}),
+        ],
       }),
     })
     const diagnostics = await groqLintSource(view)
-    expect(diagnostics.map((diagnostic) => diagnostic.source)).toEqual([
-      'groq-lint/unlimited-query',
-      'vision/unknown-function',
-    ])
-    const diagnostic = diagnostics[1]
+    expect(diagnostics.map((diagnostic) => diagnostic.source)).toEqual(['vision/unknown-function'])
+    const diagnostic = diagnostics[0]
 
     expect(diagnostic.source).toBe('vision/unknown-function')
     expect(diagnostic.actions?.map((action) => action.name)).toEqual(['Declare it'])
     diagnostic.actions?.[0].apply(view, diagnostic.from, diagnostic.to)
+    expect(onApplySuggestion).toHaveBeenCalledTimes(1)
     expect(view.state.doc.toString()).toBe(
       'fn ex::author($ref) = $ref->{name};\n\n*{"author": ex::author(author)}',
     )
@@ -277,6 +376,40 @@ describe('collectFindings', () => {
   })
 })
 
+describe('dedupeDiagnostics', () => {
+  it('keeps one of the diagnostics that say the same thing about the same range', () => {
+    const repeated: Diagnostic = {
+      from: 2,
+      to: 8,
+      severity: 'warning',
+      message: 'The schema has no document type named `spaceship`.',
+      source: 'vision/unknown-type',
+    }
+    const elsewhere: Diagnostic = {...repeated, from: 20, to: 26}
+    const differently: Diagnostic = {...repeated, severity: 'error'}
+    expect(dedupeDiagnostics([repeated, {...repeated}, elsewhere, differently, repeated])).toEqual([
+      repeated,
+      elsewhere,
+      differently,
+    ])
+  })
+})
+
+describe('collapseRepeatedDiagnostics', () => {
+  it('shows a text once in a tooltip however many ranges under the pointer carry it', () => {
+    const outer: Diagnostic = {
+      from: 0,
+      to: 30,
+      severity: 'warning',
+      message: 'The schema has no document type named `spaceship`.',
+      source: 'vision/unknown-type',
+    }
+    const inner: Diagnostic = {...outer, from: 10, to: 20}
+    const other: Diagnostic = {...inner, message: 'Avoid joins', source: 'groq-lint/join-in-filter'}
+    expect(collapseRepeatedDiagnostics([outer, inner, other, {...inner}])).toEqual([outer, other])
+  })
+})
+
 describe('splitMessage', () => {
   it('marks the backtick-quoted segments as code', () => {
     expect(splitMessage('Avoid `->` in filters; write `count(*[])`.')).toEqual([
@@ -313,5 +446,24 @@ describe('syntaxErrorDiagnostic', () => {
         source: 'groq',
       },
     )
+  })
+})
+
+describe('worstSeverity', () => {
+  const finding = (severity: QueryLintFinding['severity']): QueryLintFinding => ({
+    from: 0,
+    to: 1,
+    line: 1,
+    column: 1,
+    severity,
+    message: 'm',
+    source: undefined,
+  })
+
+  it('picks the most severe finding, so a lone warning does not read as an error', () => {
+    expect(worstSeverity([])).toBeUndefined()
+    expect(worstSeverity([finding('warning')])).toBe('warning')
+    expect(worstSeverity([finding('hint'), finding('info')])).toBe('info')
+    expect(worstSeverity([finding('warning'), finding('error'), finding('info')])).toBe('error')
   })
 })

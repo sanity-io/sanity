@@ -1,10 +1,12 @@
-import {beforeEach, describe, expect, it} from 'vitest'
+import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 import {createActor, createMachine} from 'xstate'
 
+import {CLOSED_TAB_RETENTION_MS} from './closedTabs'
 import {type VisionPersistedState, type VisionTab} from './types'
 import {
   isPanelExpanded,
   selectActiveTab,
+  selectClosedTabs,
   selectOpenDialog,
   selectFunctionLibrary,
   selectOpenDrawer,
@@ -12,6 +14,8 @@ import {
   selectParamsView,
   selectResultView,
   selectPersistedState,
+  selectSourceMapEnabled,
+  selectSourceMapRequest,
   visionMachine,
 } from './visionMachine'
 import {createInitialState, createTab, getVisionStorageKey, saveVisionState} from './visionStorage'
@@ -41,6 +45,10 @@ function createHarness(persisted: VisionPersistedState = createInitialState(defa
 function withTabs(tabs: VisionTab[], activeTabId = tabs[0].id): VisionPersistedState {
   const initial = createInitialState(defaults)
   return {...initial, tabs, activeTabId}
+}
+
+function closedIds(harness: ReturnType<typeof createHarness>): string[] {
+  return selectClosedTabs(harness.snapshot()).map(({tab}) => tab.id)
 }
 
 describe('visionMachine', () => {
@@ -157,7 +165,7 @@ describe('visionMachine', () => {
     harness.actor.send({
       type: 'tab.setOptions',
       id: tab.id,
-      options: {datasetMode: 'pinned', dataset: 'staging'},
+      options: {datasetMode: 'override', dataset: 'staging'},
     })
 
     expect(harness.tabs()[0]).toMatchObject({
@@ -165,12 +173,31 @@ describe('visionMachine', () => {
       rawParams: '{"a": 1}',
       autoRefetch: true,
       options: {
-        datasetMode: 'pinned',
+        datasetMode: 'override',
         dataset: 'staging',
-        perspective: 'global',
+        perspective: 'published',
         variant: 'global',
       },
     })
+  })
+
+  it('links a tab to the shared query it is shared as, through edits and until unlinked', () => {
+    const harness = createHarness()
+    const [tab] = harness.tabs()
+
+    harness.actor.send({type: 'tab.setSharedId', id: tab.id, sharedId: 'shared-a'})
+    harness.actor.send({type: 'tab.setQuery', id: tab.id, query: '*[_type == "x"]'})
+    harness.actor.send({type: 'tab.load', id: tab.id, tab: {query: '*[_type == "y"]'}})
+    expect(harness.tabs()[0]).toMatchObject({query: '*[_type == "y"]', sharedId: 'shared-a'})
+
+    const before = harness.tabs()
+    harness.actor.send({type: 'tab.setSharedId', id: tab.id, sharedId: 'shared-a'})
+    expect(harness.tabs()).toBe(before)
+
+    harness.actor.send({type: 'tab.load', id: tab.id, tab: {query: '*', sharedId: 'shared-b'}})
+    expect(harness.tabs()[0].sharedId).toBe('shared-b')
+    harness.actor.send({type: 'tab.setSharedId', id: tab.id, sharedId: undefined})
+    expect(harness.tabs()[0].sharedId).toBeUndefined()
   })
 
   it('does not produce a new tabs array for a no-op query change', () => {
@@ -225,18 +252,18 @@ describe('visionMachine', () => {
     harness.actor.send({type: 'sidebar.toggle'})
     expect(harness.snapshot().matches({sidebar: 'collapsed'})).toBe(true)
 
-    harness.actor.send({type: 'drawer.toggle', drawer: 'saved'})
-    expect(selectOpenDrawer(harness.snapshot())).toBe('saved')
-    harness.actor.send({type: 'drawer.toggle', drawer: 'saved'})
+    harness.actor.send({type: 'drawer.toggle', drawer: 'closed-tabs'})
+    expect(selectOpenDrawer(harness.snapshot())).toBe('closed-tabs')
+    harness.actor.send({type: 'drawer.toggle', drawer: 'closed-tabs'})
     expect(selectOpenDrawer(harness.snapshot())).toBeNull()
     harness.actor.send({type: 'drawer.toggle', drawer: 'shared'})
     harness.actor.send({type: 'drawer.close'})
     expect(selectOpenDrawer(harness.snapshot())).toBeNull()
 
-    // One drawer at a time: the tab's tools and the settings open in it like the query lists
-    harness.actor.send({type: 'drawer.toggle', drawer: 'lint'})
-    expect(selectOpenDrawer(harness.snapshot())).toBe('lint')
-    expect(selectOpenTabDrawer(harness.snapshot())).toBe('lint')
+    // One drawer at a time: the tab's tools and the settings open in it like the tab lists
+    harness.actor.send({type: 'drawer.toggle', drawer: 'delta'})
+    expect(selectOpenDrawer(harness.snapshot())).toBe('delta')
+    expect(selectOpenTabDrawer(harness.snapshot())).toBe('delta')
     harness.actor.send({type: 'drawer.toggle', drawer: 'settings'})
     expect(selectOpenDrawer(harness.snapshot())).toBe('settings')
     expect(selectOpenTabDrawer(harness.snapshot())).toBeNull()
@@ -287,29 +314,22 @@ describe('visionMachine', () => {
     expect(selectPersistedState(harness.snapshot())).not.toHaveProperty('fetchOnOpen')
   })
 
-  it('restores and toggles the params and options panels independently', () => {
+  it('restores and toggles the request panel', () => {
     const harness = createHarness({
       ...createInitialState(defaults),
-      panels: {params: true, options: false, paramsView: 'json', resultView: 'tree'},
+      panels: {request: false, paramsView: 'json', resultViewer: 'tree'},
     })
+    expect(isPanelExpanded(harness.snapshot(), 'request')).toBe(false)
 
-    expect(isPanelExpanded(harness.snapshot(), 'params')).toBe(true)
-    expect(isPanelExpanded(harness.snapshot(), 'options')).toBe(false)
-
-    harness.actor.send({type: 'panel.toggle', panel: 'params'})
-    expect(isPanelExpanded(harness.snapshot(), 'params')).toBe(false)
-    expect(isPanelExpanded(harness.snapshot(), 'options')).toBe(false)
-
-    harness.actor.send({type: 'panel.toggle', panel: 'options'})
-    harness.actor.send({type: 'panel.toggle', panel: 'params'})
-    expect(isPanelExpanded(harness.snapshot(), 'params')).toBe(true)
-    expect(isPanelExpanded(harness.snapshot(), 'options')).toBe(true)
+    harness.actor.send({type: 'panel.toggle', panel: 'request'})
+    expect(isPanelExpanded(harness.snapshot(), 'request')).toBe(true)
+    expect(selectPersistedState(harness.snapshot()).panels).not.toHaveProperty('params')
   })
 
   it('restores, switches and persists how the params are edited', () => {
     const harness = createHarness({
       ...createInitialState(defaults),
-      panels: {params: true, options: true, paramsView: 'form', resultView: 'tree'},
+      panels: {request: true, paramsView: 'form', resultViewer: 'tree'},
     })
     expect(selectParamsView(harness.snapshot())).toBe('form')
 
@@ -325,30 +345,51 @@ describe('visionMachine', () => {
     expect(selectParamsView(harness.snapshot())).toBe('json')
   })
 
+  it('shows the result as JSON in a fresh session', () => {
+    const harness = createHarness()
+    expect(selectResultView(harness.snapshot())).toBe('json')
+    expect(selectPersistedState(harness.snapshot()).panels.resultViewer).toBe('json')
+
+    harness.actor.send({type: 'tab.add'})
+    expect(selectResultView(harness.snapshot())).toBe('json')
+  })
+
   it('restores, switches and persists how the result shows', () => {
     const harness = createHarness({
       ...createInitialState(defaults),
-      panels: {params: true, options: true, paramsView: 'json', resultView: 'json'},
+      panels: {request: true, paramsView: 'json', resultViewer: 'tree'},
     })
-    expect(selectResultView(harness.snapshot())).toBe('json')
+    expect(selectResultView(harness.snapshot())).toBe('tree')
 
     harness.actor.send({type: 'result.view', view: 'tree'})
     expect(selectResultView(harness.snapshot())).toBe('tree')
-    expect(selectPersistedState(harness.snapshot()).panels.resultView).toBe('tree')
+    expect(selectPersistedState(harness.snapshot()).panels.resultViewer).toBe('tree')
     harness.actor.send({type: 'result.view', view: 'json'})
-    expect(selectPersistedState(harness.snapshot()).panels.resultView).toBe('json')
+    expect(selectPersistedState(harness.snapshot()).panels.resultViewer).toBe('json')
     harness.actor.send({type: 'result.view', view: 'graph'})
     expect(selectResultView(harness.snapshot())).toBe('graph')
-    expect(selectPersistedState(harness.snapshot()).panels.resultView).toBe('graph')
+    expect(selectPersistedState(harness.snapshot()).panels.resultViewer).toBe('graph')
+    harness.actor.send({type: 'result.view', view: 'documents'})
+    expect(selectResultView(harness.snapshot())).toBe('documents')
+    expect(selectPersistedState(harness.snapshot()).panels.resultViewer).toBe('documents')
+    // A new tab opens on the remembered view
+    harness.actor.send({type: 'tab.add'})
+    expect(selectResultView(harness.snapshot())).toBe('documents')
 
     harness.actor.send({type: 'storage.clear'})
-    expect(selectResultView(harness.snapshot())).toBe('tree')
+    expect(selectResultView(harness.snapshot())).toBe('json')
 
     const restored = createHarness({
       ...createInitialState(defaults),
-      panels: {params: true, options: true, paramsView: 'json', resultView: 'graph'},
+      panels: {request: true, paramsView: 'json', resultViewer: 'graph'},
     })
     expect(selectResultView(restored.snapshot())).toBe('graph')
+
+    const restoredDocuments = createHarness({
+      ...createInitialState(defaults),
+      panels: {request: true, paramsView: 'json', resultViewer: 'documents'},
+    })
+    expect(selectResultView(restoredDocuments.snapshot())).toBe('documents')
   })
 
   it('updates, persists and resets the fields hidden from history diffs', () => {
@@ -371,8 +412,8 @@ describe('visionMachine', () => {
   it('derives the persisted slice from context and UI states', () => {
     const harness = createHarness()
     harness.actor.send({type: 'sidebar.toggle'})
-    harness.actor.send({type: 'drawer.toggle', drawer: 'saved'})
-    harness.actor.send({type: 'panel.toggle', panel: 'options'})
+    harness.actor.send({type: 'drawer.toggle', drawer: 'closed-tabs'})
+    harness.actor.send({type: 'panel.toggle', panel: 'request'})
 
     const persisted = selectPersistedState(harness.snapshot())
     expect(persisted).toEqual({
@@ -380,10 +421,397 @@ describe('visionMachine', () => {
       tabs: harness.tabs(),
       activeTabId: harness.snapshot().context.activeTabId,
       settings: harness.snapshot().context.settings,
-      sidebar: {expanded: true, drawer: 'saved'},
-      panels: {params: true, options: false, paramsView: 'json', resultView: 'tree'},
+      sidebar: {expanded: true, drawer: 'closed-tabs'},
+      panels: {request: true, paramsView: 'json', resultViewer: 'json'},
       historyDiff: {hiddenFields: ['_rev', '_updatedAt', '_system.base.rev']},
+      ai: {
+        enabled: true,
+        generateQuery: true,
+        editQuery: true,
+        fixLint: true,
+        generateMutations: true,
+        explainQuery: true,
+      },
+      editor: {autoFormatOnResize: true},
+      response: {resolveSyncTags: true, sourceMapEnabled: false, resultSourceMap: true},
+      exportSnippets: {
+        order: ['client', 'curl', 'next-sanity', 'astro', 'sveltekit', 'nuxt'],
+        hidden: [],
+      },
       functions: [],
+      closedTabs: [],
+      openedSavedQueries: [],
+    })
+  })
+
+  describe('closed tabs', () => {
+    afterEach(() => {
+      vi.useRealTimers()
+    })
+
+    it('lists a closed tab first unless it holds nothing, and restores it as it was after the open ones', () => {
+      vi.useFakeTimers({now: new Date('2026-03-01T12:00:00Z')})
+      const initial = createInitialState(defaults)
+      const tabs = [
+        createTab(initial.settings, {id: 'a', query: '*[_type == "a"]'}),
+        createTab(initial.settings, {
+          id: 'b',
+          title: 'Shared b',
+          query: '*[_type == "b"]',
+          rawParams: '{"b": 1}',
+          sharedId: 'shared-b',
+        }),
+        createTab(initial.settings, {id: 'blank'}),
+        createTab(initial.settings, {id: 'c', query: '*[_type == "c"]'}),
+      ]
+      const harness = createHarness(withTabs(tabs, 'b'))
+
+      harness.actor.send({type: 'tab.close', id: 'blank'})
+      harness.actor.send({type: 'tab.close', id: 'b'})
+      vi.setSystemTime(new Date('2026-03-01T12:05:00Z'))
+      harness.actor.send({type: 'tab.close', id: 'a'})
+      expect(selectClosedTabs(harness.snapshot())).toEqual([
+        {tab: tabs[0], closedAt: '2026-03-01T12:05:00.000Z'},
+        {tab: tabs[1], closedAt: '2026-03-01T12:00:00.000Z'},
+      ])
+      expect(selectPersistedState(harness.snapshot()).closedTabs).toBe(
+        selectClosedTabs(harness.snapshot()),
+      )
+
+      harness.actor.send({type: 'closedTab.restore', id: 'b'})
+      expect(harness.tabs()).toEqual([tabs[3], tabs[1]])
+      expect(harness.snapshot().context.activeTabId).toBe('b')
+      expect(harness.runnerIds()).toEqual(['b', 'c'])
+      expect(closedIds(harness)).toEqual(['a'])
+
+      // Restored, it is no longer listed, so restoring it again opens nothing
+      harness.actor.send({type: 'closedTab.restore', id: 'b'})
+      expect(harness.tabs().map((tab) => tab.id)).toEqual(['c', 'b'])
+    })
+
+    it('lists a tab and a query once, as most recently closed', () => {
+      vi.useFakeTimers({now: new Date('2026-03-01T12:00:00Z')})
+      const harness = createHarness()
+      harness.actor.send({type: 'tab.add', tab: {id: 'posts', query: '*[_type == "post"]'}})
+      harness.actor.send({type: 'tab.close', id: 'posts'})
+
+      vi.setSystemTime(new Date('2026-03-02T12:00:00Z'))
+      harness.actor.send({type: 'tab.add', tab: {id: 'again', query: '*[_type == "post"]'}})
+      harness.actor.send({type: 'tab.close', id: 'again'})
+      expect(closedIds(harness)).toEqual(['again'])
+
+      harness.actor.send({type: 'closedTab.restore', id: 'again'})
+      harness.actor.send({type: 'tab.rename', id: 'again', title: 'Posts'})
+      harness.actor.send({type: 'tab.close', id: 'again'})
+      expect(
+        selectClosedTabs(harness.snapshot()).map(({tab, closedAt}) => [tab.title, closedAt]),
+      ).toEqual([['Posts', '2026-03-02T12:00:00.000Z']])
+    })
+
+    it('deletes a closed tab for good', () => {
+      const harness = createHarness()
+      harness.actor.send({type: 'tab.add', tab: {id: 'posts', query: '*[_type == "post"]'}})
+      harness.actor.send({type: 'tab.add', tab: {id: 'pages', query: '*[_type == "page"]'}})
+      harness.actor.send({type: 'tab.close', id: 'posts'})
+      harness.actor.send({type: 'tab.close', id: 'pages'})
+
+      harness.actor.send({type: 'closedTab.delete', id: 'posts'})
+      expect(closedIds(harness)).toEqual(['pages'])
+      harness.actor.send({type: 'closedTab.restore', id: 'posts'})
+      expect(harness.tabs().map((tab) => tab.id)).not.toContain('posts')
+    })
+
+    it('purges a closed tab 30 days after it was closed', () => {
+      const closedAt = Date.parse('2026-03-01T12:00:00Z')
+      vi.useFakeTimers({now: closedAt})
+      const harness = createHarness()
+      harness.actor.send({type: 'tab.add', tab: {id: 'old', query: '*[_type == "old"]'}})
+      harness.actor.send({type: 'tab.close', id: 'old'})
+      vi.setSystemTime(new Date('2026-03-15T12:00:00Z'))
+      harness.actor.send({type: 'tab.add', tab: {id: 'recent', query: '*[_type == "recent"]'}})
+      harness.actor.send({type: 'tab.close', id: 'recent'})
+
+      vi.setSystemTime(closedAt + CLOSED_TAB_RETENTION_MS - 1)
+      const before = selectClosedTabs(harness.snapshot())
+      harness.actor.send({type: 'closedTabs.purge'})
+      expect(selectClosedTabs(harness.snapshot())).toBe(before)
+      expect(closedIds(harness)).toEqual(['recent', 'old'])
+
+      vi.setSystemTime(closedAt + CLOSED_TAB_RETENTION_MS)
+      harness.actor.send({type: 'closedTabs.purge'})
+      expect(closedIds(harness)).toEqual(['recent'])
+
+      // Closing a tab purges too
+      vi.setSystemTime(new Date('2026-04-14T12:00:00Z'))
+      harness.actor.send({type: 'tab.add', tab: {id: 'new', query: '*[_type == "new"]'}})
+      harness.actor.send({type: 'tab.close', id: 'new'})
+      expect(closedIds(harness)).toEqual(['new'])
+    })
+
+    it('restores a closed tab under a new id when an open tab took its id', () => {
+      const harness = createHarness()
+      harness.actor.send({type: 'tab.add', tab: {id: 'posts', query: '*[_type == "post"]'}})
+      harness.actor.send({type: 'tab.close', id: 'posts'})
+      harness.actor.send({type: 'tab.add', tab: {id: 'posts', query: '*'}})
+
+      harness.actor.send({type: 'closedTab.restore', id: 'posts'})
+      const tabs = harness.tabs()
+      const restored = tabs[tabs.length - 1]
+      expect(restored.id).not.toBe('posts')
+      expect(restored.query).toBe('*[_type == "post"]')
+      expect(harness.snapshot().context.activeTabId).toBe(restored.id)
+      expect(harness.runnerIds()).toEqual(tabs.map((tab) => tab.id).sort())
+    })
+
+    it('renames and unlinks the open and closed tabs linked to a shared query', () => {
+      const initial = createInitialState(defaults)
+      const tabs = [
+        createTab(initial.settings, {
+          id: 'pages',
+          title: 'Pages',
+          query: '*[_type == "page"]',
+          sharedId: 'shared-pages',
+        }),
+        createTab(initial.settings, {
+          id: 'pages-titles',
+          title: 'Pages',
+          query: '*[_type == "page"]{title}',
+          sharedId: 'shared-pages',
+        }),
+        createTab(initial.settings, {
+          id: 'posts',
+          title: 'Posts',
+          query: '*[_type == "post"]',
+          sharedId: 'shared-posts',
+        }),
+      ]
+      const harness = createHarness(withTabs(tabs))
+      harness.actor.send({type: 'tab.close', id: 'pages-titles'})
+
+      harness.actor.send({
+        type: 'sharedQuery.renamed',
+        sharedId: 'shared-pages',
+        title: 'All pages',
+      })
+      expect(harness.tabs().map((tab) => tab.title)).toEqual(['All pages', 'Posts'])
+      expect(selectClosedTabs(harness.snapshot())[0].tab.title).toBe('All pages')
+
+      harness.actor.send({type: 'sharedQuery.unshared', sharedId: 'shared-pages'})
+      expect(harness.tabs().map((tab) => tab.sharedId)).toEqual([undefined, 'shared-posts'])
+      expect(selectClosedTabs(harness.snapshot())[0].tab).toMatchObject({
+        id: 'pages-titles',
+        title: 'All pages',
+        sharedId: undefined,
+      })
+
+      // With no tab linked to it any more, neither list changes
+      const {tabs: openBefore, closedTabs: closedBefore} = harness.snapshot().context
+      harness.actor.send({type: 'sharedQuery.unshared', sharedId: 'shared-pages'})
+      expect(harness.tabs()).toBe(openBefore)
+      expect(selectClosedTabs(harness.snapshot())).toBe(closedBefore)
+    })
+
+    it('restores the closed tabs, and clears them with the storage', () => {
+      const initial = createInitialState(defaults)
+      const closed = {
+        tab: createTab(initial.settings, {id: 'posts', query: '*[_type == "post"]'}),
+        closedAt: new Date().toISOString(),
+      }
+      const harness = createHarness({...initial, closedTabs: [closed]})
+      expect(selectClosedTabs(harness.snapshot())).toEqual([closed])
+
+      harness.actor.send({type: 'storage.clear'})
+      expect(selectClosedTabs(harness.snapshot())).toEqual([])
+    })
+  })
+
+  it('opens saved queries as tabs after the open ones, once each, without switching tabs', () => {
+    const harness = createHarness()
+    const [first] = harness.tabs()
+    harness.actor.send({type: 'settings.update', settings: {perspective: 'drafts'}})
+
+    harness.actor.send({
+      type: 'savedQueries.open',
+      queries: [
+        {
+          key: 'pages',
+          tab: {title: 'Pages', query: '*[_type == "page"]', options: {perspective: 'raw'}},
+        },
+        // Already shown by a tab, or holding nothing a tab can show
+        {key: 'shown', tab: null},
+        {key: 'posts', tab: {query: '*[_type == "post"]'}},
+      ],
+    })
+
+    const tabs = harness.tabs()
+    expect(tabs.map((tab) => [tab.title, tab.query])).toEqual([
+      [undefined, ''],
+      ['Pages', '*[_type == "page"]'],
+      [undefined, '*[_type == "post"]'],
+    ])
+    // What a saved query does not state comes from the settings, as for any new tab
+    expect(tabs[1].options.perspective).toBe('raw')
+    expect(tabs[2].options.perspective).toBe('drafts')
+    expect(harness.snapshot().context.activeTabId).toBe(first.id)
+    expect(harness.runnerIds()).toEqual(tabs.map((tab) => tab.id).sort())
+    expect(selectPersistedState(harness.snapshot()).openedSavedQueries).toEqual([
+      'pages',
+      'shown',
+      'posts',
+    ])
+
+    // A recorded key never opens again, also in a batch with new ones, and a key opens once
+    harness.actor.send({
+      type: 'savedQueries.open',
+      queries: [
+        {key: 'posts', tab: {query: '*[_type == "post"]'}},
+        {key: 'authors', tab: {query: '*[_type == "author"]'}},
+        {key: 'authors', tab: {query: '*[_type == "author"]'}},
+      ],
+    })
+    expect(harness.tabs().map((tab) => tab.query)).toEqual([
+      '',
+      '*[_type == "page"]',
+      '*[_type == "post"]',
+      '*[_type == "author"]',
+    ])
+
+    // A tab opened afterwards still goes last
+    harness.actor.send({type: 'tab.add'})
+    expect(harness.tabs().map((tab) => tab.query)).toEqual([
+      '',
+      '*[_type == "page"]',
+      '*[_type == "post"]',
+      '*[_type == "author"]',
+      '',
+    ])
+    expect(harness.snapshot().context.openedSavedQueries).toEqual([
+      'pages',
+      'shown',
+      'posts',
+      'authors',
+    ])
+
+    const {tabs: before} = harness.snapshot().context
+    harness.actor.send({type: 'savedQueries.open', queries: [{key: 'pages', tab: {query: '*'}}]})
+    expect(harness.snapshot().context.tabs).toBe(before)
+  })
+
+  it('restores the saved queries opened as tabs, and keeps them when storage is cleared', () => {
+    const initial = createInitialState(defaults)
+    const harness = createHarness({...initial, openedSavedQueries: ['pages']})
+    harness.actor.send({type: 'savedQueries.open', queries: [{key: 'posts', tab: {query: '*'}}]})
+    expect(harness.tabs()).toHaveLength(2)
+
+    harness.actor.send({type: 'storage.clear'})
+    expect(harness.tabs()).toHaveLength(1)
+    expect(harness.snapshot().context.openedSavedQueries).toEqual(['pages', 'posts'])
+  })
+
+  it('reorders and hides export snippets, never all of them, and resets them when storage is cleared', () => {
+    const harness = createHarness()
+    harness.actor.send({
+      type: 'exportSnippets.update',
+      settings: {order: ['curl', 'astro', 'client', 'next-sanity', 'sveltekit', 'nuxt']},
+    })
+    harness.actor.send({
+      type: 'exportSnippets.update',
+      settings: {hidden: ['client', 'next-sanity', 'sveltekit', 'nuxt']},
+    })
+    expect(selectPersistedState(harness.snapshot()).exportSnippets).toEqual({
+      order: ['curl', 'astro', 'client', 'next-sanity', 'sveltekit', 'nuxt'],
+      hidden: ['client', 'next-sanity', 'sveltekit', 'nuxt'],
+    })
+
+    // Hiding the last two visible snippets is ignored
+    harness.actor.send({
+      type: 'exportSnippets.update',
+      settings: {hidden: ['client', 'curl', 'astro', 'next-sanity', 'sveltekit', 'nuxt']},
+    })
+    expect(harness.snapshot().context.exportSnippets.hidden).toEqual([
+      'client',
+      'next-sanity',
+      'sveltekit',
+      'nuxt',
+    ])
+
+    harness.actor.send({type: 'storage.clear'})
+    expect(harness.snapshot().context.exportSnippets).toEqual({
+      order: ['client', 'curl', 'next-sanity', 'astro', 'sveltekit', 'nuxt'],
+      hidden: [],
+    })
+  })
+
+  it('asks for a source map only while the Content Source Map features are on', () => {
+    const harness = createHarness()
+    expect(selectSourceMapEnabled(harness.snapshot())).toBe(false)
+    expect(selectSourceMapRequest(harness.snapshot())).toBeUndefined()
+
+    harness.actor.send({type: 'response.update', settings: {sourceMapEnabled: true}})
+    expect(selectSourceMapRequest(harness.snapshot())).toBe(true)
+    harness.actor.send({
+      type: 'response.update',
+      settings: {resultSourceMap: 'withKeyArraySelector'},
+    })
+    expect(selectSourceMapRequest(harness.snapshot())).toBe('withKeyArraySelector')
+
+    harness.actor.send({type: 'response.update', settings: {sourceMapEnabled: false}})
+    expect(selectSourceMapEnabled(harness.snapshot())).toBe(false)
+    expect(selectSourceMapRequest(harness.snapshot())).toBeUndefined()
+  })
+
+  it('updates the response settings, persists them, and restores the defaults when storage is cleared', () => {
+    const harness = createHarness()
+    expect(harness.snapshot().context.response.resolveSyncTags).toBe(true)
+    harness.actor.send({type: 'response.update', settings: {resolveSyncTags: false}})
+    harness.actor.send({
+      type: 'response.update',
+      settings: {sourceMapEnabled: true, resultSourceMap: 'withKeyArraySelector'},
+    })
+    expect(selectPersistedState(harness.snapshot()).response).toEqual({
+      resolveSyncTags: false,
+      sourceMapEnabled: true,
+      resultSourceMap: 'withKeyArraySelector',
+    })
+
+    harness.actor.send({type: 'storage.clear'})
+    expect(harness.snapshot().context.response).toEqual({
+      resolveSyncTags: true,
+      sourceMapEnabled: false,
+      resultSourceMap: true,
+    })
+  })
+
+  it('updates the editor settings, persists them, and turns them back on when storage is cleared', () => {
+    const harness = createHarness()
+    harness.actor.send({type: 'editor.update', settings: {autoFormatOnResize: false}})
+    expect(selectPersistedState(harness.snapshot()).editor).toEqual({autoFormatOnResize: false})
+
+    harness.actor.send({type: 'storage.clear'})
+    expect(harness.snapshot().context.editor).toEqual({autoFormatOnResize: true})
+  })
+
+  it('updates the AI settings, persists them, and turns them all back on when storage is cleared', () => {
+    const harness = createHarness()
+    harness.actor.send({type: 'ai.update', settings: {generateMutations: false}})
+    harness.actor.send({type: 'ai.update', settings: {enabled: false}})
+    expect(selectPersistedState(harness.snapshot()).ai).toEqual({
+      enabled: false,
+      generateQuery: true,
+      editQuery: true,
+      fixLint: true,
+      generateMutations: false,
+      explainQuery: true,
+    })
+
+    harness.actor.send({type: 'storage.clear'})
+    expect(harness.snapshot().context.ai).toEqual({
+      enabled: true,
+      generateQuery: true,
+      editQuery: true,
+      fixLint: true,
+      generateMutations: true,
+      explainQuery: true,
     })
   })
 
@@ -417,7 +845,7 @@ describe('visionMachine', () => {
     harness.actor.send({type: 'settings.update', settings: {perspective: 'drafts'}})
     harness.actor.send({type: 'tab.add', tab: {query: 'extra'}})
     harness.actor.send({type: 'sidebar.toggle'})
-    harness.actor.send({type: 'panel.toggle', panel: 'params'})
+    harness.actor.send({type: 'panel.toggle', panel: 'request'})
     harness.actor.send({type: 'drawer.toggle', drawer: 'settings'})
     harness.actor.send({type: 'dialog.open', dialog: 'shortcuts'})
 
@@ -427,12 +855,57 @@ describe('visionMachine', () => {
     expect(tabs).toHaveLength(1)
     expect(tabs[0].id).not.toBe(original.id)
     expect(tabs[0].query).toBe('')
-    expect(harness.snapshot().context.settings.perspective).toBe('global')
+    expect(harness.snapshot().context.settings.perspective).toBe('published')
     expect(harness.runnerIds()).toEqual([tabs[0].id])
     expect(harness.snapshot().matches({sidebar: 'collapsed'})).toBe(true)
-    expect(isPanelExpanded(harness.snapshot(), 'params')).toBe(true)
+    expect(isPanelExpanded(harness.snapshot(), 'request')).toBe(false)
     expect(selectOpenDrawer(harness.snapshot())).toBeNull()
     expect(selectOpenDialog(harness.snapshot())).toBeNull()
     expect(localStorage.getItem(getVisionStorageKey('proj'))).toBeNull()
+  })
+
+  it('syncs incoming storage updates without stealing the active tab or window layout', () => {
+    const initial = createInitialState(defaults)
+    const tabA = createTab(initial.settings, {id: 'a', query: '*[_type == "a"]'})
+    const tabB = createTab(initial.settings, {id: 'b', query: '*[_type == "b"]'})
+    const persisted = {...initial, tabs: [tabA, tabB], activeTabId: 'a'}
+    const harness = createHarness(persisted)
+
+    harness.actor.send({type: 'sidebar.toggle'})
+    harness.actor.send({type: 'panel.toggle', panel: 'request'})
+
+    const tabC = createTab(initial.settings, {id: 'c', query: '*[_type == "c"]'})
+    harness.actor.send({
+      type: 'storage.sync',
+      state: {
+        ...persisted,
+        tabs: [{...tabA, query: '*[_type == "a"]{title}'}, tabB, tabC],
+        activeTabId: 'c',
+        sidebar: {expanded: false, drawer: null},
+        panels: {...persisted.panels, request: false},
+      },
+    })
+
+    expect(harness.tabs().map((t) => t.id)).toEqual(['a', 'b', 'c'])
+    expect(harness.runnerIds()).toEqual(['a', 'b', 'c'])
+    // Active tab and window chrome stay local to this window
+    expect(harness.snapshot().context.activeTabId).toBe('a')
+    expect(harness.snapshot().matches({sidebar: 'expanded'})).toBe(true)
+    expect(isPanelExpanded(harness.snapshot(), 'request')).toBe(true)
+    // Only the tab whose query/params changed gets a syncRevision bump
+    expect(harness.snapshot().context.syncRevisions).toEqual({a: 1})
+
+    // When the active tab itself was closed in another window, fall back to its neighbour
+    harness.actor.send({
+      type: 'storage.sync',
+      state: {
+        ...persisted,
+        tabs: [tabB, tabC],
+        activeTabId: 'c',
+      },
+    })
+    expect(harness.tabs().map((t) => t.id)).toEqual(['b', 'c'])
+    expect(harness.runnerIds()).toEqual(['b', 'c'])
+    expect(harness.snapshot().context.activeTabId).toBe('b')
   })
 })

@@ -1,17 +1,15 @@
 import {render, screen, waitFor} from '@testing-library/react'
-import {
-  LATEST,
-  type ReleaseDocument,
-  useActiveReleases,
-  usePerspective,
-  useReleasesIds,
-} from 'sanity'
+import {type ReleaseDocument, usePerspective} from 'sanity'
 import {describe, expect, it, type Mock, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
+import {useActiveReleases} from '../../../../../../core/releases/store/useActiveReleases'
+import {useReleasesIds} from '../../../../../../core/releases/store/useReleasesIds'
+import {LATEST} from '../../../../../../core/releases/util/const'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
 import {useDocumentPane} from '../../../useDocumentPane'
-import {DeletedDocumentBanners} from '../DeletedDocumentBanners'
+import {useArchivedSelectedReleaseBanner, useDeletedDocumentBanner} from '../DeletedDocumentBanners'
+import {DocumentBannerView} from '../DocumentBanner'
 
 vi.mock('../../../useDocumentPane', () => ({
   useDocumentPane: vi.fn(),
@@ -21,17 +19,41 @@ vi.mock('sanity', async () => {
   const sanity = await vi.importActual('sanity')
   return {
     ...sanity,
-    useReleasesIds: vi.fn(),
-    useActiveReleases: vi.fn(),
     usePerspective: vi.fn(),
-    useArchivedReleases: vi.fn(),
   }
 })
+vi.mock('../../../../../../core/releases/store/useReleasesIds', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useReleasesIds: vi.fn(),
+}))
+vi.mock('../../../../../../core/releases/store/useActiveReleases', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useActiveReleases: vi.fn(),
+}))
+vi.mock('../../../../../../core/releases/store/useArchivedReleases', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useArchivedReleases: vi.fn(),
+}))
 
 const mockUseDocumentPane = useDocumentPane as Mock<typeof useDocumentPane>
 const mockUseReleasesIds = useReleasesIds as Mock<typeof useReleasesIds>
 const mockUseActiveReleases = useActiveReleases as Mock<typeof useActiveReleases>
 const mockUsePerspective = usePerspective as Mock<typeof usePerspective>
+
+/** The pane values both banners read besides the ones each test sets. */
+const PANE: Partial<ReturnType<typeof useDocumentPane>> = {
+  ready: true,
+  views: [],
+  activeViewId: null,
+  isPermissionsLoading: false,
+  editState: null,
+}
+
+function DeletedDocumentBanners() {
+  const deleted = useDeletedDocumentBanner()
+  const archived = useArchivedSelectedReleaseBanner()
+  return <DocumentBannerView banner={deleted ?? archived} />
+}
 
 const renderTest = async () => {
   const wrapper = await createTestProvider({resources: [structureUsEnglishLocaleBundle]})
@@ -54,6 +76,7 @@ describe('DeletedDocumentBanners', () => {
       releasesIds: [],
     })
     mockUseDocumentPane.mockReturnValue({
+      ...PANE,
       isDeleted: false,
       isDeleting: false,
       documentId: 'test',
@@ -83,10 +106,10 @@ describe('DeletedDocumentBanners', () => {
       releasesIds: [mockReleaseDocument._id],
     })
     mockUseDocumentPane.mockReturnValue({
+      ...PANE,
       documentId: 'foo',
       isDeleted: true,
       isDeleting: false,
-      ready: true,
     } as ReturnType<typeof useDocumentPane>)
 
     await renderTest()
@@ -117,6 +140,7 @@ describe('DeletedDocumentBanners', () => {
     })
 
     mockUseDocumentPane.mockReturnValue({
+      ...PANE,
       isDeleted: true,
       isDeleting: false,
       documentId: 'test-document',
@@ -124,14 +148,28 @@ describe('DeletedDocumentBanners', () => {
 
     await renderTest()
 
-    const fallbackBanner = screen.queryByTestId('deleted-document-banner')
-    const bundleBanner = screen.queryByTestId('deleted-release-banner')
-
-    expect(bundleBanner).toBeNull()
     await waitFor(() => {
-      if (fallbackBanner) {
-        expect(fallbackBanner).toBeInTheDocument()
-      }
+      expect(screen.getByTestId('deleted-document-banner')).toBeInTheDocument()
+    })
+    expect(screen.queryByTestId('deleted-release-banner')).toBeNull()
+  })
+
+  it('shows the deleted document banner while the permissions load', async () => {
+    mockUsePerspective.mockReturnValue({
+      selectedPerspective: 'drafts',
+    } as ReturnType<typeof usePerspective>)
+    mockUseDocumentPane.mockReturnValue({
+      ...PANE,
+      isPermissionsLoading: true,
+      isDeleted: true,
+      isDeleting: false,
+      documentId: 'test-document',
+    } as ReturnType<typeof useDocumentPane>)
+
+    await renderTest()
+
+    await waitFor(() => {
+      expect(screen.getByTestId('deleted-document-banner')).toBeInTheDocument()
     })
   })
 })

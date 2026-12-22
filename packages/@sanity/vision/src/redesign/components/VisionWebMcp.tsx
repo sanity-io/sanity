@@ -1,9 +1,10 @@
 import {EditorState} from '@codemirror/state'
-import {useEffect} from 'react'
-import {type Schema, useSchema, useTranslation} from 'sanity'
-import {useEffectEvent} from 'use-effect-event'
+import {useEffect, useEffectEvent} from 'react'
+import {type Schema, useSchema} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 
 import {visionLocaleNamespace} from '../../i18n'
+import {stringifyParams} from '../../util/stringifyParams'
 import {useResolvedRequest} from '../hooks/useResolvedRequest'
 import {type VisionTab} from '../store/types'
 import {useVisionActor, useVisionSelector} from '../store/VisionActorContext'
@@ -234,7 +235,7 @@ export function VisionWebMcp({tab}: {tab: VisionTab}) {
           typeof input.title === 'string' && input.title.trim() ? input.title : undefined
         actorRef.send({
           type: 'tab.add',
-          tab: {query, rawParams: JSON.stringify(params, null, 2), title, options: tab.options},
+          tab: {query, rawParams: stringifyParams(params), title, options: tab.options},
           fetch: input.run === false ? undefined : 'generated',
         })
         return text(`Opened the query in a new tab${input.run === false ? '' : ' and ran it'}.`)
@@ -363,7 +364,6 @@ export function VisionWebMcp({tab}: {tab: VisionTab}) {
         .catch(() => undefined)
     }
     return () => controller.abort()
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- useEffectEvent callbacks must not be listed
   }, [])
 
   return null

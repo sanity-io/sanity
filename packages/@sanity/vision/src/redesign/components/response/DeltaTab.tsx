@@ -1,9 +1,9 @@
-import {Badge, Button, Card, Label, Select, Stack, TextInput} from '@sanity/ui'
-import {Code} from '@sanity/ui/code'
-import {useCallback, useEffect, useState} from 'react'
-import {useTranslation} from 'sanity'
-import {Text, Box, Flex, Grid} from 'ui5'
+import {Badge, Card, Label, Select, Stack, TextInput} from '@sanity/ui'
+import {useCallback, useEffect, useId, useState} from 'react'
+import {useTranslation} from 'sanity/i18n'
+import {Text, Box, Flex, Grid, Button} from 'ui5'
 
+import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
 import {type QueryRequest} from '../../store/types'
 import {
@@ -14,6 +14,7 @@ import {
   loadRevision,
   loadRevisions,
 } from '../../util/deltaQuery'
+import {HighlightedCode} from '../HighlightedCode'
 import * as styles from '../redesign.module.css'
 import {JsonEditor} from './JsonEditor'
 
@@ -91,10 +92,11 @@ export function useDeltaPanel(): DeltaPanel {
         beforeText: toText(before),
       }))
     } catch (error) {
+      const loadError = error instanceof Error ? error.message : String(error)
       setState((current) => ({
         ...current,
         loading: false,
-        loadError: error instanceof Error ? error.message : String(error),
+        loadError,
       }))
     }
   }, [])
@@ -115,9 +117,10 @@ export function useDeltaPanel(): DeltaPanel {
           current[key] === revision ? {...current, [textKey]: toText(document)} : current,
         )
       } catch (error) {
+        const loadError = error instanceof Error ? error.message : String(error)
         setState((current) => ({
           ...current,
-          loadError: error instanceof Error ? error.message : String(error),
+          loadError,
         }))
       }
     },
@@ -159,7 +162,9 @@ export interface DeltaTabProps {
  */
 export function DeltaTab({delta, request}: DeltaTabProps) {
   const {t} = useTranslation(visionLocaleNamespace)
+  const telemetry = useVisionTelemetry()
   const {state} = delta
+  const documentIdInputId = useId()
   const query = request?.query.trim() ? request.query : ''
   // The params by value, so a new object with the same params does not evaluate again
   const paramsKey = JSON.stringify(request?.params ?? {})
@@ -218,6 +223,11 @@ export function DeltaTab({delta, request}: DeltaTabProps) {
     readDocumentValue(state.afterText),
   )
   const client = request?.client
+  const load = () => {
+    if (!client) return
+    telemetry.deltaLoaded()
+    void delta.load(client, state.documentId)
+  }
   const formatTime = new Intl.DateTimeFormat(undefined, {dateStyle: 'medium', timeStyle: 'medium'})
   const revisionOptions = (state.revisions ?? []).map((revision) => (
     <option key={revision.id} value={revision.id}>
@@ -231,6 +241,7 @@ export function DeltaTab({delta, request}: DeltaTabProps) {
   return (
     // Scrolls only in a drawer too short for the least room the documents take
     <Flex
+      className={styles.nestedScroll}
       data-testid="vision-delta"
       flexDirection="column"
       gap={4}
@@ -244,15 +255,16 @@ export function DeltaTab({delta, request}: DeltaTabProps) {
       <Flex alignItems="flex-end" flexShrink={0} gap={2}>
         <Box flexBasis="0%" flexGrow={1}>
           <Stack gap={2}>
-            <Label muted size={0}>
+            <Label as="label" htmlFor={documentIdInputId} muted size={0}>
               {t('vision.delta.document-id')}
             </Label>
             <TextInput
               data-testid="vision-delta-document-id"
               fontSize={1}
+              id={documentIdInputId}
               onChange={(event) => delta.setDocumentId(event.currentTarget.value)}
               onKeyDown={(event) => {
-                if (event.key === 'Enter' && client) void delta.load(client, state.documentId)
+                if (event.key === 'Enter') load()
               }}
               padding={2}
               value={state.documentId}
@@ -262,11 +274,10 @@ export function DeltaTab({delta, request}: DeltaTabProps) {
         <Button
           data-testid="vision-delta-load"
           disabled={!client || !state.documentId.trim() || state.loading}
-          fontSize={1}
+          // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+          level="secondary"
           loading={state.loading}
-          mode="ghost"
-          onClick={() => client && void delta.load(client, state.documentId)}
-          padding={2}
+          onClick={load}
           text={t('vision.delta.load')}
         />
       </Flex>
@@ -363,13 +374,16 @@ function DeltaResult(props: {
   const {t} = useTranslation(visionLocaleNamespace)
   return (
     <Flex
+      className={styles.nestedScroll}
       data-testid="vision-delta-result"
       flexDirection="column"
       gap={3}
       minHeight="0"
       overflow="auto"
-      // Room for the last line of text, which Text draws a few pixels below its box
+      // Room for the first and last lines of text, which `Label` and `Text` draw a few pixels
+      // outside their trimmed boxes, where this container's `overflow` would clip them
       paddingBottom={2}
+      paddingTop={1}
     >
       <Flex alignItems="center" flexShrink={0} gap={2}>
         <Label muted size={0}>
@@ -418,9 +432,12 @@ function DeltaResult(props: {
       )}
       {evaluation.status === 'done' && typeof evaluation.value !== 'boolean' && (
         <Card border className={styles.drawerScroller} padding={3} radius={2}>
-          <Code data-testid="vision-delta-value" size={1}>
-            {JSON.stringify(evaluation.value, null, 2) ?? 'null'}
-          </Code>
+          <HighlightedCode
+            code={JSON.stringify(evaluation.value, null, 2) ?? 'null'}
+            data-testid="vision-delta-value"
+            language="json"
+            size={1}
+          />
         </Card>
       )}
     </Flex>

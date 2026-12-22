@@ -13,7 +13,7 @@ const mockUseDocumentPreviewStore = vi.mocked(useDocumentPreviewStore)
 
 function mockObservedDocument(observe: () => unknown) {
   mockUseDocumentPreviewStore.mockReturnValue({
-    unstable_observeDocument: observe,
+    observeDocument: observe,
   } as unknown as DocumentPreviewStore)
 }
 
