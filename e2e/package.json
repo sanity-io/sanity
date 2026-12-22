@@ -31,7 +31,7 @@
     "@vitejs/plugin-basic-ssl": "^2.3.0",
     "esbuild": "catalog:",
     "fflate": "^0.8.4",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "vite": "catalog:",
     "vitest": "catalog:"
   },

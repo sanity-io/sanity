@@ -14,7 +14,7 @@
     "start": "sanity preview --port 3339"
   },
   "dependencies": {
-    "@formatjs/intl-segmenter": "^12.3.6",
+    "@formatjs/intl-segmenter": "^12.3.7",
     "@repo/utils": "workspace:*",
     "@sanity/google-maps-input": "^7.0.2",
     "@sanity/icons": "^5.4.1",

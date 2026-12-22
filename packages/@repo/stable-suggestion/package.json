@@ -23,11 +23,11 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.17.0",
+    "@anthropic-ai/sdk": "^1.24.0",
     "@repo/utils": "workspace:*",
     "@sanity/client": "catalog:",
     "semver": "^7.8.6",
-    "tsx": "^4.23.15"
+    "tsx": "^4.23.16"
   },
   "devDependencies": {
     "@repo/test-config": "workspace:*",
