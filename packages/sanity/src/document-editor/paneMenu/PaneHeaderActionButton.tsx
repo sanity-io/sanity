@@ -3,14 +3,15 @@ import {type MouseEvent, useCallback, useId} from 'react'
 import {useTranslation} from 'sanity/i18n'
 import {useIntentLink} from 'sanity/router'
 
-import {StatusButton} from '../../../core/components/StatusButton'
-import {useI18nText} from '../../../core/i18n/hooks/useI18nText'
-import {Button} from '../../../ui-components/button/Button'
-import {Menu} from '../../../ui-components/menu/Menu'
-import {MenuButton} from '../../../ui-components/menuButton/MenuButton'
-import {type Intent} from '../../structureBuilder/Intent'
+import {StatusButton} from '../../core/components/StatusButton'
+import {useI18nText} from '../../core/i18n/hooks/useI18nText'
+import {Button} from '../../ui-components/button/Button'
+import {Menu} from '../../ui-components/menu/Menu'
+import {MenuButton} from '../../ui-components/menuButton/MenuButton'
+import {type _PaneMenuGroup, type _PaneMenuItem, type PaneMenuItem} from '../paneMenuNodes'
 import {PaneMenuButtonItem} from './PaneMenuButtonItem'
-import {type _PaneMenuGroup, type _PaneMenuItem} from './types'
+
+type Intent = NonNullable<PaneMenuItem['intent']>
 
 function getDisabledReason(node: _PaneMenuItem) {
   if (!node.disabled) {

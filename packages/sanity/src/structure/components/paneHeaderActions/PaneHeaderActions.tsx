@@ -10,13 +10,13 @@ import {
   isNotMenuNodeButton,
   resolveMenuNodes,
 } from '../../../document-editor/header/menuNodes'
+import {PaneContextMenuButton} from '../../../document-editor/paneMenu/PaneContextMenuButton'
+import {PaneHeaderActionButton} from '../../../document-editor/paneMenu/PaneHeaderActionButton'
 import {
   type PaneMenuItem,
   type PaneMenuItemGroup,
   type StructureToolPaneActionHandler,
 } from '../../types'
-import {PaneContextMenuButton} from '../pane/PaneContextMenuButton'
-import {PaneHeaderActionButton} from '../pane/PaneHeaderActionButton'
 import {PaneHeaderCreateButton} from './PaneHeaderCreateButton'
 
 function isNonNullable<T>(value: T): value is NonNullable<T> {
