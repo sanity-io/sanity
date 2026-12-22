@@ -85,6 +85,14 @@ function isUserSchemaFile(id: string, schemaRootDir: string): boolean {
   return SOURCE_FILE_EXTENSIONS.some((ext) => clean.endsWith(ext))
 }
 
+function sortBy<T>(items: T[], getKey: (item: T) => string): T[] {
+  return items.toSorted((a, b) => {
+    const [keyA, keyB] = [getKey(a), getKey(b)]
+    if (keyA === keyB) return 0
+    return keyA < keyB ? -1 : 1
+  })
+}
+
 function formatDiagnosticsError(diagnostics: OutlinerDiagnostic[]): Error {
   const lines = diagnostics.map(
     (d) =>
@@ -206,9 +214,10 @@ export function sanityValidationOutlinerPlugin(
     }
   }
 
+  // Files finish loading in any order, and the same schema must always give the same bundle
   function buildManifest(): ValidationManifest {
     const entries: ValidationManifestEntry[] = []
-    for (const res of results.values()) {
+    for (const res of sortBy([...results.values()], (result) => result.filePath)) {
       if (res.sites.length === 0) continue
       entries.push({
         file: path.relative(schemaRootDir, res.filePath),
@@ -228,7 +237,7 @@ export function sanityValidationOutlinerPlugin(
       mode: options.mode,
       schemaEntry: path.relative(schemaRootDir, schemaEntryAbs),
       entries,
-      diagnostics: [...collectedDiagnostics],
+      diagnostics: sortBy(collectedDiagnostics, (diagnostic) => diagnostic.file),
     }
   }
 

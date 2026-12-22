@@ -4,16 +4,42 @@
     {
       "type": "sanity.function.document",
       "name": "validate-on-write",
-      "src": "functions/validate-on-write",
+      "src": "dist/functions/validate-on-write",
       "memory": 1,
       "timeout": 30,
       "event": {
         "on": ["create", "update"],
-        "filter": "_type in ['serverValidatedArticle'] && (!defined(_stamp.rev) || _stamp.rev != _rev || _stamp.pending > 0)",
+        "filter": "(_type == 'serverValidatedArticle' || (_type == 'species' && string::startsWith(_id, 'versions.r0IWxZEkm.'))) && (!defined(_stamp.rev) || _stamp.rev != _rev || _stamp.pending > 0)",
         "includeDrafts": true,
         "includeAllVersions": true,
-        "resource": {"type": "dataset", "id": "ppsg7ml5.test"}
+        "resource": {
+          "type": "dataset",
+          "id": "ppsg7ml5.test"
+        }
       }
+    },
+    {
+      "type": "sanity.access.robot",
+      "name": "validate-on-demand-token",
+      "label": "Reads documents in the validate-on-demand Function",
+      "memberships": [
+        {
+          "resourceType": "project",
+          "resourceId": "ppsg7ml5",
+          "roleNames": ["viewer"]
+        }
+      ]
+    },
+    {
+      "type": "sanity.function.pubsub",
+      "name": "validate-on-demand",
+      "src": "dist/functions/validate-on-demand",
+      "memory": 1,
+      "timeout": 300,
+      "env": {
+        "SANITY_VALIDATION_DATASET": "test"
+      },
+      "robotToken": "$.resources.validate-on-demand-token.token"
     }
   ]
 }

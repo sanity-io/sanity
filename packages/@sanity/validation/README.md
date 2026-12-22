@@ -49,6 +49,57 @@ If you already have some target documents in memory, pass `getLocalReferenceType
 Return `undefined` to let validation look up the target as usual.
 When validating release versions, the validator uses the release's lookup.
 
+## Validating in Sanity Functions
+
+Two Functions can validate documents with the rules in a Studio's schema: `validate-on-write` stamps documents when they change, and `validate-on-demand` validates what it is given and writes nothing. This is a beta.
+
+Build them before each deploy. This needs `rolldown` and `oxc-parser` as dev dependencies, and fails if a rule cannot run without the Studio. Install `@sanity/validation` as a direct dependency.
+
+```ts
+import {buildValidationFunctions} from '@sanity/validation/build'
+
+await buildValidationFunctions({schema: 'schemaTypes/index.ts', outDir: 'dist/functions'})
+```
+
+Add the ones you need to the Blueprint. `validate-on-demand` reads the dataset in `SANITY_VALIDATION_DATASET`, and needs a robot token because a pubsub Function gets none by default:
+
+```ts
+defineRobotToken({
+  name: 'validation-reader',
+  memberships: [{resourceType: 'project', resourceId: '<project-id>', roleNames: ['viewer']}],
+}),
+definePubSubFunction({
+  name: 'validate-on-demand',
+  src: 'dist/functions/validate-on-demand',
+  memory: 1,
+  timeout: 300,
+  robotToken: '$.resources.validation-reader.token',
+  env: {SANITY_VALIDATION_DATASET: 'production'},
+}),
+```
+
+Then validate stored documents, or content that is not stored, from a script or any Function:
+
+```ts
+import {validate} from '@sanity/validation/on-demand'
+
+const {results} = await validate(client, {
+  documents: [{id: 'drafts.article-1'}, {value: {_type: 'article', title: 'Hello'}}],
+})
+```
+
+A Function in the same Blueprint can use `invoke` from `@sanity/functions` instead, which needs no Stack ID:
+
+```ts
+const response = await invoke('validate-on-demand', {context, event: {data: request}}, {sync: true})
+```
+
+- `validate` takes the Blueprint Stack from the `stackId` option, the client's `stackId`, or `SANITY_VALIDATION_STACK_ID`. Without those it looks the Stack up, which needs a token that may read Blueprints. The default token of a Function may not.
+- `status` is `valid`, `invalid`, or `failed` when a check could not run, for example because the document does not exist.
+- `checks` has `sanity.schemaRules` for the declared rules, and one check for each custom validator. `deferred: 'skip'` leaves the custom validators out: they are `notChecked`, and `status` does not cover them.
+- `schemaVersion` changes with the rules, and with the code that runs them. Pass it in the request to fail when other rules are deployed.
+- The schema module has to export every type it uses. Types that plugins add are not in it.
+
 ## Cancellation
 
 ```ts

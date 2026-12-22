@@ -5,17 +5,18 @@
  *   blueprint event would.
  * - The HTTP Function is served at `http://localhost:3334/validate`.
  *
- * Run with `pnpm tsx serverValidation/simulate.ts` from `dev/test-studio`, with a token that can
- * write to the dataset in `SANITY_AUTH_TOKEN`.
+ * Run with `pnpm tsx serverValidation/build.ts && node serverValidation/dist/simulate/index.js` from
+ * `dev/test-studio`, with a token that can write to the dataset in `SANITY_AUTH_TOKEN`.
  */
 import {createServer} from 'node:http'
 
 import {type ClientConfig, createClient} from '@sanity/client'
 import {type SanityDocument} from '@sanity/types'
 
-import {SERVER_VALIDATED_TYPE_NAMES} from './bundle'
+import {createValidateOnWriteHandler} from '../../../packages/@sanity/validation/src/serverValidation/functionHandlers'
+import {validator} from './bundle'
 import {handleValidateRequest} from './functions/validate-http'
-import {handler as validateOnWrite} from './functions/validate-on-write'
+import {STAMPED_DOCUMENTS_FILTER} from './scope'
 
 const token = process.env.SANITY_AUTH_TOKEN
 if (!token) throw new Error('Set SANITY_AUTH_TOKEN to a token that can write to the dataset')
@@ -30,6 +31,8 @@ const clientOptions: ClientConfig = {
 const client = createClient({...clientOptions, perspective: 'raw'})
 const port = Number(process.env.PORT ?? 3334)
 
+const validateOnWrite = createValidateOnWriteHandler(validator)
+
 function invoke(document: SanityDocument) {
   validateOnWrite({context: {clientOptions}, event: {data: document}}).catch((error: unknown) => {
     console.error(`${document._id}@${document._rev}: failed`, error)
@@ -38,8 +41,8 @@ function invoke(document: SanityDocument) {
 
 client
   .listen(
-    '*[_type in $types]',
-    {types: SERVER_VALIDATED_TYPE_NAMES},
+    `*[${STAMPED_DOCUMENTS_FILTER}]`,
+    {},
     {includeResult: true, includeAllVersions: true, visibility: 'query'},
   )
   .subscribe((event) => {
@@ -48,9 +51,7 @@ client
   })
 
 if (process.argv.includes('--backfill')) {
-  const documents = await client.fetch<SanityDocument[]>('*[_type in $types]', {
-    types: SERVER_VALIDATED_TYPE_NAMES,
-  })
+  const documents = await client.fetch<SanityDocument[]>(`*[${STAMPED_DOCUMENTS_FILTER}]`)
   documents.forEach(invoke)
 }
 

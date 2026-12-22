@@ -1,5 +1,10 @@
 {
   "extends": "@repo/tsconfig/base.json",
   "include": ["./src", "./test"],
-  "compilerOptions": {"rootDir": ".", "customConditions": ["monorepo"]}
+  "compilerOptions": {
+    // `src/build.ts` bundles `@repo/validation-outliner-spike`
+    "rootDir": "../..",
+    "customConditions": ["monorepo"],
+    "types": ["node"]
+  }
 }

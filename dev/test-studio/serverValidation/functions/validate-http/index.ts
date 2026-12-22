@@ -1,6 +1,6 @@
 import {type SanityClient} from '@sanity/client'
-import {type SanityDocument} from '@sanity/types'
 
+import {validateOnDemand} from '../../../../../packages/@sanity/validation/src/serverValidation/validateOnDemand'
 import {
   getServerValidationState,
   SERVER_VALIDATED_TYPE_NAMES,
@@ -29,7 +29,7 @@ function json(body: unknown, status = 200): Response {
 /**
  * `/validate`:
  *
- * - `POST {document}` validates a document on demand, without storing anything.
+ * - `POST {documents}` validates documents on demand, like the `validate-on-demand` Function.
  * - `GET ?releaseId=` returns Tier 1 for a release: whether it can be published, and why not.
  * - `GET ?documentId=` returns Tier 2 for a document: its findings at their paths.
  */
@@ -41,15 +41,13 @@ export async function handleValidateRequest(
   if (url.pathname !== '/validate') return json({error: 'Not found'}, 404)
 
   if (request.method === 'POST') {
-    const body: unknown = await request.json()
-    const document =
-      typeof body === 'object' && body !== null && 'document' in body ? body.document : undefined
-    if (typeof document !== 'object' || document === null || !('_type' in document)) {
-      return json({error: 'Expected a body of {document}'}, 400)
-    }
-    return json(
-      await validator.validate(document as SanityDocument, {client, signal: request.signal}),
-    )
+    const response = await validateOnDemand(await request.json(), {
+      client,
+      validator,
+      schemaVersion: 'local',
+      signal: request.signal,
+    })
+    return json(response)
   }
 
   if (request.method !== 'GET') return json({error: 'Method not allowed'}, 405)
@@ -61,7 +59,7 @@ export async function handleValidateRequest(
     >(
       RELEASE_STATUS_QUERY,
       {releaseId, types: SERVER_VALIDATED_TYPE_NAMES},
-      {signal: request.signal},
+      {signal: request.signal, perspective: 'raw'},
     )
     return json({
       releaseId,

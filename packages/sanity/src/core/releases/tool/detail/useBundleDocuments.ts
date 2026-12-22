@@ -23,6 +23,11 @@ import {schedulerYield} from '../../../util/schedulerYield'
 import {validateDocumentWithReferences, type ValidationStatus} from '../../../validation'
 import {RELEASES_STUDIO_CLIENT_OPTIONS} from '../../util/releasesClient'
 
+/** Groups stay small with server validation too: `mergeMapArray` gets slow with long arrays. */
+const BATCH_SIZE = 5
+/** Each group starts this much later than the previous one, unless the server validates. */
+const BATCH_INTERVAL_MS = 100
+
 const bundleDocumentsCache: Record<string, BundleDocumentsObservableResult> = Object.create(null)
 
 /** @internal */
@@ -96,6 +101,10 @@ const buildBundleDocumentsObservable = ({
   apiVersion = RELEASES_STUDIO_CLIENT_OPTIONS.apiVersion,
   serverValidationTypes = [],
 }: Omit<BundleDocumentsObservableOptions, 'cacheKey'>): BundleDocumentsObservableResult => {
+  // The delays keep validation from blocking the main thread. With server validation, most documents
+  // only have their `_stamp` read, and validating the others already waits for idle time.
+  const batchInterval = serverValidationTypes.length > 0 ? 0 : BATCH_INTERVAL_MS
+
   // Helper function to create validation observable
   const createValidationObservable = (ctx: any, document: SanityDocument) => {
     if (skipValidation?.(document)) {
@@ -165,7 +174,7 @@ const buildBundleDocumentsObservable = ({
   // Used to process documents as to not overwhelm the main thread
   const processDocumentIdsGroup = (documentIdsGroup: string[], groupIndex: number) => {
     // On the first batch there is no delay
-    const batchDelay = groupIndex === 0 ? 0 : 100
+    const batchDelay = groupIndex === 0 ? 0 : batchInterval
 
     return of(documentIdsGroup).pipe(
       delay(batchDelay),
@@ -188,10 +197,9 @@ const buildBundleDocumentsObservable = ({
         // Process in smaller groups as to not overwhelm the main thread
         // depending on the browser it can handle a different number of calls at once, this felt like a good balance
         // given the tests done
-        const batchSize = 5
         const documentIdsGroups = []
-        for (let i = 0; i < documentIds.length; i += batchSize) {
-          documentIdsGroups.push(documentIds.slice(i, i + batchSize))
+        for (let i = 0; i < documentIds.length; i += BATCH_SIZE) {
+          documentIdsGroups.push(documentIds.slice(i, i + BATCH_SIZE))
         }
 
         // Process all batches and collect all results
@@ -202,7 +210,7 @@ const buildBundleDocumentsObservable = ({
             // This means that technically one might expect it to take longer to get all the results, but
             // It makes the user experience better as it is not overwhelming the main thread
             // And it allows for the browser to more easily handle the requests
-            processDocumentIdsGroup(batch, batchIndex).pipe(delay(batchIndex * 100)),
+            processDocumentIdsGroup(batch, batchIndex).pipe(delay(batchIndex * batchInterval)),
           ),
         ).pipe(
           // Flatten all batch results into a single array
