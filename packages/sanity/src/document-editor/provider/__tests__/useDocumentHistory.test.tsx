@@ -5,35 +5,35 @@ import {defineField, defineType, type PerspectiveContextValue, type SanityDocume
 import {PerspectiveContext} from 'sanity/_singletons'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {useSchema} from '../../../../core/hooks/useSchema'
+import {useSchema} from '../../../core/hooks/useSchema'
 import {
   type TargetDocumentState,
   useTargetDocumentState,
-} from '../../../../core/hooks/useTargetDocumentState'
+} from '../../../core/hooks/useTargetDocumentState'
+import {perspectiveContextValueMock} from '../../../core/perspective/__mocks__/usePerspective.mock'
 import {
   activeASAPRelease,
   archivedScheduledRelease,
-} from '../../../../core/releases/__fixtures__/release.fixture'
-import {useDocumentVersions} from '../../../../core/releases/hooks/useDocumentVersions'
-import {type VersionInfoDocumentStub} from '../../../../core/releases/store/types'
-import {createSchema} from '../../../../core/schema/createSchema'
-import {editDocumentVersionEvent} from '../../../../core/store/events/__fixtures__/events.fixture'
-import {type EventsStore} from '../../../../core/store/events/types'
-import {useEventsStore} from '../../../../core/store/events/useEventsStore'
-import {type SystemVariant} from '../../../../core/variants/types'
-import {perspectiveContextValueMock} from '../../../__mocks__/usePerspective.mock'
+} from '../../../core/releases/__fixtures__/release.fixture'
+import {useDocumentVersions} from '../../../core/releases/hooks/useDocumentVersions'
+import {type VersionInfoDocumentStub} from '../../../core/releases/store/types'
+import {createSchema} from '../../../core/schema/createSchema'
+import {editDocumentVersionEvent} from '../../../core/store/events/__fixtures__/events.fixture'
+import {type EventsStore} from '../../../core/store/events/types'
+import {useEventsStore} from '../../../core/store/events/useEventsStore'
+import {type SystemVariant} from '../../../core/variants/types'
 import {useDocumentHistory} from '../useDocumentHistory'
 
-vi.mock('../../../../core/hooks/useSchema', () => ({useSchema: vi.fn()}))
-vi.mock('../../../../core/hooks/useTargetDocumentState', async (importOriginal) => ({
+vi.mock('../../../core/hooks/useSchema', () => ({useSchema: vi.fn()}))
+vi.mock('../../../core/hooks/useTargetDocumentState', async (importOriginal) => ({
   ...(await importOriginal()),
   useTargetDocumentState: vi.fn(),
 }))
-vi.mock('../../../../core/releases/hooks/useDocumentVersions', async (importOriginal) => ({
+vi.mock('../../../core/releases/hooks/useDocumentVersions', async (importOriginal) => ({
   ...(await importOriginal()),
   useDocumentVersions: vi.fn(),
 }))
-vi.mock('../../../../core/store/events/useEventsStore', () => ({useEventsStore: vi.fn()}))
+vi.mock('../../../core/store/events/useEventsStore', () => ({useEventsStore: vi.fn()}))
 
 const mockUseSchema = vi.mocked(useSchema)
 const mockUseTargetDocumentState = vi.mocked(useTargetDocumentState)

@@ -1,11 +1,8 @@
-import {type Path} from '@sanity/types'
-import {fromString as pathFromString} from '@sanity/util/paths'
 import {memo, Suspense, useMemo} from 'react'
 import {usePerspective} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
 import {Text, VStack} from 'ui5'
 
-import {ReferenceInputOptionsProvider} from '../../../core/form/studio/contexts/ReferenceInputOptions'
 import {
   getCreatableVariantTarget,
   useTargetDocumentState,
@@ -15,14 +12,14 @@ import {useDocumentType} from '../../../core/store/document/hooks/useDocumentTyp
 import {useTemplatePermissions} from '../../../core/store/grants/templatePermissions'
 import {useWorkspace} from '../../../core/studio/workspace'
 import {getPublishedId} from '../../../core/util/draftUtils'
+import {useDocumentEditorLayoutComponent} from '../../../document-editor/layout/useDocumentEditorLayoutComponent'
 import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
 import {DocumentTitle} from '../../components/structureTool/StructureTitle'
 import {structureLocaleNamespace} from '../../i18n'
 import {type DocumentPaneNode} from '../../types'
 import {ErrorPane} from '../error'
 import {LoadingPane} from '../loading'
-import {useDocumentLayoutComponent} from './document-layout/useDocumentLayoutComponent'
-import {DocumentPaneProviderWrapper} from './DocumentPaneProviderWrapper'
+import {StructureDocumentEditorRoot} from './DocumentPaneProviderWrapper'
 import {type DocumentPaneProviderProps} from './types'
 import {usePaneOptions} from './usePaneOptions'
 import {useResetHistoryParams} from './useResetHistoryParams'
@@ -45,7 +42,7 @@ export const DocumentPane = memo(function DocumentPane(props: DocumentPaneProvid
   // remounts and warm remounts resolve synchronously from the shared caches.
   const targetDocumentState = useTargetDocumentState(getPublishedId(options.id))
   useResetHistoryParams()
-  const DocumentLayout = useDocumentLayoutComponent()
+  const DocumentLayout = useDocumentEditorLayoutComponent()
 
   // The templates that should be creatable from inside this document pane.
   // For example, from the "Create new" menu in reference inputs.
@@ -68,24 +65,10 @@ export const DocumentPane = memo(function DocumentPane(props: DocumentPaneProvid
       : props
   }, [props, documentType, isLoaded, options])
 
-  const {ReferenceChildLink, handleEditReference, groupIndex, routerPanesState} = paneRouter
-  const childParams = routerPanesState[groupIndex + 1]?.[0].params || {}
-  const routerPanesStateLength = routerPanesState.length
-  const {parentRefPath} = childParams
-
-  const activePath: {path: Path; state: 'selected' | 'pressed' | 'none'} = useMemo(() => {
-    return parentRefPath
-      ? {
-          path: pathFromString(parentRefPath),
-          state:
-            groupIndex >= routerPanesStateLength - 1
-              ? 'none'
-              : groupIndex >= routerPanesStateLength - 2
-                ? 'selected'
-                : 'pressed',
-        }
-      : {path: [], state: 'none'}
-  }, [parentRefPath, groupIndex, routerPanesStateLength])
+  const referenceInputOptions = useMemo(
+    () => ({initialValueTemplateItems: templatePermissions}),
+    [templatePermissions],
+  )
 
   const {t} = useTranslation(structureLocaleNamespace)
 
@@ -154,37 +137,29 @@ export const DocumentPane = memo(function DocumentPane(props: DocumentPaneProvid
     : ''
 
   return (
-    <DocumentPaneProviderWrapper
+    <StructureDocumentEditorRoot
       // this needs to be here to avoid formState from being re-used across (incompatible) document types
       // see https://github.com/sanity-io/sanity/discussions/3794 for a description of the problem
       // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
       key={`${documentType}-${options.id}-${selectedPerspectiveName || ''}${variantTargetKey}`}
       {...providerProps}
+      referenceInputOptions={referenceInputOptions}
     >
       <DocumentTitle />
-      {/* NOTE: this is a temporary location for this provider until we */}
-      {/* stabilize the reference input options formally in the form builder */}
-      <ReferenceInputOptionsProvider
-        EditReferenceLinkComponent={ReferenceChildLink}
-        onEditReference={handleEditReference}
-        initialValueTemplateItems={templatePermissions}
-        activePath={activePath}
+      <Suspense
+        fallback={
+          <LoadingPane
+            flex={2.5}
+            minWidth={320}
+            paneKey={paneKey}
+            title={t('panes.document-pane.document-not-found.loading')}
+          />
+        }
       >
-        <Suspense
-          fallback={
-            <LoadingPane
-              flex={2.5}
-              minWidth={320}
-              paneKey={paneKey}
-              title={t('panes.document-pane.document-not-found.loading')}
-            />
-          }
-        >
-          {/* oxlint-disable-next-line react/static-components -- this is intentional and how the middleware components has to work */}
-          <DocumentLayout documentId={options.id} documentType={options.type} />
-        </Suspense>
-      </ReferenceInputOptionsProvider>
-    </DocumentPaneProviderWrapper>
+        {/* oxlint-disable-next-line react/static-components -- this is intentional and how the middleware components has to work */}
+        <DocumentLayout documentId={options.id} documentType={options.type} />
+      </Suspense>
+    </StructureDocumentEditorRoot>
   )
 })
 

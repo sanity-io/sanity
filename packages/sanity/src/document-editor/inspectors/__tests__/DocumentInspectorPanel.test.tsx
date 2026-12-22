@@ -20,7 +20,13 @@ async function renderInspectorPanel(component: DocumentInspector['component']) {
   useDocumentEditor.mockReturnValue({
     closeInspector,
     host: mockDocumentEditorHost({
-      features: {backButton: false, resizablePanes: false, reviewChanges: true, splitViews: true},
+      features: {
+        backButton: false,
+        resizablePanes: false,
+        reviewChanges: true,
+        splitPanes: false,
+        splitViews: true,
+      },
     }),
     inspector: {name: 'test/inspector', component},
   } as unknown as ReturnType<typeof useDocumentEditor>)

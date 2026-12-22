@@ -1,12 +1,11 @@
 import {useMemo} from 'react'
 
-import {useTemplates} from '../../../core/hooks/useTemplates'
-import {useInitialValue} from '../../../core/store/document/useInitialValue'
-import {useUnique} from '../../../core/util/useUnique'
-import {type PaneRouterContextValue} from '../../components/paneRouter/types'
-import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
-import {type DocumentPaneNode} from '../../types'
+import {useTemplates} from '../../core/hooks/useTemplates'
+import {useInitialValue} from '../../core/store/document/useInitialValue'
+import {useUnique} from '../../core/util/useUnique'
+import {type DocumentEditorPaneRouterValue, usePaneRouter} from '../hooks/usePaneRouter'
 import {getInitialValueTemplateOpts} from './getInitialValueTemplateOpts'
+import {type DocumentEditorPane} from './types'
 
 export const useDocumentPaneInitialValue = ({
   paneOptions,
@@ -14,10 +13,10 @@ export const useDocumentPaneInitialValue = ({
   documentId,
   params,
 }: {
-  paneOptions: DocumentPaneNode['options']
+  paneOptions: DocumentEditorPane['options']
   documentType: string
   documentId: string
-  params: NonNullable<PaneRouterContextValue['params']>
+  params: NonNullable<DocumentEditorPaneRouterValue['params']>
 }) => {
   const templates = useTemplates()
   const paneRouter = usePaneRouter()

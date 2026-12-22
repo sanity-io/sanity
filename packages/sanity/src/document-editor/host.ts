@@ -1,5 +1,6 @@
 import {type SanityDocument, type SchemaType} from '@sanity/types'
-import {type ComponentType, type ReactNode, type RefAttributes} from 'react'
+import {type BoxOverflow, type CardTone} from '@sanity/ui'
+import {type ComponentType, type HTMLProps, type ReactNode, type RefAttributes} from 'react'
 import {type PaddingProps} from 'ui5'
 
 import {type GeneralPreviewLayoutKey} from '../core/components/previews/types'
@@ -16,7 +17,27 @@ export interface DocumentEditorFeatures {
   backButton: boolean
   resizablePanes: boolean
   reviewChanges: boolean
+  splitPanes: boolean
   splitViews: boolean
+}
+
+/** @internal */
+export interface DocumentEditorPaneProps
+  extends
+    Omit<HTMLProps<HTMLDivElement>, 'as' | 'height' | 'hidden' | 'id' | 'style'>,
+    RefAttributes<HTMLDivElement> {
+  children?: ReactNode
+  currentMinWidth?: number
+  flex?: number
+  id: string
+  minWidth?: number
+  tone?: CardTone
+}
+
+/** @internal */
+export interface DocumentEditorPaneContentProps {
+  children?: ReactNode
+  overflow?: BoxOverflow
 }
 
 /** @internal */
@@ -61,10 +82,19 @@ export interface DocumentEditorHost {
   /** Whether the maximized pane is a document pane showing this document. */
   isMaximizedPane: boolean
   components: {
+    /**
+     * Renders the editor's `DocumentBannerProvider` around its children, with the banners only the
+     * host can decide. Structure adds the banner for a reference that changed in the parent pane.
+     */
+    DocumentBannerProvider: ComponentType<{children: ReactNode}>
     /** The document preview of the incoming references list. */
     DocumentPreview: ComponentType<DocumentEditorDocumentPreviewProps>
     /** The header title shown while a pane is maximized, in place of the document title. */
     MaximizedPaneTitle: ComponentType<{currentPaneIndex: number}>
+    /** The pane the document layout renders in. */
+    Pane: ComponentType<DocumentEditorPaneProps>
+    /** The scrolling content area of the pane, below its header. */
+    PaneContent: ComponentType<DocumentEditorPaneContentProps>
     PaneContextMenuButton: ComponentType<{nodes: _PaneMenuNode[]; actionsNodes?: ReactNode}>
     PaneFooter: ComponentType<DocumentEditorPaneFooterProps>
     PaneHeader: ComponentType<DocumentEditorPaneHeaderProps>

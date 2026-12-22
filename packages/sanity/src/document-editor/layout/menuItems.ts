@@ -3,14 +3,15 @@ import {HighlightIcon} from '@sanity/icons/Highlight'
 import {type DocumentInspector} from 'sanity'
 import {type TFunction} from 'sanity/i18n'
 
-import {type CompareVersionsMenuItem} from '../../../core/diffView/hooks/useCompareVersionsMenuItem'
-import {type DocumentInspectorMenuItems} from '../../../document-editor/inspectors/DocumentInspectorMenuItemsResolver'
-import {type PaneMenuItem, type StructureToolFeatures} from '../../types'
-import {INSPECT_ACTION_PREFIX} from './constants'
+import {type CompareVersionsMenuItem} from '../../core/diffView/hooks/useCompareVersionsMenuItem'
+import {INSPECT_ACTION_PREFIX} from '../constants'
+import {type DocumentEditorFeatures} from '../host'
+import {type DocumentInspectorMenuItems} from '../inspectors/DocumentInspectorMenuItemsResolver'
+import {type PaneMenuItem} from '../paneMenuNodes'
 
 interface GetMenuItemsParams {
   currentInspector?: DocumentInspector
-  features: StructureToolFeatures
+  features: DocumentEditorFeatures
   hasValue: boolean
   inspectors: DocumentInspector[]
   previewUrl?: string | null
