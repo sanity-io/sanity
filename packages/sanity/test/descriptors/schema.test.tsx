@@ -2908,83 +2908,22 @@ describe('Manifest conversion limitations', () => {
   // See `transformValidation` in `@sanity/cli` for more details
 
   describe('validation rules without constraint property', () => {
-    // Email validation is defined as {flag: 'email'} without a constraint property
-    test('email validation is excluded during manifest conversion', async () => {
-      const type = {
-        name: 'foo',
-        type: 'string',
-        validation: new Rule().email(),
-      }
-      // First, verify that convertType includes the email validation
-      expect((await justConvertType(type)).typeDef.validation).toMatchObject([
-        {
-          level: 'error',
-          rules: [{type: 'email'}],
-        },
-      ])
-
-      // But when going through manifest conversion, it's excluded
-      // The roundtrip validation should fail because email validation is excluded
-      await expect(() => convertType(type)).rejects.toThrow()
-    })
-
-    test('email validation as function is excluded during manifest conversion', async () => {
-      const type = {
-        name: 'foo',
-        type: 'string',
-        validation: (rule: any) => rule.email(),
-      }
-      // First, verify that convertType includes the email validation
-      expect((await justConvertType(type)).typeDef.validation).toMatchObject([
-        {
-          level: 'error',
-          rules: [{type: 'email'}],
-        },
-      ])
-
-      // But when going through manifest conversion, it's excluded
-      await expect(() => convertType(type)).rejects.toThrow()
-    })
-
-    // Integer validation is defined as {flag: 'integer'} without a constraint property
-    test('integer validation is excluded during manifest conversion', async () => {
-      const type = {
-        name: 'foo',
-        type: 'number',
-        validation: new Rule().integer(),
-      }
-
-      expect((await justConvertType(type)).typeDef.validation).toMatchObject([
-        {
-          level: 'error',
-          rules: [{type: 'integer'}],
-        },
-      ])
-
-      await expect(() => convertType(type)).rejects.toThrow()
-    })
-
-    // Unique validation is defined as {flag: 'unique'} without a constraint property
-    test('unique validation is excluded during manifest conversion', async () => {
-      const type = {
-        name: 'foo',
+    test.each([
+      {type: 'string', validation: new Rule().email(), expected: 'email'},
+      {type: 'string', validation: (rule: any) => rule.email(), expected: 'email'},
+      {type: 'number', validation: new Rule().integer(), expected: 'integer'},
+      {
         type: 'array',
         of: [{type: 'string'}],
         validation: new Rule().unique(),
-      }
-
-      expect((await justConvertType(type)).typeDef.validation).toMatchObject([
-        {
-          level: 'error',
-          rules: [{type: 'uniqueItems'}],
-        },
+        expected: 'uniqueItems',
+      },
+    ])('$expected validation on $type is preserved', async ({expected, ...type}) => {
+      expect((await convertType({name: 'foo', ...type})).typeDef.validation).toMatchObject([
+        {level: 'error', rules: [{type: expected}]},
       ])
-
-      await expect(() => convertType(type)).rejects.toThrow()
     })
 
-    // However, email validation in nested all() is preserved because
-    // transformValidation is not applied to child validations
     test('email validation in nested all is preserved', async () => {
       expect(
         (
