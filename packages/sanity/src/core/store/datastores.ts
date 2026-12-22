@@ -1,12 +1,12 @@
 import {useTelemetry} from '@sanity/telemetry/react'
 import {useToast} from '@sanity/ui/toast'
-import {createElement, type ReactNode, useCallback, useEffect, useMemo} from 'react'
+import {useCallback, useEffect, useMemo} from 'react'
 
 import {useClient} from '../hooks/useClient'
 import {useSchema} from '../hooks/useSchema'
 import {useTemplates} from '../hooks/useTemplates'
 import {useTranslation} from '../i18n/hooks/useTranslation'
-import {Translate} from '../i18n/Translate'
+import {renderDatasetReadOnlyDescription} from '../error/renderDatasetReadOnlyDescription'
 import {
   createDocumentPreviewStore,
   type DocumentPreviewStore,
@@ -302,22 +302,11 @@ export function useDocumentStore(): DocumentStore {
           closable: true,
           duration: Infinity,
           title: t('document-store.dataset-read-only.title'),
-          description: createElement(Translate, {
+          description: renderDatasetReadOnlyDescription(
             t,
-            i18nKey: 'document-store.dataset-read-only.description',
-            components: {
-              ManageLink: ({children}: {children?: ReactNode}) =>
-                createElement(
-                  'a',
-                  {
-                    href: `https://www.sanity.io/manage/project/${workspace.projectId}/datasets`,
-                    target: '_blank',
-                    rel: 'noopener noreferrer',
-                  },
-                  children,
-                ),
-            },
-          }),
+            'document-store.dataset-read-only.description',
+            workspace.projectId,
+          ),
         })
       } else if (event.statusCode === 409 && event.errorType === 'projectContentFrozenError') {
         toast.push({
