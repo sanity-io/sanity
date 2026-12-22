@@ -36,8 +36,8 @@ catalog:
   '@sanity/migrate': ^8.0.6
   '@sanity/pandacss-tsdown-plugin': ^0.4.2
   '@sanity/schema-descriptor-utils': 1.4.0
-  '@sanity/sdk': ^3.21.0
-  '@sanity/sdk-react': ^3.21.0
+  '@sanity/sdk': ^3.22.0
+  '@sanity/sdk-react': ^3.22.0
   '@sanity/telemetry': ^1.1.0
   '@sanity/tsdown-config': ^0.35.6
   '@sanity/ui': ^4.4.16
@@ -72,7 +72,7 @@ catalog:
   '@tsdown/css': ^0.23.11
   'css-modules-content-mapper': ^1.0.1
   typescript: ^7.1.2
-  vite: ^8.4.1
+  vite: ^8.4.4
   vitest: ^5.1.2
   vitest-browser-react: ^2.3.0
   zod: ^4.6.7
@@ -93,15 +93,12 @@ minimumReleaseAgeExclude:
   - '@pierre/highlights@0.7.0'
   # Locked before the age gate went from 1 to 3 days; these excludes can go once they are 3 days old
   - '@oxc-parser/*'
-  - '@oxc-project/types@0.160.0'
   - 'eslint-plugin-testing-library@7.16.3'
   - '@pnpm/exe*'
   - '@vitest/*'
   - '@vite/*'
   - '@vitejs/plugin-react'
   - '@portabletext/*'
-  # Fresh Storybook patches; remove once they pass the release-age gate
-  - '@storybook/addon-vitest@11.0.3'
   - '@sanity/*'
   - '@sanity-labs/*'
   - '@yuku-codegen/*'
@@ -115,8 +112,6 @@ minimumReleaseAgeExclude:
   - '@codemirror/search'
   - '@codemirror/state'
   - '@codemirror/view'
-  # Fresh releases required by the current dependency update
-  - 'chromatic@18.18.0'
   # Fresh release for TypeScript 7.1 CSS module content mapper support; remove once past age gate
   - 'css-modules-content-mapper@1.0.1'
   - 'csstype'
@@ -146,8 +141,6 @@ minimumReleaseAgeExclude:
   - 'react'
   - 'react-dom'
   - 'react-hook-form'
-  # Fresh major; exclude so 8.0.0 can install before the age gate
-  - 'react-devtools-core@8.0.0'
   - 'react-is'
   - 'react-rx'
   # Fresh patch; exclude so 0.28.0 can install before the age gate
