@@ -604,6 +604,30 @@ describe('context escapes to unanalyzable code (fail-closed)', () => {
       `(_v: any, ctx: any) => { const box: any = {get it() { return ctx }}; return !!box.it[key()] }`,
     ],
     [
+      'a method that reads this',
+      `(_v: any, ctx: any) => { const box = {ctx, read() { return this.ctx }}; return !!box.read()[key()] }`,
+    ],
+    [
+      'a function expression method that reads this',
+      `(_v: any, ctx: any) => { const box = {ctx, read: function () { return this.ctx }}; return !!box.read()[key()] }`,
+    ],
+    [
+      'a getter that reads this',
+      `(_v: any, ctx: any) => { const box = {ctx, get current() { return this.ctx }}; return !!box.current[key()] }`,
+    ],
+    [
+      'a getter that reads another getter',
+      `(_v: any, ctx: any) => { const box = {ctx, get current() { return this.ctx }, get again() { return this.current }}; return !!box.again[key()] }`,
+    ],
+    [
+      'a method result passed to a package',
+      `(_v: any, ctx: any) => { const box = {ctx, read() { return this.ctx }}; return external(box.read()) }`,
+    ],
+    [
+      'a method that passes this to a package',
+      `(_v: any, ctx: any) => { const box = {ctx, read() { return external(this.ctx) }}; return box.read() }`,
+    ],
+    [
       'a class field',
       `(_v: any, ctx: any) => { class Box { it: any = ctx } return !!new Box().it[key()] }`,
     ],
@@ -634,6 +658,14 @@ describe('context escapes to unanalyzable code (fail-closed)', () => {
     [
       'a local function',
       `(_v: any, ctx: any) => { const get = () => ctx; return !!get().document }`,
+    ],
+    [
+      'a method',
+      `(_v: any, ctx: any) => { const box = {document: ctx.document, read() { return this.document }}; return !!box.read() }`,
+    ],
+    [
+      'a getter',
+      `(_v: any, ctx: any) => { const box = {document: ctx.document, get doc() { return this.document }}; return !!box.doc }`,
     ],
     [
       'a class',

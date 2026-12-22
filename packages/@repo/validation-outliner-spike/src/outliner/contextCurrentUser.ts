@@ -2,7 +2,7 @@ import {type ArrowFunctionExpression, type Function as OxcFunction, type Node} f
 
 import {getChildNodes, getMemberName, isFunctionNode} from './astNodes'
 import {findCurrentUserMention} from './currentUserMention'
-import {type ReadImportedModule, ValueResolver} from './resolveValue'
+import {getThisContexts, type ReadImportedModule, ValueResolver} from './resolveValue'
 import {
   analyzeModuleScope,
   extractPatternBindingNodes,
@@ -719,6 +719,8 @@ interface AnalyzeFunctionParams {
   activeCalls: Set<string>
   isTopLevelCallback: boolean
   inheritedBindingTaints?: ReadonlyMap<ScopeBinding, ContextTaint>
+  /** `this` when `fn` is called as a method of a value that holds context. */
+  thisTaint?: ContextTaint | null
 }
 
 interface FunctionAnalysisResult {
@@ -739,6 +741,7 @@ function analyzeFunctionForContextCurrentUser(
     activeCalls,
     isTopLevelCallback,
     inheritedBindingTaints,
+    thisTaint,
   } = params
 
   const paramSig = [...paramTaints.entries()]
@@ -761,6 +764,7 @@ function analyzeFunctionForContextCurrentUser(
   const seenIssueKeys = new Set<string>()
   // What each function inside `fn` returns, collected while its body is walked as part of `fn`
   const closureReturns = new Map<Node, ContextTaint>()
+  const returnEvalStack = new Set<Node>()
   let taintVersion = 0
 
   // Build `arguments` taint for non-arrow functions
@@ -1117,8 +1121,16 @@ function analyzeFunctionForContextCurrentUser(
     hasUnknownSpreadTaint: boolean,
     scope: LexicalScope,
     reportErrors: boolean,
+    receiverTaint: ContextTaint | null = null,
   ): ContextTaint | null {
-    if (argTaints.size === 0 && ruleArgIndices.size === 0 && !hasUnknownSpreadTaint) {
+    // A method call has to be analyzed with `this` bound. Closure returns were computed while
+    // walking the method, where `this` had no taint, so `return this.ctx` would be dropped.
+    if (
+      !receiverTaint &&
+      argTaints.size === 0 &&
+      ruleArgIndices.size === 0 &&
+      !hasUnknownSpreadTaint
+    ) {
       // A local closure inside `fn` can capture and return `context` without taking it as an arg
       const localTargets = resolveTargetFunctions(
         calleeNode,
@@ -1158,7 +1170,10 @@ function analyzeFunctionForContextCurrentUser(
     )
 
     if (!targets || targets.length === 0 || hasUnknownSpreadTaint) {
-      if (reportErrors) {
+      // Reaching here only because the receiver holds context means the callee could not be
+      // resolved (`list.includes`, `ctx.getClient`). That call does not hand the receiver out.
+      const passedValue = argTaints.size > 0 || ruleArgIndices.size > 0 || hasUnknownSpreadTaint
+      if (reportErrors && passedValue) {
         const calleeLabel = formatSnippet(analysis, calleeNode)
         addIssue({
           kind: 'context-escape',
@@ -1189,6 +1204,7 @@ function analyzeFunctionForContextCurrentUser(
         activeCalls,
         isTopLevelCallback: false,
         inheritedBindingTaints: isNestedInFn ? bindingTaints : undefined,
+        thisTaint: receiverTaint,
       })
       returnTaint = mergeTaint(returnTaint, subRes.returnTaint)
       if (reportErrors) {
@@ -1213,6 +1229,30 @@ function analyzeFunctionForContextCurrentUser(
     return closureReturns.has(closure) ? UNKNOWN_CONTAINER_TAINT : null
   }
 
+  /** What `fnNode` returns, including `this` once that binding has been tainted. */
+  function evalFunctionReturnTaint(fnNode: Node): ContextTaint | null {
+    if (!isFunctionNode(fnNode) || returnEvalStack.has(fnNode)) {
+      return isFunctionNode(fnNode) ? (closureReturns.get(fnNode) ?? null) : null
+    }
+    returnEvalStack.add(fnNode)
+    let returned: ContextTaint | null = closureReturns.get(fnNode) ?? null
+    for (const expr of collectReturnedExpressions(fnNode)) {
+      returned = mergeTaint(returned, evalExprTaint(expr, getScope(expr), false))
+    }
+    const next = limitTaintDepth(returned)
+    if (next && !taintEquals(closureReturns.get(fnNode) ?? undefined, next)) {
+      closureReturns.set(fnNode, next)
+    }
+    returnEvalStack.delete(fnNode)
+    return closureReturns.get(fnNode) ?? null
+  }
+
+  function bindObjectThis(objectNode: Node, taint: ContextTaint | null): void {
+    if (!taint) return
+    const binding = getThisContexts(analysis).byOwner.get(objectNode)?.get('object')?.binding
+    if (binding) setBindingTaint(binding, taint)
+  }
+
   function evalExprTaint(
     expr: Node,
     scope: LexicalScope,
@@ -1225,6 +1265,10 @@ function analyzeFunctionForContextCurrentUser(
           return argumentsTaint
         }
         const binding = resolveBinding(scope, target.name)
+        return binding ? (bindingTaints.get(binding) ?? null) : null
+      }
+      case 'ThisExpression': {
+        const binding = getThisContexts(analysis).byNode.get(target)?.binding
         return binding ? (bindingTaints.get(binding) ?? null) : null
       }
       case 'ChainExpression':
@@ -1295,31 +1339,85 @@ function analyzeFunctionForContextCurrentUser(
         let spreadTaint: ContextTaint | null = null
         let dynamicKeys = false
         const keys = new Map<string, ContextTaint>()
+        const getters: Extract<Node, {type: 'Property'}>[] = []
+        const methods: Extract<Node, {type: 'Property'}>[] = []
+
+        const propertyKey = (prop: Extract<Node, {type: 'Property'}>): string | null =>
+          getPatternPropertyKey(prop) ??
+          (prop.computed ? getStaticStringFromExpr(prop.key, analysis, scope) : null)
+
+        const addKey = (key: string | null, taint: ContextTaint | null): boolean => {
+          if (!taint) return false
+          if (key === null) {
+            if (dynamicKeys) return false
+            dynamicKeys = true
+            return true
+          }
+          const next = mergeTaint(keys.get(key) ?? null, taint)!
+          if (taintEquals(keys.get(key), next)) return false
+          keys.set(key, next)
+          return true
+        }
+
         for (const prop of target.properties) {
           if (prop.type === 'SpreadElement') {
             spreadTaint = mergeTaint(spreadTaint, evalExprTaint(prop.argument, scope, reportErrors))
-          } else if (prop.type === 'Property') {
-            const valTaint =
-              prop.kind === 'get'
-                ? (closureReturns.get(prop.value) ?? null)
-                : evalExprTaint(prop.value, scope, reportErrors)
-            if (!valTaint) continue
-            const k =
-              getPatternPropertyKey(prop) ??
-              (prop.computed ? getStaticStringFromExpr(prop.key, analysis, scope) : null)
-            if (k === null) {
-              dynamicKeys = true
-            } else {
-              keys.set(k, mergeTaint(keys.get(k) ?? null, valTaint)!)
+            continue
+          }
+          if (prop.type !== 'Property') continue
+          const value = unwrapExpression(prop.value)
+          // Getters and methods read `this` as this object. Their results are filled in once the
+          // other properties have tainted that binding.
+          if (prop.kind === 'get' && isFunctionNode(value)) {
+            getters.push(prop)
+            continue
+          }
+          if (prop.kind === 'init' && value.type === 'FunctionExpression') {
+            methods.push(prop)
+            continue
+          }
+          addKey(propertyKey(prop), evalExprTaint(prop.value, scope, reportErrors))
+        }
+
+        const assemble = (): ContextTaint | null => {
+          const ownTaint: ContextTaint | null = dynamicKeys
+            ? UNKNOWN_CONTAINER_TAINT
+            : keys.size > 0
+              ? {kind: 'container', keys}
+              : null
+          return limitTaintDepth(mergeTaint(spreadTaint, ownTaint))
+        }
+
+        let objectTaint = assemble()
+        bindObjectThis(target, objectTaint)
+        if (getters.length > 0 || methods.length > 0) {
+          for (let pass = 0; pass < 4; pass++) {
+            let changed = false
+            for (const prop of getters) {
+              if (
+                addKey(propertyKey(prop), evalFunctionReturnTaint(unwrapExpression(prop.value)))
+              ) {
+                changed = true
+              }
             }
+            for (const prop of methods) {
+              const fn = unwrapExpression(prop.value)
+              const before = closureReturns.get(fn)
+              evalFunctionReturnTaint(fn)
+              if (!taintEquals(before, closureReturns.get(fn))) changed = true
+              // The method value reaches unknown code with whatever it returns
+              if (addKey(propertyKey(prop), getClosureTaint(fn))) changed = true
+            }
+            const next = assemble()
+            const beforeThis = getThisContexts(analysis).byOwner.get(target)?.get('object')?.binding
+            const previous = beforeThis ? bindingTaints.get(beforeThis) : undefined
+            bindObjectThis(target, next)
+            objectTaint = next
+            const current = beforeThis ? bindingTaints.get(beforeThis) : undefined
+            if (!changed && taintEquals(previous, current)) break
           }
         }
-        const ownTaint: ContextTaint | null = dynamicKeys
-          ? UNKNOWN_CONTAINER_TAINT
-          : keys.size > 0
-            ? {kind: 'container', keys}
-            : null
-        return limitTaintDepth(mergeTaint(spreadTaint, ownTaint))
+        return objectTaint
       }
       case 'ArrayExpression': {
         let dynamicKeys = false
@@ -1760,6 +1858,8 @@ function analyzeFunctionForContextCurrentUser(
       scope,
       reportErrors,
     )
+    const receiverTaint =
+      callee.type === 'MemberExpression' ? evalExprTaint(callee.object, scope, reportErrors) : null
     return inspectResolvedCall(
       node,
       callee,
@@ -1768,6 +1868,7 @@ function analyzeFunctionForContextCurrentUser(
       hasUnknownSpreadTaint,
       scope,
       reportErrors,
+      receiverTaint,
     )
   }
 
@@ -1800,6 +1901,11 @@ function analyzeFunctionForContextCurrentUser(
       }
     }
   })
+
+  if (thisTaint) {
+    const thisBinding = getThisContexts(analysis).byNode.get(fn)?.binding
+    if (thisBinding) setBindingTaint(thisBinding, thisTaint)
+  }
 
   // Phase 1: Fixed-point taint propagation within `fn` (handles reassignments, local aliases,
   // `for..of`, and helper return taints).
