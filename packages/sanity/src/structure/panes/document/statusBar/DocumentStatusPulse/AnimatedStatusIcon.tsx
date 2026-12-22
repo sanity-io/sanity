@@ -1,6 +1,6 @@
 import {clsx} from 'clsx'
 import {motion} from 'motion/react'
-import {type ComponentProps} from 'react'
+import {type ComponentProps, type SVGProps} from 'react'
 
 import {motionPath, rotateGroup} from './AnimatedStatusIcon.css'
 
@@ -107,12 +107,12 @@ const checkmark = {
   },
 }
 
-interface AnimatedStatusIconProps {
+interface AnimatedStatusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   status?: 'changes' | 'saved' | 'syncing'
 }
 
 export function AnimatedStatusIcon(props: AnimatedStatusIconProps) {
-  const {status} = props
+  const {status, ...rest} = props
 
   if (!status) {
     return null
@@ -127,6 +127,7 @@ export function AnimatedStatusIcon(props: AnimatedStatusIconProps) {
       stroke="currentColor"
       strokeWidth="1.2"
       data-sanity-icon="animated-status-icon"
+      {...rest}
     >
       <motion.g variants={root} initial={status} animate={status}>
         <g className={rotateGroup} data-rotate={status === 'changes' ? undefined : ''}>
