@@ -1,18 +1,14 @@
 import {BulbOutlineIcon} from '@sanity/icons/BulbOutline'
 import {UnknownIcon} from '@sanity/icons/Unknown'
-import {Card, type Theme, useClickOutsideEvent} from '@sanity/ui'
+import {Card, useClickOutsideEvent, useTheme_v2 as useThemeV2} from '@sanity/ui'
 import {resolveTypeName} from '@sanity/util/content'
-import {type FocusEvent, useCallback, useRef, useState} from 'react'
-import {styled} from 'styled-components'
-import {Code, Text, VStack, Flex, Box, Icon} from 'ui5'
+import {type CSSProperties, type FocusEvent, useCallback, useRef, useState} from 'react'
+import {Box, Code, Flex, Icon, Text, VStack} from 'ui5'
 
 import {Popover} from '../../../../ui-components/popover/Popover'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
-
-const PopoverCard = styled(Card)`
-  max-width: ${({theme}: {theme: Theme}) => theme.sanity.container[1] /* oxlint-disable-line no-deprecated -- will fix in follow up PR */}px;
-`
+import {container1Var, popoverCard} from './IncompatibleItemType.css'
 
 interface Props {
   value: unknown
@@ -26,6 +22,7 @@ export function IncompatibleItemType(props: Props) {
   const popoverRef = useRef<HTMLDivElement | null>(null)
 
   const {t} = useTranslation()
+  const {container} = useThemeV2()
 
   useClickOutsideEvent(
     () => setShowDetails(false),
@@ -52,7 +49,15 @@ export function IncompatibleItemType(props: Props) {
       constrainSize
       tone="default"
       content={
-        <PopoverCard margin={1} padding={3} onKeyDown={handleKeyDown} tabIndex={0} overflow="auto">
+        <Card
+          className={popoverCard}
+          margin={1}
+          padding={3}
+          onKeyDown={handleKeyDown}
+          tabIndex={0}
+          overflow="auto"
+          style={{[container1Var]: `${container[1]}px`} as CSSProperties}
+        >
           <VStack gap={4}>
             <Text weight="medium" as="div" trim={true}>
               <Translate
@@ -92,7 +97,7 @@ export function IncompatibleItemType(props: Props) {
               </Card>
             </VStack>
           </VStack>
-        </PopoverCard>
+        </Card>
       }
     >
       <Card

@@ -48,6 +48,7 @@ import {useTestVersionAction} from './documentActions/actions/TestVersionAction'
 import {assistFieldActionGroup} from './fieldActions/assistFieldActionGroup'
 import {resolveInitialValueTemplates} from './initialValueTemplates'
 import {customInspector} from './inspectors/custom'
+import {noMenuItemInspector, tickingInspector} from './inspectors/menuItemsRepro'
 import {testStudioLocaleBundles} from './locales'
 import {documentFormOnly} from './plugins/document-form-only/plugin'
 import {errorReportingTestPlugin} from './plugins/error-reporting-test/plugin'
@@ -162,6 +163,9 @@ const sharedSettings = ({projectId}: {projectId: string}) => {
         if (ctx.documentType === 'inspectorsTest') {
           return [customInspector, ...prev]
         }
+        if (ctx.documentType === 'inspectorMenuItemsTest') {
+          return [noMenuItemInspector, tickingInspector, ...prev]
+        }
 
         return prev
       },
@@ -191,11 +195,13 @@ const sharedSettings = ({projectId}: {projectId: string}) => {
       presentationTool({
         allowOrigins: ['https://*.sanity.dev', 'http://localhost:*'],
         previewUrl: {
+          // oxlint-disable-next-line no-deprecated -- legacy previewUrl config
           origin:
             process.env.SANITY_STUDIO_PREVIEW_IFRAME_ORIGIN ??
             (process.env.NODE_ENV === 'development'
               ? 'http://localhost:3334'
               : 'https://test-studio-preview-iframe.sanity.dev'),
+          // oxlint-disable-next-line no-deprecated -- legacy previewUrl config
           preview: '/',
         },
         resolve: {

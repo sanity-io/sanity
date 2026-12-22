@@ -1,4 +1,4 @@
-import {memo, use} from 'react'
+import {memo, use, useMemo} from 'react'
 import {
   type DocumentActionComponent,
   type DocumentActionDescription,
@@ -25,12 +25,16 @@ export const RenderActionCollectionState = memo((props: RenderActionCollectionPr
     throw new Error('DocumentActionsStateContext is not set. This should not happen.')
   }
 
-  const filteredStates = group
-    ? states.filter((state) => {
-        const hookGroup = state.group || ['default']
-        return hookGroup.includes(group)
-      })
-    : states
+  const filteredStates = useMemo(
+    () =>
+      group
+        ? states.filter((state) => {
+            const hookGroup = state.group || ['default']
+            return hookGroup.includes(group)
+          })
+        : states,
+    [group, states],
+  )
 
   return children({states: filteredStates})
 })

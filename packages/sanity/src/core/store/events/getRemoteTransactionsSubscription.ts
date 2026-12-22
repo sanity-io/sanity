@@ -1,6 +1,10 @@
 import {type SanityClient} from '@sanity/client'
-import {type MendozaPatch, type TransactionLogEventWithEffects} from '@sanity/types'
-import {BehaviorSubject, filter, map} from 'rxjs'
+import {
+  type MendozaPatch,
+  type SanityDocument,
+  type TransactionLogEventWithEffects,
+} from '@sanity/types'
+import {BehaviorSubject, concatMap, filter, map, type Observable, take, tap} from 'rxjs'
 
 import {getDraftId, getPublishedId, isVersionId} from '../../util/draftUtils'
 import {type DocumentVariantType, getDocumentVariantType} from '../../util/getDocumentVariantType'
@@ -14,43 +18,65 @@ interface GetRemoteTransactionsSubscriptionOptions {
   client: SanityClient
   documentId: string
   documentType: string
+  documentVariantType$: Observable<DocumentVariantType>
   isLiveEdit: boolean
   onRefetch: () => void
+  /** Called with the document when the viewed document is created. */
+  onDocumentCreated: (document: SanityDocument) => void
 }
 
 /** What the events store should do with an incoming remote mutation. */
-export type RemoteMutationVerdict = 'ignore' | 'refetch' | 'refetch-and-clear' | 'append'
+export type RemoteMutationVerdict =
+  | 'ignore'
+  | 'refetch'
+  | 'created'
+  | 'refetch-and-clear'
+  | 'append'
 
 /**
- * Decides how the events store should react to a remote mutation, given the variant being viewed:
+ * Decides how the events store should react to a remote mutation, given the variant being viewed.
  *
- * - `'ignore'`: the mutation is for a *different* variant than the one being viewed.
- * - `'refetch'`: mutation on the published document (non-liveEdit) — publishes/unpublishes are
+ * `documentVersion` is the slot of the document pair the viewed document is listened on
+ * (`remoteMutation.version` uses the same values), derived from its id. It differs from
+ * `documentVariantType` for variant documents: their ids are always `versions.<scope>.<id>`, so
+ * they are listened on the `version` slot even when they are the published or draft variant.
+ *
+ * - `'ignore'`: the mutation is for a *different* document than the one being viewed.
+ * - `'refetch'`: mutation on a published document (non-liveEdit) — publishes/unpublishes are
  *   lifecycle events the API must provide.
- * - `'refetch-and-clear'`: effect state `'created'` or `'deleted'` — the event list changed shape,
- *   so accumulated remote transactions are stale and must be cleared.
+ * - `'created'`: effect state `'created'` — the event list changed shape, so accumulated remote
+ *   transactions are stale and must be cleared. The document now exists, so what it is (a draft
+ *   variant created by typing, for one) can be read from it.
+ * - `'refetch-and-clear'`: effect state `'deleted'` — as `'created'`, without a document to read.
  * - `'append'`: effect state `'modified'` — the mutation can be synthesized locally as an edit
  *   event and appended to the accumulated remote transactions.
  */
 export function classifyRemoteMutation(
   remoteMutation: WithVersion<DocumentRemoteMutationEvent>,
   {
+    documentVersion,
     documentVariantType,
     isLiveEdit,
-  }: {documentVariantType: DocumentVariantType; isLiveEdit: boolean},
+  }: {
+    documentVersion: DocumentVariantType
+    documentVariantType: DocumentVariantType
+    isLiveEdit: boolean
+  },
 ): RemoteMutationVerdict {
-  const variant = remoteMutation.version
-  if (variant !== documentVariantType) {
+  if (remoteMutation.version !== documentVersion) {
     return 'ignore'
   }
-  if (variant === 'published' && !isLiveEdit) {
+  if (documentVariantType === 'published' && !isLiveEdit) {
     return 'refetch'
   }
   const effectState = getEffectState({
     apply: remoteMutation.effects.apply as MendozaPatch,
     revert: remoteMutation.effects.revert as MendozaPatch,
   })
-  if (effectState === 'created' || effectState === 'deleted') {
+  if (effectState === 'created') {
+    return 'created'
+  }
+  if (effectState === 'deleted') {
     return 'refetch-and-clear'
   }
   return 'append'
@@ -63,6 +89,7 @@ export function classifyRemoteMutation(
  *
  * - `'ignore'` → nothing happens.
  * - `'refetch'` → `onRefetch()`.
+ * - `'created'` → `onDocumentCreated(head)`, then as `'refetch-and-clear'`.
  * - `'refetch-and-clear'` → `onRefetch()` and the accumulated transactions are cleared.
  * - `'append'` → the mutation is converted via `remoteMutationToTransaction` and appended to
  *   `remoteTransactions$`; `remoteEdits$` groups those transactions with `getEditEvents`, then
@@ -80,7 +107,9 @@ export function getRemoteTransactionsSubscription({
   isLiveEdit,
   documentId,
   documentType,
+  documentVariantType$,
   onRefetch,
+  onDocumentCreated,
 }: GetRemoteTransactionsSubscriptionOptions) {
   const remoteTransactions$ = new BehaviorSubject<TransactionLogEventWithEffects[]>([])
   const remoteEdits$ = remoteTransactions$.pipe(
@@ -88,21 +117,33 @@ export function getRemoteTransactionsSubscription({
     map((events) => (isLiveEdit ? toUpdateLiveDocumentEvents(events) : events)),
   )
 
-  const documentVariantType = getDocumentVariantType(documentId)
-  const onMutationReceived = (remoteMutation: WithVersion<DocumentRemoteMutationEvent> | null) => {
+  const documentVersion = getDocumentVariantType(documentId)
+  const onMutationReceived = (
+    remoteMutation: WithVersion<DocumentRemoteMutationEvent> | null,
+    documentVariantType: DocumentVariantType,
+  ) => {
     if (!remoteMutation) return
     // If the remote mutation happened to a published document we need to re-fetch the events.
     // If it happens to a version, we need to add the mutation to the list of events.
     // If it happens to a draft: we need to decide if it looks like an event
     //       Looks like an event: we need to refetch the events list (e.g. publish, discard)
     //       Doesn't look like an event: we need to add the mutation to the list of events.
-    const verdict = classifyRemoteMutation(remoteMutation, {documentVariantType, isLiveEdit})
+    const verdict = classifyRemoteMutation(remoteMutation, {
+      documentVersion,
+      documentVariantType,
+      isLiveEdit,
+    })
     switch (verdict) {
       case 'ignore':
         // The mutation is not for the current document variant, we don't need to do anything.
         return
       case 'refetch':
         onRefetch()
+        return
+      case 'created':
+        onDocumentCreated(remoteMutation.head)
+        onRefetch()
+        remoteTransactions$.next([])
         return
       case 'refetch-and-clear':
         onRefetch()
@@ -119,7 +160,7 @@ export function getRemoteTransactionsSubscription({
     }
   }
 
-  const subscription = remoteSnapshots(
+  const remoteMutations$ = remoteSnapshots(
     client,
     {
       draftId: getDraftId(documentId),
@@ -136,6 +177,18 @@ export function getRemoteTransactionsSubscription({
   return {
     remoteTransactions$,
     remoteEdits$,
-    subscribe: () => subscription.subscribe(onMutationReceived),
+    // Listens from the start: mutations that arrive before the variant type is known (the
+    // creation of the document among them) wait for it, in order.
+    subscribe: () =>
+      remoteMutations$
+        .pipe(
+          concatMap((remoteMutation) =>
+            documentVariantType$.pipe(
+              take(1),
+              tap((documentVariantType) => onMutationReceived(remoteMutation, documentVariantType)),
+            ),
+          ),
+        )
+        .subscribe(),
   }
 }

@@ -1,5 +1,5 @@
 import {LockIcon} from '@sanity/icons/Lock'
-import {type ReleaseDocument, useWorkspace} from 'sanity'
+import {type ReleaseDocument, usePerspective, useWorkspace} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
 import {Text, type TextProps} from 'ui5'
 
@@ -7,55 +7,74 @@ import {useFormatRelativeLocalePublishDate} from '../../../../../core/releases/h
 import {LATEST} from '../../../../../core/releases/util/const'
 import {getReleaseTone} from '../../../../../core/releases/util/getReleaseTone'
 import {usePauseToEditScheduledDraft} from '../../../../../core/singleDocRelease/hooks/usePauseToEditScheduledDraft'
+import {getVersionFromId} from '../../../../../core/util/draftUtils'
 import {isCardinalityOneRelease} from '../../../../../core/util/releaseUtils'
+import {useDocumentPane} from '../../useDocumentPane'
 import {useDocumentTitle} from '../../useDocumentTitle'
-import {Banner} from './Banner'
+import {BannerAction} from './Banner'
+import {getDisplayedVariantTarget, isScheduledRelease} from './bannerConditions'
+import {type DocumentBannerDescription} from './types'
 
-export function ScheduledReleaseBanner({
-  currentRelease,
-}: {
-  currentRelease: ReleaseDocument
-}): React.JSX.Element {
-  const tone = getReleaseTone(currentRelease ?? LATEST)
-  // With Variants off the action keeps the release's tone; with Variants on it is the neutral primary
-  const variantsEnabled = Boolean(useWorkspace().beta?.variants?.enabled)
+/** The displayed version belongs to the selected release, which is scheduled and so locked. */
+export function useScheduledReleaseBanner(): DocumentBannerDescription | null {
+  const {displayed, targetDocumentState} = useDocumentPane()
+  const {selectedPerspective, selectedReleaseId} = usePerspective()
 
+  if (
+    !isScheduledRelease(selectedPerspective) ||
+    !displayed?._id ||
+    (getVersionFromId(displayed._id) !== selectedReleaseId &&
+      !getDisplayedVariantTarget(targetDocumentState, displayed))
+  ) {
+    return null
+  }
+
+  const tone = getReleaseTone(selectedPerspective ?? LATEST)
+
+  return {
+    tone,
+    icon: LockIcon,
+    testId: 'scheduled-release-banner',
+    content: <ScheduledForPublishingText release={selectedPerspective} />,
+    action: isCardinalityOneRelease(selectedPerspective) ? (
+      <PauseToEditAction release={selectedPerspective} />
+    ) : undefined,
+  }
+}
+
+function ScheduledForPublishingText({release}: {release: ReleaseDocument}) {
   const {t: tCore} = useTranslation()
   const formatPublishDate = useFormatRelativeLocalePublishDate()
-  const {title} = useDocumentTitle()
-  const isCardinalityOne = isCardinalityOneRelease(currentRelease)
-  const {pauseToEdit, isPausing} = usePauseToEditScheduledDraft({
-    release: isCardinalityOne ? currentRelease : undefined,
-    documentTitle: title,
-  })
+  const tone = getReleaseTone(release ?? LATEST)
 
   return (
-    <Banner
-      tone={tone}
-      icon={LockIcon}
-      data-testid="scheduled-release-banner"
-      content={
-        <Text size={1} as="div" trim={true} tone={tone as TextProps['tone']}>
-          <Translate
-            t={tCore}
-            i18nKey="release.banner.scheduled-for-publishing-on"
-            values={{
-              date: formatPublishDate(currentRelease),
-            }}
-          />
-        </Text>
-      }
-      action={
-        isCardinalityOne
-          ? {
-              text: tCore('release.action.pause-to-edit'),
-              onClick: pauseToEdit,
-              disabled: isPausing,
-              mode: 'default',
-              tone: variantsEnabled ? undefined : tone,
-            }
-          : undefined
-      }
+    <Text size={1} as="div" trim={true} tone={tone as TextProps['tone']}>
+      <Translate
+        t={tCore}
+        i18nKey="release.banner.scheduled-for-publishing-on"
+        values={{
+          date: formatPublishDate(release),
+        }}
+      />
+    </Text>
+  )
+}
+
+/** Pauses a scheduled draft (a cardinality-one release) so it can be edited. */
+function PauseToEditAction({release}: {release: ReleaseDocument}) {
+  const {t: tCore} = useTranslation()
+  // With Variants off the action keeps the release's tone; with Variants on it is the neutral primary
+  const variantsEnabled = Boolean(useWorkspace().beta?.variants?.enabled)
+  const {title} = useDocumentTitle()
+  const {pauseToEdit, isPausing} = usePauseToEditScheduledDraft({release, documentTitle: title})
+
+  return (
+    <BannerAction
+      text={tCore('release.action.pause-to-edit')}
+      onClick={pauseToEdit}
+      disabled={isPausing}
+      mode="default"
+      tone={variantsEnabled ? undefined : getReleaseTone(release)}
     />
   )
 }

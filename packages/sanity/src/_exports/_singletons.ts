@@ -42,6 +42,7 @@ export {CreateVariantInfoTooltipContext} from '../_singletons/context/CreateVari
 export {DiffContext} from '../_singletons/context/DiffContext'
 export {DiffViewContext} from '../_singletons/context/DiffViewContext'
 export {DocumentActionsStateContext} from '../_singletons/context/DocumentActionsStateContext'
+export {DocumentBannerContext} from '../_singletons/context/DocumentBannerContext'
 export {DocumentChangeContext} from '../_singletons/context/DocumentChangeContext'
 export {
   DocumentDivergencesContext,

@@ -66,11 +66,12 @@ catalog:
   styled-components: ^6.7.0
   # Exact version on purpose (like @sanity/workbench): bumps are explicit so published
   # packages ship the version we validated instead of whatever the alpha dist-tag points to
-  ui5: npm:@sanity/ui@5.0.0-alpha.34
+  ui5: npm:@sanity/ui@5.0.0-alpha.36
   tsdown: ^0.23.10
   # Pins its `tsdown` peer to the exact release it ships with, so bump it together with `tsdown`
   '@tsdown/css': ^0.23.10
-  typescript: ^7.0.2
+  'css-modules-content-mapper': ^1.0.1
+  typescript: ^7.1.2
   vite: ^8.4.1
   vitest: ^5.1.2
   vitest-browser-react: ^2.3.0
@@ -116,6 +117,8 @@ minimumReleaseAgeExclude:
   - '@codemirror/view'
   # Fresh releases required by the current dependency update
   - 'chromatic@18.18.0'
+  # Fresh release for TypeScript 7.1 CSS module content mapper support; remove once past age gate
+  - 'css-modules-content-mapper@1.0.1'
   - 'csstype'
   - 'eslint-plugin-boundaries'
   - 'get-it'
@@ -159,6 +162,9 @@ minimumReleaseAgeExclude:
   - 'sanity-plugin-asset-source-unsplash'
   - 'sanity-plugin-utils'
   - 'tsx'
+  # Fresh release for TypeScript 7.1 support (and its platform-specific native bindings); remove once past age gate
+  - 'tsrs@7.1.0'
+  - '@tsrs/*'
   - 'tsdown'
   # Ships with tsdown and pins that release as its peer, so it is younger than the age gate on the same bumps
   - '@tsdown/css'

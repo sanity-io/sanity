@@ -472,6 +472,7 @@ async function requestConstantQuery(
   const {token, withCredentials} = await client.getAuth({signal})
   const headers = new Headers(config.headers)
   if (token) headers.set('Authorization', `Bearer ${token}`)
+  // oxlint-disable-next-line no-deprecated -- preserves client hostname check
   if (!config.useProjectHostname && config.projectId) {
     headers.set('X-Sanity-Project-ID', config.projectId)
   }

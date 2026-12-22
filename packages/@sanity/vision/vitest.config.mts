@@ -1,4 +1,4 @@
-import {viteCssModules} from '@repo/css-modules-kit'
+import {viteCssModules} from '@repo/package.bundle/css-modules'
 import {sanityPandaCss} from '@repo/pandacss/vite'
 import {defineConfig} from '@repo/test-config/vitest'
 import viteReact from '@vitejs/plugin-react'
