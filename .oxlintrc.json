@@ -82,6 +82,11 @@
         "pattern": ["src/router/stickyParams.ts", "src/router/utils/jsonParamsEncoding.ts"]
       },
       {"category": "sanity/structure", "pattern": "src/_exports/structure.ts"},
+      {
+        // The lazy entrypoints of the document editor, which src/core loads with a dynamic import
+        "category": "sanity/document-editor__lazy",
+        "pattern": "src/document-editor/**/*.lazy.ts"
+      },
       {"category": "sanity/_singletons", "pattern": "src/_exports/_singletons.ts"}
     ]
   },
@@ -721,6 +726,23 @@
                 }
               },
               {
+                // Core renders the document editor through its lazy entrypoints. A static import of
+                // a value stays rejected: the editor imports core, so it would be circular, and it
+                // would add the editor to what every studio downloads before login.
+                "from": {"element": {"type": "sanity__contents"}},
+                "allow": {
+                  "to": {"file": {"categories": "sanity/document-editor__lazy"}},
+                  "dependency": {"nodeKind": "dynamic-import"}
+                }
+              },
+              {
+                "from": {"element": {"type": "sanity__contents"}},
+                "allow": {
+                  "to": {"element": {"type": "sanity/document-editor__contents"}},
+                  "dependency": {"kind": "type"}
+                }
+              },
+              {
                 "from": {"file": {"categories": "sanity/router"}},
                 "allow": {"to": {"element": {"type": "sanity/router__contents"}}}
               },
@@ -779,7 +801,7 @@
                 // The document editor renders an editable document outside Structure, so it may
                 // import core, its own folder, the singletons and the router, but never Structure.
                 // src/ui-components is not an element, so imports of it are not checked here.
-                // The src/core policy has no allowance for the editor, so core cannot import it.
+                // Core may import the editor too, lazily or for its types (see the policies above).
                 "from": {"element": {"type": "sanity/document-editor__contents"}},
                 "allow": {
                   "to": [

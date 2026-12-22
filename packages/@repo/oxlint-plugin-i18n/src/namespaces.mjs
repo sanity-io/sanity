@@ -11,7 +11,7 @@
  *   comments v1 and v2), code inside the directory that owns one of them (the parent of its
  *   `i18n` directory) is checked against that file only, and code elsewhere against all of them.
  * - `registeredBy`: how the namespace gets registered. Namespaces without `allowedIn` are always
- *   registered (`core/i18n/locales.ts`).
+ *   registered (`core/i18n/locales.ts` or `core/i18n/i18nConfig.ts`).
  * - `allowedIn`: directories whose code only renders when the registering plugin is loaded.
  *   Reading the namespace from anywhere else shows raw keys in studios without that plugin.
  *
@@ -109,10 +109,7 @@ export const namespaces = {
   'document-editor': {
     constants: ['documentEditorLocaleNamespace'],
     resources: ['packages/sanity/src/core/i18n/bundles/document-editor/resources.ts'],
-    // The strings live in core because core may not import src/document-editor. Every plugin that
-    // renders the editor registers the bundle; for now that is only the structure tool.
-    registeredBy: '`structureTool()`',
-    allowedIn: ['packages/sanity/src/document-editor/'],
+    registeredBy: 'every workspace (`prepareI18n` in `core/i18n/i18nConfig.ts`)',
   },
   'presentation': {
     constants: ['presentationLocaleNamespace'],
