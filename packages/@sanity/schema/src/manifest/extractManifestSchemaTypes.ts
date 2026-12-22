@@ -18,6 +18,7 @@ import {
   type SpanSchemaType,
   type StringSchemaType,
 } from '@sanity/types'
+import {dequal as isEqual} from 'dequal/lite'
 import startCase from 'lodash-es/startCase.js'
 import {type ComponentType, type ReactNode} from 'react'
 
@@ -421,7 +422,10 @@ const validationRuleTransformers: Partial<
   type: transformTypeValidationRule,
 }
 
-function transformValidation(validation: SchemaValidationValue): Validation {
+function transformValidation(
+  validation: SchemaValidationValue,
+  options?: {keepUnconstrained?: boolean},
+): Validation {
   const validationArray = (Array.isArray(validation) ? validation : [validation]).filter(
     (value): value is Rule => typeof value === 'object' && '_type' in value,
   )
@@ -442,7 +446,7 @@ function transformValidation(validation: SchemaValidationValue): Validation {
       const serializedRules = _rules
         .filter((rule) => {
           if (!('constraint' in rule)) {
-            return false
+            return options?.keepUnconstrained === true
           }
 
           const {flag, constraint} = rule
@@ -464,11 +468,13 @@ function transformValidation(validation: SchemaValidationValue): Validation {
           )
         })
         .reduce<ManifestValidationRule[]>((rules, rule) => {
-          const transformer: ValidationRuleTransformer =
-            validationRuleTransformers[rule.flag] ??
-            ((spec) => retainSerializableProps(spec) as ManifestValidationRule)
-
-          const transformedRule = transformer(rule)
+          const transformedRule =
+            rule.flag === 'all' || rule.flag === 'either'
+              ? transformGroupRule(rule, _rules)
+              : (
+                  validationRuleTransformers[rule.flag] ??
+                  ((spec) => retainSerializableProps(spec) as ManifestValidationRule)
+                )(rule)
           if (!transformedRule) {
             return rules
           }
@@ -484,6 +490,106 @@ function transformValidation(validation: SchemaValidationValue): Validation {
     .filter((group) => !!group.rules.length)
 
   return serializedValidation.length ? {validation: serializedValidation} : {}
+}
+
+// `either` and `all` clone the field rule, so each child also carries checks the type implies
+// (`uri` on url, `valid` from a list, built-in slug callbacks). Depth limits then drop the nested
+// values and custom functions. Rebuilding those shells as unavailable validators fails every child,
+// even though the parent rule infers the same checks again. Omit the copies that still match the parent.
+function isImpliedChildSpec(spec: RuleSpec, ancestorRules: RuleSpec[]): boolean {
+  if (
+    (spec.flag === 'custom' || spec.flag === 'media') &&
+    'constraint' in spec &&
+    isInternalValidator(spec.constraint)
+  ) {
+    return true
+  }
+
+  if (spec.flag !== 'uri' && spec.flag !== 'valid') return false
+  return ancestorRules.some((parent) => isEqual(parent, spec))
+}
+
+// A group child sits two levels under its `all` or `either` spec. Serializing from that depth keeps
+// the same value-stripping `retainSerializableProps` already applies to nested rules.
+const groupChildDepth = 2
+
+function transformGroupRule(
+  rule: RuleSpec,
+  ancestorRules: RuleSpec[],
+): ManifestValidationRule | undefined {
+  const constraint = 'constraint' in rule ? rule.constraint : undefined
+  if (!Array.isArray(constraint)) {
+    return retainSerializableProps(rule) as ManifestValidationRule
+  }
+
+  const children = constraint
+    .map((child) => serializeGroupChild(child, ancestorRules))
+    .filter((child) => isDefined(child))
+
+  return {flag: rule.flag, constraint: children as ManifestSerializable}
+}
+
+function serializeGroupChild(
+  child: unknown,
+  ancestorRules: RuleSpec[],
+): Record<string, unknown> | undefined {
+  if (!isRecord(child) || !('_rules' in child) || !Array.isArray(child._rules)) {
+    const serialized = retainSerializableProps(child, groupChildDepth)
+    return isRecord(serialized) ? serialized : undefined
+  }
+
+  // oxlint-disable-next-line no-deprecated -- rule specs are only exposed as internals
+  const {_type, _level, _required, _message, _typeDef, _rules, _fieldRules} =
+    child as unknown as Rule
+  const rules = _rules.filter((spec) => !isImpliedChildSpec(spec, ancestorRules))
+  const fieldRules = serializeFieldRules(_fieldRules)
+  const clone: Record<string, unknown> = {_rules: rules}
+  if (_type !== undefined) clone._type = _type
+  if (_level !== undefined) clone._level = _level
+  if (_required !== undefined) clone._required = _required
+  if (_message !== undefined) clone._message = _message
+  if (_typeDef !== undefined) clone._typeDef = _typeDef
+
+  const serialized = retainSerializableProps(clone, groupChildDepth)
+  if (!isRecord(serialized)) return fieldRules ? {_fieldRules: fieldRules} : undefined
+  return fieldRules ? {...serialized, _fieldRules: fieldRules} : serialized
+}
+
+function serializeFieldRules(
+  fieldRules: unknown,
+): Record<string, ManifestValidationGroup[]> | undefined {
+  if (!isRecord(fieldRules) || Array.isArray(fieldRules)) return undefined
+
+  const entries = Object.entries(fieldRules).flatMap(([name, validation]) => {
+    const groups = fieldValidationToGroups(validation)
+    return groups && groups.length > 0 ? [[name, groups] as const] : []
+  })
+  return entries.length > 0 ? Object.fromEntries(entries) : undefined
+}
+
+// `fields()` stores callbacks, which serialization would drop. Run the ones that do not need a
+// validation context and keep their rule specs, including flags that have no constraint value.
+function fieldValidationToGroups(validation: unknown): ManifestValidationGroup[] | undefined {
+  if (typeof validation === 'function') {
+    if (validation.length >= 2) {
+      return [{level: 'error', rules: [{flag: 'custom'}]}]
+    }
+    try {
+      return fieldValidationToGroups(validation(new ConcreteRuleClass()))
+    } catch {
+      return [{level: 'error', rules: [{flag: 'custom'}]}]
+    }
+  }
+
+  if (Array.isArray(validation)) {
+    const groups = validation.flatMap((item) => fieldValidationToGroups(item) ?? [])
+    return groups.length > 0 ? groups : undefined
+  }
+
+  const serialized = transformValidation(validation as SchemaValidationValue, {
+    keepUnconstrained: true,
+  })
+  return 'validation' in serialized ? serialized.validation : undefined
 }
 
 function ensureCustomTitle(typeName: string, value: unknown) {

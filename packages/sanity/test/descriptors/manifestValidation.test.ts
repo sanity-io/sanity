@@ -538,6 +538,279 @@ describe('validationFromManifest', () => {
     expect(custom).not.toHaveBeenCalled()
   })
 
+  it('does not let implied url rules fail every child of an either rule', async () => {
+    const manifestValidation = extractFieldValidation('url', (rule) =>
+      rule.either([rule.min(30), rule.max(10)]),
+    )
+    const schema = createSchema({
+      name: 'rebuilt',
+      types: [
+        {
+          name: 'article',
+          type: 'document',
+          fields: [
+            {name: 'value', type: 'url', validation: validationFromManifest(manifestValidation)},
+          ],
+        },
+      ],
+    })
+    const {client} = createValidationClient()
+    const value = 'https://example.com'
+    await expect(validateDocument({schema, document: {...document, value}})).resolves.toEqual({
+      status: 'failed',
+      complete: true,
+      markers: [
+        expect.objectContaining({code: validationMarkerCodes.ruleEitherFailed, path: ['value']}),
+      ],
+    })
+    await expect(
+      validateDocument({schema, client, document: {...document, value}}),
+    ).resolves.toEqual({
+      status: 'failed',
+      complete: true,
+      markers: [
+        expect.objectContaining({code: validationMarkerCodes.ruleEitherFailed, path: ['value']}),
+      ],
+    })
+
+    const invalid = await validateDocument({
+      schema,
+      client,
+      document: {...document, value: 'not a url'},
+    })
+    expect(invalid.complete).toBe(true)
+    expect(invalid.markers).toEqual([
+      expect.objectContaining({code: validationMarkerCodes.stringUrlInvalid, path: ['value']}),
+    ])
+  })
+
+  it('does not let an implied list rule fail every child of an either rule', async () => {
+    const source = createSchema({
+      name: 'source',
+      types: [
+        {
+          name: 'article',
+          type: 'document',
+          fields: [
+            {
+              name: 'value',
+              type: 'string',
+              options: {list: ['low', 'high']},
+              validation: (rule: Rule) => rule.either([rule.min(1), rule.max(10)]),
+            },
+          ],
+        },
+      ],
+    })
+    const [article] = JSON.parse(JSON.stringify(extractManifestSchemaTypes(source)))
+    const {validation, options} = article.fields[0]
+    const schema = createSchema({
+      name: 'rebuilt',
+      types: [
+        {
+          name: 'article',
+          type: 'document',
+          fields: [
+            {
+              name: 'value',
+              type: 'string',
+              options,
+              validation: validationFromManifest(validation),
+            },
+          ],
+        },
+      ],
+    })
+    const {client} = createValidationClient()
+
+    await expect(
+      validateDocument({schema, client, document: {...document, value: 'low'}}),
+    ).resolves.toEqual({status: 'passed', complete: true, markers: []})
+
+    const result = await validateDocument({
+      schema,
+      client,
+      document: {...document, value: 'medium'},
+    })
+    expect(result.complete).toBe(true)
+    expect(result.markers).toEqual([
+      expect.objectContaining({code: validationMarkerCodes.valueNotAllowed, path: ['value']}),
+    ])
+  })
+
+  it('does not turn built-in slug checks inside an either rule into unavailable validators', async () => {
+    const manifestValidation = extractFieldValidation('slug', (rule) =>
+      rule.either([rule.required()]),
+    )
+    const schema = createSchema({
+      name: 'rebuilt',
+      types: [
+        {
+          name: 'article',
+          type: 'document',
+          fields: [
+            {name: 'slug', type: 'slug', validation: validationFromManifest(manifestValidation)},
+          ],
+        },
+      ],
+    })
+    const {client} = createValidationClient()
+    const options = {
+      schema,
+      client,
+      document: {...document, slug: {_type: 'slug', current: 'hello'}},
+    }
+
+    await expect(validateDocument({...options, customValidation: false})).resolves.toEqual({
+      status: 'passed',
+      complete: true,
+      markers: [],
+    })
+    await expect(validateDocument(options)).resolves.toEqual({
+      status: 'passed',
+      complete: true,
+      markers: [],
+    })
+  })
+
+  it('still reports a nested uri rule on a url field that lost its scheme', async () => {
+    const manifestValidation = extractFieldValidation('url', (rule) =>
+      rule.either([rule.uri({scheme: ['https']}), rule.min(50)]),
+    )
+
+    await expect(validateValue('url', manifestValidation, 'http://example.com')).resolves.toEqual({
+      status: 'notEvaluated',
+      complete: false,
+      markers: [],
+    })
+  })
+
+  it('runs field rules nested in an either rule', async () => {
+    const source = createSchema({
+      name: 'source',
+      types: [
+        {
+          name: 'article',
+          type: 'document',
+          fields: [
+            {
+              name: 'value',
+              type: 'object',
+              fields: [
+                {name: 'foo', type: 'string'},
+                {name: 'bar', type: 'string'},
+              ],
+              validation: (rule: Rule) =>
+                rule.either([
+                  rule.fields({foo: (fieldRule: Rule) => fieldRule.required()}),
+                  rule.fields({bar: (fieldRule: Rule) => fieldRule.required()}),
+                ]),
+            },
+          ],
+        },
+      ],
+    })
+    const [article] = JSON.parse(JSON.stringify(extractManifestSchemaTypes(source)))
+    const schema = createSchema({
+      name: 'rebuilt',
+      types: [
+        {
+          name: 'article',
+          type: 'document',
+          fields: [
+            {
+              name: 'value',
+              type: 'object',
+              fields: [
+                {name: 'foo', type: 'string'},
+                {name: 'bar', type: 'string'},
+              ],
+              validation: validationFromManifest(article.fields[0].validation),
+            },
+          ],
+        },
+      ],
+    })
+
+    await expect(
+      validateDocument({schema, document: {...document, value: {foo: 'ok', bar: 'ok'}}}),
+    ).resolves.toEqual({status: 'passed', complete: true, markers: []})
+
+    const result = await validateDocument({schema, document: {...document, value: {}}})
+    expect(result.complete).toBe(true)
+    expect(result.markers).toEqual([
+      expect.objectContaining({code: validationMarkerCodes.valueRequired, path: ['value', 'foo']}),
+      expect.objectContaining({code: validationMarkerCodes.valueRequired, path: ['value', 'bar']}),
+    ])
+  })
+
+  it('runs field rules nested in an all rule', async () => {
+    const source = createSchema({
+      name: 'source',
+      types: [
+        {
+          name: 'article',
+          type: 'document',
+          fields: [
+            {
+              name: 'value',
+              type: 'object',
+              fields: [
+                {name: 'foo', type: 'string'},
+                {name: 'bar', type: 'string'},
+              ],
+              validation: (rule: Rule) =>
+                rule.all([
+                  rule.required(),
+                  rule.fields({
+                    foo: (fieldRule: Rule) => fieldRule.required(),
+                    bar: (fieldRule: Rule) => fieldRule.min(2),
+                  }),
+                ]),
+            },
+          ],
+        },
+      ],
+    })
+    const [article] = JSON.parse(JSON.stringify(extractManifestSchemaTypes(source)))
+    const schema = createSchema({
+      name: 'rebuilt',
+      types: [
+        {
+          name: 'article',
+          type: 'document',
+          fields: [
+            {
+              name: 'value',
+              type: 'object',
+              fields: [
+                {name: 'foo', type: 'string'},
+                {name: 'bar', type: 'string'},
+              ],
+              validation: validationFromManifest(article.fields[0].validation),
+            },
+          ],
+        },
+      ],
+    })
+
+    await expect(
+      validateDocument({schema, document: {...document, value: {foo: 'a', bar: 'ab'}}}),
+    ).resolves.toEqual({status: 'passed', complete: true, markers: []})
+
+    const result = await validateDocument({
+      schema,
+      document: {...document, value: {foo: 'a', bar: 'a'}},
+    })
+    expect(result.complete).toBe(true)
+    expect(result.markers).toEqual([
+      expect.objectContaining({
+        code: validationMarkerCodes.stringMinimumLength,
+        path: ['value', 'bar'],
+      }),
+    ])
+  })
+
   it('reports an inferred list rule once', async () => {
     const source = createSchema({
       name: 'source',

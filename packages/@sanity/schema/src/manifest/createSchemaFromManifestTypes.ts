@@ -178,8 +178,15 @@ function coerceConstraintRule(val: unknown, parentRule: IRule): any {
   const rules = '_rules' in val ? val._rules : undefined
   const level = '_level' in val ? val._level : undefined
   const message = '_message' in val ? val._message : undefined
+  const fieldRules =
+    '_fieldRules' in val && isObject(val._fieldRules) && !Array.isArray(val._fieldRules)
+      ? val._fieldRules
+      : undefined
 
-  if (!rules || !Array.isArray(rules)) return undefined
+  // `fields()` keeps its checks on `_fieldRules` and may leave `_rules` with only a type spec.
+  // Dropping the child there would skip those checks; applying the type spec alone would accept
+  // the value and let `either()` succeed.
+  if ((!rules || !Array.isArray(rules)) && !fieldRules) return undefined
 
   // Apply level if specified
   if (typeof level === 'string') {
@@ -189,9 +196,20 @@ function coerceConstraintRule(val: unknown, parentRule: IRule): any {
   // Serialization can strip the value of a rule nested in a group. `applyRuleSpec` returns the same
   // rule when it has nothing to apply, which would silently accept what the original rejects, so
   // keep track that the rule existed, like for a stripped `custom` rule.
-  for (const ruleSpec of rules) {
-    const next = isEmptyGroup(ruleSpec) ? rule : applyRuleSpec(rule, ruleSpec)
-    rule = next === rule ? rule.custom(unavailableValidator) : next
+  if (Array.isArray(rules)) {
+    for (const ruleSpec of rules) {
+      const next = isEmptyGroup(ruleSpec) ? rule : applyRuleSpec(rule, ruleSpec)
+      rule = next === rule ? rule.custom(unavailableValidator) : next
+    }
+  }
+
+  if (fieldRules) {
+    const restored: Record<string, ManifestRuleBuilder[]> = {}
+    for (const [fieldName, validation] of Object.entries(fieldRules)) {
+      const builders = validationFromManifest(validation)
+      if (builders.length > 0) restored[fieldName] = builders
+    }
+    if (Object.keys(restored).length > 0) rule._fieldRules = restored
   }
 
   return rule
