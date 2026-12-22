@@ -638,6 +638,17 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /** The text for the confirm button in the confirm dialog used in document action shortcuts if none is provided */
   'confirm-dialog.confirm-button.fallback-text': 'Confirm',
 
+  /** Explains the write pause and directs users to Support. */
+  'dataset-write-error.frozen.description':
+    'Sanity Support has temporarily paused writes. You can still read content. Contact Sanity Support for help.',
+  /** Title of the toast shown when Support pauses writes. */
+  'dataset-write-error.frozen.title': 'Dataset writes are temporarily paused',
+  /** Explains the plan restriction and links to dataset settings. */
+  'dataset-write-error.read-only.description':
+    'Your current plan does not include private datasets. You can still read content. <ManageLink>Manage datasets</ManageLink> to upgrade your plan or make the dataset public.',
+  /** Title of the toast shown when a private dataset is read-only on the current plan. */
+  'dataset-write-error.read-only.title': 'Private dataset is read-only',
+
   /** For the default structure definition, the title for the "Content" pane */
   'default-definition.content-title': 'Content',
 

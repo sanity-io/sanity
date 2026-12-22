@@ -1,13 +1,15 @@
 import {useToast} from '@sanity/ui/toast'
 import {memo, useEffect, useMemo, useRef} from 'react'
-import {usePerspective} from 'sanity'
-import {Translate, useTranslation} from 'sanity/i18n'
 
 import {useDocumentOperationEvent} from '../../../core/hooks/useDocumentOperationEvent'
+import {useTranslation} from '../../../core/i18n/hooks/useTranslation'
+import {Translate} from '../../../core/i18n/Translate'
 import {useDocumentLimitsUpsellContext} from '../../../core/limits/context/documents/DocumentLimitUpsellProvider'
 import {isDocumentLimitError} from '../../../core/limits/context/documents/isDocumentLimitError'
+import {usePerspective} from '../../../core/perspective/usePerspective'
 import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../i18n'
+import {useDatasetWriteErrorToast} from './useDatasetWriteErrorToast'
 import {useDocumentPane} from './useDocumentPane'
 import {useDocumentPaneInfo} from './useDocumentPaneInfo'
 import {useDocumentTitle} from './useDocumentTitle'
@@ -33,6 +35,7 @@ function getSuccessContext(
 }
 
 export const DocumentOperationResults = memo(function DocumentOperationResults() {
+  const pushDatasetWriteError = useDatasetWriteErrorToast()
   const {push: pushToast} = useToast()
   const {value: documentPaneValue} = useDocumentPane()
   const {documentId, documentType} = useDocumentPaneInfo()
@@ -70,6 +73,10 @@ export const DocumentOperationResults = memo(function DocumentOperationResults()
     let cleanupId: number | undefined
 
     if (event.type === 'error') {
+      if (pushDatasetWriteError(event.error)) {
+        prevEvent.current = event
+        return
+      }
       if (isDocumentLimitError(event.error)) {
         handleOpenDialog('document_action')
         return
@@ -121,7 +128,16 @@ export const DocumentOperationResults = memo(function DocumentOperationResults()
 
     // oxlint-disable-next-line consistent-return
     return () => clearTimeout(cleanupId)
-  }, [event, paneRouter, pushToast, t, documentTitle, handleOpenDialog, selectedReleaseId])
+  }, [
+    event,
+    paneRouter,
+    pushToast,
+    pushDatasetWriteError,
+    t,
+    documentTitle,
+    handleOpenDialog,
+    selectedReleaseId,
+  ])
 
   return null
 })
