@@ -32,6 +32,7 @@ catalog:
   '@pandacss/dev': ^2.8.0
   '@pandacss/vite': ^2.8.0
   '@playwright/test': 1.66.1
+  '@rolldown/perf-kit': ^0.1.0
   '@sanity/client': ^8.18.0
   '@sanity/migrate': ^8.0.6
   '@sanity/pandacss-tsdown-plugin': ^0.4.3
