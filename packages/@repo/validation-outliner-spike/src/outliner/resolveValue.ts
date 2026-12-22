@@ -354,12 +354,31 @@ export class ValueResolver {
     analysis: ModuleScopeAnalysis,
     active = new Set<Node>(),
   ): ResolvedValue[] {
-    const later = (this.#laterValues.get(binding) ?? []).flatMap(({pattern, ...value}) => {
+    return [
+      ...this.#resolveDeclaration(binding, analysis, active),
+      ...this.assignedValues(binding, analysis, active),
+    ]
+  }
+
+  /** Values assigned to `binding` after its declaration, such as `run = push`. */
+  assignedValues(
+    binding: ScopeBinding,
+    analysis: ModuleScopeAnalysis,
+    active = new Set<Node>(),
+  ): ResolvedValue[] {
+    return (this.#laterValues.get(binding) ?? []).flatMap(({pattern, ...value}) => {
       const values = this.resolve(value.node, value.analysis, active)
       // The pattern may be for each item of the value, so which item it reads is not known
       return pattern ? this.#resolvePattern(pattern, binding.name, values, active) : values
     })
-    return [...this.#resolveDeclaration(binding, analysis, active), ...later]
+  }
+
+  /** Values stored on `owner` after it was created, as in `api.run = push`. */
+  assignedMembers(owner: ResolvedValue, active = new Set<Node>()): ResolvedValue[] {
+    if (!('node' in owner)) return []
+    return (this.#laterMembers.get(owner.node) ?? []).flatMap(({value}) =>
+      this.resolve(value.node, value.analysis, active),
+    )
   }
 
   #resolveDeclaration(

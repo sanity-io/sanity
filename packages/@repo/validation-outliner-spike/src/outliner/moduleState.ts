@@ -781,11 +781,12 @@ export function findMutationsOutsideValidationBundle(
 
   /** Follows a variable that is handed out, such as `api` in `export default api`. */
   const exposeDeclaration = ({innerNode, names}: ModuleDeclarationInfo): void => {
-    if (innerNode.type !== 'VariableDeclarator' || !innerNode.init) return
+    if (innerNode.type !== 'VariableDeclarator') return
     if (exposedNodes.has(innerNode)) return
     exposedNodes.add(innerNode)
-    const init = unwrapExpression(innerNode.init)
+    const init = innerNode.init ? unwrapExpression(innerNode.init) : null
     if (
+      init &&
       innerNode.id.type !== 'Identifier' &&
       ['Identifier', 'MemberExpression'].includes(init.type)
     ) {
@@ -794,23 +795,105 @@ export function findMutationsOutsideValidationBundle(
         const binding = analysis.moduleScope.bindings.get(name)
         if (binding) exposeValues(resolver.resolveVariable(binding, analysis))
       }
-      return
+    } else if (init) {
+      collectExposedCallables(init, null)
     }
-    collectExposedCallables(init, null)
+    exposeLaterStores(names)
   }
+
+  // A function assigned after its object is created, as in `api.add = () => names.push(name)`.
+  const exposeAssigned = (values: ResolvedValue[]): void => {
+    for (const value of values) {
+      if (!('node' in value) || value.analysis !== analysis || exposedNodes.has(value.node)) {
+        continue
+      }
+      exposeValues([value])
+      if (value.kind === 'object' || value.kind === 'class' || value.kind === 'instance') {
+        exposeAssigned(resolver.assignedMembers(value))
+      }
+    }
+  }
+
+  const exposeLaterStores = (names: string[]): void => {
+    for (const name of names) {
+      const binding = analysis.moduleScope.bindings.get(name)
+      if (!binding) continue
+      exposeAssigned(resolver.assignedValues(binding, analysis))
+      for (const value of resolver.resolveVariable(binding, analysis)) {
+        if (value.kind === 'object' || value.kind === 'class' || value.kind === 'instance') {
+          exposeAssigned(resolver.assignedMembers(value))
+        }
+      }
+    }
+  }
+
+  // What a kept statement stores while the module loads. A nested function does not run then.
+  const isStoredValue = (root: Node): boolean => {
+    const value = unwrapExpression(root)
+    return value.type !== 'Literal' && value.type !== 'TemplateLiteral'
+  }
+  const recordLoadTimeStores = (node: Node): void => {
+    if (node.type === 'AssignmentExpression' && isStoredValue(node.right)) {
+      const target = unwrapExpression(node.left)
+      if (target.type === 'MemberExpression') {
+        for (const owner of resolver.resolve(target.object, analysis)) {
+          resolver.addLaterMember(owner, getMemberName(target), {analysis, node: node.right})
+        }
+      } else {
+        for (const item of extractPatternBindingNodes(target)) {
+          const binding = resolveBinding(
+            analysis.nodeToScope.get(item.node) ?? analysis.moduleScope,
+            item.name,
+          )
+          if (binding) {
+            resolver.addLaterValue(binding, {analysis, node: node.right, pattern: target})
+          }
+        }
+      }
+    } else if (node.type === 'CallExpression') {
+      const callee = unwrapExpression(node.callee)
+      const name = callee.type === 'MemberExpression' ? getMemberName(callee) : null
+      const stores =
+        name === 'add' || name === 'push' || name === 'unshift'
+          ? !resolver.resolve(callee, analysis).some((value) => value.kind === 'function')
+          : false
+      if (stores && callee.type === 'MemberExpression') {
+        const receiver = unwrapExpression(callee.object)
+        if (receiver.type === 'Identifier') {
+          const binding = resolver.getBinding(receiver.name, receiver, analysis)
+          if (binding) {
+            for (const arg of node.arguments) {
+              if (arg.type !== 'SpreadElement' && isStoredValue(arg)) {
+                resolver.addLaterValue(binding, {analysis, node: arg})
+              }
+            }
+          }
+        }
+      }
+    }
+    // Instance fields and function bodies run later, when something calls them.
+    if (isFunctionNode(node) || (node.type === 'PropertyDefinition' && !node.static)) return
+    for (const child of getChildNodes(node)) recordLoadTimeStores(child)
+  }
+  recordLoadTimeStores(analysis.program)
 
   for (const decl of analysis.declarations) {
     if (!decl.isExported) continue
     if (!keptDeclIds.has(decl.id) && !sharedDeclIds.has(decl.id)) continue
     if (decl.kind === 'function' || decl.kind === 'class') {
       externalExportDeclIds.add(decl.id)
+      exposeLaterStores(decl.names)
       continue
     }
     if (decl.kind === 'variable' && decl.innerNode.type === 'VariableDeclarator') {
       const init = decl.innerNode.init ? unwrapExpression(decl.innerNode.init) : null
-      if (!init) continue
+      if (!init) {
+        exposeDeclaration(decl)
+        continue
+      }
       if (isCallable(init)) {
         externalExportDeclIds.add(decl.id)
+        exposeLaterStores(decl.names)
       } else {
         exposeDeclaration(decl)
       }
@@ -955,12 +1038,25 @@ export function findMutationsOutsideValidationBundle(
       continue
     }
 
-    // 4. Inside a kept top-level executable statement -> runs on load in BOTH Studio and validation bundle!
+    // 4. A kept top-level statement runs on load in both bundles. A function, method, or instance
+    // field it stores does not, so a later caller outside the validation bundle would not either.
     if (
       enclosingStmt &&
       isExecutableStatement(enclosingStmt) &&
       keptStatements.has(enclosingStmt)
     ) {
+      if (
+        !runsOnLoad(site.node, enclosingStmt) &&
+        isInsideAnySpan(site.node, externalExposedFnSpans)
+      ) {
+        for (const b of affected) {
+          report(
+            site.node,
+            b.name,
+            'in a function stored by top-level code, whose callers are outside the validation bundle',
+          )
+        }
+      }
       continue
     }
 

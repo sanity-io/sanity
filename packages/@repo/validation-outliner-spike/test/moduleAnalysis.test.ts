@@ -1904,6 +1904,28 @@ describe('code outside the bundle that changes a shared constant', () => {
       )
     })
 
+    const STORED = `const api: any = {}\napi.add = () => names.push('x')`
+
+    test.each([
+      ['an assignment', `${STORED}\nexport {api}`],
+      ['a default export', `${STORED}\nexport default api`],
+      ['another binding', `let add: any\nadd = () => names.push('x')\nexport {add}`],
+      [
+        'a list',
+        `const handlers: any[] = []\nhandlers.push(() => names.push('x'))\nexport {handlers}`,
+      ],
+      ['a read of the assignment', `${STORED}\nexport const run = api.add`],
+      [
+        'a class assigned later',
+        `let Store: any\nStore = class {\n  add() {\n    names.push('x')\n  }\n}\nexport {Store}`,
+      ],
+      ['called on load and exported', `${STORED}\napi.add()\nexport {api}`],
+    ])('is reported when a kept statement stores a function that is %s', (_name, code) => {
+      expect(outlineChanges(`${NAMES}${code}`, JOIN)).toEqual(
+        new Set(['MUTATED_OUTSIDE_VALIDATION names']),
+      )
+    })
+
     test.each([
       ['only another method is exported', `${API}\nexport const count = api.count`, JOIN],
       ['only the rule calls the method', API, `(api.add(), names.join())`],
@@ -1922,6 +1944,7 @@ describe('code outside the bundle that changes a shared constant', () => {
         `export const ready = names.push('x')\nexport const getReady = () => ready`,
         JOIN,
       ],
+      ['a function stored by a statement only runs on load', `${STORED}\napi.add()`, JOIN],
     ])('is not reported when %s', (_name, code, expression) => {
       expect(outlineChanges(`${NAMES}${code}`, expression)).toEqual(new Set())
     })
