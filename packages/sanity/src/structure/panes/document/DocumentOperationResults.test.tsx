@@ -20,14 +20,15 @@ vi.mock('../../../core/store/datastores', () => ({
   useDocumentStore: () => ({pair: {operationEvents}}),
 }))
 vi.mock('../../../core/hooks/useProjectId', () => ({useProjectId: () => 'example-project'}))
-vi.mock('../../../core/i18n/hooks/useTranslation', () => {
+vi.mock('sanity/i18n', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('sanity/i18n')>()
   const t = (key: keyof typeof resources) => resources[key]
-  return {useTranslation: () => ({t})}
+  return {...actual, useTranslation: () => ({t})}
 })
 vi.mock('../../../core/limits/context/documents/DocumentLimitUpsellProvider', () => ({
   useDocumentLimitsUpsellContext: () => ({handleOpenDialog: openDialog}),
 }))
-vi.mock('../../../core/perspective/usePerspective', () => ({usePerspective: () => ({})}))
+vi.mock('sanity', () => ({usePerspective: () => ({})}))
 vi.mock('../../components/paneRouter/usePaneRouter', () => ({usePaneRouter: () => paneRouter}))
 vi.mock('./useDocumentPane', () => ({useDocumentPane: () => ({value: {}})}))
 vi.mock('./useDocumentPaneInfo', () => ({

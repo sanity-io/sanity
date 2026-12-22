@@ -1,11 +1,12 @@
 import {useTelemetry} from '@sanity/telemetry/react'
 import {useToast} from '@sanity/ui/toast'
-import {useCallback, useEffect, useMemo} from 'react'
+import {createElement, type ReactNode, useCallback, useEffect, useMemo} from 'react'
 
 import {useClient} from '../hooks/useClient'
 import {useSchema} from '../hooks/useSchema'
 import {useTemplates} from '../hooks/useTemplates'
 import {useTranslation} from '../i18n/hooks/useTranslation'
+import {Translate} from '../i18n/Translate'
 import {
   createDocumentPreviewStore,
   type DocumentPreviewStore,
@@ -294,8 +295,42 @@ export function useDocumentStore(): DocumentStore {
   const handleCommitCancelled = useCallback(
     (event: CommitCancelledTelemetryEvent) => {
       telemetry.log(DocumentCommitCancelled, event)
+      if (event.statusCode === 402 && event.errorType === 'datasetReadOnlyError') {
+        toast.push({
+          id: 'dataset-read-only',
+          status: 'error',
+          closable: true,
+          duration: Infinity,
+          title: t('document-store.dataset-read-only.title'),
+          description: createElement(Translate, {
+            t,
+            i18nKey: 'document-store.dataset-read-only.description',
+            components: {
+              ManageLink: ({children}: {children?: ReactNode}) =>
+                createElement(
+                  'a',
+                  {
+                    href: `https://www.sanity.io/manage/project/${workspace.projectId}/datasets`,
+                    target: '_blank',
+                    rel: 'noopener noreferrer',
+                  },
+                  children,
+                ),
+            },
+          }),
+        })
+      } else if (event.statusCode === 409 && event.errorType === 'projectContentFrozenError') {
+        toast.push({
+          id: 'project-content-frozen',
+          status: 'error',
+          closable: true,
+          duration: Infinity,
+          title: t('document-store.project-content-frozen.title'),
+          description: t('document-store.project-content-frozen.description'),
+        })
+      }
     },
-    [telemetry],
+    [telemetry, toast, t, workspace.projectId],
   )
 
   const handleCommitRetriesEnded = useCallback(
