@@ -164,34 +164,47 @@ function addsDuplicateSpec(rule: IRule, next: IRule): boolean {
   return existing.some((candidate) => isEqual(candidate, spec))
 }
 
-function coerceConstraintRule(val: unknown): any {
+// The `all` and `either` validators call `validate()` on their children, so the children have to be
+// rule instances. Deriving them from the parent keeps its rule class and type definition.
+function coerceConstraintRule(val: unknown, parentRule: IRule): any {
   if (!isObject(val)) return undefined
 
   if (Array.isArray(val)) {
-    return val.map(coerceConstraintRule).filter(Boolean)
+    return val.map((child) => coerceConstraintRule(child, parentRule)).filter(Boolean)
   }
 
-  return (baseRule: any) => {
-    let rule = baseRule
+  let rule: any = parentRule.clone().reset()
 
-    const rules = '_rules' in val ? val._rules : undefined
-    const level = '_level' in val ? val._level : undefined
-    const message = '_message' in val ? val._message : undefined
+  // Serialization strips an empty `_rules`, as left by `skip()`. Such a rule accepts any value, and
+  // dropping it would make an `either` group stricter.
+  const rules = '_rules' in val ? val._rules : []
+  const level = '_level' in val ? val._level : undefined
+  const message = '_message' in val ? val._message : undefined
 
-    if (!rules || !Array.isArray(rules)) return undefined
+  if (!Array.isArray(rules)) return undefined
 
-    // Apply level if specified
-    if (typeof level === 'string') {
-      rule = rule[level](message)
-    }
-
-    // Apply each rule in the group
-    for (const ruleSpec of rules) {
-      rule = applyRuleSpec(rule, ruleSpec)
-    }
-
-    return rule
+  // Apply level if specified
+  if (typeof level === 'string') {
+    rule = rule[level](message)
   }
+
+  // Serialization can strip the value of a rule nested in a group. `applyRuleSpec` returns the same
+  // rule when it has nothing to apply, which would silently accept what the original rejects, so
+  // keep track that the rule existed, like for a stripped `custom` rule.
+  for (const ruleSpec of rules) {
+    const next = isEmptyGroup(ruleSpec) ? rule : applyRuleSpec(rule, ruleSpec)
+    rule = next === rule ? rule.custom(unavailableValidator) : next
+  }
+
+  return rule
+}
+
+function isEmptyGroup(ruleSpec: unknown): boolean {
+  if (!isObject(ruleSpec) || !('flag' in ruleSpec)) return false
+  if (ruleSpec.flag !== 'all' && ruleSpec.flag !== 'either') return false
+
+  const children = 'constraint' in ruleSpec ? ruleSpec.constraint : undefined
+  return !Array.isArray(children) || children.length === 0
 }
 
 function applyRuleSpec(rule: IRule, ruleSpec: unknown): IRule {
@@ -334,10 +347,10 @@ function applyRuleSpec(rule: IRule, ruleSpec: unknown): IRule {
       return rule.assetRequired()
 
     case 'all':
-      return rule.all(coerceConstraintRule(constraint))
+      return rule.all(coerceConstraintRule(constraint, rule))
 
     case 'either':
-      return rule.either(coerceConstraintRule(constraint))
+      return rule.either(coerceConstraintRule(constraint, rule))
 
     case 'custom':
       // When the manifest schema types are serialized, the custom function will be stripped. We add it back here to keep track that
