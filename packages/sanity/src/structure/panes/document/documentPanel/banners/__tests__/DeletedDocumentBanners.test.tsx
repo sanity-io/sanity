@@ -263,4 +263,16 @@ describe('restoring the most recent revision', () => {
       ),
     )
   })
+
+  it('stays on the deleted document when the restore fails, so that it can be retried', async () => {
+    const {revision, sendAction} = await clickRestore('failed')
+    const button = screen.getByRole('button', {name: 'Restore most recent revision'})
+    expect(button).toBeDisabled()
+
+    await act(async () => revision.error(new Error('Failed to load the revision')))
+
+    await waitFor(() => expect(button).toBeEnabled())
+    expect(sendAction).not.toHaveBeenCalled()
+    expect(onNavigate).not.toHaveBeenCalled()
+  })
 })
