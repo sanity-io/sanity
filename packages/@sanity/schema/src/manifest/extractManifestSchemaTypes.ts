@@ -173,7 +173,7 @@ function transformCommonTypeFields(
 
   return {
     ...retainCustomTypeProps(type),
-    ...transformValidation(type.validation),
+    ...transformValidation(type),
     ...ensureString('description', type.description),
     ...objectFields,
     ...arrayProps,
@@ -421,7 +421,13 @@ const validationRuleTransformers: Partial<
   type: transformTypeValidationRule,
 }
 
-function transformValidation(validation: SchemaValidationValue): Validation {
+// Every `email` and `reference` type gets these rules when a schema is compiled.
+function isImpliedByType(flag: ManifestValidationFlag, type: SchemaType): boolean {
+  return (flag === 'email' || flag === 'reference') && isType(type, flag)
+}
+
+function transformValidation(type: SchemaType): Validation {
+  const validation: SchemaValidationValue = type.validation
   const validationArray = (Array.isArray(validation) ? validation : [validation]).filter(
     (value): value is Rule => typeof value === 'object' && '_type' in value,
   )
@@ -438,11 +444,13 @@ function transformValidation(validation: SchemaValidationValue): Validation {
     .map(({_rules, _message, _level}) => {
       const message: Partial<Pick<ManifestValidationGroup, 'message'>> =
         typeof _message === 'string' ? {message: _message} : {}
+      const hasCustomLevelOrMessage = _level !== 'error' || 'message' in message
 
       const serializedRules = _rules
         .filter((rule) => {
+          // Rules such as `integer` and `unique` are fully described by their flag.
           if (!('constraint' in rule)) {
-            return false
+            return true
           }
 
           const {flag, constraint} = rule
@@ -463,6 +471,13 @@ function transformValidation(validation: SchemaValidationValue): Validation {
             disallowedConstraintTypes.includes(constraint.type)
           )
         })
+        // Rebuilding the type adds its implied rules again, so they are only written when nothing
+        // else in the group carries the level or message the author set.
+        .filter(
+          (rule, _index, rules) =>
+            !isImpliedByType(rule.flag, type) ||
+            (hasCustomLevelOrMessage && rules.every(({flag}) => isImpliedByType(flag, type))),
+        )
         .reduce<ManifestValidationRule[]>((rules, rule) => {
           const transformer: ValidationRuleTransformer =
             validationRuleTransformers[rule.flag] ??

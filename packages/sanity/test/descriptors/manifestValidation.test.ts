@@ -184,6 +184,44 @@ describe.each(['manifest', 'descriptor'] as const)('%s validation roundtrip', (f
     )
   })
 
+  it('retains rules without a constraint', async () => {
+    const schema = await roundtrip(
+      [
+        {
+          name: 'article',
+          type: 'document',
+          fields: [
+            {name: 'count', type: 'number', validation: (rule) => rule.integer()},
+            {name: 'contact', type: 'string', validation: (rule) => rule.email()},
+            {
+              name: 'tags',
+              type: 'array',
+              of: [{type: 'string'}],
+              validation: (rule) => rule.unique(),
+            },
+          ],
+        },
+      ],
+      format,
+    )
+
+    const valid = {count: 3, contact: 'user@example.com', tags: ['a', 'b']}
+    await expect(validateDocument({schema, document: {...document, ...valid}})).resolves.toEqual({
+      status: 'passed',
+      complete: true,
+      markers: [],
+    })
+
+    const invalid = {count: 3.5, contact: 'invalid', tags: ['a', 'a']}
+    const result = await validateDocument({schema, document: {...document, ...invalid}})
+    expect(result.markers).toEqual([
+      expect.objectContaining({code: validationMarkerCodes.numberInteger, path: ['count']}),
+      expect.objectContaining({code: validationMarkerCodes.stringEmail, path: ['contact']}),
+      expect.objectContaining({code: validationMarkerCodes.arrayDuplicateItem, path: ['tags', 0]}),
+      expect.objectContaining({code: validationMarkerCodes.arrayDuplicateItem, path: ['tags', 1]}),
+    ])
+  })
+
   it('reports a list option violation once', async () => {
     const schema = await roundtrip(
       [
@@ -226,6 +264,55 @@ describe.each(['manifest', 'descriptor'] as const)('%s validation roundtrip', (f
         message: expect.stringContaining('reconstructed from a serialized schema manifest'),
         path: ['slug'],
       }),
+    ])
+  })
+})
+
+describe('rules implied by the type', () => {
+  const to = [{type: 'article'}]
+
+  function extractField(field: Record<string, unknown>) {
+    const source = createSchema({
+      name: 'source',
+      types: [
+        {name: 'emailAlias', type: 'email'},
+        {name: 'article', type: 'document', fields: [{name: 'value', ...field}]},
+      ] as SchemaTypeDefinition[],
+    })
+    const types = JSON.parse(JSON.stringify(extractManifestSchemaTypes(source)))
+    const article = types.find((type: {name: string}) => type.name === 'article')
+    return {types, validation: article.fields[0].validation}
+  }
+
+  it.each([
+    {type: 'email'},
+    {type: 'emailAlias'},
+    {type: 'reference', to},
+    {type: 'email', validation: (rule: Rule) => rule.email()},
+  ])('are left out for a $type field', (field) => {
+    expect(extractField(field).validation).toBeUndefined()
+  })
+
+  it('are left out next to an authored rule', () => {
+    const validation = (rule: Rule) => rule.required().error('Pick one')
+    expect(extractField({type: 'reference', to, validation}).validation).toEqual([
+      {level: 'error', message: 'Pick one', rules: [{flag: 'presence', constraint: 'required'}]},
+    ])
+  })
+
+  it('are kept when only they carry the authored level and message', async () => {
+    const {types, validation} = extractField({
+      type: 'email',
+      validation: (rule: Rule) => rule.warning('Check the address'),
+    })
+    expect(validation).toEqual([
+      {level: 'warning', message: 'Check the address', rules: [{flag: 'email'}]},
+    ])
+
+    const schema = inferFromSchema(createSchemaFromManifestTypes({name: 'rebuilt', types}))
+    const result = await validateDocument({schema, document: {...document, value: 'invalid'}})
+    expect(result.markers).toEqual([
+      expect.objectContaining({level: 'warning', message: 'Check the address'}),
     ])
   })
 })
