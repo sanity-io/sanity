@@ -17,6 +17,7 @@ import {type DocumentInRelease} from './types'
 import {
   type BundleDocumentsObservableResult,
   getBundleDocumentsObservable,
+  getServerValidationTypes,
 } from './useBundleDocuments'
 
 const getReleaseDocumentsObservable = ({
@@ -27,6 +28,7 @@ const getReleaseDocumentsObservable = ({
   i18n,
   releasesState$,
   currentUser,
+  serverValidationTypes,
 }: {
   schema: Schema
   documentPreviewStore: DocumentPreviewStore
@@ -35,6 +37,7 @@ const getReleaseDocumentsObservable = ({
   i18n: LocaleSource
   releasesState$: ReturnType<typeof useReleasesStore>['state$']
   currentUser?: Omit<CurrentUser, 'role'> | null
+  serverValidationTypes: readonly string[] | undefined
 }): BundleDocumentsObservableResult => {
   return releasesState$.pipe(
     map((releasesState) =>
@@ -73,6 +76,7 @@ const getReleaseDocumentsObservable = ({
         params: {releaseId},
         skipValidation: isGoingToUnpublish,
         cacheKey,
+        serverValidationTypes,
       })
     }),
     startWith({loading: true, results: [], error: null}),
@@ -95,7 +99,8 @@ export function useReleaseDocuments(releaseId: string): {
   error: null | Error
 } {
   const documentPreviewStore = useDocumentPreviewStore()
-  const {getClient, i18n, currentUser} = useWorkspace()
+  const {getClient, i18n, currentUser, beta} = useWorkspace()
+  const serverValidationTypes = getServerValidationTypes(beta)
   const schema = useSchema()
   const {state$: releasesState$} = useReleasesStore()
 
@@ -109,8 +114,18 @@ export function useReleaseDocuments(releaseId: string): {
         i18n,
         releasesState$,
         currentUser,
+        serverValidationTypes,
       }),
-    [schema, documentPreviewStore, getClient, releaseId, i18n, releasesState$, currentUser],
+    [
+      schema,
+      documentPreviewStore,
+      getClient,
+      releaseId,
+      i18n,
+      releasesState$,
+      currentUser,
+      serverValidationTypes,
+    ],
   )
 
   return useObservable(releaseDocumentsObservable, {

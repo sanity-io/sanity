@@ -77,6 +77,7 @@ import {
   reactActivityModeEnabledReducer,
   releaseActionsReducer,
   releaseBackgroundListenersEnabledReducer,
+  serverValidationReducer,
   resolveProductionUrlReducer,
   scheduledDraftsEnabledReducer,
   schemaTemplatesReducer,
@@ -702,6 +703,7 @@ function buildWorkspace({
     actorAttribution: {
       enabled: actorAttributionEnabledReducer({config, initialValue: false}),
     },
+    serverValidation: serverValidationReducer({config}),
   }
 
   const reactActivityMode = {

@@ -24,6 +24,7 @@ import {SanityDefaultPreview} from '../../../core/preview/components/SanityDefau
 import {getPreviewStateObservable} from '../../../core/preview/utils/getPreviewStateObservable'
 import {getPreviewValueWithFallback} from '../../../core/preview/utils/getPreviewValueWithFallback'
 import {useDocumentVersions} from '../../../core/releases/hooks/useDocumentVersions'
+import {ServerValidationBadge} from '../../../core/serverValidation/ServerValidationBadge'
 import {type DocumentPresence} from '../../../core/store/presence/types'
 import {getPublishedId} from '../../../core/util/draftUtils'
 import {TooltipDelayGroupProvider} from '../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
@@ -76,7 +77,11 @@ export function PaneItemPreview(props: PaneItemPreviewProps) {
     sortOrder,
     value,
   } = props
-  const inventoryEnabled = useWorkspace().beta?.documentGroupInventory?.enabled === true
+  const {beta} = useWorkspace()
+  const inventoryEnabled = beta?.documentGroupInventory?.enabled === true
+  const serverValidated =
+    beta?.serverValidation?.enabled === true &&
+    beta.serverValidation.types?.includes(schemaType.name) === true
   const versionsLinkChildId = inventoryEnabled ? inventoryChildId : undefined
 
   const publishedId = getPublishedId(value._id)
@@ -144,6 +149,13 @@ export function PaneItemPreview(props: PaneItemPreviewProps) {
         {/* With the flyout on, it is the row's only overlay: who is editing shows on its rows */}
         {presence && presence.length > 0 && (
           <DocumentPreviewPresence presence={presence} tooltip={!versionsLinkChildId} />
+        )}
+        {serverValidated && (
+          <ServerValidationBadge
+            documentId={value._id}
+            documentPreviewStore={props.documentPreviewStore}
+            perspectiveStack={perspectiveStack}
+          />
         )}
         {versionsLinkChildId ? (
           <PaneItemVersionsFlyout childId={versionsLinkChildId} renderList={renderFlyoutList}>

@@ -1,0 +1,19 @@
+{
+  "blueprintVersion": "2024-10-01",
+  "resources": [
+    {
+      "type": "sanity.function.document",
+      "name": "validate-on-write",
+      "src": "functions/validate-on-write",
+      "memory": 1,
+      "timeout": 30,
+      "event": {
+        "on": ["create", "update"],
+        "filter": "_type in ['serverValidatedArticle'] && (!defined(_stamp.rev) || _stamp.rev != _rev || _stamp.pending > 0)",
+        "includeDrafts": true,
+        "includeAllVersions": true,
+        "resource": {"type": "dataset", "id": "ppsg7ml5.test"}
+      }
+    }
+  ]
+}

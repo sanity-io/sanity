@@ -46,7 +46,7 @@ export default defineConfig({
       'engine-confidence',
       // The dashboard's drift/ack math — pure modules, plain node environment
       'dev/radar',
-      // The style widget's corner math — likewise pure, likewise plain node
+      // The style widget's corner math and the server validation demo — likewise pure, plain node
       'dev/test-studio',
       'packages/@repo/browser-targets',
       'packages/@repo/debug-proxy',

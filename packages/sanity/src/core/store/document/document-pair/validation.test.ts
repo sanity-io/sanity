@@ -788,6 +788,103 @@ describe('validation', () => {
     })
   })
 
+  describe('server validation', () => {
+    const serverValidation = (types: string[]) => ({
+      handles: (typeName: string) => types.includes(typeName),
+      validateLocally: () => EMPTY,
+      observeStamp: () => EMPTY,
+      observeStatus: vi.fn(
+        (
+          _documentId: string,
+          _document$: Observable<SanityDocument | null | undefined>,
+          documentToValidate$: Observable<SanityDocument | null | undefined>,
+        ) =>
+          documentToValidate$.pipe(
+            map((document) => ({isValidating: true, validation: [], revision: document?._rev})),
+          ),
+      ),
+    })
+
+    /** Validates a movie whose `_stamp` changes and nothing else, and returns the runs it caused. */
+    async function getValidatedRevisions(types: string[] | undefined) {
+      const client = getMockClient()
+      const publishedId = `movie-${Math.random().toString(36).slice(2)}`
+      const movie = (rev: string): SanityDocument => ({
+        _id: `drafts.${publishedId}`,
+        _type: 'movie',
+        _rev: rev,
+        _createdAt: '2026-12-21T00:00:00.000Z',
+        _updatedAt: '2026-12-21T00:00:00.000Z',
+        title: 'The same title',
+        _stamp: {rev},
+      })
+      const documents = new Subject<SanityDocument>()
+      const runtime = types && serverValidation(types)
+      const statuses: ValidationStatus[] = []
+      const subscription = validation(
+        {
+          client,
+          getClient: () => client,
+          schema,
+          observeDocumentPairAvailability: () => of({draft: AVAILABLE, published: NOT_FOUND}),
+          observeDocument: () => documents,
+          i18n: getFallbackLocaleSource(),
+          serverValidation: runtime,
+        },
+        {publishedId, draftId: `drafts.${publishedId}`},
+        'movie',
+        'draft',
+      ).subscribe((status) => statuses.push(status))
+      for (const rev of ['one', 'two']) {
+        documents.next(movie(rev))
+        await vi.waitFor(() => expect(statuses.length).toBeGreaterThan(0))
+        await new Promise((resolve) => setTimeout(resolve, 700))
+      }
+      subscription.unsubscribe()
+      const revisions = statuses.filter(({isValidating}) => isValidating).map((s) => s.revision)
+      return {revisions: [...new Set(revisions)], runtime}
+    }
+
+    it('validates a document again when its `_stamp` changes, unless the server validates its type', async () => {
+      const [optedOut, otherType, optedIn] = await Promise.all([
+        getValidatedRevisions(undefined),
+        getValidatedRevisions(['adminMovie']),
+        getValidatedRevisions(['movie']),
+      ])
+
+      expect(optedOut.revisions).toEqual(['one', 'two'])
+      expect(otherType.revisions).toEqual(['one', 'two'])
+      expect(otherType.runtime?.observeStatus).not.toHaveBeenCalled()
+      expect(optedIn.revisions).toEqual(['one'])
+      expect(optedIn.runtime?.observeStatus).toHaveBeenCalledTimes(1)
+    })
+
+    it('does not share a stream between workspaces that do and do not use it', () => {
+      const client = getMockClient()
+      const publishedId = `movie-${Math.random().toString(36).slice(2)}`
+      const getStream = (types: string[] | undefined) =>
+        validation(
+          {
+            client,
+            getClient: () => client,
+            schema,
+            observeDocumentPairAvailability: () => EMPTY,
+            observeDocument: () => EMPTY,
+            i18n: getFallbackLocaleSource(),
+            serverValidation: types && serverValidation(types),
+          },
+          {publishedId, draftId: `drafts.${publishedId}`},
+          'movie',
+          'draft',
+        )
+
+      const optedOut = getStream(undefined)
+      expect(getStream(['movie'])).not.toBe(optedOut)
+      expect(getStream(['adminMovie'])).toBe(optedOut)
+      expect(getStream(undefined)).toBe(optedOut)
+    })
+  })
+
   describe('global listener', () => {
     const movie = {
       _createdAt: '2021-09-07T16:23:52.256Z',

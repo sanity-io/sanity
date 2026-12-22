@@ -8,6 +8,7 @@ import {distinctUntilChanged, map, share, shareReplay, throttleTime} from 'rxjs/
 import {type WorkspaceClientOptions} from '../../../config/types'
 import {type LocaleSource} from '../../../i18n/types'
 import {type DraftsModelDocumentAvailability} from '../../../preview/types'
+import {type ServerValidationRuntime} from '../../../serverValidation/createServerValidationRuntime'
 import {type DocumentVariantType} from '../../../util/getDocumentVariantType'
 import {shallowEquals} from '../../../util/shallowEquals'
 import {validateDocumentWithReferences, type ValidationStatus} from '../../../validation'
@@ -47,6 +48,7 @@ const validationStreams = memoize(
       serverActionsEnabled?: Observable<boolean>
       pairListenerOptions?: DocumentStoreExtraOptions
       currentUser?: Omit<CurrentUser, 'role'> | null
+      serverValidation?: ServerValidationRuntime
     },
     idPair: IdPair,
     typeName: string,
@@ -54,6 +56,11 @@ const validationStreams = memoize(
     listener: DocumentPairPermissionsListener,
   ) => {
     const documentId = getValidationTargetId(idPair, validationTarget)
+    const serverValidation = ctx.serverValidation?.handles(typeName)
+      ? ctx.serverValidation
+      : undefined
+    // With server validation, the server writes its result to _stamp, which is not content to validate
+    const ignoredAttributes = ['_rev', '_updatedAt', ...(serverValidation ? ['_stamp'] : [])]
     const target$: Observable<SanityDocument | null | undefined> =
       listener === 'global'
         ? documentId
@@ -81,7 +88,7 @@ const validationStreams = memoize(
         }
         // _rev and _updatedAt may change without other fields changing (due to a limitation in mutator)
         // so only pass on documents if _other_ attributes changes
-        return shallowEquals(omit(prev, '_rev', '_updatedAt'), omit(next, '_rev', '_updatedAt'))
+        return shallowEquals(omit(prev, ignoredAttributes), omit(next, ignoredAttributes))
       }),
       shareLatestWithRefCount(),
     )
@@ -105,6 +112,12 @@ const validationStreams = memoize(
     const documentRevision$ = document$.pipe(map((document) => document?._rev))
 
     const scheduling = new BehaviorSubject<ValidationScheduling>('idle')
+    if (documentId && serverValidation) {
+      const status$ = serverValidation
+        .observeStatus(documentId, document$, documentToValidate$)
+        .pipe(shareLatestWithRefCount())
+      return {status$, immediate$: status$}
+    }
     const status$ = combineLatest([
       validateDocumentWithReferences(ctx, documentToValidate$, scheduling),
       documentToValidate$,
@@ -140,7 +153,9 @@ const validationStreams = memoize(
     // the module-level memo cache is never cleared, so without this a new user
     // would replay the previous user's validation result.
     const userId = ctx.currentUser?.id ?? ''
-    return `${memoizeKeyGen(ctx.client, idPair, typeName)}-${documentId}-${userId}-${listener}`
+    // Workspaces of one dataset share this cache, and only some may validate on the server
+    const source = ctx.serverValidation?.handles(typeName) ? '-server' : ''
+    return `${memoizeKeyGen(ctx.client, idPair, typeName)}-${documentId}-${userId}-${listener}${source}`
   },
 )
 
