@@ -31,7 +31,7 @@ export const copyPasteLocalNamespace = 'copy-paste' as const
 export const feedbackLocaleNamespace = 'feedback' as const
 
 /**
- * The namespace for the document editor's strings (`bundles/document-editor`).
+ * The namespace for the document editor's strings (`src/document-editor/i18n`).
  *
  * @internal
  * @hidden

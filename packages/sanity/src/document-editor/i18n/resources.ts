@@ -1,4 +1,4 @@
-import {defineLocalesResources} from '../../helpers'
+import {defineLocalesResources} from '../../core/i18n/helpers'
 
 /**
  * Defined locale strings for the document editor, in US English.
