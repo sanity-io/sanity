@@ -12,6 +12,7 @@ import {defaultLocale} from '../core/i18n/locales'
 import {createSchema} from '../core/schema/createSchema'
 import {useLiveEditBadge} from './documentBadges/LiveEditBadge'
 import {useSingletonBadge} from './documentBadges/SingletonBadge'
+import {structureLocaleNamespace} from './i18n'
 import {documentGroupInspector} from './panes/document/inspectors/documentGroup'
 import {inspectInspector} from './panes/document/inspectors/inspect'
 import {structureTool} from './structureTool'
@@ -164,3 +165,12 @@ function resolveBadges(
 
   return badges(prevBadges, context)
 }
+
+describe('structureTool i18n bundles', () => {
+  it('registers only its own strings, and leaves the document editor strings to core', () => {
+    const bundles = structureTool().i18n?.bundles
+    if (!Array.isArray(bundles)) throw new Error('Expected `i18n.bundles` to be an array')
+
+    expect(bundles.map((bundle) => bundle.namespace)).toEqual([structureLocaleNamespace])
+  })
+})
