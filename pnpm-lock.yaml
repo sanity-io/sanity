@@ -846,8 +846,8 @@ importers:
         specifier: 'catalog:'
         version: 5.1.2(playwright@1.66.1)(vite@8.4.5)(vitest@5.1.2)
       chromatic:
-        specifier: ^18.19.1
-        version: 18.19.1(@chromatic-com/vitest@1.1.3)
+        specifier: ^19.0.3
+        version: 19.0.3(@chromatic-com/vitest@1.1.3)
       oxc-transform-react:
         specifier: 'catalog:'
         version: 0.164.0
@@ -2820,8 +2820,8 @@ importers:
         specifier: ^9.0.20240710
         version: 9.0.20240710
       chromatic:
-        specifier: ^18.19.1
-        version: 18.19.1(@chromatic-com/vitest@1.1.3)
+        specifier: ^19.0.3
+        version: 19.0.3(@chromatic-com/vitest@1.1.3)
       fast-check:
         specifier: 'catalog:'
         version: 5.0.1
@@ -10431,6 +10431,22 @@ packages:
 
   chromatic@18.19.1:
     resolution: {integrity: sha512-ejQXqLqce09Wb1SagdT9/lKKD1nntX2g6Y8ZonBl9y8RftjOTgP22lYmQLHJU0dYssGLWt+PjymlQIM4khAIqw==}
+    engines: {node: '>=22.0.0'}
+    hasBin: true
+    peerDependencies:
+      '@chromatic-com/cypress': ^0.*.* || ^1.0.0
+      '@chromatic-com/playwright': ^0.*.* || ^1.0.0
+      '@chromatic-com/vitest': ^0.*.* || ^1.0.0
+    peerDependenciesMeta:
+      '@chromatic-com/cypress':
+        optional: true
+      '@chromatic-com/playwright':
+        optional: true
+      '@chromatic-com/vitest':
+        optional: true
+
+  chromatic@19.0.3:
+    resolution: {integrity: sha512-PgMMOw6+FG4QVIF6XJ4Wz02SVOJa+su+e0nGlu7Ue0CFuE2GZHchqN1IsKjcpaOgReozVj/kcfN9RV7GlNopdQ==}
     engines: {node: '>=22.0.0'}
     hasBin: true
     peerDependencies:
@@ -23534,6 +23550,12 @@ snapshots:
     optional: true
 
   chromatic@18.19.1(@chromatic-com/vitest@1.1.3):
+    dependencies:
+      semver: 7.8.6
+    optionalDependencies:
+      '@chromatic-com/vitest': 1.1.3(vitest@5.1.2)
+
+  chromatic@19.0.3(@chromatic-com/vitest@1.1.3):
     dependencies:
       semver: 7.8.6
     optionalDependencies:
