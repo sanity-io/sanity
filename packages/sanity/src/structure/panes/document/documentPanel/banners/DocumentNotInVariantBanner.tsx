@@ -21,7 +21,6 @@ import {getVariantTitle} from '../../../../../core/variants/tool/util'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {CREATE_VARIANT_PARAM, DOCUMENT_GROUP_INSPECTOR_NAME} from '../../constants'
-import {useDatasetWriteErrorToast} from '../../useDatasetWriteErrorToast'
 import {useDocumentPane} from '../../useDocumentPane'
 import {type BannerProps} from './Banner'
 import {useVariantBannerCase} from './bannerConditions'
@@ -107,7 +106,6 @@ export function useNotInVariantBanner(
   // longer applies: the created version has arrived.
   if (!bannerCase && status !== 'idle') setStatus('idle')
   const toast = useToast()
-  const pushDatasetWriteError = useDatasetWriteErrorToast()
 
   const variantTitle = selectedVariant ? getVariantTitle(selectedVariant) : ''
   const release = isReleaseDocument(selectedPerspective) ? selectedPerspective : undefined
@@ -155,31 +153,19 @@ export function useNotInVariantBanner(
         setStatus('success')
         return true
       } catch (err) {
-        if (!pushDatasetWriteError(err)) {
-          toast.push({
-            status: 'error',
-            closable: true,
-            title: t('banners.variant.error.title'),
-            description: t('banners.variant.error.description', {
-              message: err instanceof Error ? err.message : String(err),
-            }),
-          })
-        }
+        toast.push({
+          status: 'error',
+          closable: true,
+          title: t('banners.variant.error.title'),
+          description: t('banners.variant.error.description', {
+            message: err instanceof Error ? err.message : String(err),
+          }),
+        })
         setStatus('failed')
         return false
       }
     },
-    [
-      createVariantDocument,
-      documentId,
-      value,
-      selectedVariant,
-      setStatus,
-      t,
-      toast,
-      pushDatasetWriteError,
-      versions,
-    ],
+    [createVariantDocument, documentId, value, selectedVariant, setStatus, t, toast, versions],
   )
 
   const handleCreate = useCallback(() => {

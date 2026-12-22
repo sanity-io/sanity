@@ -25,10 +25,6 @@ import {
   withLatestFrom,
 } from 'rxjs/operators'
 
-import {
-  isDatasetReadOnlyError,
-  isProjectContentFrozenError,
-} from '../../../error/datasetWriteErrors'
 import {isInvalidSessionError} from '../../../util/apiErrors'
 import {type DocumentVariantType} from '../../../util/getDocumentVariantType'
 import {getDocumentVersionVariantId} from '../../../util/getDocumentVersionVariant'
@@ -66,7 +62,6 @@ import {
   type WelcomeBackEvent,
   type WelcomeEvent,
 } from '../types'
-import {datasetWriteBlockEvents} from './datasetWriteBlockEvents'
 import {getShardInfo$} from './getShardInfo'
 import {actionsApiClient} from './utils/actionsApiClient'
 import {operationsApiClient} from './utils/operationsApiClient'
@@ -622,15 +617,6 @@ export function checkoutPair(
     beforeCancel: (request, error, statusCode) => {
       const owner = request.owner ?? unownedRequests
       endCommitRetries(owner, 'cancelled', statusCode)
-      if (isDatasetReadOnlyError(error) || isProjectContentFrozenError(error)) {
-        datasetWriteBlockEvents(client).next({
-          type: 'error',
-          op: 'commit',
-          id: publishedId,
-          idPair,
-          error,
-        })
-      }
       if (!onCommitCancelled) return
       try {
         onCommitCancelled({statusCode, errorType: getResponseErrorType(error)})

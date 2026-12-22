@@ -1,11 +1,10 @@
-import {ClientError, createClient, type SanityClient} from '@sanity/client'
+import {ClientError, type SanityClient} from '@sanity/client'
 import {merge, NEVER, of, type Observable, Subject, throwError} from 'rxjs'
 import {delay} from 'rxjs/operators'
 import {afterEach, beforeEach, describe, expect, test, vi} from 'vitest'
 
 import {VARIANTS_STUDIO_CLIENT_OPTIONS} from '../../../variants/store/constants'
 import {checkoutPair} from './checkoutPair'
-import {datasetWriteBlockEvents} from './datasetWriteBlockEvents'
 
 const mockedDataRequest = vi.fn(() => of({}))
 const mockedActionRequest = vi.fn(() => of({}))
@@ -3192,59 +3191,6 @@ describe('checkoutPair -- commit cancelled telemetry', () => {
 
   afterEach(() => {
     vi.useRealTimers()
-  })
-
-  test.each([
-    [402, 'datasetReadOnlyError'],
-    [409, 'projectContentFrozenError'],
-  ])('emits a document operation error for a blocked commit (%i)', async (statusCode, code) => {
-    const error = new ClientError({
-      statusCode,
-      headers: {},
-      body: {error: code},
-      url: 'https://example.test/mutate',
-      method: 'POST',
-    })
-    const sanityClient = createClient({
-      projectId: 'example',
-      dataset: 'test',
-      apiVersion: '2025-02-19',
-      useCdn: false,
-    })
-    vi.spyOn(sanityClient, 'withConfig').mockReturnValue(sanityClient)
-    vi.spyOn(sanityClient.observable, 'listen').mockReturnValue(
-      of({type: 'welcome' as const, listenerName: 'test'}).pipe(delay(0)),
-    )
-    vi.spyOn(sanityClient, 'getUrl').mockImplementation(() => {
-      throw new Error('Unexpected network request')
-    })
-    vi.spyOn(sanityClient.observable, 'getDocuments').mockReturnValue(
-      of(
-        [idPair.publishedId, idPair.draftId].map((_id) => ({
-          _id,
-          _type: 'article',
-          _rev: 'revision',
-          _createdAt: '2025-01-01T00:00:00Z',
-          _updatedAt: '2025-01-01T00:00:00Z',
-        })),
-      ),
-    )
-    vi.spyOn(sanityClient.observable, 'action').mockReturnValue(throwError(() => error))
-    const {draft, published} = checkoutPair(sanityClient, idPair, undefined)
-    const events: unknown[] = []
-    const sub = datasetWriteBlockEvents(sanityClient).subscribe((event) => events.push(event))
-    sub.add(merge(draft.events, published.events).subscribe())
-
-    try {
-      await vi.advanceTimersByTimeAsync(0)
-      draft.mutate(draft.patch([{set: {title: 'Example'}}]))
-      draft.commit()
-      await vi.advanceTimersByTimeAsync(0)
-
-      expect(events).toEqual([{type: 'error', op: 'commit', id: idPair.publishedId, idPair, error}])
-    } finally {
-      sub.unsubscribe()
-    }
   })
 
   function revisionMismatchError() {
