@@ -80,7 +80,7 @@
     "@pierre/diffs": "^1.7.3",
     "@pierre/highlights": "^0.7.0",
     "@rexxars/react-json-inspector": "^9.0.1",
-    "@sanity-labs/groq-wasm": "^1.3.2",
+    "@sanity-labs/groq-wasm": "^1.3.3",
     "@sanity/client": "catalog:",
     "@sanity/diff-match-patch": "^3.2.1",
     "@sanity/icons": "^5.4.1",
