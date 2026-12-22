@@ -1,6 +1,15 @@
 import {type SanityClient} from '@sanity/client'
-import {type SanityDocument} from '@sanity/types'
+import {defineField, defineType, type SanityDocument} from '@sanity/types'
 import {
+  createDocumentValidationStamp,
+  createServerValidator,
+  createValidationStampDocument,
+  serveValidationWorker,
+  type ValidationWorkerRequest,
+  type ValidationWorkerResponse,
+} from '@sanity/validation/_internal'
+import {
+  BehaviorSubject,
   concat,
   connectable,
   defer,
@@ -23,6 +32,10 @@ import {
   type DraftsModelDocumentAvailability,
 } from '../../../preview/types'
 import {createSchema} from '../../../schema/createSchema'
+import {
+  createServerValidationRuntime,
+  type ServerValidationWorker,
+} from '../../../serverValidation/createServerValidationRuntime'
 import {type ValidationStatus} from '../../../validation'
 import {type DocumentPairPermissionsListener} from '../types'
 import {editState, type EditStateFor} from './editState'
@@ -1000,6 +1013,125 @@ describe('validation', () => {
       expect(validation(ctx, idPair, 'movie', 'draft', undefined, undefined, 'document')).toBe(
         pairValidation,
       )
+    })
+  })
+
+  describe('server validation', () => {
+    it('accepts a valid stamp when the save confirmation and stamp write arrive in the same throttle window', async () => {
+      vi.useFakeTimers({shouldAdvanceTime: true})
+      try {
+        const movieType = defineType({
+          name: 'movie',
+          type: 'document',
+          fields: [
+            defineField({name: 'title', type: 'string', validation: (rule) => rule.required()}),
+          ],
+        })
+        const validator = createServerValidator({types: [movieType]})
+        const now = () => new Date('2026-12-21T00:00:00.000Z')
+        const createWorker = (): ServerValidationWorker => {
+          const workerListeners: ((event: {data: ValidationWorkerRequest}) => void)[] = []
+          const clientListeners: ((event: {data: ValidationWorkerResponse}) => void)[] = []
+          serveValidationWorker(
+            {
+              addEventListener: (_type, listener) => workerListeners.push(listener),
+              postMessage: (data) => clientListeners.forEach((listener) => listener({data})),
+            },
+            validator,
+          )
+          return {
+            postMessage: (data) => workerListeners.forEach((listener) => listener({data})),
+            addEventListener: (_type, listener) => clientListeners.push(listener),
+          }
+        }
+
+        const publishedId = `movie-${Math.random().toString(36).slice(2)}`
+        const draftId = `drafts.${publishedId}`
+        const makeDoc = (rev: string, fields: Record<string, unknown>): SanityDocument => ({
+          _id: draftId,
+          _type: 'movie',
+          _rev: rev,
+          _createdAt: '2026-12-21T00:00:00.000Z',
+          _updatedAt: '2026-12-21T00:00:00.000Z',
+          ...fields,
+        })
+
+        const validEval = await validator.validate(makeDoc('rev-1', {title: 'Hello'}), {now})
+        const stamped = (rev: string, fields: Record<string, unknown>) =>
+          makeDoc(rev, {
+            ...fields,
+            _stamp: createDocumentValidationStamp(draftId, {...validEval.stamp, rev}),
+          })
+        const stampDoc = (rev: string): SanityDocument => ({
+          ...createValidationStampDocument(draftId, {
+            stamp: {...validEval.stamp, rev},
+            findings: {...validEval.findings, rev},
+          }),
+          _rev: rev,
+          _createdAt: '2026-12-21T00:00:00.000Z',
+          _updatedAt: '2026-12-21T00:00:00.000Z',
+        })
+
+        const draft$ = new BehaviorSubject<SanityDocument>(stamped('rev-1', {title: 'Hello'}))
+        const stamps$ = new BehaviorSubject<SanityDocument | undefined>(stampDoc('rev-1'))
+        mockEditState.mockImplementation(() =>
+          draft$.pipe(map((draft) => draftEditState(publishedId, draft))),
+        )
+
+        const client = getMockClient()
+        const serverValidation = createServerValidationRuntime({
+          config: {types: ['movie'], createWorker},
+          observeDocument: () => stamps$,
+        })
+
+        const statuses: ValidationStatus[] = []
+        const sub = validation(
+          {
+            client,
+            getClient: () => client,
+            schema,
+            observeDocumentPairAvailability: () => EMPTY,
+            observeDocument: () => EMPTY,
+            i18n: getFallbackLocaleSource(),
+            serverValidation,
+          },
+          {publishedId, draftId},
+          'movie',
+          'draft',
+          undefined,
+          undefined,
+          'document',
+        ).subscribe((status) => statuses.push(status))
+
+        await vi.waitFor(() =>
+          expect(statuses.at(-1)).toEqual({isValidating: false, revision: 'rev-1', validation: []}),
+        )
+
+        // Advance past the initial 200 ms throttle window so the local edit opens a fresh window
+        await vi.advanceTimersByTimeAsync(250)
+
+        // Local edit keeps rev-1 (marks dirty and opens a 200 ms throttle window on document$)
+        draft$.next(stamped('rev-1', {title: 'Updated'}))
+        await vi.waitFor(() => expect(statuses.at(-1)?.isValidating).toBe(true))
+
+        // Within the same 200 ms throttle window: save confirmation (rev-2), then stamp write (rev-3)
+        await vi.advanceTimersByTimeAsync(50)
+        draft$.next({...stamped('rev-1', {title: 'Updated'}), _rev: 'rev-2'})
+        await vi.advanceTimersByTimeAsync(50)
+        draft$.next(stamped('rev-3', {title: 'Updated'}))
+        stamps$.next(stampDoc('rev-3'))
+
+        // Flush the trailing throttle emission as well
+        await vi.advanceTimersByTimeAsync(200)
+
+        await vi.waitFor(() =>
+          expect(statuses.at(-1)).toEqual({isValidating: false, revision: 'rev-3', validation: []}),
+        )
+
+        sub.unsubscribe()
+      } finally {
+        vi.useRealTimers()
+      }
     })
   })
 })

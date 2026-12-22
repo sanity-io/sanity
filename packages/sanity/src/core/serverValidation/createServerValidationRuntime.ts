@@ -9,7 +9,7 @@ import {
   type ValidationWorkerResponse,
 } from '@sanity/validation/_internal'
 import {combineLatest, Observable, of} from 'rxjs'
-import {map, scan, startWith, switchMap} from 'rxjs/operators'
+import {distinctUntilChanged, map, scan, startWith, switchMap} from 'rxjs/operators'
 
 import {type ServerValidationConfig} from '../config/types'
 import {type ValidationStatus} from '../validation'
@@ -100,23 +100,40 @@ export function createServerValidationRuntime({
 
     observeStatus: (documentId, document$, documentToValidate$) =>
       combineLatest([
-        document$,
         document$.pipe(
           scan(
             (previous, document) => {
               const rev = document?._rev
-              const content = JSON.stringify(withoutMetadata(document))
               // A stamp changes the `_rev` but no content, so edits that were not committed before it
               // arrived still are not.
-              const isStampWrite = getDocumentValidationStamp(document)?.rev === rev
+              const isStampWrite = Boolean(rev) && getDocumentValidationStamp(document)?.rev === rev
               if (!previous.rev || (rev !== previous.rev && !isStampWrite)) {
-                return {rev, content, dirty: false}
+                return {
+                  document,
+                  rev,
+                  content: JSON.stringify(withoutMetadata(document)),
+                  dirty: false,
+                }
               }
-              return {rev, content, dirty: previous.dirty || content !== previous.content}
+              if (previous.dirty) {
+                return {document, rev, content: previous.content, dirty: true}
+              }
+              const content = JSON.stringify(withoutMetadata(document))
+              return {document, rev, content, dirty: content !== previous.content}
             },
-            {rev: undefined as string | undefined, content: '', dirty: false},
+            {
+              document: undefined as SanityDocument | null | undefined,
+              rev: undefined as string | undefined,
+              content: '',
+              dirty: false,
+            },
           ),
-          map(({dirty}) => dirty),
+          distinctUntilChanged(
+            (prev, next) =>
+              prev.rev === next.rev &&
+              prev.dirty === next.dirty &&
+              Boolean(prev.document?._type) === Boolean(next.document?._type),
+          ),
         ),
         documentToValidate$.pipe(
           switchMap((document) =>
@@ -126,7 +143,7 @@ export function createServerValidationRuntime({
         ),
         runtime.observeStamp(documentId),
       ]).pipe(
-        map(([document, hasUncommittedEdits, local, stamp]) =>
+        map(([{document, dirty: hasUncommittedEdits}, local, stamp]) =>
           reconcileValidationStatus({document, local, stamp, hasUncommittedEdits}),
         ),
       ),

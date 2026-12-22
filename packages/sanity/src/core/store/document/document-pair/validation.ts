@@ -56,7 +56,7 @@ const validationStreams = memoize(
     listener: DocumentPairPermissionsListener,
   ) => {
     const documentId = getValidationTargetId(idPair, validationTarget)
-    const target$: Observable<SanityDocument | null | undefined> =
+    const rawTarget$: Observable<SanityDocument | null | undefined> =
       listener === 'global'
         ? documentId
           ? ctx.observeDocument(documentId).pipe(retryGlobalDocumentLoad())
@@ -70,6 +70,7 @@ const validationStreams = memoize(
               return published
             }),
           )
+    const target$ = rawTarget$.pipe(distinctUntilChanged(), shareLatestWithRefCount())
     // shared, so the document to validate and the revision below come from the same emission
     const document$ = target$.pipe(
       throttleTime(DOC_UPDATE_DELAY, asyncScheduler, {trailing: true}),
@@ -113,7 +114,9 @@ const validationStreams = memoize(
     const scheduling = new BehaviorSubject<ValidationScheduling>('idle')
     if (documentId && ctx.serverValidation?.handles(typeName)) {
       const status$ = ctx.serverValidation
-        .observeStatus(documentId, document$, documentToValidate$)
+        // Unthrottled, so a save confirmation that arrives in the same throttle window as its
+        // subsequent stamp write is still observed and clears uncommitted-edit tracking.
+        .observeStatus(documentId, target$, documentToValidate$)
         .pipe(shareLatestWithRefCount())
       return {status$, immediate$: status$}
     }
