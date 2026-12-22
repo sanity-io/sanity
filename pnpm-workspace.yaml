@@ -60,7 +60,7 @@ catalog:
   react-dom: ^19.3.1
   react-focus-lock: ^2.13.7
   react-is: ^19.3.1
-  react-rx: ^7.1.0
+  react-rx: ^7.1.1
   rimraf: ^6.1.6
   storybook: ^11.1.0
   styled-components: ^6.7.0
