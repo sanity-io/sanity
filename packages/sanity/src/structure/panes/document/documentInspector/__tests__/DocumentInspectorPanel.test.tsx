@@ -5,15 +5,8 @@ import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
 import {structureUsEnglishLocaleBundle} from '../../../../i18n'
+import {mockDocumentEditorHost} from '../../__mocks__/documentEditorHost.mock'
 import {DocumentInspectorPanel} from '../DocumentInspectorPanel'
-
-vi.mock('../../../../components/pane/usePane', () => ({
-  usePane: vi.fn(() => ({collapsed: false})),
-}))
-
-vi.mock('../../../../useStructureTool', () => ({
-  useStructureTool: vi.fn(() => ({features: {resizablePanes: false}})),
-}))
 
 vi.mock('../../useDocumentPane', () => ({
   useDocumentPane: vi.fn(),
@@ -26,6 +19,9 @@ const closeInspector = vi.fn()
 async function renderInspectorPanel(component: DocumentInspector['component']) {
   useDocumentPane.mockReturnValue({
     closeInspector,
+    host: mockDocumentEditorHost({
+      features: {backButton: false, resizablePanes: false, reviewChanges: true, splitViews: true},
+    }),
     inspector: {name: 'test/inspector', component},
   } as unknown as ReturnType<typeof useDocumentPane>)
 

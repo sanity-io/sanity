@@ -37,12 +37,10 @@ vi.mock('sanity/i18n', () => ({
   useTranslation: () => ({t: (key: string) => key}),
 }))
 
-vi.mock('../../../useStructureTool', () => ({
-  useStructureTool: () => ({features: {reviewChanges: true}}),
-}))
-
 // The inspector's own onOpen / onClose rewrite the tab params, so the real ones are under test here.
 vi.mock('../inspectors/changes/ChangesTabs', () => ({ChangesTabs: () => null}))
+
+const FEATURES = {reviewChanges: true}
 
 function setup(initialParams: Record<string, string | undefined> = {}) {
   const paramsHolder = {current: {...initialParams}}
@@ -58,6 +56,7 @@ function setup(initialParams: Record<string, string | undefined> = {}) {
       useDocumentPaneInspector({
         documentId: 'doc-1',
         documentType: 'article',
+        features: FEATURES,
         params,
         setParams,
       }),

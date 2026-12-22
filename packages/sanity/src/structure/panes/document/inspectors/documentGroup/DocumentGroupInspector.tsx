@@ -29,11 +29,11 @@ import {useDocumentStore} from '../../../../../core/store/datastores'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../../../core/studioClient'
 import {getDocumentVersionVariantId} from '../../../../../core/util/getDocumentVersionVariant'
 import {readVersionType} from '../../../../../core/util/versionsUtils'
+import {usePaneLayoutState} from '../../../../../document-editor/hooks/usePaneState'
 import {ReferencePreviewLink} from '../../../../components/confirmDeleteDialog/ReferencePreviewLink'
 import {referringDocuments} from '../../../../components/confirmDeleteDialog/useReferringDocuments'
 import {VersionsPreviewList} from '../../../../components/confirmDeleteDialog/VersionsPreviewList'
 import {DocTitle} from '../../../../components/DocTitle'
-import {usePaneLayout} from '../../../../components/pane/usePaneLayout'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {DOCUMENT_PANEL_PORTAL_ELEMENT} from '../../../../constants'
 import {useDocumentPerspectiveList} from '../../../../hooks/useDocumentPerspectiveList'
@@ -59,7 +59,7 @@ export function DocumentGroupInspector(props: DocumentInspectorProps): React.JSX
   const {displayed, editState, targetDocumentState} = useDocumentPane()
   const {selectedPerspective, selectedVariantNames} = usePerspective()
   const banner = useDocumentBanner()
-  const {collapsed: layoutCollapsed} = usePaneLayout()
+  const {collapsed: layoutCollapsed} = usePaneLayoutState()
 
   const perspectiveList = useDocumentPerspectiveList()
   const client = useClient(DEFAULT_STUDIO_CLIENT_OPTIONS)
