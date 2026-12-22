@@ -2510,3 +2510,67 @@ export const schemaTypes = [{
     })
   })
 })
+
+describe('imported mutators Studio can call', () => {
+  const helper = `export const names: string[] = []
+export function register(name: string) {
+  names.push(name)
+}
+export const count = () => names.length
+`
+
+  const outline = (schema: string) => {
+    const res = outlineFiles({
+      'helper.ts': helper,
+      'schema.ts': `${schema}\n${reporting('names.join()')}`,
+    })
+    expect(res.sites).toHaveLength(1)
+    return res.projectionDiagnostics.map((d) => d.code)
+  }
+
+  test('reports a mutator exported beside the constant validation imports', () => {
+    expect(outline(`import {names} from './helper'`)).toEqual(['MUTATED_OUTSIDE_VALIDATION'])
+  })
+
+  test.each([
+    ['re-exported', `import {names, register} from './helper'\nexport {register}`],
+    [
+      'stored on an exported object',
+      `import {names, register} from './helper'\nexport const api = {register}`,
+    ],
+    [
+      're-exported from its module',
+      `import {names} from './helper'\nexport {register} from './helper'`,
+    ],
+  ])('reports an imported mutator that is %s', (_name, schema) => {
+    expect(outline(schema)).toEqual(['MUTATED_OUTSIDE_VALIDATION'])
+  })
+
+  test('reports a mutator re-exported from a module that does not own the constant', () => {
+    const res = outlineFiles({
+      'names.ts': `export const names: string[] = []\n`,
+      'helper.ts': `import {names} from './names'\nexport const register = (name: string) => names.push(name)\n`,
+      'schema.ts': `import {names} from './names'\nexport {register} from './helper'\n${reporting('names.join()')}`,
+    })
+    expect(res.sites).toHaveLength(1)
+    expect(res.projectionDiagnostics.map((d) => d.code)).toEqual(['MUTATED_OUTSIDE_VALIDATION'])
+  })
+
+  test('does not report a mutator that is not exported', () => {
+    const res = outlineFiles({
+      'helper.ts': `export const names: string[] = []\nconst register = (name: string) => names.push(name)\n`,
+      'schema.ts': `import {names} from './helper'\n${reporting('names.join()')}`,
+    })
+    expect(res.sites).toHaveLength(1)
+    expect(res.projectionDiagnostics).toEqual([])
+  })
+
+  test('does not report an export that only reads the constant', () => {
+    const res = outlineFiles({
+      'helper.ts': `export const names: string[] = []\nexport const count = () => names.length\n`,
+      'schema.ts': `import {names} from './helper'\n${reporting('names.join()')}`,
+    })
+    expect(res.sites).toHaveLength(1)
+    expect(res.projectionDiagnostics).toEqual([])
+  })
+})

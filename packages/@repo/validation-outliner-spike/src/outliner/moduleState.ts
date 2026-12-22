@@ -16,6 +16,7 @@ import {type ReadImportedModule, type ResolvedValue, ValueResolver} from './reso
 import {
   collectSubtreeReferences,
   extractPatternBindingNodes,
+  getExportName,
   type ModuleDeclarationInfo,
   type ModuleScopeAnalysis,
   resolveBinding,
@@ -673,12 +674,162 @@ function isReadonlyBuiltinCall(callee: Node): boolean {
   return false
 }
 
+interface CallableNode {
+  analysis: ModuleScopeAnalysis
+  node: Node
+}
+
+/**
+ * Functions, classes and `bind` results that `values` hands out. Walks objects, but not a
+ * `validation` or `hidden` callback: those run in the validation bundle when the type is kept.
+ * A function assigned later (`api.add = add`) is outside the object and is included.
+ */
+function callableNodesFrom(
+  values: ResolvedValue[],
+  resolver: ValueResolver,
+  seen = new Set<Node>(),
+): CallableNode[] {
+  const found: CallableNode[] = []
+  const visit = (value: ResolvedValue): void => {
+    if (value.kind === 'function' || value.kind === 'bound' || value.kind === 'class') {
+      if (seen.has(value.node)) return
+      seen.add(value.node)
+      found.push({analysis: value.analysis, node: value.node})
+      return
+    }
+    if (value.kind !== 'object') return
+    if (seen.has(value.node)) return
+    seen.add(value.node)
+    for (const prop of value.node.properties) {
+      if (prop.type === 'SpreadElement') {
+        resolver.resolve(prop.argument, value.analysis).forEach(visit)
+        continue
+      }
+      if (prop.type !== 'Property') continue
+      const key = getMemberName(prop)
+      if (key === 'hidden' || key === 'validation') continue
+      resolver.resolve(prop.value, value.analysis).forEach(visit)
+    }
+    for (const member of resolver.getMember(value, null)) {
+      if (!('node' in member) || member.node === value.node) continue
+      if (isNodeInside(member.node, value.node)) continue
+      visit(member)
+    }
+  }
+  values.forEach(visit)
+  return found
+}
+
+/** What an export named `name` stands for, also through `export {name} from` and `export *`. */
+function resolveExported(
+  resolver: ValueResolver,
+  mod: ModuleScopeAnalysis,
+  name: string,
+  seen = new Set<string>(),
+): ResolvedValue[] {
+  const key = `${mod.filePath}#${name}`
+  if (seen.has(key)) return []
+  seen.add(key)
+  if (name === 'default') {
+    for (const stmt of mod.program.body) {
+      if (stmt.type === 'ExportDefaultDeclaration') return resolver.resolve(stmt.declaration, mod)
+    }
+    return []
+  }
+  const decl = mod.declarations.find((item) => item.isExported && item.exportNames.includes(name))
+  if (decl) {
+    const binding = mod.moduleScope.bindings.get(decl.names[0])
+    if (binding) return resolver.resolveVariable(binding, mod)
+  }
+  for (const stmt of mod.program.body) {
+    if (stmt.type === 'ExportNamedDeclaration' && !stmt.declaration && stmt.exportKind !== 'type') {
+      for (const spec of stmt.specifiers) {
+        if (spec.exportKind === 'type' || getExportName(spec.exported) !== name) continue
+        if (stmt.source) {
+          const inner = resolver.getImportedAnalysis(mod, stmt.source.value)
+          if (inner) return resolveExported(resolver, inner, getExportName(spec.local), seen)
+        } else if (spec.local.type === 'Identifier') {
+          const binding = mod.moduleScope.bindings.get(spec.local.name)
+          if (binding) return resolver.resolveVariable(binding, mod)
+        }
+      }
+    }
+    if (
+      stmt.type === 'ExportAllDeclaration' &&
+      !stmt.exported &&
+      stmt.exportKind !== 'type' &&
+      name !== 'default'
+    ) {
+      const inner = resolver.getImportedAnalysis(mod, stmt.source.value)
+      if (!inner) continue
+      const found = resolveExported(resolver, inner, name, seen)
+      if (found.length > 0) return found
+    }
+  }
+  return []
+}
+
+/**
+ * Callables Studio can reach from `mod`'s exports: `export function register`,
+ * `export const api = {add}`, and `export {register} from './helper'`.
+ */
+function exportedCallables(
+  resolver: ValueResolver,
+  mod: ModuleScopeAnalysis,
+  seenMods = new Set<ModuleScopeAnalysis>(),
+  seenNodes = new Set<Node>(),
+): CallableNode[] {
+  if (seenMods.has(mod)) return []
+  seenMods.add(mod)
+  const found: CallableNode[] = []
+  const add = (values: ResolvedValue[]): void => {
+    found.push(...callableNodesFrom(values, resolver, seenNodes))
+  }
+  for (const decl of mod.declarations) {
+    if (!decl.isExported) continue
+    for (const name of decl.names) {
+      const binding = mod.moduleScope.bindings.get(name)
+      if (binding) add(resolver.resolveVariable(binding, mod))
+    }
+  }
+  for (const stmt of mod.program.body) {
+    if (stmt.type === 'ExportDefaultDeclaration') {
+      add(resolver.resolve(stmt.declaration, mod))
+    } else if (
+      stmt.type === 'ExportNamedDeclaration' &&
+      !stmt.declaration &&
+      stmt.exportKind !== 'type'
+    ) {
+      for (const spec of stmt.specifiers) {
+        if (spec.exportKind === 'type') continue
+        if (stmt.source) {
+          const inner = resolver.getImportedAnalysis(mod, stmt.source.value)
+          if (inner) add(resolveExported(resolver, inner, getExportName(spec.local)))
+        } else if (spec.local.type === 'Identifier') {
+          const binding = mod.moduleScope.bindings.get(spec.local.name)
+          if (binding?.kind === 'import') add(resolver.resolveVariable(binding, mod))
+        }
+      }
+    } else if (
+      stmt.type === 'ExportAllDeclaration' &&
+      !stmt.exported &&
+      stmt.exportKind !== 'type'
+    ) {
+      const inner = resolver.getImportedAnalysis(mod, stmt.source.value)
+      if (inner) found.push(...exportedCallables(resolver, inner, seenMods, seenNodes))
+    }
+  }
+  return found
+}
+
 /**
  * Reports `MUTATED_OUTSIDE_VALIDATION` diagnostics when a constant shared with (or imported by)
  * outlined validation callbacks is mutated by code that is not executed in the validation bundle:
  * - stripped Studio-only schema properties (`preview`, `components`, `readOnly`, `initialValue`, …),
  * - dropped UI-tainted statements or declarations, or
- * - exported mutator functions/objects whose callers live outside the validation bundle.
+ * - exported mutator functions/objects whose callers live outside the validation bundle,
+ *   including one that is imported and re-exported or stored, and one exported by the module that
+ *   owns a constant the validation bundle only imports.
  */
 export function findMutationsOutsideValidationBundle(
   params: FindMutationsOutsideValidationParams,
@@ -732,6 +883,17 @@ export function findMutationsOutsideValidationBundle(
   const externalExportDeclIds = new Set<number>()
   const externalExposedFnSpans: Span[] = []
   const externalSeedNodes: Node[] = []
+  // An imported function has no local declaration. Re-exporting it or storing it still hands it to
+  // Studio callers, so its body has to be checked even though this module never calls it.
+  const exposedImports = new Set<ScopeBinding>()
+  const exposedReexports: Array<{source: string; name: string}> = []
+  const noteExposedImport = (node: Extract<Node, {type: 'Identifier'}>): void => {
+    const binding = resolveBinding(
+      analysis.nodeToScope.get(node) ?? analysis.moduleScope,
+      node.name,
+    )
+    if (binding?.kind === 'import') exposedImports.add(binding)
+  }
 
   const resolver = new ValueResolver(analysis, readImportedModule)
   /** Whether `root` is a function that callers can run, also one from `names.push.bind(names)`. */
@@ -825,25 +987,32 @@ export function findMutationsOutsideValidationBundle(
       }
       return
     }
-    if (
-      node.type === 'Identifier' &&
-      !(parent?.type === 'CallExpression' && parent.callee === node) &&
-      !(parent?.type === 'MemberExpression' && !parent.computed && parent.property === node) &&
-      !(parent?.type === 'Property' && !parent.computed && parent.key === node)
-    ) {
-      const target = analysis.declarationByName.get(node.name)
-      if (target) {
-        const isCallableDecl =
-          target.kind === 'function' ||
-          target.kind === 'class' ||
-          (target.kind === 'variable' &&
-            target.innerNode.type === 'VariableDeclarator' &&
-            target.innerNode.init !== null &&
-            isCallable(target.innerNode.init))
-        if (isCallableDecl) externalExportDeclIds.add(target.id)
-        else exposeDeclaration(target)
+    if (node.type === 'Identifier') {
+      const isCallee = parent?.type === 'CallExpression' && parent.callee === node
+      const isMemberProp =
+        parent?.type === 'MemberExpression' && !parent.computed && parent.property === node
+      const isPropertyKey = parent?.type === 'Property' && !parent.computed && parent.key === node
+      if (!isCallee && !isMemberProp && !isPropertyKey) {
+        const target = analysis.declarationByName.get(node.name)
+        if (target) {
+          const isCallableDecl =
+            target.kind === 'function' ||
+            target.kind === 'class' ||
+            (target.kind === 'variable' &&
+              target.innerNode.type === 'VariableDeclarator' &&
+              target.innerNode.init !== null &&
+              isCallable(target.innerNode.init))
+          if (isCallableDecl) externalExportDeclIds.add(target.id)
+          else exposeDeclaration(target)
+        } else {
+          noteExposedImport(node)
+        }
+        return
       }
-      return
+      // `{register}` uses one identifier as both the key and the value
+      if (parent?.type === 'Property' && parent.shorthand && parent.key === node) {
+        noteExposedImport(node)
+      }
     }
     if (node.type === 'MemberExpression') {
       exposeValues(resolver.resolve(node, analysis))
@@ -916,6 +1085,20 @@ export function findMutationsOutsideValidationBundle(
       externalSeedNodes.push(targetExpr)
     } else {
       collectExposedCallables(targetExpr, null)
+    }
+  }
+
+  for (const stmt of analysis.program.body) {
+    if (stmt.type !== 'ExportNamedDeclaration' || stmt.declaration || stmt.exportKind === 'type') {
+      continue
+    }
+    for (const spec of stmt.specifiers) {
+      if (spec.exportKind === 'type') continue
+      if (stmt.source) {
+        exposedReexports.push({source: stmt.source.value, name: getExportName(spec.local)})
+      } else if (spec.local.type === 'Identifier') {
+        noteExposedImport(spec.local)
+      }
     }
   }
 
@@ -1187,5 +1370,112 @@ export function findMutationsOutsideValidationBundle(
     }
   }
 
+  // An imported `register`, or one exported beside `names` by the module that owns it, never
+  // shows up in this module's calls. Studio can still call it and change the shared constant.
+  reportUncalledImportedMutators()
+
   return diagnostics
+
+  function reportUncalledImportedMutators(): void {
+    const moduleByScope = new Map<ModuleScopeAnalysis['moduleScope'], ModuleScopeAnalysis>()
+    const followModules = (mod: ModuleScopeAnalysis | undefined): void => {
+      if (!mod || moduleByScope.has(mod.moduleScope)) return
+      moduleByScope.set(mod.moduleScope, mod)
+      const specs = new Set(mod.imports.map((item) => item.source))
+      for (const stmt of mod.program.body) {
+        if (stmt.type === 'ExportAllDeclaration' && stmt.exportKind !== 'type') {
+          specs.add(stmt.source.value)
+        } else if (
+          stmt.type === 'ExportNamedDeclaration' &&
+          stmt.source &&
+          stmt.exportKind !== 'type'
+        ) {
+          specs.add(stmt.source.value)
+        }
+      }
+      for (const source of specs) followModules(resolver.getImportedAnalysis(mod, source))
+    }
+    followModules(analysis)
+
+    const watchedSources: Array<{watched: ScopeBinding; source: ScopeBinding}> = []
+    const modules = new Set<ModuleScopeAnalysis>()
+    for (const watched of watchedBindings) {
+      if (watched.kind !== 'import') continue
+      const entry = analysis.importByLocalName.get(watched.name)
+      // A namespace stands for every export, not the member the callback actually reads
+      if (!entry || entry.specifier.importedName === '*') continue
+      for (const source of resolver.getImportedVariables(watched, analysis)) {
+        const mod = moduleByScope.get(source.scope)
+        if (!mod || mod === analysis) continue
+        watchedSources.push({watched, source})
+        modules.add(mod)
+      }
+    }
+
+    const seenNodes = new Set<Node>()
+    const addModulesOf = (values: ResolvedValue[]): void => {
+      for (const value of values) {
+        if ('analysis' in value) modules.add(value.analysis)
+      }
+    }
+    for (const binding of exposedImports) addModulesOf(resolver.resolveVariable(binding, analysis))
+    for (const item of exposedReexports) {
+      const mod = resolver.getImportedAnalysis(analysis, item.source)
+      if (!mod) continue
+      modules.add(mod)
+      addModulesOf(resolveExported(resolver, mod, item.name))
+    }
+    // `export *` and `export {register} from` hand the mutator out from another file
+    const seenExpanded = new Set<ModuleScopeAnalysis>()
+    const expand = (mod: ModuleScopeAnalysis): void => {
+      if (seenExpanded.has(mod)) return
+      seenExpanded.add(mod)
+      modules.add(mod)
+      for (const stmt of mod.program.body) {
+        let source: string | undefined
+        if (stmt.type === 'ExportAllDeclaration' && !stmt.exported && stmt.exportKind !== 'type') {
+          source = stmt.source.value
+        } else if (
+          stmt.type === 'ExportNamedDeclaration' &&
+          stmt.source &&
+          stmt.exportKind !== 'type'
+        ) {
+          source = stmt.source.value
+        }
+        const inner = source ? resolver.getImportedAnalysis(mod, source) : undefined
+        if (inner) expand(inner)
+      }
+    }
+    for (const mod of [...modules]) expand(mod)
+    if (modules.size === 0) return
+
+    const sites = getMutationSitesOfModules(analysis, [...modules], resolver)
+    const callables = [
+      ...[...exposedImports].flatMap((binding) =>
+        callableNodesFrom(resolver.resolveVariable(binding, analysis), resolver, seenNodes),
+      ),
+      ...exposedReexports.flatMap((item) => {
+        const mod = resolver.getImportedAnalysis(analysis, item.source)
+        return mod
+          ? callableNodesFrom(resolveExported(resolver, mod, item.name), resolver, seenNodes)
+          : []
+      }),
+      ...[...modules].flatMap((mod) => exportedCallables(resolver, mod, new Set(), seenNodes)),
+    ]
+    for (const site of sites) {
+      if (runsOnLoad(site, site.analysis.program)) continue
+      const exposed = callables.some(
+        (fn) => fn.analysis === site.analysis && isNodeInside(site.node, fn.node),
+      )
+      if (!exposed) continue
+      for (const {watched, source} of watchedSources) {
+        if (!site.bindings.has(source)) continue
+        report(
+          watched.declNode,
+          watched.name,
+          'in a function exported for callers outside the validation bundle',
+        )
+      }
+    }
+  }
 }
