@@ -1,4 +1,4 @@
-import {SERVER_VALIDATED_TYPE_NAMES} from '../../schemaTypes'
+import {SERVER_VALIDATED_TYPE_NAMES} from '../../bundle'
 
 /**
  * The publish guard and effects as a `@sanity/workflows` definition, written as plain data in the

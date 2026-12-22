@@ -2242,6 +2242,9 @@ importers:
       lodash-es:
         specifier: ^4.18.1
         version: 4.18.1
+      oxc-parser:
+        specifier: ^0.164.0
+        version: 0.164.0
       rxjs:
         specifier: ^7.8.2
         version: 7.8.2
@@ -2258,9 +2261,15 @@ importers:
       '@types/lodash-es':
         specifier: ^4.17.12
         version: 4.17.12
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.12
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.4
+      rolldown:
+        specifier: ^1.5.0
+        version: 1.5.1
       tsdown:
         specifier: 'catalog:'
         version: 0.23.11(@tsdown/css@0.23.11)(@vitejs/devtools@0.9.2)(publint@0.3.25)(tsrs@7.1.0)(tsx@4.23.16)(typescript@7.1.2)

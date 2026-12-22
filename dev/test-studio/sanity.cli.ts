@@ -3,6 +3,8 @@ import {studioPandaCss} from '@repo/pandacss/vite'
 import {defineCliConfig} from 'sanity/cli'
 import {defaultClientConditions, mergeConfig} from 'vite'
 
+import {outlinedSchemaPlugin} from './serverValidation/outlinedSchemaPlugin'
+
 const isStaging = process.env.SANITY_INTERNAL_ENV == 'staging'
 // Enables Vite DevTools (https://devtools.vite.dev) for both `sanity dev` and `sanity build`.
 // During `sanity build` it records a Rolldown build session, which can then be inspected from
@@ -54,6 +56,8 @@ export default defineCliConfig({
       // of `@sanity/vision` with the `css` options below; `sanity build` uses the built packages
       // and their `bundle.css`
       plugins: command === 'serve' ? studioPandaCss() : [],
+      // For the worker that validates with the rules outlined from the schema
+      worker: {plugins: () => [outlinedSchemaPlugin()]},
       // Needed due to the monorepo setup, optimizeDeps will cause duplication of context providers when it chunks lazy imports so we have to disable optimization
       optimizeDeps: {exclude: ['sanity']},
       build: {

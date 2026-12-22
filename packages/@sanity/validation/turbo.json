@@ -3,6 +3,12 @@
   "extends": ["//"],
   "tasks": {
     "build": {
+      // `src/build.ts` bundles the outliner, which cannot be a dependency because it depends on this
+      // package
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/packages/@repo/validation-outliner-spike/src/**"
+      ],
       "outputs": ["lib/**"]
     }
   }

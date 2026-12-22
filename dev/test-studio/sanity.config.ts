@@ -65,11 +65,13 @@ import {pokemonSchemaTypes} from './pokemon/schema'
 import {pokemonStructure} from './pokemon/structure'
 import {useArchiveAndDeleteCustomAction} from './releases/customReleaseActions'
 import {createSchemaTypes} from './schema'
+import author from './schema/author'
+import book from './schema/book'
 import {StegaDebugger} from './schema/debug/components/DebugStega'
 import {CustomNavigator} from './schema/presentation/CustomNavigator'
 import {types as presentationNextSanitySchemaTypes} from './schema/presentation/next-sanity'
 import {types as presentationPreviewKitSchemaTypes} from './schema/presentation/preview-kit'
-import {SERVER_VALIDATED_TYPE_NAMES, serverValidatedTypes} from './serverValidation/schemaTypes'
+import {schemaTypes as serverValidatedTypes} from './serverValidation/schema'
 import {newDocumentOptions} from './structure/resolveNewDocumentOptions'
 import {singletons} from './structure/resolveSingletons'
 import {structure} from './structure/resolveStructure'
@@ -117,6 +119,28 @@ const sanitySandboxAuth = {
 const warmTheme = buildTheme({
   light: {accent: '#b4541a', text: '#6b4a32', background: '#fbf6ef'},
   dark: {accent: '#e0894a', text: '#c9a88a', background: '#1e1510'},
+})
+
+/**
+ * What the workspaces that compare server and client validation share. Only the species in the
+ * 1,000-document release get stamps, so species are left out of the content list and the create menu.
+ */
+const serverValidationDemo = definePlugin({
+  name: 'server-validation-demo',
+  // The release has authors too, which the server does not validate
+  schema: {types: [...serverValidatedTypes, author, book]},
+  document: {
+    newDocumentOptions: (prev) => prev.filter(({templateId}) => templateId !== 'species'),
+  },
+  plugins: [
+    structureTool({
+      structure: (S) =>
+        S.list()
+          .title('Content')
+          .items(S.documentTypeListItems().filter((item) => item.getId() !== 'species')),
+    }),
+    visionTool(),
+  ],
 })
 
 const envConfig = {
@@ -1006,17 +1030,27 @@ export default defineConfig([
     ...envConfig.production,
     auth: sanitySandboxAuth,
     basePath: '/server-validation',
-    schema: {types: serverValidatedTypes},
-    plugins: [structureTool(), visionTool()],
+    plugins: [serverValidationDemo()],
     beta: {
       serverValidation: {
         enabled: true,
-        types: SERVER_VALIDATED_TYPE_NAMES,
+        types: serverValidatedTypes.map((type) => type.name),
         createWorker: () =>
           new Worker(new URL('./serverValidation/studio.worker.ts', import.meta.url), {
             type: 'module',
           }),
       },
     },
+  },
+  {
+    name: 'client-validation',
+    title: 'Client validation',
+    subtitle: 'The schema of "Server validation", validated by the Studio, to compare the two',
+    projectId: 'ppsg7ml5',
+    dataset: 'test',
+    ...envConfig.production,
+    auth: sanitySandboxAuth,
+    basePath: '/client-validation',
+    plugins: [serverValidationDemo()],
   },
 ]) as WorkspaceOptions[]

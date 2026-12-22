@@ -1,10 +1,12 @@
 /**
- * The shared validation bundle: the schema's rules and the validation engine, with no Studio UI.
+ * The shared validation bundle: the validation engine and the rules outlined from the Studio's own
+ * schema files, with no Studio UI. Needs `outlinedSchemaPlugin` to build.
+ *
  * The Studio's worker and every Function import this module, so they all validate a document the
  * same way and report results in the same Tier 1 and Tier 2 shapes.
  */
 import {createServerValidator} from '../../../packages/@sanity/validation/src/serverValidation/createServerValidator'
-import {SERVER_VALIDATED_TYPE_NAMES, serverValidatedTypes} from './schemaTypes'
+import {schemaTypes} from './schema/index.ts?sanity-validation-schema'
 
 export {
   createDocumentValidationStamp,
@@ -24,6 +26,7 @@ export {
   VALIDATION_STAMP_TYPE,
 } from '../../../packages/@sanity/validation/src/serverValidation/types'
 export {serveValidationWorker} from '../../../packages/@sanity/validation/src/serverValidation/worker'
-export {SERVER_VALIDATED_TYPE_NAMES}
 
-export const validator = createServerValidator({types: serverValidatedTypes})
+export const validator = createServerValidator({types: schemaTypes})
+
+export const SERVER_VALIDATED_TYPE_NAMES = validator.typeNames
