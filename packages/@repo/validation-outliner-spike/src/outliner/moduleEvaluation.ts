@@ -5,6 +5,7 @@ import {
   getStaticStringKey,
   isAstNode,
   type ModuleScopeAnalysis,
+  resolveBinding,
   type SubtreeReferences,
   unwrapExpression,
 } from './scope'
@@ -154,16 +155,25 @@ export function collectEvaluationReads(
   const called = new Set<Node>()
   const calledImports: CalledImport[] = []
 
-  // Follows `const run = init` and `const setup = {init() {}}` to the function that is called
+  // The declaration a call name is bound to. An import or a free name has none here.
+  function declaredCallee(identifier: Extract<Node, {type: 'Identifier'}>): Node | null {
+    const scope = analysis.nodeToScope.get(identifier) ?? analysis.moduleScope
+    const binding = resolveBinding(scope, identifier.name)
+    return binding && binding.kind !== 'import' ? binding.declNode : null
+  }
+
+  // Follows `const run = init` and `const setup = {init() {}}` to the function that is called.
+  // The name is looked up where the call is written: a function declared in another function is
+  // entered, and that local is used instead of a module declaration or import of the same name.
   function resolveCallee(callee: Node, seen = new Set<Node>()): Node {
     const target = unwrapExpression(callee)
     if (seen.has(target)) return target
     seen.add(target)
     if (target.type === 'Identifier') {
-      const decl = analysis.declarationByName.get(target.name)?.innerNode
+      const decl = declaredCallee(target)
       if (!decl) return target
       if (decl.type !== 'VariableDeclarator') return decl
-      return decl.init && decl.id.type === 'Identifier' ? resolveCallee(decl.init, seen) : target
+      return decl.init && decl.id.type === 'Identifier' ? resolveCallee(decl.init, seen) : decl
     }
     if (target.type === 'MemberExpression') {
       const owner = resolveCallee(target.object, seen)
@@ -184,9 +194,13 @@ export function collectEvaluationReads(
     const target = resolveCallee(callee)
     if (isFunctionNode(target) || isClassNode(target)) {
       visit(target, true)
-    } else if (target.type === 'Identifier') {
+    } else if (target.type === 'Identifier' && !declaredCallee(target)) {
       calledImports.push({localName: target.name, member: null})
-    } else if (target.type === 'MemberExpression' && target.object.type === 'Identifier') {
+    } else if (
+      target.type === 'MemberExpression' &&
+      target.object.type === 'Identifier' &&
+      !declaredCallee(target.object)
+    ) {
       calledImports.push({localName: target.object.name, member: getMemberName(target)})
     }
   }

@@ -111,6 +111,22 @@ describe('browser reads while a helper module loads', () => {
       `class A {\n  x = window.name\n}\nconst B = A\nnew B()`,
     ],
     ['a method of an object', `const o = {init: () => window.name}\no.init()`],
+    [
+      'a function declared inside the called function',
+      `function boot() {\n  function read() {\n    return globalThis.document?.title\n  }\n  read()\n}\nboot()`,
+    ],
+    [
+      'a local that shadows a safe module function',
+      `function read() {\n  return 'safe'\n}\nfunction boot() {\n  const read = () => globalThis.document?.title\n  read()\n}\nboot()`,
+    ],
+    [
+      'a local alias of a local function',
+      `function boot() {\n  const read = () => globalThis.document?.title\n  const run = read\n  run()\n}\nboot()`,
+    ],
+    [
+      'a method of a local object',
+      `function boot() {\n  const o = {init: () => globalThis.document?.title}\n  o.init()\n}\nboot()`,
+    ],
   ])('rejects a read in %s', (_name, code) => {
     const res = outlineHelper(code)
     expect(res.sites).toEqual([])
@@ -134,8 +150,44 @@ describe('browser reads while a helper module loads', () => {
       'a method of a constructed class',
       `class A {\n  show() {\n    return window.name\n  }\n  static open() {\n    return document.title\n  }\n}\nconst a = new A()`,
     ],
+    [
+      'a local that shadows a browser read',
+      `function read() {\n  return window.name\n}\nfunction boot() {\n  function read() {\n    return 'safe'\n  }\n  read()\n}\nboot()`,
+    ],
+    [
+      'a local function that is not called',
+      `function boot() {\n  function read() {\n    return globalThis.document?.title\n  }\n}\nboot()`,
+    ],
+    [
+      'a local function that returns before a browser read',
+      `function boot() {\n  function read() {\n    if (typeof window === 'undefined') return\n    return document.title\n  }\n  read()\n}\nboot()`,
+    ],
+    [
+      'a parameter that shadows a browser read',
+      `function read() {\n  return window.name\n}\nfunction boot(read: () => string) {\n  return read()\n}\nboot(() => 'safe')`,
+    ],
   ])('accepts a read in %s', (_name, code) => {
     const res = outlineHelper(code)
+    expect(res.diagnostics).toEqual([])
+    expect(res.sites).toHaveLength(1)
+  })
+
+  test('follows a local alias of an import', () => {
+    const res = outlineFiles({
+      'boot.ts': `export const run = () => window.name\n`,
+      'helper.ts': `import {run} from './boot'\nfunction boot() {\n  const start = run\n  start()\n}\nboot()\n${HELPER}`,
+      'schema.ts': `import {trim} from './helper'\n${reporting('trim(value)')}`,
+    })
+    expect(res.diagnostics.map((d) => d.code)).toEqual(['TRANSITIVE_UNSAFE_IMPORT'])
+    expect(res.diagnostics[0].message).toContain(`'window'`)
+  })
+
+  test('does not follow an import that a local function shadows', () => {
+    const res = outlineFiles({
+      'boot.ts': `export const run = () => window.name\n`,
+      'helper.ts': `import {run} from './boot'\nfunction boot() {\n  const run = () => 'safe'\n  run()\n}\nboot()\n${HELPER}`,
+      'schema.ts': `import {trim} from './helper'\n${reporting('trim(value)')}`,
+    })
     expect(res.diagnostics).toEqual([])
     expect(res.sites).toHaveLength(1)
   })
