@@ -108,7 +108,7 @@ export const namespaces = {
   },
   'document-editor': {
     constants: ['documentEditorLocaleNamespace'],
-    resources: ['packages/sanity/src/core/i18n/bundles/document-editor/resources.ts'],
+    resources: ['packages/sanity/src/document-editor/i18n/resources.ts'],
     registeredBy: 'every workspace (`prepareI18n` in `core/i18n/i18nConfig.ts`)',
   },
   'presentation': {

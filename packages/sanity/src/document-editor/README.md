@@ -18,6 +18,9 @@ The `boundaries` policies in `.oxlintrc.json` enforce these:
   entrypoint, and types with an `import type {…}` statement (the rule reads an inline `{type …}` as a
   value). A static import of a value is rejected for now, because the editor imports core, so it
   would be circular, and because it would add the editor to what every studio downloads before login.
+  The one exception is `i18n/index.ts`, the small definition of the editor's strings, which core
+  registers. That file may not import anything else from this folder statically, which
+  `first-load.test.mjs` checks.
 
 ## Context
 
@@ -29,5 +32,5 @@ see the same document as the editor.
 
 Strings use the `document-editor` locale namespace. Core registers it for every workspace, in
 `prepareI18n` (`src/core/i18n/i18nConfig.ts`), so a tool that renders the editor registers nothing.
-The constant is in `src/core/i18n/localeNamespaces.ts`, and the en-US strings, which load on demand,
-are in `src/core/i18n/bundles/document-editor`.
+The en-US strings are in `i18n/resources.ts` and load on demand. The namespace constant is in
+`src/core/i18n/localeNamespaces.ts`.

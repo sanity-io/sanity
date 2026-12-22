@@ -87,6 +87,11 @@
         "category": "sanity/document-editor__lazy",
         "pattern": "src/document-editor/**/*.lazy.ts"
       },
+      {
+        // The definition of the document editor's locale bundle, which core registers
+        "category": "sanity/document-editor__i18n",
+        "pattern": "src/document-editor/i18n/index.ts"
+      },
       {"category": "sanity/_singletons", "pattern": "src/_exports/_singletons.ts"}
     ]
   },
@@ -741,6 +746,12 @@
                   "to": {"element": {"type": "sanity/document-editor__contents"}},
                   "dependency": {"kind": "type"}
                 }
+              },
+              {
+                // `prepareI18n` registers the editor's strings, so it imports their definition
+                // statically. The strings themselves load on demand.
+                "from": {"element": {"type": "sanity__contents"}},
+                "allow": {"to": {"file": {"categories": "sanity/document-editor__i18n"}}}
               },
               {
                 "from": {"file": {"categories": "sanity/router"}},
