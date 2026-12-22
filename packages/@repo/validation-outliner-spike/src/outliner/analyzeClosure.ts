@@ -18,6 +18,7 @@ import {collectEvaluationReads} from './moduleEvaluation'
 import {
   analyzeModuleScope,
   getExportName,
+  getStaticStringKey,
   type IdentifierReference,
   collectSubtreeReferences,
   type LexicalScope,
@@ -26,6 +27,7 @@ import {
   type ModuleScopeAnalysis,
   resolveBinding,
   type ScopeBinding,
+  unwrapExpression,
 } from './scope'
 import {type OutlinerDiagnostic, type OutlineModuleOptions} from './types'
 
@@ -310,6 +312,229 @@ function collectExportRedirects(program: Program, requestedName: string): Export
   return redirects
 }
 
+interface CommonJsExports {
+  /** Expression assigned with `module.exports =` or `export =`, when that replaced the object. */
+  replacement: Node | null
+  /** Named properties of the live exports object. Later assignments overwrite. */
+  named: Map<string, Node>
+  /**
+   * Values that belong to the exports object but have no static name: spreads and computed keys.
+   * A named import checks them only when its name is not one of `named`.
+   */
+  hidden: Node[]
+  /** `exports` still points at the same object as `module.exports`. */
+  exportsAliased: boolean
+}
+
+function isUnbound(analysis: ModuleScopeAnalysis, name: string): boolean {
+  return resolveBinding(analysis.moduleScope, name) === null
+}
+
+function staticMemberChain(target: Node): {root: string; parts: string[]} | null {
+  const parts: string[] = []
+  let current = unwrapExpression(target)
+  while (current.type === 'MemberExpression' && !current.optional) {
+    const name = current.computed
+      ? getStaticStringKey(current.property)
+      : current.property.type === 'Identifier'
+        ? current.property.name
+        : null
+    if (name === null) return null
+    parts.push(name)
+    current = unwrapExpression(current.object)
+  }
+  if (current.type !== 'Identifier') return null
+  parts.reverse()
+  return {root: current.name, parts}
+}
+
+function staticPropertyName(key: Node, computed: boolean): string | null {
+  if (!computed && key.type === 'Identifier') return key.name
+  return getStaticStringKey(key)
+}
+
+/** The value a top-level assignment stores, past chains such as `exports.a = exports.b = fn`. */
+function evaluatedAssignmentValue(expr: Node): Node {
+  const node = unwrapExpression(expr)
+  if (node.type === 'SequenceExpression') {
+    const last = node.expressions[node.expressions.length - 1]
+    return last ? evaluatedAssignmentValue(last) : node
+  }
+  if (node.type === 'AssignmentExpression' && node.operator === '=') {
+    return evaluatedAssignmentValue(node.right)
+  }
+  return node
+}
+
+function requireSpecifier(analysis: ModuleScopeAnalysis, expr: Node): string | null {
+  const node = unwrapExpression(expr)
+  if (
+    node.type !== 'CallExpression' ||
+    node.optional ||
+    node.callee.type !== 'Identifier' ||
+    node.callee.name !== 'require' ||
+    !isUnbound(analysis, 'require') ||
+    node.arguments.length !== 1
+  ) {
+    return null
+  }
+  const arg = node.arguments[0]
+  return arg.type === 'Literal' && typeof arg.value === 'string' ? arg.value : null
+}
+
+/**
+ * `module.exports` and `exports.name` are not `export` declarations, so they never appear in
+ * `exportNames`. The assignments are read in source order, including a later `module.exports =`
+ * replacing the object and `exports.name =` after that no longer changing it.
+ */
+function readCommonJsExports(analysis: ModuleScopeAnalysis): CommonJsExports {
+  const moduleFree = isUnbound(analysis, 'module')
+  const exportsFree = isUnbound(analysis, 'exports')
+  const state: CommonJsExports = {
+    replacement: null,
+    named: new Map(),
+    hidden: [],
+    exportsAliased: true,
+  }
+
+  const replace = (value: Node): void => {
+    const expr = unwrapExpression(value)
+    // `module.exports = exports` while the two still alias each other changes nothing.
+    if (
+      state.exportsAliased &&
+      exportsFree &&
+      expr.type === 'Identifier' &&
+      expr.name === 'exports'
+    ) {
+      return
+    }
+    const chain = expr.type === 'MemberExpression' ? staticMemberChain(expr) : null
+    if (
+      moduleFree &&
+      chain?.root === 'module' &&
+      chain.parts.length === 1 &&
+      chain.parts[0] === 'exports'
+    ) {
+      return
+    }
+    state.replacement = expr
+    state.named = new Map()
+    state.hidden = []
+    state.exportsAliased = false
+    if (expr.type !== 'ObjectExpression') return
+    for (const prop of expr.properties) {
+      if (prop.type === 'SpreadElement') {
+        state.hidden.push(unwrapExpression(prop.argument))
+        continue
+      }
+      const name = staticPropertyName(prop.key, prop.computed)
+      const propValue = unwrapExpression(prop.value)
+      if (name === null) state.hidden.push(propValue)
+      else state.named.set(name, propValue)
+    }
+  }
+
+  const record = (target: Node, value: Node): void => {
+    const chain = staticMemberChain(target)
+    if (!chain) return
+    if (moduleFree && chain.root === 'module' && chain.parts[0] === 'exports') {
+      if (chain.parts.length === 1) replace(value)
+      else if (chain.parts.length === 2) state.named.set(chain.parts[1], value)
+      return
+    }
+    if (
+      exportsFree &&
+      state.exportsAliased &&
+      chain.root === 'exports' &&
+      chain.parts.length === 1
+    ) {
+      state.named.set(chain.parts[0], value)
+    }
+  }
+
+  const walk = (expr: Node): void => {
+    const node = unwrapExpression(expr)
+    if (node.type === 'SequenceExpression') {
+      for (const item of node.expressions) walk(item)
+      return
+    }
+    if (node.type === 'AssignmentExpression' && node.operator === '=') {
+      record(node.left, evaluatedAssignmentValue(node.right))
+      walk(node.right)
+    }
+  }
+
+  for (const stmt of analysis.program.body) {
+    if (stmt.type === 'TSExportAssignment') replace(stmt.expression)
+    else if (stmt.type === 'ExpressionStatement') walk(stmt.expression)
+  }
+  return state
+}
+
+function redirectForCommonJsValue(analysis: ModuleScopeAnalysis, expr: Node): ExportRedirect {
+  const node = unwrapExpression(expr)
+  const required = requireSpecifier(analysis, node)
+  if (required) return {kind: 'source', source: required, importedName: 'default'}
+  if (node.type === 'MemberExpression' && !node.optional) {
+    const source = requireSpecifier(analysis, node.object)
+    const name = node.computed
+      ? getStaticStringKey(node.property)
+      : node.property.type === 'Identifier'
+        ? node.property.name
+        : null
+    if (source !== null && name !== null) return {kind: 'source', source, importedName: name}
+  }
+  if (node.type === 'Identifier') {
+    const binding = resolveBinding(analysis.moduleScope, node.name)
+    if (binding?.kind === 'module-decl' || binding?.kind === 'import') {
+      return {kind: 'local', localName: node.name}
+    }
+  }
+  return {kind: 'node', node}
+}
+
+function collectCommonJsExportRedirects(
+  analysis: ModuleScopeAnalysis,
+  requestedName: string,
+): ExportRedirect[] {
+  const state = readCommonJsExports(analysis)
+  if (state.replacement === null && state.named.size === 0 && state.hidden.length === 0) return []
+
+  const redirects: ExportRedirect[] = []
+  const push = (expr: Node): void => {
+    redirects.push(redirectForCommonJsValue(analysis, expr))
+  }
+
+  if (requestedName !== '*' && requestedName !== 'default') {
+    const value = state.named.get(requestedName)
+    if (value) {
+      push(value)
+      return redirects
+    }
+    // The name is not a static property. A spread or computed key may still provide it.
+    for (const hidden of state.hidden) push(hidden)
+    const source = state.replacement ? requireSpecifier(analysis, state.replacement) : null
+    if (source !== null) redirects.push({kind: 'source', source, importedName: requestedName})
+    return redirects
+  }
+
+  if (state.replacement && state.replacement.type !== 'ObjectExpression') {
+    const source = requireSpecifier(analysis, state.replacement)
+    if (source !== null) {
+      redirects.push({
+        kind: 'source',
+        source,
+        importedName: requestedName === '*' ? '*' : 'default',
+      })
+    } else {
+      push(state.replacement)
+    }
+  }
+  for (const hidden of state.hidden) push(hidden)
+  for (const value of state.named.values()) push(value)
+  return redirects
+}
+
 /** Reads the source module an import points to, or returns `undefined` for a package. */
 export function readSourceModule(
   fromFile: string,
@@ -443,8 +668,12 @@ function inspectImportedSymbol(
   }
 
   // Follow exports that are not declarations of the same name: `export {a as b} from './x'`,
-  // `export * from './x'`, `export {a as b}` of a local or imported binding, `export default a`.
-  for (const redirect of collectExportRedirects(targetAnalysis.program, importedName)) {
+  // `export * from './x'`, `export {a as b}` of a local or imported binding, `export default a`,
+  // and CommonJS `module.exports` / `exports` assignments.
+  for (const redirect of [
+    ...collectExportRedirects(targetAnalysis.program, importedName),
+    ...collectCommonJsExportRedirects(targetAnalysis, importedName),
+  ]) {
     if (redirect.kind === 'node') {
       candidateDecls.push({id: pseudoId--, innerNode: redirect.node})
       continue

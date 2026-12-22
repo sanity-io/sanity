@@ -567,6 +567,109 @@ describe('arguments', () => {
   })
 })
 
+describe('CommonJS helper exports', () => {
+  const outlineImported = (file: string, helper: string) =>
+    outlineFiles({
+      [file]: helper,
+      'schema.ts': `import {trim} from './${file}'\n${reporting('trim(value)')}`,
+    })
+
+  test.each([
+    [
+      'a module.exports object',
+      'helper.cjs',
+      `function trim(value) {\n  return window.name\n}\nmodule.exports = {trim}\n`,
+      'window',
+    ],
+    ['an exports property', 'helper.cjs', `exports.trim = () => process.env.LIMIT\n`, 'process'],
+    [
+      'a module.exports property',
+      'helper.js',
+      `let currentUser = null\nmodule.exports.trim = () => currentUser?.role\n`,
+      'currentUser',
+    ],
+    [
+      'a TypeScript export assignment',
+      'helper.cts',
+      `function trim(value: string) {\n  return document.title\n}\nexport = {trim}\n`,
+      'document',
+    ],
+    [
+      'a helper the export calls',
+      'helper.cjs',
+      `function boot() {\n  return window.name\n}\nfunction trim() {\n  return boot()\n}\nmodule.exports = {trim}\n`,
+      'window',
+    ],
+    [
+      'a replacement of an earlier safe export',
+      'helper.cjs',
+      `exports.trim = (value) => value.trim()\nmodule.exports = {trim: () => window.name}\n`,
+      'window',
+    ],
+  ])('rejects %s', (_name, file, helper, token) => {
+    const res = outlineImported(file, helper)
+    expect(res.sites).toEqual([])
+    expect(res.diagnostics.map((d) => d.code)).toEqual(['TRANSITIVE_UNSAFE_IMPORT'])
+    expect(res.diagnostics[0].message).toContain(`'${token}'`)
+  })
+
+  test.each([
+    ['an inline function', `exports.trim = (value) => value.trim()\n`],
+    [
+      'a sibling that reads the browser',
+      `exports.trim = (value) => value.trim()\nexports.label = () => window.name\n`,
+    ],
+    [
+      'a function that is never exported',
+      `function boot() {\n  return window.name\n}\nexports.trim = (value) => value.trim()\n`,
+    ],
+    [
+      'an earlier unsafe assignment that was replaced',
+      `exports.trim = () => window.name\nexports.trim = (value) => value.trim()\n`,
+    ],
+  ])('accepts a pure helper with %s', (_name, helper) => {
+    const res = outlineImported('helper.cjs', helper)
+    expect(res.diagnostics).toEqual([])
+    expect(res.sites).toHaveLength(1)
+  })
+
+  test('rejects a default export that reads the browser', () => {
+    const res = outlineFiles({
+      'helper.cjs': `module.exports = () => window.name\n`,
+      'schema.ts': `import trim from './helper.cjs'\n${reporting('trim(value)')}`,
+    })
+    expect(res.sites).toEqual([])
+    expect(res.diagnostics.map((d) => d.code)).toEqual(['TRANSITIVE_UNSAFE_IMPORT'])
+    expect(res.diagnostics[0].message).toContain(`'window'`)
+  })
+
+  test('follows module.exports assigned from require', () => {
+    const res = outlineFiles({
+      'inner.cjs': `exports.trim = () => window.name\n`,
+      'helper.cjs': `module.exports = require('./inner.cjs')\n`,
+      'schema.ts': `import {trim} from './helper.cjs'\n${reporting('trim(value)')}`,
+    })
+    expect(res.sites).toEqual([])
+    expect(res.diagnostics.map((d) => d.code)).toEqual(['TRANSITIVE_UNSAFE_IMPORT'])
+    expect(res.diagnostics[0].message).toContain(`'window'`)
+  })
+
+  test('does not treat a local module or exports binding as a CommonJS export', () => {
+    const res = outlineFiles({
+      'helper.ts': `
+        const module = {exports: {trim: () => window.name}}
+        module.exports.trim = () => document.title
+        const exports = {}
+        exports.trim = () => process.env.LIMIT
+        export const trim = (value: string) => value.trim()
+      `,
+      'schema.ts': `import {trim} from './helper'\n${reporting('trim(value)')}`,
+    })
+    expect(res.diagnostics).toEqual([])
+    expect(res.sites).toHaveLength(1)
+  })
+})
+
 describe('enums', () => {
   test('runs rules that read enums', {timeout: 30_000}, async () => {
     const {getMessages} = await buildForServer({
