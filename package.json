@@ -145,7 +145,7 @@
     "sanity": "workspace:*",
     "tsrs": "^7.1.0",
     "tsx": "^4.23.15",
-    "turbo": "^2.11.14",
+    "turbo": "^2.11.17",
     "typescript": "catalog:",
     "vercel": "^67.0.0",
     "vite": "catalog:",
