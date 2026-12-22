@@ -30,7 +30,14 @@ export interface ContextCurrentUserIssue {
  * (`direct`) or a container (object, array, rest-args, `arguments`) holding it (`container`).
  */
 type ContextTaint =
-  | {kind: 'direct'}
+  | {
+      kind: 'direct'
+      /**
+       * Properties added beside a spread of the context (`{...ctx, self: ctx}`). They are not
+       * fields of the context, so a later read has to keep this taint.
+       */
+      extras?: Map<string, ContextTaint>
+    }
   | {
       kind: 'container'
       /** Known keys/indices holding context; `null` means an unknown slot holds context. */
@@ -144,10 +151,38 @@ function getStaticStringFromExpr(
   return null
 }
 
+function withExtras(extras: Map<string, ContextTaint> | undefined): ContextTaint {
+  return extras && extras.size > 0 ? {kind: 'direct', extras} : DIRECT_TAINT
+}
+
+function mergeExtraMaps(
+  a: Map<string, ContextTaint> | undefined,
+  b: Map<string, ContextTaint> | undefined,
+): Map<string, ContextTaint> | undefined {
+  if (!a?.size && !b?.size) return undefined
+  const merged = new Map<string, ContextTaint>()
+  if (a) {
+    for (const [k, v] of a) merged.set(k, v)
+  }
+  if (b) {
+    for (const [k, v] of b) {
+      const existing = merged.get(k)
+      merged.set(k, existing ? mergeTaint(existing, v)! : v)
+    }
+  }
+  return merged
+}
+
 function mergeTaint(a: ContextTaint | null, b: ContextTaint | null): ContextTaint | null {
   if (!a) return b
   if (!b) return a
-  if (a.kind === 'direct' || b.kind === 'direct') return DIRECT_TAINT
+  if (a.kind === 'direct' && b.kind === 'direct') {
+    return withExtras(mergeExtraMaps(a.extras, b.extras))
+  }
+  // A plain container merged with the context keeps the context. Extras already recorded on
+  // the context stay; absorbing the container here would rebuild a larger taint every pass.
+  if (a.kind === 'direct') return withExtras(a.extras)
+  if (b.kind === 'direct') return withExtras(b.extras)
   if (a.keys === null || b.keys === null) return UNKNOWN_CONTAINER_TAINT
   const merged = new Map<string, ContextTaint>(a.keys)
   for (const [k, v] of b.keys) {
@@ -157,10 +192,25 @@ function mergeTaint(a: ContextTaint | null, b: ContextTaint | null): ContextTain
   return {kind: 'container', keys: merged}
 }
 
+function extrasEqual(
+  a: Map<string, ContextTaint> | undefined,
+  b: Map<string, ContextTaint> | undefined,
+): boolean {
+  if (!a?.size && !b?.size) return true
+  if (!a || !b || a.size !== b.size) return false
+  for (const [k, v] of a) {
+    if (!taintEquals(v, b.get(k))) return false
+  }
+  return true
+}
+
 function taintEquals(a: ContextTaint | undefined, b: ContextTaint | undefined): boolean {
   if (a === b) return true
   if (!a || !b || a.kind !== b.kind) return false
-  if (a.kind === 'direct') return true
+  if (a.kind === 'direct') {
+    const bDirect = b as Extract<ContextTaint, {kind: 'direct'}>
+    return extrasEqual(a.extras, bDirect.extras)
+  }
   const bContainer = b as Extract<ContextTaint, {kind: 'container'}>
   if (a.keys === null || bContainer.keys === null) return a.keys === bContainer.keys
   if (a.keys.size !== bContainer.keys.size) return false
@@ -171,7 +221,13 @@ function taintEquals(a: ContextTaint | undefined, b: ContextTaint | undefined): 
 }
 
 function taintSignature(taint: ContextTaint): string {
-  if (taint.kind === 'direct') return 'D'
+  if (taint.kind === 'direct') {
+    if (!taint.extras?.size) return 'D'
+    const entries = [...taint.extras.entries()]
+      .toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+      .map(([k, v]) => `${k}:${taintSignature(v)}`)
+    return `D(${entries.join(',')})`
+  }
   if (taint.keys === null) return 'C(*)'
   const entries = [...taint.keys.entries()]
     .toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
@@ -842,14 +898,29 @@ function analyzeFunctionForContextCurrentUser(
       }
       case 'ObjectPattern': {
         if (taint.kind === 'direct') {
+          const consumedExtras = new Set<string>()
           for (const prop of pattern.properties) {
             if (prop.type === 'RestElement') {
-              if (bindPattern(prop.argument, DIRECT_TAINT, scope, reportErrors)) changed = true
+              let restTaint: ContextTaint = DIRECT_TAINT
+              if (taint.extras?.size) {
+                const extras = new Map<string, ContextTaint>()
+                for (const [extraKey, extraTaint] of taint.extras) {
+                  if (!consumedExtras.has(extraKey)) extras.set(extraKey, extraTaint)
+                }
+                if (extras.size > 0) restTaint = {kind: 'direct', extras}
+              }
+              if (bindPattern(prop.argument, restTaint, scope, reportErrors)) changed = true
               continue
             }
             const key =
               getPatternPropertyKey(prop) ??
               (prop.computed ? getStaticStringFromExpr(prop.key, analysis, scope) : null)
+            const extra = key !== null ? taint.extras?.get(key) : undefined
+            if (key !== null && extra) {
+              consumedExtras.add(key)
+              if (bindPattern(prop.value, extra, scope, reportErrors)) changed = true
+              continue
+            }
             if (key === 'currentUser') {
               if (reportErrors) {
                 addIssue({
@@ -1264,6 +1335,11 @@ function analyzeFunctionForContextCurrentUser(
           (target.computed ? getStaticStringFromExpr(target.property, analysis, scope) : null)
 
         if (objTaint.kind === 'direct') {
+          // A property set next to the spread is not a field of the context.
+          if (staticKey !== null) {
+            const extra = objTaint.extras?.get(staticKey)
+            if (extra) return extra
+          }
           if (staticKey === 'currentUser') {
             if (reportErrors) {
               const objLabel = formatSnippet(analysis, target.object)
@@ -1306,6 +1382,11 @@ function analyzeFunctionForContextCurrentUser(
             const spreadTaint = evalExprTaint(prop.argument, scope, reportErrors)
             if (spreadTaint?.kind === 'direct') {
               hasDirectSpread = true
+              if (spreadTaint.extras) {
+                for (const [k, v] of spreadTaint.extras) {
+                  keys.set(k, mergeTaint(keys.get(k) ?? null, v)!)
+                }
+              }
             } else if (spreadTaint?.kind === 'container') {
               if (spreadTaint.keys === null) {
                 dynamicKeys = true
@@ -1328,7 +1409,9 @@ function analyzeFunctionForContextCurrentUser(
             }
           }
         }
-        if (hasDirectSpread) return DIRECT_TAINT
+        // `{...ctx}` is the context. Extra properties that hold the context stay visible, or a
+        // later read of them looks like an ordinary field (`copy.self`) and drops the taint.
+        if (hasDirectSpread) return withExtras(keys.size > 0 ? keys : undefined)
         if (dynamicKeys) return UNKNOWN_CONTAINER_TAINT
         return keys.size > 0 ? {kind: 'container', keys} : null
       }
@@ -1376,7 +1459,6 @@ function analyzeFunctionForContextCurrentUser(
       getMemberKey(callee, scope) === 'custom' &&
       node.arguments.length >= 1
     ) {
-      const isRule = isRuleExpression(callee.object, scope)
       const customArg = node.arguments[0]
       if (customArg.type === 'SpreadElement') {
         if (options.contextLabel === 'validation context') {
@@ -1432,7 +1514,10 @@ function analyzeFunctionForContextCurrentUser(
           }
           return null
         }
-        if (isRule) {
+        // The receiver is not always a tracked rule binding: `[rule][0].custom(fn)` and
+        // `[rule].map((r) => r.custom(fn))` are still `Rule.custom`. An unresolved callback
+        // cannot be checked, so it is refused whenever this runs for a validation rule.
+        if (options.contextLabel === 'validation context') {
           if (reportErrors) {
             const label = formatSnippet(analysis, customArg)
             addIssue({

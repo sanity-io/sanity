@@ -453,10 +453,8 @@ function collectStrippedPropertyAndDefineEdits(
         continue
       }
       const callback = unwrapExpression(item)
-      const isFunction =
-        callback.type === 'ArrowFunctionExpression' || callback.type === 'FunctionExpression'
-      if (!isFunction && keyName === null) continue
-
+      // A computed key may still name `validation`, `hidden`, or `isUnique`, so an identifier
+      // callback is checked the same way as an inline function.
       const issues = getPossibleCallbacks(callback).flatMap((callbackNode) =>
         findValidationContextCurrentUserIssues({
           callbackNode,

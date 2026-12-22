@@ -776,6 +776,24 @@ describe('rules and hidden callbacks that site detection does not outline', () =
       'a.[computed]',
     ],
     [
+      'identifier validation callback behind a computed key',
+      `const KEY = 'validation'\nconst validate = ${rule}\nexport const s = {name: 'a', type: 'string', [KEY]: validate}`,
+      'CONTEXT_CURRENT_USER_ACCESS',
+      'a.[computed]',
+    ],
+    [
+      'identifier hidden callback behind a computed key',
+      `const KEY = 'hidden'\nconst hideField = ${hide}\nexport const s = {name: 'a', type: 'string', [KEY]: hideField}`,
+      'CONTEXT_CURRENT_USER_ACCESS',
+      'a.[computed]',
+    ],
+    [
+      'identifier isUnique callback behind a computed key',
+      `const KEY = 'isUnique'\nconst unique = (_v: any, ctx: any) => !!ctx.currentUser\nconst slugOptions = {[KEY]: unique}\nexport const s = {name: 'a', type: 'slug', options: slugOptions}`,
+      'CONTEXT_CURRENT_USER_ACCESS',
+      'slugOptions.[computed]',
+    ],
+    [
       'hidden in a spread object',
       `const shared = {hidden: ${hide}}\nexport const s = {...shared, name: 'a', type: 'string'}`,
       'IMPURE_HIDDEN_CALLBACK',
@@ -831,6 +849,22 @@ describe('rules and hidden callbacks that site detection does not outline', () =
       'Object.assign that only changes an already tracked object',
       `export const s = {name: 'a', type: 'string', validation: (rule: any) => rule.custom((_v: any, ctx: any) => { const box: any = {a: ctx}; let y: any; let w: any; for (let i = 0; i < 3; i++) { if (y) return y.currentUser; y = box.b; Object.assign(box, {b: w}); w = box.a } return true })}`,
     ],
+    [
+      'property set beside a spread of the context',
+      `import {opaque} from 'some-lib'\nexport const s = {name: 'a', type: 'string', validation: (rule: any) => rule.custom((_v: any, ctx: any) => { const copy = {...ctx, self: ctx}; return opaque(copy.self) })}`,
+    ],
+    [
+      'destructured property of a spread context copy',
+      `import {opaque} from 'some-lib'\nexport const s = {name: 'a', type: 'string', validation: (rule: any) => rule.custom((_v: any, ctx: any) => { const copy = {...ctx, self: ctx}; const {self} = copy; return opaque(self) })}`,
+    ],
+    [
+      'unresolved callback on a rule reached through an array',
+      `import {opaque} from 'some-lib'\nexport const s = {name: 'a', type: 'string', validation: (rule: any) => [rule].map((r: any) => r.custom(opaque))}`,
+    ],
+    [
+      'unresolved callback on a rule alias taken from an array',
+      `import {opaque} from 'some-lib'\nexport const s = {name: 'a', type: 'string', validation: (rule: any) => { const rules = [rule]; return rules[0].custom(opaque) }}`,
+    ],
   ])('refuses context reaching a %s', (_label, source) => {
     const {res, errors} = diagnose(source)
     expect(errors.map((d) => d.code)).toContain('CONTEXT_CURRENT_USER_ACCESS')
@@ -860,6 +894,19 @@ describe('rules and hidden callbacks that site detection does not outline', () =
     expect(res.sites.map((site) => site.fieldPathHint)).toEqual(['validation', 'b.validation'])
     expect(res.validationOnlyCode).toContain('...shared')
     expect(res.validationOnlyCode).toContain('validation: __sanity_val_0')
+  })
+
+  test('accepts identifier callbacks behind computed keys when they do not read currentUser', () => {
+    const {res, errors} = diagnose(`
+      const KEY = 'validation'
+      const HIDDEN = 'hidden'
+      const validate = (rule: any) => rule.required()
+      const hideField = ({document}: any) => !document
+      export const s = {name: 'a', type: 'string', [KEY]: validate, [HIDDEN]: hideField}
+    `)
+    expect(errors).toEqual([])
+    expect(res.validationOnlyCode).toContain('rule.required')
+    expect(res.validationOnlyCode).toContain('!document')
   })
 })
 
