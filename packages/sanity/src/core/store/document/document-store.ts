@@ -1,7 +1,7 @@
 import {type SanityClient} from '@sanity/client'
 import {type CurrentUser, type InitialValueResolverContext, type Schema} from '@sanity/types'
 import {type ValidationScheduling} from '@sanity/validation/_internal'
-import {type Observable, of} from 'rxjs'
+import {merge, type Observable, of} from 'rxjs'
 import {filter, map} from 'rxjs/operators'
 
 import {type WorkspaceClientOptions} from '../../config/types'
@@ -27,6 +27,7 @@ import {
 } from './document-pair/checkoutPair'
 import {commitErrorStatus} from './document-pair/commitErrorStatus'
 import {consistencyStatus} from './document-pair/consistencyStatus'
+import {datasetWriteBlockEvents} from './document-pair/datasetWriteBlockEvents'
 import {documentEvents} from './document-pair/documentEvents'
 import {editOperations} from './document-pair/editOperations'
 import {editState, type EditStateFor} from './document-pair/editState'
@@ -297,7 +298,7 @@ export function createDocumentStore({
         return edit
       },
       operationEvents(publishedId, type) {
-        return operationEvents({
+        const operations$ = operationEvents({
           client,
           historyStore,
           schema,
@@ -324,6 +325,10 @@ export function createDocumentStore({
                   idPair,
                 }
           }),
+        )
+        return merge(
+          operations$,
+          datasetWriteBlockEvents(client).pipe(filter((event) => event.id === publishedId)),
         )
       },
       validation(validationTargetId, type, _validatePublishedReferences, options) {
