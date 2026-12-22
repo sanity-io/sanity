@@ -1571,6 +1571,39 @@ describe('reads that need more than following the context', () => {
     }
   })
 
+  test('reports context taken from an array at an index after an untainted spread', () => {
+    const header = `import {opaque} from 'some-lib'`
+    for (const body of [
+      `opaque([...items, ctx][0])`,
+      `opaque([...items, ctx][2])`,
+      `{ const [first] = [...items, ctx]; return opaque(first) }`,
+      `{ const [, , third] = [...items, ctx]; return opaque(third) }`,
+      `opaque([ctx, ...items][0])`,
+    ]) {
+      const errors = getErrors({
+        'schema.ts': typeWith(inRule(body), `${header}\nconst items: any[] = []`),
+      })
+      expect(errors, body).not.toEqual([])
+      expect(errors[0], body).toContain("'opaque'")
+    }
+  })
+
+  test('accepts an array slot that cannot hold the context', () => {
+    const header = `import {opaque} from 'some-lib'`
+    for (const body of [
+      `opaque([ctx, ...items][1])`,
+      `{ const [, second] = [ctx, ...items]; return opaque(second) }`,
+      `opaque([...items, value][0])`,
+    ]) {
+      expect(
+        getErrors({
+          'schema.ts': typeWith(inRule(body), `${header}\nconst items: any[] = []`),
+        }),
+        body,
+      ).toEqual([])
+    }
+  })
+
   const READING = `(rule: any) => rule.custom((_v: any, ctx: any) => ctx.currentUser)`
   test.each([
     ['a factory call', `makeRule()`, `const makeRule = () => ${READING}`],

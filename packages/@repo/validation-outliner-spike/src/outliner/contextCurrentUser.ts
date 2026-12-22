@@ -1660,20 +1660,27 @@ function analyzeFunctionBody(params: AnalyzeFunctionParams): FunctionAnalysisRes
         let dynamicKeys = false
         const keys = new Map<string, ContextTaint>()
         let idx = 0
+        // Positions after a spread are unknown, as its length is not statically known
+        let seenSpread = false
         for (const el of target.elements) {
           if (!el) {
-            idx++
+            if (!seenSpread) idx++
             continue
           }
           if (el.type === 'SpreadElement') {
             const t = evalExprTaint(el.argument, scope, reportErrors)
             if (t) dynamicKeys = true
-            idx++
-          } else {
-            const t = evalExprTaint(el, scope, reportErrors)
-            if (t) keys.set(String(idx), t)
-            idx++
+            seenSpread = true
+            continue
           }
+          const t = evalExprTaint(el, scope, reportErrors)
+          if (seenSpread) {
+            // A guessed index would miss this value when the spread has any other length
+            if (t) dynamicKeys = true
+            continue
+          }
+          if (t) keys.set(String(idx), t)
+          idx++
         }
         if (dynamicKeys) return UNKNOWN_CONTAINER_TAINT
         return keys.size > 0 ? limitTaintDepth({kind: 'container', keys}) : null
