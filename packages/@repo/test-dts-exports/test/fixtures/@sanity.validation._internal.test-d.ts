@@ -5,12 +5,15 @@
 import type {
   accepts,
   convertToValidationMarker,
+  createDocumentValidationStamp,
   createServerValidator,
   CreateServerValidatorOptions,
   createValidationStampDocument,
+  DocumentValidationStamp,
   evaluateDocumentInternal,
   evaluateDocumentObservable,
   evaluatePublishGuard,
+  getDocumentValidationStamp,
   getFallbackLocaleSource,
   getServerValidationState,
   getTypeChain,
@@ -40,9 +43,7 @@ import type {
   validateItem,
   ValidateItemOptions,
   VALIDATION_FINDINGS_PROJECTION,
-  VALIDATION_STAMP_FIELDS,
   VALIDATION_STAMP_ID_PREFIX,
-  VALIDATION_STAMP_PROJECTION,
   VALIDATION_STAMP_TYPE,
   ValidationContext,
   ValidationEvaluation,
@@ -68,6 +69,9 @@ describe('@sanity/validation/_internal', () => {
   test('convertToValidationMarker', () => {
     expectTypeOf<typeof convertToValidationMarker>().toBeFunction()
   })
+  test('createDocumentValidationStamp', () => {
+    expectTypeOf<typeof createDocumentValidationStamp>().toBeFunction()
+  })
   test('createServerValidator', () => {
     expectTypeOf<typeof createServerValidator>().toBeFunction()
   })
@@ -77,6 +81,9 @@ describe('@sanity/validation/_internal', () => {
   test('createValidationStampDocument', () => {
     expectTypeOf<typeof createValidationStampDocument>().toBeFunction()
   })
+  test('DocumentValidationStamp', () => {
+    expectTypeOf<DocumentValidationStamp>().toBeObject()
+  })
   test('evaluateDocumentInternal', () => {
     expectTypeOf<typeof evaluateDocumentInternal>().toBeFunction()
   })
@@ -85,6 +92,9 @@ describe('@sanity/validation/_internal', () => {
   })
   test('evaluatePublishGuard', () => {
     expectTypeOf<typeof evaluatePublishGuard>().toBeFunction()
+  })
+  test('getDocumentValidationStamp', () => {
+    expectTypeOf<typeof getDocumentValidationStamp>().toBeFunction()
   })
   test('getFallbackLocaleSource', () => {
     expectTypeOf<typeof getFallbackLocaleSource>().toBeFunction()
@@ -174,14 +184,8 @@ describe('@sanity/validation/_internal', () => {
   test('VALIDATION_FINDINGS_PROJECTION', () => {
     expectTypeOf<typeof VALIDATION_FINDINGS_PROJECTION>().not.toBeNever()
   })
-  test('VALIDATION_STAMP_FIELDS', () => {
-    expectTypeOf<typeof VALIDATION_STAMP_FIELDS>().not.toBeNever()
-  })
   test('VALIDATION_STAMP_ID_PREFIX', () => {
     expectTypeOf<typeof VALIDATION_STAMP_ID_PREFIX>().not.toBeNever()
-  })
-  test('VALIDATION_STAMP_PROJECTION', () => {
-    expectTypeOf<typeof VALIDATION_STAMP_PROJECTION>().not.toBeNever()
   })
   test('VALIDATION_STAMP_TYPE', () => {
     expectTypeOf<typeof VALIDATION_STAMP_TYPE>().not.toBeNever()

@@ -2,11 +2,7 @@ import {createClient, type SanityClient} from '@sanity/client'
 import {type SanityDocument} from '@sanity/types'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
-import {
-  getValidationStampId,
-  isValidationStampDocument,
-  type ValidationStampDocument,
-} from './bundle'
+import {getValidationStampId} from './bundle'
 import {publishDocumentIfValid, publishReleaseIfValid} from './functions/publish-when-valid'
 import {handleValidateRequest} from './functions/validate-http'
 import {SERVER_VALIDATED_TYPE_NAMES, SLOW_CHECK_MS} from './schemaTypes'
@@ -28,51 +24,44 @@ function article(value: Partial<SanityDocument> = {}): SanityDocument {
   }
 }
 
-function readPatch(mutations: unknown) {
-  const patch =
-    typeof mutations === 'object' && mutations !== null && 'patch' in mutations
-      ? mutations.patch
-      : undefined
-  if (typeof patch !== 'object' || patch === null || !('id' in patch)) {
-    throw new Error('Expected a single patch')
-  }
-  return {
-    id: String(patch.id),
-    ifRevisionID: 'ifRevisionID' in patch ? String(patch.ifRevisionID) : undefined,
-    set: 'set' in patch && typeof patch.set === 'object' ? patch.set : undefined,
-  }
+interface Mutation {
+  createOrReplace?: SanityDocument
+  patch?: {id: string; ifRevisionID?: string; set?: Record<string, unknown>}
 }
 
 /**
- * A real client whose requests go to an in-memory dataset: documents by id, conditional patches
- * that fail with 409 on a revision mismatch, and a fixed answer for queries.
+ * A real client whose requests go to an in-memory dataset. Like the Content Lake, it applies a
+ * transaction as a whole or not at all, fails with 409 when a document is not at the expected
+ * revision, and gives every document it writes the ID of the transaction as its `_rev`.
  */
 function createDatasetClient(documents: SanityDocument[], queryResult: unknown = 0) {
   const dataset = new Map(documents.map((document) => [document._id, document]))
   const client = createClient({projectId: 'test', dataset: 'test', apiVersion: '2025-02-19'})
-  const stampWrites: ValidationStampDocument[] = []
+  const stampWrites: SanityDocument[] = []
 
   vi.spyOn(client, 'withConfig').mockReturnValue(client)
   vi.spyOn(client, 'fetch').mockResolvedValue(queryResult as never)
   vi.spyOn(client, 'getDocument').mockImplementation((id: string) =>
     Promise.resolve(dataset.get(id) as never),
   )
-  vi.spyOn(client, 'createOrReplace').mockImplementation((document: {_id: string}) => {
-    const written = {...document, _rev: nextRev()} as SanityDocument
-    dataset.set(written._id, written)
-    if (isValidationStampDocument(written)) stampWrites.push(written)
-    return Promise.resolve(written as never)
-  })
-  vi.spyOn(client, 'mutate').mockImplementation((mutations) => {
-    const patch = readPatch(mutations)
-    const current = dataset.get(patch.id)
-    if (!current || (patch.ifRevisionID && current._rev !== patch.ifRevisionID)) {
-      return Promise.reject(Object.assign(new Error('Conflict'), {statusCode: 409}))
+  vi.spyOn(client, 'mutate').mockImplementation((mutations, options) => {
+    const rev = options?.transactionId
+    if (!rev) throw new Error('Expected the transaction to choose its ID')
+    const next = new Map<string, SanityDocument>()
+    for (const {createOrReplace, patch} of mutations as Mutation[]) {
+      if (createOrReplace) next.set(createOrReplace._id, {...createOrReplace, _rev: rev})
+      if (!patch) continue
+      const current = dataset.get(patch.id)
+      const statusCode = !current ? 404 : current._rev === patch.ifRevisionID ? undefined : 409
+      if (!current || statusCode) {
+        return Promise.reject(Object.assign(new Error('Mutation failed'), {statusCode}))
+      }
+      const written = {...current, ...patch.set, _rev: rev}
+      next.set(written._id, written)
+      stampWrites.push(written)
     }
-    const written = {...current, ...patch.set, _rev: nextRev()}
-    dataset.set(written._id, written)
-    if (isValidationStampDocument(written)) stampWrites.push(written)
-    return Promise.resolve(written as never)
+    next.forEach((document, id) => dataset.set(id, document))
+    return Promise.resolve({transactionId: rev} as never)
   })
   const action = vi.spyOn(client, 'action').mockResolvedValue({transactionId: 'tx'} as never)
 
@@ -80,8 +69,9 @@ function createDatasetClient(documents: SanityDocument[], queryResult: unknown =
     client: client as SanityClient,
     dataset,
     action,
+    /** The document as each stamp write left it. */
     stampWrites,
-    stamp: (id: string) => dataset.get(getValidationStampId(id)),
+    details: (id: string) => dataset.get(getValidationStampId(id)),
   }
 }
 
@@ -107,88 +97,104 @@ function stamp(options: Parameters<typeof validateAndStamp>[0]) {
 }
 
 describe('validateAndStamp', () => {
-  it('stamps the revision pending at once, then with the result of the client checks', async () => {
+  it('stamps the document pending at once, then with the result of the client checks', async () => {
     const document = article()
-    const {client, stampWrites, stamp: stampOf} = createDatasetClient([document])
+    const {client, stampWrites} = createDatasetClient([document])
 
     await expect(stamp({client, document})).resolves.toMatchObject({
       outcome: 'stamped',
-      stamp: {rev: document._rev, status: 'valid'},
+      stamp: {status: 'valid'},
     })
-    expect(stampWrites.map(({rev, status, pending}) => ({rev, status, pending}))).toEqual([
-      {rev: document._rev, status: 'pending', pending: 1},
-      {rev: document._rev, status: 'valid', pending: 0},
+    expect(stampWrites).toMatchObject([
+      {_stamp: {status: 'pending', pending: 1}},
+      {_stamp: {status: 'valid', pending: 0}},
     ])
-    expect(stampOf(document._id)).toMatchObject({
-      rev: document._rev,
-      findings: [],
-      pendingChecks: [],
-    })
   })
 
-  it('records the findings of a failing client check at its path', async () => {
+  it('stamps the revision its own write creates, and leaves the content alone', async () => {
     const document = article()
-    const {client, stamp: stampOf} = createDatasetClient([document], 1)
+    const {client, dataset, stampWrites} = createDatasetClient([document])
 
     await stamp({client, document})
 
-    expect(stampOf(document._id)).toMatchObject({
+    for (const {_rev, _stamp} of stampWrites) expect(_stamp).toMatchObject({rev: _rev})
+    const {_rev, _stamp, ...content} = dataset.get(document._id)!
+    const {_rev: _previousRev, ...originalContent} = document
+    expect(_rev).not.toBe(document._rev)
+    expect(content).toEqual(originalContent)
+  })
+
+  it('points from the stamp to the findings for the same revision', async () => {
+    const document = article()
+    const {client, dataset, details} = createDatasetClient([document], 1)
+
+    await stamp({client, document})
+
+    const stamped = dataset.get(document._id)!
+    expect(stamped._stamp).toMatchObject({
       status: 'invalid',
       errors: 1,
+      details: {_type: 'reference', _ref: 'validationStamp.drafts.article-1', _weak: true},
+    })
+    expect(details(document._id)).toMatchObject({
+      rev: stamped._rev,
       findings: [{path: ['slug'], rule: 'custom', level: 'error'}],
     })
   })
 
-  it('stamps the latest revision instead of an outdated one', async () => {
-    const outdated = article()
-    const latest = {...outdated, _rev: nextRev(), title: 'Hi'}
-    const {client, stampWrites} = createDatasetClient([latest])
-
-    await stamp({client, document: outdated})
-
-    expect(stampWrites.every(({rev}) => rev === latest._rev)).toBe(true)
-    expect(stampWrites.at(-1)).toMatchObject({status: 'invalid', errors: 1})
-  })
-
-  it('drops its result when a newer revision stamps first', async () => {
+  it('ignores the revisions its own writes create, so that it does not trigger itself', async () => {
     const document = article()
     const {client, dataset, stampWrites} = createDatasetClient([document])
-    const newer = {...document, _rev: nextRev()}
+    await stamp({client, document})
+
+    for (const written of [...stampWrites]) {
+      await expect(validateAndStamp({client, document: written})).resolves.toEqual({
+        outcome: 'ignored',
+      })
+    }
+    expect(stampWrites).toHaveLength(2)
+
+    // An edit keeps the stamp but not its revision
+    const edited = {...dataset.get(document._id)!, _rev: nextRev(), title: 'Hi'}
+    dataset.set(edited._id, edited)
+    await expect(stamp({client, document: edited})).resolves.toMatchObject({
+      outcome: 'stamped',
+      stamp: {status: 'invalid', errors: 1},
+    })
+  })
+
+  it('writes nothing for a revision that is no longer the latest', async () => {
+    const outdated = article()
+    const latest = {...outdated, _rev: nextRev(), title: 'Hi'}
+    const {client, dataset, details, stampWrites} = createDatasetClient([latest])
+
+    await expect(stamp({client, document: outdated})).resolves.toEqual({outcome: 'superseded'})
+
+    expect(stampWrites).toEqual([])
+    expect(dataset.get(latest._id)).toEqual(latest)
+    expect(details(latest._id)).toBeUndefined()
+  })
+
+  it('drops its result when the document is edited while the client checks run', async () => {
+    const document = article()
+    const {client, dataset, details, stampWrites} = createDatasetClient([document])
 
     vi.useFakeTimers()
     const result = validateAndStamp({client, document})
     await vi.waitFor(() => expect(stampWrites).toHaveLength(1))
-    dataset.set(newer._id, newer)
-    dataset.set(getValidationStampId(newer._id), {
-      ...stampWrites[0],
-      rev: newer._rev,
-      _rev: nextRev(),
-      _createdAt: '2026-12-21T00:00:00.000Z',
-      _updatedAt: '2026-12-21T00:00:00.000Z',
-    })
+    const edited = {...dataset.get(document._id)!, _rev: nextRev(), title: 'A newer title'}
+    dataset.set(edited._id, edited)
+
     await expect(settle(result)).resolves.toEqual({outcome: 'superseded'})
-    expect(stampWrites).toHaveLength(1)
+    expect(dataset.get(document._id)).toEqual(edited)
+    expect(details(document._id)).toMatchObject({status: 'pending'})
   })
 
-  it('stamps again when an older revision overwrote the stamp of a newer one', async () => {
-    const older = article()
-    const newer = {...older, _rev: nextRev(), title: 'A newer title'}
-    const {client, dataset, stampWrites} = createDatasetClient([older])
-    const read = dataset.get.bind(dataset)
-    const state = {switched: false}
-    dataset.get = (id: string) => {
-      if (!state.switched && id === older._id && stampWrites.length === 1) {
-        state.switched = true
-        dataset.set(newer._id, newer)
-      }
-      return read(id)
-    }
+  it('does not bring back a deleted document', async () => {
+    const {client, dataset} = createDatasetClient([])
 
-    await expect(stamp({client, document: older})).resolves.toMatchObject({
-      outcome: 'stamped',
-      stamp: {rev: newer._rev, status: 'valid'},
-    })
-    expect(stampWrites.at(-1)).toMatchObject({rev: newer._rev, status: 'valid'})
+    await expect(stamp({client, document: article()})).resolves.toEqual({outcome: 'superseded'})
+    expect(dataset.size).toBe(0)
   })
 
   it('ignores documents it does not validate', async () => {
@@ -209,17 +215,18 @@ describe('publishDocumentIfValid', () => {
 
   it('publishes the exact revision the server stamped valid', async () => {
     const document = article()
-    const {client, action} = createDatasetClient([document])
+    const {client, dataset, action} = createDatasetClient([document])
     await stamp({client, document})
+    const {_rev: stampedRev} = dataset.get(document._id)!
 
     await expect(
       publishDocumentIfValid({documentId: document._id}, {client, log}),
-    ).resolves.toEqual({outputs: {published: true, rev: document._rev}})
+    ).resolves.toEqual({outputs: {published: true, rev: stampedRev}})
     expect(action).toHaveBeenCalledWith({
       actionType: 'sanity.action.document.publish',
       draftId: 'drafts.article-1',
       publishedId: 'article-1',
-      ifDraftRevisionId: document._rev,
+      ifDraftRevisionId: stampedRev,
     })
   })
 
@@ -227,7 +234,7 @@ describe('publishDocumentIfValid', () => {
     const document = article()
     const {client, dataset, action} = createDatasetClient([document])
     await stamp({client, document})
-    dataset.set(document._id, {...document, _rev: nextRev()})
+    dataset.set(document._id, {...dataset.get(document._id)!, _rev: nextRev()})
 
     await expect(
       publishDocumentIfValid({documentId: document._id}, {client, log}),

@@ -30,6 +30,18 @@ export interface ValidationStamp {
   checkedAt: string
 }
 
+/**
+ * Tier 1 as it is stored on the validated document itself, in its `_stamp` attribute. `details`
+ * points to the document with the findings, so `_stamp.details->` reaches Tier 2 in GROQ. It is a
+ * field of its own because the Content Lake allows no other keys next to a `_ref`, and it is weak
+ * so that it never keeps either document from being deleted.
+ *
+ * @internal
+ */
+export interface DocumentValidationStamp extends ValidationStamp {
+  details: {_type: 'reference'; _ref: string; _weak: true}
+}
+
 /** @internal */
 export type ValidationFindingLevel = 'error' | 'warning' | 'info'
 
@@ -69,8 +81,8 @@ export interface ValidationEvaluation {
 }
 
 /**
- * The side document stored for a validated document, one per document id. Tier 1 projects its
- * stamp fields, Tier 2 reads `findings` and `pendingChecks`.
+ * The side document stored for a validated document, one per document id. It holds Tier 2, and
+ * repeats the stamp so that a reader can tell which revision the findings are for.
  *
  * @internal
  */

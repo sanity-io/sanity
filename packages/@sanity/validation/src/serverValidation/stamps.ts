@@ -1,4 +1,5 @@
 import {
+  type DocumentValidationStamp,
   type ServerValidationState,
   type ValidationEvaluation,
   type ValidationStamp,
@@ -25,36 +26,39 @@ export function getValidationStampId(documentId: string): string {
 }
 
 /**
- * The Tier 1 fields, in the order they are projected.
+ * Projects Tier 2 onto each matched document as `_findings`. Tier 1 needs no projection of its own:
+ * it is the document's `_stamp` attribute.
  *
  * @internal
  */
-export const VALIDATION_STAMP_FIELDS = [
-  'rev',
-  'status',
-  'errors',
-  'warnings',
-  'pending',
-  'skipped',
-  'checkedAt',
-] as const satisfies readonly (keyof ValidationStamp)[]
+export const VALIDATION_FINDINGS_PROJECTION =
+  '"_findings": _stamp.details->{rev, findings, "pending": pendingChecks}'
 
-const stampDocumentQuery = `*[_id in path("${VALIDATION_STAMP_ID_PREFIX}**") && documentId == ^._id][0]`
-
-/**
- * Projects Tier 1 onto each matched document as `_stamp`, for example
- * `*[sanity::partOfRelease($releaseId)]{_id, _rev, ${VALIDATION_STAMP_PROJECTION}}`.
- *
- * @internal
- */
-export const VALIDATION_STAMP_PROJECTION = `"_stamp": ${stampDocumentQuery}{${VALIDATION_STAMP_FIELDS.join(', ')}}`
+/** @internal */
+export function createDocumentValidationStamp(
+  documentId: string,
+  stamp: ValidationStamp,
+): DocumentValidationStamp {
+  return {
+    ...stamp,
+    details: {_type: 'reference', _ref: getValidationStampId(documentId), _weak: true},
+  }
+}
 
 /**
- * Projects Tier 2 onto each matched document as `_findings`.
+ * The stamp stored on a document. Copying a document copies its stamp, so compare its `rev` with
+ * the document's `_rev`, as `getServerValidationState` does.
  *
  * @internal
  */
-export const VALIDATION_FINDINGS_PROJECTION = `"_findings": ${stampDocumentQuery}{rev, findings, "pending": pendingChecks}`
+export function getDocumentValidationStamp(
+  document: object | null | undefined,
+): DocumentValidationStamp | null {
+  const stamp = document && '_stamp' in document ? document._stamp : undefined
+  return typeof stamp === 'object' && stamp !== null && 'rev' in stamp && 'status' in stamp
+    ? (stamp as DocumentValidationStamp)
+    : null
+}
 
 /** @internal */
 export function isValidationStampDocument(value: unknown): value is ValidationStampDocument {
@@ -131,7 +135,7 @@ export interface ValidationStampSummary {
 }
 
 /**
- * Summarises Tier 1 over a set of documents, such as a release, from one projection query.
+ * Summarises Tier 1 over a set of documents, such as a release, from one query.
  *
  * @internal
  */

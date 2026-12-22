@@ -2,16 +2,15 @@ import {CheckmarkCircleIcon} from '@sanity/icons/CheckmarkCircle'
 import {ClockIcon} from '@sanity/icons/Clock'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {
+  getDocumentValidationStamp,
   getServerValidationState,
-  getValidationStampId,
-  isValidationStampDocument,
   type ServerValidationState,
   type ValidationStamp,
 } from '@sanity/validation/_internal'
 import {useMemo} from 'react'
 import {useObservable} from 'react-rx'
-import {combineLatest, of} from 'rxjs'
-import {distinctUntilChanged, map, switchMap} from 'rxjs/operators'
+import {combineLatest} from 'rxjs'
+import {map} from 'rxjs/operators'
 import {Box, Icon, Text} from 'ui5'
 
 import {ToneIcon} from '../../ui-components/toneIcon/ToneIcon'
@@ -20,6 +19,7 @@ import {useTranslation} from '../i18n/hooks/useTranslation'
 import {type PerspectiveStack} from '../perspective/types'
 import {type DocumentPreviewStore} from '../preview/documentPreviewStore'
 import {getDraftId, getPublishedId, getVersionId} from '../util/draftUtils'
+import {isRecord} from '../util/isRecord'
 
 interface BadgeState {
   state: ServerValidationState
@@ -31,6 +31,13 @@ const icons = {
   invalid: <ToneIcon icon={ErrorOutlineIcon} tone="critical" />,
   pending: <ToneIcon icon={ClockIcon} tone="default" />,
 } as const
+
+/** The preview store batches these fields for all rows, along with the fields of their previews. */
+const STAMP_PATHS = [['_rev'], ['_stamp']]
+
+function isRevision(value: unknown): value is {_rev: string} {
+  return isRecord(value) && typeof value._rev === 'string'
+}
 
 function getStackIds(documentId: string, perspectiveStack: PerspectiveStack): string[] {
   const publishedId = getPublishedId(documentId)
@@ -61,23 +68,14 @@ export function ServerValidationBadge({
   const stackKey = perspectiveStack.join(',')
   const state$ = useMemo(() => {
     const ids = getStackIds(documentId, stackKey ? stackKey.split(',') : [])
-    return combineLatest(ids.map((id) => documentPreviewStore.observeDocument(id))).pipe(
-      map((documents) => {
-        const index = documents.findIndex(Boolean)
-        return index === -1 ? null : {id: ids[index], document: documents[index]}
-      }),
-      distinctUntilChanged((a, b) => a?.id === b?.id && a?.document?._rev === b?.document?._rev),
-      switchMap((found) =>
-        found
-          ? documentPreviewStore
-              .observeDocument(getValidationStampId(found.id))
-              .pipe(map((stampDocument) => ({document: found.document, stampDocument})))
-          : of(null),
-      ),
-      map((found): BadgeState | null => {
-        if (!found?.document) return null
-        const stamp = isValidationStampDocument(found.stampDocument) ? found.stampDocument : null
-        return {state: getServerValidationState(found.document._rev, stamp), stamp}
+    return combineLatest(
+      ids.map((id) => documentPreviewStore.observePaths({_id: id}, STAMP_PATHS)),
+    ).pipe(
+      map((documents: unknown[]): BadgeState | null => {
+        const document = documents.find(isRevision)
+        if (!document) return null
+        const stamp = getDocumentValidationStamp(document)
+        return {state: getServerValidationState(document._rev, stamp), stamp}
       }),
     )
   }, [documentId, documentPreviewStore, stackKey])

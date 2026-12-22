@@ -1,6 +1,7 @@
 import {createClient, type SanityClient} from '@sanity/client'
 import {defineField, defineType, type SanityDocument} from '@sanity/types'
 import {
+  createDocumentValidationStamp,
   createServerValidator,
   createValidationStampDocument,
   serveValidationWorker,
@@ -284,6 +285,58 @@ describe('createServerValidationRuntime', () => {
       expect(latest?.isValidating).toBe(true)
       expect(latest?.validation.some(({path}) => path[0] === 'title')).toBe(true)
     })
+    subscription.unsubscribe()
+  })
+
+  it('does not trust a stamp that arrives while an edit is not committed', async () => {
+    const saved = createDocument('rev-1', {title: 'Hello', handle: 'free'})
+    const evaluation = await validator.validate(saved, {now, client: createCountingClient(1)})
+    /** What the server's stamp write looks like to the Studio: a new revision, the same content. */
+    const stamped = (rev: string, content: Record<string, unknown>) =>
+      createDocument(rev, {
+        ...content,
+        _stamp: createDocumentValidationStamp(saved._id, {...evaluation.stamp, rev}),
+      })
+    const stampDocument = (rev: string): SanityDocument => ({
+      ...createValidationStampDocument(saved._id, {
+        stamp: {...evaluation.stamp, rev},
+        findings: {...evaluation.findings, rev},
+      }),
+      _rev: rev,
+      _createdAt: '2026-12-21T00:00:00.000Z',
+      _updatedAt: '2026-12-21T00:00:00.000Z',
+    })
+    const documents = new BehaviorSubject<SanityDocument>(
+      stamped('rev-1', {title: 'Hello', handle: 'free'}),
+    )
+    const stamps = new BehaviorSubject<SanityDocument | undefined>(stampDocument('rev-1'))
+    const runtime = createServerValidationRuntime({
+      config: {types: ['article'], createWorker: createInProcessWorker},
+      observeDocument: () => stamps,
+    })
+    const statuses: ValidationStatus[] = []
+    const subscription = runtime
+      .observeStatus(saved._id, documents, documents)
+      .subscribe((status) => statuses.push(status))
+    await vi.waitFor(() => expect(statuses.at(-1)).toMatchObject({isValidating: false}))
+
+    // The user types, and the stamp for the content from before that arrives
+    documents.next(stamped('rev-1', {title: '', handle: 'free'}))
+    documents.next(stamped('rev-2', {title: '', handle: 'free'}))
+    stamps.next(stampDocument('rev-2'))
+    await vi.waitFor(() => {
+      const latest = statuses.at(-1)
+      expect(latest).toMatchObject({isValidating: true, revision: 'rev-2'})
+      expect(latest?.validation.some(({path}) => path[0] === 'title')).toBe(true)
+    })
+
+    // The edit is committed as rev-3, and stamped as rev-4
+    documents.next({...stamped('rev-2', {title: 'Fixed', handle: 'free'}), _rev: 'rev-3'})
+    documents.next(stamped('rev-4', {title: 'Fixed', handle: 'free'}))
+    stamps.next(stampDocument('rev-4'))
+    await vi.waitFor(() =>
+      expect(statuses.at(-1)).toEqual({isValidating: false, revision: 'rev-4', validation: []}),
+    )
     subscription.unsubscribe()
   })
 })

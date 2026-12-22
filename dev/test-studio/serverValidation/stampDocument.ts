@@ -2,13 +2,13 @@ import {type SanityClient} from '@sanity/client'
 import {type SanityDocument} from '@sanity/types'
 
 import {
+  createDocumentValidationStamp,
   createValidationStampDocument,
-  getValidationStampId,
-  isValidationStampDocument,
+  getDocumentValidationStamp,
   SERVER_VALIDATED_TYPE_NAMES,
+  type ValidationEvaluation,
   validator,
   type ValidationStamp,
-  VALIDATION_STAMP_TYPE,
 } from './bundle'
 
 export type StampResult =
@@ -23,80 +23,74 @@ interface StampOptions {
   log?: (message: string) => void
 }
 
-function isConflict(error: unknown): boolean {
+/** The document was edited (409) or deleted (404) since the revision the write expects. */
+function isSuperseded(error: unknown): boolean {
   return (
-    typeof error === 'object' && error !== null && 'statusCode' in error && error.statusCode === 409
+    typeof error === 'object' &&
+    error !== null &&
+    'statusCode' in error &&
+    (error.statusCode === 409 || error.statusCode === 404)
   )
 }
 
 /**
- * Validates one revision of a document and stores the result as its stamp, in two writes:
+ * Writes `_stamp` on the document and its findings on the side document, in one transaction that
+ * only goes through while the document is still at `expectedRev`.
+ *
+ * Writing to the document gives it a new `_rev`, which would make the stamp stale at once. That
+ * `_rev` is the ID of the transaction, so the transaction gets an ID chosen up front, and the stamp
+ * is for that `_rev`: the validated content plus the stamp itself. Any later edit makes it stale.
+ */
+async function writeStamp(
+  {client, document, log = () => {}}: StampOptions,
+  expectedRev: string,
+  evaluation: ValidationEvaluation,
+): Promise<ValidationStamp | null> {
+  const rev = crypto.randomUUID()
+  const stamp = {...evaluation.stamp, rev}
+  try {
+    await client
+      .transaction()
+      .createOrReplace(createValidationStampDocument(document._id, {...evaluation, stamp}))
+      .patch(document._id, (patch) =>
+        patch
+          .ifRevisionId(expectedRev)
+          .set({_stamp: createDocumentValidationStamp(document._id, stamp)}),
+      )
+      .transactionId(rev)
+      .commit()
+  } catch (error) {
+    if (!isSuperseded(error)) throw error
+    log(`${document._id}@${document._rev}: superseded, ${String(error)}`)
+    return null
+  }
+  log(`${document._id}@${document._rev}: ${stamp.status} (pending ${stamp.pending})`)
+  return stamp
+}
+
+/**
+ * Validates one revision of a document and stamps it, in two writes:
  *
  * 1. The checks that need no client, stamped right away. The stamp is `pending` when the client
- *    checks have yet to run, so the Studio shows progress at once. It is written only while the
- *    revision is still the document's latest.
- * 2. The full result, written only over the stamp of step 1 (`ifRevisionId`). When a newer revision
- *    has stamped in between, the write fails and this result is dropped: the newest revision wins.
+ *    checks have yet to run, so the Studio shows progress at once.
+ * 2. The full result, once the client checks are done.
  *
- * Drafts are never blocked. The stamp only decides whether the revision may be published.
+ * When the document is edited in between, the next write fails and this result is dropped: the edit
+ * has its own run. Drafts are never blocked. The stamp only decides whether the revision may be
+ * published.
  */
 export async function validateAndStamp(options: StampOptions): Promise<StampResult> {
-  const result = await stampRevision(options)
-  if (result.outcome !== 'superseded') return result
-  return healStaleStamp(options)
-}
-
-async function stampRevision({
-  client,
-  document,
-  signal,
-  log = () => {},
-}: StampOptions): Promise<StampResult> {
-  if (document._type === VALIDATION_STAMP_TYPE) return {outcome: 'ignored'}
+  const {client, document, signal} = options
   if (!SERVER_VALIDATED_TYPE_NAMES.includes(document._type)) return {outcome: 'ignored'}
+  // This revision is the write of a stamp. Validating it would write another one, without end.
+  if (getDocumentValidationStamp(document)?.rev === document._rev) return {outcome: 'ignored'}
 
   const quick = await validator.validate(document, {signal})
-  const current = await client.getDocument(document._id, {signal})
-  if (current?._rev !== document._rev) {
-    log(`${document._id}@${document._rev}: superseded by ${current?._rev ?? 'deletion'}`)
-    return {outcome: 'superseded'}
-  }
-
-  const pendingStamp = await client.createOrReplace(
-    createValidationStampDocument(document._id, quick),
-  )
-  log(`${document._id}@${document._rev}: ${quick.stamp.status} (pending ${quick.stamp.pending})`)
-  // The write above replaces whatever stamp was there, including a newer revision's final one. When
-  // a newer revision landed meanwhile, hand over to the heal, which stamps it again.
-  const latest = await client.getDocument(document._id, {signal})
-  if (latest?._rev !== document._rev) return {outcome: 'superseded'}
-  if (quick.stamp.pending === 0) return {outcome: 'stamped', stamp: quick.stamp}
+  const quickStamp = await writeStamp(options, document._rev, quick)
+  if (!quickStamp) return {outcome: 'superseded'}
+  if (quickStamp.pending === 0) return {outcome: 'stamped', stamp: quickStamp}
 
   const full = await validator.validate(document, {client, signal})
-  const {_id, _type, ...fields} = createValidationStampDocument(document._id, full)
-  try {
-    await client.patch(_id).ifRevisionId(pendingStamp._rev).set(fields).commit()
-  } catch (error) {
-    if (!isConflict(error)) throw error
-    log(`${document._id}@${document._rev}: a newer revision stamped first`)
-    return {outcome: 'superseded'}
-  }
-  log(`${document._id}@${document._rev}: ${full.stamp.status}`)
-  return {outcome: 'stamped', stamp: full.stamp}
-}
-
-/**
- * Checking the revision and writing its pending stamp are two requests, so an older revision can
- * overwrite a newer one's pending stamp between them, and the newer result is then dropped. When
- * that leaves the latest revision without its stamp, validate it again, once.
- */
-async function healStaleStamp(options: StampOptions): Promise<StampResult> {
-  const {client, document, signal} = options
-  const [current, stamp] = await Promise.all([
-    client.getDocument(document._id, {signal}),
-    client.getDocument(getValidationStampId(document._id), {signal}),
-  ])
-  if (!current) return {outcome: 'superseded'}
-  if (isValidationStampDocument(stamp) && stamp.rev === current._rev) return {outcome: 'superseded'}
-  return stampRevision({...options, document: current})
+  const fullStamp = await writeStamp(options, quickStamp.rev, full)
+  return fullStamp ? {outcome: 'stamped', stamp: fullStamp} : {outcome: 'superseded'}
 }

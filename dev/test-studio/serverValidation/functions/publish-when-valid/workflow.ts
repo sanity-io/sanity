@@ -19,10 +19,7 @@ export const publishWhenValidWorkflow = {
         {
           name: 'publish-requires-valid-stamp',
           match: {types: SERVER_VALIDATED_TYPE_NAMES, actions: ['publish']},
-          predicate: 'guard.metadata.validatedRev == document._rev',
-          metadata: {
-            validatedRev: {type: 'effectsRead', effect: 'publishDocumentIfValid', path: 'rev'},
-          },
+          predicate: "document._stamp.rev == document._rev && document._stamp.status == 'valid'",
         },
       ],
       activities: [

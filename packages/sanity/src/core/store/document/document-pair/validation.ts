@@ -82,8 +82,12 @@ const validationStreams = memoize(
           return true
         }
         // _rev and _updatedAt may change without other fields changing (due to a limitation in mutator)
-        // so only pass on documents if _other_ attributes changes
-        return shallowEquals(omit(prev, '_rev', '_updatedAt'), omit(next, '_rev', '_updatedAt'))
+        // so only pass on documents if _other_ attributes changes. The server writes its validation
+        // result to _stamp, which is not content to validate either.
+        return shallowEquals(
+          omit(prev, '_rev', '_updatedAt', '_stamp'),
+          omit(next, '_rev', '_updatedAt', '_stamp'),
+        )
       }),
       shareLatestWithRefCount(),
     )

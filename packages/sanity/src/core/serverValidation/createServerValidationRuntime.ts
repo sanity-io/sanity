@@ -1,5 +1,6 @@
 import {type SanityDocument} from '@sanity/types'
 import {
+  getDocumentValidationStamp,
   getValidationStampId,
   isValidationStampDocument,
   type ValidationEvaluation,
@@ -16,7 +17,7 @@ import {reconcileValidationStatus} from './reconcileValidationStatus'
 
 function withoutMetadata(document: SanityDocument | null | undefined) {
   if (!document) return null
-  const {_rev, _updatedAt, ...content} = document
+  const {_rev, _updatedAt, _stamp, ...content} = document
   return content
 }
 
@@ -105,7 +106,12 @@ export function createServerValidationRuntime({
             (previous, document) => {
               const rev = document?._rev
               const content = JSON.stringify(withoutMetadata(document))
-              if (rev !== previous.rev) return {rev, content, dirty: false}
+              // A stamp changes the `_rev` but no content, so edits that were not committed before it
+              // arrived still are not.
+              const isStampWrite = getDocumentValidationStamp(document)?.rev === rev
+              if (!previous.rev || (rev !== previous.rev && !isStampWrite)) {
+                return {rev, content, dirty: false}
+              }
               return {rev, content, dirty: previous.dirty || content !== previous.content}
             },
             {rev: undefined as string | undefined, content: '', dirty: false},

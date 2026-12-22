@@ -2,8 +2,7 @@ import {type SanityClient} from '@sanity/client'
 
 import {
   evaluatePublishGuard,
-  getValidationStampId,
-  isValidationStampDocument,
+  getDocumentValidationStamp,
   SERVER_VALIDATED_TYPE_NAMES,
   summarizeValidationStamps,
   type ValidationStamp,
@@ -25,11 +24,8 @@ export async function publishDocumentIfValid(
   {documentId}: {documentId: string},
   {client, log}: EffectContext,
 ) {
-  const [draft, stamp] = await Promise.all([
-    client.getDocument(documentId),
-    client.getDocument(getValidationStampId(documentId)),
-  ])
-  const verdict = evaluatePublishGuard(draft?._rev, isValidationStampDocument(stamp) ? stamp : null)
+  const draft = await client.getDocument(documentId)
+  const verdict = evaluatePublishGuard(draft?._rev, getDocumentValidationStamp(draft))
   if (!draft || !verdict.allowed) {
     const reason = verdict.allowed ? 'The draft does not exist' : verdict.message
     log(`${documentId}: not published. ${reason}`)

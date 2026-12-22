@@ -9,7 +9,7 @@
       "timeout": 30,
       "event": {
         "on": ["create", "update"],
-        "filter": "_type in ['serverValidatedArticle'] && !(_id in path('validationStamp.**'))",
+        "filter": "_type in ['serverValidatedArticle'] && (!defined(_stamp.rev) || _stamp.rev != _rev)",
         "includeDrafts": true,
         "includeAllVersions": true,
         "resource": {"type": "dataset", "id": "ppsg7ml5.test"}

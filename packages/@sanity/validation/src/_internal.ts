@@ -15,20 +15,21 @@ export {
   type ServerValidator,
 } from './serverValidation/createServerValidator'
 export {
+  createDocumentValidationStamp,
   createValidationStampDocument,
   evaluatePublishGuard,
+  getDocumentValidationStamp,
   getServerValidationState,
   getValidationStampId,
   isValidationStampDocument,
   type PublishGuardVerdict,
   summarizeValidationStamps,
   VALIDATION_FINDINGS_PROJECTION,
-  VALIDATION_STAMP_FIELDS,
   VALIDATION_STAMP_ID_PREFIX,
-  VALIDATION_STAMP_PROJECTION,
   type ValidationStampSummary,
 } from './serverValidation/stamps'
 export {
+  type DocumentValidationStamp,
   type ServerValidationState,
   type ValidationEvaluation,
   type ValidationFinding,

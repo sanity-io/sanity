@@ -8,8 +8,8 @@ export interface DocumentEventContext {
 }
 
 /**
- * Document Function on `create` and `update` of the validated types. Its filter leaves out stamp
- * documents, so writing a stamp never triggers it again.
+ * Document Function on `create` and `update` of the validated types. Its filter leaves out revisions
+ * that are already stamped, so writing a stamp never triggers it again.
  */
 export async function handler({
   context,

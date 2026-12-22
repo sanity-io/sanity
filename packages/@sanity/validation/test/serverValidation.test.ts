@@ -3,15 +3,16 @@ import {defineField, defineType, type SanityDocument} from '@sanity/types'
 import {describe, expect, it, vi} from 'vitest'
 
 import {
+  createDocumentValidationStamp,
   createServerValidator,
   createValidationStampDocument,
   evaluatePublishGuard,
+  getDocumentValidationStamp,
   getServerValidationState,
   getValidationStampId,
   NOT_SERVER_EVALUABLE_RULE,
   serveValidationWorker,
   summarizeValidationStamps,
-  VALIDATION_STAMP_PROJECTION,
   type ValidationStamp,
   type ValidationWorkerRequest,
   type ValidationWorkerResponse,
@@ -232,7 +233,7 @@ describe('validation stamps', () => {
     )
   })
 
-  it('stores Tier 1 and Tier 2 on one side document per document id', async () => {
+  it('stores the findings on one side document per document id', async () => {
     const evaluation = await createServerValidator({types: [article]}).validate(
       createDocument({title: 'Hello'}),
       {now},
@@ -246,9 +247,20 @@ describe('validation stamps', () => {
       findings: [],
       pendingChecks: [{path: ['handle']}],
     })
-    expect(VALIDATION_STAMP_PROJECTION).toBe(
-      '"_stamp": *[_id in path("validationStamp.**") && documentId == ^._id][0]{rev, status, errors, warnings, pending, skipped, checkedAt}',
-    )
+  })
+
+  it('stores Tier 1 on the document with a weak reference to its findings', () => {
+    const tier1 = stamp('rev-1', 'valid')
+    const stored = createDocumentValidationStamp('drafts.article-1', tier1)
+
+    expect(stored).toEqual({
+      ...tier1,
+      details: {_type: 'reference', _ref: 'validationStamp.drafts.article-1', _weak: true},
+    })
+    expect(getDocumentValidationStamp({_stamp: stored})).toEqual(stored)
+    expect(getDocumentValidationStamp({_stamp: 'something else'})).toBeNull()
+    expect(getDocumentValidationStamp({})).toBeNull()
+    expect(getDocumentValidationStamp(undefined)).toBeNull()
   })
 
   it('gives every perspective of a document its own stamp id', () => {

@@ -7,7 +7,6 @@ import {
   summarizeValidationStamps,
   validator,
   VALIDATION_FINDINGS_PROJECTION,
-  VALIDATION_STAMP_PROJECTION,
   type ValidationStamp,
 } from '../../bundle'
 
@@ -15,10 +14,10 @@ import {
  * Tier 1 for every validated document in a release, in one query. Documents of other types never
  * get a stamp, so they take no part in the release's status.
  */
-export const RELEASE_STATUS_QUERY = `*[sanity::partOfRelease($releaseId) && _type in $types]{_id, _rev, _type, ${VALIDATION_STAMP_PROJECTION}}`
+export const RELEASE_STATUS_QUERY = `*[sanity::partOfRelease($releaseId) && _type in $types]{_id, _rev, _type, _stamp}`
 
 /** Tier 2 for one document. */
-export const DOCUMENT_FINDINGS_QUERY = `*[_id == $documentId][0]{_id, _rev, ${VALIDATION_STAMP_PROJECTION}, ${VALIDATION_FINDINGS_PROJECTION}}`
+export const DOCUMENT_FINDINGS_QUERY = `*[_id == $documentId][0]{_id, _rev, _stamp, ${VALIDATION_FINDINGS_PROJECTION}}`
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {

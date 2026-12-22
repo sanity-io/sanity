@@ -7,14 +7,15 @@ import {createServerValidator} from '../../../packages/@sanity/validation/src/se
 import {SERVER_VALIDATED_TYPE_NAMES, serverValidatedTypes} from './schemaTypes'
 
 export {
+  createDocumentValidationStamp,
   createValidationStampDocument,
   evaluatePublishGuard,
+  getDocumentValidationStamp,
   getServerValidationState,
   getValidationStampId,
   isValidationStampDocument,
   summarizeValidationStamps,
   VALIDATION_FINDINGS_PROJECTION,
-  VALIDATION_STAMP_PROJECTION,
 } from '../../../packages/@sanity/validation/src/serverValidation/stamps'
 export {
   type ValidationEvaluation,

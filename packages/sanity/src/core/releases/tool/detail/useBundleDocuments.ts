@@ -5,7 +5,7 @@ import {
   type Schema,
 } from '@sanity/types'
 import {uuid} from '@sanity/uuid'
-import {getValidationStampId, isValidationStampDocument} from '@sanity/validation/_internal'
+import {getDocumentValidationStamp} from '@sanity/validation/_internal'
 import {useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {combineLatest, from, type Observable, of} from 'rxjs'
@@ -80,7 +80,7 @@ interface BundleDocumentsObservableOptions {
    * `sanity::partOfVariant` passes the variants version.
    */
   apiVersion?: string
-  /** Document types whose status comes from their server validation stamp. */
+  /** Document types whose status comes from their `_stamp`, instead of being validated here. */
   serverValidationTypes?: readonly string[]
 }
 
@@ -108,13 +108,7 @@ const buildBundleDocumentsObservable = ({
     }
 
     if (serverValidationTypes.includes(document._type)) {
-      return documentPreviewStore
-        .observeDocument(getValidationStampId(document._id))
-        .pipe(
-          map((stamp) =>
-            stampToValidationStatus(document, isValidationStampDocument(stamp) ? stamp : null),
-          ),
-        )
+      return of(stampToValidationStatus(document, getDocumentValidationStamp(document)))
     }
 
     // scheduledYield is used to provide some control over the main thread
