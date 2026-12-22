@@ -11,7 +11,8 @@
         "on": ["create", "update"],
         "filter": "_type in ['serverValidatedArticle'] && !(_id in path('validationStamp.**'))",
         "includeDrafts": true,
-        "includeAllVersions": true
+        "includeAllVersions": true,
+        "resource": {"type": "dataset", "id": "ppsg7ml5.test"}
       }
     }
   ]
