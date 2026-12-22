@@ -350,6 +350,46 @@ describe('state shared between outlined code and the rest of the module', () => 
        setUp()
        const DOUBLE = settings.limit * 2`,
     ],
+    [
+      'an imported function called from an initializer',
+      `import {settings} from './settings'
+       import {configure} from './configure'
+       const ready = configure()
+       const DOUBLE = settings.limit * 2`,
+    ],
+    [
+      'an alias of an imported function',
+      `import {settings} from './settings'
+       import {configure} from './configure'
+       const run = configure
+       run()
+       const DOUBLE = settings.limit * 2`,
+    ],
+    [
+      'an object property holding an imported function',
+      `import {settings} from './settings'
+       import {configure} from './configure'
+       const api = {run: configure}
+       api.run()
+       const DOUBLE = settings.limit * 2`,
+    ],
+    [
+      'an alias called from an initializer',
+      `import {settings} from './settings'
+       import {configure} from './configure'
+       const run = configure
+       const ready = run()
+       const DOUBLE = settings.limit * 2`,
+    ],
+    [
+      'a function that calls an alias of an imported one',
+      `import {settings} from './settings'
+       import {configure} from './configure'
+       const run = configure
+       const setUp = () => run()
+       setUp()
+       const DOUBLE = settings.limit * 2`,
+    ],
   ])('reports a constant that reads what %s set up', (_name, code) => {
     const result = outlineFiles({
       'settings.ts': SETTINGS,
@@ -359,6 +399,24 @@ describe('state shared between outlined code and the rest of the module', () => 
     expect(result.diagnostics.map((d) => [d.code, d.bindingName])).toEqual([
       ['IMPURE_MODULE_INITIALIZER', 'DOUBLE'],
     ])
+  })
+
+  test('shares a constant when an imported function is only aliased, not called', () => {
+    const result = outlineFiles({
+      'settings.ts': SETTINGS,
+      'configure.ts': CONFIGURE,
+      'schema.ts': `
+        import {settings} from './settings'
+        import {configure} from './configure'
+        const run = configure
+        const format = () => run()
+        const api = {run}
+        const DOUBLE = settings.limit * 2
+        ${reporting('String(DOUBLE)')}
+      `,
+    })
+    expect(result.diagnostics).toEqual([])
+    expect(result.sites).toHaveLength(1)
   })
 
   test(

@@ -211,7 +211,90 @@ function collectOutermostFunctions(node: Node, found: Node[] = []): Node[] {
   return found
 }
 
-/** Whether running `node` calls into another source module, also through functions declared here. */
+function isSourceImportName(
+  name: string,
+  at: Node,
+  analysis: ModuleScopeAnalysis,
+  readImportedModule: ReadImportedModule,
+): boolean {
+  const binding = resolveBinding(analysis.nodeToScope.get(at) ?? analysis.moduleScope, name)
+  if (binding?.kind !== 'import') return false
+  const source = analysis.importByLocalName.get(name)?.importInfo.source
+  return source !== undefined && readImportedModule(analysis.filePath, source) !== undefined
+}
+
+function resolveCalledBinding(
+  name: string,
+  at: Node,
+  analysis: ModuleScopeAnalysis,
+): Node | undefined {
+  const binding = resolveBinding(analysis.nodeToScope.get(at) ?? analysis.moduleScope, name)
+  if (!binding || binding.kind === 'import') return undefined
+  if (binding.scope === analysis.moduleScope) return analysis.declarationByName.get(name)?.innerNode
+  return binding.declNode
+}
+
+/**
+ * Follows `const run = configure` and `api.run` to the function or import a call actually invokes.
+ * `seen` only covers this walk, so a declaration already scanned for nested calls can still be read
+ * as a value.
+ */
+function resolveCalledValue(
+  calleeNode: Node,
+  analysis: ModuleScopeAnalysis,
+  seen: Set<Node>,
+): Node {
+  const target = unwrapExpression(calleeNode)
+  if (seen.has(target)) return target
+  if (target.type === 'Identifier') {
+    const local = resolveCalledBinding(target.name, target, analysis)
+    if (
+      local &&
+      !seen.has(local) &&
+      local.type === 'VariableDeclarator' &&
+      local.init &&
+      local.id.type === 'Identifier'
+    ) {
+      seen.add(local)
+      return resolveCalledValue(local.init, analysis, seen)
+    }
+    return local ?? target
+  }
+  if (target.type === 'MemberExpression') {
+    const owner = resolveCalledValue(target.object, analysis, seen)
+    const name = getMemberName(target)
+    if (owner.type !== 'ObjectExpression' || name === null) return target
+    const member = owner.properties.find(
+      (prop) => prop.type === 'Property' && getMemberName(prop) === name,
+    )
+    return member?.type === 'Property' ? resolveCalledValue(member.value, analysis, seen) : target
+  }
+  return target
+}
+
+function aliasReachesSourceModule(
+  calleeNode: Node,
+  analysis: ModuleScopeAnalysis,
+  readImportedModule: ReadImportedModule,
+  seen: Set<Node>,
+): boolean {
+  const resolved = resolveCalledValue(calleeNode, analysis, new Set())
+  let root: Node = resolved
+  while (root.type === 'MemberExpression') root = unwrapExpression(root.object)
+  if (
+    root.type === 'Identifier' &&
+    isSourceImportName(root.name, root, analysis, readImportedModule)
+  ) {
+    return true
+  }
+  if (isFunctionNode(resolved) && !seen.has(resolved)) {
+    seen.add(resolved)
+    return callsSourceModule(resolved, analysis, readImportedModule, seen)
+  }
+  return false
+}
+
+/** Whether running `node` calls into another source module, also through functions and aliases declared here. */
 function callsSourceModule(
   node: Node,
   analysis: ModuleScopeAnalysis,
@@ -236,9 +319,69 @@ function callsSourceModule(
         if (callsSourceModule(local, analysis, readImportedModule, seen)) return true
       }
     }
+    // `const run = configure; run()` and `api.run()` name no call inside the binding itself.
+    if (aliasReachesSourceModule(node.callee, analysis, readImportedModule, seen)) return true
   }
   return getChildNodes(node).some((child) =>
     callsSourceModule(child, analysis, readImportedModule, seen),
+  )
+}
+
+/**
+ * Whether evaluating `node` while the module loads calls another source module. Function and class
+ * bodies do not run just because they are defined; static class setup does.
+ */
+function loadTimeCallsSourceModule(
+  node: Node,
+  analysis: ModuleScopeAnalysis,
+  readImportedModule: ReadImportedModule,
+): boolean {
+  const expr = unwrapExpression(node)
+  if (isFunctionNode(expr)) return false
+  if (expr.type === 'ClassDeclaration' || expr.type === 'ClassExpression') {
+    if (
+      expr.superClass &&
+      loadTimeCallsSourceModule(expr.superClass, analysis, readImportedModule)
+    ) {
+      return true
+    }
+    for (const member of expr.body.body) {
+      if (member.type === 'StaticBlock') {
+        if (
+          member.body.some((stmt) => loadTimeCallsSourceModule(stmt, analysis, readImportedModule))
+        ) {
+          return true
+        }
+        continue
+      }
+      if (member.type === 'MethodDefinition') {
+        if (
+          member.computed &&
+          loadTimeCallsSourceModule(member.key, analysis, readImportedModule)
+        ) {
+          return true
+        }
+        continue
+      }
+      if (member.type !== 'PropertyDefinition') continue
+      if (member.computed && loadTimeCallsSourceModule(member.key, analysis, readImportedModule)) {
+        return true
+      }
+      if (
+        member.static &&
+        member.value &&
+        loadTimeCallsSourceModule(member.value, analysis, readImportedModule)
+      ) {
+        return true
+      }
+    }
+    return false
+  }
+  if (expr.type === 'CallExpression' && callsSourceModule(expr, analysis, readImportedModule)) {
+    return true
+  }
+  return getChildNodes(expr).some((child) =>
+    loadTimeCallsSourceModule(child, analysis, readImportedModule),
   )
 }
 
@@ -297,14 +440,35 @@ function findInitOrderConflict(
   )
   if (earlierMutation) return earlierMutation.node
 
-  // Nor can the mutation analysis see into an imported function that changes an imported value
+  // Nor can the mutation analysis see into an imported function that changes an imported value.
+  // The call may be an executable statement, or an initializer, which is not an executable statement.
   const readsImport = [...eagerBindings].some((binding) => binding.kind === 'import')
-  return analysis.program.body.find(
+  const earlierStatement = analysis.program.body.find(
     (stmt) =>
       isExecutableStatement(stmt) &&
       stmt.end < decl.statementNode.start &&
       (findMention(stmt, eagerReads, analysis) ||
         (readsImport && callsSourceModule(stmt, analysis, readImportedModule))),
+  )
+  if (earlierStatement) return earlierStatement
+  if (!readsImport) return undefined
+
+  // `const ready = configure()` runs before a later declaration, then stays here when `ready` is
+  // not part of the chunk. Declarations that move together keep their source order.
+  const earlierDecl = analysis.declarations.find(
+    (other) =>
+      other.id !== decl.id &&
+      !chunk.declarations.includes(other) &&
+      other.innerNode.end <= decl.innerNode.start &&
+      loadTimeCallsSourceModule(other.innerNode, analysis, readImportedModule),
+  )
+  if (earlierDecl) return earlierDecl.innerNode
+
+  return analysis.program.body.find(
+    (stmt) =>
+      stmt.type === 'ExportDefaultDeclaration' &&
+      stmt.end <= decl.innerNode.start &&
+      loadTimeCallsSourceModule(stmt.declaration, analysis, readImportedModule),
   )
 }
 
@@ -312,8 +476,8 @@ function findInitOrderConflict(
  * Leaves callbacks in place when their required declarations cannot be safely shared through the
  * generated validation chunk:
  * 1. A binding is directly reassigned outside the chunk (ES module imports are read-only).
- * 2. An eagerly-evaluated declaration depends on bindings touched by an earlier top-level
- *    statement, so moving it into the chunk would evaluate it before that statement runs.
+ * 2. An eagerly-evaluated declaration depends on bindings touched by earlier top-level
+ *    code, so moving it into the chunk would evaluate it before that code runs.
  */
 export function keepUnshareableStateInPlace(
   results: SiteAnalysisResult[],
