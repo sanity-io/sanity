@@ -2504,7 +2504,7 @@ importers:
         specifier: ^3.0.9
         version: 3.0.9
       '@sanity/comlink':
-        specifier: ^4.0.3
+        specifier: ^4.1.2
         version: 4.1.2
       '@sanity/diff':
         specifier: workspace:*

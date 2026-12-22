@@ -205,7 +205,7 @@
     "@sanity/cli": "^8.42.0",
     "@sanity/client": "catalog:",
     "@sanity/color": "^3.0.9",
-    "@sanity/comlink": "^4.0.3",
+    "@sanity/comlink": "^4.1.2",
     "@sanity/diff": "workspace:*",
     "@sanity/diff-match-patch": "^3.2.1",
     "@sanity/diff-patch": "^7.0.0",
