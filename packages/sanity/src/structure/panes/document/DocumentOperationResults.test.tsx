@@ -21,7 +21,7 @@ vi.mock('../../../core/store/datastores', () => ({
 }))
 vi.mock('../../../core/hooks/useProjectId', () => ({useProjectId: () => 'example-project'}))
 vi.mock('sanity/i18n', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('sanity/i18n')>()
+  const actual = await importOriginal<Record<string, unknown>>()
   const t = (key: keyof typeof resources) => resources[key]
   return {...actual, useTranslation: () => ({t})}
 })

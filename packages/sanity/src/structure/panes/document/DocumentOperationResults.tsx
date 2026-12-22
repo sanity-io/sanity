@@ -1,5 +1,5 @@
 import {useToast} from '@sanity/ui/toast'
-import {memo, type ReactNode, useEffect, useMemo, useRef} from 'react'
+import {memo, useEffect, useMemo, useRef} from 'react'
 import {usePerspective} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
 
@@ -7,6 +7,7 @@ import {
   isDatasetReadOnlyError,
   isProjectContentFrozenError,
 } from '../../../core/error/datasetWriteErrors'
+import {renderDatasetReadOnlyDescription} from '../../../core/error/renderDatasetReadOnlyDescription'
 import {useDocumentOperationEvent} from '../../../core/hooks/useDocumentOperationEvent'
 import {useProjectId} from '../../../core/hooks/useProjectId'
 import {useDocumentLimitsUpsellContext} from '../../../core/limits/context/documents/DocumentLimitUpsellProvider'
@@ -36,20 +37,6 @@ function getSuccessContext(
   if (event.op === 'unpublish' && selectedReleaseId) return 'unpublishVersion'
   return event.op
 }
-
-function ManageDatasetsLink({children, projectId}: {children?: ReactNode; projectId: string}) {
-  return (
-    <a
-      href={`https://www.sanity.io/manage/project/${projectId}/datasets`}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      {children}
-    </a>
-  )
-}
-
-const datasetErrorComponents = {ManageLink: ManageDatasetsLink}
 
 export const DocumentOperationResults = memo(function DocumentOperationResults() {
   const projectId = useProjectId()
@@ -97,13 +84,10 @@ export const DocumentOperationResults = memo(function DocumentOperationResults()
           closable: true,
           duration: Infinity,
           title: t('dataset-write-error.read-only.title'),
-          description: (
-            <Translate
-              t={t}
-              i18nKey="dataset-write-error.read-only.description"
-              components={datasetErrorComponents}
-              componentProps={{projectId}}
-            />
+          description: renderDatasetReadOnlyDescription(
+            t,
+            'dataset-write-error.read-only.description',
+            projectId,
           ),
         })
         prevEvent.current = event
