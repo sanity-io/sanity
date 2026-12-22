@@ -5,7 +5,6 @@ import {beforeEach, describe, expect, it, type MockedFunction, vi} from 'vitest'
 import {createMockSanityClient} from '../../../../test/mocks/mockSanityClient'
 import {createTestProvider} from '../../../../test/testUtils/TestProvider'
 import {defineConfig} from '../../../core/config/defineConfig'
-import {documentEditorUsEnglishLocaleBundle} from '../../../core/i18n/bundles/document-editor'
 import {useValuePreview} from '../../../core/preview/useValuePreview'
 import {prepareForPreview} from '../../../core/preview/utils/prepareForPreview'
 import {type DocumentEditorContextValue, useDocumentEditor} from '../useDocumentEditor'
@@ -50,7 +49,6 @@ function createWrapperComponent(client: SanityClient) {
   return createTestProvider({
     client,
     config,
-    resources: [documentEditorUsEnglishLocaleBundle],
   })
 }
 

@@ -1,7 +1,6 @@
 import {MasterDetailIcon} from '@sanity/icons/MasterDetail'
 import {definePlugin, type DocumentActionComponent} from 'sanity'
 
-import {documentEditorUsEnglishLocaleBundle} from '../core/i18n/bundles/document-editor'
 import {structureToolChunk} from './chunks'
 import {useDeleteAction} from './documentActions/DeleteAction'
 import {useDiscardChangesAction} from './documentActions/DiscardChangesAction'
@@ -175,7 +174,7 @@ export const structureTool = definePlugin<StructureToolOptions | void>((options)
     },
 
     i18n: {
-      bundles: [structureUsEnglishLocaleBundle, documentEditorUsEnglishLocaleBundle],
+      bundles: [structureUsEnglishLocaleBundle],
     },
   }
 })
