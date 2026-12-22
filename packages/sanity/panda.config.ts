@@ -1,4 +1,7 @@
 import {defineConfig, type Config} from '@pandacss/dev'
+import {scopeSelector} from 'ui5/scope'
+
+import {COLOR_SCHEME_ATTRIBUTE} from './src/core/studio/documentColorScheme'
 
 // The static styles of the studio: `css()` calls in the `.css.ts` modules next to the
 // components, extracted at build time (`panda` in tsdown.config.ts) and shipped as
@@ -29,6 +32,11 @@ export default defineConfig({
   // Lets a studio verify that the static stylesheet loaded, e.g. with auto-updates
   globalCss: {
     '#sanity': {'--static-css-file-loaded-studio': 'true'},
+    // The roots `ui5`'s stylesheet is scoped to (vendor/ui5) take a pinned appearance from
+    // `setDocumentColorScheme` instead of its own `light dark`. These rules are outside cascade
+    // layers, so they beat the layered one in the vendored stylesheet.
+    [`:root[${COLOR_SCHEME_ATTRIBUTE}='light'] ${scopeSelector}`]: {colorScheme: 'light'},
+    [`:root[${COLOR_SCHEME_ATTRIBUTE}='dark'] ${scopeSelector}`]: {colorScheme: 'dark'},
     // A color scheme change (`startColorSchemeTransition`) crossfades the whole page, with clicks
     // going through to the page underneath rather than the transition's overlay
     ':root:active-view-transition-type(sanity-color-scheme)::view-transition': {

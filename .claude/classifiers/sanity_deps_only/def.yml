@@ -16,7 +16,6 @@ prompt: |
   - sanity-plugin-asset-source-unsplash
   - sanity-plugin-internationalized-array
   - sanity-plugin-media
-  - ui5 (pnpm catalog alias for @sanity/ui)
   - use-effect-event
   - Every package in the @portabletext/ npm scope: any name that starts with exactly @portabletext/ (for example @portabletext/editor, @portabletext/block-tools or @portabletext/types). Lookalike names such as @portabletext-foo/x, portabletext-x or @sanity/portabletext are not in this scope and are not allowed.
   - @sanity/access-ui
@@ -76,11 +75,10 @@ prompt: |
   - A registry version or range (for example 1.2.3, ^1.2.3, ~1.2.3, 1.2.3-alpha.1, or a compound range with ||) stays a registry version or range, and only the numbers change.
   - A catalog: or catalog:<name> specifier stays exactly the same string.
   - A workspace: specifier stays workspace: with the same suffix form (workspace:* stays workspace:*, workspace:^ stays workspace:^, and in workspace:<range> only the numbers change).
-  - The catalog alias ui5 stays npm:@sanity/ui@<version>, and only the version changes.
 
   Any change from one kind to another, in either direction (for example catalog: or workspace: to ^1.2.3, or ^1.2.3 to catalog:), means other.
 
-  Answer other if any specifier is added, removed, or changed to (or between) npm: (except the ui5 case above), git:, github:, git+ssh:, https:, http:, file:, link:, portal:, or a tarball URL. Switching an allowlisted name onto a different package is not allowed.
+  Answer other if any specifier is added, removed, or changed to (or between) npm:, git:, github:, git+ssh:, https:, http:, file:, link:, portal:, or a tarball URL. Switching an allowlisted name onto a different package is not allowed.
 
   Answer allowed only when all of these hold:
 
@@ -92,7 +90,6 @@ prompt: |
 
   For pnpm-workspace.yaml in the diff:
   - The only changes allowed are version numbers or version ranges of dependencies that are on the allowlist, in the default catalog or in overrides.
-  - The catalog alias ui5 is allowlisted; a change is allowed only if the value remains npm:@sanity/ui@<version> and only the version changes.
   - This repository has no named catalogs. Any change under catalogs: is not allowed, even for an allowlisted package.
   - No entry is added or removed, even if it is on the allowlist.
   - No other key changes: not packages, allowBuilds, onlyBuiltDependencies, patchedDependencies, packageExtensions or any other setting.

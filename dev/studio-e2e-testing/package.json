@@ -27,7 +27,7 @@
     "sanity-plugin-media": "^7.1.0",
     "sanity-test-studio": "workspace:*",
     "styled-components": "catalog:",
-    "ui5": "catalog:",
+    "ui5": "workspace:*",
     "urlpattern-polyfill": "^10.1.0"
   },
   "devDependencies": {

@@ -166,8 +166,14 @@
     "packages/@sanity/diff": {
       "project": ["src/**/*.ts"],
     },
+    // The vendored `ui5` copy imports these, and the build inlines it, so its imports become the
+    // package's own runtime imports
     "packages/@sanity/vision": {
       "project": ["src/**/*.{ts,tsx}"],
+      "ignoreDependencies": ["clsx", "react-refractor"],
+    },
+    "packages/@sanity/access-ui": {
+      "ignoreDependencies": ["clsx", "react-refractor"],
     },
     "packages/@sanity/util": {
       "entry": ["src/_exports/*.ts"],

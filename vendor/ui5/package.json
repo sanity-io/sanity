@@ -1,0 +1,44 @@
+{
+  "name": "ui5",
+  "version": "5.0.0-alpha.36",
+  "private": true,
+  "description": "@sanity/ui@5.0.0-alpha.36 vendored by `sanity-ui vendor` and scoped to [data-sanity-ui5]. Do not edit.",
+  "type": "module",
+  "sideEffects": [
+    "*.css",
+    "./polyfills.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./polyfills": {
+      "types": "./polyfills.d.ts",
+      "default": "./polyfills.js"
+    },
+    "./scope": {
+      "types": "./scope.d.ts",
+      "default": "./scope.js"
+    },
+    "./package.json": "./package.json",
+    "./styles.css": {
+      "types": "./styles.css.d.ts",
+      "browser": "./styles.css",
+      "style": "./styles.css",
+      "node": "./styles.css.node.js",
+      "default": "./styles.css.node.js"
+    }
+  },
+  "dependencies": {
+    "@sanity/icons": "^5.2.1",
+    "clsx": "^2.1.1",
+    "dialog-closedby-polyfill": "^1.3.0",
+    "interestfor": "^1.0.8",
+    "react-refractor": "^4.0.0"
+  },
+  "peerDependencies": {
+    "react": "^19.2",
+    "react-dom": "^19.2"
+  }
+}
