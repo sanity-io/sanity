@@ -1,5 +1,7 @@
 import {useToast} from '@sanity/ui/toast'
 import {memo, type ReactNode, useEffect, useEffectEvent, useMemo, useRef} from 'react'
+import {usePerspective} from 'sanity'
+import {Translate, useTranslation} from 'sanity/i18n'
 
 import {
   isDatasetReadOnlyError,
@@ -7,12 +9,9 @@ import {
 } from '../../../core/error/datasetWriteErrors'
 import {useDocumentOperationEvent} from '../../../core/hooks/useDocumentOperationEvent'
 import {useProjectId} from '../../../core/hooks/useProjectId'
-import {useTranslation} from '../../../core/i18n/hooks/useTranslation'
-import {Translate} from '../../../core/i18n/Translate'
 import {useDocumentLimitsUpsellContext} from '../../../core/limits/context/documents/DocumentLimitUpsellProvider'
 import {isDocumentLimitError} from '../../../core/limits/context/documents/isDocumentLimitError'
 import {useGetDefaultPerspective} from '../../../core/perspective/useGetDefaultPerspective'
-import {usePerspective} from '../../../core/perspective/usePerspective'
 import {useSetPerspective} from '../../../core/perspective/useSetPerspective'
 import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../i18n'
