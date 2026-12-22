@@ -19,7 +19,6 @@ import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../core/studioClient'
 import {getDraftId, getPublishedId, isPublishedId} from '../../../core/util/draftUtils'
 import {Button} from '../../../ui-components/button/Button'
 import {structureLocaleNamespace} from '../../i18n'
-import {useDatasetWriteErrorToast} from '../../panes/document/useDatasetWriteErrorToast'
 import {useDocumentPane} from '../../panes/document/useDocumentPane'
 import {AddIncomingReference} from './AddIncomingReference'
 import {CreateNewIncomingReference} from './CreateNewIncomingReference'
@@ -135,7 +134,6 @@ function IncomingReferencesTypeList({
   const [newReferenceId, setNewReferenceId] = useState<string | null>(null)
   const {editState} = useDocumentPane()
   const toast = useToast()
-  const pushDatasetWriteError = useDatasetWriteErrorToast()
   const handleAdd = useCallback(() => {
     setIsAdding((p) => !p)
   }, [])
@@ -175,14 +173,14 @@ function IncomingReferencesTypeList({
           await client.createOrReplace(linkedDocument)
         }
       } catch (err) {
-        if (!pushDatasetWriteError(err)) {
-          console.error(err)
-          toast.push({
-            title: 'Failed to link document',
-            description: err instanceof Error ? err.message : undefined,
-            status: 'error',
-          })
-        }
+        // The fetch or write failed (e.g. insufficient permissions) —
+        // tell the user.
+        console.error(err)
+        toast.push({
+          title: 'Failed to link document',
+          description: err instanceof Error ? err.message : undefined,
+          status: 'error',
+        })
       }
       // Always clear the optimistic placeholder. The effect below also clears
       // it once the linked document shows up in `documents`, but that never
@@ -190,7 +188,7 @@ function IncomingReferencesTypeList({
       // after a load error), so don't rely on it alone.
       setNewReferenceId(null)
     },
-    [client, onLinkDocument, referenced, publishedExists, pushDatasetWriteError, toast, schemaType],
+    [client, onLinkDocument, referenced, publishedExists, toast, schemaType],
   )
 
   useEffect(() => {

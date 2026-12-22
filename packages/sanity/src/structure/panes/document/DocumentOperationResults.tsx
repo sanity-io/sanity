@@ -1,7 +1,12 @@
 import {useToast} from '@sanity/ui/toast'
-import {memo, useEffect, useMemo, useRef} from 'react'
+import {memo, type ReactNode, useEffect, useMemo, useRef} from 'react'
 
+import {
+  isDatasetReadOnlyError,
+  isProjectContentFrozenError,
+} from '../../../core/error/datasetWriteErrors'
 import {useDocumentOperationEvent} from '../../../core/hooks/useDocumentOperationEvent'
+import {useProjectId} from '../../../core/hooks/useProjectId'
 import {useTranslation} from '../../../core/i18n/hooks/useTranslation'
 import {Translate} from '../../../core/i18n/Translate'
 import {useDocumentLimitsUpsellContext} from '../../../core/limits/context/documents/DocumentLimitUpsellProvider'
@@ -9,7 +14,6 @@ import {isDocumentLimitError} from '../../../core/limits/context/documents/isDoc
 import {usePerspective} from '../../../core/perspective/usePerspective'
 import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../i18n'
-import {useDatasetWriteErrorToast} from './useDatasetWriteErrorToast'
 import {useDocumentPane} from './useDocumentPane'
 import {useDocumentPaneInfo} from './useDocumentPaneInfo'
 import {useDocumentTitle} from './useDocumentTitle'
@@ -34,8 +38,22 @@ function getSuccessContext(
   return event.op
 }
 
+function ManageDatasetsLink({children, projectId}: {children?: ReactNode; projectId: string}) {
+  return (
+    <a
+      href={`https://www.sanity.io/manage/project/${projectId}/datasets`}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {children}
+    </a>
+  )
+}
+
+const datasetErrorComponents = {ManageLink: ManageDatasetsLink}
+
 export const DocumentOperationResults = memo(function DocumentOperationResults() {
-  const pushDatasetWriteError = useDatasetWriteErrorToast()
+  const projectId = useProjectId()
   const {push: pushToast} = useToast()
   const {value: documentPaneValue} = useDocumentPane()
   const {documentId, documentType} = useDocumentPaneInfo()
@@ -73,7 +91,34 @@ export const DocumentOperationResults = memo(function DocumentOperationResults()
     let cleanupId: number | undefined
 
     if (event.type === 'error') {
-      if (pushDatasetWriteError(event.error)) {
+      if (isDatasetReadOnlyError(event.error)) {
+        pushToast({
+          id: 'dataset-read-only',
+          status: 'error',
+          closable: true,
+          duration: Infinity,
+          title: t('dataset-write-error.read-only.title'),
+          description: (
+            <Translate
+              t={t}
+              i18nKey="dataset-write-error.read-only.description"
+              components={datasetErrorComponents}
+              componentProps={{projectId}}
+            />
+          ),
+        })
+        prevEvent.current = event
+        return
+      }
+      if (isProjectContentFrozenError(event.error)) {
+        pushToast({
+          id: 'project-content-frozen',
+          status: 'error',
+          closable: true,
+          duration: Infinity,
+          title: t('dataset-write-error.frozen.title'),
+          description: t('dataset-write-error.frozen.description'),
+        })
         prevEvent.current = event
         return
       }
@@ -132,7 +177,7 @@ export const DocumentOperationResults = memo(function DocumentOperationResults()
     event,
     paneRouter,
     pushToast,
-    pushDatasetWriteError,
+    projectId,
     t,
     documentTitle,
     handleOpenDialog,

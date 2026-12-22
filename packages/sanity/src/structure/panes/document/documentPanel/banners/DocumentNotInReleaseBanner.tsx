@@ -18,7 +18,6 @@ import {isAgentBundleName} from '../../../../../core/store/agent/createAgentBund
 import {isNewDocument} from '../../../../../core/store/document/isNewDocument'
 import {isSystemBundle} from '../../../../../core/util/draftUtils'
 import {structureLocaleNamespace} from '../../../../i18n'
-import {useDatasetWriteErrorToast} from '../../useDatasetWriteErrorToast'
 import {useDocumentPane} from '../../useDocumentPane'
 import {BannerAction} from './Banner'
 import {isScheduledRelease} from './bannerConditions'
@@ -180,7 +179,6 @@ function AddToReleaseAction({
   const isAnonymousBundle = typeof currentRelease === 'string'
   const [versionCreateState, setVersionCreateState] = useState<VersionCreateState | undefined>()
   const toast = useToast()
-  const pushDatasetWriteError = useDatasetWriteErrorToast()
   const handleAddToRelease = useCallback(async () => {
     if (isAnonymousBundle || currentRelease._id) {
       setVersionCreateState({status: 'creating', lastUpdate: new Date()})
@@ -193,14 +191,12 @@ function AddToReleaseAction({
         await createVersion(bundleId, documentId)
         setVersionCreateState({status: 'created', lastUpdate: new Date()})
       } catch (err) {
-        if (!pushDatasetWriteError(err)) {
-          toast.push({
-            status: 'error',
-            closable: true,
-            title: t('banners.release.error.title'),
-            description: t('banners.release.error.description', {message: err.message}),
-          })
-        }
+        toast.push({
+          status: 'error',
+          closable: true,
+          title: t('banners.release.error.title'),
+          description: t('banners.release.error.description', {message: err.message}),
+        })
         // Note: we only want to reset pending state in case of failure, not unconditionally the request completes (i.e. in a finally clause)
         // this is because the UI won't reflect that the document was successfully added to the release until we get the result back over the listener
         // once the listener event that adds the document to the release arrives the UI knows that a version exists,
@@ -208,15 +204,7 @@ function AddToReleaseAction({
         setVersionCreateState(undefined)
       }
     }
-  }, [
-    createVersion,
-    currentRelease,
-    isAnonymousBundle,
-    documentId,
-    t,
-    toast,
-    pushDatasetWriteError,
-  ])
+  }, [createVersion, currentRelease, isAnonymousBundle, documentId, t, toast])
 
   const now = useCurrentTime(200)
 
