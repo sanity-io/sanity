@@ -22,7 +22,5 @@ export function renderDatasetReadOnlyDescription(
   i18nKey: string,
   projectId: string,
 ): ReactNode {
-  return (
-    <Translate t={t} i18nKey={i18nKey} components={components} componentProps={{projectId}} />
-  )
+  return <Translate t={t} i18nKey={i18nKey} components={components} componentProps={{projectId}} />
 }
