@@ -293,8 +293,8 @@ catalogs:
       specifier: ^19.3.1
       version: 19.3.1
     react-rx:
-      specifier: ^7.1.0
-      version: 7.1.0
+      specifier: ^7.1.1
+      version: 7.1.1
     rimraf:
       specifier: ^6.1.6
       version: 6.1.6
@@ -721,7 +721,7 @@ importers:
         version: 19.3.1(react@19.3.1)
       react-rx:
         specifier: 'catalog:'
-        version: 7.1.0(react@19.3.1)(rxjs@7.8.2)
+        version: 7.1.1(react@19.3.1)(rxjs@7.8.2)
       rxjs:
         specifier: ^7.8.2
         version: 7.8.2
@@ -1081,7 +1081,7 @@ importers:
         version: 19.3.1(react@19.3.1)
       react-rx:
         specifier: 'catalog:'
-        version: 7.1.0(react@19.3.1)(rxjs@7.8.2)
+        version: 7.1.1(react@19.3.1)(rxjs@7.8.2)
       rxjs:
         specifier: ^7.8.2
         version: 7.8.2
@@ -1865,7 +1865,7 @@ importers:
         version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       react-rx:
         specifier: 'catalog:'
-        version: 7.1.0(react@19.3.1)(rxjs@7.8.2)
+        version: 7.1.1(react@19.3.1)(rxjs@7.8.2)
       rxjs:
         specifier: ^7.8.2
         version: 7.8.2
@@ -2313,7 +2313,7 @@ importers:
         version: 2.13.7(@types/react@19.3.4)(react@19.3.1)
       react-rx:
         specifier: 'catalog:'
-        version: 7.1.0(react@19.3.1)(rxjs@7.8.2)
+        version: 7.1.1(react@19.3.1)(rxjs@7.8.2)
       rxjs:
         specifier: ^7.8.2
         version: 7.8.2
@@ -2682,7 +2682,7 @@ importers:
         version: 4.0.0(react@19.3.1)
       react-rx:
         specifier: 'catalog:'
-        version: 7.1.0(react@19.3.1)(rxjs@7.8.2)
+        version: 7.1.1(react@19.3.1)(rxjs@7.8.2)
       refractor:
         specifier: ^5.0.0
         version: 5.0.0
@@ -14099,8 +14099,8 @@ packages:
     peerDependencies:
       react: '>=18.0.0'
 
-  react-rx@7.1.0:
-    resolution: {integrity: sha512-22bBSdI1KgeOZ9ucV3Wdyhs3/aZF6KSLD3iqrN2dXRXPMuXhOIDdpM1Dt2rOMZwrX6VWXJTK1RnM917HIkgUIw==}
+  react-rx@7.1.1:
+    resolution: {integrity: sha512-ib3lygQilvdJs3FQ4gYCzhVdbIwlBeka2m2JxW5pgmTs0WBpWelnfUQh82S1MRQ4vn1G4Z2MUls34rB7pIOSsQ==}
     engines: {node: '>=22.12'}
     peerDependencies:
       react: ^19.2
@@ -21192,7 +21192,7 @@ snapshots:
       '@sanity/ui': 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      react-rx: 7.1.0(react@19.3.1)(rxjs@7.8.2)
+      react-rx: 7.1.1(react@19.3.1)(rxjs@7.8.2)
       rxjs: 7.8.2
       sanity: link:packages/sanity
     transitivePeerDependencies:
@@ -27633,7 +27633,7 @@ snapshots:
       unist-util-filter: 5.0.1
       unist-util-visit-parents: 6.1.0
 
-  react-rx@7.1.0(react@19.3.1)(rxjs@7.8.2):
+  react-rx@7.1.1(react@19.3.1)(rxjs@7.8.2):
     dependencies:
       react: 19.3.1
       rxjs: 7.8.2
