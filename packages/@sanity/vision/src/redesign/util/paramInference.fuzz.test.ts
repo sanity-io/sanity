@@ -312,7 +312,7 @@ describe('inferQueryParams, fuzzed', () => {
     {timeout: FUZZ_TIMEOUT},
     async () => {
       await fc.assert(
-        fc.asyncProperty(probedQuery, dataset, async ({probes, query}, docs) => {
+        fc.property(probedQuery, dataset, async ({probes, query}, docs) => {
           const inference = inferQueryParams(query, {schema, documentTypes})
           expect(inference.syntaxError, query).toBe(false)
           const runs: Record<string, unknown>[] = []
@@ -353,8 +353,8 @@ describe('inferQueryParams, fuzzed', () => {
     },
   )
 
-  it('names every param of a query once, whether it parses or not', () => {
-    fc.assert(
+  it('names every param of a query once, whether it parses or not', async () => {
+    await fc.assert(
       fc.property(fc.oneof(groqQuery, mangledQuery), (query) => {
         const names = inferQueryParams(query, {schema, documentTypes}).params.map(({name}) => name)
         const placeholders = query.includes('"') ? undefined : query.matchAll(/\$(\w+)/g)
@@ -375,7 +375,7 @@ describe('printParamsTypeScript and printParamsZod, fuzzed', () => {
     async () => {
       const queries: string[] = []
       const printed: PrintedParams[] = []
-      fc.assert(
+      await fc.assert(
         fc.property(fc.oneof(groqQuery, mangledQuery), values, (query, currentValues) => {
           const first = print(query, currentValues)
           expect(print(query, currentValues), query).toEqual(first)
