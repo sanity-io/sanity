@@ -1,12 +1,14 @@
 import {DocumentRemoveIcon} from '@sanity/icons/DocumentRemove'
 import {ReadOnlyIcon} from '@sanity/icons/ReadOnly'
 import {useCallback} from 'react'
+import {filter, firstValueFrom} from 'rxjs'
 import {usePerspective} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
 import {Text} from 'ui5'
 
 import {useDocumentOperation} from '../../../../../core/hooks/useDocumentOperation'
+import {useDocumentStore} from '../../../../../core/store/datastores'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {useDocumentPane} from '../../useDocumentPane'
 import {BannerAction} from './Banner'
@@ -46,6 +48,7 @@ export function useDeletedDocumentBanner(): DocumentBannerDescription | null {
 }
 
 function RestoreDocumentAction() {
+  const documentStore = useDocumentStore()
   const {documentId, documentType} = useDocumentPane()
   // No `getTargetScopeId(useTargetDocumentState())` here: restoring a deleted document deliberately operates on
   // the draft/published pair, so no version scope applies.
@@ -53,10 +56,20 @@ function RestoreDocumentAction() {
   const {navigateIntent} = useRouter()
   const {t} = useTranslation(structureLocaleNamespace)
 
-  const handleRestore = useCallback(() => {
+  const handleRestore = useCallback(async () => {
+    // set up the listener before executing
+    const restoreEvent = firstValueFrom(
+      documentStore.pair
+        .operationEvents(documentId, documentType)
+        .pipe(filter((event) => event.op === 'restore')),
+    )
     restore.execute('lastRevision')
-    navigateIntent('edit', {id: documentId, type: documentType})
-  }, [documentId, documentType, navigateIntent, restore])
+
+    // Resolving the intent can unmount every document pane, which cancels a pending operation
+    if ((await restoreEvent).type === 'success') {
+      navigateIntent('edit', {id: documentId, type: documentType})
+    }
+  }, [documentId, documentStore, documentType, navigateIntent, restore])
 
   return (
     <BannerAction
