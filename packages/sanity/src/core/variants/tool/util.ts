@@ -7,8 +7,9 @@ import {type SystemVariant} from '../types'
 const VARIANT_ID_PREFIX = `${VARIANT_DOCUMENTS_PATH}.`
 
 /**
- * Published documents omit `bundleId` on `_system`, but `PerspectiveBundle` also includes the
- * `'published'` literal. Call sites should treat both as published without rewriting the value.
+ * Published documents have a null or absent `_system.bundleId`, but `PerspectiveBundle` also
+ * includes the `'published'` literal. Call sites should treat both as published without rewriting
+ * the value.
  *
  * @internal
  */

@@ -319,8 +319,8 @@ export function useVersionContextMenu(
     onDeleteComplete,
   })
 
-  // A published stub omits `_system.bundleId`, so it can only be told apart from a version
-  // that doesn't exist yet (drafts, the only chip rendered without a document) by the stub.
+  // A published stub has a null or absent `_system.bundleId`, so it can only be told apart from a
+  // version that doesn't exist yet (drafts, the only chip rendered without a document) by the stub.
   const sourceReleasePerspective =
     release ??
     (documentVersionInfoStub ? (documentVersionInfoStub._system.bundleId ?? PUBLISHED) : LATEST)

@@ -33,7 +33,8 @@ export function getTargetDocument({
 
 /**
  * Finds the variant-of-published sibling for a variant: the version stub carrying the same
- * `_system.variants[0]` reference but no `_system.bundleId` (i.e. the published variant document).
+ * `_system.variants[0]` reference and a null or absent `_system.bundleId` (i.e. the published
+ * variant document).
  *
  * This is the document that publish-state gating must read for variant targets — the base
  * `published` document says nothing about whether the *variant* is published. `undefined` means

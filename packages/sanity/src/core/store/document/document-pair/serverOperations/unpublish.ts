@@ -50,7 +50,7 @@ export const unpublish: OperationImpl<[], DisabledReason> = {
           actionType: 'sanity.action.document.variant.unpublish',
           publishedId: idPair.publishedId,
           variantId: variantVersion.variantId,
-          bundleId: snapshots.version?._system?.bundleId,
+          bundleId: snapshots.version?._system?.bundleId ?? undefined,
         },
         {
           tag: 'document.unpublish',

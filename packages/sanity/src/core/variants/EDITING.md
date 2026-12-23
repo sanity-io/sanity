@@ -23,21 +23,21 @@ versions.<scopeId>.<groupId>
 
 Every variant document carries authoritative metadata in `_system` (typed as `DocumentSystem` in `@sanity/types`):
 
-| `_system` field | Meaning                                                                                                   |
-| --------------- | --------------------------------------------------------------------------------------------------------- |
-| `variants`      | Array of references to the variant definition (`_.variants.*`), currently only 1 entry supported          |
-| `variant`       | Reference to the variant definition (`_.variants.*`) (@deprecated)                                        |
-| `group`         | Reference to the base published id (the document group)                                                   |
-| `bundleId`      | Which bundle the document belongs to: `'drafts'`, a release id, or **unset for the variant-of-published** |
-| `scopeId`       | The opaque hash from the document's own id                                                                |
-| `release`       | Reference to the release document, for release-scoped versions                                            |
-| `delete`        | Soft-unpublish marker set by `variant.unpublish` on release-scoped variants                               |
+| `_system` field | Meaning                                                                                                                                     |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `variants`      | Array of references to the variant definition (`_.variants.*`), currently only 1 entry supported                                            |
+| `variant`       | Reference to the variant definition (`_.variants.*`) (@deprecated)                                                                          |
+| `group`         | Reference to the base published id (the document group)                                                                                     |
+| `bundleId`      | Which bundle the document belongs to: `'drafts'`, a release id, or **`null` (or absent) for the variant-of-published**; treat both the same |
+| `scopeId`       | The opaque hash from the document's own id                                                                                                  |
+| `release`       | Reference to the release document, for release-scoped versions                                                                              |
+| `delete`        | Soft-unpublish marker set by `variant.unpublish` on release-scoped variants                                                                 |
 
 So for one base document and one variant, up to three sibling documents can exist:
 
 | Document             | Id shape                     | `_system.bundleId` |
 | -------------------- | ---------------------------- | ------------------ |
-| Variant-of-published | `versions.<hashA>.<groupId>` | _(unset)_          |
+| Variant-of-published | `versions.<hashA>.<groupId>` | `null` or absent   |
 | Variant-of-drafts    | `versions.<hashB>.<groupId>` | `'drafts'`         |
 | Variant-of-release   | `versions.<hashC>.<groupId>` | `<releaseId>`      |
 
@@ -83,7 +83,7 @@ Inputs:
 
 Content Lake stores the variant a document belongs to in `_system.variants` (an array limited to one entry for now); documents that predate that change still carry the legacy single `_system.variant` reference. `useDocumentVersions` folds the legacy field into `variants` on every stub, and every other read goes through `getDocumentVersionVariantId` (`core/util/getDocumentVersionVariant.ts`), which prefers `variants[0]._ref` and falls back to `variant._ref`. Never read either field directly.
 
-The stub matching is pure (`core/util/getTargetDocument.ts`): a stub matches when its `_system.bundleId` equals the bundle (unset ≙ `'published'`) _and_ its `_system.variants[0]._ref` equals the selected variant (or is absent when no variant is selected). For live-edit + drafts, that lookup uses `published` so typing never creates a drafts-bundle sibling.
+The stub matching is pure (`core/util/getTargetDocument.ts`): a stub matches when its `_system.bundleId` equals the bundle (`null` or absent ≙ `'published'`) _and_ its `_system.variants[0]._ref` equals the selected variant (or is absent when no variant is selected). For live-edit + drafts, that lookup uses `published` so typing never creates a drafts-bundle sibling.
 
 Output — a discriminated union, shaped by what consumers must _do_, not just what was observed:
 
@@ -159,7 +159,7 @@ Independently, `createOperationsAPI` self-derives a guard from its own snapshots
 
 **Why this is the dangerous part:** the base publish action sends `publishedId: idPair.publishedId`. Run against a variant version in the pair, it would publish variant content **into the base published document** — data corruption, not a broken button.
 
-**Routing discriminator:** `getVariantVersionInfo(version)` in [`documents/getVariantVersionInfo.ts`](./documents/getVariantVersionInfo.ts) derives `{variantId, bundleId}` from the version snapshot's `_system` (`bundleId` defaults to `'published'` when unset). The _snapshot_ is authoritative — routing never derives from the perspective, so it stays correct through races and future refactors.
+**Routing discriminator:** `getVariantVersionInfo(version)` in [`documents/getVariantVersionInfo.ts`](./documents/getVariantVersionInfo.ts) derives `{variantId, bundleId}` from the version snapshot's `_system` (`bundleId` defaults to `'published'` when `null` or absent). The _snapshot_ is authoritative — routing never derives from the perspective, so it stays correct through races and future refactors.
 
 The server operations (`store/document/document-pair/serverOperations/`) branch on it:
 

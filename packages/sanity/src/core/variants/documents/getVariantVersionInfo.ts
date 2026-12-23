@@ -12,7 +12,7 @@ export interface VariantVersionInfo {
   variantId: string
   /**
    * The bundle the variant document belongs to: `'drafts'`, a release id, or `'published'` for
-   * the variant-of-published document (which carries no `_system.bundleId`).
+   * the variant-of-published document (whose `_system.bundleId` is null or absent).
    */
   bundleId: 'drafts' | 'published' | (string & {})
 }
