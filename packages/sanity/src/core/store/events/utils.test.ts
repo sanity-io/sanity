@@ -588,6 +588,27 @@ describe('squashLiveEditEvents', () => {
     expect(squashLiveEditEvents([a, b])).toEqual([a, b])
   })
 
+  it('squashes live edits by the same author through different actors, keeping the newer actor', () => {
+    const actor = 'urn:io.sanity:oauth-client:oc-content-agent'
+    const direct = updateLiveDocumentEvent({id: 'live-2', timestamp: minutesAfterBase(4)})
+    const viaApp = updateLiveDocumentEvent({id: 'live-1', timestamp: BASE_TIME, actor})
+
+    expect(squashLiveEditEvents([direct, viaApp])).toEqual([direct])
+    expect(squashLiveEditEvents([viaApp, direct])).toEqual([viaApp])
+  })
+
+  it('keeps the copy with an actor when a revision is both fetched and received live', () => {
+    const live = updateLiveDocumentEvent({id: 'live-1', timestamp: BASE_TIME})
+    const fetched = updateLiveDocumentEvent({
+      id: 'live-1',
+      timestamp: BASE_TIME,
+      actor: 'urn:io.sanity:oauth-client:oc-content-agent',
+    })
+
+    expect(squashLiveEditEvents([live, fetched])).toEqual([fetched])
+    expect(squashLiveEditEvents([fetched, live])).toEqual([fetched])
+  })
+
   it('does not squash live edits outside the merge window', () => {
     const a = updateLiveDocumentEvent({id: 'live-2', timestamp: minutesAfterBase(10)})
     const b = updateLiveDocumentEvent({id: 'live-1', timestamp: BASE_TIME})

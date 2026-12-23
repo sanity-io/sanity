@@ -34,6 +34,7 @@ export function effectPair({
 interface TransactionOptions {
   id?: string
   author?: string
+  actor?: string
   timestamp?: string
   /** The document id the effects apply to. Defaults to the draft id. */
   documentId?: string
@@ -53,11 +54,13 @@ export function editTransaction(options: TransactionOptions = {}): TranslogEntry
     documentId = DRAFT_ID,
     before = {_id: documentId, name: 'before'},
     after = {_id: documentId, name: 'after'},
+    actor,
   } = options
   return {
     id,
     timestamp,
     author,
+    ...(actor ? {actor} : {}),
     documentIDs: [documentId],
     effects: {[documentId]: effectPair({before, after})},
     mutations: [],

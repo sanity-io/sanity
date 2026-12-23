@@ -12,6 +12,7 @@ import {
   createDocumentVersionEvent,
   minutesAfterBase,
   publishDocumentVersionEvent,
+  updateLiveDocumentEvent,
 } from './__fixtures__/events.fixture'
 import {
   createMockClient,
@@ -527,6 +528,89 @@ describe('createEventsStore (integration)', () => {
     )
     // No events-API refetch happened for either mutation.
     expect(requests).toHaveLength(1)
+
+    listener.unsubscribe()
+    subscription.unsubscribe()
+  })
+
+  it('liveEdit: a revision fetched with an actor and received live without one is one attributed entry', async () => {
+    const documentId = 'int-live-actor'
+    const actor = 'urn:io.sanity:oauth-client:oc-content-agent'
+    stubTranslog()
+
+    const {store, values, subscription} = setupStore({
+      documentId,
+      pages: [
+        {
+          events: [
+            updateLiveDocumentEvent({
+              id: 'tx-live-1',
+              documentId,
+              author: 'author-2',
+              timestamp: minutesAfterBase(0),
+              actor,
+            }),
+          ],
+        },
+      ],
+      isLiveEdit: true,
+    })
+    await vi.waitFor(() => expect(values.at(-1)?.loading).toBe(false))
+
+    const listener = store.remoteTransactionsListener()
+    snapshots$.next(liveMutation(documentId, 'tx-live-1', minutesAfterBase(0)))
+    await vi.waitFor(() =>
+      expect(values.at(-1)?.events).toEqual([
+        expect.objectContaining({type: 'updateLiveDocument', revisionId: 'tx-live-1', actor}),
+      ]),
+    )
+
+    listener.unsubscribe()
+    subscription.unsubscribe()
+  })
+
+  it('liveEdit: adjacent live edits by one person stay one entry, claiming only the app of the newest edit', async () => {
+    const documentId = 'int-live-actors'
+    const contentAgent = 'urn:io.sanity:oauth-client:oc-content-agent'
+    const mcpServer = 'urn:io.sanity:oauth-client:oc-mcp-server'
+    stubTranslog()
+
+    const {store, values, subscription} = setupStore({
+      documentId,
+      pages: [
+        {
+          events: [
+            updateLiveDocumentEvent({
+              id: 'tx-live-2',
+              documentId,
+              author: 'author-2',
+              timestamp: minutesAfterBase(1),
+              actor: contentAgent,
+            }),
+            updateLiveDocumentEvent({
+              id: 'tx-live-1',
+              documentId,
+              author: 'author-2',
+              timestamp: minutesAfterBase(0),
+              actor: mcpServer,
+            }),
+          ],
+        },
+      ],
+      isLiveEdit: true,
+    })
+    await vi.waitFor(() => expect(values.at(-1)?.loading).toBe(false))
+    expect(values.at(-1)?.events).toEqual([
+      expect.objectContaining({type: 'updateLiveDocument', id: 'tx-live-2', actor: contentAgent}),
+    ])
+
+    const listener = store.remoteTransactionsListener()
+    snapshots$.next(liveMutation(documentId, 'tx-live-3', minutesAfterBase(2)))
+    await vi.waitFor(() =>
+      expect(values.at(-1)?.events.map((event) => ({id: event.id, actor: event.actor}))).toEqual([
+        {id: 'tx-live-3', actor: undefined},
+      ]),
+    )
 
     listener.unsubscribe()
     subscription.unsubscribe()

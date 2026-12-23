@@ -23,7 +23,11 @@ import {
   HISTORY_CLEARED_EVENT_ID,
   withHistoryClearedEvent,
 } from './getInitialFetchEvents'
-import {type DocumentGroupEvent, type EventsObservableValue} from './types'
+import {
+  type DocumentGroupEvent,
+  type EventsObservableValue,
+  isEditDocumentVersionEvent,
+} from './types'
 
 vi.mock('./getDocumentTransactions', () => ({
   getDocumentTransactions: vi.fn(),
@@ -79,6 +83,29 @@ describe('getInitialFetchEvents', () => {
     // Ids are (re)assigned client-side per variant.
     expect(result.events[1].id).toBe(apiCreate.versionRevisionId)
     expect(result.error).toBeNull()
+  })
+
+  it('keeps the actor of API events and translog edits', async () => {
+    const contentAgent = 'urn:io.sanity:oauth-client:oc-content-agent'
+    const mcpServer = 'urn:io.sanity:oauth-client:oc-mcp-server'
+    const apiCreate = createDocumentVersionEvent({actor: mcpServer})
+    const {client} = createMockClient({respond: eventsResponse(DRAFT_ID, [apiCreate])})
+    mockGetDocumentTransactions.mockResolvedValue([
+      editTransaction({id: 'tx-edit-1', timestamp: minutesAfterBase(1), actor: contentAgent}),
+    ])
+
+    const {events$} = getInitialFetchEvents({
+      client,
+      documentId: DRAFT_ID,
+      documentVariantType$: of(getDocumentVariantType(DRAFT_ID)),
+    })
+    const {values, subscription} = collectEmissions(events$)
+    await vi.waitFor(() => expect(values.at(-1)?.loading).toBe(false))
+    subscription.unsubscribe()
+
+    const [edit, create] = values.at(-1)!.events
+    expect(isEditDocumentVersionEvent(edit) && edit.transactions[0].actor).toBe(contentAgent)
+    expect(create.actor).toBe(mcpServer)
   })
 
   it('version: does not duplicate a delete that shares its id with a synthesized edit', async () => {
