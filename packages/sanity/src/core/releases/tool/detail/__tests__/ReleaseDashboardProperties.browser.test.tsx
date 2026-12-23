@@ -4,7 +4,7 @@ import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
-import {testHelpers} from '../../../../../../test/browser/testHelpers'
+import {expectStable, testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {type ReleasePropertyComponent} from '../../../../config/releases/properties'
 import {type PluginOptions} from '../../../../config/types'
@@ -66,13 +66,19 @@ function offsetFromScrollerTop(testId: string): {top: number; bottom: number} {
   return {top: element.top - scroller.top, bottom: element.bottom - scroller.top}
 }
 
-function propertiesLayout(): {panelWidth: number; valueColumnLeft: number} {
+function propertiesLayout(): string {
   const panel = page.getByTestId('release-detail-metadata')
   const createdValue = panel.getByText('Created', {exact: true}).element().nextElementSibling
-  return {
+  return JSON.stringify({
     panelWidth: panel.element().getBoundingClientRect().width,
-    valueColumnLeft: createdValue?.getBoundingClientRect().left ?? Number.NaN,
-  }
+    valueColumnLeft: createdValue?.getBoundingClientRect().left,
+  })
+}
+
+/** The pane around the harness and the fonts can still change the layout after the first paint. */
+async function settledPropertiesLayout(): Promise<string> {
+  await document.fonts.ready
+  return expectStable(propertiesLayout)
 }
 
 function scrollTo(top: number) {
@@ -110,12 +116,12 @@ describe('release properties', () => {
 
     const toggle = page.getByTestId('release-properties-toggle')
     await expect.element(toggle).toHaveTextContent('Show fewer')
-    const expanded = propertiesLayout()
+    const expanded = await settledPropertiesLayout()
 
     await toggle.click()
 
     await expect.element(toggle).toHaveTextContent('Show 3 more')
-    expect(propertiesLayout()).toEqual(expanded)
+    expect(await settledPropertiesLayout()).toBe(expanded)
 
     await testHelpers().settleChromaticEndState()
   })
