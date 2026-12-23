@@ -9,7 +9,7 @@ import {
   useState,
 } from 'react'
 import deepEqual from 'react-fast-compare'
-import {Icon, Text} from 'ui5'
+import {Box, Icon, Text, VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {ErrorBoundary} from '../../../../../ui-components/errorBoundary/ErrorBoundary'
@@ -25,6 +25,7 @@ import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useWorkspace} from '../../../../studio/workspace'
 import {isRecord} from '../../../../util/isRecord'
 import {releasesLocaleNamespace} from '../../../i18n'
+import {ReleaseCustomDataError} from '../ReleaseCustomDataError'
 import {type DocumentInRelease} from '../types'
 import {useDefaultReleaseProperties} from './useDefaultReleaseProperties'
 import {warnOncePerProperty} from './warnOncePerProperty'
@@ -258,6 +259,7 @@ export function ReleaseMetadataProperties({
   const {properties: defaultProperties, fieldTitles} = useDefaultReleaseProperties()
   const resolveProperties = useWorkspace().releases?.properties
   const awaitingDocuments = Boolean(resolveProperties) && loading
+  const showCustomDataError = Boolean(resolveProperties) && documentsError
   const [states, setStates] = useState<ReadonlyMap<string, PropertyState>>(() => new Map())
   const [collapsed, setCollapsed] = useState(false)
 
@@ -317,7 +319,7 @@ export function ReleaseMetadataProperties({
   const rows = hidingRows ? [] : metadataRows
   const hiddenRows = hidingRows ? metadataRows : []
 
-  const footer = collapsible ? (
+  const toggle = collapsible ? (
     <Button
       mode="bleed"
       aria-expanded={!collapsed}
@@ -330,6 +332,15 @@ export function ReleaseMetadataProperties({
       onClick={() => setCollapsed((current) => !current)}
     />
   ) : undefined
+
+  const footer = showCustomDataError ? (
+    <VStack gap={3}>
+      <ReleaseCustomDataError />
+      {toggle && <Box>{toggle}</Box>}
+    </VStack>
+  ) : (
+    toggle
+  )
 
   return (
     <>

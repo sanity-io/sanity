@@ -559,9 +559,45 @@ describe('ReleaseDashboardDetails release properties', () => {
       expect(panel()).toHaveTextContent('Legal reviewReviewedCount1')
     })
 
-    it('skips the resolver and renders the default rows when the documents failed to load', async () => {
-      const Row: ReleasePropertyComponent = () => ({label: 'Count', value: '0'})
-      const resolver = vi.fn<ReleasePropertiesResolver>((prev) => [...prev, Row])
+    it('keeps the default rows without an error when the documents failed to load and no resolver is configured', async () => {
+      const {panel} = await renderProperties({
+        fields: [legalReview],
+        metadata: {legalReview: 'reviewed'},
+        documents: [],
+        documentsError: true,
+      })
+
+      expect(panel()).toHaveTextContent('Legal reviewReviewed')
+      expect(screen.queryByTestId('release-custom-data-error')).toBeNull()
+    })
+
+    it('respects hidden and keeps the error in view when the default rows collapse', async () => {
+      const {panel} = await renderProperties({
+        fields: [
+          legalReview,
+          signOff,
+          defineField({name: 'owner', title: 'Owner', type: 'string'}),
+          defineField({name: 'secret', title: 'Secret', type: 'string', hidden: true}),
+        ],
+        metadata: {legalReview: 'reviewed', secret: 'shh'},
+        documents: [],
+        documentsError: true,
+        properties: (prev) => prev,
+      })
+      expect(within(panel()).queryByText('Secret')).toBeNull()
+
+      await userEvent.click(screen.getByTestId('release-properties-toggle'))
+
+      expect(within(panel()).getByText('Legal review')).not.toBeVisible()
+      expect(within(panel()).getByTestId('release-custom-data-error')).toBeVisible()
+    })
+
+    it('shows the default rows and an error when the documents failed to load and a resolver is configured', async () => {
+      const Row = vi.fn<ReleasePropertyComponent>(() => ({label: 'Count', value: '0'}))
+      const resolver = vi.fn<ReleasePropertiesResolver>((prev) => [
+        ...prev.filter((row) => row.field !== 'legalReview'),
+        Row,
+      ])
 
       const {panel} = await renderProperties({
         fields: [legalReview],
@@ -572,8 +608,13 @@ describe('ReleaseDashboardDetails release properties', () => {
       })
 
       expect(resolver).not.toHaveBeenCalled()
-      expect(panel()).toHaveTextContent('Legal reviewReviewed')
+      expect(Row).not.toHaveBeenCalled()
+      expect(panel()).toHaveTextContent("Legal reviewReviewedCouldn't load custom release data")
       expect(within(panel()).queryByText('Count')).toBeNull()
+      expect(within(panel()).getByText('Schedule')).toBeInTheDocument()
+      expect(within(panel()).getByText('Status')).toBeInTheDocument()
+      expect(within(panel()).getByText('Documents')).toBeInTheDocument()
+      expect(within(panel()).getByText('Created')).toBeInTheDocument()
     })
   })
 

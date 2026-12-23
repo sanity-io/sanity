@@ -1565,6 +1565,9 @@ export type DefaultPluginsWorkspaceOptions = {
      * Define rows at module scope: a row created inside the function is a new hook each time the
      * release or its documents change, and loses its state.
      *
+     * If the documents of the release fail to load, Studio shows its own rows only, including any the
+     * function removes, with an error below them.
+     *
      * @beta
      */
     properties?: ReleasePropertyComponent[] | ReleasePropertiesResolver
