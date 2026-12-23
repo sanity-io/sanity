@@ -37,6 +37,7 @@ export function ConfigErrorGate({children}: {children: ReactNode}): ReactNode {
         error={configError.error}
         projectId={configError.projectId}
         dataset={configError.dataset}
+        suggestedDataset={configError.suggestedDataset}
         isStaging={configError.isStaging}
       />
     )

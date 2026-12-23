@@ -1,11 +1,13 @@
 import {useToast} from '@sanity/ui/toast'
-import {memo, useEffect, useMemo, useRef} from 'react'
+import {memo, useEffect, useEffectEvent, useMemo, useRef} from 'react'
 import {usePerspective} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
 
 import {useDocumentOperationEvent} from '../../../core/hooks/useDocumentOperationEvent'
 import {useDocumentLimitsUpsellContext} from '../../../core/limits/context/documents/DocumentLimitUpsellProvider'
 import {isDocumentLimitError} from '../../../core/limits/context/documents/isDocumentLimitError'
+import {useGetDefaultPerspective} from '../../../core/perspective/useGetDefaultPerspective'
+import {useSetPerspective} from '../../../core/perspective/useSetPerspective'
 import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../i18n'
 import {useDocumentPane} from './useDocumentPane'
@@ -43,7 +45,15 @@ export const DocumentOperationResults = memo(function DocumentOperationResults()
   const paneRouter = usePaneRouter()
   const {t} = useTranslation(structureLocaleNamespace)
   const {handleOpenDialog} = useDocumentLimitsUpsellContext()
-  const {selectedReleaseId} = usePerspective()
+  const {selectedPerspective, selectedReleaseId} = usePerspective()
+  const setPerspective = useSetPerspective()
+  const isDraftModelEnabled = useGetDefaultPerspective() === 'drafts'
+
+  // Unpublishing moves the content to a draft, so the published perspective has nothing left to
+  // show: the form is empty and the document is gone from the lists.
+  const showDraftAfterUnpublish = useEffectEvent(() => {
+    if (isDraftModelEnabled && selectedPerspective === 'published') setPerspective('drafts')
+  })
 
   const title = useMemo(() => {
     // If title isn't set from document preview, use the title from the document pane value
@@ -115,6 +125,10 @@ export const DocumentOperationResults = memo(function DocumentOperationResults()
     if (event.type === 'success' && event.op === 'delete') {
       // Wait until next tick to allow deletion toasts to appear first
       cleanupId = setTimeout(() => paneRouter.closeCurrentAndAfter(), 0) as any as number
+    }
+
+    if (event.type === 'success' && event.op === 'unpublish') {
+      showDraftAfterUnpublish()
     }
 
     prevEvent.current = event
