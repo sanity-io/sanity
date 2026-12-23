@@ -1,15 +1,7 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {Button, TabList, TabPanel, type ButtonTone} from '@sanity/ui'
-import {
-  type FocusEvent,
-  type MouseEvent,
-  type ReactNode,
-  type SVGProps,
-  useEffect,
-  useRef,
-} from 'react'
+import {type ReactNode, type SVGProps, useEffect, useRef} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, IconButton} from 'ui5'
+import {Box, Flex, IconButton, type Tone} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
 import {useScrolledFromTop} from '../hooks/useScrolledFromTop'
@@ -17,6 +9,7 @@ import {cx} from '../util/cx'
 import * as motion from './CollapsiblePanel.module.css'
 import * as styles from './redesign.module.css'
 import {useTabElementId} from './tabs/queryTabShown'
+import {TabStrip, TabStripTab} from './TabStrip'
 
 /**
  * Height of the tab header, which is all that remains of a collapsed panel. The tool's root sets
@@ -37,7 +30,7 @@ export interface CollapsiblePanelTab {
    * Draws the tab like a Content Releases filter chip. The Lint tab uses the tone of the worst
    * finding once the query has any, so the count in its label reads as a soft pill in the tab row.
    */
-  tone?: ButtonTone
+  tone?: Tone
   /** Softens `tone`, the way the releases Errors chip does */
   muted?: boolean
   /**
@@ -119,9 +112,9 @@ export function CollapsiblePanel(props: CollapsiblePanelProps) {
     <Flex data-testid={`${idPrefix}-panel`} flexDirection="column" height="100%" minHeight="0">
       <Flex alignItems="center" className={styles.panelBar} gap={2} justifyContent="space-between">
         <Box className={styles.panelTabs} ref={stripRef}>
-          <TabList gap={1}>
+          <TabStrip>
             {tabs.map((tab) => (
-              <PanelTab
+              <TabStripTab
                 aria-controls={collapsed ? undefined : elementId(`${tab.id}-panel`)}
                 // The tab that was open stays the tablist's tab stop while no tab is selected
                 focusable={tab.id === activeTab.id}
@@ -146,7 +139,7 @@ export function CollapsiblePanel(props: CollapsiblePanelProps) {
                 tone={tab.tone}
               />
             ))}
-          </TabList>
+          </TabStrip>
         </Box>
         <PanelToggle
           collapsed={collapsed}
@@ -156,12 +149,15 @@ export function CollapsiblePanel(props: CollapsiblePanelProps) {
         />
       </Flex>
       {!collapsed && (
-        <TabPanel
+        <Flex
           aria-labelledby={elementId(`${activeTab.id}-tab`)}
           className={cx(motion.body, styles.panelBody)}
-          display="flex"
-          flex={1}
+          flexBasis="0%"
+          flexDirection="column"
+          flexGrow={1}
           id={elementId(`${activeTab.id}-panel`)}
+          role="tabpanel"
+          tabIndex={0}
         >
           {activeTab.toolbar && (
             <div
@@ -190,7 +186,7 @@ export function CollapsiblePanel(props: CollapsiblePanelProps) {
               {activeTab.content}
             </div>
           </div>
-        </TabPanel>
+        </Flex>
       )}
     </Flex>
   )
@@ -224,67 +220,6 @@ function PanelToggle(props: PanelToggleProps) {
       // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
       level="tertiary"
       onClick={onToggle}
-    />
-  )
-}
-
-interface PanelTabProps {
-  'aria-controls': string | undefined
-  'id': string
-  'label': ReactNode
-  'icon'?: ReactNode
-  'tone'?: ButtonTone
-  'muted'?: boolean
-  'selected': boolean
-  /** Whether the tab is the tablist's tab stop, which \@sanity/ui's `Tab` ties to `selected` */
-  'focusable': boolean
-  /** Set by `TabList` while the arrow keys move through the tabs */
-  'focused'?: boolean
-  'onFocus'?: (event: FocusEvent<HTMLButtonElement>) => void
-  'onClick': () => void
-  'onDoubleClick'?: (event: MouseEvent<HTMLButtonElement>) => void
-}
-
-/**
- * A tab of the panel's header. \@sanity/ui's `Tab`, except that it can be the tab stop without
- * being selected: a collapsed panel shows no tab as selected, and keyboard users still reach the
- * tab that was open.
- */
-function PanelTab(props: PanelTabProps) {
-  const {focusable, focused, label, onFocus, selected, tone, ...rest} = props
-  const ref = useRef<HTMLButtonElement>(null)
-  const focusedRef = useRef(false)
-
-  useEffect(() => {
-    if (focused && !focusedRef.current) {
-      ref.current?.focus()
-      focusedRef.current = true
-    }
-  }, [focused])
-
-  return (
-    <Button
-      {...rest}
-      aria-selected={selected}
-      className={styles.panelTab}
-      data-tone={tone}
-      fontSize={1}
-      mode="bleed"
-      onBlur={() => {
-        focusedRef.current = false
-      }}
-      onFocus={(event) => {
-        focusedRef.current = true
-        onFocus?.(event)
-      }}
-      padding={2}
-      ref={ref}
-      role="tab"
-      selected={selected}
-      tabIndex={focusable ? 0 : -1}
-      text={label}
-      tone={tone}
-      type="button"
     />
   )
 }
