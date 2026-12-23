@@ -8,7 +8,12 @@ const NO_ACTORS: Map<string, string[]> = new Map()
 
 const OAUTH_CLIENT_URN_PREFIX = 'urn:io.sanity:oauth-client:'
 
-function useActorAttributionEnabled(): boolean {
+/**
+ * Whether the workspace turned on `beta.actorAttribution`.
+ *
+ * @internal
+ */
+export function useActorAttributionEnabled(): boolean {
   return useWorkspace().beta?.actorAttribution?.enabled === true
 }
 
@@ -29,14 +34,17 @@ function useOwnOAuthActor(): string | undefined {
 
 /**
  * The apps each author of an event made changes through, or none while `beta.actorAttribution`
- * is off.
+ * is off or the caller does not show them.
  *
  * @internal
  */
-export function useContributorActors(event: DocumentGroupEvent): Map<string, string[]> {
+export function useContributorActors(
+  event: DocumentGroupEvent,
+  shown = true,
+): Map<string, string[]> {
   const enabled = useActorAttributionEnabled()
   const ownActor = useOwnOAuthActor()
-  return enabled ? getContributorActors(event, ownActor) : NO_ACTORS
+  return enabled && shown ? getContributorActors(event, ownActor) : NO_ACTORS
 }
 
 /**

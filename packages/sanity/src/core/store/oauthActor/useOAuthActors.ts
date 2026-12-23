@@ -30,8 +30,8 @@ const isSameLookup = (current: OAuthActorLookup, previous: OAuthActorLookup | un
 
 /**
  * One external store over the SDK state source of every actor id. The SDK hands out a new state
- * object whenever any badge subscribes or unsubscribes, so `getSnapshot` compares the lookups and
- * returns the previous array while none changed.
+ * object whenever another store subscribes to or unsubscribes from the same actor id, so
+ * `getSnapshot` compares the lookups and returns the previous array while none changed.
  */
 function createOAuthActorsStore(instance: SanityInstance, actorIds: string[]) {
   const sources = actorIds.map((actorId) => ({

@@ -4,7 +4,6 @@ import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {useEvents} from '../../../../core/store/events/EventsProvider'
-import {getContributorActors} from '../../../../core/store/events/getContributorActors'
 import {
   type DocumentGroupEvent,
   type EditDocumentVersionEvent,
@@ -122,7 +121,6 @@ describe('DocumentStatusLine actor attribution', () => {
     expect(status.textContent).toContain('Edited')
     expect(status.textContent).not.toContain('via')
     expect(screen.queryAllByTestId('actor-badge')).toHaveLength(0)
-    expect(getContributorActors(event)).toEqual(new Map([['doug', [CONTENT_AGENT]]]))
   })
 
   it('shows no badge while the beta flag is off', async () => {

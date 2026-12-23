@@ -17,7 +17,10 @@ import {useSyncState} from '../../../../core/hooks/useSyncState'
 import {getTargetScopeId} from '../../../../core/hooks/useTargetDocumentState'
 import {isPublishedPerspective} from '../../../../core/releases/util/util'
 import {useEvents} from '../../../../core/store/events/EventsProvider'
-import {useHeadActorIds} from '../../../../core/store/oauthActor/useEventActors'
+import {
+  useActorAttributionEnabled,
+  useHeadActorIds,
+} from '../../../../core/store/oauthActor/useEventActors'
 import {EMPTY_ARRAY} from '../../../../core/util/empty'
 import {HISTORY_INSPECTOR_NAME} from '../constants'
 import {useDocumentPane} from '../useDocumentPane'
@@ -51,6 +54,9 @@ const ButtonSkeleton = () => {
   )
 }
 
+const SHRINKABLE = {minWidth: 0}
+const SHRINKABLE_BUTTON = {minWidth: 0, maxWidth: '100%'}
+
 const DocumentStatusButton = ({
   author,
   actorIds = EMPTY_ARRAY,
@@ -65,6 +71,7 @@ const DocumentStatusButton = ({
   const {onHistoryOpen, inspector, onHistoryClose} = useDocumentPane()
   const {t} = useTranslation()
   const relativeTime = useRelativeTime(timestamp, RELATIVE_TIME_OPTIONS)
+  const truncateStatus = useActorAttributionEnabled()
 
   const isHistoryOpen = inspector?.name === HISTORY_INSPECTOR_NAME
   const handleStatusClick = useCallback(() => {
@@ -85,15 +92,15 @@ const DocumentStatusButton = ({
       onClick={handleStatusClick}
       padding={2}
       muted
-      style={{minWidth: 0, maxWidth: '100%'}}
+      style={truncateStatus ? SHRINKABLE_BUTTON : undefined}
     >
       <Flex
         alignItems="center"
         flexBasis="auto"
         flexGrow={0}
-        flexShrink={1}
+        flexShrink={truncateStatus ? 1 : 0}
         gap={3}
-        style={{minWidth: 0}}
+        style={truncateStatus ? SHRINKABLE : undefined}
       >
         {author && (
           // Flex, so the tooltip's inline-block wrapper does not add line height below the avatar
@@ -103,7 +110,14 @@ const DocumentStatusButton = ({
             </ActorBadge>
           </div>
         )}
-        <Text muted size={1} as="div" trim={true} truncate={1} style={{minWidth: 0}}>
+        <Text
+          muted
+          size={1}
+          as="div"
+          trim={true}
+          truncate={truncateStatus ? 1 : undefined}
+          style={truncateStatus ? SHRINKABLE : undefined}
+        >
           {t(translationKey)} {relativeTime}
           <ActorVia actorIds={actorIds} prefix=" · " />
         </Text>

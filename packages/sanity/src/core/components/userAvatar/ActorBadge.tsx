@@ -27,16 +27,13 @@ export function useActorNames(actorIds: string[]): string | undefined {
   return distinctAppNames.length > 0 ? listFormat.format(distinctAppNames) : undefined
 }
 
-function BadgedChildren({actorIds, children}: {actorIds: string[]; children: ReactNode}) {
-  const {t} = useTranslation('studio')
-  const appNames = useActorNames(actorIds)
-
+function BadgedChildren({children}: {children: ReactNode}) {
   return (
     <span className={badgeAnchor} data-testid="actor-badge">
       {children}
-      <span className={badgeCorner}>
-        <span className={badgeDisc} title={appNames && t('actor-attribution.via', {appNames})}>
-          <SparklesIcon aria-hidden />
+      <span className={badgeCorner} aria-hidden>
+        <span className={badgeDisc}>
+          <SparklesIcon />
         </span>
       </span>
     </span>
@@ -51,7 +48,7 @@ function BadgedChildren({actorIds, children}: {actorIds: string[]; children: Rea
  */
 export function ActorBadge({actorIds, children}: {actorIds: string[]; children: ReactNode}) {
   if (actorIds.length === 0) return children
-  return <BadgedChildren actorIds={actorIds}>{children}</BadgedChildren>
+  return <BadgedChildren>{children}</BadgedChildren>
 }
 
 function ActorViaText({actorIds, prefix}: {actorIds: string[]; prefix: string}) {

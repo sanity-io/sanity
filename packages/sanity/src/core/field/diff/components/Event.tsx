@@ -41,8 +41,6 @@ import {
 
 type ActorsByUser = Map<string, string[]>
 
-const NO_ACTORS: ActorsByUser = new Map()
-
 interface UserAvatarStackProps {
   actorsByUser?: ActorsByUser
   maxLength?: number
@@ -52,7 +50,7 @@ interface UserAvatarStackProps {
 }
 
 function UserAvatarStack({
-  actorsByUser = NO_ACTORS,
+  actorsByUser,
   maxLength,
   userIds,
   size,
@@ -61,7 +59,7 @@ function UserAvatarStack({
   return (
     <AvatarStack maxLength={maxLength} size={size}>
       {userIds.map((userId) => (
-        <ActorBadge key={userId} actorIds={actorsByUser.get(userId) ?? EMPTY_ARRAY}>
+        <ActorBadge key={userId} actorIds={actorsByUser?.get(userId) ?? EMPTY_ARRAY}>
           <UserAvatar size={size} user={userId} withTooltip={withTooltip} />
         </ActorBadge>
       ))}
@@ -254,8 +252,7 @@ export function Event({event, showChangesBy = 'tooltip', showActors = true}: Tim
 
   const userIds = isEditDocumentVersionEvent(event) ? event.contributors : [event.author]
 
-  const contributorActors = useContributorActors(event)
-  const actorsByUser = showActors ? contributorActors : NO_ACTORS
+  const actorsByUser = useContributorActors(event, showActors)
   const actorIds = Array.from(new Set(Array.from(actorsByUser.values()).flat()))
   const isGroupedEntry = userIds.length > 1
 

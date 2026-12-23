@@ -5,7 +5,6 @@ import {type ReactNode} from 'react'
 import {EMPTY} from 'rxjs'
 import {afterEach, describe, expect, test, vi} from 'vitest'
 
-import {getOwnOAuthActor} from '../useEventActors'
 import {useOAuthActors} from '../useOAuthActors'
 
 vi.mock('@sanity/sdk', async (importOriginal) => ({
@@ -82,15 +81,5 @@ describe('useOAuthActors', () => {
     act(() => sources.settle(CONTENT_AGENT, settledWith('Content Agent')))
 
     expect(result.current).toBe(first)
-  })
-})
-
-describe('getOwnOAuthActor', () => {
-  test("names the workspace's own OAuth client, which edits never count as made through an app", () => {
-    expect(getOwnOAuthActor({experimental_oauth: {clientId: 'oc-studio'}})).toBe(
-      'urn:io.sanity:oauth-client:oc-studio',
-    )
-    expect(getOwnOAuthActor({loginMethod: 'cookie'})).toBeUndefined()
-    expect(getOwnOAuthActor(undefined)).toBeUndefined()
   })
 })

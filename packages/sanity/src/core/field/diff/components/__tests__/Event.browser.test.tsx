@@ -234,11 +234,13 @@ describe('Event actor attribution', () => {
   })
 
   it('badges the people who made changes through an app and names the app', async () => {
-    void render(<ActorEventHarness actorAttributionEnabled />)
+    await render(<ActorEventHarness actorAttributionEnabled />)
 
     const app = page.getByTestId('event-app')
     await expect.element(app.getByText('Jun 15, 2020 · via Content Agent')).toBeVisible()
-    expect(badgesIn('event-app')).toHaveLength(1)
+    const badgeCorner = badgesIn('event-app')[0].lastElementChild
+    expect(badgeCorner?.getAttribute('aria-hidden')).toBe('true')
+    expect(badgeCorner?.querySelector('[title]')).toBeNull()
 
     await expect
       .element(page.getByTestId('event-unknown-app').getByText('Jun 15, 2020 · via an app'))
@@ -269,7 +271,7 @@ describe('Event actor attribution', () => {
   })
 
   it('keeps the badged avatar inside a narrow row', async () => {
-    void render(<ActorEventHarness actorAttributionEnabled maxWidth={260} />)
+    await render(<ActorEventHarness actorAttributionEnabled maxWidth={260} />)
 
     const row = page.getByTestId('event-app')
     await expect.element(row.getByText('Jun 15, 2020 · via Content Agent')).toBeVisible()
@@ -282,7 +284,7 @@ describe('Event actor attribution', () => {
   })
 
   it('shows nothing extra while the beta flag is off', async () => {
-    void render(<ActorEventHarness actorAttributionEnabled={false} />)
+    await render(<ActorEventHarness actorAttributionEnabled={false} />)
 
     await expect
       .element(page.getByTestId('event-app').getByText('Jun 15, 2020', {exact: true}))
@@ -295,7 +297,7 @@ describe('Event actor attribution', () => {
   })
 
   it('keeps the avatar stack sizes while the beta flag is off', async () => {
-    void render(<ActorEventHarness actorAttributionEnabled={false} />)
+    await render(<ActorEventHarness actorAttributionEnabled={false} />)
 
     const row = page.getByTestId('event-app')
     await expect.element(row.getByText('Jun 15, 2020', {exact: true})).toBeVisible()
@@ -305,11 +307,25 @@ describe('Event actor attribution', () => {
     )
     expect(leadingWidth).toBeGreaterThan(changesByWidth)
   })
+
+  it('keeps the date on one line beside the contributors in a narrow row while the beta flag is off', async () => {
+    await render(<ActorEventHarness actorAttributionEnabled={false} maxWidth={260} />)
+
+    const row = page.getByTestId('event-app')
+    await expect.element(row.getByText('Jun 15, 2020', {exact: true})).toBeVisible()
+    const time = row.element().querySelector('time')
+    const contributors = row.element().querySelectorAll('[data-ui="AvatarStack"]')[1]
+
+    expect(time?.getClientRects()).toHaveLength(1)
+    expect(time?.getBoundingClientRect().right).toBeLessThanOrEqual(
+      contributors.getBoundingClientRect().left,
+    )
+  })
 })
 
 describe('Event', () => {
   it('renders each event kind and lists the contributors of an edit on hover', async () => {
-    void render(<EventHarness />)
+    await render(<EventHarness />)
 
     const edit = page.getByTestId('event-edit')
     await expect.element(edit.getByText('Edited', {exact: true})).toBeVisible()

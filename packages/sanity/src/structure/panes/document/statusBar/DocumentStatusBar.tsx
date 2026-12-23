@@ -7,6 +7,7 @@ import {getCreatableVariantTarget} from '../../../../core/hooks/useTargetDocumen
 import {getDefaultVariant} from '../../../../core/perspective/getDefaultVariant'
 import {isReleaseDocument} from '../../../../core/releases/store/types'
 import {isPublishedPerspective} from '../../../../core/releases/util/util'
+import {useActorAttributionEnabled} from '../../../../core/store/oauthActor/useEventActors'
 import {usePaneRouter} from '../../../components/paneRouter/usePaneRouter'
 import {SpacerButton} from '../../../components/spacerButton/SpacerButton'
 import {EMPTY_PARAMS} from '../constants'
@@ -25,6 +26,8 @@ export interface DocumentStatusBarProps {
 
 const CONTAINER_BREAKPOINT = 480 // px
 
+const SHRINKABLE_STATUS_LINE = {minWidth: 0}
+
 export function DocumentStatusBar(props: DocumentStatusBarProps) {
   const {actionsBoxRef} = props
   const {editState, revisionNotFound, targetDocumentState} = useDocumentPane()
@@ -34,6 +37,8 @@ export function DocumentStatusBar(props: DocumentStatusBarProps) {
 
   const showingRevision = Boolean(params.rev)
   const {beta} = useWorkspace()
+  const statusLineStyle =
+    useActorAttributionEnabled() && !showingRevision ? SHRINKABLE_STATUS_LINE : undefined
   // The way into the document group inventory sits in the bottom bar, before the actions
   // (Variants open beta, 27 Oct), and stays usable in every state of the bar.
   const inventoryButton =
@@ -130,7 +135,7 @@ export function DocumentStatusBar(props: DocumentStatusBarProps) {
             flexWrap="wrap"
             paddingRight={3}
           >
-            <Flex alignItems="center" style={{minWidth: 0}}>
+            <Flex alignItems="center" style={statusLineStyle}>
               {showingRevision ? <RevisionStatusLine /> : <DocumentStatusLine />}
               <SpacerButton />
             </Flex>
