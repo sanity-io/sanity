@@ -55,6 +55,15 @@ rules:
           if: "ALL pr/authors = [humans, '!cursoragent']",
           verdict: {claude: comments, seats: [{count: 1, from: [humans, "!pr/opened_by"]}]},
         }
+  - purpose: "Performance scenarios run in a real browser against a live studio and mutate datasets, so they take one person who isn't an author, or one who didn't open the pull request when every author is a person other than the cursoragent machine user"
+    paths: ["perf/tests/tests/*.test.ts", "perf/tests/tests/**/*.test.ts"]
+    nested: inherit
+    verdict: {claude: comments, seats: [{count: 1, from: [humans, "!pr/authors"]}]}
+    override:
+      - {
+          if: "ALL pr/authors = [humans, '!cursoragent']",
+          verdict: {claude: comments, seats: [{count: 1, from: [humans, "!pr/opened_by"]}]},
+        }
   - purpose: "Generated dts export fixtures take one person who isn't an author, or one who didn't open the pull request when every author is a person other than the cursoragent machine user. When squiggler-app only regenerates them with pnpm generate:dts-exports on main or next-major, Claude approves with no person"
     paths: ["packages/@repo/test-dts-exports/test/fixtures/*.test-d.ts"]
     nested: inherit
