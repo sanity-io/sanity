@@ -60,13 +60,11 @@ test(`should be able to unpublish a published document`, async ({page, createDra
   await expect(unpublishModal).toBeVisible({timeout: 4_000})
   await page.getByTestId('confirm-button').click()
 
-  const draftsPerspectiveUrl = new URL(page.url())
-  draftsPerspectiveUrl.searchParams.delete('perspective')
-
+  // The published document is gone, so the studio switches to the draft created from it.
+  await expect(page).not.toHaveURL(/[?&]perspective=/)
+  await expect(titleInput).toHaveValue(titleA)
+  await expect(titleInput).toBeEditable()
   await expect(unpublishButton).not.toBeVisible()
-  await page.goto(draftsPerspectiveUrl.toString())
-
-  // await expectEditedStatus(documentStatus)
   await expectUnpublishedStatus(documentStatus)
 
   // Once unpublished, the published variant no longer exists, so it's removed from the inventory.
