@@ -199,7 +199,7 @@ function toActions(idPair: IdPair, mutationParams: Mutation['params']): Action[]
           publishedId: idPair.publishedId,
           variantId: getVariantId(createVariantRef),
           document: mutations.create,
-          bundleId: createSystem.bundleId,
+          bundleId: createSystem.bundleId ?? undefined,
         }
       }
       return {

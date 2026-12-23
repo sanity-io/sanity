@@ -201,6 +201,21 @@ the published baseline and lists every check it runs.
   `core/store/listenerGate/listenerGate.ts` documents where to put it and what the consumer must
   be told. Explicit user actions (Vision's listen mode) stay ungated.
 
+### RxJS and data fetching
+
+These override the `rxjs-like-a-pro` and `vercel-react-best-practices` skills, which are installed
+from upstream and written for generic apps.
+
+- Share a store or document stream with
+  `share({connector: () => new ReplaySubject(1), resetOnRefCountZero: () => timer(GRACE_MS)})`, as
+  `editState.ts` and `createReleaseStore.ts` do.
+  - Not `shareReplay({refCount: true})`: React re-renders drop the subscriber count to zero for a
+    moment, the stream restarts as not-ready, and the document form drops keystrokes.
+  - Not a bare `shareReplay(1)`: it never tears down, so its listener outlives the workspace.
+- Read Content Lake data through the Studio stores (`useDocumentStore`, `useDocumentPreviewStore`)
+  or `useClient()` observables, consumed with react-rx. Not SWR, React Query, or `fetch` in an
+  effect.
+
 ### Locale strings
 
 - `<Translate>`'s `components` must be module-scope components. The lint rule only sees object

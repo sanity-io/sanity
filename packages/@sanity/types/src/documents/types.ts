@@ -63,9 +63,9 @@ export interface DocumentSystemRef {
  */
 export interface DocumentSystem {
   /**
-   * It will be empty for the group document (aka published document)
+   * `null` or absent for the group document (aka published document). Treat both the same.
    */
-  bundleId?: 'drafts' | (string & {})
+  bundleId?: 'drafts' | (string & {}) | null
   /**
    * A weak reference to the release document that the version belongs to.
    */
