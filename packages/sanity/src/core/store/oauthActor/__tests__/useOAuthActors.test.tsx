@@ -15,6 +15,9 @@ vi.mock('@sanity/sdk', async (importOriginal) => ({
 
 const CONTENT_AGENT = 'urn:io.sanity:oauth-client:oc-content-agent'
 const DELETED_APP = 'urn:io.sanity:oauth-client:oc-deleted'
+const OTHER_STUDIO = 'urn:io.sanity:oauth-client:oc-other-studio'
+const MISCASED_KIND = 'urn:io.sanity:oauth-client:oc-miscased-kind'
+const WITHOUT_KIND = 'urn:io.sanity:oauth-client:oc-without-kind'
 
 const PENDING: OAuthActorState = {status: 'pending', data: undefined, error: undefined}
 
@@ -23,6 +26,11 @@ const settledWith = (displayName: string | null): OAuthActorState => ({
   data: displayName === null ? null : {id: CONTENT_AGENT, type: 'oauth-client', displayName},
   error: undefined,
 })
+
+const settledWithKind = (actorId: string, kind: string): OAuthActorState => {
+  const actor = {id: actorId, type: 'oauth-client', displayName: 'Marketing Studio', kind}
+  return {status: 'success', data: actor, error: undefined}
+}
 
 function Wrapper({children}: {children: ReactNode}) {
   return (
@@ -80,6 +88,47 @@ describe('useOAuthActors', () => {
     const first = result.current
 
     act(() => sources.settle(CONTENT_AGENT, settledWith('Content Agent')))
+
+    expect(result.current).toBe(first)
+  })
+
+  test('reports only a client whose kind is exactly studio as studio', () => {
+    controllableSources({
+      [OTHER_STUDIO]: settledWithKind(OTHER_STUDIO, 'studio'),
+      [CONTENT_AGENT]: settledWithKind(CONTENT_AGENT, 'application'),
+      [MISCASED_KIND]: settledWithKind(MISCASED_KIND, 'Studio'),
+      [WITHOUT_KIND]: settledWith('Content Agent'),
+    })
+    const {result} = renderHook(
+      () => useOAuthActors([OTHER_STUDIO, CONTENT_AGENT, MISCASED_KIND, WITHOUT_KIND]),
+      {wrapper: Wrapper},
+    )
+
+    expect(result.current).toEqual([
+      {actorId: OTHER_STUDIO, status: 'studio'},
+      {actorId: CONTENT_AGENT, status: 'resolved', displayName: 'Marketing Studio'},
+      {actorId: MISCASED_KIND, status: 'resolved', displayName: 'Marketing Studio'},
+      {actorId: WITHOUT_KIND, status: 'resolved', displayName: 'Content Agent'},
+    ])
+  })
+
+  test('keeps a Studio pending until its lookup settles', () => {
+    const sources = controllableSources({})
+    const {result} = renderHook(() => useOAuthActors([OTHER_STUDIO]), {wrapper: Wrapper})
+
+    expect(result.current).toEqual([{actorId: OTHER_STUDIO, status: 'pending'}])
+
+    act(() => sources.settle(OTHER_STUDIO, settledWithKind(OTHER_STUDIO, 'studio')))
+
+    expect(result.current).toEqual([{actorId: OTHER_STUDIO, status: 'studio'}])
+  })
+
+  test('keeps the same result when the SDK hands out a new state for the same Studio', () => {
+    const sources = controllableSources({[OTHER_STUDIO]: settledWithKind(OTHER_STUDIO, 'studio')})
+    const {result} = renderHook(() => useOAuthActors([OTHER_STUDIO]), {wrapper: Wrapper})
+    const first = result.current
+
+    act(() => sources.settle(OTHER_STUDIO, settledWithKind(OTHER_STUDIO, 'studio')))
 
     expect(result.current).toBe(first)
   })
