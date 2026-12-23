@@ -1,6 +1,6 @@
 import {getVersionNameFromId, type VersionId} from '@sanity/id-utils'
 import {useToast} from '@sanity/ui/toast'
-import {useCallback, useRef, useState} from 'react'
+import {useCallback, useState} from 'react'
 import {Text, Box, Flex} from 'ui5'
 
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
@@ -71,11 +71,10 @@ export function DiscardVersionDialog(props: {
 
   const schemaType = schema.get(documentType)
 
-  const isDismissedRef = useRef(false)
+  // The operation keeps running without the dialog, so dismissing it would not cancel anything
   const handleDismiss = useCallback(() => {
-    isDismissedRef.current = true
-    onClose()
-  }, [onClose])
+    if (!isDiscarding) onClose()
+  }, [isDiscarding, onClose])
 
   const handleDiscardVersion = useCallback(async () => {
     if (discardChanges.disabled) return
@@ -96,8 +95,7 @@ export function DiscardVersionDialog(props: {
       })
     }
 
-    // After a dismissal, `onClose` would close any dialog the parent has opened since
-    if (!isDismissedRef.current) onClose()
+    onClose()
   }, [coreT, discardChanges, onClose, showCompletionToasts, toast])
 
   return (

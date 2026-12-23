@@ -1,7 +1,7 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {type BadgeTone} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
-import {type CSSProperties, useCallback, useRef, useState} from 'react'
+import {type CSSProperties, useCallback, useState} from 'react'
 import {Text, Flex} from 'ui5'
 
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
@@ -80,11 +80,10 @@ export function UnpublishVersionDialog(props: {
   const preview = useValuePreview({schemaType, value: {_id: documentVersionId}})
   const previewTitle = preview?.value?.title
 
-  const isDismissedRef = useRef(false)
+  // The operation keeps running without the dialog, so dismissing it would not cancel anything
   const handleDismiss = useCallback(() => {
-    isDismissedRef.current = true
-    onClose()
-  }, [onClose])
+    if (!isUnpublishing) onClose()
+  }, [isUnpublishing, onClose])
 
   const handleUnpublish = useCallback(async () => {
     if (!canUnpublish) return
@@ -119,8 +118,7 @@ export function UnpublishVersionDialog(props: {
       )
     }
 
-    // After a dismissal, `onClose` would close any dialog the parent has opened since
-    if (!isDismissedRef.current) onClose()
+    onClose()
   }, [
     canUnpublish,
     coreT,
@@ -143,6 +141,7 @@ export function UnpublishVersionDialog(props: {
       footer={{
         cancelButton: {
           text: t('unpublish-dialog.action.cancel'),
+          disabled: isUnpublishing,
           onClick: handleDismiss,
         },
         confirmButton: {

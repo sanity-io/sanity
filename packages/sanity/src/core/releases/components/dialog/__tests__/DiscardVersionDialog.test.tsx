@@ -232,15 +232,19 @@ describe('DiscardVersionDialog completion', () => {
     expect(onClose).not.toHaveBeenCalled()
   })
 
-  it('closes only once when it is dismissed before the version is discarded', async () => {
+  it('cannot be dismissed until the discard ends', async () => {
     const onClose = vi.fn()
     await renderDialog({versionId: 'versions.rSummer.my-doc', onClose})
 
     const endDiscard = await confirmDiscard()
+    expect(screen.getByTestId('cancel-button')).toBeDisabled()
+    await userEvent.click(screen.getByRole('button', {name: 'Close dialog'}))
     await userEvent.keyboard('{Escape}')
-    expect(onClose).toHaveBeenCalledTimes(1)
+    expect(onClose).not.toHaveBeenCalled()
 
-    await endDiscard({type: 'success'})
+    await endDiscard({type: 'cancelled'})
+    expect(screen.getByTestId('cancel-button')).toBeEnabled()
+    await userEvent.keyboard('{Escape}')
     expect(onClose).toHaveBeenCalledTimes(1)
   })
 

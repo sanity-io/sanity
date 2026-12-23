@@ -167,15 +167,20 @@ describe('UnpublishVersionDialog', () => {
     expect(toastPush).not.toHaveBeenCalled()
   })
 
-  it('closes only once when it is dismissed before the version is unpublished', async () => {
+  it('cannot be dismissed until the unpublish ends', async () => {
     const onClose = vi.fn()
     await renderDialog({onClose})
 
     const endUnpublish = await confirmUnpublish()
+    expect(screen.getByTestId('cancel-button')).toBeDisabled()
+    await userEvent.click(screen.getByRole('button', {name: 'Close dialog'}))
     await userEvent.keyboard('{Escape}')
-    expect(onClose).toHaveBeenCalledTimes(1)
+    await userEvent.click(document.body)
+    expect(onClose).not.toHaveBeenCalled()
 
-    await endUnpublish({type: 'success'})
+    await endUnpublish({type: 'cancelled'})
+    expect(screen.getByTestId('cancel-button')).toBeEnabled()
+    await userEvent.click(document.body)
     expect(onClose).toHaveBeenCalledTimes(1)
   })
 
