@@ -77,7 +77,16 @@ function PropertyRowCells({
           {row.icon}
         </div>
       )}
-      <Text muted size={1} as="div" trim={true} style={cellStyle(labelColumn)}>
+      <Text
+        muted
+        size={1}
+        truncate={1}
+        title={row.label}
+        as="div"
+        trim={true}
+        // Without this, the full text sets the minimum width of the label column.
+        style={{...cellStyle(labelColumn), minWidth: 0}}
+      >
         {row.label}
       </Text>
       {/* Pure-text value on one left edge; a long value truncates (title tooltip shows the full
@@ -129,10 +138,10 @@ function PropertyRowsGrid({
 /**
  * The bordered "properties" surface beside the identity block on an entity detail page. Renders N
  * labeled sections as an aligned `[glyph] [label] [value]` grid: a leading-glyph column, a
- * content-sized label column, and a value column of pure single-line text (semantic colour carries
- * meaning; no chips). The panel sizes to its content up to `maxWidth`; values that overflow truncate
- * with a tooltip rather than wrap. Shared by the Releases and Variant-definition detail pages so both
- * read as one family.
+ * content-sized label column (up to half of `maxWidth`), and a value column of pure single-line text
+ * (semantic colour carries meaning; no chips). The panel sizes to its content up to `maxWidth`;
+ * labels and values that overflow truncate with a tooltip rather than wrap. Shared by the Releases
+ * and Variant-definition detail pages so both read as one family.
  *
  * @internal
  */

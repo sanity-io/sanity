@@ -68,10 +68,12 @@ function offsetFromScrollerTop(testId: string): {top: number; bottom: number} {
 
 function propertiesLayout(): string {
   const panel = page.getByTestId('release-detail-metadata')
-  const createdValue = panel.getByText('Created', {exact: true}).element().nextElementSibling
+  const createdLabel = panel.getByTitle('Created', {exact: true}).element()
+  const createdValue = createdLabel.nextElementSibling
+  if (!createdValue) throw new Error('The Created row has no value cell')
   return JSON.stringify({
     panelWidth: panel.element().getBoundingClientRect().width,
-    valueColumnLeft: createdValue?.getBoundingClientRect().left,
+    valueColumnLeft: createdValue.getBoundingClientRect().left,
   })
 }
 
