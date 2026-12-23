@@ -24,18 +24,16 @@ const TITLE_SIZE = 4
  * A single row: an optional leading `icon` (a glyph accompanying the label), a `label`, and a
  * `value`. `null`/`false` rows are skipped, so callers can inline conditions.
  */
-interface DetailPropertyRow {
+export interface DetailPropertyRow {
   icon?: ReactNode
   label: string
   value: ReactNode
 }
 
-type OptionalDetailPropertyRow = DetailPropertyRow | null | false | undefined
-
 /** A group of rows, optionally headed by a section title. */
 export interface DetailPropertiesSection {
   title?: string
-  rows: OptionalDetailPropertyRow[]
+  rows: (DetailPropertyRow | null | false | undefined)[]
   /**
    * When set, a section with several rows splits into two side-by-side columns (each a self-aligned
    * `[glyph] [label] [value]` grid), collapsing back to one column when the panel is too narrow to
@@ -43,11 +41,7 @@ export interface DetailPropertiesSection {
    */
   multiColumn?: boolean
   /** Laid out invisibly over the first row, so the columns keep the width these rows need. */
-  hiddenRows?: OptionalDetailPropertyRow[]
-}
-
-function isPropertyRow(row: OptionalDetailPropertyRow): row is DetailPropertyRow {
-  return Boolean(row)
+  hiddenRows?: DetailPropertyRow[]
 }
 
 // Every cell has an explicit row and column. Auto-placement would skip the first row, which the
@@ -176,9 +170,9 @@ export function DetailPropertiesPanel(props: {
     >
       <VStack gap={4}>
         {sections.map((section, sectionIndex) => {
-          const rows = section.rows.filter(isPropertyRow)
+          const rows = section.rows.filter((row): row is DetailPropertyRow => Boolean(row))
           if (rows.length === 0) return null
-          const hiddenRows = (section.hiddenRows ?? []).filter(isPropertyRow)
+          const hiddenRows = section.hiddenRows ?? []
           // Only reserve the glyph column when a row in this section actually carries a glyph.
           const hasGlyphs = [...rows, ...hiddenRows].some((row) => Boolean(row.icon))
           // A multi-column section splits its rows into two balanced columns that wrap back to one

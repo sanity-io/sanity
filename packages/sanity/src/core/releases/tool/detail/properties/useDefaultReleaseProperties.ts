@@ -21,7 +21,12 @@ import {useCurrentUser} from '../../../../store/user/hooks'
 import {releasesLocaleNamespace} from '../../../i18n'
 import {formValueFromMetadata} from '../../../metadata/formValueFromMetadata'
 import {getCustomMetadataType} from '../../../metadata/getCustomMetadataType'
-import {formatMetadataValue, hasMetadataRow, type MetadataFormatters} from './formatMetadataValue'
+import {
+  type FormattedMetadataValue,
+  formatMetadataValue,
+  hasMetadataRow,
+  type MetadataFormatters,
+} from './formatMetadataValue'
 import {warnOncePerProperty} from './warnOncePerProperty'
 
 function useMetadataFormatters(): MetadataFormatters {
@@ -37,6 +42,15 @@ function useMetadataFormatters(): MetadataFormatters {
 
 function fieldTitle(field: ObjectField): string {
   return field.type.title || field.name
+}
+
+function rowWarning(field: ObjectField, formatted: FormattedMetadataValue): string | undefined {
+  if (formatted.status === 'unsupported') {
+    return `No row for metadata field "${field.name}": ${formatted.reason}`
+  }
+  return formatted.omitted
+    ? `The row for metadata field "${field.name}" is incomplete: ${formatted.omitted}`
+    : undefined
 }
 
 interface HiddenFieldContext {
@@ -107,32 +121,17 @@ function createMetadataFieldProperty(
               currentUser,
             }),
         })
-    const unsupportedReason = formatted?.status === 'unsupported' ? formatted.reason : undefined
-    const omittedReason =
-      formatted && formatted.status !== 'unsupported' ? formatted.omitted : undefined
+    const warning = formatted && rowWarning(field, formatted)
 
     useEffect(() => {
-      if (unsupportedReason) {
-        warnOncePerProperty(
-          MetadataFieldProperty,
-          `No row for metadata field "${field.name}": ${unsupportedReason}`,
-        )
-      }
-      if (omittedReason) {
-        warnOncePerProperty(
-          MetadataFieldProperty,
-          `The row for metadata field "${field.name}" is incomplete: ${omittedReason}`,
-        )
-      }
-    }, [omittedReason, unsupportedReason])
+      if (warning) warnOncePerProperty(MetadataFieldProperty, warning)
+    }, [warning])
 
     if (formatted === undefined || formatted.status === 'unsupported') return null
 
     const label = fieldTitle(field)
     if (formatted.status === 'empty') return {label, value: ''}
-    return formatted.href
-      ? {label, value: formatted.text, href: formatted.href}
-      : {label, value: formatted.text}
+    return {label, value: formatted.text, href: formatted.href}
   }
 
   return Object.assign(MetadataFieldProperty, {field: field.name})

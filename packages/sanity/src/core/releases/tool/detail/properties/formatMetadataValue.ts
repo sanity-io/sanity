@@ -4,17 +4,7 @@ import {getTypeChain} from '../../../../form/studio/inputResolver/helpers'
 import {getPrintableType} from '../../../../util/getPrintableType'
 import {isRecord} from '../../../../util/isRecord'
 
-type MetadataKind =
-  | 'string'
-  | 'text'
-  | 'number'
-  | 'boolean'
-  | 'date'
-  | 'datetime'
-  | 'url'
-  | 'object'
-
-const METADATA_KINDS: ReadonlySet<string> = new Set<MetadataKind>([
+const METADATA_KINDS = [
   'string',
   'text',
   'number',
@@ -23,7 +13,9 @@ const METADATA_KINDS: ReadonlySet<string> = new Set<MetadataKind>([
   'datetime',
   'url',
   'object',
-])
+] as const
+
+type MetadataKind = (typeof METADATA_KINDS)[number]
 
 const DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/
 
@@ -53,7 +45,7 @@ interface FormatMetadataValueOptions {
 const EMPTY: FormattedMetadataValue = {status: 'empty'}
 
 function isMetadataKind(name: string): name is MetadataKind {
-  return METADATA_KINDS.has(name)
+  return METADATA_KINDS.some((kind) => kind === name)
 }
 
 function metadataKind(type: SchemaType): MetadataKind | undefined {

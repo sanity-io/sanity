@@ -1,19 +1,16 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {Skeleton} from '@sanity/ui'
-import {
-  type ComponentType,
-  type ReactNode,
-  useCallback,
-  useLayoutEffect,
-  useMemo,
-  useState,
-} from 'react'
+import {type ComponentType, useCallback, useLayoutEffect, useMemo, useState} from 'react'
 import deepEqual from 'react-fast-compare'
 import {Box, Icon, Text, VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {ErrorBoundary} from '../../../../../ui-components/errorBoundary/ErrorBoundary'
-import {type DetailPropertiesSection} from '../../../../components/detailLayout'
+import {
+  DetailPropertiesPanel,
+  type DetailPropertiesSection,
+  type DetailPropertyRow,
+} from '../../../../components/detailLayout'
 import {getHookId} from '../../../../components/hookCollection/actionId'
 import {TextWithTone} from '../../../../components/textWithTone/TextWithTone'
 import {
@@ -32,6 +29,13 @@ import {warnOncePerProperty} from './warnOncePerProperty'
 
 const COLLAPSE_THRESHOLD = 3
 
+// Keeps the properties in view beside a tall `releases.detail`, until the document table starts.
+const STICKY_PROPERTIES_STYLE = {
+  position: 'sticky',
+  top: 'var(--sui-space-3)',
+  flex: 'none',
+} as const
+
 const DESCRIPTION_KEYS: ReadonlySet<string> = new Set([
   'label',
   'value',
@@ -49,8 +53,6 @@ type PropertyState =
   | {status: 'error'}
 
 type ReportPropertyState = (hostKey: string, state: PropertyState) => void
-
-type MetadataPropertyRow = NonNullable<DetailPropertiesSection['rows'][number]>
 
 interface PropertyHostProps {
   args: ReleasePropertyProps
@@ -139,16 +141,10 @@ function getPropertyHost(property: ReleasePropertyComponent): ComponentType<Prop
   return host
 }
 
-function PropertyHostBoundary({
-  hostKey,
-  onState,
-  children,
-}: {
-  hostKey: string
-  onState: ReportPropertyState
-  children: ReactNode
-}): React.JSX.Element | null {
+function PropertyHostSlot({property, ...hostProps}: PropertyHostProps & KeyedProperty) {
+  const {hostKey, onState} = hostProps
   const [failed, setFailed] = useState(false)
+  const PropertyHost = getPropertyHost(property)
 
   const handleCatch = useCallback(() => {
     setFailed(true)
@@ -157,17 +153,11 @@ function PropertyHostBoundary({
 
   if (failed) return null
 
-  return <ErrorBoundary onCatch={handleCatch}>{children}</ErrorBoundary>
-}
-
-function PropertyHostSlot({property, ...hostProps}: PropertyHostProps & KeyedProperty) {
-  const PropertyHost = getPropertyHost(property)
-
   return (
-    <PropertyHostBoundary hostKey={hostProps.hostKey} onState={hostProps.onState}>
+    <ErrorBoundary onCatch={handleCatch}>
       {/* oxlint-disable-next-line react/static-components -- one cached host per property component, so its identity is stable */}
       <PropertyHost {...hostProps} />
-    </PropertyHostBoundary>
+    </ErrorBoundary>
   )
 }
 
@@ -236,24 +226,23 @@ export interface ReleaseMetadataPropertiesProps {
   release: ReleaseDocument
   documents: DocumentInRelease[]
   loading: boolean
-  documentsError?: boolean
-  children: (props: {
-    rows: MetadataPropertyRow[]
-    hiddenRows: MetadataPropertyRow[]
-    footer?: ReactNode
-  }) => ReactNode
+  documentsError: boolean
+  /** Shown above the metadata rows. `releases.properties` can't change them. */
+  builtInRows: DetailPropertiesSection['rows']
 }
 
 /**
- * Runs each row in a host with its own error boundary, so one that throws leaves the others up.
- * Hosts report from a layout effect, so the rows paint with the page.
+ * The properties of the release page.
+ *
+ * Runs each metadata row in a host with its own error boundary, so one that throws leaves the
+ * others up. Hosts report from a layout effect, so the rows paint with the page.
  */
 export function ReleaseMetadataProperties({
   release,
   documents,
   loading,
-  documentsError = false,
-  children,
+  documentsError,
+  builtInRows,
 }: ReleaseMetadataPropertiesProps): React.JSX.Element {
   const {t} = useTranslation(releasesLocaleNamespace)
   const {properties: defaultProperties, fieldTitles} = useDefaultReleaseProperties()
@@ -287,7 +276,7 @@ export function ReleaseMetadataProperties({
     )
   }
 
-  const resolvedRows = keyedProperties.flatMap(({hostKey, property}): MetadataPropertyRow[] => {
+  const resolvedRows = keyedProperties.flatMap(({hostKey, property}): DetailPropertyRow[] => {
     const state = states.get(hostKey)
     if (state?.status === 'error') {
       return [{label: errorLabel(property), value: <PropertyError />}]
@@ -308,7 +297,7 @@ export function ReleaseMetadataProperties({
   })
 
   const skeletonLabels = defaultProperties.length > 0 ? [...fieldTitles.values()] : ['']
-  const skeletonRows = skeletonLabels.map((label): MetadataPropertyRow => ({
+  const skeletonRows = skeletonLabels.map((label): DetailPropertyRow => ({
     label,
     value: PROPERTY_SKELETON,
   }))
@@ -353,7 +342,13 @@ export function ReleaseMetadataProperties({
           onState={handleState}
         />
       ))}
-      {children({rows, hiddenRows, footer})}
+      <Box style={STICKY_PROPERTIES_STYLE}>
+        <DetailPropertiesPanel
+          testId="release-detail-metadata"
+          footer={footer}
+          sections={[{rows: [...builtInRows, ...rows], hiddenRows}]}
+        />
+      </Box>
     </>
   )
 }

@@ -13,7 +13,7 @@ import {Text, Container, Box, Flex, VStack, Icon} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {ToneIcon} from '../../../../ui-components/toneIcon/ToneIcon'
-import {DetailPropertiesPanel, type DetailPropertiesSection} from '../../../components/detailLayout'
+import {type DetailPropertiesSection} from '../../../components/detailLayout'
 import {RelativeTime} from '../../../components/RelativeTime'
 import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {UserAvatar} from '../../../components/userAvatar/UserAvatar'
@@ -40,13 +40,6 @@ import {type DocumentInRelease} from './types'
 import {ValidationProgressIndicator} from './ValidationProgressIndicator'
 
 const RELEASE_IDENTITY_MIN_WIDTH = '280px'
-
-// Keeps the properties in view beside a tall `releases.detail`, until the document table starts.
-const STICKY_PROPERTIES_STYLE = {
-  position: 'sticky',
-  top: 'var(--sui-space-3)',
-  flex: 'none',
-} as const
 
 function ReleaseDashboardDetailsProduction({
   release,
@@ -357,17 +350,8 @@ export function ReleaseDashboardDetails({
             documents={documents}
             loading={loading}
             documentsError={documentsError}
-          >
-            {({rows: metadataRows, hiddenRows, footer}) => (
-              <Box style={STICKY_PROPERTIES_STYLE}>
-                <DetailPropertiesPanel
-                  testId="release-detail-metadata"
-                  footer={footer}
-                  sections={[{rows: [...builtInRows, ...metadataRows], hiddenRows}]}
-                />
-              </Box>
-            )}
-          </ReleaseMetadataProperties>
+            builtInRows={builtInRows}
+          />
         </Flex>
         {shouldDisplayError && (
           <Card data-testid="release-error-details" padding={4} radius={4} tone="critical">
