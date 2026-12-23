@@ -3,7 +3,7 @@ import {type CurrentUser} from '@sanity/types'
 import {Card, Stack, Text} from '@sanity/ui'
 import {
   AddonDatasetContext,
-  CommentsContext,
+  CommentsContextV2,
   LocaleContext,
   type LocaleContextValue,
   TasksContext,
@@ -13,8 +13,9 @@ import {
 import {Box} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
-import {type CommentsContextValue} from '../../comments/context/comments/types'
-import {type CommentThreadItem} from '../../comments/types'
+import {type CommentsContextValue} from '../../comments-v2/context/comments/types'
+import {commentsUsEnglishLocaleBundle} from '../../comments-v2/i18n'
+import {type CommentThreadItem} from '../../comments-v2/types'
 import {type ActiveToolLayoutProps} from '../../config/studio/types'
 import {type UserListWithPermissionsHookValue} from '../../hooks/useUserListWithPermissions'
 import {usEnglishLocale} from '../../i18n/locales'
@@ -102,8 +103,8 @@ const COMMENT_THREAD: CommentThreadItem = {
     _createdAt: '2024-01-01T00:00:00.000Z',
     _id: 'comment-1',
     _rev: 'comment-rev',
-    _type: 'comment',
-    authorId: 'grrm',
+    _system: {createdBy: 'grrm'},
+    _type: 'sanity.comment',
     message: [
       {
         _key: 'block-1',
@@ -116,8 +117,9 @@ const COMMENT_THREAD: CommentThreadItem = {
     reactions: [],
     status: 'open',
     target: {
-      document: {_ref: 'article-1', _type: 'reference', _weak: true},
+      document: {_ref: 'tasks:test:article-1', _type: 'globalDocumentReference', _weak: true},
       documentType: 'article',
+      sourceDocumentId: 'article-1',
     },
     threadId: 'thread-1',
   },
@@ -131,17 +133,19 @@ const COMMENTS_CONTEXT: CommentsContextValue = {
     error: null,
     loading: false,
   },
-  documentId: 'article-1',
+  groupId: 'article-1',
   documentType: 'article',
+  versionId: 'article-1',
   getComment: () => undefined,
-  isCreatingDataset: false,
   mentionOptions: MENTION_OPTIONS,
   operation: {
     create: ASYNC_VOID,
     react: ASYNC_VOID,
     remove: ASYNC_VOID,
     update: ASYNC_VOID,
+    updateRange: ASYNC_VOID,
   },
+  readOnly: false,
   setStatus: NOOP,
   status: 'open',
 }
@@ -192,7 +196,7 @@ function TasksProviders(props: {children: React.ReactNode; data?: TaskDocument[]
 
   return (
     <LocaleContext.Provider value={LOCALE_CONTEXT as LocaleContextValue}>
-      <CommentsContext.Provider value={COMMENTS_CONTEXT}>
+      <CommentsContextV2.Provider value={COMMENTS_CONTEXT}>
         <AddonDatasetContext.Provider value={ADDON_DATASET}>
           <TasksModePromiseContext.Provider value={TASKS_MODE}>
             <TasksContext.Provider value={tasks}>
@@ -202,7 +206,7 @@ function TasksProviders(props: {children: React.ReactNode; data?: TaskDocument[]
             </TasksContext.Provider>
           </TasksModePromiseContext.Provider>
         </AddonDatasetContext.Provider>
-      </CommentsContext.Provider>
+      </CommentsContextV2.Provider>
     </LocaleContext.Provider>
   )
 }
@@ -232,7 +236,10 @@ const ACTIVE_TOOL_LAYOUT_PROPS = {
  */
 export function TasksVisualStory() {
   return (
-    <TestWrapper schemaTypes={[]} i18nBundles={[tasksUsEnglishLocaleBundle]}>
+    <TestWrapper
+      schemaTypes={[]}
+      i18nBundles={[tasksUsEnglishLocaleBundle, commentsUsEnglishLocaleBundle]}
+    >
       <Stack gap={5}>
         <Stack gap={2}>
           <Text muted size={1} weight="medium">
