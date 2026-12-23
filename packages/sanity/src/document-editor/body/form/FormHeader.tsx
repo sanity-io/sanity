@@ -2,11 +2,11 @@ import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {type ObjectSchemaType} from '@sanity/types'
 import {Inline, useTheme_v2 as useThemeV2} from '@sanity/ui'
 import {type CSSProperties, type MouseEvent} from 'react'
-import {useTranslation} from 'sanity/i18n'
 import {Box, Flex, Heading, PressArea, Text} from 'ui5'
 
-import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
-import {structureLocaleNamespace} from '../../../../i18n'
+import {useTranslation} from '../../../core/i18n/hooks/useTranslation'
+import {documentEditorLocaleNamespace} from '../../../core/i18n/localeNamespaces'
+import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {
   headingSize2FontSizeVar,
   headingSize2LineHeightVar,
@@ -39,7 +39,7 @@ const preventDefault = (event: MouseEvent<HTMLButtonElement>) => event.preventDe
 export const FormHeader = ({documentId, schemaType, title, onTitleClick}: DocumentHeaderProps) => {
   const isSingleton = documentId === schemaType.name
   const description = schemaType.description
-  const {t} = useTranslation(structureLocaleNamespace)
+  const {t} = useTranslation(documentEditorLocaleNamespace)
   const {font} = useThemeV2()
 
   if (schemaType.__experimental_formPreviewTitle === false) {
