@@ -8,6 +8,8 @@ const EXCLUDE = [
   // This is causing trouble if running without first "pnpm build"
   // also, it's internal, so not much point in tracking
   './_internal',
+  // A JSON data file the CLI reads, not a module
+  './_deprecated-exports.json',
 ]
 
 it('exports snapshot', async () => {

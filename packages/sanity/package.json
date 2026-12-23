@@ -129,7 +129,8 @@
       "node": "./lib/bundle-css.js",
       "default": "./lib/bundle-css.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./_deprecated-exports.json": "./lib/_deprecated-exports.json"
   },
   "publishConfig": {
     "imports": {},
@@ -159,7 +160,8 @@
         "node": "./lib/bundle-css.js",
         "default": "./lib/bundle-css.js"
       },
-      "./package.json": "./package.json"
+      "./package.json": "./package.json",
+      "./_deprecated-exports.json": "./lib/_deprecated-exports.json"
     }
   },
   "scripts": {
