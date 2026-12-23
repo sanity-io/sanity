@@ -1,6 +1,6 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Button} from '@sanity/ui'
 import {useTranslation} from 'sanity/i18n'
+import {Button} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {type ResolvedRequest} from '../../hooks/useResolvedRequest'
@@ -64,14 +64,13 @@ export function ApiVersionButton({resolved, onReveal}: ApiVersionButtonProps) {
         data-cdn-blocked={cdnBlocked || undefined}
         data-perspective-not-sent={perspectiveSkipped || undefined}
         data-testid="vision-api-version-button"
-        fontSize={1}
-        icon={cdnBlocked || perspectiveSkipped ? WarningOutlineIcon : undefined}
-        mode="bleed"
+        iconStart={
+          !isValidApiVersion || cdnBlocked || perspectiveSkipped ? WarningOutlineIcon : undefined
+        }
         onClick={() => {
           if (cdnBlocked) onReveal('cdnBlocked')
           else onReveal(perspectiveSkipped ? 'perspective' : 'apiVersion')
         }}
-        padding={2}
         text={
           isValidApiVersion
             ? t(useCdn ? 'vision.api-version.button-cdn' : 'vision.api-version.button', {
@@ -79,7 +78,8 @@ export function ApiVersionButton({resolved, onReveal}: ApiVersionButtonProps) {
               })
             : t('vision.api-version.button-invalid')
         }
-        tone={isValidApiVersion && !cdnBlocked && !perspectiveSkipped ? 'default' : 'caution'}
+        // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+        level="tertiary"
       />
     </VisionTooltip>
   )

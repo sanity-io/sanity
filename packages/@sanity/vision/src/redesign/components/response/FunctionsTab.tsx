@@ -1,8 +1,7 @@
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Badge, Card, Label, Stack} from '@sanity/ui'
 import {useMemo} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Code, Text, Box, Flex, IconButton, Button} from 'ui5'
+import {Code, Text, Box, Flex, IconButton, Button, Badge, Eyebrow, VStack} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -45,7 +44,7 @@ export interface FunctionsTabProps {
 
 function FunctionPreview({signature, body}: {signature: string; body: string}) {
   return (
-    <Stack gap={2}>
+    <VStack gap={2}>
       <Box className={styles.previewCode}>
         <Code size={1} trim>
           {signature}
@@ -56,7 +55,7 @@ function FunctionPreview({signature, body}: {signature: string; body: string}) {
           {body}
         </Code>
       </Box>
-    </Stack>
+    </VStack>
   )
 }
 
@@ -73,11 +72,12 @@ function DeclaredFunction(props: {
 
   return (
     <Flex alignItems="center" data-testid="vision-declared-function" gap={2}>
-      <Card
+      <Box
         aria-label={t('vision.functions.reveal', {name: declaration.id})}
         as="button"
         className={cx(styles.lintFindingButton, styles.shrinkable)}
-        flex={1}
+        flexBasis="0%"
+        flexGrow={1}
         onClick={() => {
           telemetry.functionUsed('reveal')
           onReveal(declaration.range)
@@ -91,12 +91,15 @@ function DeclaredFunction(props: {
           body={describeBody(declaration)}
           signature={describeSignature(declaration)}
         />
-      </Card>
+      </Box>
       <Box flexShrink={0} paddingRight={2}>
         {upToDate ? (
-          <Badge data-testid="vision-function-saved" fontSize={0} tone="positive">
-            {t('vision.functions.saved')}
-          </Badge>
+          <Badge
+            data-testid="vision-function-saved"
+            density="compact"
+            tone="positive"
+            text={t('vision.functions.saved')}
+          />
         ) : (
           <Button
             data-testid="vision-function-save"
@@ -155,9 +158,11 @@ function LibraryFunction(props: {
     )
   } else if (declared) {
     action = (
-      <Badge data-testid="vision-function-declared" fontSize={0}>
-        {t('vision.functions.declared')}
-      </Badge>
+      <Badge
+        data-testid="vision-function-declared"
+        density="compact"
+        text={t('vision.functions.declared')}
+      />
     )
   }
 
@@ -208,13 +213,13 @@ export function FunctionsTab(props: FunctionsTabProps) {
 
   return (
     <Box data-testid="vision-functions" padding={3}>
-      <Stack gap={4}>
-        <Stack gap={2}>
-          <Label muted size={0}>
+      <VStack gap={4}>
+        <VStack gap={2}>
+          <Eyebrow muted size={0}>
             {t('vision.functions.query.title')}
-          </Label>
+          </Eyebrow>
           {declarations.length === 0 ? (
-            <Stack gap={3}>
+            <VStack gap={3}>
               <Text muted size={1} as="div" trim={true}>
                 {t('vision.functions.query.empty', {
                   shortcut: EXTRACT_FUNCTION_SHORTCUT.keys.join('+'),
@@ -223,7 +228,7 @@ export function FunctionsTab(props: FunctionsTabProps) {
               <Code size={1} trim>
                 {DECLARATION_EXAMPLE}
               </Code>
-            </Stack>
+            </VStack>
           ) : (
             declarations.map((declaration) => (
               <DeclaredFunction
@@ -235,11 +240,11 @@ export function FunctionsTab(props: FunctionsTabProps) {
               />
             ))
           )}
-        </Stack>
-        <Stack gap={2}>
-          <Label muted size={0}>
+        </VStack>
+        <VStack gap={2}>
+          <Eyebrow muted size={0}>
             {t('vision.functions.library.title')}
-          </Label>
+          </Eyebrow>
           <Text muted size={1} as="div" trim={true}>
             {library.length === 0
               ? t('vision.functions.library.empty')
@@ -255,8 +260,8 @@ export function FunctionsTab(props: FunctionsTabProps) {
               saved={saved}
             />
           ))}
-        </Stack>
-      </Stack>
+        </VStack>
+      </VStack>
     </Box>
   )
 }

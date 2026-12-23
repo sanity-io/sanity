@@ -1,8 +1,7 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Label} from '@sanity/ui'
 import {type ReactNode, useCallback, useLayoutEffect, useRef, useState, ViewTransition} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, Text} from 'ui5'
+import {Box, Flex, Text, Eyebrow} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {useContentSize} from '../../hooks/useContentSize'
@@ -139,9 +138,9 @@ export function QueryParamsSplit(props: QueryParamsSplitProps) {
               data-testid="vision-params-toolbar"
             >
               <Flex alignItems="center" className={styles.paneToolbarLabel} gap={2}>
-                <Label muted size={1}>
+                <Eyebrow muted size={1}>
                   {t('params.label')}
-                </Label>
+                </Eyebrow>
                 {invalid && (
                   <VisionTooltip content={t('params.error.params-invalid-json')} placement="bottom">
                     <VisionTooltipTarget

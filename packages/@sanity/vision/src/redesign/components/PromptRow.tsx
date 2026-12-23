@@ -1,9 +1,9 @@
 import {CloseIcon} from '@sanity/icons/Close'
 import {SparklesIcon} from '@sanity/icons/Sparkles'
-import {Button, TextInput} from '@sanity/ui'
+import {TextInput} from '@sanity/ui'
 import {type KeyboardEvent} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, IconButton} from 'ui5'
+import {Box, Flex, IconButton, Button} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
 import * as styles from './redesign.module.css'
@@ -72,12 +72,10 @@ export function PromptRow(props: PromptRowProps) {
       <Button
         data-testid={`${testIdPrefix}-submit`}
         disabled={!value.trim() || pending}
-        fontSize={1}
+        level="primary"
         loading={pending}
         onClick={onSubmit}
-        padding={2}
         text={submitText ?? t('vision.generate.submit')}
-        tone="primary"
       />
       <IconButton
         aria-label={t('vision.generate.close')}

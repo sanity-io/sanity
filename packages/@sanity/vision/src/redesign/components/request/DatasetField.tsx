@@ -1,9 +1,8 @@
-import {Stack} from '@sanity/ui'
 import {useMemo, useRef, useState} from 'react'
 import {type WorkspaceSummary} from 'sanity'
 import {useWorkspaces} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {useTranslation} from 'sanity/i18n'
-import {Text} from 'ui5'
+import {Text, VStack} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {type VisionDatasetMode} from '../../store/types'
@@ -126,7 +125,7 @@ export function DatasetField({
   )
 
   return (
-    <Stack gap={2}>
+    <VStack gap={2}>
       <Text as="label" htmlFor={elementId} muted size={1} weight="medium" trim={true}>
         {t('settings.dataset-label')}
       </Text>
@@ -173,6 +172,6 @@ export function DatasetField({
           <OptionMenuNoMatches>{t('vision.options.dataset.no-matches')}</OptionMenuNoMatches>
         )}
       </OptionMenuButton>
-    </Stack>
+    </VStack>
   )
 }
