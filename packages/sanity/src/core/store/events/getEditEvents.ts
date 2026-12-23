@@ -5,13 +5,14 @@ import {
 } from '@sanity/types'
 
 import {getDocumentVariantType} from '../../util/getDocumentVariantType'
+import {getHeadActor} from './getContributorActors'
 import {
   type DocumentGroupEvent,
   type EditDocumentVersionEvent,
   isEditDocumentVersionEvent,
   type UpdateLiveDocumentEvent,
 } from './types'
-import {isWithinMergeWindow} from './utils'
+import {isWithinMergeWindow, withActor} from './utils'
 
 /**
  * Classifies a mendoza effect pair by what it did to the document:
@@ -50,8 +51,6 @@ function isDeletePatch(patch: MendozaPatch): boolean {
 
 type EditTransaction = EditDocumentVersionEvent['transactions'][number]
 
-const withActor = (actor: string | undefined): {actor?: string} => (actor ? {actor} : {})
-
 const getEditTransaction = (transaction: TransactionLogEventWithEffects): EditTransaction => {
   return {
     type: 'editTransaction',
@@ -63,8 +62,8 @@ const getEditTransaction = (transaction: TransactionLogEventWithEffects): EditTr
 }
 
 /**
- * Keeps one transaction per revision. A transaction received live has no actor, so when the
- * fetched copy of the same revision has one, that copy is kept.
+ * Keeps one transaction per revision, preferring a copy that carries an actor. A revision can
+ * arrive both fetched and live, and a live copy has no actor when the listener did not send one.
  */
 function dedupeTransactions(transactions: EditTransaction[]): EditTransaction[] {
   const byRevision = transactions.reduce((kept, transaction) => {
@@ -133,6 +132,7 @@ export function toUpdateLiveDocumentEvents(
     documentId: event.documentId,
     revisionId: event.revisionId,
     author: event.author,
+    ...withActor(getHeadActor(event)),
     documentVariantType: event.documentVariantType,
   }))
 }

@@ -7,6 +7,7 @@ export interface MutationEvent {
   transactionId: string
   mutations: MutationPayload[]
   effects: {apply: unknown; revert: unknown}
+  actor?: string
 
   previousRev: string
   resultRev: string

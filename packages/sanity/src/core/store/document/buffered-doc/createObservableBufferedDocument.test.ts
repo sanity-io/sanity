@@ -8,6 +8,7 @@ import {
   type CommitRequest,
   createObservableBufferedDocument,
 } from './createObservableBufferedDocument'
+import {type DocumentRemoteMutationEvent} from './types'
 
 const INITIAL: SanityDocument = {
   _id: 'drafts.doc-1',
@@ -77,6 +78,45 @@ test('a remote patch that cannot apply to the local document does not error the 
   expect(afterHealthy?.body).toMatchObject([
     {_key: 'a', children: [{_key: 'a1', text: 'hello world'}]},
   ])
+})
+
+function collectRemoteMutations(actor: unknown) {
+  const listenerEvent$ = new Subject<ListenerEvent>()
+  const buffered = createObservableBufferedDocument(listenerEvent$)
+  const remoteMutations: DocumentRemoteMutationEvent[] = []
+  buffered.updates$.subscribe()
+  buffered.remoteSnapshot$.subscribe((event) => {
+    if (event.type === 'remoteMutation') {
+      remoteMutations.push(event)
+    }
+  })
+
+  listenerEvent$.next({type: 'snapshot', documentId: 'drafts.doc-1', document: INITIAL})
+  listenerEvent$.next({
+    ...mutationEvent({
+      documentId: 'drafts.doc-1',
+      previousRev: 'r0',
+      resultRev: 'r1',
+      mutations: [{patch: {id: 'drafts.doc-1', set: {title: 'remote'}}}],
+    }),
+    actor: actor as string,
+  })
+  return remoteMutations
+}
+
+test('a remote mutation carries the actor the listener sent', () => {
+  const actor = 'urn:io.sanity:oauth-client:oc-content-agent'
+  expect(collectRemoteMutations(actor)).toEqual([expect.objectContaining({actor})])
+})
+
+test.each([
+  ['missing', undefined],
+  ['empty', ''],
+  ['not a string', 42],
+])('a remote mutation leaves the actor key out when it is %s', (_label, actor) => {
+  const [remoteMutation] = collectRemoteMutations(actor)
+  expect(remoteMutation).toBeDefined()
+  expect(remoteMutation).not.toHaveProperty('actor')
 })
 
 const unhandled: unknown[] = []
