@@ -1,10 +1,16 @@
-import {getOAuthActorState, type OAuthActorState, type SanityInstance} from '@sanity/sdk'
+import {
+  getOAuthActorState,
+  type OAuthActor,
+  type OAuthActorState,
+  type SanityInstance,
+} from '@sanity/sdk'
 import {useSanityInstance} from '@sanity/sdk-react'
 import {useMemo, useSyncExternalStore} from 'react'
 
 /**
  * The name of the OAuth client an actor id points to. `unknown` covers a deleted or missing
- * client, an id the API cannot name, and a failed lookup.
+ * client, an id the API cannot name, and a failed lookup. `studio` is a Studio's own client, which
+ * makes no app claim.
  *
  * @internal
  */
@@ -12,10 +18,15 @@ export type OAuthActorLookup =
   | {actorId: string; status: 'pending'}
   | {actorId: string; status: 'resolved'; displayName: string}
   | {actorId: string; status: 'unknown'}
+  | {actorId: string; status: 'studio'}
+
+// `kind` is absent from the SDK type until a release passes it through, so read it untyped.
+const isStudioActor = (actor: OAuthActor) => 'kind' in actor && actor.kind === 'studio'
 
 function toLookup(actorId: string, state: OAuthActorState): OAuthActorLookup {
   if (state.status === 'pending') return {actorId, status: 'pending'}
   if (state.status === 'success' && state.data) {
+    if (isStudioActor(state.data)) return {actorId, status: 'studio'}
     return {actorId, status: 'resolved', displayName: state.data.displayName}
   }
   return {actorId, status: 'unknown'}

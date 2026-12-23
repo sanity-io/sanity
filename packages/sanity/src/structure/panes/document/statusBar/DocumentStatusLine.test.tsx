@@ -15,6 +15,7 @@ import {useDocumentPane} from '../useDocumentPane'
 import {DocumentStatusLine} from './DocumentStatusLine'
 
 const CONTENT_AGENT = 'urn:io.sanity:oauth-client:oc-content-agent'
+const OTHER_STUDIO = 'urn:io.sanity:oauth-client:oc-other-studio'
 const TIMESTAMP = '2020-06-15T12:00:00.000Z'
 
 vi.mock('../useDocumentPane', () => ({useDocumentPane: vi.fn()}))
@@ -31,7 +32,11 @@ vi.mock('../../../../core/components/userAvatar/UserAvatar', () => ({
 vi.mock('../../../../core/store/events/EventsProvider', () => ({useEvents: vi.fn()}))
 vi.mock('../../../../core/store/oauthActor/useOAuthActors', () => ({
   useOAuthActors: (actorIds: string[]): OAuthActorLookup[] =>
-    actorIds.map((actorId) => ({actorId, status: 'resolved', displayName: 'Content Agent'})),
+    actorIds.map((actorId) =>
+      actorId === 'urn:io.sanity:oauth-client:oc-other-studio'
+        ? {actorId, status: 'studio'}
+        : {actorId, status: 'resolved', displayName: 'Content Agent'},
+    ),
 }))
 
 const APP_EDIT_EVENT: EditDocumentVersionEvent = {
@@ -123,6 +128,25 @@ describe('DocumentStatusLine actor attribution', () => {
     expect(status.textContent).not.toContain('via')
     expect(screen.queryAllByTestId('actor-badge')).toHaveLength(0)
     expect(getContributorActors(event)).toEqual(new Map([['doug', [CONTENT_AGENT]]]))
+  })
+
+  it('shows no app when the newest change came through another Studio after an app edit', async () => {
+    const event: EditDocumentVersionEvent = {
+      ...APP_EDIT_EVENT,
+      actor: OTHER_STUDIO,
+      transactions: [
+        {...APP_EDIT_EVENT.transactions[0], actor: OTHER_STUDIO},
+        {...APP_EDIT_EVENT.transactions[0], revisionId: 'rev-1'},
+      ],
+    }
+    showEvents([event])
+    render(<DocumentStatusLine />, {wrapper: EnabledProvider})
+
+    const status = await screen.findByTestId('pane-footer-document-status')
+    expect(status.textContent).toContain('Edited')
+    expect(status.textContent).not.toContain('via')
+    expect(screen.queryAllByTestId('actor-badge')).toHaveLength(0)
+    expect(screen.getByTestId('user-avatar')).toBeTruthy()
   })
 
   it('shows no badge while the beta flag is off', async () => {
