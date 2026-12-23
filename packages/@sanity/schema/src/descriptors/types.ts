@@ -236,7 +236,7 @@ export type Rule =
   | {type: 'exclusiveMaximum'; value: string | FieldReference}
   | {type: 'length'; value: string | FieldReference}
   | {type: 'precision'; value: string | FieldReference}
-  | {type: 'regex'; pattern: string; invert?: true}
+  | {type: 'regex'; pattern: string; flags?: string; invert?: true}
   | {
       type: 'uri'
       scheme?: (string | {type: 'regex'; pattern: string})[]
