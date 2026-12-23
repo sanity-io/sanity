@@ -1,7 +1,12 @@
-import {render, screen, waitFor} from '@testing-library/react'
+import {act, render, screen, waitFor} from '@testing-library/react'
+import {userEvent} from '@testing-library/user-event'
+import {useState} from 'react'
+import {firstValueFrom, NEVER, Subject} from 'rxjs'
 import {type ReleaseDocument, usePerspective} from 'sanity'
-import {describe, expect, it, type Mock, vi} from 'vitest'
+import {route, RouterProvider} from 'sanity/router'
+import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
+import {createMockSanityClientAsClient} from '../../../../../../../test/mocks/mockSanityClient'
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
 import {useActiveReleases} from '../../../../../../core/releases/store/useActiveReleases'
 import {useReleasesIds} from '../../../../../../core/releases/store/useReleasesIds'
@@ -171,5 +176,118 @@ describe('DeletedDocumentBanners', () => {
     await waitFor(() => {
       expect(screen.getByTestId('deleted-document-banner')).toBeInTheDocument()
     })
+  })
+})
+
+describe('restoring the most recent revision', () => {
+  const router = route.create('/', [route.intents('/intent')])
+  const onNavigate = vi.fn()
+
+  beforeEach(() => {
+    onNavigate.mockClear()
+    mockUsePerspective.mockReturnValue({
+      selectedPerspective: 'drafts',
+    } as ReturnType<typeof usePerspective>)
+  })
+
+  /**
+   * Stands in for the structure tool: resolving an intent that no open pane handles, as for a
+   * singleton, unmounts the document pane.
+   */
+  function StructureTool() {
+    const [isPaneOpen, setPaneOpen] = useState(true)
+    return (
+      <RouterProvider
+        router={router}
+        state={{}}
+        onNavigate={(options) => {
+          onNavigate(options.path)
+          setPaneOpen(false)
+        }}
+      >
+        {isPaneOpen && <DeletedDocumentBanners />}
+      </RouterProvider>
+    )
+  }
+
+  /** Renders the banner of a deleted document, with the request for its last revision pending. */
+  async function renderDeletedDocument(documentId: string, options?: {isLoading: boolean}) {
+    const revision = new Subject<{documents: {_id: string; _type: string}[]}>()
+    const client = createMockSanityClientAsClient({
+      requests: {
+        [`/data/history/mock-data-set/documents/${documentId},drafts.${documentId}?lastRevision=true`]:
+          firstValueFrom(revision),
+      },
+    })
+    const sendAction = vi.spyOn(client.observable, 'action')
+    if (options?.isLoading) {
+      vi.spyOn(client.observable, 'getDocuments').mockReturnValue(NEVER)
+    }
+
+    mockUseDocumentPane.mockReturnValue({
+      ...PANE,
+      isDeleted: true,
+      isDeleting: false,
+      documentId,
+      documentType: 'settings',
+    } as ReturnType<typeof useDocumentPane>)
+
+    const wrapper = await createTestProvider({
+      client,
+      config: {
+        schema: {
+          types: [{name: 'settings', type: 'document', fields: [{name: 'title', type: 'string'}]}],
+        },
+      },
+      resources: [structureUsEnglishLocaleBundle],
+    })
+    render(<StructureTool />, {wrapper})
+
+    return {
+      button: screen.getByRole('button', {name: 'Restore most recent revision'}),
+      revision,
+      sendAction,
+    }
+  }
+
+  it('cannot restore before the document has loaded', async () => {
+    const {button} = await renderDeletedDocument('loading', {isLoading: true})
+
+    expect(button).toBeDisabled()
+  })
+
+  it('restores the document when resolving the intent unmounts the document pane', async () => {
+    const {button, revision, sendAction} = await renderDeletedDocument('restored')
+    await waitFor(() => expect(button).toBeEnabled())
+    await userEvent.click(button)
+
+    await act(async () => revision.next({documents: [{_id: 'drafts.restored', _type: 'settings'}]}))
+
+    await waitFor(() =>
+      expect(sendAction.mock.calls.flatMap(([actions]) => actions)).toContainEqual(
+        expect.objectContaining({
+          actionType: 'sanity.action.document.replaceDraft',
+          publishedId: 'restored',
+        }),
+      ),
+    )
+    await waitFor(() =>
+      expect(onNavigate).toHaveBeenCalledExactlyOnceWith(
+        expect.stringContaining('/intent/edit/id=restored;type=settings'),
+      ),
+    )
+  })
+
+  it('stays on the deleted document when the restore fails, so that it can be retried', async () => {
+    const {button, revision, sendAction} = await renderDeletedDocument('failed')
+    await waitFor(() => expect(button).toBeEnabled())
+    await userEvent.click(button)
+    expect(button).toBeDisabled()
+
+    await act(async () => revision.error(new Error('Failed to load the revision')))
+
+    await waitFor(() => expect(button).toBeEnabled())
+    expect(sendAction).not.toHaveBeenCalled()
+    expect(onNavigate).not.toHaveBeenCalled()
   })
 })
