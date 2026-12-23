@@ -1,6 +1,6 @@
 import {type SanityClient} from '@sanity/client'
 import {renderHook} from '@testing-library/react'
-import {BehaviorSubject, type Observable, of, Subscription} from 'rxjs'
+import {BehaviorSubject, firstValueFrom, type Observable, of, Subscription} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {useSchema} from '../../hooks/useSchema'
@@ -58,6 +58,11 @@ const publishOlder = publishDocumentVersionEvent({
 })
 const created = createDocumentVersionEvent({id: 'e4', versionRevisionId: 'e4'})
 const EVENTS = [editNewest, publishNewest, editOlder, publishOlder, created]
+const deletedDraft = deleteDocumentVersionEvent({
+  id: 'e-del',
+  versionRevisionId: 'e-del',
+  timestamp: minutesAfterBase(50),
+})
 
 interface HookProps {
   documentId: string | undefined
@@ -91,7 +96,7 @@ function setup(
     reloadEvents: vi.fn(),
     handleExpandEvent: vi.fn(),
     remoteTransactionsListener: vi.fn(() => new Subscription()),
-    getDocumentChanges: vi.fn(() => of(null)),
+    getDocumentChanges: vi.fn((..._revisions: unknown[]) => of(null)),
   }
   mockCreateEventsStore.mockReturnValue(store as unknown as ReturnType<typeof createEventsStore>)
 
@@ -162,35 +167,25 @@ describe('useEventsStore', () => {
       expect(result.current.revision?.revisionId).toBe('e1')
     })
 
-    it('undefined rev with a delete-version as newest event resolves to no revision (live document)', () => {
-      const deleted = deleteDocumentVersionEvent({
-        id: 'e-del',
-        versionRevisionId: 'e-del',
-        timestamp: minutesAfterBase(50),
-      })
-      const {result} = setup({events: [deleted, editNewest, publishNewest, created]})
-      // Discards are not selectable; resolving to the discarded draft's newest
-      // edit would keep the thrown-away changes in the Review Changes pane.
-      expect(result.current.revision).toBeNull()
-      expect(mockGetDocumentAtRevision).not.toHaveBeenCalledWith(
-        expect.objectContaining({revisionId: 'e0'}),
-      )
+    it('undefined rev with a delete-version as newest event resolves to the revision it deleted', () => {
+      const {result} = setup({events: [deletedDraft, editOlder, publishOlder, created]})
+      expect(result.current.revision?.revisionId).toBe('e-del')
     })
 
-    it('undefined rev with a delete-version as newest event and no publish resolves to no revision', () => {
+    it('undefined rev with a delete-version that has no revision uses the newest event before it', () => {
+      // What the deletion of a published document looks like, see `addEventId`
       const deleted = deleteDocumentVersionEvent({
-        id: 'e-del',
-        versionRevisionId: 'e-del',
+        id: `deleteAt-${minutesAfterBase(50)}`,
         timestamp: minutesAfterBase(50),
       })
-      const {result} = setup({events: [deleted, editNewest, created]})
-      expect(result.current.revision).toBeNull()
+      const {result} = setup({events: [deleted, publishNewest, publishOlder]})
+      expect(result.current.revision?.revisionId).toBe('e1')
     })
 
-    it('undefined rev with a group-delete as newest event resolves to no revision (live document)', () => {
+    it('undefined rev with a group-delete as newest event uses the newest event before it', () => {
       const deleted = deleteDocumentGroupEvent({timestamp: minutesAfterBase(50)})
-      const {result} = setup({events: [deleted, editNewest, publishNewest, created]})
-      expect(result.current.revision).toBeNull()
+      const {result} = setup({events: [deleted, publishNewest, publishOlder]})
+      expect(result.current.revision?.revisionId).toBe('e1')
     })
 
     it('undefined rev with an edit as newest event resolves to no revision (viewing latest)', () => {
@@ -332,6 +327,42 @@ describe('useEventsStore', () => {
       const {result, store} = setup({rev: 'e2', since: 'e4'})
       result.current.getChangesList()
       expect(store.getDocumentChanges).toHaveBeenCalledTimes(1)
+    })
+
+    describe('after a draft was discarded', () => {
+      const events = [deletedDraft, publishNewest, editOlder, publishOlder, created]
+
+      function comparedRevisions(store: ReturnType<typeof setup>['store']) {
+        const lastCall: unknown[] = store.getDocumentChanges.mock.lastCall ?? []
+        return Promise.all(
+          lastCall.map((revision$) =>
+            firstValueFrom(revision$ as Observable<EventsStoreRevision | null>),
+          ),
+        )
+      }
+
+      it('compares the live document with its last publish, not the discarded draft', async () => {
+        const {result, store} = setup({events})
+        result.current.getChangesList()
+
+        const [to, since] = await comparedRevisions(store)
+        expect(to).toBeNull()
+        expect(since?.revisionId).toBe('e1')
+      })
+
+      it('compares with a revision the user picked', async () => {
+        const {result, store} = setup({events, rev: 'e2'})
+        result.current.getChangesList()
+
+        const [to, since] = await comparedRevisions(store)
+        expect(to?.revisionId).toBe('e2')
+        expect(since?.revisionId).toBe('e3')
+      })
+
+      it('does not start a picked range at the discarded draft', () => {
+        const {result} = setup({events})
+        expect(result.current.findRangeForRevision('e2')).toEqual([null, 'e2'])
+      })
     })
 
     it('lastNonDeletedRevId skips delete events', () => {
