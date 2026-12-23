@@ -47,6 +47,7 @@ import {
 import {type DocumentInspector} from './document/inspector'
 import {type FormComponents} from './form/types'
 import {type ReleaseActionComponent, type ReleaseActionsContext} from './releases/actions'
+import {type ReleaseDetailComponent} from './releases/detail'
 import {type StudioComponents, type StudioComponentsPluginOptions} from './studio/types'
 
 /**
@@ -1394,6 +1395,11 @@ export interface Workspace {
      */
     actions?: (props: PartialContext<ReleaseActionsContext>) => ReleaseActionComponent[]
     /**
+     * The `releases.detail` of the workspace and its plugins. The workspace overrides plugins, and
+     * a later plugin overrides an earlier one.
+     */
+    detail?: ReleaseDetailComponent
+    /**
      * The `releases.metadata` of the workspace and its plugins, merged. The releases plugin adds
      * it to the `sanity.releaseMetadata` schema type, without fields named like a core field.
      * Empty when no workspace or plugin configured any.
@@ -1533,6 +1539,14 @@ export type DefaultPluginsWorkspaceOptions = {
      * Actions for releases.
      */
     actions?: ReleaseActionComponent[] | ReleaseActionsResolver
+    /**
+     * A component Studio renders under the release description on the release page while
+     * `beta.variants` is enabled. It receives the release, with its metadata, and the documents in
+     * the release. The workspace overrides plugins, and a later plugin overrides an earlier one.
+     *
+     * @beta
+     */
+    detail?: ReleaseDetailComponent
     /**
      * Fields stored on release metadata, with the fieldsets, groups and validation that
      * organize them. They are added to the `sanity.releaseMetadata` schema type, and Studio
