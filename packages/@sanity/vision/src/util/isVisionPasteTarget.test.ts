@@ -66,6 +66,23 @@ describe('isVisionPasteTarget', () => {
     expect(pasteOn(line, vision)).toBe(true)
   })
 
+  it('leaves a dialog in vision alone', () => {
+    const vision = renderVision()
+    const dialog = vision.appendChild(document.createElement('dialog'))
+    const content = dialog.appendChild(document.createElement('div'))
+
+    expect(pasteOn(content, vision)).toBe(false)
+  })
+
+  it('leaves a popover in vision alone', () => {
+    const vision = renderVision()
+    const popover = vision.appendChild(document.createElement('div'))
+    popover.setAttribute('popover', 'auto')
+    const content = popover.appendChild(document.createElement('div'))
+
+    expect(pasteOn(content, vision)).toBe(false)
+  })
+
   it('claims a paste with nothing focused', () => {
     expect(pasteOn(document.body, renderVision())).toBe(true)
   })
