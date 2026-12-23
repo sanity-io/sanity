@@ -63,7 +63,7 @@ export function ImportErrorScreen(props: {error: Error; eventId?: string; autoRe
                       <Code
                         size={1}
                         style={{
-                          fontWeight: 'var(--sui-bold)',
+                          fontWeight: 'var(--sui-weight-bold)',
                         }}
                         trim
                       >

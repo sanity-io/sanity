@@ -62,7 +62,7 @@ export function FallbackErrorScreen(props: {
                       <Code
                         size={1}
                         style={{
-                          fontWeight: 'var(--sui-bold)',
+                          fontWeight: 'var(--sui-weight-bold)',
                         }}
                         trim
                       >
