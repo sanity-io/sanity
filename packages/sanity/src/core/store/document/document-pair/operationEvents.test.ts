@@ -1,9 +1,13 @@
 import {type SanityClient} from '@sanity/client'
-import {of} from 'rxjs'
-import {afterEach, describe, expect, it, vi} from 'vitest'
+import {filter, firstValueFrom, NEVER, of, Subject, throwError} from 'rxjs'
+import {afterEach, describe, expect, it, onTestFinished, vi} from 'vitest'
 
+import {createMockSanityClientAsClient} from '../../../../../test/mocks/mockSanityClient'
 import {createSchema} from '../../../schema/createSchema'
+import {getIdPair} from '../../../util/draftUtils'
+import {type HistoryStore} from '../../history/createHistoryStore'
 import {editOperations} from './editOperations'
+import {operationEvents} from './operationEvents'
 import {type OperationsAPI} from './operations/types'
 
 const schema = createSchema({
@@ -94,5 +98,118 @@ describe('operationEvents', () => {
 
     subscriptionA.unsubscribe()
     subscriptionB.unsubscribe()
+  })
+
+  describe('executeAsync', () => {
+    /** Each dataset gets an `operationEvents` of its own, so the tests don't share one. */
+    function createStore(dataset: string, restore: HistoryStore['restore']) {
+      const ctx = {
+        client: createMockSanityClientAsClient({}, {dataset}),
+        historyStore: {restore} as HistoryStore,
+        schema,
+      }
+
+      /** Subscribes to the operations of a document, as a document pane does while it is open. */
+      async function openDocument(id: string, release?: string) {
+        const operations$ = editOperations(ctx, getIdPair(id, {version: release}), 'tasks.task')
+        const subscription = operations$.subscribe()
+        onTestFinished(() => subscription.unsubscribe())
+
+        return {
+          operations: await firstValueFrom(
+            operations$.pipe(filter((api) => !api.restore.disabled)),
+          ),
+          close: () => subscription.unsubscribe(),
+        }
+      }
+
+      return {ctx, openDocument}
+    }
+
+    it('resolves with the outcome of the request', async () => {
+      const restore = vi
+        .fn<HistoryStore['restore']>()
+        .mockReturnValueOnce(of(undefined))
+        .mockReturnValueOnce(throwError(() => new Error('The request failed')))
+      const {operations} = await createStore('async-outcome', restore).openDocument('task-1')
+
+      expect(await operations.restore.executeAsync('revision-1')).toEqual({type: 'success'})
+      expect(await operations.restore.executeAsync('revision-2')).toEqual({
+        type: 'error',
+        error: new Error('The request failed'),
+      })
+    })
+
+    it('resolves as cancelled when a newer operation on the document replaces it', async () => {
+      const {operations} = await createStore('async-cancelled', () => NEVER).openDocument('task-1')
+
+      const outcome = operations.restore.executeAsync('revision-1')
+      operations.patch.execute([{set: {title: 'Typed'}}])
+
+      expect(await outcome).toEqual({type: 'cancelled'})
+    })
+
+    it('does not take the outcome of the same operation in another release for its own', async () => {
+      const restore = vi
+        .fn<HistoryStore['restore']>()
+        .mockReturnValueOnce(NEVER)
+        .mockReturnValueOnce(of(undefined))
+      const {openDocument} = createStore('async-releases', restore)
+      const summer = await openDocument('task-1', 'rSummer')
+      const winter = await openDocument('task-1', 'rWinter')
+
+      const summerOutcome = summer.operations.restore.executeAsync('revision-1')
+      const winterOutcome = winter.operations.restore.executeAsync('revision-1')
+
+      expect(await summerOutcome).toEqual({type: 'cancelled'})
+      expect(await winterOutcome).toEqual({type: 'success'})
+    })
+
+    it('is not settled by a commit, or by the same operation on another document', async () => {
+      const restore$ = new Subject<void>()
+      const restore = vi
+        .fn<HistoryStore['restore']>()
+        .mockReturnValueOnce(restore$)
+        .mockReturnValueOnce(throwError(() => new Error('The request failed')))
+      const {openDocument} = createStore('async-unrelated', restore)
+      const document = await openDocument('task-1')
+      const otherDocument = await openDocument('task-2')
+
+      const outcome = document.operations.restore.executeAsync('revision-1')
+      document.operations.commit.execute()
+      otherDocument.operations.restore.execute('revision-1')
+      restore$.complete()
+
+      expect(await outcome).toEqual({type: 'success'})
+    })
+
+    it('keeps the operation running when the document is closed', async () => {
+      const restore$ = new Subject<void>()
+      const store = createStore('async-closed', () => restore$)
+      const {operations, close} = await store.openDocument('task-1')
+
+      const outcome = operations.restore.executeAsync('revision-1')
+      close()
+      expect(restore$.observed).toBe(true)
+      restore$.complete()
+
+      expect(await outcome).toEqual({type: 'success'})
+    })
+
+    it('does not report a cancelled operation to the listeners of operation events', async () => {
+      const {ctx, openDocument} = createStore('async-events', () => NEVER)
+      const {operations} = await openDocument('task-1')
+      const events: string[] = []
+      const subscription = operationEvents(ctx).subscribe(({type, args}) =>
+        events.push(`${args.operationName}: ${type}`),
+      )
+      onTestFinished(() => subscription.unsubscribe())
+
+      const outcome = operations.restore.executeAsync('revision-1')
+      operations.patch.execute([{set: {title: 'Typed'}}])
+      await outcome
+
+      expect(new Set(events)).toEqual(new Set(['patch: success', 'commit: success']))
+    })
   })
 })

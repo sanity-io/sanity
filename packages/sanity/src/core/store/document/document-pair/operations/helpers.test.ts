@@ -75,6 +75,23 @@ describe('TARGET_NOT_FOUND_OPERATIONS', () => {
   })
 })
 
+describe('executeAsync of an operation that cannot run', () => {
+  it.each([
+    ['is not ready', GUARDED, 'Called restore before it was ready.'],
+    [
+      'has no target',
+      TARGET_NOT_FOUND_OPERATIONS,
+      'Cannot execute "restore": the selected target (release or variant) does not contain this document.',
+    ],
+  ])('resolves with the error `execute` throws when it %s', async (_, operations, message) => {
+    expect(() => operations.restore.execute('revision-1')).toThrow(message)
+    expect(await operations.restore.executeAsync('revision-1')).toEqual({
+      type: 'error',
+      error: new Error(message),
+    })
+  })
+})
+
 describe('hasSameDisabledState', () => {
   it('treats two apis created from different revisions of the same document as equal', () => {
     const first = createOperationsAPI(

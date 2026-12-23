@@ -1,10 +1,21 @@
 import {type SanityClient} from '@sanity/client'
 import {type Schema} from '@sanity/types'
-import {asyncScheduler, defer, EMPTY, merge, type Observable, of, Subject, timer} from 'rxjs'
+import {
+  asyncScheduler,
+  defer,
+  EMPTY,
+  firstValueFrom,
+  merge,
+  type Observable,
+  of,
+  Subject,
+  timer,
+} from 'rxjs'
 import {
   catchError,
   concatMap,
   filter,
+  finalize,
   groupBy,
   last,
   map,
@@ -32,7 +43,7 @@ import {duplicate} from './operations/duplicate'
 import {patch} from './operations/patch'
 import {publish} from './operations/publish'
 import {restore} from './operations/restore'
-import {type OperationArgs, type OperationsAPI} from './operations/types'
+import {type OperationArgs, type OperationOutcome, type OperationsAPI} from './operations/types'
 import {unpublish} from './operations/unpublish'
 import {del as serverDel} from './serverOperations/delete'
 import {discardChanges as serverDiscardChanges} from './serverOperations/discardChanges'
@@ -90,6 +101,9 @@ const execute = (
 }
 
 const operationCalls$ = new Subject<ExecuteArgs>()
+
+// The calls that stopped running, including the ones a newer operation replaced, which emit no event
+const endedCalls$ = new Subject<ExecuteArgs>()
 
 /** @internal */
 export function emitOperation(
@@ -197,7 +211,7 @@ export const operationEvents = memoize(
             // although it might look like a bug, dropping pending async operations here is actually a feature
             // E.g. if the user types `publish` which is async and then starts patching (sync) then the publish
             // should be cancelled
-            switchMap(runOperation),
+            switchMap((args) => runOperation(args).pipe(finalize(() => endedCalls$.next(args)))),
           ),
         ),
       ),
@@ -227,3 +241,45 @@ export const operationEvents = memoize(
     // getClientCredentialSegments.
     createMemoKey(getClientCredentialSegments(ctx.client)),
 )
+
+/**
+ * Emits an operation like {@link emitOperation}, and resolves with the outcome of this call. A
+ * failure is an outcome too, not a rejection.
+ *
+ * @internal
+ */
+export function emitOperationAsync(
+  ctx: Pick<OperationArgs, 'client' | 'historyStore' | 'schema'>,
+  operationName: keyof OperationsAPI,
+  idPair: IdPair,
+  typeName: string,
+  extraArgs: any[],
+): Promise<OperationOutcome> {
+  const call: ExecuteArgs = {
+    operationName,
+    idPair,
+    typeName,
+    storeKey: getOperationStoreKey(ctx.client),
+    extraArgs,
+  }
+
+  // Listen before emitting: the operation can complete synchronously, and it only runs while
+  // something listens to `operationEvents`, which the calling component may stop doing.
+  const outcome = firstValueFrom(
+    merge(
+      operationEvents(ctx).pipe(
+        filter((result) => result.args === call),
+        map((result): OperationOutcome =>
+          result.type === 'success' ? {type: 'success'} : {type: 'error', error: result.error},
+        ),
+      ),
+      endedCalls$.pipe(
+        filter((endedCall) => endedCall === call),
+        map((): OperationOutcome => ({type: 'cancelled'})),
+      ),
+    ),
+  )
+  operationCalls$.next(call)
+
+  return outcome
+}

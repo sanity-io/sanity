@@ -12,8 +12,16 @@ import {useMemoizedDocumentPairTarget} from './useMemoizedDocumentPairTarget'
  * @internal
  * `version` accepts either a plain version name (release/bundle) or a {@link DocumentPairTarget}
  * declaring the resolved target of the selected perspective/variant. With the guarded target
- * kinds (`unresolved`, `target-missing`) the returned operations are disabled and throw if
+ * kinds (`unresolved`, `target-missing`) the returned operations are disabled and fail if
  * executed, instead of silently operating on the base draft/published pair.
+ *
+ * To act on the result of an operation, await `executeAsync` instead of calling `execute`:
+ *
+ * ```ts
+ * const {duplicate} = useDocumentOperation(id, type)
+ * const outcome = await duplicate.executeAsync(newId)
+ * if (outcome.type === 'success') navigateIntent('edit', {id: newId, type})
+ * ```
  */
 export function useDocumentOperation(
   publishedDocId: string,
