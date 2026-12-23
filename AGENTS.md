@@ -35,6 +35,15 @@ nearest README, or here when it has no better home.
 - `pnpm lint:fix` formats and fixes lint, and `pnpm lint` includes the TypeScript type check.
   There is no separate `tsc` step.
 
+## Studio skills in `.agents/skills`
+
+- `react-rx-hook-audit`: react-rx hooks with churning observables or extra re-renders.
+- `sanity-bench`: run and read the Studio performance benchmarks.
+- `sanity-radar`: query the Studio Radar dashboard data.
+- `sanity-radar-investigate`: investigate a suspected performance regression.
+- `sanity-visual-regression`: add Chromatic stories and visual coverage.
+- `sanity-visual-coverage`: check whether changed UI is covered by Chromatic.
+
 ## Coding standards
 
 ### Do not weaken the linter
