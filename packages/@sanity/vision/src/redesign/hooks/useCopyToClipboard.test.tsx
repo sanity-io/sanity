@@ -5,7 +5,8 @@ import {useCopyToClipboard} from './useCopyToClipboard'
 
 const toastMocks = vi.hoisted(() => ({push: vi.fn()}))
 
-vi.mock('@sanity/ui/toast', () => ({
+vi.mock('ui5', async (importOriginal) => ({
+  ...(await importOriginal()),
   useToast: () => toastMocks,
 }))
 
@@ -57,7 +58,7 @@ describe('useCopyToClipboard', () => {
     expect(document.querySelector('textarea')).toBeNull()
     expect(document.activeElement).toBe(button)
     expect(toastMocks.push).toHaveBeenCalledWith(
-      expect.objectContaining({status: 'success', title: 'Copied'}),
+      expect.objectContaining({tone: 'positive', title: 'Copied'}),
     )
   })
 
@@ -75,7 +76,7 @@ describe('useCopyToClipboard', () => {
     expect(document.activeElement).toBe(button)
     expect(toastMocks.push).toHaveBeenCalledWith(
       expect.objectContaining({
-        status: 'error',
+        tone: 'critical',
         title: 'Copying to the clipboard is not allowed here',
       }),
     )

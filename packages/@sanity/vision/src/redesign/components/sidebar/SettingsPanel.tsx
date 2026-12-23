@@ -1,10 +1,9 @@
 import {RestoreIcon} from '@sanity/icons/Restore'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {useToast} from '@sanity/ui/toast'
 import {dequal} from 'dequal/lite'
 import {type ChangeEvent, useCallback, useRef, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Button, VStack, Select, TextArea} from 'ui5'
+import {Text, Box, Flex, Button, VStack, Select, TextArea, useToast} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -285,8 +284,7 @@ export function SettingsPanel() {
     actorRef.send({type: 'storage.clear'})
     telemetry.settingsChanged('storage-cleared')
     toast.push({
-      closable: true,
-      status: 'success',
+      tone: 'positive',
       title: t('vision.settings.clear-storage.success'),
     })
   }, [actorRef, t, telemetry, toast])
