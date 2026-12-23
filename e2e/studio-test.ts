@@ -31,7 +31,7 @@ class _TestSanityContext {
     if (this.documentIds.size === 0) return
     await sanityClient.delete({
       query: '*[_id in $ids]',
-      params: {ids: [...this.documentIds].map((id) => `drafts.${id}`)},
+      params: {ids: [...this.documentIds].flatMap((id) => [id, `drafts.${id}`])},
     })
   }
 }

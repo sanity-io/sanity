@@ -118,7 +118,9 @@ test.describe('Menu item selected indicator', () => {
     await expectCheckmark(page.getByRole('menuitem', {name: 'Alert action'}), true)
   })
 
-  test('clicking a menu item with hideSelectionIndicator runs its action', async ({page}) => {
+  test('menu item with hideSelectionIndicator does not show selection indicator', async ({
+    page,
+  }) => {
     // Open the context menu
     await page.getByTestId('pane-context-menu-button').click()
 
@@ -131,5 +133,9 @@ test.describe('Menu item selected indicator', () => {
 
     await noSelectionIndicator.click()
     await actionRan
+
+    await page.getByTestId('pane-context-menu-button').click()
+    await expect(noSelectionIndicator).toBeVisible()
+    await expectCheckmark(noSelectionIndicator, false)
   })
 })

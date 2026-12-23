@@ -10,6 +10,11 @@ function isListenRequest(request: Request): boolean {
   return request.url().includes('data/listen')
 }
 
+function isAuthorListListener(url: string): boolean {
+  const decodedUrl = decodeURIComponent(url)
+  return decodedUrl.includes('listen-search-query') && decodedUrl.includes('"author"')
+}
+
 test(`navigating between document type lists does not leak listener connections`, async ({
   page,
   browserName,
@@ -79,7 +84,11 @@ test(`navigating between document type lists does not leak listener connections`
   )
 
   await openTypeList('Author')
-  await expect.poll(() => [...openListenerUrls.values()].some((count) => count > 0)).toBe(true)
+  await expect
+    .poll(() =>
+      [...openListenerUrls].some(([url, count]) => count > 0 && isAuthorListListener(url)),
+    )
+    .toBe(true)
   await expectNoDuplicatedListeners()
 
   // A sort change rebuilds the list query, which must close its old listener

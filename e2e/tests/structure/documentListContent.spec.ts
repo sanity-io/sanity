@@ -1,9 +1,10 @@
-import {expect, type Page} from '@playwright/test'
+import {errors, expect, type Page} from '@playwright/test'
 import {type SanityClient} from '@sanity/client'
 
 import {createUniqueDocument} from '../../helpers/createUniqueDocument'
 import {clearPreference} from '../../helpers/preferences'
 import {uniqueSearchWord} from '../../helpers/uniqueSearchWord'
+import {escapeRegExp} from '../../helpers/variants'
 import {test} from '../../studio-test'
 
 const AUTHOR_SORT_KEY = 'studio.structure-tool.sort-order.author'
@@ -42,7 +43,7 @@ async function createAuthorDraft(
 }
 
 function containing(name: string): RegExp {
-  return new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+  return new RegExp(escapeRegExp(name))
 }
 
 function pause(milliseconds: number): Promise<void> {
@@ -106,6 +107,16 @@ async function waitUntilSearchable(sanityClient: SanityClient, word: string, cou
     .toBe(count)
 }
 
+// The list's first fetch must already see the documents; they never arrive as listener events
+async function waitUntilQueryable(sanityClient: SanityClient, ids: string[]) {
+  await expect
+    .poll(() => sanityClient.fetch<number>('count(*[_id in $ids])', {ids}), {
+      intervals: [500, 1_000, 2_000],
+      timeout: 30_000,
+    })
+    .toBe(ids.length)
+}
+
 test.describe('Document list content', () => {
   test('searching shows only the matching documents and clearing the search restores the list', async ({
     page,
@@ -120,6 +131,7 @@ test.describe('Document list content', () => {
     const otherId = await createAuthorDraft(sanityClient, _testContext, {
       name: listedName(otherWord, 'other'),
     })
+    await waitUntilQueryable(sanityClient, [`drafts.${matchingId}`, `drafts.${otherId}`])
     await waitUntilSearchable(sanityClient, matchingWord, 1)
 
     await openAuthorList(page)
@@ -178,6 +190,7 @@ test.describe('Document list content', () => {
     const baselineId = await createAuthorDraft(sanityClient, _testContext, {
       name: listedName(uniqueSearchWord(), 'baseline'),
     })
+    await waitUntilQueryable(sanityClient, [`drafts.${baselineId}`])
     await openAuthorList(page)
     await expect(documentRow(page, baselineId)).toBeVisible()
 
@@ -186,9 +199,12 @@ test.describe('Document list content', () => {
 
     const row = documentRow(page, documentId)
     // A creation that lands while the listener reconnects is only fetched on the next mutation
-    await row
-      .waitFor({state: 'visible', timeout: 10_000})
-      .catch(() => sanityClient.patch(`drafts.${documentId}`).set({role: 'designer'}).commit())
+    await row.waitFor({state: 'visible', timeout: 10_000}).catch((error: unknown) => {
+      if (error instanceof errors.TimeoutError) {
+        return sanityClient.patch(`drafts.${documentId}`).set({role: 'designer'}).commit()
+      }
+      throw error
+    })
     await expect(row).toBeVisible({timeout: 30_000})
     await expect(row).toContainText(name)
 
@@ -207,11 +223,41 @@ test.describe('Document list content', () => {
       name,
       role: 'developer',
     })
+    await waitUntilQueryable(sanityClient, [`drafts.${documentId}`])
 
     await openAuthorList(page)
 
     const row = documentRow(page, documentId)
     await expect(row).toContainText(name)
     await expect(row).toContainText('Developer')
+  })
+
+  test('a document with a published version and a draft shows as one row with both statuses', async ({
+    page,
+    sanityClient,
+    _testContext,
+  }) => {
+    const word = uniqueSearchWord()
+    const documentId = _testContext.getUniqueDocumentId()
+    await createUniqueDocument(sanityClient, {
+      _type: 'author',
+      _id: documentId,
+      name: listedName(word, 'published'),
+    })
+    await createUniqueDocument(sanityClient, {
+      _type: 'author',
+      _id: `drafts.${documentId}`,
+      name: listedName(word, 'edited'),
+    })
+    await waitUntilQueryable(sanityClient, [documentId, `drafts.${documentId}`])
+
+    await openAuthorList(page)
+
+    const row = documentRow(page, documentId)
+    await expect(row).toHaveCount(1)
+    await expect(row).toContainText(listedName(word, 'edited'))
+    const statusIndicator = row.getByTestId('document-status-indicator')
+    await expect(statusIndicator.locator('[data-status="draft"]')).toBeVisible()
+    await expect(statusIndicator.locator('[data-status="published"]')).toBeVisible()
   })
 })
