@@ -4,7 +4,6 @@ import {type ReactNode, useState} from 'react'
 import {Text} from 'ui5'
 
 import {ErrorBoundary} from '../../../../ui-components/errorBoundary/ErrorBoundary'
-import {type ReleaseDetailProps} from '../../../config/releases/detail'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useWorkspace} from '../../../studio/workspace'
 import {releasesLocaleNamespace} from '../../i18n'
@@ -51,8 +50,6 @@ export function ReleaseDetailSlot({
   if (typeof Detail === 'undefined') return null
   if (documentsError) return <ReleaseCustomDataError />
 
-  const detailRelease: ReleaseDetailProps['release'] = release
-
   return (
     <ReleaseDetailBoundary key={release._id}>
       {loading ? (
@@ -60,7 +57,7 @@ export function ReleaseDetailSlot({
           <Skeleton animated radius={2} style={{height: DETAIL_SKELETON_HEIGHT}} />
         </div>
       ) : (
-        <Detail release={detailRelease} documents={documents} />
+        <Detail release={release} documents={documents} />
       )}
     </ReleaseDetailBoundary>
   )
