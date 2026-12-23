@@ -139,11 +139,6 @@
       "sourceType": "github",
       "computedHash": "320eaf861e3a0a923bfaad0726cb311a3fe30093378f8d26c89b9c5ae5c42b35"
     },
-    "product-copy": {
-      "source": "git@github.com:sanity-labs/internal-skills.git",
-      "sourceType": "git",
-      "computedHash": "b05fe3315ddf338551a759618f7f682ab6baf33184f97bbd65ef31826b0eab5a"
-    },
     "prototype": {
       "source": "emilkowalski/skills",
       "sourceType": "github",
