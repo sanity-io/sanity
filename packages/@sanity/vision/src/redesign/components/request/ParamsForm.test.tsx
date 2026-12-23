@@ -209,7 +209,7 @@ describe('ParamsForm', () => {
     )
     // The document types are listed by an autocomplete, the options of a string by its suggestions
     fireEvent.focus(within(field('type')).getByRole('combobox'))
-    fireEvent.click(within(field('type')).getByLabelText('Open'))
+    fireEvent.click(within(field('type')).getByLabelText('vision.combobox.show-options'))
     expect(optionTexts()).toEqual(['author', 'post'])
     const statusInput = within(field('status')).getByRole('combobox')
     const list = document.getElementById(statusInput.getAttribute('list') || '')
@@ -253,29 +253,31 @@ describe('ParamsForm', () => {
     expect(params()).toEqual({title: 'x'})
   })
 
-  it('narrows the document types to what is typed, and picks one from the list', async () => {
-    const {field, params} = renderForm('*[_type == $type]')
+  it('narrows the document types to what is typed, and picks one from the list', () => {
+    const {field, params, onSubmit} = renderForm('*[_type == $type]')
     const typeInput = within(field('type')).getByRole('combobox')
     fireEvent.focus(typeInput)
     fireEvent.change(typeInput, {target: {value: 'AU'}})
     expect(optionTexts()).toEqual(['author'])
     expect(params()).toEqual({type: 'AU'})
 
+    // Focus stays in the input; the highlighted option is its active descendant
     fireEvent.keyDown(typeInput, {key: 'ArrowDown'})
-    const [listbox] = screen
-      .getAllByRole('listbox', {hidden: true})
-      .filter((element) => !(element instanceof HTMLDataListElement))
-    fireEvent.keyDown(within(listbox).getByRole('option', {hidden: true}), {key: 'Enter'})
-    await waitFor(() => expect(params()).toEqual({type: 'author'}))
+    const [option] = screen.getAllByRole('option', {hidden: true})
+    expect(typeInput.getAttribute('aria-activedescendant')).toBe(option.id)
+    expect(option.getAttribute('aria-selected')).toBe('true')
+    fireEvent.keyDown(typeInput, {key: 'Enter'})
+    expect(params()).toEqual({type: 'author'})
     expect(typeInput).toHaveProperty('value', 'author')
     expect(typeInput.getAttribute('aria-expanded')).toBe('false')
+    expect(onSubmit).not.toHaveBeenCalled()
   })
 
   it('lists every document type when a filled value opens the list', () => {
     const {field} = renderForm('*[_type == $type]', '{"type": "post"}')
     const typeInput = within(field('type')).getByRole('combobox')
     fireEvent.focus(typeInput)
-    fireEvent.click(within(field('type')).getByLabelText('Open'))
+    fireEvent.click(within(field('type')).getByLabelText('vision.combobox.show-options'))
     expect(optionTexts()).toEqual(['author', 'post'])
     expect(typeInput).toHaveProperty('value', 'post')
   })
@@ -289,15 +291,12 @@ describe('ParamsForm', () => {
     const types = createSearch.mock.calls.at(-1)?.[0] as {name: string}[]
     expect(types.map((type) => type.name)).toEqual(['author'])
     expect(createSearch.mock.calls.at(-1)?.[2]).toEqual({tag: 'vision.document-id'})
-    fireEvent.click(within(field('authorId')).getByLabelText('Open'))
+    // The hits show in the list typing opened
     await waitFor(() => expect(optionTexts()).toEqual(['Ash author-1']))
 
     fireEvent.keyDown(input, {key: 'ArrowDown'})
-    const [listbox] = screen
-      .getAllByRole('listbox', {hidden: true})
-      .filter((element) => !(element instanceof HTMLDataListElement))
-    fireEvent.keyDown(within(listbox).getByRole('option', {hidden: true}), {key: 'Enter'})
-    await waitFor(() => expect(params()).toEqual({authorId: 'author-1'}))
+    fireEvent.keyDown(input, {key: 'Enter'})
+    expect(params()).toEqual({authorId: 'author-1'})
   })
 
   it('searches every document type when the query does not name one', async () => {
@@ -325,7 +324,6 @@ describe('ParamsForm', () => {
     act(() => {
       held[1]?.next?.({hits: [{hit: {_id: 'author-2', _type: 'author'}}]})
     })
-    fireEvent.click(within(field('authorId')).getByLabelText('Open'))
     await waitFor(() => expect(optionTexts()).toEqual(['Ash author-2']))
     act(() => {
       held[0]?.next?.({hits: [{hit: {_id: 'author-1', _type: 'author'}}]})
