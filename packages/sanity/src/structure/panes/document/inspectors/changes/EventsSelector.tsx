@@ -8,6 +8,7 @@ import {Flex} from 'ui5'
 import {LoadingBlock} from '../../../../../core/components/loadingBlock/LoadingBlock'
 import {ScrollContainer} from '../../../../../core/components/scroll/scrollContainer'
 import {useEvents} from '../../../../../core/store/events/EventsProvider'
+import {getNewestSelectableEventId} from '../../../../../core/store/events/resolveRevisions'
 import {
   isDeleteDocumentGroupEvent,
   isDeleteDocumentVersionEvent,
@@ -19,6 +20,7 @@ import {EventsTimeline} from '../../timeline/events/EventsTimeline'
 import {TimelineError} from '../../timeline/TimelineError'
 import {useDocumentPane} from '../../useDocumentPane'
 import {scroller} from './Scroller.css'
+import {useSelectedRevision} from './useSelectedRevision'
 
 export function EventsSelector({showList}: {showList: boolean}) {
   const [scrollRef, setScrollRef] = useState<HTMLDivElement | null>(null)
@@ -38,17 +40,9 @@ export function EventsSelector({showList}: {showList: boolean}) {
     },
     [listHeight],
   )
-  const {
-    events,
-    nextCursor,
-    loading,
-    error,
-    revision,
-    lastNonDeletedRevId,
-    loadMoreEvents,
-    findRangeForRevision,
-    expandEvent,
-  } = useEvents()
+  const {events, nextCursor, loading, error, loadMoreEvents, findRangeForRevision, expandEvent} =
+    useEvents()
+  const revision = useSelectedRevision()
 
   const {t} = useTranslation('studio')
   const toast = useToast()
@@ -101,7 +95,7 @@ export function EventsSelector({showList}: {showList: boolean}) {
                   events={events}
                   fetchEventChildren={expandEvent}
                   hasMoreEvents={Boolean(nextCursor)}
-                  selectedEventId={revision?.revisionId || lastNonDeletedRevId || undefined}
+                  selectedEventId={revision?.revisionId || getNewestSelectableEventId(events)}
                   onLoadMore={loadMoreEvents}
                   onSelect={selectRev}
                   listMaxHeight={`${listHeight}px`}
