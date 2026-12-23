@@ -60,6 +60,7 @@ import {
   draftsEnabledReducer,
   eventsAPIReducer,
   fileAssetSourceResolver,
+  hasReleasePropertiesConfig,
   imageAssetSourceResolver,
   initialCollapseArrayItems,
   initialDocumentActions,
@@ -76,6 +77,7 @@ import {
   reactActivityModeEnabledReducer,
   releaseActionsReducer,
   releaseDetailReducer,
+  releasePropertiesReducer,
   releaseBackgroundListenersEnabledReducer,
   resolveProductionUrlReducer,
   scheduledDraftsEnabledReducer,
@@ -727,6 +729,17 @@ function buildWorkspace({
     : Promise.resolve(undefined)
 
   const releaseDetail = releaseDetailReducer({config, initialValue: undefined})
+  const releaseProperties: NonNullable<Workspace['releases']>['properties'] =
+    hasReleasePropertiesConfig(config)
+      ? (partialContext, defaultProperties) =>
+          resolveConfigProperty({
+            config,
+            context: {...context, ...partialContext},
+            initialValue: defaultProperties,
+            propertyName: 'releases.properties',
+            reducer: releasePropertiesReducer,
+          })
+      : undefined
 
   return {
     ...workspaceMetadata,
@@ -978,9 +991,15 @@ function buildWorkspace({
               reducer: releaseActionsReducer,
             }),
           detail: releaseDetail,
+          properties: releaseProperties,
           metadata: releaseMetadata,
         }
-      : {enabled: true, detail: releaseDetail, metadata: releaseMetadata},
+      : {
+          enabled: true,
+          detail: releaseDetail,
+          properties: releaseProperties,
+          metadata: releaseMetadata,
+        },
   }
 }
 
