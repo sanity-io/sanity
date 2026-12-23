@@ -8,7 +8,7 @@ import {getIdPair} from '../../../util/draftUtils'
 import {type HistoryStore} from '../../history/createHistoryStore'
 import {editOperations} from './editOperations'
 import {operationEvents} from './operationEvents'
-import {type OperationsAPI} from './operations/types'
+import {type OperationOutcome, type OperationsAPI} from './operations/types'
 
 const schema = createSchema({
   name: 'default',
@@ -182,6 +182,30 @@ describe('operationEvents', () => {
 
       expect(await outcome).toEqual({type: 'success'})
     })
+
+    it.each<OperationOutcome>([
+      {type: 'success'},
+      {type: 'error', error: new Error('The request failed')},
+    ])(
+      'resolves with $type when a listener answers it with another operation',
+      async (expected) => {
+        const restore$ = new Subject<void>()
+        const {ctx, openDocument} = createStore(`async-answered-${expected.type}`, () => restore$)
+        const {operations} = await openDocument('task-1')
+        const subscription = operationEvents(ctx).subscribe(({args}) => {
+          if (args.operationName === 'restore') {
+            operations.patch.execute([{set: {title: 'Follow-up'}}])
+          }
+        })
+        onTestFinished(() => subscription.unsubscribe())
+
+        const outcome = operations.restore.executeAsync('revision-1')
+        if (expected.type === 'error') restore$.error(expected.error)
+        else restore$.complete()
+
+        expect(await outcome).toEqual(expected)
+      },
+    )
 
     it('keeps the operation running when the document is closed', async () => {
       const restore$ = new Subject<void>()

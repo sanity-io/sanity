@@ -17,6 +17,7 @@ import {
   filter,
   finalize,
   groupBy,
+  ignoreElements,
   last,
   map,
   mergeMap,
@@ -102,8 +103,8 @@ const execute = (
 
 const operationCalls$ = new Subject<ExecuteArgs>()
 
-// The calls that stopped running, including the ones a newer operation replaced, which emit no event
-const endedCalls$ = new Subject<ExecuteArgs>()
+// How each call ended, including the ones a newer operation replaced, which emit no event
+const callOutcomes$ = new Subject<{call: ExecuteArgs; outcome: OperationOutcome}>()
 
 /** @internal */
 export function emitOperation(
@@ -191,6 +192,16 @@ export const operationEvents = memoize(
         }),
         map((): IntermediarySuccess => ({type: 'success', args})),
         catchError((err): Observable<IntermediaryError> => of({type: 'error', args, error: err})),
+        // Announced before the listeners get the event: one of them can start another operation on
+        // the document right away, which ends this one as cancelled
+        tap((result) =>
+          callOutcomes$.next({
+            call: args,
+            outcome:
+              result.type === 'success' ? {type: 'success'} : {type: 'error', error: result.error},
+          }),
+        ),
+        finalize(() => callOutcomes$.next({call: args, outcome: {type: 'cancelled'}})),
       )
 
     const result$: Observable<IntermediarySuccess | IntermediaryError> = operationCalls$.pipe(
@@ -211,7 +222,7 @@ export const operationEvents = memoize(
             // although it might look like a bug, dropping pending async operations here is actually a feature
             // E.g. if the user types `publish` which is async and then starts patching (sync) then the publish
             // should be cancelled
-            switchMap((args) => runOperation(args).pipe(finalize(() => endedCalls$.next(args)))),
+            switchMap(runOperation),
           ),
         ),
       ),
@@ -267,15 +278,10 @@ export function emitOperationAsync(
   // something listens to `operationEvents`, which the calling component may stop doing.
   const outcome = firstValueFrom(
     merge(
-      operationEvents(ctx).pipe(
-        filter((result) => result.args === call),
-        map((result): OperationOutcome =>
-          result.type === 'success' ? {type: 'success'} : {type: 'error', error: result.error},
-        ),
-      ),
-      endedCalls$.pipe(
-        filter((endedCall) => endedCall === call),
-        map((): OperationOutcome => ({type: 'cancelled'})),
+      operationEvents(ctx).pipe(ignoreElements()),
+      callOutcomes$.pipe(
+        filter((ended) => ended.call === call),
+        map((ended) => ended.outcome),
       ),
     ),
   )
