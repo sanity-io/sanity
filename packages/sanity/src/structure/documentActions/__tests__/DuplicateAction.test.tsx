@@ -327,7 +327,9 @@ describe('useDuplicateAction', () => {
     const wrapper = createWrapper(baseWrapper, {}, onNavigate)
     const {result} = renderHook(() => useDuplicateAction(PROPS), {wrapper})
 
-    act(() => result.current?.onHandle?.())
+    act(() => {
+      result.current?.onHandle?.()
+    })
     expect(result.current).toMatchObject({label: 'Duplicating…', disabled: true})
 
     await act(async () => resolve(outcome))
