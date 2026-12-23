@@ -6,7 +6,7 @@ import {
 } from '@sanity/client'
 import {type CurrentUser} from '@sanity/types'
 import {BehaviorSubject, firstValueFrom, of} from 'rxjs'
-import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
+import {afterAll, afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {stubMessageBusHost} from '../../../../../../test/testUtils/stubMessageBusHost'
 import {promiseWithResolvers} from '../../../../util/promiseWithResolvers'
@@ -167,6 +167,13 @@ function waitForState(
     }),
   ])
 }
+
+// The store keeps its `hashchange` listener for one second after the last unsubscribe
+// (`resetOnRefCountZero`). Let those timers run before Vitest tears jsdom down: removing the
+// listener from a torn down `window` throws, which fails the run even though every test passed.
+afterAll(async () => {
+  await new Promise((resolve) => setTimeout(resolve, 1000))
+})
 
 describe('createLegacyAuthStore: cross-tab sync', () => {
   beforeEach(() => {
