@@ -1,5 +1,6 @@
 import startCase from 'lodash-es/startCase.js'
 
+import {rememberDeclaredPreview} from './preview/createPreviewGetter'
 import * as types from './types'
 import {lazyGetter} from './types/utils'
 
@@ -101,7 +102,9 @@ function compileRegistry(schemaDef: any) {
 
   function extendMember(memberDef: any) {
     ensure(memberDef.type)
-    return registry[memberDef.type].extend(memberDef, extendHelper).get()
+    const member = registry[memberDef.type].extend(memberDef, extendHelper).get()
+    rememberDeclaredPreview(member, memberDef)
+    return member
   }
 
   function add(typeDef: any) {
@@ -111,6 +114,7 @@ function compileRegistry(schemaDef: any) {
     }
     localTypeNames.push(typeDef.name)
     registry[typeDef.name] = registry[typeDef.type].extend(typeDef, extendMember)
+    rememberDeclaredPreview(registry[typeDef.name].get(), typeDef)
   }
 }
 
