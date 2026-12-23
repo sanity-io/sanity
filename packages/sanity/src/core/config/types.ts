@@ -1542,7 +1542,8 @@ export type DefaultPluginsWorkspaceOptions = {
     /**
      * A component Studio renders under the release description on the release page while
      * `beta.variants` is enabled. It receives the release, with its metadata, and the documents in
-     * the release. The workspace overrides plugins, and a later plugin overrides an earlier one.
+     * the release. If the documents fail to load, Studio shows an error in its place. The workspace
+     * overrides plugins, and a later plugin overrides an earlier one.
      *
      * @beta
      */

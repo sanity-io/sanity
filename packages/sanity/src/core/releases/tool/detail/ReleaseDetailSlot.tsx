@@ -8,6 +8,7 @@ import {type ReleaseDetailProps} from '../../../config/releases/detail'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useWorkspace} from '../../../studio/workspace'
 import {releasesLocaleNamespace} from '../../i18n'
+import {ReleaseCustomDataError} from './ReleaseCustomDataError'
 import {type DocumentInRelease} from './types'
 
 const DETAIL_SKELETON_HEIGHT = 72
@@ -32,7 +33,7 @@ function ReleaseDetailBoundary({children}: {children: ReactNode}): React.JSX.Ele
 
 /**
  * Renders the `releases.detail` component under the release description, once the release
- * documents have resolved.
+ * documents have loaded. Shows an error in its place when they fail to load.
  */
 export function ReleaseDetailSlot({
   release,
@@ -47,7 +48,8 @@ export function ReleaseDetailSlot({
 }): React.JSX.Element | null {
   const Detail = useWorkspace().releases?.detail
 
-  if (typeof Detail === 'undefined' || documentsError) return null
+  if (typeof Detail === 'undefined') return null
+  if (documentsError) return <ReleaseCustomDataError />
 
   const detailRelease: ReleaseDetailProps['release'] = release
 

@@ -141,15 +141,27 @@ describe('ReleaseDashboardDetails releases.detail', () => {
     expect(detail).not.toHaveBeenCalled()
   })
 
-  it('renders nothing when the documents failed to load', async () => {
+  it('shows an error in the slot when the documents failed to load', async () => {
     const detail = vi.fn<ReleaseDetailComponent>(() => <div data-testid="custom-detail" />)
 
     await renderDetails({detail, documentsError: true})
 
+    expect(screen.getByTestId('release-custom-data-error')).toHaveTextContent(
+      "Couldn't load custom release data",
+    )
     expect(screen.queryByTestId('custom-detail')).toBeNull()
     expect(screen.queryByTestId('release-detail-skeleton')).toBeNull()
     expect(screen.queryByTestId('release-detail-error')).toBeNull()
     expect(detail).not.toHaveBeenCalled()
+    expect(screen.getByTestId('release-description-display')).toBeInTheDocument()
+    expect(screen.getByTestId('release-detail-metadata')).toBeInTheDocument()
+  })
+
+  it('renders nothing when the documents failed to load and no detail is configured', async () => {
+    await renderDetails({documentsError: true})
+
+    expect(screen.queryByTestId('release-custom-data-error')).toBeNull()
+    expect(screen.getByTestId('release-detail-metadata')).toBeInTheDocument()
   })
 
   it('shows a fallback card when the detail throws and keeps the properties up', async () => {
