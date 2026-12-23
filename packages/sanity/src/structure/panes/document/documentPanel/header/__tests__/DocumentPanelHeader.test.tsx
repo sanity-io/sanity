@@ -4,18 +4,21 @@ import {afterEach, beforeAll, beforeEach, describe, expect, it, type Mock, vi} f
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
 import {type DocumentPresence} from '../../../../../../core/store/presence/types'
+import {usePaneState} from '../../../../../../document-editor/hooks/usePaneState'
 import {usePane} from '../../../../../components/pane/usePane'
 import {usePaneRouter} from '../../../../../components/paneRouter/usePaneRouter'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
-import {useStructureTool} from '../../../../../useStructureTool'
+import {mockDocumentEditorHost} from '../../../__mocks__/documentEditorHost.mock'
 import {type DocumentPaneContextValue} from '../../../DocumentPaneContext'
 import {useDocumentPane} from '../../../useDocumentPane'
+import {useDocumentPaneInfo} from '../../../useDocumentPaneInfo'
 import {DocumentPanelHeader} from '../DocumentPanelHeader'
 
 vi.mock('../../../useDocumentPane')
+vi.mock('../../../useDocumentPaneInfo')
 vi.mock('../../../../../components/pane/usePane')
+vi.mock('../../../../../../document-editor/hooks/usePaneState')
 vi.mock('../../../../../components/paneRouter/usePaneRouter')
-vi.mock('../../../../../useStructureTool')
 
 vi.mock('../DocumentHeaderTitle', () => ({
   DocumentHeaderTitle: () => <span data-testid="document-header-title">Title</span>,
@@ -72,15 +75,23 @@ vi.mock('sanity', async (importOriginal) => {
 // Typed as a partial so every field below is checked against the real context, without
 // having to build the ~40 fields the header never reads.
 const mockUseDocumentPane = useDocumentPane as Mock<() => Partial<DocumentPaneContextValue>>
+const mockUseDocumentPaneInfo = useDocumentPaneInfo as Mock<
+  () => Partial<ReturnType<typeof useDocumentPaneInfo>>
+>
 const mockUsePane = usePane as Mock<typeof usePane>
+const mockUsePaneState = usePaneState as Mock<typeof usePaneState>
 const mockUsePaneRouter = usePaneRouter as Mock<typeof usePaneRouter>
-const mockUseStructureTool = useStructureTool as Mock<typeof useStructureTool>
 
 let wrapper: React.ComponentType<{children: React.ReactNode}>
+
+const host = mockDocumentEditorHost({
+  features: {backButton: false, resizablePanes: true, reviewChanges: true, splitViews: false},
+})
 
 function documentPaneValue(): Partial<DocumentPaneContextValue> {
   return {
     documentId: 'doc-1',
+    host,
     value: {_id: 'drafts.doc-1', _type: 'article'},
     connectionState: 'connected',
     editState: null,
@@ -116,13 +127,12 @@ beforeAll(async () => {
 describe('DocumentPanelHeader', () => {
   beforeEach(() => {
     mockUseDocumentPane.mockReturnValue(documentPaneValue())
+    mockUseDocumentPaneInfo.mockReturnValue({host})
     mockUsePane.mockReturnValue({collapsed: false, isLast: true} as ReturnType<typeof usePane>)
+    mockUsePaneState.mockReturnValue({collapsed: false, isLast: true})
     mockUsePaneRouter.mockReturnValue({index: 0, hasGroupSiblings: false} as ReturnType<
       typeof usePaneRouter
     >)
-    mockUseStructureTool.mockReturnValue({
-      features: {splitViews: false, backButton: false},
-    } as ReturnType<typeof useStructureTool>)
   })
 
   afterEach(() => {
@@ -195,6 +205,7 @@ describe('DocumentPanelHeader', () => {
 
   it('leaves the attribute off the collapsed pane header', async () => {
     mockUsePane.mockReturnValue({collapsed: true, isLast: false} as ReturnType<typeof usePane>)
+    mockUsePaneState.mockReturnValue({collapsed: true, isLast: false})
     // The header shows its title once the snapshots of the (new) document have loaded.
     mockUseDocumentPane.mockReturnValue({
       ...documentPaneValue(),

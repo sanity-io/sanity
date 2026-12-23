@@ -1,8 +1,3 @@
-import {type ComponentType, type ReactNode} from 'react'
-import {type I18nTextRecord} from 'sanity'
-
-import {type Intent} from '../../structureBuilder/Intent'
-
 /**
  * @internal
  */
@@ -74,41 +69,8 @@ export interface PaneResizeCache {
   right: {element: HTMLElement; flex: number; width: number}
 }
 
-export interface _PaneMenuItem {
-  type: 'item'
-  key: string
-
-  disabled?: boolean | {reason: ReactNode}
-  /** When true, hides all icon indicators showing this menu item is selected. */
-  hideSelectionIndicator?: boolean
-  hotkey?: string
-  icon: ComponentType | ReactNode
-  iconRight?: ComponentType | ReactNode
-  intent?: Intent
-  onAction: () => void
-  renderAsButton: boolean
-  selected?: boolean
-  title?: string
-  i18n?: I18nTextRecord<'title'>
-  tone?: 'primary' | 'critical' | 'caution' | 'positive'
-}
-
-export interface _PaneMenuGroup {
-  type: 'group'
-  key: string
-
-  disabled?: boolean | {reason: ReactNode}
-  expanded: boolean
-  icon?: ComponentType | ReactNode
-  title?: string
-  i18n?: I18nTextRecord<'title'>
-  children: _PaneMenuNode[]
-  renderAsButton: boolean
-}
-
-export interface _PaneMenuDivider {
-  type: 'divider'
-  key: string
-}
-
-export type _PaneMenuNode = _PaneMenuItem | _PaneMenuGroup | _PaneMenuDivider
+export type {
+  _PaneMenuGroup,
+  _PaneMenuItem,
+  _PaneMenuNode,
+} from '../../../document-editor/paneMenuNodes'

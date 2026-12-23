@@ -3,15 +3,15 @@ import {type DocumentInspector} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 
 import {createLazyComponent} from '../../../../../core/components/lazy/createLazyComponent'
-import {useStructureTool} from '../../../../useStructureTool'
 import {HISTORY_INSPECTOR_NAME} from '../../constants'
+import {useDocumentPaneInfo} from '../../useDocumentPaneInfo'
 
 const ChangesTabsLazy = createLazyComponent(() => import('./ChangesTabs.lazy'))
 
 export const changesInspector: DocumentInspector = {
   name: HISTORY_INSPECTOR_NAME,
   useMenuItem: () => {
-    const {features} = useStructureTool()
+    const {features} = useDocumentPaneInfo().host
     const {t} = useTranslation()
 
     return {

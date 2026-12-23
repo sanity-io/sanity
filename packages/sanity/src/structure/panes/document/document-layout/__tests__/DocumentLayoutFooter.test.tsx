@@ -4,9 +4,14 @@ import {afterEach, beforeAll, beforeEach, describe, expect, it, type Mock, vi} f
 
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
 import {usePane} from '../../../../components/pane/usePane'
+import {mockDocumentEditorHost} from '../../__mocks__/documentEditorHost.mock'
 import {DocumentLayoutFooter} from '../DocumentLayoutFooter'
 
 vi.mock('../../../../components/pane/usePane')
+
+vi.mock('../../useDocumentPaneInfo', () => ({
+  useDocumentPaneInfo: () => ({host: mockDocumentEditorHost()}),
+}))
 
 vi.mock('../../statusBar/DocumentStatusBar', async () => {
   const {usePortal} = await import('@sanity/ui')

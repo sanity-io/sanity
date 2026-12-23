@@ -22,6 +22,7 @@ import {type PatchEvent} from '../../../core/form/patch/PatchEvent'
 import {type DocumentFormNode} from '../../../core/form/store/types/nodes'
 import {type DocumentSyncState} from '../../../core/hooks/useDocumentSyncState'
 import {type TargetDocumentState} from '../../../core/hooks/useTargetDocumentState'
+import {type DocumentEditorHost} from '../../../document-editor/host'
 import {type View} from '../../structureBuilder/types'
 import {type PaneMenuItem, type PaneMenuItemGroup} from '../../types'
 import {type DocumentHistoryOpenPath} from './__telemetry__/documentPanes.telemetry'
@@ -50,6 +51,8 @@ export interface DocumentPaneContextValue extends Pick<NodeChronologyProps, 'has
   editState: EditStateFor | null
   fieldActions: DocumentFieldAction[]
   focusPath: Path
+  /** What the tool rendering the document provides to it, like Structure's features and pane shell. */
+  host: DocumentEditorHost
   index: number
   inspector: DocumentInspector | null
   inspectors: DocumentInspector[]
@@ -116,6 +119,7 @@ export type DocumentPaneInfoContextValue = Pick<
   | 'documentIdRaw'
   | 'documentType'
   | 'fieldActions'
+  | 'host'
   | 'index'
   | 'menuItemGroups'
   | 'maximized'

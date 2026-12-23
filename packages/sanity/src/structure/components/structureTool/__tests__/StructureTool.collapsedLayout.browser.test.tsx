@@ -2,7 +2,7 @@ import {configure} from '@chromatic-com/vitest'
 import {defineArrayMember, defineField, defineType, type ObjectSchemaType} from '@sanity/types'
 import noop from 'lodash-es/noop.js'
 import {type EditStateFor, type PluginOptions, type SanityDocument, useSchema} from 'sanity'
-import {DocumentPaneContext} from 'sanity/_singletons'
+import {DocumentPaneContext, DocumentPaneInfoContext} from 'sanity/_singletons'
 import {route, RouterProvider} from 'sanity/router'
 import {Text} from 'ui5'
 import {describe, expect, it, vi} from 'vitest'
@@ -15,6 +15,7 @@ import {StudioLayoutComponent} from '../../../../core/studio/StudioLayoutCompone
 import {EMPTY_ARRAY} from '../../../../core/util/empty'
 import {type DocumentPaneContextValue} from '../../../panes/document/DocumentPaneContext'
 import {DocumentPanel} from '../../../panes/document/documentPanel/DocumentPanel'
+import {useStructureDocumentEditorHost} from '../../../panes/document/structureDocumentEditorHost'
 import {structureTool} from '../../../structureTool'
 import {Pane} from '../../pane/Pane'
 // Scroll offsets and an open menu are what this file asserts, not a visual baseline
@@ -103,6 +104,7 @@ function DocumentPaneLayout({paneKey}: {paneKey: string}) {
     inspector: null,
     documentId: DOCUMENT_ID,
     documentType: 'playlist',
+    host: useStructureDocumentEditorHost(DOCUMENT_ID),
     schemaType,
     connectionState: 'connected',
     ready: true,
@@ -134,9 +136,11 @@ function DocumentPaneLayout({paneKey}: {paneKey: string}) {
 
   return (
     <DocumentPaneContext value={value as DocumentPaneContextValue}>
-      <Pane id={paneKey} flex={2.5} minWidth={320}>
-        <DocumentPanel headerHeight={null} rootElement={null} setActionsBoxElement={noop} />
-      </Pane>
+      <DocumentPaneInfoContext value={value as DocumentPaneContextValue}>
+        <Pane id={paneKey} flex={2.5} minWidth={320}>
+          <DocumentPanel headerHeight={null} rootElement={null} setActionsBoxElement={noop} />
+        </Pane>
+      </DocumentPaneInfoContext>
     </DocumentPaneContext>
   )
 }
