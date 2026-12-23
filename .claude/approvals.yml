@@ -5,7 +5,7 @@ rules:
       - "**/REVIEW.md"
       - "CLAUDE.md"
       - "AGENTS.md"
-      - "CODEOWNERS"
+      - "**/CODEOWNERS"
       - "**/.claude/**"
       - "**/.agents/**"
       - "**/.codex/**"
