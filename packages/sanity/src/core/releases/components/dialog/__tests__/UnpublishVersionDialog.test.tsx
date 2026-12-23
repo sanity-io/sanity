@@ -1,12 +1,13 @@
 import {defineType} from '@sanity/types'
-import {render, screen, waitFor} from '@testing-library/react'
+import {act, render, screen} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
 import {defineConfig} from '../../../../config/defineConfig'
 import {useDocumentOperation} from '../../../../hooks/useDocumentOperation'
-import {useDocumentOperationEvent} from '../../../../hooks/useDocumentOperationEvent'
+import {type OperationOutcome} from '../../../../store/document/document-pair/operations/types'
+import {promiseWithResolvers} from '../../../../util/promiseWithResolvers'
 import {UnpublishVersionDialog} from '../UnpublishVersionDialog'
 
 const {toastPush} = vi.hoisted(() => ({toastPush: vi.fn()}))
@@ -18,10 +19,6 @@ vi.mock('@sanity/ui/toast', async (importOriginal) => ({
 
 vi.mock('../../../../hooks/useDocumentOperation', () => ({
   useDocumentOperation: vi.fn(),
-}))
-
-vi.mock('../../../../hooks/useDocumentOperationEvent', () => ({
-  useDocumentOperationEvent: vi.fn(),
 }))
 
 vi.mock('../../../store/useActiveReleases', () => ({
@@ -56,26 +53,20 @@ const config = defineConfig({
 
 const VERSION_ID = 'versions.rSummer.my-doc'
 const CONFIRM = 'unpublish-dialog.action.unpublish'
-const unpublishExecute = vi.fn()
+const unpublishExecute = vi.fn<() => Promise<OperationOutcome>>()
 
 function mockUnpublishOperation(disabled: false | 'ALREADY_UNPUBLISHED' = false) {
   vi.mocked(useDocumentOperation).mockReturnValue({
-    unpublish: {disabled, execute: unpublishExecute},
+    unpublish: {disabled, executeAsync: unpublishExecute},
   } as unknown as ReturnType<typeof useDocumentOperation>)
 }
 
-function operationEvent(options: {type: 'success' | 'error'; versionId?: string}) {
-  return {
-    type: options.type,
-    op: 'unpublish',
-    id: 'my-doc',
-    ...(options.type === 'error' ? {error: new Error('nope')} : {}),
-    idPair: {
-      publishedId: 'my-doc',
-      draftId: 'drafts.my-doc',
-      versionId: options.versionId ?? VERSION_ID,
-    },
-  } as unknown as ReturnType<typeof useDocumentOperationEvent>
+/** Confirms the dialog, and returns a function that ends the unpublish this starts. */
+async function confirmUnpublish() {
+  const {promise, resolve} = promiseWithResolvers<OperationOutcome>()
+  unpublishExecute.mockReturnValue(promise)
+  await userEvent.click(screen.getByRole('button', {name: CONFIRM}))
+  return (outcome: OperationOutcome) => act(async () => resolve(outcome))
 }
 
 async function renderDialog(
@@ -85,27 +76,22 @@ async function renderDialog(
     showCompletionToasts?: boolean
   } = {},
 ) {
-  const onClose = props.onClose ?? vi.fn()
-  // A fresh element per render: re-rendering the identical element lets React bail out of the
-  // subtree, so the component would never observe a newly mocked operation event.
-  const element = () => (
+  const wrapper = await createTestProvider({config})
+  return render(
     <UnpublishVersionDialog
-      onClose={onClose}
+      onClose={props.onClose ?? vi.fn()}
       documentVersionId={props.documentVersionId ?? VERSION_ID}
       documentType="testDoc"
       showCompletionToasts={props.showCompletionToasts}
-    />
+    />,
+    {wrapper},
   )
-  const wrapper = await createTestProvider({config})
-  const result = render(element(), {wrapper})
-  return {...result, rerender: () => result.rerender(element())}
 }
 
 beforeEach(() => {
   toastPush.mockClear()
   unpublishExecute.mockClear()
   vi.mocked(useDocumentOperation).mockReset()
-  vi.mocked(useDocumentOperationEvent).mockReturnValue(undefined)
   mockUnpublishOperation()
 })
 
@@ -131,64 +117,81 @@ describe('UnpublishVersionDialog', () => {
     expect(screen.getByRole('button', {name: CONFIRM})).toBeDisabled()
   })
 
-  it('stays open until the unpublish operation reports success', async () => {
+  it('stays open until the version is unpublished', async () => {
     const onClose = vi.fn()
-    const {rerender} = await renderDialog({onClose})
+    await renderDialog({onClose})
 
-    await userEvent.click(screen.getByRole('button', {name: CONFIRM}))
-
+    const endUnpublish = await confirmUnpublish()
     expect(unpublishExecute).toHaveBeenCalledTimes(1)
+    expect(screen.getByRole('button', {name: CONFIRM})).toBeDisabled()
     expect(onClose).not.toHaveBeenCalled()
 
-    vi.mocked(useDocumentOperationEvent).mockReturnValue(operationEvent({type: 'success'}))
-    rerender()
-
-    await waitFor(() => expect(onClose).toHaveBeenCalled())
-    expect(toastPush).toHaveBeenCalledWith(expect.objectContaining({status: 'success'}))
-  })
-
-  it('ignores operation events for another bundle of the same document', async () => {
-    const onClose = vi.fn()
-    const {rerender} = await renderDialog({onClose})
-
-    await userEvent.click(screen.getByRole('button', {name: CONFIRM}))
-
-    vi.mocked(useDocumentOperationEvent).mockReturnValue(
-      operationEvent({type: 'success', versionId: 'versions.rWinter.my-doc'}),
-    )
-    rerender()
-
-    await waitFor(() => expect(screen.getByRole('button', {name: CONFIRM})).toBeDisabled())
-    expect(onClose).not.toHaveBeenCalled()
-    expect(toastPush).not.toHaveBeenCalled()
+    await endUnpublish({type: 'success'})
+    expect(onClose).toHaveBeenCalledTimes(1)
+    expect(toastPush).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({status: 'success'}))
   })
 
   it('reports a failed unpublish instead of closing silently', async () => {
     const onClose = vi.fn()
-    const {rerender} = await renderDialog({onClose})
+    await renderDialog({onClose})
 
-    await userEvent.click(screen.getByRole('button', {name: CONFIRM}))
-    expect(toastPush).not.toHaveBeenCalled()
+    const endUnpublish = await confirmUnpublish()
+    await endUnpublish({type: 'error', error: new Error('nope')})
 
-    vi.mocked(useDocumentOperationEvent).mockReturnValue(operationEvent({type: 'error'}))
-    rerender()
-
-    await waitFor(() =>
-      expect(toastPush).toHaveBeenCalledWith(expect.objectContaining({status: 'error'})),
+    expect(toastPush).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({status: 'error', description: 'nope'}),
     )
-    expect(onClose).toHaveBeenCalled()
+    expect(onClose).toHaveBeenCalledTimes(1)
   })
 
   it('leaves completion toasts to DocumentOperationResults when opted out', async () => {
     const onClose = vi.fn()
-    const {rerender} = await renderDialog({onClose, showCompletionToasts: false})
+    await renderDialog({onClose, showCompletionToasts: false})
 
-    await userEvent.click(screen.getByRole('button', {name: CONFIRM}))
+    const endUnpublish = await confirmUnpublish()
+    await endUnpublish({type: 'success'})
 
-    vi.mocked(useDocumentOperationEvent).mockReturnValue(operationEvent({type: 'success'}))
-    rerender()
-
-    await waitFor(() => expect(onClose).toHaveBeenCalled())
+    expect(onClose).toHaveBeenCalledTimes(1)
     expect(toastPush).not.toHaveBeenCalled()
+  })
+
+  it('stays open to try again when a newer operation replaces the unpublish', async () => {
+    const onClose = vi.fn()
+    await renderDialog({onClose})
+
+    const endUnpublish = await confirmUnpublish()
+    await endUnpublish({type: 'cancelled'})
+
+    expect(screen.getByRole('button', {name: CONFIRM})).toBeEnabled()
+    expect(onClose).not.toHaveBeenCalled()
+    expect(toastPush).not.toHaveBeenCalled()
+  })
+
+  it('cannot be dismissed until the unpublish ends', async () => {
+    const onClose = vi.fn()
+    await renderDialog({onClose})
+
+    const endUnpublish = await confirmUnpublish()
+    expect(screen.getByTestId('cancel-button')).toBeDisabled()
+    await userEvent.click(screen.getByRole('button', {name: 'Close dialog'}))
+    await userEvent.keyboard('{Escape}')
+    await userEvent.click(document.body)
+    expect(onClose).not.toHaveBeenCalled()
+
+    await endUnpublish({type: 'cancelled'})
+    expect(screen.getByTestId('cancel-button')).toBeEnabled()
+    await userEvent.click(document.body)
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('still closes when the version is marked as unpublished first, which hides it', async () => {
+    const onClose = vi.fn()
+    const {unmount} = await renderDialog({onClose})
+
+    const endUnpublish = await confirmUnpublish()
+    unmount()
+    await endUnpublish({type: 'success'})
+
+    expect(onClose).toHaveBeenCalledTimes(1)
   })
 })

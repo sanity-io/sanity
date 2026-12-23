@@ -1,6 +1,6 @@
 import {type IdPair} from '../../types'
 import {getOperationStoreKey} from '../getOperationStoreKey'
-import {emitOperation} from '../operationEvents'
+import {emitOperation, emitOperationAsync} from '../operationEvents'
 import {del as serverDel} from '../serverOperations/delete'
 import {discardChanges as serverDiscardChanges} from '../serverOperations/discardChanges'
 import {patch as serverPatch} from '../serverOperations/patch'
@@ -9,14 +9,22 @@ import {restore as serverRestore} from '../serverOperations/restore'
 import {unpublish as serverUnpublish} from '../serverOperations/unpublish'
 import {commit} from './commit'
 import {duplicate} from './duplicate'
-import {type Operation, type OperationArgs, type OperationImpl, type OperationsAPI} from './types'
+import {
+  type LocalOperation,
+  type Operation,
+  type OperationArgs,
+  type OperationImpl,
+  type OperationsAPI,
+} from './types'
 
 function createOperationGuard(opName: string): Operation<any[], 'NOT_READY'> {
+  const createError = () => new Error(`Called ${opName} before it was ready.`)
   return {
     disabled: 'NOT_READY',
     execute: () => {
-      throw new Error(`Called ${opName} before it was ready.`)
+      throw createError()
     },
+    executeAsync: async () => ({type: 'error', error: createError()}),
   }
 }
 
@@ -36,13 +44,16 @@ export const GUARDED: OperationsAPI = {
 }
 
 function createTargetNotFoundOperation(opName: string): Operation<any[], 'TARGET_NOT_FOUND'> {
+  const createError = () =>
+    new Error(
+      `Cannot execute "${opName}": the selected target (release or variant) does not contain this document.`,
+    )
   return {
     disabled: 'TARGET_NOT_FOUND',
     execute: () => {
-      throw new Error(
-        `Cannot execute "${opName}": the selected target (release or variant) does not contain this document.`,
-      )
+      throw createError()
     },
+    executeAsync: async () => ({type: 'error', error: createError()}),
   }
 }
 
@@ -76,11 +87,19 @@ const createEmitter =
   (...executeArgs: any[]) =>
     emitOperation(operationName, idPair, typeName, executeArgs, storeKey)
 
-function wrap<ExtraArgs extends any[], DisabledReason extends string>(
+const createAsyncEmitter =
+  (
+    operationName: keyof OperationsAPI,
+    {client, historyStore, schema, idPair, typeName}: OperationArgs,
+  ) =>
+  (...executeArgs: any[]) =>
+    emitOperationAsync({client, historyStore, schema}, operationName, idPair, typeName, executeArgs)
+
+function wrapLocal<ExtraArgs extends any[], DisabledReason extends string>(
   opName: keyof OperationsAPI,
   op: OperationImpl<ExtraArgs, DisabledReason>,
   operationArgs: OperationArgs,
-): Operation<ExtraArgs, DisabledReason> {
+): LocalOperation<ExtraArgs, DisabledReason> {
   const disabled = op.disabled(operationArgs)
   const storeKey = getOperationStoreKey(operationArgs.client)
   return {
@@ -89,14 +108,25 @@ function wrap<ExtraArgs extends any[], DisabledReason extends string>(
   }
 }
 
+function wrap<ExtraArgs extends any[], DisabledReason extends string>(
+  opName: keyof OperationsAPI,
+  op: OperationImpl<ExtraArgs, DisabledReason>,
+  operationArgs: OperationArgs,
+): Operation<ExtraArgs, DisabledReason> {
+  return {
+    ...wrapLocal(opName, op, operationArgs),
+    executeAsync: createAsyncEmitter(opName, operationArgs),
+  }
+}
+
 export function createOperationsAPI(args: OperationArgs): OperationsAPI {
   const operations: OperationsAPI = {
-    commit: wrap('commit', commit, args),
+    commit: wrapLocal('commit', commit, args),
     duplicate: wrap('duplicate', duplicate, args),
     delete: wrap('delete', serverDel, args),
     del: wrap('delete', serverDel, args),
     discardChanges: wrap('discardChanges', serverDiscardChanges, args),
-    patch: wrap('patch', serverPatch, args),
+    patch: wrapLocal('patch', serverPatch, args),
     publish: wrap('publish', serverPublish, args),
     unpublish: wrap('unpublish', serverUnpublish, args),
     restore: wrap('restore', serverRestore, args),

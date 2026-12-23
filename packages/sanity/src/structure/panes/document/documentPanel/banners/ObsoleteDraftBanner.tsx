@@ -84,6 +84,7 @@ function ObsoleteDraftActions({
   isEditBlocking,
 }: ObsoleteDraftActionsProps) {
   const {t} = useTranslation(structureLocaleNamespace)
+  // Not reset on success: the draft goes away then, and this banner with it
   const [actionRequested, setActionRequested] = useState<'publish' | 'discard'>()
   const telemetry = useTelemetry()
   // With Variants on, Publish is the neutral default primary and Compare and Discard are ghost;
@@ -119,22 +120,26 @@ function ObsoleteDraftActions({
     ? t(DISCARD_CHANGES_DISABLED_REASON[discardChanges.disabled])
     : undefined
 
-  const handlePublish = useCallback(() => {
+  const handlePublish = useCallback(async () => {
     if (publishDisabled) {
       return
     }
-    publish.execute()
     setActionRequested('publish')
     telemetry.log(ResolvedLiveEdit, {liveEditResolveType: 'publish'})
+
+    const outcome = await publish.executeAsync()
+    if (outcome.type !== 'success') setActionRequested(undefined)
   }, [publish, publishDisabled, telemetry])
 
-  const handleDiscard = useCallback(() => {
+  const handleDiscard = useCallback(async () => {
     if (discardChanges.disabled) {
       return
     }
-    discardChanges.execute()
     setActionRequested('discard')
     telemetry.log(ResolvedLiveEdit, {liveEditResolveType: 'discard'})
+
+    const outcome = await discardChanges.executeAsync()
+    if (outcome.type !== 'success') setActionRequested(undefined)
   }, [discardChanges, telemetry])
 
   const diffView = useDiffView()

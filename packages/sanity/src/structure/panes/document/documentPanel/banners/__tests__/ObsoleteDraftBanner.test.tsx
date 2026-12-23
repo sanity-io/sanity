@@ -1,5 +1,5 @@
 import {type ObjectSchemaType} from '@sanity/types'
-import {render, screen, within} from '@testing-library/react'
+import {act, render, screen, within} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {DiffViewContext} from 'sanity/_singletons'
 import {beforeAll, beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
@@ -7,6 +7,8 @@ import {beforeAll, beforeEach, describe, expect, it, type Mock, vi} from 'vitest
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
 import {useDocumentOperation} from '../../../../../../core/hooks/useDocumentOperation'
 import {type TargetDocumentState} from '../../../../../../core/hooks/useTargetDocumentState'
+import {type OperationOutcome} from '../../../../../../core/store/document/document-pair/operations/types'
+import {promiseWithResolvers} from '../../../../../../core/util/promiseWithResolvers'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
 import {type View} from '../../../../../structureBuilder/types'
 import {useDocumentPane} from '../../../useDocumentPane'
@@ -60,13 +62,15 @@ const readyTarget = {
 function mockOperations({
   publishDisabled = false,
   discardDisabled = false,
+  outcome = Promise.resolve({type: 'success'}),
 }: {
   publishDisabled?: false | string
   discardDisabled?: false | string
+  outcome?: Promise<OperationOutcome>
 } = {}) {
   mockUseDocumentOperation.mockReturnValue({
-    publish: {disabled: publishDisabled, execute: vi.fn()},
-    discardChanges: {disabled: discardDisabled, execute: vi.fn()},
+    publish: {disabled: publishDisabled, executeAsync: vi.fn(() => outcome)},
+    discardChanges: {disabled: discardDisabled, executeAsync: vi.fn(() => outcome)},
   } as unknown as ReturnType<typeof useDocumentOperation>)
 }
 
@@ -166,7 +170,43 @@ describe('ObsoleteDraftBanner', () => {
 
     await userEvent.click(button)
     const {publish} = mockUseDocumentOperation.mock.results[0].value
-    expect(publish.execute).toHaveBeenCalledTimes(1)
+    expect(publish.executeAsync).toHaveBeenCalledTimes(1)
+  })
+
+  describe.each(['Publish draft', 'Discard draft'])('after clicking %s', (action) => {
+    function expectButtons(state: 'enabled' | 'disabled') {
+      for (const name of ['Publish draft', 'Discard draft']) {
+        const button = screen.getByRole<HTMLButtonElement>('button', {name})
+        expect(button.disabled).toBe(state === 'disabled')
+      }
+    }
+
+    /** Clicks the action, and returns a function that ends the operation this starts. */
+    async function clickAction() {
+      const {promise, resolve} = promiseWithResolvers<OperationOutcome>()
+      mockOperations({outcome: promise})
+      render(<ObsoleteDraftBanner />, {wrapper})
+      await userEvent.click(await screen.findByRole('button', {name: action}))
+      return (outcome: OperationOutcome) => act(async () => resolve(outcome))
+    }
+
+    it.each<OperationOutcome>([
+      {type: 'error', error: new Error('The request failed')},
+      {type: 'cancelled'},
+    ])('can be tried again when it ends as $type', async (outcome) => {
+      const endOperation = await clickAction()
+      expectButtons('disabled')
+
+      await endOperation(outcome)
+      expectButtons('enabled')
+    })
+
+    it('stays disabled when it succeeds, until the banner goes away with the draft', async () => {
+      const endOperation = await clickAction()
+      await endOperation({type: 'success'})
+
+      expectButtons('disabled')
+    })
   })
 
   it('keeps the live-edit continue-editing tooltip when the action is enabled', async () => {
