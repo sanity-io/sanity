@@ -130,7 +130,7 @@ export function DocumentStatusBar(props: DocumentStatusBarProps) {
             flexWrap="wrap"
             paddingRight={3}
           >
-            <Flex alignItems="center">
+            <Flex alignItems="center" style={{minWidth: 0}}>
               {showingRevision ? <RevisionStatusLine /> : <DocumentStatusLine />}
               <SpacerButton />
             </Flex>
