@@ -85,6 +85,18 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   'about-dialog.version-info.user-agent.header': 'User agent',
   /** "View on GitHub" link from version info dialog */
   'about-dialog.version-info.view-on-github': 'View on GitHub',
+  /**
+   * Line under an entry with changes by more than one person, some of them made through
+   * apps. Receives the list of app names as `appNames`, eg "Content Agent and Sanity MCP Server".
+   */
+  'actor-attribution.includes-changes-via': 'Includes changes via {{appNames}}',
+  /** Stands in for the name of an app that can't be looked up, in a list of app names */
+  'actor-attribution.unknown-app': 'an app',
+  /**
+   * Shown after a person's name or a time when they made the change through apps. Receives the
+   * list of app names as `appNames`, eg "Content Agent and Sanity MCP Server".
+   */
+  'actor-attribution.via': 'via {{appNames}}',
   /** The text used in the tooltip shown in the dialog close button */
   'announcement.dialog.close': 'Close',
   /** Aria label to be used in the dialog close button */
