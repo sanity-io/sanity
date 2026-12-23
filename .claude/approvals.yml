@@ -46,6 +46,15 @@ rules:
           if: "ALL pr/authors = ['cursoragent', bot:cursor] AND pr/opened_by = bot:cursor AND (pr/base = 'main' OR pr/base = 'next-major') AND pr/diff_lines <= 400 AND rule/files_changed = pr/files_changed AND rule/files_added = pr/files_added AND pr/files_removed = 0 AND repo/test_coverage_clean = allowed",
           verdict: {claude: approves, seats: 0},
         }
+  - purpose: "Browser test files run in a real browser and their end states become Chromatic baselines that main auto-accepts, so they take one person who isn't an author, or one who didn't open the pull request when every author is a person other than the cursoragent machine user"
+    paths: ["**/*.browser.test.ts", "**/*.browser.test.tsx"]
+    nested: inherit
+    verdict: {claude: comments, seats: [{count: 1, from: [humans, "!pr/authors"]}]}
+    override:
+      - {
+          if: "ALL pr/authors = [humans, '!cursoragent']",
+          verdict: {claude: comments, seats: [{count: 1, from: [humans, "!pr/opened_by"]}]},
+        }
   - purpose: "Generated dts export fixtures take one person who isn't an author, or one who didn't open the pull request when every author is a person other than the cursoragent machine user. When squiggler-app only regenerates them with pnpm generate:dts-exports on main or next-major, Claude approves with no person"
     paths: ["packages/@repo/test-dts-exports/test/fixtures/*.test-d.ts"]
     nested: inherit
