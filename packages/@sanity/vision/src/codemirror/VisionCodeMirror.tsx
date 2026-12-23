@@ -2,7 +2,6 @@ import {history, historyField} from '@codemirror/commands'
 import {forceParsing} from '@codemirror/language'
 import {type EditorState, type Extension, type StateEffect, Transaction} from '@codemirror/state'
 import {type Command, EditorView, type ViewUpdate} from '@codemirror/view'
-import {rem, useTheme} from '@sanity/ui'
 import CodeMirror, {
   EditorSelection,
   type ReactCodeMirrorProps,
@@ -48,15 +47,12 @@ function EditorRoot({
   underHeader: boolean
   children: ReactNode
 }) {
-  const {sanity} = useTheme()
   const style: EditorRootStyle = {
     '--vision-editor-font-size': `${EDITOR_FONT_SIZE}px`,
     // The space between the gutters' divider and the text (`redesignEditorTheme`)
-    '--vision-editor-line-padding-left': `${rem(6)}`,
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    '--vision-editor-content-border-right-width': `${rem(sanity.space[4])}`,
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    '--vision-editor-content-padding-top': editorContentPaddingTop(sanity.space, underHeader),
+    '--vision-editor-line-padding-left': '6px',
+    '--vision-editor-content-border-right-width': 'var(--sui-space-4)',
+    '--vision-editor-content-padding-top': editorContentPaddingTop(underHeader),
   }
 
   return (
@@ -208,8 +204,7 @@ export function VisionCodeMirror({
     },
     [onChange],
   )
-  const sanityTheme = useTheme()
-  const theme = useCodemirrorTheme(sanityTheme)
+  const theme = useCodemirrorTheme()
   const editorExtensions = useMemo(
     () => [visionTooltips, EditorView.contentAttributes.of({'aria-label': label}), ...extensions],
     [extensions, label],
