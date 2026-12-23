@@ -8,12 +8,7 @@ const NO_ACTORS: Map<string, string[]> = new Map()
 
 const OAUTH_CLIENT_URN_PREFIX = 'urn:io.sanity:oauth-client:'
 
-/**
- * Whether the workspace shows which app a change was made through (`beta.actorAttribution`).
- *
- * @internal
- */
-export function useActorAttributionEnabled(): boolean {
+function useActorAttributionEnabled(): boolean {
   return useWorkspace().beta?.actorAttribution?.enabled === true
 }
 
