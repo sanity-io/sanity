@@ -16,6 +16,8 @@ export interface ConfigErrorValue {
   isStaging: boolean
   projectId?: string
   dataset?: string
+  /** An existing dataset with a similar name, when `dataset` is missing. */
+  suggestedDataset?: string
 }
 
 /** @internal */

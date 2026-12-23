@@ -2635,6 +2635,9 @@ importers:
       json-stable-stringify:
         specifier: ^1.3.0
         version: 1.3.0
+      leven:
+        specifier: ^4.1.0
+        version: 4.1.0
       lodash-es:
         specifier: ^4.18.1
         version: 4.18.1
