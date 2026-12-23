@@ -5424,6 +5424,11 @@ describe('VisionRedesign', () => {
     )
     fireEvent.click(screen.getByTestId('vision-api-version-button'))
     await waitFor(() => expect(document.activeElement).toBe(apiVersionWrap))
+    // The tooltip opens from the wrapper it describes, which is not a button a tooltip opens from
+    const lockTooltip = document.getElementById(apiVersionWrap.getAttribute('aria-describedby')!)!
+    expect(lockTooltip.matches(':popover-open')).toBe(true)
+    act(() => apiVersionWrap.blur())
+    expect(lockTooltip.matches(':popover-open')).toBe(false)
 
     fireEvent.click(screen.getByTestId('vision-fetch-button'))
     await waitFor(() => expect(fetchCalls).toHaveLength(1))
@@ -5610,7 +5615,7 @@ describe('VisionRedesign', () => {
     )
   })
 
-  it('keeps focus in the dataset search until the user moves it, and opens unfiltered', () => {
+  it('focuses the dataset search as the menu opens, moves into the items on the arrow keys, and opens unfiltered', () => {
     renderRedesign()
     openRequestTab('options')
     const select = screen.getByTestId('vision-option-dataset-select')
@@ -5619,30 +5624,38 @@ describe('VisionRedesign', () => {
     const search = screen.getByTestId('vision-option-dataset-search') as HTMLInputElement
     expect(document.activeElement).toBe(search)
 
-    // Typing in the search moves no focus, so it does not turn the guard below off
-    fireEvent.keyDown(search, {key: 's'})
-    // The menu focuses its selected item on its own, a frame after it opened
-    const auto = screen.getByTestId('vision-option-dataset-item-auto')
-    act(() => auto.focus())
+    // Home and End move the caret, not focus
+    fireEvent.keyDown(search, {key: 'Home'})
+    fireEvent.keyDown(search, {key: 'End'})
     expect(document.activeElement).toBe(search)
 
     fireEvent.change(search, {target: {value: 'stag'}})
     expect(screen.getByTestId('vision-option-dataset-item-staging')).toBeTruthy()
     expect(screen.queryByTestId('vision-option-dataset-item-auto')).toBeNull()
 
-    // A focus move the user asked for stands
     fireEvent.keyDown(search, {key: 'ArrowDown'})
     const staging = screen.getByTestId('vision-option-dataset-item-staging')
-    act(() => staging.focus())
     expect(document.activeElement).toBe(staging)
+    expect(staging.getAttribute('role')).toBe('menuitemradio')
+    expect(staging.getAttribute('aria-checked')).toBe('false')
 
-    // The search is reset as the menu opens, not as it closes, which would re-filter the
-    // items while the menu fades out
+    // Escape gives focus back to the trigger. The search is reset as the menu opens, not as it
+    // closes, which would re-filter the items while the menu fades out.
     fireEvent.keyDown(staging, {key: 'Escape'})
+    expect(document.activeElement).toBe(select)
+    expect(search.value).toBe('stag')
     fireEvent.click(select)
-    expect((screen.getByTestId('vision-option-dataset-search') as HTMLInputElement).value).toBe('')
-    expect(screen.getByTestId('vision-option-dataset-item-auto')).toBeTruthy()
-    expect(document.activeElement).toBe(screen.getByTestId('vision-option-dataset-search'))
+    expect(search.value).toBe('')
+    expect(screen.getByTestId('vision-option-dataset-item-auto').getAttribute('aria-checked')).toBe(
+      'true',
+    )
+    expect(document.activeElement).toBe(search)
+
+    // A keyboard opening focuses the search too, not the first item
+    fireEvent.keyDown(search, {key: 'Escape'})
+    expect(document.activeElement).toBe(select)
+    fireEvent.keyDown(select, {key: 'ArrowDown'})
+    expect(document.activeElement).toBe(search)
   })
 
   it('lists today first in the API version list, then dated versions, vX and v1', async () => {

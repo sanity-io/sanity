@@ -1,10 +1,10 @@
-import {Tooltip} from '@sanity/ui/tooltip'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {type ReactNode} from 'react'
 import {fn, expect, screen, userEvent, within} from 'storybook/test'
-import {Box, Eyebrow, Flex, Text, VStack} from 'ui5'
+import {Box, Eyebrow, Flex, VStack} from 'ui5'
 
 import {HighlightedCode} from '../HighlightedCode'
+import {VisionTooltip} from '../VisionTooltip'
 import {GenerateQueryButton} from './GenerateQueryButton'
 
 /**
@@ -62,9 +62,10 @@ export const UnderQuery: Story = {
  */
 export const InTooltip: Story = {
   render: (args) => (
-    <Tooltip content={<Text size={1}>Uses AI credits</Text>} placement="bottom" portal>
+    // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- story fixture, not shipped copy
+    <VisionTooltip content="Uses AI credits" placement="bottom" portal>
       <GenerateQueryButton {...args} />
-    </Tooltip>
+    </VisionTooltip>
   ),
   play: async ({canvasElement}) => {
     const canvas = within(canvasElement)

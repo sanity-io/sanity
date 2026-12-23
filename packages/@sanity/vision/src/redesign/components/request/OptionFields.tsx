@@ -1,7 +1,6 @@
 import {CircleIcon} from '@sanity/icons/Circle'
 import {StackCompactIcon} from '@sanity/icons/StackCompact'
-import {Tooltip} from '@sanity/ui/tooltip'
-import {useId, useMemo, useState} from 'react'
+import {type FocusEvent, type PointerEvent, useId, useMemo, useState} from 'react'
 import {usePerspective, useWorkspace} from 'sanity'
 import {
   ReleaseAvatarIcon,
@@ -10,7 +9,7 @@ import {
   useScheduledDraftsEnabled,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Icon, VisuallyHidden, VStack} from 'ui5'
+import {Text, Box, Flex, Icon, VStack} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {DEFAULT_API_VERSION, VARIANTS_API_VERSION} from '../../../apiVersions'
@@ -28,7 +27,7 @@ import {HelpPopover} from '../HelpPopover'
 import * as styles from '../redesign.module.css'
 import {SwitchField} from '../SwitchField'
 import {useTabElementId} from '../tabs/queryTabShown'
-import * as themeStyles from '../themeTokens.module.css'
+import {VisionTooltip} from '../VisionTooltip'
 import {
   OptionItemContent,
   OptionMenuButton,
@@ -84,7 +83,7 @@ export function ApiVersionField({
   const telemetry = useVisionTelemetry()
   const shownValue = locked ? VARIANTS_API_VERSION : value
   const isValid = validateApiVersion(shownValue)
-  const lockedHintId = useId()
+  const lockedTooltipId = useId()
   const options = useMemo(() => getApiVersionOptions([value]), [value])
   const todayTitle = t('vision.options.api-version.today')
   const datedTitle = t('vision.options.api-version.dated')
@@ -108,42 +107,40 @@ export function ApiVersionField({
     <VStack gap={2}>
       <FieldLabel htmlFor={elementId}>{t('settings.api-version-label')}</FieldLabel>
       {/*
-        Sanity UI 3's tooltip: the lock is explained on the input's wrapper, and Sanity UI 5's
-        tooltip opens only from a button or a link, which cannot hold an input
+        The lock is explained on the input's wrapper. A tooltip opens on interest only in a
+        button or a link, which cannot hold an input, so the wrapper opens it itself.
       */}
-      <Tooltip
-        animate
-        arrow={false}
-        content={
-          <Box className={themeStyles.themeTokens} padding={1}>
-            <Text as="div" size={1} trim={true}>
-              {t('settings.api-version-locked-for-variant', {apiVersion: VARIANTS_API_VERSION})}
-            </Text>
-          </Box>
-        }
+      <VisionTooltip
+        content={t('settings.api-version-locked-for-variant', {apiVersion: VARIANTS_API_VERSION})}
         disabled={!locked}
-        padding={1}
+        id={lockedTooltipId}
         placement="bottom"
         portal
       >
         {/*
           A disabled input gets neither pointer events nor focus, so while the field is locked
-          the wrapper stands in for it: the tooltip listens to the wrapper, and the wrapper takes
-          the input's place in the tab order as a group described by the reason for the lock,
-          so a keyboard user can reach it too
+          the wrapper stands in for it: the tooltip opens from the wrapper, and the wrapper takes
+          the input's place in the tab order as a group the tooltip describes, so a keyboard
+          user can reach the reason for the lock too
         */}
         <Box
-          aria-describedby={locked ? lockedHintId : undefined}
           aria-label={locked ? t('settings.api-version-label') : undefined}
           data-testid={`${id}-wrap`}
+          onBlur={(event: FocusEvent<HTMLDivElement>) => {
+            if (!event.currentTarget.matches(':hover')) hideTooltip(lockedTooltipId)
+          }}
+          onFocus={() => {
+            if (locked) showTooltip(lockedTooltipId)
+          }}
+          onPointerEnter={() => {
+            if (locked) showTooltip(lockedTooltipId)
+          }}
+          onPointerLeave={(event: PointerEvent<HTMLDivElement>) => {
+            if (!event.currentTarget.contains(document.activeElement)) hideTooltip(lockedTooltipId)
+          }}
           role={locked ? 'group' : undefined}
           tabIndex={locked ? 0 : undefined}
         >
-          {locked && (
-            <VisuallyHidden id={lockedHintId}>
-              {t('settings.api-version-locked-for-variant', {apiVersion: VARIANTS_API_VERSION})}
-            </VisuallyHidden>
-          )}
           <Combobox
             customValidity={isValid ? undefined : t('settings.error.invalid-api-version')}
             data-testid={`${id}-select`}
@@ -178,9 +175,25 @@ export function ApiVersionField({
             value={shownValue}
           />
         </Box>
-      </Tooltip>
+      </VisionTooltip>
     </VStack>
   )
+}
+
+/**
+ * Opens a tooltip from an element that is not a button or a link. Without the Popover API, as in
+ * Firefox before 125, the tooltip cannot open at all.
+ */
+function showTooltip(id: string) {
+  const tooltip = document.getElementById(id)
+  if (typeof tooltip?.showPopover !== 'function' || tooltip.matches(':popover-open')) return
+  tooltip.showPopover()
+}
+
+function hideTooltip(id: string) {
+  const tooltip = document.getElementById(id)
+  if (typeof tooltip?.hidePopover !== 'function' || !tooltip.matches(':popover-open')) return
+  tooltip.hidePopover()
 }
 
 const API_VERSION_NOTE_KEYS = {
