@@ -3024,8 +3024,7 @@ describe('checkoutPair -- version documents', () => {
     version!.commit()
 
     const lastCall: unknown[] = mockedActionRequest.mock.calls.at(-1) ?? []
-    const [actions] = JSON.parse(JSON.stringify(lastCall[0]))
-    const payload = actions
+    const [payload] = JSON.parse(JSON.stringify(lastCall[0]))
     expect(payload).toMatchObject({actionType: 'sanity.action.document.variant.create'})
     expect(payload).not.toHaveProperty('bundleId')
 
