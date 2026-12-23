@@ -25,4 +25,4 @@ prompt: |
   When two ratings fit, or you cannot tell, pick the higher.
 outputs:
   risk: {type: ordinal, values: [low, medium, high]}
-budget: {time: 300, cost: 3}
+budget: {time: 300, cost: 5}
