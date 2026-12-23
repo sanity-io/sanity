@@ -13,7 +13,7 @@ import {UnpublishVersionDialog} from '../UnpublishVersionDialog'
 
 // The dialog previews the version, checks out its document pair and looks the release up in the
 // releases stores. None of that resolves against `TestWrapper`'s mock client, so the preview is a
-// fixed default preview, the pair hooks report an idle, enabled operation, and the stores hand
+// fixed default preview, the operation hook reports an idle, enabled operation, and the stores hand
 // out the fixture releases.
 vi.mock('../../../../preview/components/Preview', () => ({
   Preview: () => <SanityDefaultPreview title="Ada Lovelace" subtitle="Author" />,
@@ -25,11 +25,7 @@ vi.mock('../../../../preview/useValuePreview', async (importOriginal) => ({
 }))
 
 vi.mock('../../../../hooks/useDocumentOperation', () => ({
-  useDocumentOperation: () => ({unpublish: {disabled: false, execute: noop}}),
-}))
-
-vi.mock('../../../../hooks/useDocumentOperationEvent', () => ({
-  useDocumentOperationEvent: () => undefined,
+  useDocumentOperation: () => ({unpublish: {disabled: false}}),
 }))
 
 vi.mock('../../../store/useActiveReleases', () => ({

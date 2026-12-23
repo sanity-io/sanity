@@ -1,13 +1,12 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {type BadgeTone} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
-import {type CSSProperties, useCallback, useEffect, useRef, useState} from 'react'
+import {type CSSProperties, useCallback, useRef, useState} from 'react'
 import {Text, Flex} from 'ui5'
 
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {useDocumentOperation} from '../../../hooks/useDocumentOperation'
-import {useDocumentOperationEvent} from '../../../hooks/useDocumentOperationEvent'
 import {useSchema} from '../../../hooks/useSchema'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
@@ -81,24 +80,25 @@ export function UnpublishVersionDialog(props: {
   const preview = useValuePreview({schemaType, value: {_id: documentVersionId}})
   const previewTitle = preview?.value?.title
 
-  const event = useDocumentOperationEvent(publishedId, documentType)
-  const prevEvent = useRef(event)
-  const awaitingUnpublishRef = useRef(false)
+  const isDismissedRef = useRef(false)
+  const handleDismiss = useCallback(() => {
+    isDismissedRef.current = true
+    onClose()
+  }, [onClose])
 
-  useEffect(() => {
-    if (!event || event === prevEvent.current) return
-    prevEvent.current = event
+  const handleUnpublish = useCallback(async () => {
+    if (!canUnpublish) return
 
-    if (!awaitingUnpublishRef.current) return
-    // `operationEvents` is keyed by published id and type only, so an unpublish of another bundle
-    // of the same document would otherwise be mistaken for this dialog's own result.
-    if (event.op !== 'unpublish' || event.idPair.versionId !== documentVersionId) return
+    setIsUnpublishing(true)
+    const outcome = await unpublish.executeAsync()
+    setIsUnpublishing(false)
 
-    awaitingUnpublishRef.current = false
+    // Replaced by a newer operation, so nothing was unpublished: stay open to try again
+    if (outcome.type === 'cancelled') return
 
     if (showCompletionToasts) {
       toast.push(
-        event.type === 'success'
+        outcome.type === 'success'
           ? {
               closable: true,
               status: 'success',
@@ -114,34 +114,36 @@ export function UnpublishVersionDialog(props: {
               closable: true,
               status: 'error',
               title: coreT('release.action.unpublish-version.failure'),
-              description: event.error.message,
+              description: outcome.error.message,
             },
       )
     }
 
-    onClose()
-  }, [coreT, documentVersionId, event, onClose, previewTitle, showCompletionToasts, toast])
-
-  const handleUnpublish = useCallback(() => {
-    if (!canUnpublish) return
-
-    setIsUnpublishing(true)
-    awaitingUnpublishRef.current = true
-    unpublish.execute()
-  }, [canUnpublish, unpublish])
+    // After a dismissal, `onClose` would close any dialog the parent has opened since
+    if (!isDismissedRef.current) onClose()
+  }, [
+    canUnpublish,
+    coreT,
+    documentVersionId,
+    onClose,
+    previewTitle,
+    showCompletionToasts,
+    toast,
+    unpublish,
+  ])
 
   return (
     <Dialog
       header={t('unpublish-dialog.header')}
       id="document-unpublish-dialog"
-      onClickOutside={onClose}
-      onClose={onClose}
+      onClickOutside={handleDismiss}
+      onClose={handleDismiss}
       width={0}
       padding={false}
       footer={{
         cancelButton: {
           text: t('unpublish-dialog.action.cancel'),
-          onClick: onClose,
+          onClick: handleDismiss,
         },
         confirmButton: {
           text: t('unpublish-dialog.action.unpublish'),
