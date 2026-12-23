@@ -1,6 +1,5 @@
 import {type ObjectSchemaType, type SanityDocument} from '@sanity/types'
 import {act, renderHook} from '@testing-library/react'
-import {Subject} from 'rxjs'
 import {type DocumentActionProps} from 'sanity'
 import {route, RouterProvider, type RouterState} from 'sanity/router'
 import {beforeAll, beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
@@ -9,13 +8,12 @@ import {createTestProvider} from '../../../../test/testUtils/TestProvider'
 import {useDocumentOperation} from '../../../core/hooks/useDocumentOperation'
 import {type TargetDocumentState} from '../../../core/hooks/useTargetDocumentState'
 import {usePerspective} from '../../../core/perspective/usePerspective'
-import type * as DatastoresModule from '../../../core/store/datastores'
 import {
-  type OperationError,
-  type OperationSuccess,
-} from '../../../core/store/document/document-pair/operationEvents'
-import {type OperationsAPI} from '../../../core/store/document/document-pair/operations/types'
+  type OperationOutcome,
+  type OperationsAPI,
+} from '../../../core/store/document/document-pair/operations/types'
 import {useDocumentPairPermissions} from '../../../core/store/grants/documentPairPermissions'
+import {promiseWithResolvers} from '../../../core/util/promiseWithResolvers'
 import {type SystemVariant} from '../../../core/variants/types'
 import {perspectiveContextValueMock} from '../../__mocks__/usePerspective.mock'
 import {structureUsEnglishLocaleBundle} from '../../i18n'
@@ -29,25 +27,6 @@ vi.mock('../../../core/perspective/usePerspective', () => ({
 vi.mock('../../../core/hooks/useDocumentOperation', () => ({
   useDocumentOperation: vi.fn(),
 }))
-
-let operationEvents$: Subject<OperationSuccess | OperationError>
-
-vi.mock('../../../core/store/datastores', async (importOriginal) => {
-  const actual = await importOriginal<typeof DatastoresModule>()
-  return {
-    ...actual,
-    useDocumentStore: () => {
-      const store = actual.useDocumentStore()
-      return {
-        ...store,
-        pair: {
-          ...store.pair,
-          operationEvents: () => operationEvents$.asObservable(),
-        },
-      }
-    },
-  }
-})
 
 vi.mock('../../../core/store/grants/documentPairPermissions', () => ({
   useDocumentPairPermissions: vi.fn(),
@@ -176,18 +155,10 @@ describe('useDuplicateAction', () => {
 
   beforeEach(() => {
     vi.clearAllMocks()
-    operationEvents$ = new Subject()
-    executeMock = vi.fn(() => {
-      operationEvents$.next({
-        id: ID,
-        idPair: {draftId: `drafts.${ID}`, publishedId: ID},
-        op: 'duplicate',
-        type: 'success',
-      })
-    })
+    executeMock = vi.fn().mockResolvedValue({type: 'success'} satisfies OperationOutcome)
     onNavigate = vi.fn()
 
-    const noopOp = {disabled: false as const, execute: vi.fn()}
+    const noopOp = {disabled: false as const, execute: vi.fn(), executeAsync: vi.fn()}
     const operations: OperationsAPI = {
       commit: noopOp,
       delete: noopOp,
@@ -196,7 +167,7 @@ describe('useDuplicateAction', () => {
       patch: noopOp,
       discardChanges: noopOp,
       unpublish: noopOp,
-      duplicate: {disabled: false, execute: executeMock},
+      duplicate: {disabled: false, execute: vi.fn(), executeAsync: executeMock},
       restore: noopOp,
     }
     mockUseDocumentOperation.mockReturnValue(operations)
@@ -345,5 +316,22 @@ describe('useDuplicateAction', () => {
       path: `/test/intent/edit/id=${dupeId};type=author/?perspective=published`,
       replace: undefined,
     })
+  })
+
+  it.each<OperationOutcome>([
+    {type: 'error', error: new Error('The request failed')},
+    {type: 'cancelled'},
+  ])('stays on the document, ready to be used again, when it ends as $type', async (outcome) => {
+    const {promise, resolve} = promiseWithResolvers<OperationOutcome>()
+    executeMock.mockReturnValue(promise)
+    const wrapper = createWrapper(baseWrapper, {}, onNavigate)
+    const {result} = renderHook(() => useDuplicateAction(PROPS), {wrapper})
+
+    act(() => result.current?.onHandle?.())
+    expect(result.current).toMatchObject({label: 'Duplicating…', disabled: true})
+
+    await act(async () => resolve(outcome))
+    expect(result.current).toMatchObject({label: 'Duplicate', disabled: false})
+    expect(onNavigate).not.toHaveBeenCalled()
   })
 })
