@@ -20,3 +20,12 @@ test('does not update _updatedAt when there is no timestamp', () => {
   const doc = mutation.apply({_id: '1', _type: 'test', _updatedAt: timestamp})
   expect(doc?._updatedAt).toBe(timestamp)
 })
+
+test('exposes the actor the listener sent', () => {
+  const actor = 'urn:io.sanity:oauth-client:oc-content-agent'
+  expect(new Mutation({mutations: [], actor}).actor).toBe(actor)
+})
+
+test('has no actor when the listener sent none', () => {
+  expect(new Mutation({mutations: []}).actor).toBeUndefined()
+})

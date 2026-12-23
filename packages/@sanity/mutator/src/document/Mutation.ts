@@ -12,6 +12,7 @@ export interface MutationParams {
   transactionId?: string
   transition?: string
   identity?: string
+  actor?: string
   previousRev?: string
   resultRev?: string
   mutations: Mut[]
@@ -48,6 +49,10 @@ export class Mutation {
 
   get identity(): string | undefined {
     return this.params.identity
+  }
+
+  get actor(): string | undefined {
+    return this.params.actor
   }
 
   get previousRev(): string | undefined {
