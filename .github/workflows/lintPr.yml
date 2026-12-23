@@ -36,7 +36,7 @@ jobs:
       - uses: actions/checkout@v7
       - name: Check skills layout
         run: |
-          if [ "$(readlink .claude/skills)" != "../.agents/skills" ] || [ -e .cursor/skills ]; then
+          if [ "$(readlink .claude/skills)" != "../.agents/skills" ] || [ -e .cursor/skills ] || [ -L .cursor/skills ]; then
             echo "::error::Skills live in .agents/skills. Don't add per-tool skill folders."
             exit 1
           fi

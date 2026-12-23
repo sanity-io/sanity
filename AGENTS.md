@@ -207,14 +207,18 @@ These override the `rxjs-like-a-pro` and `vercel-react-best-practices` skills, w
 from upstream and written for generic apps.
 
 - Share a store or document stream with
-  `share({connector: () => new ReplaySubject(1), resetOnRefCountZero: () => timer(GRACE_MS)})`, as
-  `editState.ts` and `createReleaseStore.ts` do.
-  - Not `shareReplay({refCount: true})`: React re-renders drop the subscriber count to zero for a
-    moment, the stream restarts as not-ready, and the document form drops keystrokes.
-  - Not a bare `shareReplay(1)`: it never tears down, so its listener outlives the workspace.
+  `share({connector: () => new ReplaySubject(1), resetOnRefCountZero: () => timer(TEARDOWN_GRACE_PERIOD)})`,
+  as `editState.ts` and `createReleaseStore.ts` do.
+  - Not `shareReplay({refCount: true})` on a stream whose consumers wait for a ready state, such as
+    edit state and form state: a re-render drops the subscriber count to zero for a moment, the
+    stream restarts as not-ready, and the document form drops keystrokes. `preview/observeFields.ts`
+    uses it deliberately.
+  - Not a bare `shareReplay(1)` on a stream backed by a listener: it never tears down, so the
+    listener outlives the workspace. A one-shot request such as `getProjectGrants` holds no listener
+    and may use it.
 - Read Content Lake data through the Studio stores (`useDocumentStore`, `useDocumentPreviewStore`)
   or `useClient()` observables, consumed with react-rx. Not SWR, React Query, or `fetch` in an
-  effect.
+  effect. `ImageInput/useAccessPolicy.ts` is the one existing SWR use: do not copy it or "fix" it.
 
 ### Locale strings
 
