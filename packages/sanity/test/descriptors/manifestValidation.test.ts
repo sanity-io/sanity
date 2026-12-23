@@ -199,6 +199,55 @@ describe.each(['manifest', 'descriptor'] as const)('%s validation roundtrip', (f
     expect(result.markers).toHaveLength(1)
   })
 
+  it.each([
+    {type: 'number', value: 0, invalid: 2},
+    {type: 'boolean', value: false, invalid: true},
+  ])('accepts a list option with the value $value', async ({type, value, invalid}) => {
+    const schema = await roundtrip(
+      [
+        {
+          name: 'article',
+          type: 'document',
+          fields: [{name: 'value', type, options: {list: [{title: 'Falsy', value}]}}],
+        },
+      ],
+      format,
+    )
+    const accepted = await validateDocument({schema, document: {...document, value}})
+    expect(accepted).toEqual({status: 'passed', complete: true, markers: []})
+    const rejected = await validateDocument({schema, document: {...document, value: invalid}})
+    expect(rejected.markers).toEqual([
+      expect.objectContaining({code: validationMarkerCodes.valueNotAllowed, path: ['value']}),
+    ])
+  })
+
+  it('accepts object list options with a falsy value field', async () => {
+    const fields = [{name: 'value', type: 'number'}]
+    const schema = await roundtrip(
+      [
+        {
+          name: 'article',
+          type: 'document',
+          fields: [
+            {name: 'item', type: 'object', fields, options: {list: [{value: 0}]}},
+            {
+              name: 'items',
+              type: 'array',
+              of: [{type: 'object', name: 'item', fields}],
+              options: {list: [{_type: 'item', value: 0}]},
+            },
+          ],
+        },
+      ],
+      format,
+    )
+    const result = await validateDocument({
+      schema,
+      document: {...document, item: {value: 0}, items: [{_key: 'a', _type: 'item', value: 0}]},
+    })
+    expect(result).toEqual({status: 'passed', complete: true, markers: []})
+  })
+
   it('keeps unavailable user-authored validators visible to callers', async () => {
     const schema = await roundtrip(
       [

@@ -8,6 +8,7 @@ import {
   type ArraySchemaType,
   type FieldGroupDefinition,
   type FieldsetDefinition,
+  isArrayOfObjectsSchemaType,
   isSpanSchemaType,
   type ObjectSchemaType,
   type ReferenceSchemaType,
@@ -257,7 +258,7 @@ function convertCommonTypeDef(schemaType: SchemaType, path: string, opts: Option
     fields,
     fieldsets,
     groups,
-    validation: maybeValidations(ownProps),
+    validation: maybeValidations(ownProps, schemaType),
     orderings,
   }
 }
@@ -492,7 +493,7 @@ function maybeStringOrJSX(val: unknown): string | undefined | JSXMarker {
 // maybeValidations attempts to serialize the validations of a type. Note: we need the whole type object and not
 // just the validation property as we need to recreate implied validations of various properties. This are technically
 // inherited and thus lost since we operate on the ownProps.
-function maybeValidations(obj: unknown): Validation[] | undefined {
+function maybeValidations(obj: unknown, schemaType: SchemaType): Validation[] | undefined {
   if (!isObject(obj) || !('type' in obj)) return undefined
 
   // Implied rules are rules which are inherited by the types. Since the descriptor operates on the ownProps
@@ -508,7 +509,7 @@ function maybeValidations(obj: unknown): Validation[] | undefined {
     impliedRules.push({
       type: 'enum',
       values: obj.options.list
-        .map((o) => convertUnknown(extractValueFromListOption(o, obj)))
+        .map((o) => convertUnknown(extractValueFromListOption(o, obj, schemaType)))
         .filter((v: EncodableValue | undefined) => v !== undefined),
     })
   }
@@ -588,17 +589,30 @@ function hasValueField(typeDef: unknown): boolean {
 
 // This logic is pulled from extractValueFromListOption in packages/@sanity/validation/src/util/normalizeValidationRules.ts.
 // It has been slightly tweaked to be safer in accessing the value attribute of the option variable
-function extractValueFromListOption(option: unknown, typeDef: Record<string, unknown>): unknown {
+function extractValueFromListOption(
+  option: unknown,
+  typeDef: Record<string, unknown>,
+  schemaType: SchemaType,
+): unknown {
   // If you define a `list` option with object items, where the item has a `value` field,
   // we don't want to treat that as the value but rather the surrounding object
   // This differs from the case where you have a title/value pair setup for a string/number, for instance
   if (typeDef.jsonType === 'object' && hasValueField(typeDef)) return option
 
-  if (isObject(option) && 'value' in option && option.value) {
-    return option.value
-  }
+  if (!isObject(option) || !('value' in option) || option.value === undefined) return option
 
-  return option
+  // The check above misses object types that inherit `jsonType`. It is not widened for truthy values,
+  // because that would change the descriptor of schemas that are already stored.
+  if (!option.value && isObjectListType(schemaType)) return option
+
+  return option.value
+}
+
+function isObjectListType(schemaType: SchemaType): boolean {
+  return (
+    isArrayOfObjectsSchemaType(schemaType) ||
+    (schemaType.jsonType === 'object' && hasValueField(schemaType))
+  )
 }
 
 function maybeValidation(val: unknown): Validation | undefined {
@@ -768,6 +782,7 @@ function convertRuleSpec(spec: unknown, optional?: true): RuleType | undefined {
           return {
             type: 'regex',
             pattern: pattern.source,
+            ...(pattern.flags && {flags: pattern.flags}),
             ...(invert && {invert: true}),
           }
         }

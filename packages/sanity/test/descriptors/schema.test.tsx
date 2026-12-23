@@ -825,15 +825,8 @@ describe('Base features', () => {
             type: 'string',
             validation: (rule: any) => rule.regex(/^[A-Z]+$/),
           })
-        ).typeDef,
-      ).toMatchObject({
-        validation: [
-          {
-            level: 'error',
-            rules: [{type: 'regex', pattern: '^[A-Z]+$'}],
-          },
-        ],
-      })
+        ).typeDef.validation,
+      ).toEqual([{level: 'error', rules: [{type: 'regex', pattern: '^[A-Z]+$'}]}])
     })
 
     test('regex validation with flags', async () => {
@@ -849,7 +842,7 @@ describe('Base features', () => {
         validation: [
           {
             level: 'error',
-            rules: [{type: 'regex', pattern: '^[a-z]+$'}],
+            rules: [{type: 'regex', pattern: '^[a-z]+$', flags: 'i'}],
           },
         ],
       })
@@ -1088,6 +1081,30 @@ describe('Base features', () => {
           },
         ],
       })
+    })
+
+    test('enum validation from a list with falsy values', async () => {
+      expect(
+        (
+          await justConvertType({
+            name: 'foo',
+            type: 'string',
+            options: {
+              list: [
+                {title: 'Zero', value: 0},
+                {title: 'Empty', value: ''},
+                {title: 'No', value: false},
+                {title: 'None', value: null},
+              ],
+            },
+          })
+        ).typeDef.validation,
+      ).toEqual([
+        {
+          level: 'error',
+          rules: [{type: 'enum', values: [{__type: 'number', value: '0'}, '', false, null]}],
+        },
+      ])
     })
 
     test('enum validation with mixed types', async () => {
