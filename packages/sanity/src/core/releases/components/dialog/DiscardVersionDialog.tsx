@@ -84,7 +84,7 @@ export function DiscardVersionDialog(props: {
     const outcome = await discardChanges.executeAsync()
     setIsDiscarding(false)
 
-    // Replaced by a newer operation, so nothing was discarded: stay open to try again
+    // Replaced by a newer operation before it finished: stay open to try again
     if (outcome.type === 'cancelled') return
 
     if (outcome.type === 'error' && showCompletionToasts) {

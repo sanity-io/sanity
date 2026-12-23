@@ -93,7 +93,7 @@ export function UnpublishVersionDialog(props: {
     const outcome = await unpublish.executeAsync()
     setIsUnpublishing(false)
 
-    // Replaced by a newer operation, so nothing was unpublished: stay open to try again
+    // Replaced by a newer operation before it finished: stay open to try again
     if (outcome.type === 'cancelled') return
 
     if (showCompletionToasts) {
