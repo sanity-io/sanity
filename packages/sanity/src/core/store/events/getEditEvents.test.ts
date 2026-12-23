@@ -317,6 +317,39 @@ describe('getEditEvents()', () => {
         expect.objectContaining({type: 'updateLiveDocument', id: 'tx-2', author: 'author-2'}),
       ])
     })
+
+    it('keeps the head transaction actor', () => {
+      const actor = 'urn:io.sanity:oauth-client:oc-content-agent'
+      const transactions = [editTransaction({id: 'tx-1', timestamp: minutesAfterBase(0), actor})]
+
+      const [event] = toUpdateLiveDocumentEvents(getEditEvents(transactions, DRAFT_ID))
+
+      expect(event).toMatchObject({id: 'tx-1', actor})
+    })
+
+    it('takes no actor from an older transaction when the head has none', () => {
+      const transactions = [
+        editTransaction({
+          id: 'tx-1',
+          timestamp: minutesAfterBase(0),
+          actor: 'urn:io.sanity:oauth-client:oc-content-agent',
+        }),
+        editTransaction({id: 'tx-2', timestamp: minutesAfterBase(1)}),
+      ]
+
+      const [event] = toUpdateLiveDocumentEvents(getEditEvents(transactions, DRAFT_ID))
+
+      expect(event.id).toBe('tx-2')
+      expect(event).not.toHaveProperty('actor')
+    })
+
+    it('leaves the actor key out when no transaction has one', () => {
+      const [event] = toUpdateLiveDocumentEvents(
+        getEditEvents(editTransactions, 'versions.rkaihDvC1.f8dece19-c458-4cff-bf76-732b00617183'),
+      )
+
+      expect(event).not.toHaveProperty('actor')
+    })
   })
 
   describe('merge window characterization', () => {

@@ -29,6 +29,7 @@ import {
   sortEvents,
   squashLiveEditEvents,
   updateVersionEvents,
+  withActor,
 } from './utils'
 
 describe('addParentToEvents', () => {
@@ -642,6 +643,30 @@ describe('remoteMutationToTransaction', () => {
         },
       },
     })
+  })
+
+  it('copies the actor when the listener sent one', () => {
+    const actor = 'urn:io.sanity:oauth-client:oc-content-agent'
+    expect(remoteMutationToTransaction(remoteMutationEvent({actor}))).toMatchObject({actor})
+  })
+
+  it.each([
+    ['missing', undefined],
+    ['empty', ''],
+  ])('leaves the actor key out when it is %s', (_label, actor) => {
+    expect(remoteMutationToTransaction(remoteMutationEvent({actor}))).not.toHaveProperty('actor')
+  })
+})
+
+describe('withActor', () => {
+  it('keeps a non-empty string actor', () => {
+    expect(withActor('urn:io.sanity:oauth-client:oc-content-agent')).toEqual({
+      actor: 'urn:io.sanity:oauth-client:oc-content-agent',
+    })
+  })
+
+  it.each([undefined, null, '', 42, {}])('treats %s as no actor', (actor) => {
+    expect(withActor(actor)).toEqual({})
   })
 })
 

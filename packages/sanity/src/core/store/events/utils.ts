@@ -168,6 +168,13 @@ export function addParentToEvents(events: DocumentGroupEvent[]): DocumentGroupEv
   return eventsWithParent
 }
 
+/**
+ * Spreads `actor` onto an object only when it is a non-empty string, so a missing, empty or
+ * malformed actor leaves the key out instead of setting it to `undefined`.
+ */
+export const withActor = (actor: unknown): {actor?: string} =>
+  typeof actor === 'string' && actor.length > 0 ? {actor} : {}
+
 const MERGE_WINDOW = 5 * 60 * 1000 // 5 minutes
 
 /**
@@ -191,7 +198,7 @@ export function squashLiveEditEvents(events: DocumentGroupEvent[]): DocumentGrou
     if (isUpdateLiveDocumentEvent(event)) {
       const previousEvent = acc[acc.length - 1]
       if (previousEvent && isUpdateLiveDocumentEvent(previousEvent)) {
-        // The same revision, fetched and received live: only the fetched copy carries the actor
+        // Two copies of one revision: keep an actor either copy carries
         if (previousEvent.revisionId === event.revisionId) {
           if (event.actor && previousEvent.actor === undefined) {
             acc.splice(-1, 1, {...previousEvent, actor: event.actor})
@@ -222,6 +229,7 @@ export function remoteMutationToTransaction(
 ): TransactionLogEventWithEffects {
   return {
     author: event.author,
+    ...withActor(event.actor),
     documentIDs: [],
     id: event.transactionId,
     timestamp: event.timestamp.toISOString(),

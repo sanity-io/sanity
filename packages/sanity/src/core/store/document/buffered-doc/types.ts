@@ -43,6 +43,7 @@ export interface DocumentRemoteMutationEvent {
   head: SanityDocument
   transactionId: string
   author: string
+  actor?: string
   timestamp: Date
   effects: {
     apply: unknown

@@ -16,6 +16,7 @@ import {
   withLatestFrom,
 } from 'rxjs/operators'
 
+import {withActor} from '../../events/utils'
 import {type ListenerEvent} from '../getPairListener'
 import {type MutationEvent} from '../types'
 import {
@@ -193,6 +194,7 @@ export const createObservableBufferedDocument = (listenerEvent$: Observable<List
         transactionId: mutation.transactionId,
         timestamp: mutation.timestamp,
         author: mutation.identity,
+        ...withActor(mutation.actor),
         effects: mutation.effects,
       })
     }

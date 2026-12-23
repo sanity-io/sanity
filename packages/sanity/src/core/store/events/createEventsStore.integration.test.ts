@@ -36,6 +36,7 @@ import {
   isEditDocumentVersionEvent,
   isPublishDocumentVersionEvent,
 } from './types'
+import {withActor} from './utils'
 
 vi.mock('../document/document-pair/remoteSnapshots', () => ({
   remoteSnapshots: vi.fn(),
@@ -104,10 +105,12 @@ function liveMutation(
   documentId: string,
   transactionId: string,
   timestamp: string,
+  actor?: string,
 ): WithVersion<DocumentRemoteMutationEvent> {
   return remoteMutationEvent({
     version: 'published',
     transactionId,
+    ...withActor(actor),
     timestamp: new Date(timestamp),
     head: {
       _id: documentId,
@@ -177,6 +180,7 @@ function createDraftBackend(
           version: 'draft',
           transactionId: transaction.id,
           author: transaction.author,
+          ...withActor(transaction.actor),
           timestamp: new Date(transaction.timestamp),
           head: {
             _id: draftId,
@@ -203,6 +207,12 @@ function timeline(events: DocumentGroupEvent[] | undefined) {
         }
       : {type: event.type, id: event.id},
   )
+}
+
+function attributedEdits(events: DocumentGroupEvent[] | undefined) {
+  return events
+    ?.filter(isEditDocumentVersionEvent)
+    .flatMap((event) => event.transactions.map(({revisionId, actor}) => ({revisionId, actor})))
 }
 
 describe('createEventsStore (integration)', () => {
@@ -569,6 +579,66 @@ describe('createEventsStore (integration)', () => {
     subscription.unsubscribe()
   })
 
+  it('liveEdit: a revision received live with an actor is attributed without a refetch', async () => {
+    const documentId = 'int-live-listener-actor'
+    const actor = 'urn:io.sanity:oauth-client:oc-content-agent'
+    stubTranslog()
+
+    const {store, requests, values, subscription} = setupStore({
+      documentId,
+      pages: [{events: []}],
+      isLiveEdit: true,
+    })
+    await vi.waitFor(() => expect(values.at(-1)?.loading).toBe(false))
+
+    const listener = store.remoteTransactionsListener()
+    snapshots$.next(liveMutation(documentId, 'tx-live-1', minutesAfterBase(0), actor))
+    await vi.waitFor(() =>
+      expect(values.at(-1)?.events).toEqual([
+        expect.objectContaining({type: 'updateLiveDocument', revisionId: 'tx-live-1', actor}),
+      ]),
+    )
+    expect(requests).toHaveLength(1)
+
+    listener.unsubscribe()
+    subscription.unsubscribe()
+  })
+
+  it('liveEdit: a revision fetched without an actor and received live with one keeps the actor', async () => {
+    const documentId = 'int-live-mixed-actor'
+    const actor = 'urn:io.sanity:oauth-client:oc-content-agent'
+    stubTranslog()
+
+    const {store, values, subscription} = setupStore({
+      documentId,
+      pages: [
+        {
+          events: [
+            updateLiveDocumentEvent({
+              id: 'tx-live-1',
+              documentId,
+              author: 'author-2',
+              timestamp: minutesAfterBase(0),
+            }),
+          ],
+        },
+      ],
+      isLiveEdit: true,
+    })
+    await vi.waitFor(() => expect(values.at(-1)?.loading).toBe(false))
+
+    const listener = store.remoteTransactionsListener()
+    snapshots$.next(liveMutation(documentId, 'tx-live-1', minutesAfterBase(0), actor))
+    await vi.waitFor(() =>
+      expect(values.at(-1)?.events).toEqual([
+        expect.objectContaining({type: 'updateLiveDocument', revisionId: 'tx-live-1', actor}),
+      ]),
+    )
+
+    listener.unsubscribe()
+    subscription.unsubscribe()
+  })
+
   it('liveEdit: adjacent live edits by one person stay one entry, claiming only the app of the newest edit', async () => {
     const documentId = 'int-live-actors'
     const contentAgent = 'urn:io.sanity:oauth-client:oc-content-agent'
@@ -786,6 +856,41 @@ describe('createEventsStore (integration)', () => {
     })
     creatorPane.close()
     otherPane.close()
+  })
+
+  it('draft: an edit received live with an actor matches the fetched copy', async () => {
+    const draftId = 'drafts.int-listener-actor'
+    const actor = 'urn:io.sanity:oauth-client:oc-content-agent'
+    const backend = createDraftBackend(draftId, snapshots$)
+    const createdEvent = createDocumentVersionEvent({
+      documentId: 'int-listener-actor',
+      versionId: draftId,
+      versionRevisionId: 'tx-create',
+    })
+
+    const livePane = backend.open()
+    await vi.waitFor(() => expect(livePane.values.at(-1)?.loading).toBe(false))
+    backend.commit(createTransaction({id: 'tx-create', documentId: draftId}), [createdEvent])
+    await vi.waitFor(() => expect(livePane.values.at(-1)?.events).toHaveLength(1))
+    backend.commit(
+      editTransaction({
+        id: 'tx-edit-1',
+        documentId: draftId,
+        timestamp: minutesAfterBase(1),
+        actor,
+      }),
+    )
+
+    const fetchedPane = backend.open()
+    await vi.waitFor(() => expect(fetchedPane.values.at(-1)?.loading).toBe(false))
+
+    const expected = [{revisionId: 'tx-edit-1', actor}]
+    await vi.waitFor(() => {
+      expect(attributedEdits(livePane.values.at(-1)?.events)).toEqual(expected)
+      expect(attributedEdits(fetchedPane.values.at(-1)?.events)).toEqual(expected)
+    })
+    livePane.close()
+    fetchedPane.close()
   })
 
   it('never groups edits on both sides of a publish, even within the merge window', async () => {
