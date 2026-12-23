@@ -1,15 +1,12 @@
-import {type ObjectSchemaType, type SanityDocument} from '@sanity/types'
+import {type ObjectSchemaType} from '@sanity/types'
 import {useMemo} from 'react'
-import {useSyncObservable} from 'react-rx'
-import {catchError, defer, map, of} from 'rxjs'
 import {usePerspective} from 'sanity'
 
 import {useSchema} from '../../../core/hooks/useSchema'
 import {useTargetDocumentState} from '../../../core/hooks/useTargetDocumentState'
 import {getDefaultVariant} from '../../../core/perspective/getDefaultVariant'
 import {useDocumentVersions} from '../../../core/releases/hooks/useDocumentVersions'
-import {useHistoryStore} from '../../../core/store/datastores'
-import {type EventsStore, isNonSelectableTerminalEvent} from '../../../core/store/events/types'
+import {type EventsStore} from '../../../core/store/events/types'
 import {useEventsStore} from '../../../core/store/events/useEventsStore'
 import {getDraftId, getPublishedId, getVersionId} from '../../../core/util/draftUtils'
 import {getTargetDocument} from '../../../core/util/getTargetDocument'
@@ -19,8 +16,6 @@ import {type HistoryStoreProps} from './types'
 interface DocumentHistory {
   eventsStore: EventsStore
   historyStore: HistoryStoreProps
-  /** What a deleted document shows, and what restoring it brings back. */
-  lastRevisionDocument: SanityDocument | null
 }
 
 /**
@@ -44,9 +39,7 @@ export function useDocumentHistory({
 
   const {selectedPerspectiveName, selectedPerspective, selectedVariants} = usePerspective()
   const selectedVariant = getDefaultVariant(selectedVariants)
-  const {versions, loading: versionsLoading} = useDocumentVersions({
-    documentId: getPublishedId(documentId),
-  })
+  const {versions} = useDocumentVersions({documentId: getPublishedId(documentId)})
   const targetDocumentState = useTargetDocumentState(getPublishedId(documentId))
   const draftVersion = getTargetDocument({
     bundle: 'drafts',
@@ -107,30 +100,5 @@ export function useDocumentHistory({
     [eventsStore, rev],
   )
 
-  // After a deletion the events resolve to no revision, so that Review Changes does not compare with
-  // a discarded draft. The events cannot tell the last revision either: a delete event replaces the
-  // edit it shares its id with. Load it the way the restore does.
-  const [newestEvent] = eventsStore.events
-  const isDeleted =
-    !versionsLoading &&
-    versions.length === 0 &&
-    Boolean(newestEvent && isNonSelectableTerminalEvent(newestEvent))
-  const {getDocumentAtRevision} = useHistoryStore()
-  const lastRevision$ = useMemo(() => {
-    if (!isDeleted) return of(null)
-    return defer(() => getDocumentAtRevision(getPublishedId(documentId), 'lastRevision')).pipe(
-      map((document) => document ?? null),
-      catchError((error) => {
-        console.error('Error fetching the last revision of a deleted document', error)
-        return of(null)
-      }),
-    )
-  }, [documentId, getDocumentAtRevision, isDeleted])
-  const lastRevision = useSyncObservable(lastRevision$, null)
-
-  return {
-    eventsStore,
-    historyStore,
-    lastRevisionDocument: eventsStore.revision?.document || lastRevision,
-  }
+  return {eventsStore, historyStore}
 }

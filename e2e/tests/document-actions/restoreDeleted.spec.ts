@@ -36,20 +36,12 @@ test.describe('restoring the most recent revision of a deleted document', () => 
         const draftId = `drafts.${id}`
         _testContext.addId(id)
 
-        await sanityClient.createOrReplace({_id: draftId, _type: type, [field]: 'First title'})
-        await sanityClient
-          .patch(draftId)
-          .set({[field]: TITLE})
-          .commit()
+        await sanityClient.createOrReplace({_id: draftId, _type: type, [field]: TITLE})
         await sanityClient.delete(draftId)
 
         await page.goto(path(id))
         const banner = page.getByTestId('deleted-document-banner')
         await expect(banner).toBeVisible()
-
-        // The deleted document shows what restoring it brings back
-        const input = page.getByTestId(`field-${field}`).getByTestId('string-input')
-        await expect(input).toHaveValue(TITLE)
 
         // The restore starts by fetching the last revision. Slowing that request down makes sure it
         // is still pending when the click has been handled, however fast the API responds.
@@ -62,7 +54,9 @@ test.describe('restoring the most recent revision of a deleted document', () => 
         await expect
           .poll(async () => (await sanityClient.getDocument(draftId))?.[field])
           .toBe(TITLE)
-        await expect(input).toHaveValue(TITLE)
+        await expect(page.getByTestId(`field-${field}`).getByTestId('string-input')).toHaveValue(
+          TITLE,
+        )
         await expect(banner).not.toBeVisible()
       },
     )

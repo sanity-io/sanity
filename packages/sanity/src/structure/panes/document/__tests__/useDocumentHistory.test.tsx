@@ -1,4 +1,4 @@
-import {renderHook, waitFor} from '@testing-library/react'
+import {renderHook} from '@testing-library/react'
 import {type ReactNode} from 'react'
 import {of} from 'rxjs'
 import {defineField, defineType, type PerspectiveContextValue, type SanityDocument} from 'sanity'
@@ -17,15 +17,9 @@ import {
 import {useDocumentVersions} from '../../../../core/releases/hooks/useDocumentVersions'
 import {type VersionInfoDocumentStub} from '../../../../core/releases/store/types'
 import {createSchema} from '../../../../core/schema/createSchema'
-import {useHistoryStore} from '../../../../core/store/datastores'
-import {
-  deleteDocumentGroupEvent,
-  deleteDocumentVersionEvent,
-  editDocumentVersionEvent,
-} from '../../../../core/store/events/__fixtures__/events.fixture'
+import {editDocumentVersionEvent} from '../../../../core/store/events/__fixtures__/events.fixture'
 import {type EventsStore} from '../../../../core/store/events/types'
 import {useEventsStore} from '../../../../core/store/events/useEventsStore'
-import {type HistoryStore} from '../../../../core/store/history/createHistoryStore'
 import {type SystemVariant} from '../../../../core/variants/types'
 import {perspectiveContextValueMock} from '../../../__mocks__/usePerspective.mock'
 import {useDocumentHistory} from '../useDocumentHistory'
@@ -39,18 +33,12 @@ vi.mock('../../../../core/releases/hooks/useDocumentVersions', async (importOrig
   ...(await importOriginal()),
   useDocumentVersions: vi.fn(),
 }))
-vi.mock('../../../../core/store/datastores', async (importOriginal) => ({
-  ...(await importOriginal()),
-  useHistoryStore: vi.fn(),
-}))
 vi.mock('../../../../core/store/events/useEventsStore', () => ({useEventsStore: vi.fn()}))
 
 const mockUseSchema = vi.mocked(useSchema)
 const mockUseTargetDocumentState = vi.mocked(useTargetDocumentState)
 const mockUseDocumentVersions = vi.mocked(useDocumentVersions)
 const mockUseEventsStore = vi.mocked(useEventsStore)
-const getDocumentAtRevision = vi.fn<HistoryStore['getDocumentAtRevision']>()
-const historyStore = {getDocumentAtRevision} as Partial<HistoryStore> as HistoryStore
 
 const schema = createSchema({
   name: 'default',
@@ -177,8 +165,6 @@ beforeEach(() => {
   mockUseTargetDocumentState.mockReturnValue(BASE_TARGET)
   mockUseDocumentVersions.mockReturnValue({data: [], versions: [], loading: false})
   mockUseEventsStore.mockReturnValue(eventsStore())
-  vi.mocked(useHistoryStore).mockReturnValue(historyStore)
-  getDocumentAtRevision.mockResolvedValue(sanityDocument('last-revision'))
 })
 
 afterEach(() => {
@@ -324,68 +310,5 @@ describe('the history store props', () => {
     const {result} = renderDocumentHistory({params: {rev: 'rev-2'}})
 
     expect(result.current.historyStore.onOlderRevision).toBe(false)
-  })
-})
-
-describe('the last revision document', () => {
-  it.each([
-    ['its draft was deleted', deleteDocumentVersionEvent()],
-    ['the document was deleted', deleteDocumentGroupEvent()],
-  ])('is what the restore brings back when %s', async (_, deleteEvent) => {
-    mockUseEventsStore.mockReturnValue(eventsStore({events: [deleteEvent]}))
-
-    const {result} = renderDocumentHistory()
-
-    await waitFor(() =>
-      expect(result.current.lastRevisionDocument).toEqual(sanityDocument('last-revision')),
-    )
-    expect(getDocumentAtRevision).toHaveBeenCalledExactlyOnceWith('doc-1', 'lastRevision')
-  })
-
-  it('is the revision the events resolve to, when there is one', () => {
-    const revision = {document: sanityDocument('revision'), loading: false, revisionId: 'revision'}
-    mockUseEventsStore.mockReturnValue(
-      eventsStore({events: [editDocumentVersionEvent()], revision}),
-    )
-
-    const {result} = renderDocumentHistory()
-
-    expect(result.current.lastRevisionDocument).toEqual(revision.document)
-    expect(getDocumentAtRevision).not.toHaveBeenCalled()
-  })
-
-  it('is not loaded when only the draft of a published document was discarded', () => {
-    mockUseEventsStore.mockReturnValue(eventsStore({events: [deleteDocumentVersionEvent()]}))
-    mockUseDocumentVersions.mockReturnValue({
-      data: ['doc-1'],
-      versions: [{...VARIANT_DOCUMENT, _id: 'doc-1'}],
-      loading: false,
-    })
-
-    const {result} = renderDocumentHistory()
-
-    expect(result.current.lastRevisionDocument).toBeNull()
-    expect(getDocumentAtRevision).not.toHaveBeenCalled()
-  })
-
-  it('is not loaded before it is known which versions exist', () => {
-    mockUseEventsStore.mockReturnValue(eventsStore({events: [deleteDocumentVersionEvent()]}))
-    mockUseDocumentVersions.mockReturnValue({data: [], versions: [], loading: true})
-
-    renderDocumentHistory()
-
-    expect(getDocumentAtRevision).not.toHaveBeenCalled()
-  })
-
-  it('is missing when it cannot be loaded', async () => {
-    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined)
-    getDocumentAtRevision.mockRejectedValue(new Error('Could not load the revision'))
-    mockUseEventsStore.mockReturnValue(eventsStore({events: [deleteDocumentVersionEvent()]}))
-
-    const {result} = renderDocumentHistory()
-
-    await waitFor(() => expect(consoleError).toHaveBeenCalled())
-    expect(result.current.lastRevisionDocument).toBeNull()
-    consoleError.mockRestore()
   })
 })

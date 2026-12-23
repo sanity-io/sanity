@@ -107,7 +107,7 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   const params = useUnique(paneRouter.params) || EMPTY_PARAMS
   const {selectedReleaseId, selectedPerspectiveName, selectedPerspective} = usePerspective()
-  const {eventsStore, historyStore, lastRevisionDocument} = useDocumentHistory({
+  const {eventsStore, historyStore} = useDocumentHistory({
     documentId: documentIdRaw,
     documentType,
     params,
@@ -167,6 +167,7 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
   } = useDocumentPaneInspector({documentId, documentType, params, setParams: setPaneParams})
 
   const [isDeleting, setIsDeleting] = useState(false)
+  const lastRevisionDocument = eventsStore.revision?.document || null
 
   /**
    * Determine if the current document is deleted.
