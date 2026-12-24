@@ -2,6 +2,7 @@ import {useTelemetry} from '@sanity/telemetry/react'
 import {useToast} from '@sanity/ui/toast'
 import {useCallback, useEffect, useMemo} from 'react'
 
+import {renderDatasetReadOnlyDescription} from '../error/renderDatasetReadOnlyDescription'
 import {useClient} from '../hooks/useClient'
 import {useSchema} from '../hooks/useSchema'
 import {useTemplates} from '../hooks/useTemplates'
@@ -294,8 +295,31 @@ export function useDocumentStore(): DocumentStore {
   const handleCommitCancelled = useCallback(
     (event: CommitCancelledTelemetryEvent) => {
       telemetry.log(DocumentCommitCancelled, event)
+      if (event.statusCode === 402 && event.errorType === 'datasetReadOnlyError') {
+        toast.push({
+          id: 'dataset-read-only',
+          status: 'error',
+          closable: true,
+          duration: Infinity,
+          title: t('document-store.dataset-read-only.title'),
+          description: renderDatasetReadOnlyDescription(
+            t,
+            'document-store.dataset-read-only.description',
+            workspace.projectId,
+          ),
+        })
+      } else if (event.statusCode === 409 && event.errorType === 'projectContentFrozenError') {
+        toast.push({
+          id: 'project-content-frozen',
+          status: 'error',
+          closable: true,
+          duration: Infinity,
+          title: t('document-store.project-content-frozen.title'),
+          description: t('document-store.project-content-frozen.description'),
+        })
+      }
     },
-    [telemetry],
+    [telemetry, toast, t, workspace.projectId],
   )
 
   const handleCommitRetriesEnded = useCallback(
