@@ -79,6 +79,7 @@ export const ConfirmDeleteDialog: ComponentType<Props> = ({
     deletionRef,
     ({context}) => context.hasUnknownDatasetNames,
   )
+  const onlyWeakReferences = useSelector(deletionRef, ({context}) => context.onlyWeakReferences)
   const warnIncomingReferences = useSelector(deletionRef, (snapshot) =>
     snapshot.hasTag('warnIncomingReferences'),
   )
@@ -169,6 +170,7 @@ export const ConfirmDeleteDialog: ComponentType<Props> = ({
               crossDatasetReferences={crossDatasetReferences}
               datasetNames={datasetNames}
               hasUnknownDatasetNames={hasUnknownDatasetNames}
+              onlyWeakReferences={onlyWeakReferences}
               ReferencePreviewLink={ReferencePreviewLink}
             />
           </>
@@ -185,6 +187,7 @@ interface ReferencesProps {
   crossDatasetReferences: CrossDatasetReferences
   datasetNames: string[]
   hasUnknownDatasetNames: boolean
+  onlyWeakReferences: boolean
   onReferenceLinkClick?: () => void
   ReferencePreviewLink: ComponentType<DocumentGroupInventoryReferencePreviewLinkProps>
 }
@@ -196,6 +199,7 @@ const References: ComponentType<ReferencesProps> = ({
   crossDatasetReferences,
   datasetNames,
   hasUnknownDatasetNames,
+  onlyWeakReferences,
   onReferenceLinkClick,
   ReferencePreviewLink,
 }) => {
@@ -249,7 +253,11 @@ const References: ComponentType<ReferencesProps> = ({
       <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
         <Text size={1} as="div" trim={true}>
           <Translate
-            i18nKey="document-group.delete.referring-documents-descriptor.text"
+            i18nKey={
+              onlyWeakReferences
+                ? 'document-group.delete.referring-documents-descriptor.weak.text'
+                : 'document-group.delete.referring-documents-descriptor.text'
+            }
             t={t}
             components={{DocumentTitle}}
             componentProps={{documentTitle}}

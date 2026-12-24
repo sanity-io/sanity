@@ -76,6 +76,7 @@ export function ConfirmDeleteDialog({
     projectIds,
     datasetNames,
     hasUnknownDatasetNames,
+    onlyWeakReferences,
   } = useReferringDocuments(id, {enabled: checkIncomingReferences})
   const documentTitle = <DocTitle document={useMemo(() => ({_id: id, _type: type}), [id, type])} />
   const {data: documentVersions, loading: versionsLoading} = useDocumentVersions({
@@ -135,6 +136,7 @@ export function ConfirmDeleteDialog({
             projectIds={projectIds}
             datasetNames={datasetNames}
             hasUnknownDatasetNames={hasUnknownDatasetNames}
+            onlyWeakReferences={onlyWeakReferences ?? false}
             onReferenceLinkClick={onCancel}
             documentId={id}
             documentType={type}

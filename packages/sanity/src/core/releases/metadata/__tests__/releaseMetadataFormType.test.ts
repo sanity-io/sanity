@@ -28,6 +28,13 @@ function compileMetadata(fields: FieldDefinition[]) {
       }),
       defineType({name: 'reviewStatus', type: 'string'}),
       defineType({name: 'heroImage', type: 'image'}),
+      defineType({name: 'authorRef', type: 'reference', to: [{type: 'author'}]}),
+      defineType({name: 'weakAuthorRef', type: 'reference', weak: true, to: [{type: 'author'}]}),
+      defineType({
+        name: 'strongSignOff',
+        type: 'object',
+        fields: [defineField({name: 'owner', type: 'reference', to: [{type: 'author'}]})],
+      }),
       releaseMetadataSchema({fields: [note, ...fields]}),
     ],
   })
@@ -75,14 +82,6 @@ describe('acceptCompiledReleaseMetadataFields', () => {
 
   it.each([
     {
-      name: 'reference',
-      field: defineField({
-        name: 'related',
-        type: 'reference',
-        to: [{type: 'author'}],
-      }),
-    },
-    {
       name: 'crossDatasetReference',
       field: defineField({
         name: 'remote',
@@ -124,6 +123,32 @@ describe('acceptCompiledReleaseMetadataFields', () => {
       ]),
     ).toEqual(['note'])
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('components.input'))
+  })
+
+  it('keeps an inline reference, on its own or inside an object', () => {
+    const owner = defineField({name: 'owner', type: 'reference', to: [{type: 'author'}]})
+    const signOff = defineField({name: 'signOff', type: 'object', fields: [owner]})
+
+    expect(acceptedNames([owner, signOff])).toEqual(['note', 'owner', 'signOff'])
+    expect(warn).not.toHaveBeenCalled()
+  })
+
+  it('keeps a named reference type that is weak', () => {
+    expect(acceptedNames([defineField({name: 'owner', type: 'weakAuthorRef'})])).toEqual([
+      'note',
+      'owner',
+    ])
+    expect(warn).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    {name: 'reference', type: 'authorRef'},
+    {name: 'object with a reference', type: 'strongSignOff'},
+  ])('drops a named $name type that is not weak', ({type}) => {
+    expect(acceptedNames([defineField({name: 'owner', type})])).toEqual(['note'])
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining('set weak: true where the reference type is defined'),
+    )
   })
 
   it('drops an object with an unsupported field inside it', () => {

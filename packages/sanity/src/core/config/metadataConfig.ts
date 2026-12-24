@@ -39,7 +39,8 @@ const KIND: Record<MetadataKey, string> = {
 
 const FIELD_NAME = /^[A-Za-z][A-Za-z0-9_]*$/
 
-function warnMetadataConfig(path: MetadataConfigPath, key: MetadataKey, message: string) {
+/** @internal */
+export function warnMetadataConfig(path: MetadataConfigPath, key: MetadataKey, message: string) {
   if (process.env.NODE_ENV === 'production') return
   console.warn(`[${path}.${key}] ${message}`)
 }

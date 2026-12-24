@@ -17,6 +17,7 @@ import {type AvailabilityResponse} from '../../../core/preview/types'
 import {useDocumentStore} from '../../../core/store/datastores'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../core/studioClient'
 import {getDraftId, getPublishedId} from '../../../core/util/draftUtils'
+import {isRecord} from '../../../core/util/isRecord'
 
 // this is used in place of `instanceof` so the matching can be more robust and
 // won't have any issues with dual packages etc
@@ -56,9 +57,12 @@ export type ReferringDocuments = {
   projectIds: string[]
   datasetNames: string[]
   hasUnknownDatasetNames: boolean
+  /** True only when every referring document is known and points weakly. */
+  onlyWeakReferences?: boolean
   internalReferences?: {
     totalCount: number
     references: Array<{_id: string; _type: string}>
+    hasStrongReferences?: boolean
   }
   crossDatasetReferences?: {
     totalCount: number
@@ -218,12 +222,23 @@ export function referringDocuments({
           ),
         )
 
+        const hasCrossDatasetReferences = (crossDatasetReferences?.totalCount || 0) > 0
+        const allInternalLoaded =
+          Boolean(internalReferences) &&
+          internalReferences!.totalCount > 0 &&
+          internalReferences!.totalCount === internalReferences!.references.length
+        const onlyWeakReferences =
+          !hasCrossDatasetReferences &&
+          allInternalLoaded &&
+          internalReferences?.hasStrongReferences === false
+
         return {
           totalCount:
             (internalReferences?.totalCount || 0) + (crossDatasetReferences?.totalCount || 0),
           projectIds,
           datasetNames,
           hasUnknownDatasetNames,
+          onlyWeakReferences,
           internalReferences,
           crossDatasetReferences,
           isLoading: isInternalReferencesLoading || isCrossDatasetReferencesLoading,
@@ -282,6 +297,35 @@ export function useReferringDocuments(
   return useObservable(referringDocuments$, enabled ? INITIAL_STATE : EMPTY_READY_STATE)
 }
 
+function inspectReferencesTo(
+  value: unknown,
+  documentId: string,
+): {found: boolean; hasStrong: boolean} {
+  if (Array.isArray(value)) {
+    let found = false
+    for (const item of value) {
+      const result = inspectReferencesTo(item, documentId)
+      if (result.hasStrong) return result
+      if (result.found) found = true
+    }
+    return {found, hasStrong: false}
+  }
+  if (!isRecord(value)) return {found: false, hasStrong: false}
+  if (value._ref === documentId) return {found: true, hasStrong: value._weak !== true}
+  let found = false
+  for (const entry of Object.values(value)) {
+    const result = inspectReferencesTo(entry, documentId)
+    if (result.hasStrong) return result
+    if (result.found) found = true
+  }
+  return {found, hasStrong: false}
+}
+
+function hasStrongOrUnknownReferenceTo(doc: unknown, documentId: string): boolean {
+  const {found, hasStrong} = inspectReferencesTo(doc, documentId)
+  return !found || hasStrong
+}
+
 /**
  * Fetches the documents within the same dataset that reference the subject
  * document using the document store's `listenQuery`
@@ -292,16 +336,30 @@ function fetchInternalReferences(
 ): Observable<ReferringDocuments['internalReferences']> {
   // Documents now self reference themselves, within the _system.group field. We need to exclude them from the references query.
   const referencesQuery = `*[references($documentId) && _system.group._ref != $documentId]`
-  const referencesClause = `${referencesQuery}[0...100]{_id,_type}`
+  const referencesClause = `${referencesQuery}[0...100]`
   const totalClause = `count(${referencesQuery})`
   const fetchQuery = `{"references":${referencesClause},"totalCount":${totalClause}}`
   const listenQuery = referencesQuery
 
-  return documentStore.listenQuery(
-    {fetch: fetchQuery, listen: listenQuery},
-    {documentId},
-    {tag: 'use-referring-documents', transitions: ['appear', 'disappear'], throttleTime: 5000},
-  ) as Observable<ReferringDocuments['internalReferences']>
+  return (
+    documentStore.listenQuery(
+      {fetch: fetchQuery, listen: listenQuery},
+      {documentId},
+      {
+        tag: 'use-referring-documents',
+        transitions: ['appear', 'disappear', 'update'],
+        throttleTime: 5000,
+      },
+    ) as Observable<{totalCount: number; references: Array<{_id: string; _type: string}>}>
+  ).pipe(
+    map((result) => ({
+      totalCount: result.totalCount,
+      references: result.references.map(({_id, _type}) => ({_id, _type})),
+      hasStrongReferences: result.references.some((doc) =>
+        hasStrongOrUnknownReferenceTo(doc, documentId),
+      ),
+    })),
+  )
 }
 
 function withLoadingState<Type>(source: Observable<Type>): Observable<[Type | undefined, boolean]> {

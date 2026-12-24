@@ -6,7 +6,7 @@ import {
   type SchemaValidationValue,
 } from '@sanity/types'
 
-import {withCoreMetadataFields} from '../../config/metadataConfig'
+import {warnMetadataConfig, withCoreMetadataFields} from '../../config/metadataConfig'
 import {type ReleaseMetadataConfig} from '../../config/types'
 import {isRecord} from '../../util/isRecord'
 
@@ -85,10 +85,68 @@ export interface ReleaseMetadataDefinition extends Omit<ObjectDefinition, 'name'
   validation?: SchemaValidationValue
 }
 
+function isFieldDefinition(value: unknown): value is FieldDefinition {
+  return isRecord(value) && typeof value.name === 'string' && typeof value.type === 'string'
+}
+
+function withWeakMember(member: unknown, path: string): unknown {
+  if (!isRecord(member) || typeof member.type !== 'string') return member
+
+  if (member.type === 'reference') {
+    if (member.weak === false) {
+      warnMetadataConfig(
+        'releases.metadata',
+        'fields',
+        `Field "${path}" is a weak reference: weak: false is not supported in release metadata`,
+      )
+    }
+    return {...member, weak: true}
+  }
+
+  let next: Record<string, unknown> = member
+  if (Array.isArray(member.fields)) {
+    next = {
+      ...next,
+      fields: member.fields.map((nested: unknown) =>
+        isFieldDefinition(nested) ? withWeakReferences(nested, `${path}.${nested.name}`) : nested,
+      ),
+    }
+  }
+  if (Array.isArray(member.of)) {
+    next = {
+      ...next,
+      of: member.of.map((item: unknown) => withWeakMember(item, path)),
+    }
+  }
+  if (isRecord(member.marks) && Array.isArray(member.marks.annotations)) {
+    next = {
+      ...next,
+      marks: {
+        ...member.marks,
+        annotations: member.marks.annotations.map((annotation: unknown) =>
+          withWeakMember(annotation, path),
+        ),
+      },
+    }
+  }
+
+  return next
+}
+
+/**
+ * A release bundles documents and isn't content itself, so a reference in its metadata must not
+ * stop the document it points at from being deleted. `weak` has no effect on a field with a named
+ * reference type, so those are left as they are and the release dialog leaves them out.
+ */
+function withWeakReferences(field: FieldDefinition, path: string = field.name): FieldDefinition {
+  const next = withWeakMember(field, path)
+  return isFieldDefinition(next) ? next : field
+}
+
 /**
  * The `sanity.releaseMetadata` object type: the core fields, followed by the fields, fieldsets,
  * groups and validation the workspace configures in `releases.metadata`. A configured field named
- * like a core field is dropped with a warning.
+ * like a core field is dropped with a warning. References are weak.
  *
  * @internal
  */
@@ -101,6 +159,10 @@ export function releaseMetadataSchema(
     name: RELEASE_METADATA_TYPE_NAME,
     title: 'Release metadata',
     type: 'object',
-    fields: withCoreMetadataFields('releases.metadata', RELEASE_METADATA_CORE_FIELDS, fields),
+    fields: withCoreMetadataFields(
+      'releases.metadata',
+      RELEASE_METADATA_CORE_FIELDS,
+      fields.map((field) => withWeakReferences(field)),
+    ),
   }
 }

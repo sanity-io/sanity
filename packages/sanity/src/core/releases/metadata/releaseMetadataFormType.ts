@@ -7,6 +7,7 @@ import {
   type FieldGroup,
   type Fieldset,
   isObjectSchemaType,
+  isReferenceSchemaType,
   type ObjectField,
   type ObjectSchemaType,
   type Schema,
@@ -26,6 +27,7 @@ const ALLOWED_TYPE_NAMES = new Set([
   'date',
   'datetime',
   'url',
+  'reference',
 ])
 
 const BUILTIN_TYPE_NAMES = new Set([
@@ -34,7 +36,6 @@ const BUILTIN_TYPE_NAMES = new Set([
   'array',
   'block',
   'span',
-  'reference',
   'crossDatasetReference',
   'globalDocumentReference',
   'image',
@@ -75,6 +76,9 @@ function rejectionReason(type: SchemaType): string | undefined {
   )
   if (disallowed) return `type "${disallowed}" is not supported`
   if (type.jsonType === 'array') return 'arrays are not supported'
+  if (isReferenceSchemaType(type) && type.weak !== true) {
+    return 'a reference must be weak, set weak: true where the reference type is defined'
+  }
   if (names.some((name) => ALLOWED_TYPE_NAMES.has(name))) return undefined
 
   if (type.jsonType === 'object' || names.includes('object')) {
