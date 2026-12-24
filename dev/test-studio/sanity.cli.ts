@@ -11,6 +11,9 @@ const isStaging = process.env.SANITY_INTERNAL_ENV == 'staging'
 const isViteDevToolsEnabled = process.env.ENABLE_VITE_DEVTOOLS === 'true'
 // React DevTools profiling via agent-react-devtools. Usage: `pnpm react-devtools:test-studio` (see AGENTS.md).
 const isReactDevtoolsEnabled = process.env.ENABLE_REACT_DEVTOOLS === 'true'
+// Writes the sourcemaps and the Rolldown build report that `@rolldown/perf-kit` reads.
+// Usage: `pnpm perf-kit:test-studio:build` from the repo root (see dev/test-studio/README.md).
+const isPerfKitEnabled = process.env.ENABLE_PERF_KIT === 'true'
 
 export default defineCliConfig({
   api: isStaging
@@ -71,6 +74,12 @@ export default defineCliConfig({
         plugins: [DevTools()],
         // `devtools: {}` makes `sanity build` emit a Rolldown build session that the DevTools dock can inspect
         build: {rolldownOptions: {devtools: {}}},
+      })
+    }
+
+    if (isPerfKitEnabled && command === 'build') {
+      nextConfig = mergeConfig(nextConfig, {
+        build: {sourcemap: true, rolldownOptions: {devtools: {mode: 'report'}}},
       })
     }
 

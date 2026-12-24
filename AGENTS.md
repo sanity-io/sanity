@@ -290,7 +290,8 @@ does not apply the augmentation in the file that contains the import.
   `perf/bench/README.md`. v6 vs v7 load comparison: `e2e/scripts/versionCompare/README.md`. Engine confidence: `engine-confidence/README.md`. Stable promotion:
   `packages/@repo/stable-suggestion/README.md`. Panda wiring: `packages/@repo/pandacss/README.md`.
 - Dev tooling: `pnpm devtools:test-studio` (Vite DevTools), `pnpm react-devtools:test-studio`
-  (with the `react-devtools` skill) and `pnpm analyze:sanity` (bundle report). The wiring is
+  (with the `react-devtools` skill), `pnpm analyze:sanity` (bundle report) and
+  `pnpm perf-kit:test-studio` (initial-load analysis, `dev/test-studio/README.md`). The wiring is
   commented in `dev/test-studio/sanity.cli.ts` and `packages/sanity/tsdown.config.ts`.
 
 ### Dependencies

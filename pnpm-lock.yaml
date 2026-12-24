@@ -202,6 +202,9 @@ catalogs:
     '@playwright/test':
       specifier: 1.66.1
       version: 1.66.1
+    '@rolldown/perf-kit':
+      specifier: ^0.1.0
+      version: 0.1.0
     '@sanity/client':
       specifier: ^8.18.0
       version: 8.18.0
@@ -1113,6 +1116,9 @@ importers:
       '@repo/test-config':
         specifier: workspace:*
         version: link:../../packages/@repo/test-config
+      '@rolldown/perf-kit':
+        specifier: 'catalog:'
+        version: 0.1.0
       '@types/lodash-es':
         specifier: ^4.17.12
         version: 4.17.12
@@ -7981,6 +7987,11 @@ packages:
 
   '@rolldown/debug@1.5.1':
     resolution: {integrity: sha512-nO1+YquavJ16zulmlirVSh3JYETM77aL6olXX6NmOCE9zTWwWcWo3PhQwe/b4IoQWcX+qR0qUmY71C/0RygMGg==}
+
+  '@rolldown/perf-kit@0.1.0':
+    resolution: {integrity: sha512-QgH/SUqyPcxT2IL+cxGty7U2aYqO1TxqwnnuMZJuTeqWI3Wg9YxonSQNXb5cxiypyZwMemkZjuOGYOzGVIkf5A==}
+    engines: {node: '>=22'}
+    hasBin: true
 
   '@rolldown/plugin-babel@0.3.2':
     resolution: {integrity: sha512-nIv2+a7docQQnftHn6WD5cYXQrYBt7ZrbBXq46eGwX4xndGMgvQ00Keb9DUo/g9dUZjZIpkgsi578XdkqJd9gg==}
@@ -20591,6 +20602,8 @@ snapshots:
     optional: true
 
   '@rolldown/debug@1.5.1': {}
+
+  '@rolldown/perf-kit@0.1.0': {}
 
   '@rolldown/plugin-babel@0.3.2(@babel/core@8.1.9)(@babel/runtime@7.29.16)(rolldown@1.5.1)(vite@8.4.5)':
     dependencies:
