@@ -38,3 +38,9 @@ rules:
         verdict: {claude: approves, seats: 0}
       - if: "ALL pr/authors = bot:squiggler-app AND (pr/base = 'main' OR pr/base = 'next-major') AND repo/dts_exports_only = allowed"
         verdict: {claude: approves, seats: 0}
+  - purpose: "Renovate dependency bumps also get a risk rating from release notes and version distance, which decides nothing yet"
+    paths: ["**/package.json", "pnpm-workspace.yaml"]
+    nested: inherit
+    if: "ALL pr/authors = bot:squiggler-app"
+    verdict: {claude: approves, seats: 0}
+    advisory: [repo/dep_bump_risk]
