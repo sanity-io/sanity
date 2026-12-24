@@ -12,6 +12,7 @@ import {
   findRangeForRevision as findRangeForRevisionPure,
   findRangeForSince as findRangeForSincePure,
   getLastNonDeletedRevId,
+  getSelectedRevision,
   resolveRevisionId,
   resolveSinceId,
 } from './resolveRevisions'
@@ -32,6 +33,9 @@ import {type EventsStore, INITIAL_EVENTS_VALUE} from './types'
  * - `findRangeForRevision(nextRev)` / `findRangeForSince(nextSince)` compute the `[since, rev]`
  *   pair to write to the URL when the user picks a new revision/since in the timeline, clearing
  *   whichever side would make the range inverted (since must be older than rev).
+ *
+ * After a deletion, `revision` is the last revision the document had. It is not selected in the
+ * timeline, so the diff and the ranges leave it out (see {@link getSelectedRevision}).
  *
  * Also exposes per-revision document fetching (`getDocumentAtRevision`, plus resolved `revision` /
  * `sinceRevision` snapshots), `getChangesList` (diff between the resolved revisions),
@@ -112,9 +116,15 @@ export function useEventsStore({
   )
   const revision = useSyncObservable(revision$, null)
 
+  const selectedRevisionId = getSelectedRevision({events, rev, revision: revisionId})
+  const selectedRevision$ = useMemo(
+    () => (selectedRevisionId ? revision$ : of(null)),
+    [revision$, selectedRevisionId],
+  )
+
   const sinceId = useMemo(
-    () => resolveSinceId({events, revisionId, since}),
-    [events, revisionId, since],
+    () => resolveSinceId({events, revisionId: selectedRevisionId, since}),
+    [events, selectedRevisionId, since],
   )
 
   const since$ = useMemo(
@@ -123,22 +133,27 @@ export function useEventsStore({
   )
 
   const getChangesList = useCallback(
-    () => eventsStore.getDocumentChanges(revision$, since$),
-    [eventsStore, revision$, since$],
+    () => eventsStore.getDocumentChanges(selectedRevision$, since$),
+    [eventsStore, selectedRevision$, since$],
   )
 
   const sinceRevision = useSyncObservable(since$, null)
 
   const findRangeForRevision = useCallback(
     (nextRev: string): [string | null, string | null] =>
-      findRangeForRevisionPure(nextRev, {events, since, revisionId, documentVariantType}),
-    [events, since, documentVariantType, revisionId],
+      findRangeForRevisionPure(nextRev, {
+        events,
+        since,
+        revisionId: selectedRevisionId,
+        documentVariantType,
+      }),
+    [events, since, documentVariantType, selectedRevisionId],
   )
 
   const findRangeForSince = useCallback(
     (nextSince: string): [string | null, string | null] =>
-      findRangeForSincePure(nextSince, {events, rev, revisionId}),
-    [events, rev, revisionId],
+      findRangeForSincePure(nextSince, {events, rev, revisionId: selectedRevisionId}),
+    [events, rev, selectedRevisionId],
   )
 
   const lastNonDeletedRevId = useMemo(() => getLastNonDeletedRevId(events), [events])

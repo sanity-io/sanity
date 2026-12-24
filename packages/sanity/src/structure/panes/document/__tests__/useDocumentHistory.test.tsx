@@ -17,7 +17,10 @@ import {
 import {useDocumentVersions} from '../../../../core/releases/hooks/useDocumentVersions'
 import {type VersionInfoDocumentStub} from '../../../../core/releases/store/types'
 import {createSchema} from '../../../../core/schema/createSchema'
-import {editDocumentVersionEvent} from '../../../../core/store/events/__fixtures__/events.fixture'
+import {
+  deleteDocumentVersionEvent,
+  editDocumentVersionEvent,
+} from '../../../../core/store/events/__fixtures__/events.fixture'
 import {type EventsStore} from '../../../../core/store/events/types'
 import {useEventsStore} from '../../../../core/store/events/useEventsStore'
 import {type SystemVariant} from '../../../../core/variants/types'
@@ -310,5 +313,19 @@ describe('the history store props', () => {
     const {result} = renderDocumentHistory({params: {rev: 'rev-2'}})
 
     expect(result.current.historyStore.onOlderRevision).toBe(false)
+  })
+
+  it('have no revision id for the last revision before a deletion', () => {
+    // The revision id is passed on to the document actions, which would treat the document as an
+    // older revision
+    const revision = {document: sanityDocument('deleted'), loading: false, revisionId: 'deleted'}
+    mockUseEventsStore.mockReturnValue(
+      eventsStore({events: [deleteDocumentVersionEvent({id: 'deleted'})], revision}),
+    )
+
+    const {result} = renderDocumentHistory()
+
+    expect(result.current.historyStore.revisionId).toBeNull()
+    expect(result.current.eventsStore.revision).toBe(revision)
   })
 })
