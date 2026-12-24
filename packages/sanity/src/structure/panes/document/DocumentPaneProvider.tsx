@@ -72,6 +72,10 @@ import {useDocumentPaneInitialValue} from './useDocumentPaneInitialValue'
 import {useDocumentPaneInspector} from './useDocumentPaneInspector'
 import {usePreviewUrl} from './usePreviewUrl'
 
+function hasAnyVersion(editState: EditStateFor): boolean {
+  return Boolean(editState.draft || editState.published || editState.version)
+}
+
 /**
  * @internal
  */
@@ -184,9 +188,7 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
   const getIsDeleted = useCallback(
     (editState: EditStateFor) => {
       if (!timelineReady) return false
-      return (
-        Boolean(!editState?.draft && !editState?.published && !editState?.version) && !isPristine
-      )
+      return !hasAnyVersion(editState) && !isPristine
     },
     [timelineReady, isPristine],
   )
@@ -236,23 +238,22 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
   )
 
   const getDisplayed = useCallback(
-    (value: SanityDocumentLike) => {
+    (value: SanityDocumentLike, editState: EditStateFor) => {
       if (onOlderRevision) {
         return revisionDocument || {_id: value._id, _type: value._type}
       }
 
-      // If the document is deleted (no draft, published, or version), return the last revision
-      const isDeleted = !value._createdAt && !value._updatedAt
-      if (isDeleted && lastNonDeletedRevId) {
-        // Return the fetched last revision document if available
-        if (lastRevisionDocument) {
-          return lastRevisionDocument
-        }
+      // If the document is deleted (no draft, published, or version), return the last revision. A
+      // value that does not exist is not enough: the perspective can show a version that is missing
+      // while another one exists, like the published version of a document that only has a draft.
+      const isMissing = !value._createdAt && !value._updatedAt
+      if (isMissing && lastRevisionDocument && !hasAnyVersion(editState)) {
+        return lastRevisionDocument
       }
 
       return value
     },
-    [onOlderRevision, revisionDocument, lastNonDeletedRevId, lastRevisionDocument],
+    [onOlderRevision, revisionDocument, lastRevisionDocument],
   )
 
   const {
@@ -390,8 +391,8 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
   })
 
   const displayed: Partial<SanityDocument> | undefined = useMemo(
-    () => getDisplayed(value),
-    [getDisplayed, value],
+    () => getDisplayed(value, editState),
+    [editState, getDisplayed, value],
   )
 
   const setTimelineRange = useCallback(
