@@ -16,32 +16,21 @@ import {
   combineLatest,
   concat,
   defer,
-  from,
-  lastValueFrom,
+  firstValueFrom,
   type Observable,
   of,
-  timer,
+  Subject,
+  type Subscription,
+  throwError,
 } from 'rxjs'
 import {exhaustMapWithTrailing} from 'rxjs-exhaustmap-with-trailing'
-import {
-  distinct,
-  distinctUntilChanged,
-  first,
-  groupBy,
-  map,
-  mergeMap,
-  scan,
-  shareReplay,
-  skip,
-  throttleTime,
-} from 'rxjs/operators'
+import {catchError, finalize, map, scan, shareReplay, tap, throttleTime} from 'rxjs/operators'
 
 import {type WorkspaceClientOptions} from '../config/types'
 import {type LocaleSource} from '../i18n/types'
 import {type DocumentPreviewStore} from '../preview/documentPreviewStore'
-import {getVersionFromId, getVersionId} from '../util/draftUtils'
+import {getPublishedId, getVersionFromId, getVersionId} from '../util/draftUtils'
 import {getDocumentVersionVariantId} from '../util/getDocumentVersionVariant'
-import {shallowEquals} from '../util/shallowEquals'
 
 /**
  * @hidden
@@ -109,6 +98,18 @@ function shareLatestWithRefCount<T>() {
   return shareReplay<T>({bufferSize: 1, refCount: true})
 }
 
+const MISSING_EXISTENCE: DocumentExistence = {exists: false, unpublished: false}
+// Lookups for references the document no longer has belong to a run that is already superseded
+const SUPERSEDED_EXISTENCE: DocumentExistence = {exists: true, unpublished: false}
+
+function getReleaseName(document: SanityDocument | null | undefined): string | undefined {
+  return getDocumentVersionVariantId(document) ? undefined : getVersionFromId(document?._id || '')
+}
+
+function makeKey(releaseName: string | undefined, id: string): string {
+  return `${releaseName ?? ''}\0${id}`
+}
+
 /**
  * @internal
  * Takes an observable of a document and validates it, including any references in the document.
@@ -128,91 +129,195 @@ export function validateDocumentWithReferences(
   document$: Observable<SanityDocument | null | undefined>,
   scheduling?: BehaviorSubject<ValidationScheduling>,
 ): Observable<ValidationStatus> {
-  const referenceIds$ = document$.pipe(
-    map((document) => findReferenceIds(document)),
-    mergeMap((ids) => from(ids)),
-  )
+  return defer(() => {
+    const subscriptions = new Map<string, {subscription: Subscription; entryKeys: string[]}>()
+    const pairStreams = new Map<string, Observable<[string, DocumentExistence][]>>()
+    const latestByEntryKey = new Map<string, DocumentExistence>()
+    const versionToRefId = new Map<string, string>()
+    const updates$ = new Subject<void>()
+    let hasStreamError = false
 
-  const versionId$ = document$.pipe(distinctUntilChanged())
+    function clearTrackedKey(key: string) {
+      const tracked = subscriptions.get(key)
+      if (tracked) {
+        tracked.subscription.unsubscribe()
+        subscriptions.delete(key)
+        for (const entryKey of tracked.entryKeys) {
+          if (!versionToRefId.has(entryKey)) {
+            latestByEntryKey.delete(entryKey)
+          }
+        }
+      }
+      pairStreams.delete(key)
+    }
 
-  // Note: we only use this to trigger a re-run of validation when a referenced document is published/unpublished
-  const referenceExistence$ = combineLatest([versionId$, referenceIds$]).pipe(
-    groupBy(([_, referenceId]) => referenceId, {duration: () => timer(1000 * 60 * 30)}),
-    mergeMap((refIds$) =>
-      refIds$.pipe(
-        distinct(),
-        // release documents may reference documents in the same release, so listen to those too
-        mergeMap(([document, referenceId]) =>
-          listenDocumentExistence(
-            ctx.observeDocumentPairAvailability,
-            referenceId,
-            getDocumentVersionVariantId(document)
-              ? undefined
-              : getVersionFromId(document?._id || ''),
+    function subscribeRef(refId: string, releaseName: string | undefined) {
+      const key = makeKey(releaseName, refId)
+      const entryKeys = releaseName
+        ? [key, makeKey(releaseName, getVersionId(refId, releaseName))]
+        : [key]
+
+      const stream$ = listenDocumentExistence(
+        ctx.observeDocumentPairAvailability,
+        refId,
+        releaseName,
+      ).pipe(
+        tap((entries) => {
+          // In-flight lookups can keep a dropped stream alive, so its late emissions must not touch the cache
+          if (pairStreams.get(key) !== stream$) return
+          let didChange = false
+          for (const [entryId, value] of entries) {
+            const entryKey = makeKey(releaseName, entryId)
+            const prev = latestByEntryKey.get(entryKey)
+            latestByEntryKey.set(entryKey, value)
+            if (
+              prev !== undefined &&
+              (prev.exists !== value.exists || prev.unpublished !== value.unpublished)
+            ) {
+              didChange = true
+            }
+          }
+          if (didChange) {
+            updates$.next()
+          }
+        }),
+        shareReplay({bufferSize: 1, refCount: true}),
+      )
+
+      pairStreams.set(key, stream$)
+
+      const subscription = stream$.subscribe({
+        error(err) {
+          if (pairStreams.get(key) === stream$) {
+            hasStreamError = true
+            updates$.error(err)
+          }
+        },
+      })
+
+      if (!subscription.closed) {
+        subscriptions.set(key, {subscription, entryKeys})
+      }
+    }
+
+    function syncReferences(document: SanityDocument | null | undefined) {
+      const releaseName = getReleaseName(document)
+      const nextIds = findReferenceIds(document)
+      const nextKeys = new Set<string>()
+      versionToRefId.clear()
+
+      for (const refId of nextIds) {
+        const key = makeKey(releaseName, refId)
+        nextKeys.add(key)
+        if (releaseName) {
+          versionToRefId.set(makeKey(releaseName, getVersionId(refId, releaseName)), refId)
+        }
+      }
+
+      for (const existingKey of subscriptions.keys()) {
+        if (!nextKeys.has(existingKey)) {
+          clearTrackedKey(existingKey)
+        }
+      }
+
+      for (const refId of nextIds) {
+        const key = makeKey(releaseName, refId)
+        if (!subscriptions.has(key)) {
+          subscribeRef(refId, releaseName)
+        }
+      }
+    }
+
+    function getDocumentExistence(
+      id: string,
+      releaseName: string | undefined,
+    ): Promise<DocumentExistence> {
+      const entryKey = makeKey(releaseName, id)
+      const cached = latestByEntryKey.get(entryKey)
+      if (cached !== undefined) {
+        return Promise.resolve(cached)
+      }
+
+      const refId =
+        (releaseName ? versionToRefId.get(entryKey) : undefined) ??
+        (releaseName && getVersionFromId(id) === releaseName ? getPublishedId(id) : id)
+      const key = makeKey(releaseName, refId)
+      const stream$ = pairStreams.get(key)
+      if (!stream$) {
+        return Promise.resolve(SUPERSEDED_EXISTENCE)
+      }
+
+      return firstValueFrom(
+        stream$.pipe(
+          map(
+            (entries) => entries.findLast(([entryId]) => entryId === id)?.[1] ?? MISSING_EXISTENCE,
+          ),
+          catchError((err) =>
+            pairStreams.get(key) === stream$ || hasStreamError
+              ? throwError(() => err)
+              : of(SUPERSEDED_EXISTENCE),
           ),
         ),
-      ),
-    ),
-    scan((acc: Record<string, DocumentExistence>, entries) => {
-      const changed = entries.filter(
-        ([id, {exists, unpublished}]) =>
-          acc[id]?.exists !== exists || acc[id]?.unpublished !== unpublished,
+        {defaultValue: MISSING_EXISTENCE},
       )
-      return changed.length === 0 ? acc : {...acc, ...Object.fromEntries(changed)}
-    }, {}),
-    distinctUntilChanged(shallowEquals),
-    shareLatestWithRefCount(),
-  )
+    }
 
-  const getDocumentExistence = (id: string) =>
-    lastValueFrom(
-      referenceExistence$.pipe(
-        // If the id is not present as key in the `referenceExistence` map it means it's existence status
-        // isn't yet loaded, so we want to wait until it is
-        first((referenceExistence) => id in referenceExistence),
-        map((referenceExistence) => referenceExistence[id]),
-      ),
+    function dispose() {
+      for (const key of [...subscriptions.keys()]) {
+        clearTrackedKey(key)
+      }
+      pairStreams.clear()
+      latestByEntryKey.clear()
+      versionToRefId.clear()
+      updates$.complete()
+    }
+
+    const syncedDocument$ = document$.pipe(
+      tap((document) => syncReferences(document)),
+      shareReplay({bufferSize: 1, refCount: true}),
     )
 
-  // Provided to individual validation functions to support using existence of a weakly referenced document
-  // as part of the validation rule (used by references in place)
-  const getDocumentExists = (document: SanityDocument) =>
-    withReleaseReferences({
-      document,
-      getDocumentExists: ({id}) => getDocumentExistence(id).then(({exists}) => exists),
-      isUnpublished: ({id}) => getDocumentExistence(id).then(({unpublished}) => unpublished),
-    })
-
-  const referenceDocumentUpdates$ = referenceExistence$.pipe(
-    // we'll skip the first emission since the document already gets an initial validation pass
-    // we're only interested in updates in referenced documents after that
-    skip(1),
-    throttleTime(REF_UPDATE_DELAY, asyncScheduler, {leading: true, trailing: true}),
-  )
-
-  return combineLatest([document$, concat(of(null), referenceDocumentUpdates$)]).pipe(
-    map(([document]) => document),
-    exhaustMapWithTrailing((document) => {
-      return defer(() => {
-        if (!document?._type) {
-          return of({validation: EMPTY_VALIDATION, isValidating: false})
-        }
-        return concat(
-          of({isValidating: true, revision: document._rev}),
-          evaluateDocumentObservable({
-            document,
-            getClient: ctx.getClient,
-            getDocumentExists: getDocumentExists(document),
-            i18n: ctx.i18n,
-            schema: ctx.schema,
-            environment: 'studio',
-            currentUser: ctx.currentUser,
-            scheduling,
-          }).pipe(map((result) => ({validation: result.markers, isValidating: false}))),
-        )
+    // Provided to individual validation functions to support using existence of a weakly referenced document
+    // as part of the validation rule (used by references in place)
+    const getDocumentExists = (document: SanityDocument) => {
+      const releaseName = getReleaseName(document)
+      return withReleaseReferences({
+        document,
+        getDocumentExists: ({id}) =>
+          getDocumentExistence(id, releaseName).then(({exists}) => exists),
+        isUnpublished: ({id}) =>
+          getDocumentExistence(id, releaseName).then(({unpublished}) => unpublished),
       })
-    }),
-    scan((acc, next) => ({...acc, ...next}), INITIAL_VALIDATION_STATUS),
-    shareLatestWithRefCount(),
-  )
+    }
+
+    const referenceDocumentUpdates$ = updates$.pipe(
+      throttleTime(REF_UPDATE_DELAY, asyncScheduler, {leading: true, trailing: true}),
+    )
+
+    return combineLatest([syncedDocument$, concat(of(null), referenceDocumentUpdates$)]).pipe(
+      map(([document]) => document),
+      exhaustMapWithTrailing((document) => {
+        return defer(() => {
+          if (!document?._type) {
+            return of({validation: EMPTY_VALIDATION, isValidating: false})
+          }
+          return concat(
+            of({isValidating: true, revision: document._rev}),
+            evaluateDocumentObservable({
+              document,
+              getClient: ctx.getClient,
+              getDocumentExists: getDocumentExists(document),
+              i18n: ctx.i18n,
+              schema: ctx.schema,
+              environment: 'studio',
+              currentUser: ctx.currentUser,
+              scheduling,
+            }).pipe(map((result) => ({validation: result.markers, isValidating: false}))),
+          )
+        })
+      }),
+      scan((acc, next) => ({...acc, ...next}), INITIAL_VALIDATION_STATUS),
+      finalize(() => dispose()),
+    )
+  }).pipe(shareLatestWithRefCount())
 }
