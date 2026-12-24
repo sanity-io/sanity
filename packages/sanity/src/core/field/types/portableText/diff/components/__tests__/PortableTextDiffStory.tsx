@@ -10,6 +10,7 @@ import {type DocumentChangeContextInstance} from '../../../../../diff/contexts/D
 import {type ObjectDiff} from '../../../../../types'
 import {Annotation} from '../Annotation'
 import {Decorator} from '../Decorator'
+import {Header} from '../Header'
 import {InlineObject} from '../InlineObject'
 import {InlineBox, PreviewContainer} from '../styledComponents'
 
@@ -46,9 +47,10 @@ const DOCUMENT_CHANGE: DocumentChangeContextInstance = {
 }
 
 /**
- * Chromatic sentinel for Portable Text diff decorators, annotation and inline-object chrome.
- * The unknown-schema states are intentional deterministic fallbacks; the changed preview below
- * pins the inline layout and chevron styling shared by populated diff previews.
+ * Chromatic sentinel for Portable Text diff decorators, annotation and inline-object chrome,
+ * plus heading styles (h1/h2/h3) after the Panda CSS migration. The unknown-schema states
+ * are intentional deterministic fallbacks; the changed preview below pins the inline layout
+ * and chevron styling shared by populated diff previews.
  */
 export function PortableTextDiffStory() {
   return (
@@ -124,6 +126,15 @@ export function PortableTextDiffStory() {
                 />
               </Stack>
             </DiffContext.Provider>
+
+            <Stack gap={2}>
+              <Text muted size={1} weight="medium">
+                headings
+              </Text>
+              <Header {...{style: 'h1'}}>Heading one</Header>
+              <Header {...{style: 'h2'}}>Heading two</Header>
+              <Header {...{style: 'h3'}}>Heading three</Header>
+            </Stack>
 
             <Stack gap={2}>
               <Text muted size={1} weight="medium">
