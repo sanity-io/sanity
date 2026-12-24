@@ -50,6 +50,8 @@ export async function publishReleaseIfValid(
   const documents = await client.fetch<{_rev: string; _stamp: ValidationStamp | null}[]>(
     RELEASE_STATUS_QUERY,
     {releaseId, types: SERVER_VALIDATED_TYPE_NAMES},
+    // Other perspectives leave out versions, and a release without documents may be published
+    {perspective: 'raw'},
   )
   const summary = summarizeValidationStamps(documents)
   if (!summary.canPublish) {

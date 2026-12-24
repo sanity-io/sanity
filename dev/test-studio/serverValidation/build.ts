@@ -1,6 +1,7 @@
 /**
- * Builds the shared validation bundle into one self-contained module, and fails if anything in it
- * reaches for Studio UI code: what the Functions deploy must run without a browser or React.
+ * Builds what runs outside the Studio into self-contained modules: the Functions that the blueprint
+ * deploys, and the script that runs the same code against the dataset. Fails if anything in them
+ * reaches for Studio UI code, or if a rule in the schema cannot run without the Studio.
  *
  * Run with `pnpm tsx serverValidation/build.ts` from `dev/test-studio`.
  */
@@ -8,7 +9,11 @@ import {fileURLToPath} from 'node:url'
 
 import {build, type Plugin} from 'vite'
 
-const UI_MODULES = /^(react|react-dom|styled-components|@sanity\/ui|@sanity\/icons|sanity)(\/|$)/
+import {buildValidationFunctions} from '../../../packages/@sanity/validation/src/build'
+import {outlinedSchemaPlugin} from './outlinedSchemaPlugin'
+
+const UI_MODULES =
+  /^(react|react-dom|styled-components|@sanity\/ui|@sanity\/icons|sanity|ui5)(\/|$)/
 
 function rejectUiImports(): Plugin {
   return {
@@ -23,19 +28,28 @@ function rejectUiImports(): Plugin {
   }
 }
 
+const source = (path: string) => fileURLToPath(new URL(path, import.meta.url))
+
+const {schemaVersion} = await buildValidationFunctions({
+  schema: source('./schema/index.ts'),
+  outDir: source('./dist/functions'),
+})
+console.log(`Built the Functions with schema version ${schemaVersion}`)
+
 await build({
   configFile: false,
   logLevel: 'info',
-  plugins: [rejectUiImports()],
+  plugins: [rejectUiImports(), outlinedSchemaPlugin()],
   build: {
-    outDir: fileURLToPath(new URL('./dist', import.meta.url)),
+    outDir: source('./dist/simulate'),
     emptyOutDir: true,
     minify: false,
     target: 'node22',
-    lib: {
-      entry: fileURLToPath(new URL('./bundle.ts', import.meta.url)),
-      formats: ['es'],
-      fileName: () => 'validation-bundle.mjs',
+    ssr: true,
+    rolldownOptions: {
+      input: {index: source('./simulate.ts')},
+      output: {entryFileNames: '[name].js', chunkFileNames: 'chunks/[name].js'},
     },
   },
+  ssr: {noExternal: true},
 })

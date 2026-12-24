@@ -436,6 +436,7 @@ export interface ValidateDocumentInternalOptions {
   signal?: AbortSignal
   /** Called for each check that could not run, such as one that needs a client the run lacks. */
   onSkippedCheck?: (check: SkippedValidationCheck) => void
+  onCustomCheck?: NonNullable<InternalValidationContext['__internal']>['onCustomCheck']
 }
 
 function createDocumentValidationResult(
@@ -451,7 +452,8 @@ function createDocumentValidationResult(
   }
 }
 
-function hasEvaluationFailure(value: unknown): boolean {
+/** Whether a rule could not be evaluated, as opposed to a rule that the document breaks. */
+export function hasEvaluationFailure(value: unknown): boolean {
   if (!isRecord(value)) return false
   switch (value.code) {
     case validationMarkerCodes.validationException:
@@ -510,6 +512,7 @@ function evaluateDocumentsInternal({
   signal,
   validateReferenceTypes = true,
   onSkippedCheck,
+  onCustomCheck,
 }: Omit<ValidateDocumentInternalOptions, 'document'> & {
   documents: SanityDocument[]
   getLocalReferenceType?: LocalReferenceTypeLookup
@@ -575,6 +578,7 @@ function evaluateDocumentsInternal({
         customValidation,
         signal,
         onSkippedCheck,
+        onCustomCheck,
         pace: createUnpacedPace(),
       })
     }),
@@ -606,6 +610,7 @@ export interface ValidateDocumentObservableOptions extends Pick<
   scheduling?: BehaviorSubject<ValidationScheduling>
   /** Called for each check that could not run, such as one that needs a client the run lacks. */
   onSkippedCheck?: (check: SkippedValidationCheck) => void
+  onCustomCheck?: NonNullable<InternalValidationContext['__internal']>['onCustomCheck']
 }
 
 const customValidationConcurrencyLimiters = new WeakMap<Schema, ConcurrencyLimiter>()
@@ -680,6 +685,7 @@ async function evaluateDocumentWithoutCancellation({
   customValidation = true,
   signal,
   onSkippedCheck,
+  onCustomCheck,
   pace,
 }: ValidateDocumentObservableOptions & {pace: Pace}): Promise<DocumentValidationResult> {
   try {
@@ -744,6 +750,7 @@ async function evaluateDocumentWithoutCancellation({
           complete = false
         },
         onSkippedCheck,
+        onCustomCheck,
         pace,
       },
     }

@@ -1,6 +1,6 @@
 import {type SanityDocument} from '@sanity/types'
 import {createDocumentValidationStamp} from '@sanity/validation/_internal'
-import {renderHook, waitFor} from '@testing-library/react'
+import {act, renderHook, waitFor} from '@testing-library/react'
 import {of} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
@@ -94,6 +94,56 @@ describe('useReleaseDocuments', () => {
     expect(validation).toMatchObject({hasError: true, isValidating: false, revision: 'rev-1'})
     expect(validation.validation).toHaveLength(2)
     expect(mocks.validateDocumentWithReferences).not.toHaveBeenCalled()
+  })
+
+  describe('with many documents', () => {
+    const count = 60
+    const ids = Array.from({length: count}, (_, i) => `versions.${releaseId}.article-${i}`)
+
+    beforeEach(() => {
+      mocks.documentPreviewStore.observeDocumentIdSet.mockReturnValue(
+        of({status: 'connected', documentIds: ids}),
+      )
+      mocks.documentPreviewStore.observeDocument.mockImplementation((_id: string) =>
+        of({...document, _id}),
+      )
+    })
+
+    /** The number of documents that show and that are validated, `ms` after the view opens. */
+    async function countAfter(ms: number, beta?: BetaFeatures) {
+      const wrapper = await createTestProvider({config: {beta}})
+      vi.useFakeTimers({
+        toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'],
+      })
+      try {
+        const {result} = renderHook(() => useReleaseDocuments(releaseId), {wrapper})
+        await act(() => vi.advanceTimersByTimeAsync(ms))
+        return {
+          shown: result.current.results.length,
+          validated: mocks.validateDocumentWithReferences.mock.calls.length,
+        }
+      } finally {
+        vi.useRealTimers()
+      }
+    }
+
+    it('paces every document by default', async () => {
+      await expect(countAfter(500)).resolves.toMatchObject({shown: 0})
+      resetBundleDocumentsCacheForTests()
+      await expect(countAfter(2000)).resolves.toMatchObject({shown: count})
+    })
+
+    it('shows documents the server validates at once', async () => {
+      await expect(countAfter(50, {serverValidation})).resolves.toEqual({
+        shown: count,
+        validated: 0,
+      })
+    })
+
+    it('does not pace the documents the Studio validates when the server validates others', async () => {
+      const beta = {serverValidation: {...serverValidation, types: ['other']}}
+      await expect(countAfter(50, beta)).resolves.toEqual({shown: count, validated: count})
+    })
   })
 
   it('does not share its result with a workspace that does not use server validation', async () => {
