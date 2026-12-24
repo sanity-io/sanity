@@ -6,6 +6,7 @@ import {useSchema} from '../../../core/hooks/useSchema'
 import {useTargetDocumentState} from '../../../core/hooks/useTargetDocumentState'
 import {getDefaultVariant} from '../../../core/perspective/getDefaultVariant'
 import {useDocumentVersions} from '../../../core/releases/hooks/useDocumentVersions'
+import {getSelectedRevision} from '../../../core/store/events/resolveRevisions'
 import {type EventsStore} from '../../../core/store/events/types'
 import {useEventsStore} from '../../../core/store/events/useEventsStore'
 import {getDraftId, getPublishedId, getVersionId} from '../../../core/util/draftUtils'
@@ -89,7 +90,9 @@ export function useDocumentHistory({
   const historyStore = useMemo(
     () => ({
       error: eventsStore.error,
-      revisionId: eventsStore.revision?.revisionId || null,
+      revisionId:
+        getSelectedRevision({events: eventsStore.events, rev, revision: eventsStore.revision})
+          ?.revisionId || null,
       onOlderRevision: Boolean(rev && !eventsStore.revision?.loading),
       revisionDocument: eventsStore.revision?.document || null,
       sinceDocument: eventsStore.sinceRevision?.document || null,

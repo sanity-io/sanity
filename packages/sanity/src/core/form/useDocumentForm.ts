@@ -91,7 +91,7 @@ interface DocumentFormOptions {
    * Callback that allows to transform the value before it's passed to the form
    * used by the <DocumentPaneProvider > to display the history values.
    */
-  getFormDocumentValue?: (value: SanityDocumentLike) => SanityDocumentLike
+  getFormDocumentValue?: (value: SanityDocumentLike, editState: EditStateFor) => SanityDocumentLike
   displayInlineChanges?: boolean
   /**
    * Whether the form is displaying a historical revision (e.g. via "Review
@@ -588,9 +588,9 @@ export function useDocumentForm(options: DocumentFormOptions): DocumentFormValue
   }, [editState.draft, editState.published, initialValue, patch, telemetry, readOnly])
 
   const formDocumentValue = useMemo(() => {
-    if (getFormDocumentValue) return getFormDocumentValue(value)
+    if (getFormDocumentValue) return getFormDocumentValue(value, editState)
     return value
-  }, [getFormDocumentValue, value])
+  }, [editState, getFormDocumentValue, value])
 
   const hasUpstreamVersion = selectUpstreamVersion(upstreamEditState) !== null
   const hasBaseVariant = baseVariant !== null
