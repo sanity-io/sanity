@@ -494,6 +494,59 @@ describe('createRequestErrorChannel', () => {
       await new Promise((resolve) => setTimeout(resolve, 0))
       expect(await latestClaim(channel)).toMatchObject({type: 'unauthorized', projectId: 'abc123'})
     })
+
+    it('clears an unauthorized claim so a subsequent session expiry claims again', async () => {
+      const channel = createRequestErrorChannel()
+      void channel.handle(expiredSessionError())
+      const firstClaim = await latestClaim(channel)
+      expect(firstClaim).toMatchObject({type: 'unauthorized', projectId: 'abc123'})
+
+      channel.clearUnauthorized(firstClaim!)
+      expect(await latestClaim(channel)).toBeUndefined()
+
+      void channel.handle(expiredSessionError())
+      const secondClaim = await latestClaim(channel)
+      expect(secondClaim).toMatchObject({type: 'unauthorized', projectId: 'abc123'})
+      expect(secondClaim).not.toBe(firstClaim)
+    })
+
+    it('does not clear a claim that is no longer current', async () => {
+      const channel = createRequestErrorChannel()
+      void channel.handle(expiredSessionError())
+      const firstClaim = await latestClaim(channel)
+      channel.clearUnauthorized(firstClaim!)
+
+      void channel.handle(expiredSessionError())
+      const secondClaim = await latestClaim(channel)
+      channel.clearUnauthorized(firstClaim!)
+
+      expect(await latestClaim(channel)).toBe(secondClaim)
+    })
+
+    it('does not clear non-unauthorized claims on clearUnauthorized()', async () => {
+      const channel = createRequestErrorChannel()
+      void channel.handle(networkError())
+      const claim = await latestClaim(channel)
+      expect(claim).toMatchObject({type: 'networkError'})
+
+      channel.clearUnauthorized(claim!)
+      expect(await latestClaim(channel)).toMatchObject({type: 'networkError'})
+    })
+
+    it('drops parked requests on clearUnauthorized() so a later retry does not re-run them', async () => {
+      const channel = createRequestErrorChannel()
+      const expiredThunk = vi.fn(() => Promise.reject(expiredSessionError()))
+      void channel.attempt(expiredThunk, {retryable: true})
+      await new Promise((resolve) => setTimeout(resolve, 0))
+      channel.clearUnauthorized((await latestClaim(channel))!)
+
+      void channel.attempt(() => Promise.reject(networkError()), {retryable: true})
+      await new Promise((resolve) => setTimeout(resolve, 0))
+      channel.retry()
+      await new Promise((resolve) => setTimeout(resolve, 0))
+
+      expect(expiredThunk).toHaveBeenCalledTimes(1)
+    })
   })
 })
 

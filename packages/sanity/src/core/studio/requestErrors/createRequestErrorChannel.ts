@@ -104,6 +104,15 @@ export function createRequestErrorChannel(): RequestErrorChannel {
     }
   }
 
+  function clearUnauthorized(claim: RequestErrorClaim): void {
+    if (claim.type !== 'unauthorized' || claimSubject.getValue() !== claim) return
+    // Parked requests close over the expired session's client, so re-running them would resend the
+    // dead credential and trigger another forced logout. Drop them instead; the login screen
+    // unmounts their callers or a new client replaces them.
+    parked = []
+    claimSubject.next(undefined)
+  }
+
   async function handle(err: unknown, owner?: {authStore?: AuthStore}): Promise<never> {
     // A rejection handler can't re-run the request (it already happened),
     // so handled errors are never retryable.
@@ -140,6 +149,7 @@ export function createRequestErrorChannel(): RequestErrorChannel {
     attempt,
     handle,
     retry,
+    clearUnauthorized,
     claim$: claimSubject.asObservable(),
   }
 }

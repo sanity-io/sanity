@@ -55,7 +55,7 @@ export function createDocumentIdSetObserver(client: SanityClient) {
         tag: 'preview.observe-document-set.listen',
       })
       .pipe(
-        reconnectListener(),
+        reconnectListener({client}),
         pauseWhileDocumentHidden({onPause: (): ReconnectEvent => ({type: 'reconnect'})}),
         mergeMap((event, index) => {
           const live = event.type === 'welcome'
