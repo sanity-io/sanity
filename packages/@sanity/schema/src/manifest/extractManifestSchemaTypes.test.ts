@@ -98,4 +98,101 @@ describe('extractManifestSchemaTypes preview', () => {
 
     expect(article).not.toHaveProperty('preview')
   })
+
+  describe('on a reference to another named type', () => {
+    const link = {
+      name: 'link',
+      type: 'object',
+      fields: [
+        {name: 'href', type: 'string'},
+        {name: 'label', type: 'string'},
+      ],
+    }
+    const linkWithPreview = {...link, preview: {select: {title: 'href'}}}
+    const preview = {select: {title: 'label'}, prepare: () => ({title: 'static'})}
+
+    function extractFields(fields: Record<string, unknown>[], types: Record<string, unknown>[]) {
+      const manifest = extract([...types, {name: 'article', type: 'document', fields}])
+      return manifest.find((type) => type.name === 'article')?.fields ?? []
+    }
+
+    test.each([
+      ['declares a preview', linkWithPreview],
+      ['declares no preview', link],
+    ])('keeps the preview declared on a field when the named type %s', (_, named) => {
+      const [internalLink, plain] = extractFields(
+        [
+          {name: 'internalLink', type: 'link', preview},
+          {name: 'plain', type: 'link'},
+        ],
+        [named],
+      )
+
+      expect(internalLink).toMatchObject({type: 'link', preview: {select: {title: 'label'}}})
+      // The sibling field still gets what the named type declares, and never an inferred preview
+      expect(plain.preview).toEqual('preview' in named ? named.preview : undefined)
+    })
+
+    test('keeps the preview declared on array members, annotations and inline objects', () => {
+      const member = {name: 'internalLink', type: 'link', preview}
+      const [links, body] = extractFields(
+        [
+          {name: 'links', type: 'array', of: [member]},
+          {
+            name: 'body',
+            type: 'array',
+            of: [{type: 'block', marks: {annotations: [member]}, of: [member]}],
+          },
+        ],
+        [linkWithPreview],
+      )
+
+      const expected = {select: {title: 'label'}}
+      expect(links.of?.[0].preview).toEqual(expected)
+      expect(body.of?.[0].marks?.annotations?.[0].preview).toEqual(expected)
+      expect(body.of?.[0].of?.[0].preview).toEqual(expected)
+    })
+
+    test('keeps the preview declared on a field that uses a named image, file or block type', () => {
+      const names = ['image', 'file', 'block']
+      const fields = extractFields(
+        names.map((name) => ({name, type: `${name}Type`, preview: {select: {title: 'label'}}})),
+        names.map((name) => ({name: `${name}Type`, type: name})),
+      )
+
+      expect(fields.map((field) => field.preview)).toEqual(
+        names.map(() => ({select: {title: 'label'}})),
+      )
+    })
+
+    test('inherits the closest declared preview through a chain of named types', () => {
+      const [field] = extractFields(
+        [{name: 'field', type: 'fancyLink'}],
+        [linkWithPreview, {name: 'fancyLink', type: 'link', preview}],
+      )
+
+      expect(field.preview).toEqual({select: {title: 'label'}})
+    })
+
+    test('falls back to the named type when the declared preview has no select', () => {
+      const fields = [{name: 'field', type: 'link', preview: {prepare: preview.prepare}}]
+
+      expect(extractFields(fields, [linkWithPreview])[0].preview).toEqual({
+        select: {title: 'href'},
+      })
+      expect(extractFields(fields, [link])[0]).not.toHaveProperty('preview')
+    })
+
+    test('does not change the preview of the compiled type', () => {
+      const schema = Schema.compile({
+        name: 'studio',
+        types: [
+          linkWithPreview,
+          {name: 'holder', type: 'object', fields: [{name: 'field', type: 'link', preview}]},
+        ],
+      })
+
+      expect(schema.get('holder').fields[0].type.preview).toEqual({select: {title: 'href'}})
+    })
+  })
 })
