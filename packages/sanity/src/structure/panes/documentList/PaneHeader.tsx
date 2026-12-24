@@ -28,6 +28,8 @@ interface PaneHeaderProps {
   setCustomMenuItemState: (state: Record<string, unknown>) => void
   restoreDefaultLayout: () => void
   restoreDefaultSortOrder: () => void
+  /** Turns Group by variant on and off (variants beta). */
+  toggleGroupByVariant?: () => void
   title: string
 }
 
@@ -44,6 +46,7 @@ export const PaneHeader = memo(
     setCustomMenuItemState,
     restoreDefaultLayout,
     restoreDefaultSortOrder,
+    toggleGroupByVariant,
     title,
   }: PaneHeaderProps) => {
     const {features} = useStructureTool()
@@ -61,6 +64,7 @@ export const PaneHeader = memo(
         },
         restoreDefaultLayout,
         restoreDefaultSortOrder,
+        ...(toggleGroupByVariant && {toggleGroupByVariant}),
         setMenuItemState: (params: {_menuItemId: string; value?: unknown}) => {
           const id = params._menuItemId
           const value = params.value ?? true
@@ -84,6 +88,7 @@ export const PaneHeader = memo(
       setCustomMenuItemState,
       restoreDefaultLayout,
       restoreDefaultSortOrder,
+      toggleGroupByVariant,
     ])
 
     return (
