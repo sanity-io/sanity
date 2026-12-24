@@ -353,6 +353,7 @@ export function useDocumentStore(): DocumentStore {
         schema,
         i18n,
         currentUser,
+        serverValidation: workspace.beta?.serverValidation,
         extraOptions: {
           onReportLatency: handleReportLatency,
           onSyncErrorRecovery: handleSyncErrorRecovery,

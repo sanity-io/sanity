@@ -36,6 +36,7 @@ import {
   type NewDocumentOptionsContext,
   type PluginOptions,
   type ResolveProductionUrlContext,
+  type ServerValidationConfig,
   type SingletonDefinition,
   type Tool,
   type UnresolvedSingletonDefinition,
@@ -805,6 +806,73 @@ export const releaseBackgroundListenersEnabledReducer = ({
       )}`,
     )
   }, initialValue)
+}
+
+export const serverValidationReducer = ({
+  config,
+}: {
+  config: PluginOptions
+}): Required<Pick<ServerValidationConfig, 'enabled' | 'types'>> &
+  Pick<ServerValidationConfig, 'createWorker'> => {
+  const flattenedConfig = flattenConfig(config, [])
+
+  const resolved = flattenedConfig.reduce<ServerValidationConfig>(
+    (value, {config: innerConfig}) => {
+      const serverValidation: unknown = innerConfig.beta?.serverValidation
+
+      if (typeof serverValidation === 'undefined') return value
+
+      if (!isRecord(serverValidation)) {
+        throw new Error(
+          `Expected \`beta.serverValidation\` to be an object, but received ${getPrintableType(
+            serverValidation,
+          )}`,
+        )
+      }
+
+      const {enabled, types, createWorker} = serverValidation
+      if (typeof enabled !== 'undefined' && typeof enabled !== 'boolean') {
+        throw new Error(
+          `Expected \`beta.serverValidation.enabled\` to be a boolean, but received ${getPrintableType(
+            enabled,
+          )}`,
+        )
+      }
+      if (
+        typeof types !== 'undefined' &&
+        !(Array.isArray(types) && types.every((type) => typeof type === 'string'))
+      ) {
+        throw new Error(
+          `Expected \`beta.serverValidation.types\` to be an array of strings, but received ${getPrintableType(
+            types,
+          )}`,
+        )
+      }
+      if (typeof createWorker !== 'undefined' && typeof createWorker !== 'function') {
+        throw new Error(
+          `Expected \`beta.serverValidation.createWorker\` to be a function, but received ${getPrintableType(
+            createWorker,
+          )}`,
+        )
+      }
+
+      return {
+        enabled: enabled ?? value.enabled,
+        types: types ?? value.types,
+        createWorker:
+          (createWorker as ServerValidationConfig['createWorker']) ?? value.createWorker,
+      }
+    },
+    {},
+  )
+
+  const enabled = resolved.enabled ?? false
+  if (enabled && !resolved.createWorker) {
+    throw new Error(
+      '`beta.serverValidation.createWorker` is required when server validation is enabled',
+    )
+  }
+  return {enabled, types: resolved.types ?? [], createWorker: resolved.createWorker}
 }
 
 export const mediaLibraryEnabledReducer = (opts: {
