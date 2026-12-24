@@ -51,6 +51,17 @@ Any Baseline 2025 feature can be used without a fallback, a polyfill or a featur
 `browserslist` field of the packages is the only place the baseline is set, and the builds derive
 their targets from it. `BASELINE.md` has the rules for contributors.
 
+### Styling uses Panda CSS and CSS modules, not `styled-components`
+
+- `styled-components` is banned across the repository (`eslint/no-restricted-imports`). The one
+  exception is `createGlobalStyle` in `packages/sanity/src/core/studio/GlobalStyle.tsx`, disabled on
+  its import line until it is removed in the studio v8 project.
+- In `packages/sanity`, colocate static styles in `*.css.ts` files compiled by Panda CSS
+  (`packages/sanity/panda.config.ts`).
+- In other packages and apps (`packages/@sanity/vision`, `dev/*`, `examples/*`), use colocated CSS
+  modules (`*.module.css`).
+- `styled-components` remains a peer/catalog dependency while `@sanity/ui` v4 still requires it.
+
 ### Dynamic imports of named exports use dedicated `.lazy.ts` entrypoints
 
 Never select a named export with `import(...).then(...)`: rolldown then synthesises a namespace
