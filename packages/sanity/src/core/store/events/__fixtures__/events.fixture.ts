@@ -167,7 +167,7 @@ export function updateLiveDocumentEvent(
     author: 'author-1',
     documentVariantType: 'published',
     documentId: DOCUMENT_ID,
-    revisionId: 'tx-update-live',
+    revisionId: overrides.id ?? 'tx-update-live',
     ...overrides,
   }
 }

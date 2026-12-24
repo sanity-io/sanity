@@ -807,6 +807,48 @@ export const releaseBackgroundListenersEnabledReducer = ({
   }, initialValue)
 }
 
+export const actorAttributionEnabledReducer = ({
+  config,
+  initialValue,
+}: {
+  config: PluginOptions
+  initialValue: boolean
+}): boolean => {
+  const flattenedConfig = flattenConfig(config, [])
+
+  return flattenedConfig.reduce<boolean>((value, {config: innerConfig}) => {
+    const actorAttribution: unknown = innerConfig.beta?.actorAttribution
+
+    if (typeof actorAttribution === 'undefined') {
+      return value
+    }
+
+    if (!isRecord(actorAttribution)) {
+      throw new Error(
+        `Expected \`beta.actorAttribution\` to be an object, but received ${getPrintableType(
+          actorAttribution,
+        )}`,
+      )
+    }
+
+    const enabled = actorAttribution.enabled
+
+    if (typeof enabled === 'undefined') {
+      return value
+    }
+
+    if (typeof enabled === 'boolean') {
+      return enabled
+    }
+
+    throw new Error(
+      `Expected \`beta.actorAttribution.enabled\` to be a boolean, but received ${getPrintableType(
+        enabled,
+      )}`,
+    )
+  }, initialValue)
+}
+
 export const mediaLibraryEnabledReducer = (opts: {
   config: PluginOptions
   initialValue: boolean

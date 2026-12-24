@@ -443,6 +443,9 @@ const defaultWorkspace = defineConfig({
     releaseBackgroundListeners: {
       enabled: true,
     },
+    actorAttribution: {
+      enabled: true,
+    },
   },
 })
 

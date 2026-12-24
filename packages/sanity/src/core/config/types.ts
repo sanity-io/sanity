@@ -1869,4 +1869,15 @@ export interface BetaFeatures {
   releaseBackgroundListeners?: {
     enabled?: boolean
   }
+  /**
+   * Show which app a change was made through in the document History list and the document
+   * status bar. Changes made through an OAuth app, such as an agent or the MCP server, get a
+   * badge on the person's avatar and the app's name ("via Content Agent") beside it.
+   *
+   * This feature is not ready for production yet. Only enable it to test in development and
+   * staging environments.
+   */
+  actorAttribution?: {
+    enabled?: boolean
+  }
 }

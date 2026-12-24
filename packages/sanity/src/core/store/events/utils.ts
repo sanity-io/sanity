@@ -180,7 +180,8 @@ export function isWithinMergeWindow(a: string, b: string): boolean {
 
 /**
  * Collapses consecutive `updateLiveDocument` events into one when they are within the merge
- * window **and** by the same author — the later (newer) event in the list survives.
+ * window **and** by the same author, or are two copies of one revision — the later (newer) event
+ * in the list survives. Only a copy of the same revision passes its actor on to the survivor.
  *
  * Only adjacent events are considered: a different event type or author in between breaks the run.
  * Temporary client-side squashing until the API squashes live edit events itself.
@@ -189,14 +190,20 @@ export function squashLiveEditEvents(events: DocumentGroupEvent[]): DocumentGrou
   return events.reduce((acc: DocumentGroupEvent[], event) => {
     if (isUpdateLiveDocumentEvent(event)) {
       const previousEvent = acc[acc.length - 1]
-      // check if the previous event is the same type is within the merge window and same author
-      if (
-        previousEvent &&
-        isUpdateLiveDocumentEvent(previousEvent) &&
-        isWithinMergeWindow(previousEvent.timestamp, event.timestamp) &&
-        previousEvent.author === event.author
-      ) {
-        return acc
+      if (previousEvent && isUpdateLiveDocumentEvent(previousEvent)) {
+        // The same revision, fetched and received live: only the fetched copy carries the actor
+        if (previousEvent.revisionId === event.revisionId) {
+          if (event.actor && previousEvent.actor === undefined) {
+            acc.splice(-1, 1, {...previousEvent, actor: event.actor})
+          }
+          return acc
+        }
+        if (
+          isWithinMergeWindow(previousEvent.timestamp, event.timestamp) &&
+          previousEvent.author === event.author
+        ) {
+          return acc
+        }
       }
     }
     acc.push(event)
