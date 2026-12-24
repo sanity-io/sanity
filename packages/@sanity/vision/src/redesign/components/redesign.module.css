@@ -583,17 +583,22 @@
     transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-@starting-style {
-  .tab[data-entering='true'] {
-    opacity: 0;
-    transform: scale(0.96);
+/* Wrapped in `@supports` to work around a Chrome 117–121 crash on cached stylesheet reload (crbug.com/1508254) */
+@supports (display: block) {
+  @starting-style {
+    .tab[data-entering='true'] {
+      opacity: 0;
+      transform: scale(0.96);
+    }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  @starting-style {
-    .tab[data-entering='true'] {
-      transform: none;
+  @supports (display: block) {
+    @starting-style {
+      .tab[data-entering='true'] {
+        transform: none;
+      }
     }
   }
 }
@@ -746,11 +751,13 @@
   transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-@starting-style {
-  .resultView,
-  .resultEnter {
-    opacity: 0;
-    transform: translateY(4px);
+@supports (display: block) {
+  @starting-style {
+    .resultView,
+    .resultEnter {
+      opacity: 0;
+      transform: translateY(4px);
+    }
   }
 }
 
@@ -770,9 +777,11 @@
   transition-timing-function: ease, cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-@starting-style {
-  .resultContainer[data-refreshing='true'] .resultView {
-    opacity: 0.5;
+@supports (display: block) {
+  @starting-style {
+    .resultContainer[data-refreshing='true'] .resultView {
+      opacity: 0.5;
+    }
   }
 }
 
@@ -790,9 +799,11 @@
   transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-@starting-style {
-  .resultSpinner [data-ui='Spinner'] {
-    opacity: 0;
+@supports (display: block) {
+  @starting-style {
+    .resultSpinner [data-ui='Spinner'] {
+      opacity: 0;
+    }
   }
 }
 
@@ -913,10 +924,12 @@
     transform: none;
   }
 
-  @starting-style {
-    .resultView,
-    .resultEnter {
-      transform: none;
+  @supports (display: block) {
+    @starting-style {
+      .resultView,
+      .resultEnter {
+        transform: none;
+      }
     }
   }
 }

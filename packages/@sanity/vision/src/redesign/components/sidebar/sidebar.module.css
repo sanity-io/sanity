@@ -18,9 +18,14 @@
 .railItemExpanded [data-ui='Text'] {
   opacity: 1;
   transition: opacity 150ms ease;
+}
 
+/* Wrapped in `@supports` to work around a Chrome 117–121 crash on cached stylesheet reload (crbug.com/1508254) */
+@supports (display: block) {
   @starting-style {
-    opacity: 0;
+    .railItemExpanded [data-ui='Text'] {
+      opacity: 0;
+    }
   }
 }
 
@@ -36,20 +41,28 @@
   transition:
     opacity 200ms var(--sidebar-ease-out),
     transform 200ms var(--sidebar-ease-out);
+}
 
+@supports (display: block) {
   @starting-style {
-    opacity: 0;
-    transform: translateX(-16px);
+    .drawer {
+      opacity: 0;
+      transform: translateX(-16px);
+    }
   }
 }
 
 /* On phones the drawer covers the whole tool and slides in from the edge like a sheet */
 .drawerOverlay {
   transition: transform 300ms var(--sidebar-ease-drawer);
+}
 
+@supports (display: block) {
   @starting-style {
-    opacity: 1;
-    transform: translateX(-100%);
+    .drawerOverlay {
+      opacity: 1;
+      transform: translateX(-100%);
+    }
   }
 }
 
@@ -84,10 +97,15 @@
   .drawerOverlay {
     transform: none;
     transition: opacity 150ms ease;
+  }
 
+  @supports (display: block) {
     @starting-style {
-      opacity: 0;
-      transform: none;
+      .drawer,
+      .drawerOverlay {
+        opacity: 0;
+        transform: none;
+      }
     }
   }
 }

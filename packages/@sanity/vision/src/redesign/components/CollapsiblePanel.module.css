@@ -24,10 +24,13 @@
     transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-@starting-style {
-  .body {
-    opacity: 0;
-    transform: translateY(4px);
+/* Wrapped in `@supports` to work around a Chrome 117–121 crash on cached stylesheet reload (crbug.com/1508254) */
+@supports (display: block) {
+  @starting-style {
+    .body {
+      opacity: 0;
+      transform: translateY(4px);
+    }
   }
 }
 
@@ -41,9 +44,11 @@
     transition: opacity 180ms ease;
   }
 
-  @starting-style {
-    .body {
-      transform: none;
+  @supports (display: block) {
+    @starting-style {
+      .body {
+        transform: none;
+      }
     }
   }
 }
