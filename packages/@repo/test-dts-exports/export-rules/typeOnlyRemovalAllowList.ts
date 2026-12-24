@@ -70,4 +70,11 @@ export const TYPE_ONLY_REMOVALS: readonly TypeOnlyRemovals[] = [
       sanity: ['AuthStoreOptions', 'CreateAuthStoreOptions'],
     },
   },
+  {
+    reason:
+      'They typed asset source views built with `unstable_defineView`, which v7 removes from the beta `sanity/dashboard` entry; both stay on `sanity`.',
+    entries: {
+      'sanity/dashboard': ['AssetSource', 'AssetSourceComponentProps'],
+    },
+  },
 ]

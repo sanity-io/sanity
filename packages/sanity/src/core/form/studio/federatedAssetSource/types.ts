@@ -118,14 +118,6 @@ export interface FederatedAssetSourceViewProps extends ReturnType<typeof useAsse
 export const SUPPORTED_VIEW_CONTRACT_VERSION = 2
 
 /**
- * The view contract `unstable_defineView` builds.
- * TODO(SDK-3210): remove with `unstable_defineView`, with every branch that reads it.
- *
- * @internal
- */
-export const V1_VIEW_CONTRACT_VERSION = 1
-
-/**
  * The handle returned by a federated view's `render()`.
  *
  * @internal
@@ -137,7 +129,7 @@ export interface FederatedAssetSourceViewHandle {
 
 /**
  * The module shape of a federated `asset_source` view expose, as built by
- * `@sanity/workbench-cli` from `unstable_defineView('asset_source', …)`. The
+ * `@sanity/workbench-cli` from an `asset_source` view's default export. The
  * artifact bundles all of its dependencies (empty federation share scope) and
  * owns a private React root under `rootElement`; calling `render()` again
  * with the same root element updates the mounted view's props in place.
