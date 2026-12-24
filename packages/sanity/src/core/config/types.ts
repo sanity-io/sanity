@@ -48,6 +48,7 @@ import {type DocumentInspector} from './document/inspector'
 import {type FormComponents} from './form/types'
 import {type ReleaseActionComponent, type ReleaseActionsContext} from './releases/actions'
 import {type ReleaseDetailComponent} from './releases/detail'
+import {type ReleasePropertiesContext, type ReleasePropertyComponent} from './releases/properties'
 import {type StudioComponents, type StudioComponentsPluginOptions} from './studio/types'
 
 /**
@@ -623,6 +624,14 @@ export type DocumentBadgesResolver = ComposableOption<
 export type ReleaseActionsResolver = ComposableOption<
   ReleaseActionComponent[],
   ReleaseActionsContext
+>
+
+/**
+ * @beta
+ */
+export type ReleasePropertiesResolver = ComposableOption<
+  ReleasePropertyComponent[],
+  ReleasePropertiesContext
 >
 
 /** @hidden @beta */
@@ -1395,6 +1404,14 @@ export interface Workspace {
      */
     actions?: (props: PartialContext<ReleaseActionsContext>) => ReleaseActionComponent[]
     /**
+     * Resolves the `releases.properties` of the workspace and its plugins, starting from Studio's
+     * default rows. Undefined when neither configures any.
+     */
+    properties?: (
+      props: PartialContext<ReleasePropertiesContext>,
+      defaultProperties: ReleasePropertyComponent[],
+    ) => ReleasePropertyComponent[]
+    /**
      * The `releases.detail` of the workspace and its plugins. The workspace overrides plugins, and
      * a later plugin overrides an earlier one.
      */
@@ -1539,6 +1556,21 @@ export type DefaultPluginsWorkspaceOptions = {
      * Actions for releases.
      */
     actions?: ReleaseActionComponent[] | ReleaseActionsResolver
+    /**
+     * Rows Studio shows after the built-in rows in the properties of the release page while
+     * `beta.variants` is enabled. An array adds rows. A function gets Studio's rows as `prev`, one
+     * per field in `releases.metadata`, and returns the rows to show.
+     *
+     * Studio calls each row as a hook, and the row returns a description, or `null` to hide it.
+     * Define rows at module scope: a row created inside the function is a new hook each time the
+     * release or its documents change, and loses its state.
+     *
+     * If the documents of the release fail to load, Studio shows its own rows only, including any the
+     * function removes, with an error below them.
+     *
+     * @beta
+     */
+    properties?: ReleasePropertyComponent[] | ReleasePropertiesResolver
     /**
      * A component Studio renders under the release description on the release page while
      * `beta.variants` is enabled. It receives the release, with its metadata, and the documents in

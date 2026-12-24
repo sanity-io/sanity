@@ -1,5 +1,5 @@
 import {Card, useTheme_v2 as useThemeV2} from '@sanity/ui'
-import {type CSSProperties, Fragment, type ReactNode} from 'react'
+import {type CSSProperties, type ReactNode} from 'react'
 import {Box, Flex, Text, VStack} from 'ui5'
 
 import {
@@ -24,7 +24,7 @@ const TITLE_SIZE = 4
  * A single row: an optional leading `icon` (a glyph accompanying the label), a `label`, and a
  * `value`. `null`/`false` rows are skipped, so callers can inline conditions.
  */
-interface DetailPropertyRow {
+export interface DetailPropertyRow {
   icon?: ReactNode
   label: string
   value: ReactNode
@@ -40,38 +40,90 @@ export interface DetailPropertiesSection {
    * hold both. Off by default, so single-column sections (e.g. Releases) are unaffected.
    */
   multiColumn?: boolean
+  /** Laid out invisibly over the first row, so the columns keep the width these rows need. */
+  hiddenRows?: DetailPropertyRow[]
+}
+
+// Every cell has an explicit row and column. Auto-placement would skip the first row, which the
+// hidden rows share.
+function PropertyRowCells({
+  row,
+  gridRow,
+  hasGlyphs,
+  hidden = false,
+}: {
+  row: DetailPropertyRow
+  gridRow: number
+  hasGlyphs: boolean
+  hidden?: boolean
+}): React.JSX.Element {
+  const labelColumn = hasGlyphs ? 2 : 1
+  const cellStyle = (gridColumn: number): CSSProperties => ({
+    gridRow,
+    gridColumn,
+    visibility: hidden ? 'hidden' : undefined,
+  })
+
+  return (
+    <>
+      {hasGlyphs && (
+        <div className={glyphCell} style={cellStyle(1)}>
+          {row.icon}
+        </div>
+      )}
+      <Text
+        muted
+        size={1}
+        truncate={1}
+        title={row.label}
+        as="div"
+        trim={true}
+        // Without this, the full text sets the minimum width of the label column.
+        style={{...cellStyle(labelColumn), minWidth: 0}}
+      >
+        {row.label}
+      </Text>
+      {/* Pure-text value on one left edge; a long value truncates (title tooltip shows the full
+          text) rather than wrapping and breaking the single-line grid. */}
+      <Box style={cellStyle(labelColumn + 1)}>
+        {typeof row.value === 'string' ? (
+          <Text size={1} truncate={1} title={row.value} as="div" trim={true}>
+            {row.value}
+          </Text>
+        ) : (
+          row.value
+        )}
+      </Box>
+    </>
+  )
 }
 
 // One aligned [glyph] [label] [value] grid for a set of rows. Factored out so a multi-column
 // section can render two of them side by side while each keeps its own internal alignment.
 function PropertyRowsGrid({
   rows,
+  hiddenRows = [],
   hasGlyphs,
 }: {
   rows: DetailPropertyRow[]
+  hiddenRows?: DetailPropertyRow[]
   hasGlyphs: boolean
 }): React.JSX.Element {
   return (
     <div className={hasGlyphs ? sectionGrid.withGlyphs : sectionGrid.withoutGlyphs}>
       {rows.map((row, rowIndex) => (
         // oxlint-disable-next-line no-array-index-key
-        <Fragment key={rowIndex}>
-          {hasGlyphs && <div className={glyphCell}>{row.icon}</div>}
-          <Text muted size={1} as="div" trim={true}>
-            {row.label}
-          </Text>
-          {/* Pure-text value on one left edge; a long value truncates (title tooltip shows the full
-              text) rather than wrapping and breaking the single-line grid. */}
-          <Box>
-            {typeof row.value === 'string' ? (
-              <Text size={1} truncate={1} title={row.value} as="div" trim={true}>
-                {row.value}
-              </Text>
-            ) : (
-              row.value
-            )}
-          </Box>
-        </Fragment>
+        <PropertyRowCells key={rowIndex} row={row} gridRow={rowIndex + 1} hasGlyphs={hasGlyphs} />
+      ))}
+      {hiddenRows.map((row, rowIndex) => (
+        <PropertyRowCells
+          // oxlint-disable-next-line no-array-index-key
+          key={`hidden-${rowIndex}`}
+          row={row}
+          gridRow={1}
+          hasGlyphs={hasGlyphs}
+          hidden
+        />
       ))}
     </div>
   )
@@ -80,10 +132,10 @@ function PropertyRowsGrid({
 /**
  * The bordered "properties" surface beside the identity block on an entity detail page. Renders N
  * labeled sections as an aligned `[glyph] [label] [value]` grid: a leading-glyph column, a
- * content-sized label column, and a value column of pure single-line text (semantic colour carries
- * meaning; no chips). The panel sizes to its content up to `maxWidth`; values that overflow truncate
- * with a tooltip rather than wrap. Shared by the Releases and Variant-definition detail pages so both
- * read as one family.
+ * content-sized label column (up to half of `maxWidth`), and a value column of pure single-line text
+ * (semantic colour carries meaning; no chips). The panel sizes to its content up to `maxWidth`;
+ * labels and values that overflow truncate with a tooltip rather than wrap. Shared by the Releases
+ * and Variant-definition detail pages so both read as one family.
  *
  * @internal
  */
@@ -92,8 +144,10 @@ export function DetailPropertiesPanel(props: {
   testId?: string
   /** Upper bound on the panel width; it shrinks to fit its content below this. */
   maxWidth?: number
+  /** Rendered under the sections, inside the panel. */
+  footer?: ReactNode
 }): React.JSX.Element {
-  const {sections, testId, maxWidth = 300} = props
+  const {sections, testId, maxWidth = 300, footer} = props
   const {font} = useThemeV2()
   const {fontSize, lineHeight} = font.text.sizes[TITLE_SIZE]
   const titleTopLeading = Math.round((lineHeight - fontSize) / 2)
@@ -118,8 +172,9 @@ export function DetailPropertiesPanel(props: {
         {sections.map((section, sectionIndex) => {
           const rows = section.rows.filter((row): row is DetailPropertyRow => Boolean(row))
           if (rows.length === 0) return null
+          const hiddenRows = section.hiddenRows ?? []
           // Only reserve the glyph column when a row in this section actually carries a glyph.
-          const hasGlyphs = rows.some((row) => Boolean(row.icon))
+          const hasGlyphs = [...rows, ...hiddenRows].some((row) => Boolean(row.icon))
           // A multi-column section splits its rows into two balanced columns that wrap back to one
           // when the panel is squeezed (flex-wrap, so no container-query fragility). The first
           // (left) column takes the ceiling half, so an odd count leans left.
@@ -144,15 +199,20 @@ export function DetailPropertiesPanel(props: {
               )}
               {splitIntoColumns ? (
                 <Flex gap={4} flexWrap="wrap">
-                  <PropertyRowsGrid hasGlyphs={hasGlyphs} rows={rows.slice(0, leftCount)} />
+                  <PropertyRowsGrid
+                    hasGlyphs={hasGlyphs}
+                    rows={rows.slice(0, leftCount)}
+                    hiddenRows={hiddenRows}
+                  />
                   <PropertyRowsGrid hasGlyphs={hasGlyphs} rows={rows.slice(leftCount)} />
                 </Flex>
               ) : (
-                <PropertyRowsGrid hasGlyphs={hasGlyphs} rows={rows} />
+                <PropertyRowsGrid hasGlyphs={hasGlyphs} rows={rows} hiddenRows={hiddenRows} />
               )}
             </VStack>
           )
         })}
+        {footer && <Box>{footer}</Box>}
       </VStack>
     </Card>
   )

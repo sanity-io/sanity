@@ -31,18 +31,19 @@ const sectionGridBaseRaw = css.raw({
 
 // One grid per section so every row shares column tracks and stays aligned:
 //  - glyph  (auto) — only present when the section has glyphs
-//  - label  (max-content) — sizes to the widest label, so labels never truncate and values start on
-//                           one clean left edge
+//  - label  (fit-content) — sizes to the widest label, so values start on one clean left edge. It is
+//                           capped at half the panel's max width, so a long label truncates and
+//                           leaves room for the values
 //  - value  (minmax(0, 1fr)) — takes the rest; min-width:0 lets a long value truncate in its column
 // grid-auto-rows keeps every row on an even minimum height, matching the old rhythm.
 const sectionGridBase = css(sectionGridBaseRaw)
 
 export const sectionGrid = {
   withGlyphs: css(sectionGridBaseRaw, {
-    gridTemplateColumns: 'auto max-content minmax(0, 1fr)',
+    gridTemplateColumns: `auto fit-content(calc(var(${propertiesCardMaxWidthVar}) / 2)) minmax(0, 1fr)`,
   }),
   withoutGlyphs: css(sectionGridBaseRaw, {
-    gridTemplateColumns: 'max-content minmax(0, 1fr)',
+    gridTemplateColumns: `fit-content(calc(var(${propertiesCardMaxWidthVar}) / 2)) minmax(0, 1fr)`,
   }),
 }
 
