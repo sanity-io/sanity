@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+## [7.2.0](https://github.com/sanity-io/sanity/compare/v7.1.0...v7.2.0) (2026-12-24)
+
+### Bug Fixes
+
+* **deps:** consolidate open dependency updates ([#17581](https://github.com/sanity-io/sanity/issues/17581)) ([baf9985](https://github.com/sanity-io/sanity/commit/baf99855dc0d078f5bbf1b1dab9d5a73b86abca1))
+* **deps:** update dependency motion to ^15.0.3 ([#17540](https://github.com/sanity-io/sanity/issues/17540)) ([33e3e7f](https://github.com/sanity-io/sanity/commit/33e3e7f7fd77897f6598e856690faae3ca7d4e1d))
 ## [7.1.0](https://github.com/sanity-io/sanity/compare/v7.0.0...v7.1.0) (2026-12-15)
 
 ### Features
