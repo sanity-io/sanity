@@ -2017,8 +2017,8 @@ importers:
         specifier: ^9.8.0
         version: 9.8.0(vitest@5.1.2)
       groq-js:
-        specifier: ^2.0.4
-        version: 2.0.4
+        specifier: https://pkg.pr.new/groq-js@b9abeb5
+        version: https://pkg.pr.new/groq-js@b9abeb5
       humanize-list:
         specifier: ^1.0.1
         version: 1.0.1
@@ -2612,8 +2612,8 @@ importers:
         specifier: ^1.0.1
         version: 1.0.1
       groq-js:
-        specifier: ^2.0.4
-        version: 2.0.4
+        specifier: https://pkg.pr.new/groq-js@b9abeb5
+        version: https://pkg.pr.new/groq-js@b9abeb5
       history:
         specifier: ^5.3.0
         version: 5.3.0
@@ -2898,8 +2898,8 @@ importers:
         specifier: 0.28.2
         version: 0.28.2
       groq-js:
-        specifier: ^2.0.4
-        version: 2.0.4
+        specifier: https://pkg.pr.new/groq-js@b9abeb5
+        version: https://pkg.pr.new/groq-js@b9abeb5
       mendoza:
         specifier: ^6.0.0
         version: 6.0.0
@@ -11932,6 +11932,11 @@ packages:
 
   groq-js@2.0.4:
     resolution: {integrity: sha512-JMwFUthicASg5BiUZCt+k/OwC8icvrSHrsTH0Ri5I0b/zK41nfYc13sjzRDkdTUvt9N1dy6u3v9jCftH4iWHpg==}
+    engines: {node: '>=22.12'}
+
+  groq-js@https://pkg.pr.new/groq-js@b9abeb5:
+    resolution: {integrity: sha512-k03CUyQIh6UOUXOyewMxAG6HeOVIvBlB3g0OwHr4dvz2dC2Hp00GJEeIITkvPQ8ypbt2KNS79ToCLUVoLJUU2w==, tarball: https://pkg.pr.new/groq-js@b9abeb5}
+    version: 2.0.4
     engines: {node: '>=22.12'}
 
   groq@6.28.0:
@@ -25109,6 +25114,10 @@ snapshots:
       - supports-color
 
   groq-js@2.0.4:
+    dependencies:
+      obug: 2.2.1
+
+  groq-js@https://pkg.pr.new/groq-js@b9abeb5:
     dependencies:
       obug: 2.2.1
 

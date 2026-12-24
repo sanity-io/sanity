@@ -66,7 +66,7 @@
     "arrify": "^3.0.0",
     "dequal": "catalog:",
     "get-it": "^9.8.0",
-    "groq-js": "^2.0.4",
+    "groq-js": "https://pkg.pr.new/groq-js@b9abeb5",
     "humanize-list": "^1.0.1",
     "leven": "^4.1.0",
     "lodash-es": "^4.18.1"

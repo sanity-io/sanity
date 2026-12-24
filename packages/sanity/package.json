@@ -241,7 +241,7 @@
     "date-fns": "^4.4.0",
     "dequal": "catalog:",
     "exif-component": "^1.0.1",
-    "groq-js": "^2.0.4",
+    "groq-js": "https://pkg.pr.new/groq-js@b9abeb5",
     "history": "^5.3.0",
     "i18next": "^27.2.16",
     "is-hotkey-esm": "^1.0.0",
