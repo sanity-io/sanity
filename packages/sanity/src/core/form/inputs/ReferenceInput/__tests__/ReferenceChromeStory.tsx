@@ -15,12 +15,14 @@ import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {DefaultPreview} from '../../../../components/previews/general/DefaultPreview'
+import {TextWithTone} from '../../../../components/textWithTone/TextWithTone'
 import {useSchema} from '../../../../hooks/useSchema'
 import {type RenderPreviewCallback} from '../../../types/renderCallback'
 import {CrossDatasetReferencePreview} from '../../CrossDatasetReferenceInput/CrossDatasetReferencePreview'
 import {DisabledFeatureWarning} from '../../CrossDatasetReferenceInput/DisabledFeatureWarning'
 import {GlobalDocumentReferencePreview} from '../../GlobalDocumentReferenceInput/GlobalDocumentReferencePreview'
 import {PreviewReferenceValue} from '../PreviewReferenceValue'
+import {ReferenceLinkCard} from '../ReferenceLinkCard'
 import {type ReferenceInfo} from '../types'
 import {type Loadable} from '../useReferenceInfo'
 
@@ -232,6 +234,48 @@ function ReferenceChrome() {
             }}
           />
         </Labelled>
+
+        <Labelled label="reference link card (unresolved, link, selected)">
+          <ReferenceLinkCard
+            as="div"
+            documentId=""
+            documentType={undefined}
+            padding={2}
+            parentRefPath={[]}
+          >
+            <Text size={1} as="div" trim={true}>
+              Unresolved author
+            </Text>
+          </ReferenceLinkCard>
+          <ReferenceLinkCard
+            as="div"
+            documentId="author-1"
+            documentType="author"
+            padding={2}
+            parentRefPath={[]}
+            radius={2}
+          >
+            <Text size={1} as="div" trim={true}>
+              Linked author
+            </Text>
+          </ReferenceLinkCard>
+          <ReferenceLinkCard
+            as="div"
+            data-selected=""
+            documentId="author-1"
+            documentType="author"
+            padding={2}
+            parentRefPath={[]}
+            pressed
+            radius={2}
+            selected
+            tone="primary"
+          >
+            <TextWithTone size={1} tone="caution">
+              Selected author
+            </TextWithTone>
+          </ReferenceLinkCard>
+        </Labelled>
       </VStack>
     </Card>
   )
@@ -242,9 +286,10 @@ function ReferenceChrome() {
  * migration: the unavailable, invalid-type and created-in-place states of
  * `PreviewReferenceValue`, the cross-dataset and global document previews
  * whose zero-basis growing Flex hosts the preview next to the type badge and
- * status icons, and the caution card shown when cross-dataset references are
- * disabled. Reference and availability data are fixtures (no preview store);
- * tooltips and menus stay closed.
+ * status icons, the caution card shown when cross-dataset references are
+ * disabled, and `ReferenceLinkCard` (unresolved vs `data-as=a` vs selected,
+ * which forces nested TextWithTone to inherit). Reference and availability
+ * data are fixtures (no preview store); tooltips and menus stay closed.
  */
 export function ReferenceChromeStory() {
   return (
