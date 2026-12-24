@@ -1,6 +1,7 @@
 import {expect} from '@playwright/test'
 
 import {clearPreference, isPreferenceWrite} from '../../helpers/preferences'
+import {uniqueSearchWord} from '../../helpers/uniqueSearchWord'
 import {test} from '../../studio-test'
 
 const SEARCH_KEY = 'studio.search.recent'
@@ -13,23 +14,6 @@ interface StoredSearchItem {
 interface StoredSearchPreference {
   key: string
   value: {recentSearches: StoredSearchItem[]}
-}
-
-const LETTERS = 'abcdefghijklmnopqrstuvwxyz'
-
-/**
- * Returns a random, purely alphabetic word. Every query below is prefixed with
- * it so a search can only ever match the document seeded by this run: the
- * dataset is shared with the other specs, with previous runs and with earlier
- * retries of this test, all of which leave books behind.
- *
- * Digits are left out because search tokenizes the query, and a word mixing
- * letters and digits is not guaranteed to survive as a single token.
- */
-function uniqueSearchWord(): string {
-  return Array.from({length: 10}, () => LETTERS[Math.floor(Math.random() * LETTERS.length)]).join(
-    '',
-  )
 }
 
 function queriesOf(recentSearches: StoredSearchItem[]): string[] {

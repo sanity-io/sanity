@@ -127,7 +127,15 @@ test.describe('Menu item selected indicator', () => {
     const noSelectionIndicator = page.getByRole('menuitem', {name: 'No selection indicator'})
     await expect(noSelectionIndicator).toBeVisible()
 
-    // Click the action - should not trigger alert and should not show selection indicator
+    const actionRan = page.waitForEvent('console', {
+      predicate: (message) => message.text() === 'you clicked!',
+    })
+
     await noSelectionIndicator.click()
+    await actionRan
+
+    await page.getByTestId('pane-context-menu-button').click()
+    await expect(noSelectionIndicator).toBeVisible()
+    await expectCheckmark(noSelectionIndicator, false)
   })
 })
