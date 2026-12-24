@@ -12,8 +12,8 @@ import {
   useEffectEvent,
 } from 'react'
 import {useSyncObservable, useObservableSubject} from 'react-rx'
-import {firstValueFrom} from 'rxjs'
-import {take} from 'rxjs/operators'
+import {firstValueFrom, from} from 'rxjs'
+import {filter, skipUntil, take, tap} from 'rxjs/operators'
 import {
   ConfigErrorContext,
   type ConfigErrorValue,
@@ -240,6 +240,34 @@ export function WorkspacesProvider({
     [],
   )
 
+  // After a forced logout, waits for the store it logged out to sign in again without a page reload
+  // (in another tab, with a token in the URL, or with a new token from the dashboard), then clears
+  // the `unauthorized` claim. Until the claim is cleared, a later invalid session does not log out
+  // again: its requests get their 401 response, but the code that sent them never resolves or rejects.
+  //
+  // The first signed-in state after `logout()` finishes counts as signing in again. The token and the
+  // user don't have to change. That covers the dashboard store, which never shows signed out and only
+  // gets a new token.
+  //
+  // This lives here and not in `WorkspacesClaimProvider`, so it keeps watching while the CORS error
+  // screen replaces the studio.
+  const [forcedLogout, setForcedLogout] = useState<ForcedLogout>()
+  useEffect(() => {
+    if (!forcedLogout) return undefined
+    const {claim, auth, loggedOut} = forcedLogout
+    const subscription = auth.state
+      .pipe(
+        // The state the store already has, and what it emits while it logs out, still belong to
+        // the session that ended.
+        skipUntil(from(loggedOut.catch(() => undefined))),
+        filter((state) => state.authenticated),
+        take(1),
+        tap(() => requestErrorChannel.clearUnauthorized(claim)),
+      )
+      .subscribe()
+    return () => subscription.unsubscribe()
+  }, [forcedLogout, requestErrorChannel])
+
   const handleCorsResolved = useCallback(() => {
     // Recheck succeeded — clear the error and let `caught` resubscribe.
     setCorsError(undefined)
@@ -296,6 +324,7 @@ export function WorkspacesProvider({
             hasConfigError={!!configError}
             hasLoggedOutClaim={hasLoggedOutClaim}
             rememberLoggedOutClaim={rememberLoggedOutClaim}
+            onForcedLogout={setForcedLogout}
             workspaces={workspaces}
           >
             {children}
@@ -304,6 +333,13 @@ export function WorkspacesProvider({
       </ConfigErrorContext.Provider>
     </WorkspacesContext.Provider>
   )
+}
+
+/** A forced logout: the claim behind it, the store it logged out, and the logout itself. */
+interface ForcedLogout {
+  claim: Extract<RequestErrorClaim, {type: 'unauthorized'}>
+  auth: AuthStore
+  loggedOut: Promise<void>
 }
 
 function loggedOutReasonOf(
@@ -318,6 +354,7 @@ function WorkspacesClaimProvider({
   hasConfigError,
   hasLoggedOutClaim,
   rememberLoggedOutClaim,
+  onForcedLogout,
   workspaces,
 }: {
   children: ReactNode
@@ -325,6 +362,7 @@ function WorkspacesClaimProvider({
   hasConfigError: boolean
   hasLoggedOutClaim: (claim: Extract<RequestErrorClaim, {type: 'unauthorized'}>) => boolean
   rememberLoggedOutClaim: (claim: Extract<RequestErrorClaim, {type: 'unauthorized'}>) => void
+  onForcedLogout: (forcedLogout: ForcedLogout) => void
   workspaces: WorkspaceSummary[] | null
 }) {
   // `null` initial value (rather than undefined) so react-rx provides a
@@ -357,11 +395,13 @@ function WorkspacesClaimProvider({
               ?.auth
           : workspaces[0]?.auth)
       if (!auth?.logout) return
-      auth.logout({reason: loggedOutReasonOf(unauthorizedClaim)}).catch((logoutErr) => {
+      const loggedOut = auth.logout({reason: loggedOutReasonOf(unauthorizedClaim)})
+      loggedOut.catch((logoutErr) => {
         // The logout request itself failed (likely network). The channel's
         // dedupe prevents recursion; just log so a dev can diagnose.
         console.warn('[sanity] Forced logout failed:', logoutErr)
       })
+      onForcedLogout({claim: unauthorizedClaim, auth, loggedOut})
     },
   )
   // Fire forced logout on a verified `unauthorized` claim. Done in an
