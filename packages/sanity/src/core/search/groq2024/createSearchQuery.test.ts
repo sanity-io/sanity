@@ -78,7 +78,7 @@ describe('createSearchQuery', () => {
       expect(query).toMatchInlineSnapshot(
         `
         "// findability-mvi:5
-        *[_type in $__types] | score(boost(_type in ["basic-schema-test"] && title match text::query($__query), 10), ([@, _id] match text::query($__query) || _id in string::split($__rawQuery, "/") || references($__rawQuery))) [_score > 0] {_type, _id, _originalId, "orderings": [_score]} | order(orderings[0] desc) [0...$__limit]"
+        *[_type in $__types && ([@, _id] match text::query($__query) || _id in string::split($__rawQuery, "/") || references($__rawQuery))] | score(boost(_type in ["basic-schema-test"] && title match text::query($__query), 10), ([@, _id] match text::query($__query) || _id in string::split($__rawQuery, "/") || references($__rawQuery))) [_score > 0] {_type, _id, _originalId, "orderings": [_score]} | order(orderings[0] desc) [0...$__limit]"
       `,
       )
 
@@ -112,7 +112,7 @@ describe('createSearchQuery', () => {
 
       expect(query).toMatchInlineSnapshot(`
         "// findability-mvi:5
-        *[_type in $__types] | score(boost(_type in ["basic-schema-test"] && title match text::query($__query), 10), ([@, _id] match text::query($__query) || _id in string::split($__rawQuery, "/") || references($__rawQuery))) [_score > 0] {_type, _id, _originalId, "orderings": [_score]} | order(orderings[0] desc) [0...$__limit]"
+        *[_type in $__types && ([@, _id] match text::query($__query) || _id in string::split($__rawQuery, "/") || references($__rawQuery))] | score(boost(_type in ["basic-schema-test"] && title match text::query($__query), 10), ([@, _id] match text::query($__query) || _id in string::split($__rawQuery, "/") || references($__rawQuery))) [_score > 0] {_type, _id, _originalId, "orderings": [_score]} | order(orderings[0] desc) [0...$__limit]"
       `)
     })
   })
@@ -144,7 +144,7 @@ describe('createSearchQuery', () => {
 
       expect(query).toMatchInlineSnapshot(`
         "// findability-mvi:5
-        *[_type in $__types] | score(boost(_type in ["basic-schema-test"] && title match text::query($__query), 10), ([@, _id] match text::query($__query) || _id in string::split($__rawQuery, "/") || references($__rawQuery))) [_score > 0] {_type, _id, _originalId, "orderings": [_score, _updatedAt]} | order(orderings[0] desc,orderings[1] desc) [0...$__limit]"
+        *[_type in $__types && ([@, _id] match text::query($__query) || _id in string::split($__rawQuery, "/") || references($__rawQuery))] | score(boost(_type in ["basic-schema-test"] && title match text::query($__query), 10), ([@, _id] match text::query($__query) || _id in string::split($__rawQuery, "/") || references($__rawQuery))) [_score > 0] {_type, _id, _originalId, "orderings": [_score, _updatedAt]} | order(orderings[0] desc,orderings[1] desc) [0...$__limit]"
       `)
     })
 
@@ -181,7 +181,9 @@ describe('createSearchQuery', () => {
         {filter: 'randomCondition == $customParam', params: {customParam: 'custom'}},
       )
 
-      expect(query).toContain('*[_type in $__types && (randomCondition == $customParam)]')
+      expect(query).toContain(
+        '*[_type in $__types && ([@, _id] match text::query($__query) || _id in string::split($__rawQuery, "/") || references($__rawQuery)) && (randomCondition == $customParam)]',
+      )
       expect(params.customParam).toEqual('custom')
     })
 
@@ -561,7 +563,7 @@ describe('createSearchQuery', () => {
 
       expect(query).toMatchInlineSnapshot(`
         "// findability-mvi:5
-        *[_type in $__types] | score(boost(_type in ["basic-schema-test"] && title match text::query($__query), 10), ([@, _id] match text::query($__query) || _id in string::split($__rawQuery, "/") || references($__rawQuery))) [_score > 0] {_type, _id, _originalId, "orderings": [_score]} | order(orderings[0] desc) [0...$__limit]"
+        *[_type in $__types && ([@, _id] match text::query($__query) || _id in string::split($__rawQuery, "/") || references($__rawQuery))] | score(boost(_type in ["basic-schema-test"] && title match text::query($__query), 10), ([@, _id] match text::query($__query) || _id in string::split($__rawQuery, "/") || references($__rawQuery))) [_score > 0] {_type, _id, _originalId, "orderings": [_score]} | order(orderings[0] desc) [0...$__limit]"
       `)
 
       // `_score` is added by the upstream `score()` operator and
@@ -646,7 +648,7 @@ describe('createSearchQuery', () => {
 
       expect(query).toMatchInlineSnapshot(`
         "// findability-mvi:5
-        *[_type in $__types] | score(boost(_type in ["numbers-in-path"] && cover[].cards[].title match text::query($__query), 5), ([@, _id] match text::query($__query) || _id in string::split($__rawQuery, "/") || references($__rawQuery))) [_score > 0] {_type, _id, _originalId, "orderings": [_score]} | order(orderings[0] desc) [0...$__limit]"
+        *[_type in $__types && ([@, _id] match text::query($__query) || _id in string::split($__rawQuery, "/") || references($__rawQuery))] | score(boost(_type in ["numbers-in-path"] && cover[].cards[].title match text::query($__query), 5), ([@, _id] match text::query($__query) || _id in string::split($__rawQuery, "/") || references($__rawQuery))) [_score > 0] {_type, _id, _originalId, "orderings": [_score]} | order(orderings[0] desc) [0...$__limit]"
       `)
 
       expect(query).toContain('cover[].cards[].title match text::query($__query), 5)')

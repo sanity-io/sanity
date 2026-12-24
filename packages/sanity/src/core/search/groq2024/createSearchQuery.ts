@@ -151,14 +151,17 @@ export function createSearchQuery(
     projectionIndex: compiledSortEntries[index].projectionIndex,
   }))
 
-  // Unscored has no `[_score > 0]` gate, so the reference match must live in the
-  // filter for documents found only through a referenced leaf to surface.
-  const unscoredMatch = hasReferenceIds ? `(${baseMatch} || references($__refIds))` : baseMatch
+  // The reference match lives in the filter too, so documents found only through a referenced leaf
+  // surface.
+  const termsMatch = hasReferenceIds ? `(${baseMatch} || references($__refIds))` : baseMatch
 
   const filters: string[] = [
     '_type in $__types',
-    // If the search request doesn't use scoring, directly filter documents.
-    isScored ? [] : unscoredMatch,
+    // Every search filters on all of its terms, sorted by relevance or not: the sort orders the
+    // results and never changes which documents match. `score()` alone would also keep documents
+    // that match only one term ("the" in "the lighthouse"), so relevance listed far more than a
+    // title sort of the same search.
+    termsMatch,
     filter ? `(${filter})` : [],
     searchTerms.filter ? `(${searchTerms.filter})` : [],
     cursor ?? [],
