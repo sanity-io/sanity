@@ -635,6 +635,7 @@ export {
 } from '../core/preview/types'
 export {useDocumentVersionTypeSortedList} from '../core/releases/hooks/useDocumentVersionTypeSortedList'
 export {useOnlyHasVersions} from '../core/releases/hooks/useOnlyHasVersions'
+export {type ReleaseMetadataRecord} from '../core/releases/metadata/mergeReleaseMetadata'
 export {RELEASE_DOCUMENT_TYPE} from '../core/releases/store/constants'
 export {type VersionInfoDocumentStub} from '../core/releases/store/types'
 export {getDocumentIsInPerspective} from '../core/releases/util/util'

@@ -3,10 +3,11 @@ import {type EditableReleaseDocument, type ReleaseType} from '@sanity/client'
 import {RESERVED_RELEASE_METADATA_NAMES} from '../schema/releaseMetadata'
 
 /**
- * Release metadata as Studio holds it while a form is editing configured fields.
- * `@sanity/client` types `metadata` as a closed object. The Content Lake stores
- * extra keys, so this view adds an index signature. The assertion back to the
- * client type lives in {@link asReleaseMetadata}.
+ * The metadata of a release, with the values of the fields configured in `releases.metadata`.
+ * `@sanity/client` types `metadata` as a closed object, so this type adds an index signature for
+ * those values.
+ *
+ * @beta
  */
 export type ReleaseMetadataRecord = {
   [key: string]: unknown
