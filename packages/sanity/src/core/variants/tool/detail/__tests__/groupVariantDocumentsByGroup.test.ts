@@ -35,7 +35,6 @@ const createDocumentInVariant = ({
     _updatedAt: updatedAt,
     publishedDocumentExists: false,
     _system: {
-      // @ts-expect-error -- pre-existing, fix later
       bundleId: bundleId ?? null,
       // @ts-expect-error -- pre-existing, fix later
       release: releaseRef ? {_ref: releaseRef, _weak: true} : null,

@@ -31,7 +31,6 @@ const publishedVariant = createVersion('variant-doc', {
 
 const publishedVariantWithNullBundleId = createVersion('versions.sPublished.doc1', {
   // Content Lake reports the published lane of a variant with `bundleId: null`.
-  // @ts-expect-error -- `bundleId` is typed as optional, but the API sends `null`.
   bundleId: null,
   scopeId: 'sPublished',
   variants: [{_ref: '_.variants.a', _key: 'k-123'}],

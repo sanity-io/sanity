@@ -35,7 +35,6 @@ describe('hasMoreInInventory', () => {
   it('counts a published version whose bundleId is null as Published', () => {
     const publishedWithNullBundleId: VersionInfoDocumentStub = {
       ...published,
-      // @ts-expect-error -- `bundleId` is typed as optional, but the API sends `null`.
       _system: {...published._system, bundleId: null},
     }
     const groups: DocumentVersionStatusGroup[] = [

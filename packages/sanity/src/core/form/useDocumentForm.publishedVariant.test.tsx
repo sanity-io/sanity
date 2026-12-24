@@ -110,8 +110,7 @@ function createVariantGroup(
   const members = [
     createMember(type, GROUP_ID, {}),
     createMember(type, getVersionId(GROUP_ID, PUBLISHED_VARIANT_SCOPE), {
-      // Content Lake reports the published lane of a variant without a `bundleId`.
-      // @ts-expect-error -- `bundleId` is typed as optional, but the API sends `null`.
+      // Content Lake reports the published lane of a variant with `bundleId: null`.
       bundleId: null,
       variants,
       scopeId: PUBLISHED_VARIANT_SCOPE,

@@ -38,7 +38,6 @@ const draftAlpha = versionStub({
 const publishedAlpha = versionStub({
   _id: 'published.scope.article-1',
   _system: {
-    // @ts-expect-error -- pre-existing, fix later
     bundleId: null,
     // @ts-expect-error -- pre-existing, fix later
     release: null,

@@ -116,9 +116,8 @@ export function getWindowPages({
  *
  * - The document list is one ids-only query, kept fresh by one listener that only reacts when a
  *   document enters or leaves the feed (`appear` / `disappear`), not on every edit.
- * - Versions load a page of documents at a time: one fetch and one listener per page, like
- *   core's variant count hook keeps one listener for every variant. Never one observer per
- *   document.
+ * - Versions load a page of documents at a time: one fetch and one listener per page. Never one
+ *   observer per document.
  * - Only the pages around the visible range are held. A page that leaves the window closes its
  *   listener and drops its versions, so listener count and memory stay flat while scrolling.
  *   A page that stays in the window keeps its listener when the window moves.

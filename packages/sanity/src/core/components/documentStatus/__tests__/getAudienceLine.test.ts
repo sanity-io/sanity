@@ -83,7 +83,6 @@ const publishedVariant = (
   updatedAt = THREE_WEEKS_AGO,
 ): DocumentVersionStatusItem => ({
   version: stub(`versions.sPublished.${GROUP_ID}`, updatedAt, {
-    // @ts-expect-error -- `bundleId` is typed as optional, but the API sends `null`.
     bundleId,
     scopeId: 'sPublished',
     variants: VARIANTS,
