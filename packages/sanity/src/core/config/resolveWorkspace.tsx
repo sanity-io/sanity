@@ -75,6 +75,7 @@ import {
   partialIndexingEnabledReducer,
   reactActivityModeEnabledReducer,
   releaseActionsReducer,
+  releaseDetailReducer,
   releaseBackgroundListenersEnabledReducer,
   resolveProductionUrlReducer,
   scheduledDraftsEnabledReducer,
@@ -725,6 +726,8 @@ function buildWorkspace({
       })
     : Promise.resolve(undefined)
 
+  const releaseDetail = releaseDetailReducer({config, initialValue: undefined})
+
   return {
     ...workspaceMetadata,
     type: 'workspace',
@@ -974,9 +977,10 @@ function buildWorkspace({
               propertyName: 'releases.actions',
               reducer: releaseActionsReducer,
             }),
+          detail: releaseDetail,
           metadata: releaseMetadata,
         }
-      : {enabled: true, metadata: releaseMetadata},
+      : {enabled: true, detail: releaseDetail, metadata: releaseMetadata},
   }
 }
 
