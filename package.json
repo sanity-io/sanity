@@ -147,7 +147,7 @@
     "tsx": "^4.23.16",
     "turbo": "^2.11.17",
     "typescript": "catalog:",
-    "vercel": "^69.5.1",
+    "vercel": "^69.8.0",
     "vite": "catalog:",
     "vitest": "catalog:"
   },
