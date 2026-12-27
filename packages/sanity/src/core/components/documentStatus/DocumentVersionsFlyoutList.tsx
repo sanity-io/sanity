@@ -135,10 +135,13 @@ const COLORS = {
   viewedMark: 'light-dark(var(--sui-purple-100), var(--sui-purple-900))',
   /**
    * The row of the variant picked in the studio, on a document that is not open: the inventory's
-   * checked-row tint, the pale selected blue (blue-50 / blue-950). Quieter than the open version's
-   * blue, since nothing is open there yet; picking the row opens it in that variant.
+   * checked-row tint, a pale version of the selected blue. Light: blue-50. Dark: the dark selected
+   * blue (blue-400) at 22% over the panel, so it reads as a light blue tint, as blue-50 does in
+   * light; blue-950 read as dark navy. Quieter than the open version's blue, since nothing is open
+   * there yet; picking the row opens it in that variant.
    */
-  pickedBackground: 'light-dark(var(--sui-blue-50), var(--sui-blue-950))',
+  pickedBackground:
+    'light-dark(var(--sui-blue-50), color-mix(in srgb, var(--sui-blue-400) 22%, transparent))',
   /**
    * A hovered or focused row: `--sui-background-low` (gray-50) in light. In dark that token is gray-950,
    * the panel's own background, so dark takes the next step, gray-900.
