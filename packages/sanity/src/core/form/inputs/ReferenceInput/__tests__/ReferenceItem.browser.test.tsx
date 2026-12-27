@@ -83,6 +83,10 @@ describe('reference array item', () => {
 
     const $field = page.getByTestId('field-sections')
     await expect.element($field.getByTestId('autocomplete')).toBeVisible()
+    // The form publishes the field's actions after its first render. `elementLocator` below
+    // turns the menu button into a selector from the buttons on the page at that moment, so a
+    // button published later would move that selector onto another button.
+    await expect.element($field.getByRole('button', {name: 'Field actions'})).toBeInTheDocument()
 
     const menuButton = $field.element().querySelector('[id$="-menuButton"]')
     expect(menuButton).not.toBeNull()

@@ -435,6 +435,7 @@ export default defineType({
         },
       ],
       options: {
+        // oxlint-disable-next-line no-deprecated -- legacy schema option fixture
         direction: 'vertical',
         list: [
           {_type: 'reference', _key: 'grrm', _ref: 'grrm'},

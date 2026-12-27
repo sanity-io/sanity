@@ -1,26 +1,39 @@
 import {AddIcon} from '@sanity/icons/Add'
+import {useTelemetry} from '@sanity/telemetry/react'
 import {Card} from '@sanity/ui'
-import {useCallback, useMemo, useState} from 'react'
+import {useToast} from '@sanity/ui/toast'
+import {use, useCallback, useMemo, useState} from 'react'
 import {useRouter} from 'sanity/router'
 import {Text, Container, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {DocumentTable} from '../../../releases/tool/components/Table/DocumentTable'
+import {VariantsToolFiltered} from '../../__telemetry__/variants.telemetry'
 import {CreateVariantDialog} from '../../components/dialog/CreateVariantDialog'
+import {useVariantsMode} from '../../contexts/mode/useVariantsMode'
+import {useVariantsUpsell} from '../../contexts/upsell/useVariantsUpsell'
 import {useVariantTypes} from '../../hooks/useVariantConditions'
 import {useVariantsDocumentCounts} from '../../hooks/useVariantsDocumentCounts'
 import {variantsLocaleNamespace} from '../../i18n'
 import {useAllVariants} from '../../store/useAllVariants'
 import {type SystemVariant} from '../../types'
+import {VariantsUpsellPanel} from '../upsell/VariantsUpsellPanel'
 import {
   buildConditionFacets,
   filterVariantsForSearch,
   getVariantId,
   variantMatchesConditionFilters,
 } from '../util'
+import {MigrateVariantConditionsButton} from './MigrateVariantConditionsButton'
 import {VariantConditionFilters} from './VariantConditionFilters'
 import {VariantMenuButton} from './VariantMenuButton'
+import {
+  useVariantsBetaFeedback,
+  VariantsBetaBanner,
+  VariantsFeedbackButton,
+  VariantsFeedbackDialog,
+} from './VariantsBetaFeedback'
 import {VariantsEmptyState} from './VariantsEmptyState'
 import {type TableVariant, variantsOverviewColumnDefs} from './VariantsOverviewColumnDefs'
 
@@ -33,12 +46,50 @@ const searchPredicate = (variant: TableVariant, term: string): boolean =>
 
 export function VariantsOverview(): React.JSX.Element {
   const {t} = useTranslation(variantsLocaleNamespace)
+  const {t: tStudio} = useTranslation()
   const router = useRouter()
+  // Suspends up to the tool's own loading block until the content variants check has answered, so
+  // the overview never renders the wrong empty state first
+  const mode = use(useVariantsMode())
+  const {handleOpenDialog: handleOpenUpsellDialog, upsellDialogOpen} = useVariantsUpsell()
+  const toast = useToast()
+  const telemetry = useTelemetry()
   const {data: variants, error, loading} = useAllVariants()
   const [isCreateVariantDialogOpen, setIsCreateVariantDialogOpen] = useState(false)
   const [conditionFilters, setConditionFilters] = useState<Record<string, string[]>>({})
+  // Open beta: a banner invites feedback until dismissed, then an icon in the header takes over
+  const betaFeedback = useVariantsBetaFeedback()
 
-  const handleCreateVariant = useCallback(() => setIsCreateVariantDialogOpen(true), [])
+  const handleConditionFiltersChange = useCallback(
+    (nextFilters: Record<string, string[]>) => {
+      setConditionFilters(nextFilters)
+      telemetry.log(VariantsToolFiltered, {
+        location: 'variants_overview',
+        activeFilterCount: Object.values(nextFilters).reduce(
+          (count, values) => count + values.length,
+          0,
+        ),
+      })
+    },
+    [telemetry],
+  )
+
+  const handleCreateVariant = useCallback(() => {
+    if (mode === null) {
+      // The feature check failed, so whether the plan has variants is unknown: fail closed
+      toast.push({
+        status: 'error',
+        title: tStudio('errors.unable-to-perform-action'),
+        closable: true,
+      })
+      return
+    }
+    if (mode === 'upsell') {
+      handleOpenUpsellDialog('navbar')
+      return
+    }
+    setIsCreateVariantDialogOpen(true)
+  }, [handleOpenUpsellDialog, mode, tStudio, toast])
 
   const handleOnCreateVariant = useCallback(
     (createdVariantId: string) => {
@@ -85,6 +136,10 @@ export function VariantsOverview(): React.JSX.Element {
   )
 
   const hasVariants = variantsList.length > 0
+  const needMigrationVariants = useMemo(
+    () => variantsList.filter((variant) => variant.needsMigration),
+    [variantsList],
+  )
   const hasActiveConditionFilters = useMemo(
     () => Object.values(conditionFilters).some((values) => values.length > 0),
     [conditionFilters],
@@ -93,13 +148,13 @@ export function VariantsOverview(): React.JSX.Element {
   const createVariantButton = useMemo(
     () => (
       <Button
-        disabled={isCreateVariantDialogOpen}
+        disabled={isCreateVariantDialogOpen || upsellDialogOpen}
         icon={AddIcon}
         onClick={handleCreateVariant}
         text={t('overview.action.new-variant')}
       />
     ),
-    [handleCreateVariant, isCreateVariantDialogOpen, t],
+    [handleCreateVariant, isCreateVariantDialogOpen, t, upsellDialogOpen],
   )
 
   const tableEmptyState = useCallback(() => {
@@ -135,8 +190,24 @@ export function VariantsOverview(): React.JSX.Element {
       )
     }
 
+    // Without the feature, definitions that already exist stay listed and editable; only a dataset
+    // with none shows the upsell, or the unavailable notice when the check failed
+    if (!hasVariants && mode === 'upsell') {
+      return <VariantsUpsellPanel />
+    }
+
+    if (!hasVariants && mode === null) {
+      return (
+        <Flex alignItems="center" flexDirection="column" justifyContent="center" padding={4}>
+          <Text data-testid="variants-unavailable" muted size={1} as="div" trim={true}>
+            {t('unavailable.text')}
+          </Text>
+        </Flex>
+      )
+    }
+
     return <VariantsEmptyState createVariantButton={createVariantButton} />
-  }, [createVariantButton, error, hasActiveConditionFilters, hasVariants, rows.length, t])
+  }, [createVariantButton, error, hasActiveConditionFilters, hasVariants, mode, rows.length, t])
 
   return (
     <Flex flexDirection="column" flexBasis="0%" flexGrow={1} height="100%">
@@ -154,9 +225,25 @@ export function VariantsOverview(): React.JSX.Element {
                   {t('overview.description')}
                 </Text>
               </VStack>
-              {createVariantButton}
+              <Flex alignItems="center" flexShrink={0} gap={2}>
+                {betaFeedback.bannerDismissed && (
+                  <VariantsFeedbackButton onClick={betaFeedback.openDialog} />
+                )}
+                {needMigrationVariants.length > 0 ? (
+                  <MigrateVariantConditionsButton variants={needMigrationVariants} />
+                ) : (
+                  createVariantButton
+                )}
+              </Flex>
             </Flex>
           </Card>
+
+          {!betaFeedback.bannerDismissed && (
+            <VariantsBetaBanner
+              onDismiss={betaFeedback.dismissBanner}
+              onFeedback={betaFeedback.openDialog}
+            />
+          )}
 
           {error && (
             <Card flex="none" marginBottom={4} padding={3} tone="critical">
@@ -185,7 +272,7 @@ export function VariantsOverview(): React.JSX.Element {
           facets.length > 0 ? (
             <VariantConditionFilters
               facets={facets}
-              onChange={setConditionFilters}
+              onChange={handleConditionFiltersChange}
               value={conditionFilters}
             />
           ) : undefined
@@ -197,16 +284,19 @@ export function VariantsOverview(): React.JSX.Element {
         rowActions={renderRowActions}
         rowId={VARIANT_TABLE_ROW_ID}
         rows={rows}
-        searchPlaceholder={t('overview.search.placeholder')}
+        searchPlaceholder={tStudio('variants.definitions.search.placeholder')}
         searchPredicate={searchPredicate}
       />
 
       {isCreateVariantDialogOpen && (
         <CreateVariantDialog
+          location="variants_overview"
           onCancel={() => setIsCreateVariantDialogOpen(false)}
           onSubmit={handleOnCreateVariant}
         />
       )}
+
+      {betaFeedback.dialogOpen && <VariantsFeedbackDialog onClose={betaFeedback.closeDialog} />}
     </Flex>
   )
 }

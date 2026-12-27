@@ -42,13 +42,11 @@ const getCompanionDocs = memoize(
     client: SanityClient,
     previewStore: DocumentPreviewStore,
   ): Observable<CompanionDocs> => {
-    const allVersionIds$ = previewStore
-      .unstable_observeDocumentIdSet(`sanity::versionOf($publishedId)`, {publishedId})
-      .pipe(map((result) => result.documentIds))
+    const allVersionIds$ = previewStore.observeVersionDocumentIds(publishedId)
 
     const companionDocsIdsListener$ = allVersionIds$.pipe(
       switchMap((versionIds) =>
-        previewStore.unstable_observeDocumentIdSet(
+        previewStore.observeDocumentIdSet(
           `_type == "sanity.canvas.link" && studioDocumentId in $ids`,
           {ids: versionIds},
         ),

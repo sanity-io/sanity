@@ -11,7 +11,6 @@ import {getValidationRule} from '../utils/getValidationRule'
 export type UrlInputProps = StringInputProps
 
 /**
- *
  * @hidden
  * @beta
  */

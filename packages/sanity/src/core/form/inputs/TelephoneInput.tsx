@@ -10,7 +10,6 @@ import {type StringInputProps} from '../types/inputProps'
 export type TelephoneInputProps = StringInputProps
 
 /**
- *
  * @hidden
  * @beta
  */

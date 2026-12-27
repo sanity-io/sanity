@@ -5,7 +5,6 @@ import {createWorkspaceFromConfig} from '../../src/core/config/resolveConfig'
 import {
   type SchemaPluginOptions,
   type SingleWorkspace,
-  type Source,
   type Workspace,
 } from '../../src/core/config/types'
 import {createMockSanityClient} from '../mocks/mockSanityClient'
@@ -41,7 +40,6 @@ const defaultMockConfig: SingleWorkspace = {
   projectId: 'mock-project-id',
   dataset: 'mock-data-set',
   schema: defaultMockSchema,
-  scheduledPublishing: {enabled: false},
   releases: {enabled: true},
   mediaLibrary: {enabled: true},
 }
@@ -59,9 +57,4 @@ export function getMockWorkspace({
 }: MockWorkspaceOptions = {}): Promise<Workspace> {
   const getClient = () => client
   return createWorkspaceFromConfig({...defaultMockConfig, ...userConfig, currentUser, getClient})
-}
-
-export async function getMockSource(options: MockWorkspaceOptions = {}): Promise<Source> {
-  const workspace = await getMockWorkspace(options)
-  return workspace.unstable_sources[0]
 }

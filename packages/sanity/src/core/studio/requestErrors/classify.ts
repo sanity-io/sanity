@@ -1,11 +1,12 @@
 import {type HttpError, isHttpError, isTimeoutError} from '@sanity/client'
 import isNativeNetworkError from 'is-network-error'
 
+import {isListenerConnectionError} from '../../util/listenerErrors'
+
 // These live in `util` so that non-studio code (e.g. the document store) can
 // depend on them without importing from `studio`; re-exported here to keep
 // the public API surface and existing import sites unchanged.
 export {getApiErrorCode, isInvalidSessionError, isUnauthorizedError} from '../../util/apiErrors'
-export {isTimeoutError}
 
 /**
  * Node / get-it v8 timeout codes. get-it v9 reports timeouts as
@@ -75,6 +76,7 @@ export type RequestErrorClassification =
   | {type: 'networkError'; error: Error}
   | {type: 'serverError'; error: HttpError}
   | {type: 'rateLimited'; error: HttpError; retryAfterSeconds?: number}
+  | {type: 'listenerError'; error: Error}
 
 /**
  * Classify an error as an infrastructure-level request failure, or return
@@ -99,6 +101,9 @@ export function classifyRequestError(err: unknown): RequestErrorClassification |
     return null
   }
   if (isNetworkError(err)) return {type: 'networkError', error: err}
+  // A listener that failed in a way it cannot recover from. Errors in its query stay with the
+  // caller, see `isListenerConnectionError`.
+  if (isListenerConnectionError(err)) return {type: 'listenerError', error: err}
   return null
 }
 
@@ -123,6 +128,7 @@ export type ConfigErrorClassification = {type: 'projectNotFound'} | {type: 'data
 /** Shape of the structured fields we read off a 404 response body. */
 interface NotFoundBody {
   error?: unknown
+  message?: unknown
   attributes?: {type?: unknown}
 }
 
@@ -133,6 +139,7 @@ function notFoundBody(err: HttpError): NotFoundBody | undefined {
   const attributes = 'attributes' in body ? body.attributes : undefined
   return {
     error: 'error' in body ? body.error : undefined,
+    message: 'message' in body ? body.message : undefined,
     attributes:
       attributes && typeof attributes === 'object'
         ? {type: 'type' in attributes ? attributes.type : undefined}
@@ -142,16 +149,20 @@ function notFoundBody(err: HttpError): NotFoundBody | undefined {
 
 /**
  * Classify a 404 as a studio-configuration error — the project or dataset
- * the studio points at doesn't exist — using only structured response
- * fields (never message text, which isn't stable across endpoints).
+ * the studio points at doesn't exist — using structured response fields
+ * rather than message text, which isn't stable across endpoints. The dataset
+ * `/acl` endpoint is the one exception, as it has no structured signal. If its
+ * message changes, the error stays caller-domain.
  *
- * Recognized structured signals:
+ * Recognized signals:
  *  - `attributes.type === 'project'` → `projectNotFound`
  *    (project management API)
  *  - `error === 'Dataset not found'` → `datasetNotFound`
  *    (dataset management API; a discrete error code, not free-form text)
+ *  - `error === 'Not Found'` with a message that starts with
+ *    `Dataset not found - ` → `datasetNotFound` (dataset `/acl` endpoint)
  *
- * A 404 without one of these structured signals returns `null` and stays
+ * A 404 without one of these signals returns `null` and stays
  * caller-domain — including the generic `/data` 404s, which carry no
  * discriminator and so can't be safely attributed to a missing project or
  * dataset. This classifier only reports what the *response* proves.
@@ -175,6 +186,16 @@ export function classifyConfigError(err: unknown): ConfigErrorClassification | n
     return {type: 'datasetNotFound'}
   }
 
+  // The dataset `/acl` endpoint only says which resource is missing in the
+  // message, where it puts the same error code first.
+  if (
+    body.error === 'Not Found' &&
+    typeof body.message === 'string' &&
+    body.message.startsWith('Dataset not found - ')
+  ) {
+    return {type: 'datasetNotFound'}
+  }
+
   return null
 }
 
@@ -187,5 +208,5 @@ export function classifyConfigError(err: unknown): ConfigErrorClassification | n
  * @internal
  */
 export function isClientRequestError(err: unknown): boolean {
-  return isHttpError(err) || isNetworkError(err)
+  return isHttpError(err) || isNetworkError(err) || isListenerConnectionError(err)
 }

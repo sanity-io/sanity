@@ -1,7 +1,7 @@
 import {type ReactNode, type RefAttributes} from 'react'
-import {LegacyLayerProvider} from 'sanity'
 import {Box, type PaddingProps} from 'ui5'
 
+import {LegacyLayerProvider} from '../../../core/components/transitional/LegacyLayerProvider'
 import {Root, RootCard} from './PaneFooter.styles'
 import {usePane} from './usePane'
 
@@ -21,7 +21,13 @@ export function PaneFooter(props: PaneFooterProps & RefAttributes<HTMLDivElement
 
   return (
     <LegacyLayerProvider zOffset="paneFooter">
-      <Root data-testid="pane-footer" hidden={collapsed} ref={ref}>
+      <Root
+        data-testid="pane-footer"
+        // Stable CSS hook for hiding the document footer. Public contract: do not rename or remove.
+        data-sanity-document-footer=""
+        hidden={collapsed}
+        ref={ref}
+      >
         <RootCard tone="inherit">
           <Box padding={padding}>{children}</Box>
         </RootCard>

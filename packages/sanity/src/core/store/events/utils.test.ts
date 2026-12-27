@@ -46,6 +46,7 @@ describe('sortEvents', () => {
         timestamp: '2025-01-23T11:46:10Z',
         documentId: 'b149d8d0-a4eb-451e-8160-4e489380b670',
         revisionId: '5IENz7UduDBgah5qw8P7st',
+        // oxlint-disable-next-line no-deprecated -- legacy event fixture
         releaseId: '',
         versionId: 'drafts.b149d8d0-a4eb-451e-8160-4e489380b670',
         versionRevisionId: 'b3075281-d9f1-41d0-9304-bca31a6ec958',
@@ -58,6 +59,7 @@ describe('sortEvents', () => {
         type: 'createDocumentVersion',
         timestamp: '2025-01-23T11:46:05Z',
         documentId: 'b149d8d0-a4eb-451e-8160-4e489380b670',
+        // oxlint-disable-next-line no-deprecated -- legacy event fixture
         releaseId: '',
         versionId: 'drafts.b149d8d0-a4eb-451e-8160-4e489380b670',
         versionRevisionId: 'a45d633f-f692-409a-8b5a-423eab31dd9f',
@@ -137,6 +139,7 @@ describe('sortEvents', () => {
         type: 'createDocumentVersion',
         timestamp: '2025-01-23T13:37:12Z',
         documentId: 'bcbfdedd-a719-4959-98fb-f68c8851d32f',
+        // oxlint-disable-next-line no-deprecated -- legacy event fixture
         releaseId: '',
         versionId: 'drafts.bcbfdedd-a719-4959-98fb-f68c8851d32f',
         versionRevisionId: '1fc72aa1-9870-4020-8a88-9ad18f199840',
@@ -150,6 +153,7 @@ describe('sortEvents', () => {
         timestamp: '2025-01-23T13:37:17Z',
         documentId: 'bcbfdedd-a719-4959-98fb-f68c8851d32f',
         revisionId: 'Fa2iQBQggalMSxRpi8pie2',
+        // oxlint-disable-next-line no-deprecated -- legacy event fixture
         releaseId: '',
         versionId: 'drafts.bcbfdedd-a719-4959-98fb-f68c8851d32f',
         versionRevisionId: '577b6fa4-ceba-40bd-babd-9ffbcfff682d',
@@ -199,6 +203,7 @@ describe('addParentToEvents', () => {
         timestamp: '2025-01-23T14:00:08Z',
         documentId: 'drafts.bcbfdedd-a719-4959-98fb-f68c8851d32f',
         revisionId: 'Fa2iQBQggalMSxRpi8prWU',
+        // oxlint-disable-next-line no-deprecated -- legacy event fixture
         releaseId: '',
         versionId: 'drafts.bcbfdedd-a719-4959-98fb-f68c8851d32f',
         versionRevisionId: '0d2e2557-d165-48f7-866e-1b664f25a5a5',
@@ -253,6 +258,7 @@ describe('addParentToEvents', () => {
         type: 'createDocumentVersion',
         timestamp: '2025-01-23T13:57:14Z',
         documentId: 'bcbfdedd-a719-4959-98fb-f68c8851d32f',
+        // oxlint-disable-next-line no-deprecated -- legacy event fixture
         releaseId: '',
         versionId: 'drafts.bcbfdedd-a719-4959-98fb-f68c8851d32f',
         versionRevisionId: '6818a2df-ad70-460f-b827-6e40beeb1518',
@@ -265,6 +271,7 @@ describe('addParentToEvents', () => {
         timestamp: '2025-01-23T13:37:17Z',
         documentId: 'drafts.bcbfdedd-a719-4959-98fb-f68c8851d32f',
         revisionId: 'Fa2iQBQggalMSxRpi8pie2',
+        // oxlint-disable-next-line no-deprecated -- legacy event fixture
         releaseId: '',
         versionId: 'drafts.bcbfdedd-a719-4959-98fb-f68c8851d32f',
         versionRevisionId: '577b6fa4-ceba-40bd-babd-9ffbcfff682d',
@@ -289,6 +296,7 @@ describe('addParentToEvents', () => {
         type: 'createDocumentVersion',
         timestamp: '2025-01-23T13:37:12Z',
         documentId: 'bcbfdedd-a719-4959-98fb-f68c8851d32f',
+        // oxlint-disable-next-line no-deprecated -- legacy event fixture
         releaseId: '',
         versionId: 'drafts.bcbfdedd-a719-4959-98fb-f68c8851d32f',
         versionRevisionId: '1fc72aa1-9870-4020-8a88-9ad18f199840',
@@ -306,6 +314,7 @@ describe('addParentToEvents', () => {
         timestamp: '2025-01-23T14:00:08Z',
         documentId: 'drafts.bcbfdedd-a719-4959-98fb-f68c8851d32f',
         revisionId: 'Fa2iQBQggalMSxRpi8prWU',
+        // oxlint-disable-next-line no-deprecated -- legacy event fixture
         releaseId: '',
         versionId: 'drafts.bcbfdedd-a719-4959-98fb-f68c8851d32f',
         versionRevisionId: '0d2e2557-d165-48f7-866e-1b664f25a5a5',
@@ -373,6 +382,7 @@ describe('addParentToEvents', () => {
         type: 'createDocumentVersion',
         timestamp: '2025-01-23T13:57:14Z',
         documentId: 'bcbfdedd-a719-4959-98fb-f68c8851d32f',
+        // oxlint-disable-next-line no-deprecated -- legacy event fixture
         releaseId: '',
         versionId: 'drafts.bcbfdedd-a719-4959-98fb-f68c8851d32f',
         versionRevisionId: '6818a2df-ad70-460f-b827-6e40beeb1518',
@@ -386,6 +396,7 @@ describe('addParentToEvents', () => {
         timestamp: '2025-01-23T13:37:17Z',
         documentId: 'drafts.bcbfdedd-a719-4959-98fb-f68c8851d32f',
         revisionId: 'Fa2iQBQggalMSxRpi8pie2',
+        // oxlint-disable-next-line no-deprecated -- legacy event fixture
         releaseId: '',
         versionId: 'drafts.bcbfdedd-a719-4959-98fb-f68c8851d32f',
         versionRevisionId: '577b6fa4-ceba-40bd-babd-9ffbcfff682d',
@@ -408,6 +419,7 @@ describe('addParentToEvents', () => {
         type: 'createDocumentVersion',
         timestamp: '2025-01-23T13:37:12Z',
         documentId: 'bcbfdedd-a719-4959-98fb-f68c8851d32f',
+        // oxlint-disable-next-line no-deprecated -- legacy event fixture
         releaseId: '',
         versionId: 'drafts.bcbfdedd-a719-4959-98fb-f68c8851d32f',
         versionRevisionId: '1fc72aa1-9870-4020-8a88-9ad18f199840',

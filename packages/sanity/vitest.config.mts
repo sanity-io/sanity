@@ -5,6 +5,21 @@ import viteReact from '@vitejs/plugin-react'
 /** Slow fuzz tests. Left out here and run with `vitest.fuzz.config.mts` instead. */
 export const FUZZ_TESTS = '**/*.fuzz.test.*'
 
+/**
+ * Presentation matches routes and preview origins with the `URLPattern` global. Every Baseline 2025
+ * browser has it, but Node.js only has it from 23.8, so these suites cannot run on Node 22. The
+ * Node 24+ runs cover them. Remove this once the Node baseline is past 22.
+ */
+const URL_PATTERN_TESTS =
+  typeof URLPattern === 'undefined'
+    ? [
+        './src/presentation/__tests__/useMainDocument.test.ts',
+        './src/presentation/machines/__tests__/preview-url.test.ts',
+        './src/presentation/util/__tests__/matchRoute.test.ts',
+        './src/presentation/util/__tests__/matchRouteParity.test.ts',
+      ]
+    : []
+
 export default defineConfig({
   test: {
     environment: 'jsdom',
@@ -17,7 +32,7 @@ export default defineConfig({
     env: {SC_DISABLE_SPEEDY: 'false'},
     globalSetup: ['./test/setup/global.ts'],
     setupFiles: ['./test/setup/environment.ts'],
-    exclude: ['./src/_internal/cli', '**/*.browser.test.*', FUZZ_TESTS],
+    exclude: ['./src/_internal/cli', '**/*.browser.test.*', FUZZ_TESTS, ...URL_PATTERN_TESTS],
     server: {
       deps: {inline: ['vitest-package-exports']},
     },

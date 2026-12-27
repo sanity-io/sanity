@@ -28,7 +28,7 @@ same script with `--format markdown --prs`. Read that comment first when reviewi
 in plain sight and the per-file table sits behind the collapsed `Per-file coverage` toggle.
 
 The script is `scripts/visualCoverage.ts`. It has no dependencies and runs under `tsx` or plain
-Node 22.18+ (`node scripts/visualCoverage.ts`).
+Node 22.21+ (`node scripts/visualCoverage.ts`).
 
 ## What counts as covered
 
@@ -42,8 +42,7 @@ script models that as direct imports:
 | `pending`      | a `*.stories.tsx` added by an open PR (`--prs`) | none yet               | `pending`, claimed by that PR |
 
 Both projects snapshot on every PR: a story is captured by the Storybook build, a browser test's
-end state by the `CHROMATIC=1` capture run (plus any `takeSnapshot()` it calls). The Playwright
-project ("sanity studio playwright") is curated opt-in and is not modelled as coverage.
+end state by the `CHROMATIC=1` capture run (plus any `takeSnapshot()` it calls).
 
 A file is covered when a story or browser test imports it directly, or imports a `*Story.tsx`
 harness that imports it. A `.css.ts` file inherits the coverage of the `.tsx` files that import

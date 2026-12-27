@@ -7,18 +7,33 @@ import {
 } from '@portabletext/editor'
 import {NodePlugin} from '@portabletext/editor/plugins'
 import {isPortableTextSpan, isPortableTextTextBlock} from '@sanity/types'
-import {useClickOutsideEvent} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
+import {useClickOutsideEvent, useTheme_v2 as useThemeV2} from '@sanity/ui'
 import {dequal as isEqual} from 'dequal/lite'
-import {type KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState} from 'react'
-import {css, styled} from 'styled-components'
+import {
+  type CSSProperties,
+  type KeyboardEvent,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 
 import {Popover, type PopoverProps} from '../../../../../ui-components/popover/Popover'
+import {useInitialSelection} from '../../../../form/inputs/PortableText/hooks/useInitialSelection'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {commentsLocaleNamespace} from '../../../i18n'
 import {MentionsMenu, type MentionsMenuHandle} from '../../mentions/MentionsMenu'
 import {MentionInlineBlock} from '../blocks/MentionInlineBlock'
 import {type CommentInputRenderBlock} from './CommentInput'
+import {
+  placeholderColorVar,
+  placeholderWrapper,
+  radius3Var,
+  space1Var,
+  styledPopover,
+} from './Editable.css'
 import {useCommentInput} from './useCommentInput'
 import {useCursorElement} from './useCursorElement'
 
@@ -26,41 +41,18 @@ const POPOVER_FALLBACK_PLACEMENTS: PopoverProps['fallbackPlacements'] = ['bottom
 const INLINE_STYLE: React.CSSProperties = {outline: 'none'}
 const EMPTY_ARRAY: [] = []
 
-const PlaceholderWrapper = styled.span((props) => {
-  const {color} = getTheme_v2(props.theme)
-  return css`
-    color: ${color.input.default.enabled.placeholder};
-    overflow: hidden;
-    text-overflow: ellipsis;
-    text-wrap: nowrap;
-    display: block;
-  `
-})
+function PlaceholderWrapper(props: {children: ReactNode}) {
+  const {color} = useThemeV2()
 
-const StyledPopover = styled(Popover)(({theme}) => {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {space, radius} = theme.sanity
-
-  return css`
-    &[data-placement='bottom'] {
-      transform: translateY(${space[1]}px);
-    }
-
-    &[data-placement='top'] {
-      transform: translateY(-${space[1]}px);
-    }
-
-    [data-ui='Popover__wrapper'] {
-      border-radius: ${radius[3]}px;
-      display: flex;
-      flex-direction: column;
-      overflow: clip;
-      overflow: hidden;
-      position: relative;
-      width: 300px; // todo: improve
-    }
-  `
-})
+  return (
+    <span
+      className={placeholderWrapper}
+      style={{[placeholderColorVar]: color.input.default.enabled.placeholder} as CSSProperties}
+    >
+      {props.children}
+    </span>
+  )
+}
 
 interface EditableProps {
   focusLock?: boolean
@@ -93,6 +85,7 @@ export function Editable(props: EditableProps) {
   const [rootElement, setRootElement] = useState<HTMLDivElement | null>(null)
   const [inputElement, setInputElement] = useState<HTMLDivElement | null>(null)
   const mentionsMenuRef = useRef<MentionsMenuHandle | null>(null)
+  const {space, radius} = useThemeV2()
 
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   const selection = usePortableTextEditorSelection()
@@ -220,6 +213,22 @@ export function Editable(props: EditableProps) {
     }
   }, [value, selection])
 
+  useInitialSelection(initialSelectionAtEndOfContent)
+
+  // Listen in the capture phase so the handler runs before the editor handles the input
+  useEffect(() => {
+    if (!rootElement || !inputElement) {
+      return undefined
+    }
+    const handleBeforeInput = (event: InputEvent) => {
+      if (event.target instanceof Node && inputElement.contains(event.target)) {
+        onBeforeInput(event)
+      }
+    }
+    rootElement.addEventListener('beforeinput', handleBeforeInput, {capture: true})
+    return () => rootElement.removeEventListener('beforeinput', handleBeforeInput, {capture: true})
+  }, [inputElement, onBeforeInput, rootElement])
+
   // Update the mentions search term in the mentions menu
   useEffect(() => {
     mentionsMenuRef.current?.setSearchTerm(mentionsSearchTerm)
@@ -244,8 +253,9 @@ export function Editable(props: EditableProps) {
 
   return (
     <div ref={setRootElement}>
-      <StyledPopover
+      <Popover
         arrow={false}
+        className={styledPopover}
         constrainSize
         content={popoverContent}
         disabled={!mentionsMenuOpen}
@@ -254,18 +264,22 @@ export function Editable(props: EditableProps) {
         placement="bottom"
         ref={popoverRef}
         referenceElement={cursorElement}
+        style={
+          {
+            [space1Var]: `${space[1]}px`,
+            [radius3Var]: `${radius[3]}px`,
+          } as CSSProperties
+        }
       />
       <NodePlugin nodes={nodes} />
       <PortableTextEditable
         data-testid="comment-input-editable"
         data-ui="EditableElement"
-        onBeforeInput={onBeforeInput}
         onBlur={onBlur}
         onFocus={onFocus}
         onKeyDown={handleKeyDown}
         ref={setInputElement}
         renderPlaceholder={renderPlaceholder}
-        selection={initialSelectionAtEndOfContent}
         style={INLINE_STYLE}
         tabIndex={focusLock ? 0 : undefined}
       />

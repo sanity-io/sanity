@@ -1,7 +1,6 @@
-import {Card, Label, Stack} from '@sanity/ui'
-import {Code} from '@sanity/ui/code'
+import {Card, Stack} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
-import {Text} from 'ui5'
+import {Code, Text, Eyebrow} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
 import {presentationUsEnglishLocaleBundle} from '../../i18n'
@@ -15,10 +14,12 @@ const MESSAGE = 'Preview iframe failed to load.'
 const DEV_DETAILS = (
   <Card padding={3} radius={2} tone="critical">
     <Stack gap={3}>
-      <Label muted size={0}>
+      <Eyebrow muted size={0} tone="critical" as="div" trim>
         Error details
-      </Label>
-      <Code size={1}>Cannot read properties of undefined (reading &apos;_id&apos;)</Code>
+      </Eyebrow>
+      <Code size={1} trim>
+        Cannot read properties of undefined (reading &apos;_id&apos;)
+      </Code>
     </Stack>
   </Card>
 )

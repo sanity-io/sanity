@@ -7,8 +7,7 @@ import {useClient} from '../../../../hooks/useClient'
 import {ResourceCacheProvider} from '../../../../store/ResourceCacheProvider'
 import {useAddonDataset} from '../../../../studio/addonDataset/useAddonDataset'
 import {useStudioErrorHandler} from '../../../../studio/requestErrors/useStudioErrorHandler'
-import {SourceProvider, useSource} from '../../../../studio/source'
-import {WorkspaceProvider} from '../../../../studio/workspace'
+import {useWorkspace, WorkspaceProvider} from '../../../../studio/workspace'
 import {useWorkspaceLoader} from '../../../../studio/workspaceLoader/WorkspaceLoader'
 import {API_VERSION} from '../../../constants/API_VERSION'
 import {type FormMode} from '../../../types'
@@ -32,21 +31,20 @@ function TasksAddonWorkspaceProviderInner({
   // TODO: Is basePath necessary here?
   const basePath = ''
 
-  // Parent workspace source, we want to use the same project id
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const source = useSource()
+  // The parent workspace, whose project id the add-on workspace shares
+  const workspace = useWorkspace()
   const addonDatasetConfig: Config = useMemo(
     () => ({
       basePath,
       dataset: addonDataset,
       name: `addon-dataset-${addonDataset}`,
-      projectId: source.projectId,
+      projectId: workspace.projectId,
       apiHost,
       schema: {
         types: [taskSchema(mode)],
       },
     }),
-    [source.projectId, mode, apiHost, addonDataset, basePath],
+    [workspace.projectId, mode, apiHost, addonDataset, basePath],
   )
 
   const {workspaces} = useMemo(
@@ -57,9 +55,7 @@ function TasksAddonWorkspaceProviderInner({
   if (!addonWorkspace) return null
   return (
     <WorkspaceProvider workspace={addonWorkspace}>
-      <SourceProvider source={addonWorkspace.unstable_sources[0]}>
-        <ResourceCacheProvider>{children}</ResourceCacheProvider>
-      </SourceProvider>
+      <ResourceCacheProvider>{children}</ResourceCacheProvider>
     </WorkspaceProvider>
   )
 }

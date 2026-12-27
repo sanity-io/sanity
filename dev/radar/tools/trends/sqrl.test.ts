@@ -7,11 +7,14 @@ import {
   nearestPointIndex,
   orderedPillars,
   pointAtOrBefore,
+  regressedInputPoints,
   regressedInputs,
   shapeSqrlSeries,
+  SQRL_SERIES_BREAKS,
   sqrlChanges,
   type SqrlInput,
   type SqrlPoint,
+  visibleSqrlBreaks,
 } from './sqrl'
 import {generateSqrlDebug, sqrlVariantForSource} from './sqrlDebugData'
 
@@ -22,7 +25,12 @@ function point(daysAgo: number, score: number): SqrlPoint {
   return {score, scoreCommit: score, sha: `sha-${daysAgo}`, ms: NOW - daysAgo * DAY}
 }
 
-function input(key: string, trend: SqrlInput['trend'], contributionPoints: number): SqrlInput {
+function input(
+  key: string,
+  trend: SqrlInput['trend'],
+  contributionPoints: number,
+  changePoints30d?: number | null,
+): SqrlInput {
   return {
     key,
     label: key,
@@ -33,6 +41,7 @@ function input(key: string, trend: SqrlInput['trend'], contributionPoints: numbe
     referenceValue: 1,
     ratio: 1,
     contributionPoints,
+    changePoints30d,
     trend,
   }
 }
@@ -98,14 +107,16 @@ test('nearestPointIndex snaps to the closest commit', () => {
   expect(nearestPointIndex(points, NOW - 99 * DAY)).toBe(0)
 })
 
-test('regressedInputs keeps only regressions, biggest loss first', () => {
+test('regressedInputs keeps only regressions, biggest 30-day loss first', () => {
   const regressed = regressedInputs([
-    input('neutral', 'neutral', -9),
-    input('small', 'regression', -0.5),
-    input('big', 'regression', -4),
-    input('better', 'improvement', 3),
+    input('neutral', 'neutral', -9, -15),
+    input('small', 'regression', -4, -0.5),
+    input('incidents', 'regression', 0, -12.1),
+    input('better', 'improvement', 3, 2),
   ])
-  expect(regressed.map((entry) => entry.key)).toEqual(['big', 'small'])
+  expect(regressed.map((entry) => entry.key)).toEqual(['incidents', 'small'])
+  expect(regressedInputPoints(regressed[0])).toBe(-12.1)
+  expect(regressedInputPoints(input('legacy', 'regression', -2.5, null))).toBe(-2.5)
   expect(regressedInputs(null)).toEqual([])
 })
 
@@ -124,11 +135,23 @@ test('orderedPillars follows the canonical order and keeps unknown pillars last'
   ])
 })
 
-test('hostNote states the reference calibration and the commit host when known', () => {
-  expect(hostNote(null)).toBe('Host-adjusted to a 7.0 ms reference calibration.')
-  const latest = generateSqrlDebug('dip', NOW).latest
-  expect(hostNote(latest)).toMatch(/this commit measured 7\.4 ms on AMD EPYC/)
-  expect(hostNote(latest)).toMatch(/unadjusted score \d+\.\d\.$/)
+test('hostNote compares like-for-like commit scores and notes per-shard calibration', () => {
+  expect(hostNote(null)).toBe('Host-adjusted per scenario shard to a 7.0 ms reference calibration.')
+  const latest = generateSqrlDebug('dip', NOW).latest!
+  const note = hostNote(latest)
+  expect(note).toContain('per scenario shard')
+  expect(note).toContain(
+    `this commit: ${latest.scoreCommit.toFixed(1)} adjusted vs ${latest.scoreRaw.toFixed(1)} unadjusted`,
+  )
+  expect(note).toMatch(/runner 7\.4 ms on AMD EPYC/)
+})
+
+test('visibleSqrlBreaks marks the v7.0.0 switch only when inside the chart domain', () => {
+  const v7Ms = Date.parse('2026-12-08T16:03:30Z')
+  expect(visibleSqrlBreaks(SQRL_SERIES_BREAKS, v7Ms - 10 * DAY, v7Ms + 10 * DAY)).toEqual([
+    {date: new Date('2026-12-08T16:03:30Z'), label: 'v7.0.0'},
+  ])
+  expect(visibleSqrlBreaks(SQRL_SERIES_BREAKS, v7Ms - 40 * DAY, v7Ms - 10 * DAY)).toEqual([])
 })
 
 test('debug sources map to a banner variant', () => {

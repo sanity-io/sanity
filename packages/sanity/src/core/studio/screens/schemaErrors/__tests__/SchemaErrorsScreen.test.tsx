@@ -72,15 +72,6 @@ describe('SchemaErrorsScreen', () => {
     expect(within(location).getByText('broken')).toBeInTheDocument()
     expect(within(location).getByText('riot')).toBeInTheDocument()
     expect(within(location).getByText('live')).toBeInTheDocument()
-    expect(within(location).queryByText('Source')).not.toBeInTheDocument()
-  })
-
-  it('names the source as well when a nested source failed', async () => {
-    await renderScreen({...CONTEXT, sourceName: 'secondary'})
-
-    const location = screen.getByTestId('schema-error-location')
-    expect(within(location).getByText('Source')).toBeInTheDocument()
-    expect(within(location).getByText('secondary')).toBeInTheDocument()
   })
 
   it('omits the location card when the thrower gave no context', async () => {

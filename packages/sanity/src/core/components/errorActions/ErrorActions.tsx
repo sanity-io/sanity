@@ -1,12 +1,10 @@
-import {CopyIcon} from '@sanity/icons/Copy'
 import {SyncIcon} from '@sanity/icons/Sync'
 import {Inline} from '@sanity/ui'
-import {type ComponentProps, type ComponentType} from 'react'
+import {type ComponentProps, type ComponentType, useCallback, useState} from 'react'
 
 import {Button} from '../../../ui-components/button/Button'
-import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
+import {ErrorDetailsDialog} from './ErrorDetailsDialog'
 import {strings} from './strings'
-import {useCopyErrorDetails} from './useCopyErrorDetails'
 
 /**
  * @internal
@@ -28,7 +26,9 @@ export const ErrorActions: ComponentType<ErrorActionsProps> = ({
   isRetrying,
   size,
 }) => {
-  const copyErrorDetails = useCopyErrorDetails(error, eventId)
+  const [detailsOpen, setDetailsOpen] = useState(false)
+  const openDetails = useCallback(() => setDetailsOpen(true), [])
+  const closeDetails = useCallback(() => setDetailsOpen(false), [])
 
   return (
     <Inline gap={3}>
@@ -43,16 +43,14 @@ export const ErrorActions: ComponentType<ErrorActionsProps> = ({
           size={size}
         />
       )}
-      <Tooltip content={strings['copy-error-details.description']}>
-        <Button
-          onClick={copyErrorDetails}
-          text={strings['copy-error-details.title']}
-          tone="default"
-          mode="ghost"
-          icon={CopyIcon}
-          size={size}
-        />
-      </Tooltip>
+      <Button
+        onClick={openDetails}
+        text={strings['view-error-details.title']}
+        tone="default"
+        mode="ghost"
+        size={size}
+      />
+      {detailsOpen && <ErrorDetailsDialog error={error} eventId={eventId} onClose={closeDetails} />}
     </Inline>
   )
 }

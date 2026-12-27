@@ -11,7 +11,6 @@ import {type Commit, type CommitBase, type CommitMeta} from 'conventional-commit
 import {type pMapSkip} from 'p-map'
 
 import {bump} from '../src/commands/bump'
-import {commentPrAfterMerge} from '../src/commands/commentPrAfterMerge'
 import {createOrUpdateChangelogDocs} from '../src/commands/createOrUpdateChangelogDocs'
 import {draftReleaseNotes} from '../src/commands/draftReleaseNotes'
 import {publishReleases} from '../src/commands/publishReleases'
@@ -101,17 +100,6 @@ const parser = or(
       description: message`Publish pending sanity.io Changelog & github release from the given target version`,
     },
   ),
-  command(
-    'comment-pr-after-merge',
-    object({
-      action: constant('comment-pr-after-merge'),
-      commit: option('--commit', string(), {
-        description: message`Commit SHA to find the associated PR(s) for`,
-      }),
-      baseVersion: currentBaseVersion,
-    }),
-    {description: message`Create a comment on the PR(s) associated with a commit`},
-  ),
   command('status-check-prs', object({action: constant('status-check-prs')}), {
     description: message`Update in-flight release status checks for all open PRs`,
   }),
@@ -187,13 +175,6 @@ switch (args.action) {
     if (args.dryRun) {
       console.info('ℹ️ This was a dry run. Nothing has been released.')
     }
-    break
-  case 'comment-pr-after-merge':
-    await commentPrAfterMerge({
-      baseVersion: args.baseVersion,
-      commit: args.commit,
-      adminStudioBaseUrl: getAdminStudioUrl(),
-    })
     break
   case 'status-check-prs':
     await writePrChecks()

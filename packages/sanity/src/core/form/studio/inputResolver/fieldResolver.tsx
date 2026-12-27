@@ -5,18 +5,17 @@ import {
   isReferenceSchemaType,
   type SchemaType,
 } from '@sanity/types'
-import {type ComponentType, useMemo, useState} from 'react'
+import {type ComponentType, useMemo} from 'react'
 
 import {ChangeIndicator} from '../../../changeIndicators/ChangeIndicator'
-import {type DocumentFieldActionNode} from '../../../config/document/fieldActions/types'
 import {FormField} from '../../components/formField/FormField'
 import {FormFieldSet} from '../../components/formField/FormFieldSet'
 import {FormFieldGutter} from '../../components/FormFieldGutter'
 import {FormNodeDivergenceDetail} from '../../components/FormNodeDivergenceDetail'
 import {FormRow} from '../../components/layout/FormRow'
 import {usePublishedId} from '../../contexts/DocumentIdProvider'
+import {FieldActionNodes} from '../../field/actions/FieldActionNodes'
 import {FieldActionsProvider} from '../../field/actions/FieldActionsProvider'
-import {FieldActionsResolver} from '../../field/actions/FieldActionsResolver'
 import {ReferenceField} from '../../inputs/ReferenceInput/ReferenceField'
 import {type FieldMember} from '../../store/types/members'
 import {type ArrayFieldProps, type FieldProps, type ObjectFieldProps} from '../../types/fieldProps'
@@ -26,7 +25,6 @@ const EMPTY_ARRAY: never[] = []
 
 function BooleanField(field: FieldProps) {
   const documentId = usePublishedId()
-  const [fieldActionsNodes, setFieldActionNodes] = useState<DocumentFieldActionNode[]>(EMPTY_ARRAY)
   const focused = Boolean(field.inputProps.focused)
 
   // Boolean fields do not compose `FormField` or `FormFieldSet` components, so
@@ -43,32 +41,32 @@ function BooleanField(field: FieldProps) {
           />
         }
       >
-        {documentId && field.actions && field.actions.length > 0 && (
-          <FieldActionsResolver
-            actions={field.actions}
-            documentId={documentId}
-            documentType={field.schemaType.name}
-            onActions={setFieldActionNodes}
-            path={field.path}
-            schemaType={field.schemaType}
-          />
-        )}
         <ChangeIndicator
           hasFocus={Boolean(field.inputProps.focused)}
           isChanged={field.inputProps.changed}
           path={field.path}
         >
-          <FieldActionsProvider
-            // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-            __internal_slot={field.__internal_slot}
-            // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-            __internal_comments={field.__internal_comments}
-            actions={fieldActionsNodes}
-            focused={focused}
+          <FieldActionNodes
+            actions={field.actions}
+            documentId={documentId}
+            documentType={field.schemaType.name}
             path={field.path}
+            schemaType={field.schemaType}
           >
-            {field.children}
-          </FieldActionsProvider>
+            {(fieldActionsNodes) => (
+              <FieldActionsProvider
+                // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
+                __internal_slot={field.__internal_slot}
+                // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
+                __internal_comments={field.__internal_comments}
+                actions={fieldActionsNodes}
+                focused={focused}
+                path={field.path}
+              >
+                {field.children}
+              </FieldActionsProvider>
+            )}
+          </FieldActionNodes>
         </ChangeIndicator>
       </FormRow>
     </FormNodeDivergenceDetail>
@@ -80,7 +78,6 @@ function DateTimeField(field: FieldProps) {
      To account for the time zone picker, all title logic is being moved into the DateTimeInput component.
    */
   const documentId = usePublishedId()
-  const [fieldActionsNodes, setFieldActionNodes] = useState<DocumentFieldActionNode[]>(EMPTY_ARRAY)
   const focused = Boolean(field.inputProps.focused)
 
   // DateTime fields do not compose `FormField` or `FormFieldSet` components, so
@@ -97,16 +94,45 @@ function DateTimeField(field: FieldProps) {
           />
         }
       >
-        {documentId && field.actions && field.actions.length > 0 && (
-          <FieldActionsResolver
-            actions={field.actions}
-            documentId={documentId}
-            documentType={field.schemaType.name}
-            onActions={setFieldActionNodes}
-            path={field.path}
-            schemaType={field.schemaType}
-          />
-        )}
+        <FieldActionNodes
+          actions={field.actions}
+          documentId={documentId}
+          documentType={field.schemaType.name}
+          path={field.path}
+          schemaType={field.schemaType}
+        >
+          {(fieldActionsNodes) => (
+            <FieldActionsProvider
+              // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
+              __internal_slot={field.__internal_slot}
+              // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
+              __internal_comments={field.__internal_comments}
+              actions={fieldActionsNodes}
+              focused={focused}
+              path={field.path}
+            >
+              {field.children}
+            </FieldActionsProvider>
+          )}
+        </FieldActionNodes>
+      </FormRow>
+    </FormNodeDivergenceDetail>
+  )
+}
+
+function PrimitiveField(field: FieldProps) {
+  const documentId = usePublishedId()
+  const focused = Boolean(field.inputProps.focused)
+
+  return (
+    <FieldActionNodes
+      actions={field.actions}
+      documentId={documentId}
+      documentType={field.schemaType.name}
+      path={field.path}
+      schemaType={field.schemaType}
+    >
+      {(fieldActionsNodes) => (
         <FieldActionsProvider
           // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
           __internal_slot={field.__internal_slot}
@@ -116,74 +142,40 @@ function DateTimeField(field: FieldProps) {
           focused={focused}
           path={field.path}
         >
-          {field.children}
-        </FieldActionsProvider>
-      </FormRow>
-    </FormNodeDivergenceDetail>
-  )
-}
-
-function PrimitiveField(field: FieldProps) {
-  const [fieldActionsNodes, setFieldActionNodes] = useState<DocumentFieldActionNode[]>(EMPTY_ARRAY)
-  const documentId = usePublishedId()
-  const focused = Boolean(field.inputProps.focused)
-
-  return (
-    <>
-      {documentId && field.actions && field.actions.length > 0 && (
-        <FieldActionsResolver
-          actions={field.actions}
-          documentId={documentId}
-          documentType={field.schemaType.name}
-          onActions={setFieldActionNodes}
-          path={field.path}
-          schemaType={field.schemaType}
-        />
-      )}
-
-      <FieldActionsProvider
-        // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-        __internal_slot={field.__internal_slot}
-        // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-        __internal_comments={field.__internal_comments}
-        actions={fieldActionsNodes}
-        focused={focused}
-        path={field.path}
-      >
-        <div data-testid={`field-${field.inputId}`}>
-          <FormField
-            // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-            __internal_slot={field.__internal_slot}
-            // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-            __internal_comments={field.__internal_comments}
-            __unstable_headerActions={fieldActionsNodes}
-            __unstable_presence={field.presence}
-            description={field.description}
-            inputId={field.inputId}
-            level={field.level}
-            title={field.title}
-            validation={field.validation}
-            deprecated={field.schemaType.deprecated}
-            path={field.path}
-            changedFromBaseVariant={field.changedFromBaseVariant}
-            readOnly={field.inputProps.readOnly}
-          >
-            <ChangeIndicator
-              hasFocus={focused}
-              isChanged={field.inputProps.changed}
+          <div data-testid={`field-${field.inputId}`}>
+            <FormField
+              // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
+              __internal_slot={field.__internal_slot}
+              // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
+              __internal_comments={field.__internal_comments}
+              __unstable_headerActions={fieldActionsNodes}
+              __unstable_presence={field.presence}
+              description={field.description}
+              inputId={field.inputId}
+              level={field.level}
+              title={field.title}
+              validation={field.validation}
+              deprecated={field.schemaType.deprecated}
               path={field.path}
+              changedFromBaseVariant={field.changedFromBaseVariant}
+              readOnly={field.inputProps.readOnly}
             >
-              {field.children}
-            </ChangeIndicator>
-          </FormField>
-        </div>
-      </FieldActionsProvider>
-    </>
+              <ChangeIndicator
+                hasFocus={focused}
+                isChanged={field.inputProps.changed}
+                path={field.path}
+              >
+                {field.children}
+              </ChangeIndicator>
+            </FormField>
+          </div>
+        </FieldActionsProvider>
+      )}
+    </FieldActionNodes>
   )
 }
 
 function ObjectOrArrayField(field: ObjectFieldProps | ArrayFieldProps) {
-  const [fieldActionsNodes, setFieldActionNodes] = useState<DocumentFieldActionNode[]>(EMPTY_ARRAY)
   const documentId = usePublishedId()
   const focused = Boolean(field.inputProps.focused)
 
@@ -201,59 +193,55 @@ function ObjectOrArrayField(field: ObjectFieldProps | ArrayFieldProps) {
     })
   }, [disableActions, field.actions])
   return (
-    <>
-      {documentId && field.actions && field.actions.length > 0 && (
-        <FieldActionsResolver
-          actions={actions || EMPTY_ARRAY}
-          documentId={documentId}
-          documentType={field.schemaType.name}
-          onActions={setFieldActionNodes}
-          path={field.path}
-          schemaType={field.schemaType}
-        />
-      )}
-
-      <FieldActionsProvider
-        // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-        __internal_slot={field.__internal_slot}
-        // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-        __internal_comments={field.__internal_comments}
-        actions={fieldActionsNodes}
-        focused={focused}
-        path={field.path}
-      >
-        <FormFieldSet
-          // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-          __internal_comments={field.__internal_comments}
+    <FieldActionNodes
+      actions={actions}
+      documentId={documentId}
+      documentType={field.schemaType.name}
+      path={field.path}
+      schemaType={field.schemaType}
+    >
+      {(fieldActionsNodes) => (
+        <FieldActionsProvider
           // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
           __internal_slot={field.__internal_slot}
-          __unstable_headerActions={fieldActionsNodes}
-          __unstable_presence={field.presence}
-          collapsed={field.collapsed}
-          collapsible={field.collapsible}
-          data-testid={`field-${field.inputId}`}
-          description={field.description}
-          level={field.level}
-          onCollapse={field.onCollapse}
-          onExpand={field.onExpand}
-          schemaType={field.schemaType}
-          title={field.title}
-          validation={field.validation}
-          inputId={field.inputId}
-          deprecated={field.schemaType.deprecated}
+          // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
+          __internal_comments={field.__internal_comments}
+          actions={fieldActionsNodes}
+          focused={focused}
           path={field.path}
-          changedFromBaseVariant={field.changedFromBaseVariant}
-          readOnly={field.inputProps.readOnly}
         >
-          {field.children}
-        </FormFieldSet>
-      </FieldActionsProvider>
-    </>
+          <FormFieldSet
+            // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
+            __internal_comments={field.__internal_comments}
+            // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
+            __internal_slot={field.__internal_slot}
+            __unstable_headerActions={fieldActionsNodes}
+            __unstable_presence={field.presence}
+            collapsed={field.collapsed}
+            collapsible={field.collapsible}
+            data-testid={`field-${field.inputId}`}
+            description={field.description}
+            level={field.level}
+            onCollapse={field.onCollapse}
+            onExpand={field.onExpand}
+            schemaType={field.schemaType}
+            title={field.title}
+            validation={field.validation}
+            inputId={field.inputId}
+            deprecated={field.schemaType.deprecated}
+            path={field.path}
+            changedFromBaseVariant={field.changedFromBaseVariant}
+            readOnly={field.inputProps.readOnly}
+          >
+            {field.children}
+          </FormFieldSet>
+        </FieldActionsProvider>
+      )}
+    </FieldActionNodes>
   )
 }
 
 function ImageOrFileField(field: ObjectFieldProps) {
-  const [fieldActionsNodes, setFieldActionNodes] = useState<DocumentFieldActionNode[]>(EMPTY_ARRAY)
   const documentId = usePublishedId()
   const focused = Boolean(field.inputProps.focused)
 
@@ -266,45 +254,42 @@ function ImageOrFileField(field: ObjectFieldProps) {
     : field.presence.concat(hotspotField?.field.presence || EMPTY_ARRAY)
 
   return (
-    <>
-      {documentId && field.actions && field.actions.length > 0 && (
-        <FieldActionsResolver
-          actions={field.actions}
-          documentId={documentId}
-          documentType={field.schemaType.name}
-          onActions={setFieldActionNodes}
-          path={field.path}
-          schemaType={field.schemaType}
-        />
+    <FieldActionNodes
+      actions={field.actions}
+      documentId={documentId}
+      documentType={field.schemaType.name}
+      path={field.path}
+      schemaType={field.schemaType}
+    >
+      {(fieldActionsNodes) => (
+        <FieldActionsProvider actions={fieldActionsNodes} focused={focused} path={field.path}>
+          <FormFieldSet
+            // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
+            __internal_comments={field.__internal_comments}
+            // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
+            __internal_slot={field.__internal_slot}
+            __unstable_headerActions={fieldActionsNodes}
+            __unstable_presence={presence}
+            collapsed={field.collapsed}
+            collapsible={field.collapsible}
+            description={field.description}
+            level={field.level}
+            onCollapse={field.onCollapse}
+            onExpand={field.onExpand}
+            title={field.title}
+            validation={field.validation}
+            inputId={field.inputId}
+            deprecated={field.schemaType.deprecated}
+            path={field.path}
+            changedFromBaseVariant={field.changedFromBaseVariant}
+            schemaType={field.schemaType}
+            readOnly={field.inputProps.readOnly}
+          >
+            {field.children}
+          </FormFieldSet>
+        </FieldActionsProvider>
       )}
-
-      <FieldActionsProvider actions={fieldActionsNodes} focused={focused} path={field.path}>
-        <FormFieldSet
-          // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-          __internal_comments={field.__internal_comments}
-          // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-          __internal_slot={field.__internal_slot}
-          __unstable_headerActions={fieldActionsNodes}
-          __unstable_presence={presence}
-          collapsed={field.collapsed}
-          collapsible={field.collapsible}
-          description={field.description}
-          level={field.level}
-          onCollapse={field.onCollapse}
-          onExpand={field.onExpand}
-          title={field.title}
-          validation={field.validation}
-          inputId={field.inputId}
-          deprecated={field.schemaType.deprecated}
-          path={field.path}
-          changedFromBaseVariant={field.changedFromBaseVariant}
-          schemaType={field.schemaType}
-          readOnly={field.inputProps.readOnly}
-        >
-          {field.children}
-        </FormFieldSet>
-      </FieldActionsProvider>
-    </>
+    </FieldActionNodes>
   )
 }
 

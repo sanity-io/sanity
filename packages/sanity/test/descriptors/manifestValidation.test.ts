@@ -4,6 +4,7 @@ import {
   createSchemaFromManifestTypes,
   DescriptorConverter,
   extractManifestSchemaTypes,
+  validationFromManifest,
 } from '@sanity/schema/_internal'
 import {type Rule, type SchemaTypeDefinition} from '@sanity/types'
 import {validateDocument, validationMarkerCodes} from '@sanity/validation'
@@ -183,6 +184,21 @@ describe.each(['manifest', 'descriptor'] as const)('%s validation roundtrip', (f
     )
   })
 
+  it('reports a list option violation once', async () => {
+    const schema = await roundtrip(
+      [
+        {
+          name: 'article',
+          type: 'document',
+          fields: [{name: 'value', type: 'string', options: {list: ['low', 'high']}}],
+        },
+      ],
+      format,
+    )
+    const result = await validateDocument({schema, document: {...document, value: 'medium'}})
+    expect(result.markers).toHaveLength(1)
+  })
+
   it('keeps unavailable user-authored validators visible to callers', async () => {
     const schema = await roundtrip(
       [
@@ -211,5 +227,178 @@ describe.each(['manifest', 'descriptor'] as const)('%s validation roundtrip', (f
         path: ['slug'],
       }),
     ])
+  })
+})
+
+describe('validationFromManifest', () => {
+  function extractFieldValidation(type: string, validation: (rule: Rule) => unknown): unknown {
+    const source = createSchema({
+      name: 'source',
+      types: [{name: 'article', type: 'document', fields: [{name: 'value', type, validation}]}],
+    })
+    const [article] = JSON.parse(JSON.stringify(extractManifestSchemaTypes(source)))
+    return article.fields[0].validation
+  }
+
+  function validateValue(type: string, manifestValidation: unknown, value: unknown) {
+    const schema = createSchema({
+      name: 'rebuilt',
+      types: [
+        {
+          name: 'article',
+          type: 'document',
+          fields: [{name: 'value', type, validation: validationFromManifest(manifestValidation)}],
+        },
+      ],
+    })
+    return validateDocument({
+      schema,
+      document: value === undefined ? document : {...document, value},
+    })
+  }
+
+  it.each([
+    {
+      name: 'required',
+      type: 'string',
+      validation: (rule: Rule) => rule.required(),
+      valid: 'present',
+      invalid: undefined,
+      code: validationMarkerCodes.valueRequired,
+    },
+    {
+      name: 'min',
+      type: 'string',
+      validation: (rule: Rule) => rule.min(3),
+      valid: 'abc',
+      invalid: 'ab',
+      code: validationMarkerCodes.stringMinimumLength,
+    },
+    {
+      name: 'max',
+      type: 'string',
+      validation: (rule: Rule) => rule.max(60),
+      valid: 'a'.repeat(60),
+      invalid: 'a'.repeat(61),
+      code: validationMarkerCodes.stringMaximumLength,
+    },
+    {
+      name: 'length',
+      type: 'string',
+      validation: (rule: Rule) => rule.length(4),
+      valid: 'abcd',
+      invalid: 'abc',
+      code: validationMarkerCodes.stringExactLength,
+    },
+    {
+      name: 'regex',
+      type: 'string',
+      validation: (rule: Rule) => rule.regex(/^[a-z]+$/i),
+      valid: 'Abc',
+      invalid: 'abc1',
+      code: validationMarkerCodes.stringRegexMismatch,
+    },
+    {
+      name: 'uri',
+      type: 'url',
+      validation: (rule: Rule) => rule.uri({scheme: ['https']}),
+      valid: 'https://example.com',
+      invalid: 'http://example.com',
+      code: validationMarkerCodes.stringUrlSchemeNotAllowed,
+    },
+    {
+      name: 'number range',
+      type: 'number',
+      validation: (rule: Rule) => rule.min(1).max(5),
+      valid: 3,
+      invalid: 6,
+      code: validationMarkerCodes.numberMaximum,
+    },
+  ])('rebuilds an extracted $name rule', async ({type, validation, valid, invalid, code}) => {
+    const manifestValidation = extractFieldValidation(type, validation)
+
+    await expect(validateValue(type, manifestValidation, valid)).resolves.toEqual({
+      status: 'passed',
+      complete: true,
+      markers: [],
+    })
+    const result = await validateValue(type, manifestValidation, invalid)
+    expect(result.markers).toEqual([expect.objectContaining({code, path: ['value']})])
+  })
+
+  it('keeps the level and message of a group', async () => {
+    const manifestValidation = extractFieldValidation('string', (rule) =>
+      rule.max(5).warning('Keep it short'),
+    )
+
+    const result = await validateValue('string', manifestValidation, 'too long')
+    expect(result.markers).toEqual([
+      expect.objectContaining({level: 'warning', message: 'Keep it short', path: ['value']}),
+    ])
+  })
+
+  it('reports an inferred list rule once', async () => {
+    const source = createSchema({
+      name: 'source',
+      types: [
+        {
+          name: 'article',
+          type: 'document',
+          fields: [{name: 'value', type: 'string', options: {list: ['low', 'high']}}],
+        },
+      ],
+    })
+    const [article] = JSON.parse(JSON.stringify(extractManifestSchemaTypes(source)))
+    const {validation, options} = article.fields[0]
+    const schema = createSchema({
+      name: 'rebuilt',
+      types: [
+        {
+          name: 'article',
+          type: 'document',
+          fields: [
+            {
+              name: 'value',
+              type: 'string',
+              options,
+              validation: validationFromManifest(validation),
+            },
+          ],
+        },
+      ],
+    })
+
+    const result = await validateDocument({schema, document: {...document, value: 'medium'}})
+    expect(result.markers).toHaveLength(1)
+  })
+
+  it('rebuilds rules without a constraint', async () => {
+    const result = await validateValue('string', [{rules: [{flag: 'email'}]}], 'invalid')
+    expect(result.markers).toEqual([
+      expect.objectContaining({code: validationMarkerCodes.stringEmail, path: ['value']}),
+    ])
+  })
+
+  it('reports a custom rule as not evaluated instead of running it', async () => {
+    const custom = vi.fn(() => 'Never valid')
+    const manifestValidation = extractFieldValidation('string', (rule) =>
+      rule.required().custom(custom),
+    )
+
+    await expect(validateValue('string', manifestValidation, 'present')).resolves.toEqual({
+      status: 'notEvaluated',
+      complete: false,
+      markers: [],
+    })
+    const missing = await validateValue('string', manifestValidation, undefined)
+    expect(missing.complete).toBe(false)
+    expect(missing.markers).toEqual([
+      expect.objectContaining({code: validationMarkerCodes.valueRequired, path: ['value']}),
+    ])
+    expect(custom).not.toHaveBeenCalled()
+  })
+
+  it.each([undefined, null, 'required', [null, 1]])('ignores malformed input %j', (input) => {
+    expect(validationFromManifest(input)).toEqual([])
   })
 })

@@ -1,8 +1,11 @@
 import {type Path} from '@sanity/types'
 
 /**
- * @hidden
- * @beta */
+ * Base interface for every form patch.
+ * Create patches with helpers such as {@link set} and {@link unset}.
+ *
+ * @public
+ */
 export interface FormPatchBase {
   /**
    * A property used to identify this as a Sanity patch type, eg "set", "unset", "insert", etc.
@@ -16,9 +19,9 @@ export interface FormPatchBase {
 }
 
 /**
+ * A JSON-compatible value in a form patch: a number, string, boolean, object or array.
  *
- * @hidden
- * @beta
+ * @public
  */
 export type FormPatchJSONValue =
   | number
@@ -28,16 +31,17 @@ export type FormPatchJSONValue =
   | FormPatchJSONValue[]
 
 /**
+ * Where a form patch came from, such as `local` for a change made in this Studio session or
+ * `remote` for a change made elsewhere.
  *
- * @hidden
- * @beta
+ * @public
  */
 export type FormPatchOrigin = 'remote' | 'local' | 'internal'
 
 /**
+ * A form patch that sets a value at a path. Create one with {@link set}.
  *
- * @hidden
- * @beta
+ * @public
  */
 export interface FormSetPatch extends FormPatchBase {
   path: Path
@@ -47,9 +51,9 @@ export interface FormSetPatch extends FormPatchBase {
 }
 
 /**
+ * A form patch that increments a number at a path. Create one with {@link inc}.
  *
- * @hidden
- * @beta
+ * @public
  */
 export interface FormIncPatch extends FormPatchBase {
   path: Path
@@ -59,9 +63,9 @@ export interface FormIncPatch extends FormPatchBase {
 }
 
 /**
+ * A form patch that decrements a number at a path. Create one with {@link dec}.
  *
- * @hidden
- * @beta
+ * @public
  */
 export interface FormDecPatch extends FormPatchBase {
   path: Path
@@ -71,9 +75,10 @@ export interface FormDecPatch extends FormPatchBase {
 }
 
 /**
+ * A form patch that sets a value at a path only when nothing is there yet.
+ * Create one with {@link setIfMissing}.
  *
- * @hidden
- * @beta
+ * @public
  */
 export interface FormSetIfMissingPatch extends FormPatchBase {
   path: Path
@@ -83,9 +88,9 @@ export interface FormSetIfMissingPatch extends FormPatchBase {
 }
 
 /**
+ * A form patch that removes the value at a path. Create one with {@link unset}.
  *
- * @hidden
- * @beta
+ * @public
  */
 export interface FormUnsetPatch extends FormPatchBase {
   path: Path
@@ -94,16 +99,16 @@ export interface FormUnsetPatch extends FormPatchBase {
 }
 
 /**
+ * Where an insert patch adds its items, relative to the array item at its path.
  *
- * @hidden
- * @beta
+ * @public
  */
 export type FormInsertPatchPosition = 'before' | 'after'
 
 /**
+ * A form patch that inserts items into an array. Create one with {@link insert}.
  *
- * @hidden
- * @beta
+ * @public
  */
 export interface FormInsertPatch extends FormPatchBase {
   path: Path
@@ -114,9 +119,10 @@ export interface FormInsertPatch extends FormPatchBase {
 }
 
 /**
+ * A form patch that applies a diff-match-patch string to a text value at a path.
+ * Create one with {@link diffMatchPatch}.
  *
- * @hidden
- * @beta
+ * @public
  */
 export interface FormDiffMatchPatch extends FormPatchBase {
   path: Path
@@ -126,9 +132,9 @@ export interface FormDiffMatchPatch extends FormPatchBase {
 }
 
 /**
+ * Any patch an input can pass to its `onChange` callback.
  *
- * @hidden
- * @beta
+ * @public
  */
 export type FormPatch =
   | FormSetPatch
@@ -136,10 +142,12 @@ export type FormPatch =
   | FormUnsetPatch
   | FormInsertPatch
   | FormDiffMatchPatch
+  | FormIncPatch
+  | FormDecPatch
 
 /**
+ * One form patch or an array of them, as accepted by {@link PatchEvent}.
  *
- * @hidden
- * @beta
+ * @public
  */
 export type PatchArg = FormPatch | FormPatch[]

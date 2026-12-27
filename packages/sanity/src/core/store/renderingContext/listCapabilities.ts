@@ -47,6 +47,9 @@ function messageBusCapabilities(connection: MessageBusConnection): Observable<Ca
   )
 }
 
-function isRenderedInFrame(): boolean {
+/**
+ * @internal
+ */
+export function isRenderedInFrame(): boolean {
   return typeof window !== 'undefined' && window.self !== window.top
 }

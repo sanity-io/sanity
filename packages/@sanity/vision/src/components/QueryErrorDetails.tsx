@@ -1,4 +1,4 @@
-import {useTranslation} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 import {Box} from 'ui5'
 
 import {visionLocaleNamespace} from '../i18n'
@@ -29,7 +29,7 @@ export function QueryErrorDetails({error}: {error: ContentLakeQueryError | Error
 
   return (
     <div>
-      <ErrorCode size={1}>{`${details.line}\n${dashLine(
+      <ErrorCode aligned size={1}>{`${details.line}\n${dashLine(
         details.column,
         details.columnEnd,
       )}`}</ErrorCode>

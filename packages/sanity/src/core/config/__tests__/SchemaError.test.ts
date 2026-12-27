@@ -20,19 +20,6 @@ describe('SchemaError', () => {
     expect(error.message).toBe('Schema has validation errors in workspace "staging"')
   })
 
-  test('names the source as well when a nested source failed', () => {
-    const error = new SchemaError(SCHEMA, {
-      workspaceName: 'staging',
-      sourceName: 'nested',
-      projectId: 'abc123',
-      dataset: 'staging-dataset',
-    })
-
-    expect(error.message).toBe(
-      'Schema has validation errors in source "nested" in workspace "staging"',
-    )
-  })
-
   // The project ID and dataset are deliberately absent from the message: it is
   // captured verbatim by error reporting, which does not serialise `context`.
   test('keeps the project and dataset out of the message', () => {

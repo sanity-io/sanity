@@ -1,30 +1,26 @@
 import {type Path} from '@sanity/types'
 import {fromString as pathFromString} from '@sanity/util/paths'
 import {memo, Suspense, useMemo} from 'react'
-import {
-  CopyPasteProvider,
-  getCreatableVariantTarget,
-  getDefaultVariant,
-  getPublishedId,
-  ReferenceInputOptionsProvider,
-  SourceProvider,
-  Translate,
-  useDocumentType,
-  usePerspective,
-  useSource,
-  useTargetDocumentState,
-  useTemplatePermissions,
-  useTranslation,
-} from 'sanity'
+import {usePerspective} from 'sanity'
+import {Translate, useTranslation} from 'sanity/i18n'
 import {Text, VStack} from 'ui5'
 
+import {ReferenceInputOptionsProvider} from '../../../core/form/studio/contexts/ReferenceInputOptions'
+import {
+  getCreatableVariantTarget,
+  useTargetDocumentState,
+} from '../../../core/hooks/useTargetDocumentState'
+import {getDefaultVariant} from '../../../core/perspective/getDefaultVariant'
+import {useDocumentType} from '../../../core/store/document/hooks/useDocumentType'
+import {useTemplatePermissions} from '../../../core/store/grants/templatePermissions'
+import {useWorkspace} from '../../../core/studio/workspace'
+import {getPublishedId} from '../../../core/util/draftUtils'
 import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
-import {DiffViewDocumentLayout} from '../../diffView/plugin/DiffViewDocumentLayout'
+import {DocumentTitle} from '../../components/structureTool/StructureTitle'
 import {structureLocaleNamespace} from '../../i18n'
 import {type DocumentPaneNode} from '../../types'
 import {ErrorPane} from '../error'
 import {LoadingPane} from '../loading'
-import {CommentsWrapper} from './comments/CommentsWrapper'
 import {useDocumentLayoutComponent} from './document-layout/useDocumentLayoutComponent'
 import {DocumentPaneProviderWrapper} from './DocumentPaneProviderWrapper'
 import {type DocumentPaneProviderProps} from './types'
@@ -37,22 +33,8 @@ type DocumentPaneOptions = DocumentPaneNode['options']
  * @internal
  */
 export const DocumentPane = memo(function DocumentPane(props: DocumentPaneProviderProps) {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {name: parentSourceName} = useSource()
-
-  return (
-    <SourceProvider name={props.pane.source || parentSourceName}>
-      <CopyPasteProvider>
-        <DocumentPaneInner {...props} />
-      </CopyPasteProvider>
-    </SourceProvider>
-  )
-})
-
-function DocumentPaneInner(props: DocumentPaneProviderProps) {
   const {pane, paneKey} = props
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {resolveNewDocumentOptions} = useSource().document
+  const {resolveNewDocumentOptions} = useWorkspace().document
   const {selectedPerspectiveName, selectedVariantNames} = usePerspective()
   const selectedVariantName = getDefaultVariant(selectedVariantNames)
   const paneRouter = usePaneRouter()
@@ -179,6 +161,7 @@ function DocumentPaneInner(props: DocumentPaneProviderProps) {
       key={`${documentType}-${options.id}-${selectedPerspectiveName || ''}${variantTargetKey}`}
       {...providerProps}
     >
+      <DocumentTitle />
       {/* NOTE: this is a temporary location for this provider until we */}
       {/* stabilize the reference input options formally in the form builder */}
       <ReferenceInputOptionsProvider
@@ -187,27 +170,23 @@ function DocumentPaneInner(props: DocumentPaneProviderProps) {
         initialValueTemplateItems={templatePermissions}
         activePath={activePath}
       >
-        <DiffViewDocumentLayout documentId={options.id} documentType={options.type}>
-          <CommentsWrapper documentId={options.id} documentType={options.type}>
-            <Suspense
-              fallback={
-                <LoadingPane
-                  flex={2.5}
-                  minWidth={320}
-                  paneKey={paneKey}
-                  title={t('panes.document-pane.document-not-found.loading')}
-                />
-              }
-            >
-              {/* oxlint-disable-next-line react/static-components -- this is intentional and how the middleware components has to work */}
-              <DocumentLayout documentId={options.id} documentType={options.type} />
-            </Suspense>
-          </CommentsWrapper>
-        </DiffViewDocumentLayout>
+        <Suspense
+          fallback={
+            <LoadingPane
+              flex={2.5}
+              minWidth={320}
+              paneKey={paneKey}
+              title={t('panes.document-pane.document-not-found.loading')}
+            />
+          }
+        >
+          {/* oxlint-disable-next-line react/static-components -- this is intentional and how the middleware components has to work */}
+          <DocumentLayout documentId={options.id} documentType={options.type} />
+        </Suspense>
       </ReferenceInputOptionsProvider>
     </DocumentPaneProviderWrapper>
   )
-}
+})
 
 function mergeDocumentType(
   props: DocumentPaneProviderProps,

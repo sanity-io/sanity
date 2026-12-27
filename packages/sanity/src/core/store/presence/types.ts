@@ -13,7 +13,7 @@ export interface Session {
   locations: PresenceLocation[]
 }
 
-/** @internal */
+/** @hidden @alpha */
 // (this is what each client typically exchanges over bifur)
 export interface PresenceLocation {
   type: 'document'
@@ -29,7 +29,7 @@ export interface UserSessionPair {
   session: Session
 }
 
-/** @internal */
+/** @hidden @alpha */
 // These are the data prepared and made ready for different types of UI components to use
 // Presence data prepared for a single document
 export interface DocumentPresence {

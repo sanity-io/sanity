@@ -1,23 +1,23 @@
 import {ComposeSparklesIcon} from '@sanity/icons/ComposeSparkles'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Card, Container, Heading, useClickOutsideEvent} from '@sanity/ui'
+import {Card, Container, useClickOutsideEvent} from '@sanity/ui'
 import {useCallback, useMemo, useRef, useState} from 'react'
-import {
-  getDocumentVariantType,
-  useCanvasCompanionDoc,
-  useCanvasNavigate,
-  useNavigateToCanvasDoc,
-  useTranslation,
-} from 'sanity'
-import {Text, Flex, Box, Icon} from 'ui5'
+import {useTranslation} from 'sanity/i18n'
+import {Heading, Text, Flex, Box, Icon} from 'ui5'
 
+import {useCanvasCompanionDoc} from '../../../../../core/canvas/actions/useCanvasCompanionDoc'
+import {useCanvasNavigate} from '../../../../../core/canvas/useCanvasNavigate'
+import {useNavigateToCanvasDoc} from '../../../../../core/canvas/useNavigateToCanvasDoc'
+import {getDocumentVariantType} from '../../../../../core/util/getDocumentVariantType'
 import {Button} from '../../../../../ui-components/button/Button'
 import {Popover} from '../../../../../ui-components/popover/Popover'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {useDocumentPane} from '../../useDocumentPane'
-import {Banner} from './Banner'
+import {BannerAction} from './Banner'
+import {useFormBannersAllowed} from './bannerConditions'
 import {image} from './CanvasLinkedBanner.css'
+import {type DocumentBannerDescription} from './types'
 
 const CANVAS_IMAGE_URL =
   'https://cdn.sanity.io/images/pyrmmpch/production/b47224e2f3a7d1747e43b9da1ac31739250e628b-632x376.png'
@@ -55,7 +55,9 @@ const CanvasPopoverContent = ({
             <Icon size={1} muted icon={ComposeSparklesIcon} style={{margin: '-0.375rem'}} />
           </Flex>
           <Box paddingTop={3}>
-            <Heading size={1}>{popoverHeading}</Heading>
+            <Heading as="h2" size={1} trim>
+              {popoverHeading}
+            </Heading>
           </Box>
           <Box paddingTop={4}>
             <Text size={1} as="div" trim={true}>
@@ -80,11 +82,16 @@ const CanvasPopoverContent = ({
     </Card>
   )
 }
-const CanvasLinkedBannerContent = ({documentId}: {documentId: string}) => {
+const CanvasLinkedBannerContent = ({
+  documentId,
+  isLockedByCanvas,
+}: {
+  documentId: string
+  isLockedByCanvas: boolean
+}) => {
   const {t} = useTranslation(structureLocaleNamespace)
   const [open, setOpen] = useState(false)
   const documentVariantType = getDocumentVariantType(documentId)
-  const {isLockedByCanvas} = useCanvasCompanionDoc(documentId)
 
   const variantText = useMemo(() => {
     if (!isLockedByCanvas) {
@@ -129,31 +136,36 @@ const CanvasLinkedBannerContent = ({documentId}: {documentId: string}) => {
   )
 }
 
-export function CanvasLinkedBanner() {
+/** The displayed document is linked to a Canvas document. */
+export function useCanvasLinkedBanner(): DocumentBannerDescription | null {
   const {documentId, displayed} = useDocumentPane()
-  const {t} = useTranslation(structureLocaleNamespace)
+  const allowed = useFormBannersAllowed()
   const id = displayed?._id || documentId
-  const {companionDoc} = useCanvasCompanionDoc(id)
-  const navigateToCanvas = useNavigateToCanvasDoc(companionDoc?.canvasDocumentId, 'banner')
+  const {companionDoc, isLockedByCanvas} = useCanvasCompanionDoc(id)
+
+  if (!allowed || !companionDoc) return null
+
+  return {
+    tone: 'neutral',
+    testId: 'canvas-linked-banner',
+    paddingY: 0,
+    content: <CanvasLinkedBannerContent documentId={id} isLockedByCanvas={isLockedByCanvas} />,
+    action: <EditInCanvasAction canvasDocumentId={companionDoc.canvasDocumentId} />,
+  }
+}
+
+function EditInCanvasAction({canvasDocumentId}: {canvasDocumentId: string}) {
+  const {t} = useTranslation(structureLocaleNamespace)
+  const navigateToCanvas = useNavigateToCanvasDoc(canvasDocumentId, 'banner')
   const {isAvailable} = useCanvasNavigate()
 
-  if (!companionDoc) return null
+  if (!isAvailable) return null
 
   return (
-    <Banner
-      tone="neutral"
-      data-test-id="canvas-linked-banner"
-      paddingY={0}
-      content={<CanvasLinkedBannerContent documentId={id} />}
-      action={
-        isAvailable
-          ? {
-              mode: 'ghost',
-              text: t('canvas.banner.edit-in-canvas-action'),
-              onClick: navigateToCanvas,
-            }
-          : undefined
-      }
+    <BannerAction
+      mode="ghost"
+      text={t('canvas.banner.edit-in-canvas-action')}
+      onClick={navigateToCanvas}
     />
   )
 }

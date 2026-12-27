@@ -2,16 +2,6 @@ import {describe, expect, test} from 'vitest'
 
 import {createRouteMatcher} from '../matchRoute'
 
-/**
- * Load the polyfill the way `useMainDocument` does when the runtime has no native URLPattern
- * (Node before 24, jsdom). Which implementation ends up exercised depends on the runtime,
- * mirroring what happens in browsers — the suite passes on both.
- */
-const urlPatternImplementation = typeof URLPattern === 'undefined' ? 'polyfill' : 'native'
-if (typeof URLPattern === 'undefined') {
-  await import('urlpattern-polyfill')
-}
-
 describe('the pattern reported in SAPP-4118', () => {
   const matcher = createRouteMatcher('/:prefix(.*)/course/:slug')
 
@@ -102,8 +92,8 @@ describe('path-to-regexp defaults the matcher reproduces', () => {
 })
 
 describe('params are built in pattern order', () => {
-  // Native URLPattern and urlpattern-polyfill do not agree on the key order of `exec()` groups, and
-  // Presentation forwards these params straight into a GROQ query.
+  // URLPattern implementations do not agree on the key order of `exec()` groups, and Presentation
+  // forwards these params straight into a GROQ query.
   test('regardless of the order the URLPattern implementation reports groups in', () => {
     const match = createRouteMatcher('/:a?/:b?')('/x/y')
     expect(Object.keys(match!.params)).toEqual(['a', 'b'])
@@ -198,24 +188,19 @@ describe('`{…}` groups mean different things in v6 and v8; URLPattern agrees w
   })
 })
 
-describe('urlpattern-polyfill mishandles pathnames that begin with a double slash', () => {
-  // `new URL('https://example.com//a').pathname` is `//a`, which the polyfill canonicalizes as if
-  // it were protocol-relative. Native URLPattern and path-to-regexp agree with each other here.
-  // Pinned so the divergence is documented rather than discovered.
+describe('pathnames that begin with a double slash', () => {
+  // `new URL('https://example.com//a').pathname` is `//a`. It must be matched as a pathname, not
+  // canonicalized as if it were protocol-relative, as path-to-regexp did.
   const pathname = new URL('https://example.com//course/intro').pathname
 
   test('the pathname really is double-slashed', () => {
     expect(pathname).toBe('//course/intro')
   })
 
-  test(`the current implementation is ${urlPatternImplementation}`, () => {
-    const matcher = createRouteMatcher('/(.*)')
-    if (urlPatternImplementation === 'polyfill') {
-      // Known polyfill bug: `//course/intro` is read as authority `course` plus pathname `/intro`,
-      // so the match succeeds against the wrong text instead of failing.
-      expect(matcher(pathname)).toEqual({path: pathname, params: {0: 'intro'}})
-    } else {
-      expect(matcher(pathname)).toEqual({path: pathname, params: {0: '/course/intro'}})
-    }
+  test('the whole pathname is matched', () => {
+    expect(createRouteMatcher('/(.*)')(pathname)).toEqual({
+      path: pathname,
+      params: {0: '/course/intro'},
+    })
   })
 })

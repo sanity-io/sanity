@@ -1,12 +1,26 @@
 import {Card, type CardProps} from '@sanity/ui'
-import {type ComponentType} from 'react'
-import {styled} from 'styled-components'
+import {clsx} from 'clsx'
 
-import {withFocusRing} from '../../../../components/withFocusRing/withFocusRing'
+import {useFocusRing} from '../../../../components/focusRing/useFocusRing'
 import {uploadTarget} from './uploadTarget'
+import {styledCard} from './UploadTargetCard.css'
 
-const StyledCard = styled(Card as ComponentType<CardProps>)`
-  height: 100%;
-`
+interface StyledCardProps extends CardProps {
+  $border?: boolean
+  $radius?: number
+}
 
-export const UploadTargetCard = withFocusRing(uploadTarget(StyledCard))
+function StyledCard(props: StyledCardProps) {
+  const {$border, $radius, className, style, ...rest} = props
+  const focusRing = useFocusRing({border: $border, radius: $radius})
+
+  return (
+    <Card
+      {...rest}
+      className={clsx(styledCard, focusRing.className, className)}
+      style={{...focusRing.style, ...style}}
+    />
+  )
+}
+
+export const UploadTargetCard = uploadTarget(StyledCard)

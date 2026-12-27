@@ -4,7 +4,15 @@
 import {defineEvent} from '@sanity/telemetry'
 import {type SearchStrategy} from '@sanity/types'
 
-import {type Workspace} from '../../config/types'
+import {flattenConfig} from '../../config/flattenConfig'
+import {type Workspace, type WorkspaceOptions} from '../../config/types'
+import {
+  createEmptyDeprecatedConfigFlags,
+  type DeprecatedConfigFlags,
+  detectDeprecatedPresentationOptions,
+  detectDeprecatedRawConfigOptions,
+  detectDeprecatedSchemaOptions,
+} from './deprecatedConfigDetection'
 
 interface WorkspaceFeaturesObservedInfo {
   advancedVersionControlEnabled: boolean
@@ -13,12 +21,11 @@ interface WorkspaceFeaturesObservedInfo {
   tasksEnabled: boolean | undefined
   scheduledDraftsEnabled: boolean | undefined
   scheduledPublishingEnabled: boolean
-  scheduledPublishingExplicitlyEnabled: boolean | undefined
+  scheduledPublishingExplicitlyEnabled: boolean
   mediaLibraryEnabled: boolean | undefined
   canvasEnabled: boolean | undefined
   variantsEnabled: boolean | undefined
   documentGroupInventoryEnabled: boolean | undefined
-  eventsApiDocumentsEnabled: boolean | undefined
   eventsApiReleasesEnabled: boolean | undefined
   announcementsEnabled: boolean | undefined
   draftsEnabled: boolean
@@ -34,13 +41,33 @@ export const WorkspaceFeaturesObserved = defineEvent<WorkspaceFeaturesObservedIn
   description: 'Feature flags enabled for the current workspace',
 })
 
+export const DeprecatedConfigUsageObserved = defineEvent<DeprecatedConfigFlags>({
+  name: 'Deprecated Config Usage Observed',
+  version: 1,
+  description: 'Tracks usage of deprecated config options before v7 removal',
+})
+
+/**
+ * The name `@sanity/scheduled-publishing` gives its plugin. Studio no longer includes scheduled
+ * publishing, so the plugin being in the workspace's config is what enables it. The plugin's own
+ * tests pin the name.
+ */
+const SCHEDULED_PUBLISHING_PLUGIN_NAME = '@sanity/scheduled-publishing'
+
+function hasScheduledPublishingPlugin(workspace: Workspace): boolean {
+  return flattenConfig(workspace.__internal.options, []).some(
+    ({config}) => config.name === SCHEDULED_PUBLISHING_PLUGIN_NAME,
+  )
+}
+
 /**
  * Projects the resolved workspace into the flat, low-cardinality feature
  * snapshot emitted by {@link WorkspaceFeaturesObserved}. Values are read
  * straight off the resolved workspace, where the config resolver has already
  * applied every default and merged plugin contributions, so this never restates
  * a default itself: changing a default upstream flows through with no change
- * here. The `| undefined` unions track the input `Workspace` type rather than
+ * here. Scheduled publishing is the exception: it is a plugin now, so it is
+ * read from the workspace's plugins. The `| undefined` unions track the input `Workspace` type rather than
  * runtime behaviour: the resolver writes concrete defaults for almost all of
  * these, so `releasesLimit` (unset when no release limit is configured) is the
  * only field that is genuinely `undefined` at runtime.
@@ -50,26 +77,22 @@ export const WorkspaceFeaturesObserved = defineEvent<WorkspaceFeaturesObservedIn
  * and cheap to aggregate.
  */
 export function collectWorkspaceFeatures(workspace: Workspace): WorkspaceFeaturesObservedInfo {
+  const scheduledPublishingInstalled = hasScheduledPublishingPlugin(workspace)
   return {
     advancedVersionControlEnabled: workspace.advancedVersionControl.enabled,
     releasesEnabled: workspace.releases?.enabled,
     releasesLimit: workspace.releases?.limit,
     tasksEnabled: workspace.tasks?.enabled,
     scheduledDraftsEnabled: workspace.scheduledDrafts?.enabled,
-    // `enabled` is on-by-default and only flips false on explicit opt-out, so it
-    // reads as a near-constant; the explicit opt-in is the real adoption signal.
-    // See SchedulePublishingStudioProvider: `enabled` is what it publishes as
-    // ScheduledPublishingEnabledContext, while the explicit opt-in only settles its
-    // usage probe as used without probing.
-    scheduledPublishingEnabled: workspace.scheduledPublishing.enabled,
-    scheduledPublishingExplicitlyEnabled:
-      workspace.scheduledPublishing.__internal__workspaceEnabled,
+    // Both report whether the workspace installs the scheduled publishing plugin. Installing it is
+    // the explicit opt-in, so the two series keep their names and continue from v6, where
+    // `scheduledPublishingEnabled` was on by default.
+    scheduledPublishingEnabled: scheduledPublishingInstalled,
+    scheduledPublishingExplicitlyEnabled: scheduledPublishingInstalled,
     mediaLibraryEnabled: workspace.mediaLibrary?.enabled,
     canvasEnabled: workspace.apps?.canvas?.enabled,
     variantsEnabled: workspace.beta?.variants?.enabled,
     documentGroupInventoryEnabled: workspace.beta?.documentGroupInventory?.enabled,
-    // oxlint-disable-next-line no-deprecated -- keep reporting the deprecated opt-out until it is removed
-    eventsApiDocumentsEnabled: workspace.beta?.eventsAPI?.documents,
     eventsApiReleasesEnabled: workspace.beta?.eventsAPI?.releases,
     announcementsEnabled: workspace.announcements?.enabled,
     draftsEnabled: workspace.document.drafts.enabled,
@@ -78,4 +101,25 @@ export function collectWorkspaceFeatures(workspace: Workspace): WorkspaceFeature
     imageDirectUploadsEnabled: workspace.form.image.directUploads,
     searchStrategy: workspace.search.strategy,
   }
+}
+
+/**
+ * Collects all deprecated config flags from the workspace.
+ * Used by {@link DeprecatedConfigUsageObserved} to track usage of deprecated
+ * config options before their removal in v7.
+ * @internal
+ */
+export function collectDeprecatedConfigFlags(workspace: Workspace): DeprecatedConfigFlags {
+  const flags = createEmptyDeprecatedConfigFlags()
+
+  // The raw config is available at workspace.__internal.options
+  const rawConfig = workspace.__internal.options
+
+  Object.assign(flags, detectDeprecatedRawConfigOptions(rawConfig))
+
+  Object.assign(flags, detectDeprecatedPresentationOptions(workspace.tools))
+
+  Object.assign(flags, detectDeprecatedSchemaOptions(workspace.schema))
+
+  return flags
 }

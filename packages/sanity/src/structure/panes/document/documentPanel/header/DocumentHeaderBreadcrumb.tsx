@@ -14,7 +14,13 @@ export function DocumentHeaderBreadcrumb({
   currentPaneIndex: number
 }): React.JSX.Element {
   return (
-    <Flex flexDirection="row" alignItems="center" data-testid="document-header-breadcrumb">
+    <Flex
+      flexDirection="row"
+      alignItems="center"
+      data-testid="document-header-breadcrumb"
+      // Stable CSS hook for hiding the document breadcrumb. Public contract: do not rename or remove.
+      data-sanity-document-breadcrumb=""
+    >
       {paneDataItems.map((paneData, idx) => {
         if (idx > currentPaneIndex) return null
         const isDocumentPane = paneData.pane !== LOADING_PANE && paneData.pane.type === 'document'

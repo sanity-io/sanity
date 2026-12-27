@@ -1,29 +1,24 @@
-import {expect, type Page, type TestInfo} from '@playwright/test'
+import {expect, type Page} from '@playwright/test'
 import {type SanityClient} from '@sanity/client'
 
+import {
+  createRunId,
+  createVariantDefinition,
+  createVariantTitlePrefix,
+  deleteVariantDefinitions,
+  escapeRegExp,
+  getVariantShortId,
+  getVariantsClient,
+  VARIANT_DOCUMENT_TYPE,
+  VARIANT_DOCUMENTS_PATH,
+} from '../../helpers/variants'
 import {test} from '../../studio-test'
-
-const VARIANT_DOCUMENTS_PATH = '_.variants'
-const VARIANT_DOCUMENT_TYPE = 'system.variant'
-
-// Variant definition actions are only routable on a newer API version than the
-// shared e2e client default (2021-08-31). This matches the version the studio
-// uses for these calls (VARIANTS_STUDIO_CLIENT_OPTIONS).
-const VARIANTS_API_VERSION = 'v2025-08-18'
-
-function getVariantsClient(sanityClient: SanityClient): SanityClient {
-  return sanityClient.withConfig({apiVersion: VARIANTS_API_VERSION})
-}
-
-const E2E_VARIANT_TITLE_RUN_ID = `${Date.now().toString(36)}${Math.random()
-  .toString(36)
-  .slice(2, 10)}`
 
 interface VariantDocument {
   _id: `${typeof VARIANT_DOCUMENTS_PATH}.${string}`
   _type: typeof VARIANT_DOCUMENT_TYPE
   name?: string
-  conditions: Record<string, string>
+  conditions: Array<{_key: string; _type?: 'condition'; name: string; value: string}>
   priority: number
   metadata?: {
     title?: string
@@ -31,70 +26,22 @@ interface VariantDocument {
   }
 }
 
-function normalizeTitlePart(value: string): string {
-  return value
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim()
+/** The array shape the Studio writes `conditions` in, for a `name → value` map. */
+function expectedConditions(conditions: Record<string, string>) {
+  return Object.entries(conditions).map(([name, value]) => ({
+    _key: expect.any(String),
+    _type: 'condition',
+    name,
+    value,
+  }))
 }
 
-function createVariantTitlePrefix(testInfo: TestInfo = test.info()): string {
-  const projectName = normalizeTitlePart(testInfo.project.name)
-  const testName = normalizeTitlePart(testInfo.title)
-
-  return `E2E Variants ${E2E_VARIANT_TITLE_RUN_ID} ${projectName} worker ${testInfo.parallelIndex} retry ${testInfo.retry} ${testName}`
-}
-
-async function createVariantDefinition(
-  sanityClient: SanityClient,
-  options: {
-    variantId: string
-    conditions?: Record<string, string>
-    priority?: number
-    metadata?: VariantDocument['metadata']
-  },
-): Promise<void> {
-  // Variant definition actions are available at runtime, but their payloads are
-  // not yet typed on SanityClient.action(). The shape below matches the API
-  // contract in packages/sanity/src/core/variants/ACTIONS.md; remove `as never`
-  // once @sanity/client exports these action types.
-  await getVariantsClient(sanityClient).action({
-    actionType: 'sanity.action.variant.definition.create',
-    variantId: options.variantId,
-    conditions: options.conditions ?? {},
-    priority: options.priority ?? 0,
-    metadata: options.metadata,
-  } as never)
-}
-
-function isVariantNotFoundError(error: unknown): boolean {
-  if (typeof error !== 'object' || !error) return false
-
-  const err = error as {
-    statusCode?: unknown
-    response?: {statusCode?: unknown}
-    message?: unknown
-  }
-
-  const statusCode =
-    typeof err.statusCode === 'number'
-      ? err.statusCode
-      : typeof err.response?.statusCode === 'number'
-        ? err.response.statusCode
-        : undefined
-
-  return (
-    statusCode === 404 || (typeof err.message === 'string' && err.message.includes('was not found'))
-  )
-}
-
-async function deleteVariantDocuments(
+/** Deletes the variant definitions the test created, found by their title prefix. */
+async function deleteVariantDefinitionsByTitle(
   sanityClient: SanityClient,
   titlePrefix: string,
 ): Promise<void> {
-  const client = getVariantsClient(sanityClient)
-
-  const documents = await client.fetch<Array<{_id: string}>>(
+  const documents = await getVariantsClient(sanityClient).fetch<Array<{_id: string}>>(
     `*[
       _type == $variantDocumentType &&
       _id in path("${VARIANT_DOCUMENTS_PATH}.*") &&
@@ -106,44 +53,10 @@ async function deleteVariantDocuments(
     },
   )
 
-  // Delete each document independently so one failure does not skip the rest,
-  // and ignore "not found" — a variant may have already been removed via the UI
-  // in the test body, or the query may return a stale read of a deleted doc.
-  const results = await Promise.allSettled(
-    documents.map((document) =>
-      // Same untyped-action workaround as createVariantDefinition above.
-      client.action({
-        actionType: 'sanity.action.variant.definition.delete',
-        variantId: getVariantShortId(document._id),
-      } as never),
-    ),
+  await deleteVariantDefinitions(
+    sanityClient,
+    documents.map((document) => getVariantShortId(document._id)),
   )
-
-  const unexpectedError = results.find(
-    (result): result is PromiseRejectedResult =>
-      result.status === 'rejected' && !isVariantNotFoundError(result.reason),
-  )
-
-  if (unexpectedError) {
-    throw unexpectedError.reason
-  }
-}
-
-function createRunId(label: string): string {
-  const {parallelIndex, project, retry} = test.info()
-  const projectName = project.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
-
-  return `${label}-${projectName}-${parallelIndex}-${retry}-${E2E_VARIANT_TITLE_RUN_ID}`
-}
-
-function getVariantShortId(variantDocumentId: string): string {
-  return variantDocumentId.startsWith(`${VARIANT_DOCUMENTS_PATH}.`)
-    ? variantDocumentId.slice(`${VARIANT_DOCUMENTS_PATH}.`.length)
-    : variantDocumentId
-}
-
-function escapeRegExp(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
 
 async function openVariantsTool(page: Page): Promise<void> {
@@ -281,15 +194,15 @@ test.describe('Variants create flow', () => {
   test.afterEach(async ({sanityClient}, testInfo) => {
     // Teardown failures should not mask passing assertions; log and continue.
     try {
-      await deleteVariantDocuments(sanityClient, createVariantTitlePrefix(testInfo))
+      await deleteVariantDefinitionsByTitle(sanityClient, createVariantTitlePrefix(testInfo))
     } catch (error) {
       console.warn('Failed to clean up variant documents:', error)
     }
   })
 
   test('creates a variant and persists conditions', async ({page, sanityClient}) => {
-    const runId = createRunId('happy')
-    const title = `${createVariantTitlePrefix()} Loyal Customers ${runId}`
+    const runId = createRunId('happy', test.info())
+    const title = `${createVariantTitlePrefix(test.info())} Loyal Customers ${runId}`
     const value = `loyal-${runId}`
 
     await openVariantsTool(page)
@@ -303,7 +216,7 @@ test.describe('Variants create flow', () => {
     expect(document._id).toMatch(new RegExp(`^${escapeRegExp(VARIANT_DOCUMENTS_PATH)}\\.`))
     expect(document._type).toBe(VARIANT_DOCUMENT_TYPE)
     expect(document.metadata?.title).toBe(title)
-    expect(document.conditions).toEqual({audience: value})
+    expect(document.conditions).toEqual(expectedConditions({audience: value}))
   })
 
   test('validates title and complete condition rows', async ({page}) => {
@@ -320,7 +233,9 @@ test.describe('Variants create flow', () => {
     await expect(dialog).toBeVisible()
     await expect(dialog.getByTestId('variant-form-title-error')).toHaveText('Title is required')
 
-    await titleInput.fill(`${createVariantTitlePrefix()} Validation ${createRunId('validation')}`)
+    await titleInput.fill(
+      `${createVariantTitlePrefix(test.info())} Validation ${createRunId('validation', test.info())}`,
+    )
     await expect(dialog.getByTestId('variant-form-title-error')).toBeHidden()
 
     // A condition row needs both a key and a value before another row can be added.
@@ -339,8 +254,8 @@ test.describe('Variants create flow', () => {
     page,
     sanityClient,
   }) => {
-    const runId = createRunId('duplicate')
-    const title = `${createVariantTitlePrefix()} Duplicate Keys ${runId}`
+    const runId = createRunId('duplicate', test.info())
+    const title = `${createVariantTitlePrefix(test.info())} Duplicate Keys ${runId}`
     // Run-unique values so a leaked definition from an earlier attempt can never
     // trip the duplicate-condition-set validation on submit.
     const firstValue = `us-${runId}`
@@ -371,18 +286,20 @@ test.describe('Variants create flow', () => {
 
     const document = await submitCreateVariantDialog(page, sanityClient, title)
 
-    expect(document.conditions).toEqual({
-      audience: firstValue,
-      audience2: secondValue,
-    })
+    expect(document.conditions).toEqual(
+      expectedConditions({
+        audience: firstValue,
+        audience2: secondValue,
+      }),
+    )
   })
 
   test('preserves partial condition key editing from new to newton', async ({
     page,
     sanityClient,
   }) => {
-    const runId = createRunId('partial')
-    const title = `${createVariantTitlePrefix()} Partial Key ${runId}`
+    const runId = createRunId('partial', test.info())
+    const title = `${createVariantTitlePrefix(test.info())} Partial Key ${runId}`
     // Run-unique values so a leaked definition from an earlier attempt can never
     // trip the duplicate-condition-set validation on submit.
     const firstValue = `us-${runId}`
@@ -414,20 +331,22 @@ test.describe('Variants create flow', () => {
 
     const document = await submitCreateVariantDialog(page, sanityClient, title)
 
-    expect(document.conditions).toEqual({
-      new: firstValue,
-      newton: secondValue,
-    })
+    expect(document.conditions).toEqual(
+      expectedConditions({
+        new: firstValue,
+        newton: secondValue,
+      }),
+    )
   })
 
   test('suggests condition keys and values from existing variants', async ({
     page,
     sanityClient,
   }) => {
-    const runId = createRunId('autocomplete')
-    const seededAudienceTitle = `${createVariantTitlePrefix()} Autocomplete Audience Seed ${runId}`
-    const seededLanguageTitle = `${createVariantTitlePrefix()} Autocomplete Language Seed ${runId}`
-    const title = `${createVariantTitlePrefix()} Autocomplete Created ${runId}`
+    const runId = createRunId('autocomplete', test.info())
+    const seededAudienceTitle = `${createVariantTitlePrefix(test.info())} Autocomplete Audience Seed ${runId}`
+    const seededLanguageTitle = `${createVariantTitlePrefix(test.info())} Autocomplete Language Seed ${runId}`
+    const title = `${createVariantTitlePrefix(test.info())} Autocomplete Created ${runId}`
     const audienceValue = `returning-${runId}`
     const languageValue = `en-${runId}`
     const sessionValue = `session-${runId}`
@@ -468,16 +387,18 @@ test.describe('Variants create flow', () => {
 
     const document = await submitCreateVariantDialog(page, sanityClient, title)
 
-    expect(document.conditions).toEqual({audience: audienceValue, session: sessionValue})
+    expect(document.conditions).toEqual(
+      expectedConditions({audience: audienceValue, session: sessionValue}),
+    )
   })
 
   test('blocks duplicate titles and condition sets and links to the existing definition', async ({
     page,
     sanityClient,
   }) => {
-    const runId = createRunId('uniqueness')
+    const runId = createRunId('uniqueness', test.info())
     const seedVariantId = `${runId}-seed`
-    const seedTitle = `${createVariantTitlePrefix()} Uniqueness Seed ${runId}`
+    const seedTitle = `${createVariantTitlePrefix(test.info())} Uniqueness Seed ${runId}`
     const seedValue = `loyal-${runId}`
 
     await createVariantDefinition(sanityClient, {
@@ -525,10 +446,10 @@ test.describe('Variants create flow', () => {
   })
 
   test('deletes a seeded variant from the overview', async ({page, sanityClient}) => {
-    const runId = createRunId('delete')
+    const runId = createRunId('delete', test.info())
     const variantId = `${runId}` as const
     const documentId = `${VARIANT_DOCUMENTS_PATH}.${variantId}` as const
-    const title = `${createVariantTitlePrefix()} Delete Variant ${runId}`
+    const title = `${createVariantTitlePrefix(test.info())} Delete Variant ${runId}`
     const value = `delete-${runId}`
 
     await createVariantDefinition(sanityClient, {
@@ -553,11 +474,11 @@ test.describe('Variants create flow', () => {
   })
 
   test('deletes a seeded variant from the detail page', async ({page, sanityClient}) => {
-    const runId = createRunId('delete-detail')
+    const runId = createRunId('delete-detail', test.info())
     const variantId = `${runId}` as const
     const documentId = `${VARIANT_DOCUMENTS_PATH}.${variantId}` as const
     const shortVariantId = getVariantShortId(documentId)
-    const title = `${createVariantTitlePrefix()} Delete Detail Variant ${runId}`
+    const title = `${createVariantTitlePrefix(test.info())} Delete Detail Variant ${runId}`
     const value = `delete-detail-${runId}`
 
     await createVariantDefinition(sanityClient, {

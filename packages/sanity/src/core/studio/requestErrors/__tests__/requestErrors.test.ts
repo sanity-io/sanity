@@ -1,4 +1,4 @@
-import {ClientError, ServerError} from '@sanity/client'
+import {ChannelError, ClientError, DisconnectError, ServerError} from '@sanity/client'
 import {act, renderHook} from '@testing-library/react'
 import {firstValueFrom, of, throwError} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
@@ -150,6 +150,25 @@ describe('classifyRequestError', () => {
     expect(classifyRequestError(timeout)).toMatchObject({type: 'networkError'})
   })
 
+  it('classifies a listener the API refuses to serve as listenerError', () => {
+    const error = new ChannelError('Denied', {
+      error: {type: 'permissionDeniedError', description: 'Denied'},
+    })
+    expect(classifyRequestError(error)).toEqual({type: 'listenerError', error})
+  })
+
+  it('classifies an evicted listener as listenerError', () => {
+    const error = new DisconnectError('Server disconnected client: forced by provider')
+    expect(classifyRequestError(error)).toEqual({type: 'listenerError', error})
+  })
+
+  it('leaves an error in the query of a listener with the caller', () => {
+    const error = new ChannelError('Unexpected end of input', {
+      error: {type: 'queryParseError', description: 'Unexpected end of input'},
+    })
+    expect(classifyRequestError(error)).toBeNull()
+  })
+
   it('leaves arbitrary errors unclassified', () => {
     expect(classifyRequestError(new Error('nope'))).toBeNull()
   })
@@ -176,6 +195,18 @@ describe('classifyConfigError', () => {
         error: 'Dataset not found',
         statusCode: 404,
         message: 'Dataset "nonexistent" not found for project ID "ppsg7ml5"',
+      },
+    })
+    expect(classifyConfigError(err)).toEqual({type: 'datasetNotFound'})
+  })
+
+  it('classifies dataset-not-found via the message of the dataset acl endpoint', () => {
+    const err = clientErrorWith({
+      statusCode: 404,
+      body: {
+        error: 'Not Found',
+        statusCode: 404,
+        message: 'Dataset not found - Dataset "nonexistent" not found for project ID "ppsg7ml5"',
       },
     })
     expect(classifyConfigError(err)).toEqual({type: 'datasetNotFound'})
@@ -318,6 +349,14 @@ describe('createRequestErrorChannel', () => {
         new Promise((resolve) => setTimeout(() => resolve('pending'), 10)),
       ])
       expect(outcome).toBe('pending')
+    })
+
+    it('claims a listener that failed irrecoverably, with reload as the only way out', async () => {
+      const channel = createRequestErrorChannel()
+      const error = new DisconnectError('Server disconnected client: forced by provider')
+      void Promise.reject(error).catch(channel.handle)
+      await new Promise((resolve) => setTimeout(resolve, 0))
+      expect(await latestClaim(channel)).toEqual({type: 'listenerError', error, retryable: false})
     })
   })
 

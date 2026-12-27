@@ -35,8 +35,9 @@ import {
   readTier1Config,
 } from './config'
 import {
+  describeExclusionProblems,
   type ExclusionEntry,
-  ExclusionRegisterError,
+  type ExclusionProblem,
   matchExclusions,
   readExclusions,
 } from './exclusions'
@@ -74,24 +75,36 @@ export interface ScoreInputs {
 }
 
 const EXIT_HASH_MISMATCH = 6
-const EXIT_EXCLUSION_REGISTER = 8
+
+export interface ScoreRun {
+  document: EngineConfidenceRunDocument
+  exclusionProblems: ExclusionProblem[]
+}
 
 function strykerScore(
   strykerTargets: StrykerTargetInput[],
   exclusions: ExclusionEntry[],
-): EngineConfidenceScore {
+): {score: EngineConfidenceScore; exclusionProblems: ExclusionProblem[]} {
   if (strykerTargets.length === 0) {
-    return {status: 'not-measured', reason: 'No Stryker reports were found'}
+    return {
+      score: {status: 'not-measured', reason: 'No Stryker reports were found'},
+      exclusionProblems: [],
+    }
   }
   const missing = without(
     STRYKER_TARGET_IDS,
     strykerTargets.map((input) => input.target),
   )
   if (missing.length > 0) {
-    return {status: 'not-measured', reason: `No Stryker report for target: ${missing.join(', ')}`}
+    return {
+      score: {
+        status: 'not-measured',
+        reason: `No Stryker report for target: ${missing.join(', ')}`,
+      },
+      exclusionProblems: [],
+    }
   }
   const {excludedMutantIds, problems} = matchExclusions(strykerTargets, exclusions)
-  if (problems.length > 0) throw new ExclusionRegisterError(problems)
   const files = mergeStrykerReports(strykerTargets, excludedMutantIds)
   const counts = files.reduce(
     (total, file) => addMutantCounts(total, file.counts),
@@ -99,19 +112,22 @@ function strykerScore(
   )
   const measured = scoreOfCounts(counts, 'Stryker reported no scored mutants')
   if (measured.status === 'not-measured') {
-    return measured
+    return {score: measured, exclusionProblems: problems}
   }
   return {
-    ...measured,
-    targets: strykerTargets.map((input, index) => ({
-      _key: `target-${index}`,
-      target: input.target,
-      mode: input.meta.mode,
-      reusedMutants: input.meta.reusedMutants,
-      dryRunTests: input.meta.dryRunTests,
-      durationMs: input.meta.durationMs,
-    })),
-    files,
+    score: {
+      ...measured,
+      targets: strykerTargets.map((input, index) => ({
+        _key: `target-${index}`,
+        target: input.target,
+        mode: input.meta.mode,
+        reusedMutants: input.meta.reusedMutants,
+        dryRunTests: input.meta.dryRunTests,
+        durationMs: input.meta.durationMs,
+      })),
+      files,
+    },
+    exclusionProblems: problems,
   }
 }
 
@@ -136,14 +152,14 @@ function knownBugsSummary(catalogue: CatalogueResultsFile | undefined): KnownBug
   }
 }
 
-export function buildRunDocument(inputs: ScoreInputs): EngineConfidenceRunDocument {
+export function buildRun(inputs: ScoreInputs): ScoreRun {
   const {pinnedConfig, startedAt} = inputs
-  const score = strykerScore(inputs.strykerTargets, inputs.exclusions)
+  const {score, exclusionProblems} = strykerScore(inputs.strykerTargets, inputs.exclusions)
   const studioScore = studioEngineScore(score)
   const knownBugs = knownBugsSummary(inputs.catalogue)
   const isoWeek = isoWeekOf(startedAt)
   const fuzzSuite = pinnedConfig.catalogue.suites['fuzz:pt']
-  return {
+  const document: EngineConfidenceRunDocument = {
     _id: engineConfidenceRunId(isoWeek),
     _type: ENGINE_CONFIDENCE_RUN_TYPE,
     schemaVersion: ENGINE_CONFIDENCE_SCHEMA_VERSION,
@@ -167,6 +183,11 @@ export function buildRunDocument(inputs: ScoreInputs): EngineConfidenceRunDocume
     studioScore,
     knownBugs,
   }
+  return {document, exclusionProblems}
+}
+
+export function buildRunDocument(inputs: ScoreInputs): EngineConfidenceRunDocument {
+  return buildRun(inputs).document
 }
 
 function readPackageVersion(packageName: string): string {
@@ -283,6 +304,25 @@ export function renderSummary(document: EngineConfidenceRunDocument): string {
   ].join('\n')
 }
 
+export function renderRegisterDrift(problems: readonly ExclusionProblem[]): string {
+  return [
+    `### Exclusion register needs cleanup (${problems.length})`,
+    '',
+    'The score above leaves these entries out. Fix `engine-confidence/exclusions.json` and run `pnpm engine-confidence pin`.',
+    '',
+    ...describeExclusionProblems(problems).map((line) => `- ${line}`),
+    '',
+  ].join('\n')
+}
+
+function reportRegisterDrift(problems: readonly ExclusionProblem[]): void {
+  if (problems.length === 0) return
+  describeExclusionProblems(problems).forEach((line) => console.log(`::warning::${line}`))
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, renderRegisterDrift(problems))
+  }
+}
+
 function main(): void {
   const {values} = parseArgs({
     options: {
@@ -311,9 +351,9 @@ function main(): void {
     process.exit(1)
   }
 
-  let document: EngineConfidenceRunDocument
+  let run: ScoreRun
   try {
-    document = buildRunDocument({
+    run = buildRun({
       strykerTargets: readStrykerInputs(
         path.resolve(values['stryker-dir'] ?? strykerReportsDirectory),
         pinnedConfig.version,
@@ -335,9 +375,10 @@ function main(): void {
     })
   } catch (error) {
     console.error(error instanceof Error ? error.message : String(error))
-    process.exit(error instanceof ExclusionRegisterError ? EXIT_EXCLUSION_REGISTER : 1)
+    process.exit(1)
   }
 
+  const {document, exclusionProblems} = run
   const problems = runDocumentProblems(document)
   if (problems.length > 0) {
     problems.forEach((problem) => console.error(problem))
@@ -351,6 +392,10 @@ function main(): void {
   console.log(renderSummary(document))
   if (process.env.GITHUB_STEP_SUMMARY) {
     appendFileSync(process.env.GITHUB_STEP_SUMMARY, renderSummary(document))
+  }
+  reportRegisterDrift(exclusionProblems)
+  if (process.env.GITHUB_OUTPUT) {
+    appendFileSync(process.env.GITHUB_OUTPUT, `register-problems=${exclusionProblems.length}\n`)
   }
 }
 

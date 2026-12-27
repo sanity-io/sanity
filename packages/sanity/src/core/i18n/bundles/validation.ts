@@ -117,14 +117,6 @@ const validationLocaleStrings = defineLocalesResources('validation', {
 } as const)
 
 /**
- * The i18n resource keys for the validation.
- *
- * @alpha
- * @hidden
- */
-export type ValidationLocaleResourceKeys = keyof typeof validationLocaleStrings
-
-/**
  * Locale resources for the validation namespace, eg US English locale resources.
  *
  * @beta

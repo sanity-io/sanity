@@ -16,8 +16,8 @@ describe('getOrCreateDocumentVersionsObservable', () => {
     observableCache.clear()
 
     const documentPreviewStore = {
-      unstable_observeVersionDocumentIds: vi
-        .fn<DocumentPreviewStore['unstable_observeVersionDocumentIds']>()
+      observeVersionDocumentIds: vi
+        .fn<DocumentPreviewStore['observeVersionDocumentIds']>()
         .mockReturnValue(of(['drafts.article-1'])),
       observePaths: vi.fn<DocumentPreviewStore['observePaths']>().mockReturnValue(
         of({
@@ -100,8 +100,8 @@ function createSystemlessPreviewStore(versionIds: string[]) {
     )
 
   const documentPreviewStore: Partial<DocumentPreviewStore> = {
-    unstable_observeVersionDocumentIds: vi
-      .fn<DocumentPreviewStore['unstable_observeVersionDocumentIds']>()
+    observeVersionDocumentIds: vi
+      .fn<DocumentPreviewStore['observeVersionDocumentIds']>()
       .mockReturnValue(of(versionIds)),
     observePaths: observePathsSpy,
   }

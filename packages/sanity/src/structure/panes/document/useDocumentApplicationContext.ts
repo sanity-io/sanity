@@ -1,5 +1,7 @@
 import {useEffect, useRef} from 'react'
-import {type EditStateFor, useDataset, useProjectId, useRenderingContextStore} from 'sanity'
+import {type EditStateFor, useDataset, useProjectId} from 'sanity'
+
+import {useRenderingContextStore} from '../../../core/store/datastores'
 
 interface DocumentApplicationContextOptions {
   /** The id of the version, draft or published document on screen. */
@@ -30,7 +32,7 @@ export function useDocumentApplicationContext({
     hasSent.current = true
     void connection.emit('applications.context.update', {
       resource: {id: `${projectId}.${dataset}`, type: 'dataset'},
-      document: {id: displayedId},
+      document: {id: displayedId, type: editState.type},
     })
-  }, [connection, dataset, displayedId, displayedExists, projectId])
+  }, [connection, dataset, displayedId, displayedExists, editState.type, projectId])
 }

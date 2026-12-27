@@ -1,10 +1,9 @@
 /* eslint-disable i18next/no-literal-string,@sanity/i18n/no-attribute-string-literals */
 import {ArrowLeftIcon} from '@sanity/icons/ArrowLeft'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Card, Heading} from '@sanity/ui'
+import {Card} from '@sanity/ui'
 import {useCallback, useMemo, useState} from 'react'
-import {styled} from 'styled-components'
-import {Text, Container, Flex, VStack, Box} from 'ui5'
+import {Heading, Text, Container, Flex, VStack, Box} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
@@ -12,41 +11,15 @@ import {useActiveWorkspace} from '../activeWorkspaceMatcher/useActiveWorkspace'
 import {Layout} from '../components/navbar/workspace/WorkspaceAuth/Layout'
 import {WorkspaceAuthCard} from '../components/navbar/workspace/WorkspaceAuth/WorkspaceAuthCard'
 import {type ConfigErrorClassification} from '../requestErrors/classify'
+import {centeredContainer, contentWrapper, helpLink, inlineCode} from './ConfigErrorScreen.css'
 import {useVisibleWorkspaces} from './useVisibleWorkspaces'
-
-const CenteredContainer = styled(Flex)`
-  min-height: 100vh;
-  box-sizing: border-box;
-`
-
-const ContentWrapper = styled(Box)`
-  width: 100%;
-  max-width: 520px;
-`
-
-const HelpLink = styled.a`
-  color: var(--card-link-fg-color);
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25em;
-
-  &:hover {
-    text-decoration: underline;
-  }
-`
 
 // Inline monospace for config-key names mentioned in prose (e.g.
 // `projectId`). A plain <code> flows inline with text, unlike @sanity/ui's
 // <Code>, which renders a block-level <pre> that breaks onto its own line.
-const InlineCode = styled.code`
-  font-family: var(--card-code-family, monospace);
-  font-size: 0.9em;
-  background: var(--card-code-bg-color);
-  color: var(--card-code-fg-color);
-  padding: 0.1em 0.35em;
-  border-radius: 3px;
-`
+function InlineCode(props: {children: React.ReactNode}) {
+  return <code className={inlineCode}>{props.children}</code>
+}
 
 /** @internal */
 export interface ConfigErrorScreenProps {
@@ -58,6 +31,8 @@ export interface ConfigErrorScreenProps {
    */
   projectId?: string
   dataset?: string
+  /** An existing dataset to suggest instead of the missing one. */
+  suggestedDataset?: string
   isStaging: boolean
 }
 
@@ -71,7 +46,7 @@ export interface ConfigErrorScreenProps {
  * @internal
  */
 export function ConfigErrorScreen(props: ConfigErrorScreenProps): React.ReactElement {
-  const {error, projectId, dataset, isStaging} = props
+  const {error, projectId, dataset, suggestedDataset, isStaging} = props
   const manageBaseUrl = isStaging ? 'https://sanity.work' : 'https://sanity.io'
 
   const {visibleWorkspaces} = useVisibleWorkspaces()
@@ -120,6 +95,7 @@ export function ConfigErrorScreen(props: ConfigErrorScreenProps): React.ReactEle
     <DatasetNotFoundScreen
       projectId={projectId}
       dataset={dataset}
+      suggestedDataset={suggestedDataset}
       manageBaseUrl={manageBaseUrl}
       onChooseAnotherWorkspace={onChooseAnotherWorkspace}
     />
@@ -145,7 +121,7 @@ function WorkspaceChooserScreen(props: {
       data-error="Config error workspace chooser"
       height="fill"
     >
-      <CenteredContainer alignItems="center" justifyContent="center" padding={4}>
+      <Flex className={centeredContainer} alignItems="center" justifyContent="center" padding={4}>
         <Container size={1}>
           <VStack gap={2}>
             <Flex>
@@ -164,7 +140,7 @@ function WorkspaceChooserScreen(props: {
             </Layout>
           </VStack>
         </Container>
-      </CenteredContainer>
+      </Flex>
     </Card>
   )
 }
@@ -189,56 +165,40 @@ function ConfigErrorLayout(props: {
   errorLabel: string
   heading: string
   message: React.ReactNode
+  suggestion?: React.ReactNode
   hint: React.ReactNode
-  details: React.ReactNode
   action: React.ReactNode
   onChooseAnotherWorkspace?: () => void
 }) {
   return (
     <Card data-testid="studio-error-screen" data-error={props.errorLabel} height="fill">
-      <CenteredContainer alignItems="center" justifyContent="center" padding={4}>
-        <ContentWrapper paddingBottom={5}>
+      <Flex className={centeredContainer} alignItems="center" justifyContent="center" padding={4}>
+        <Box className={contentWrapper} paddingBottom={5}>
           <VStack gap={4}>
             <ChooseAnotherWorkspaceButton
               onChooseAnotherWorkspace={props.onChooseAnotherWorkspace}
             />
-            <Heading as="h1" size={2}>
+            <Heading as="h1" size={2} trim>
               {props.heading}
             </Heading>
             <Text size={2} muted as="div" trim={true}>
               {props.message}
             </Text>
-            {props.details}
+            {props.suggestion && (
+              <Card border padding={4} radius={2} tone="primary">
+                <Text size={2} weight="semibold" as="div" trim={true}>
+                  {props.suggestion}
+                </Text>
+              </Card>
+            )}
             <Text size={1} muted as="div" trim={true}>
               {props.hint}
             </Text>
             <Flex paddingTop={2}>{props.action}</Flex>
             <DocsLink />
           </VStack>
-        </ContentWrapper>
-      </CenteredContainer>
-    </Card>
-  )
-}
-
-/** Labeled key/value rows for the configured project/dataset values. */
-function ConfigDetails(props: {rows: Array<{label: string; value?: string}>}) {
-  const rows = props.rows.filter((row): row is {label: string; value: string} => Boolean(row.value))
-  if (rows.length === 0) return null
-  return (
-    <Card border radius={2} padding={3} tone="transparent">
-      <VStack gap={3}>
-        {rows.map((row) => (
-          <VStack key={row.label} gap={2}>
-            <Text size={0} muted weight="medium" as="div" trim={true}>
-              {row.label}
-            </Text>
-            <Text size={1} as="div" trim={true}>
-              <InlineCode>{row.value}</InlineCode>
-            </Text>
-          </VStack>
-        ))}
-      </VStack>
+        </Box>
+      </Flex>
     </Card>
   )
 }
@@ -265,7 +225,6 @@ function ProjectNotFoundScreen(props: {
           "The Studio is configured for a project that doesn't exist, or that you don't have access to."
         )
       }
-      details={null}
       hint={
         <>
           Check that the <InlineCode>projectId</InlineCode> in your Studio config is correct. You
@@ -290,10 +249,11 @@ function ProjectNotFoundScreen(props: {
 function DatasetNotFoundScreen(props: {
   projectId?: string
   dataset?: string
+  suggestedDataset?: string
   manageBaseUrl: string
   onChooseAnotherWorkspace?: () => void
 }) {
-  const {projectId, dataset, manageBaseUrl, onChooseAnotherWorkspace} = props
+  const {projectId, dataset, suggestedDataset, manageBaseUrl, onChooseAnotherWorkspace} = props
 
   const datasetsUrl = useMemo(
     () =>
@@ -308,18 +268,26 @@ function DatasetNotFoundScreen(props: {
       errorLabel="Dataset not found"
       heading="Dataset not found"
       onChooseAnotherWorkspace={onChooseAnotherWorkspace}
-      message="The Studio is configured for a dataset that doesn't exist, or that you don't have access to."
-      details={
-        <ConfigDetails
-          rows={[
-            {label: 'Project ID', value: projectId},
-            {label: 'Dataset', value: dataset},
-          ]}
-        />
+      message={
+        projectId && dataset ? (
+          <>
+            No dataset named <InlineCode>{dataset}</InlineCode> exists in the project{' '}
+            <InlineCode>{projectId}</InlineCode>, or you don&apos;t have access to it.
+          </>
+        ) : (
+          "The Studio is configured for a dataset that doesn't exist, or that you don't have access to."
+        )
+      }
+      suggestion={
+        suggestedDataset && (
+          <>
+            Did you mean <InlineCode>{suggestedDataset}</InlineCode>?
+          </>
+        )
       }
       hint={
         <>
-          Check that the <InlineCode>dataset</InlineCode> in your Studio config is correct, or
+          Check that the <InlineCode>dataset</InlineCode> in your Sanity config is correct, or
           create it in Manage.
         </>
       }
@@ -342,14 +310,15 @@ function DocsLink() {
   return (
     <Flex justifyContent="flex-end" paddingTop={2}>
       <Text size={1} as="div" trim={true}>
-        <HelpLink
+        <a
+          className={helpLink}
           href="https://www.sanity.io/docs/configuration"
           rel="noopener noreferrer"
           style={{textDecoration: 'none'}}
           target="_blank"
         >
           Studio configuration docs &rarr;
-        </HelpLink>
+        </a>
       </Text>
     </Flex>
   )

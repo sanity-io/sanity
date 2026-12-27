@@ -1,6 +1,6 @@
 import {type PortableTextEditor} from '@portabletext/editor'
 import {defineArrayMember, defineField, defineType} from '@sanity/types'
-import {createContext, useContext, useMemo} from 'react'
+import {createContext, use, useMemo} from 'react'
 import {type EditorChange, type InputProps, type PortableTextInputProps} from 'sanity'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -19,7 +19,7 @@ interface InputHarnessProps {
 const InputHarnessContext = createContext<InputHarnessProps>({})
 
 function PTInputWithEditorRef(inputProps: InputProps) {
-  const {editorRef, ptInputProps} = useContext(InputHarnessContext)
+  const {editorRef, ptInputProps} = use(InputHarnessContext)
   const editorProps = {
     ...inputProps,
     ...ptInputProps,
@@ -185,6 +185,26 @@ describe('Portable Text Input', () => {
       const $editor = page.getByTestId('pt-editor')
       await expect.element($editor).toBeVisible()
       await expect.element($editor).toHaveAttribute('data-fullscreen', 'true')
+    })
+  })
+
+  describe('Stable CSS hooks', () => {
+    it('Renders stable data-sanity-portable-text-* attributes on editor elements', async () => {
+      void render(<InputHarness />)
+      const $field = page.getByTestId('field-body')
+      const $editor = $field.getByTestId('pt-editor')
+      const $toolbar = $field.getByTestId('pt-editor__toolbar-card')
+      const $scroller = $field.getByTestId('pt-editor__scroller')
+      const $editable = $field.getByRole('textbox')
+
+      await expect.element($editor).toHaveAttribute('data-sanity-portable-text-editor', '')
+      await expect.element($toolbar).toHaveAttribute('data-sanity-portable-text-toolbar', '')
+      await expect.element($scroller).toHaveAttribute('data-sanity-portable-text-scroller', '')
+      await expect.element($editable).toHaveAttribute('data-sanity-portable-text-editable', '')
+
+      const borderEl = $field.element().querySelector('[data-sanity-portable-text-border=""]')
+      expect(borderEl).not.toBeNull()
+      expect(borderEl?.hasAttribute('data-border')).toBe(true)
     })
   })
 })

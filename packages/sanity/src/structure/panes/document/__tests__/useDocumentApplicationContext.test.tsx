@@ -1,17 +1,18 @@
 import {renderHook} from '@testing-library/react'
 import {type ComponentType, type ReactNode, StrictMode} from 'react'
-import {type EditStateFor, SourceProvider, useWorkspace} from 'sanity'
+import {type EditStateFor, useWorkspace} from 'sanity'
 import {beforeAll, expect, it} from 'vitest'
 
 import {stubMessageBusHost} from '../../../../../test/testUtils/stubMessageBusHost'
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
+import {WorkspaceProvider} from '../../../../core/studio/workspace'
 import {useDocumentApplicationContext} from '../useDocumentApplicationContext'
 
 // The mock workspace's project and dataset.
 const WORKSPACE_RESOURCE = 'mock-project-id.mock-data-set'
 
-function contextFor(id: string, resource = WORKSPACE_RESOURCE) {
-  return {resource: {id: resource, type: 'dataset'}, document: {id}}
+function contextFor(id: string, resource = WORKSPACE_RESOURCE, type = 'book') {
+  return {resource: {id: resource, type: 'dataset'}, document: {id, type}}
 }
 
 const LOADING: EditStateFor = {
@@ -46,12 +47,14 @@ beforeAll(async () => {
   TestProvider = await createTestProvider()
 })
 
-function OtherSource({children}: {children: ReactNode}) {
-  const [rootSource] = useWorkspace().unstable_sources
+function OtherWorkspace({children}: {children: ReactNode}) {
+  const workspace = useWorkspace()
   return (
-    <SourceProvider source={{...rootSource, projectId: 'other-project', dataset: 'other-dataset'}}>
+    <WorkspaceProvider
+      workspace={{...workspace, projectId: 'other-project', dataset: 'other-dataset'}}
+    >
       {children}
-    </SourceProvider>
+    </WorkspaceProvider>
   )
 }
 
@@ -61,12 +64,12 @@ interface Options {
 }
 
 // StrictMode runs mount effects twice, which must not send the context twice.
-function renderContext(initialProps: Options, {otherSource = false} = {}) {
+function renderContext(initialProps: Options, {otherWorkspace = false} = {}) {
   return renderHook((options: Options) => useDocumentApplicationContext(options), {
     wrapper: ({children}) => (
       <StrictMode>
         <TestProvider>
-          {otherSource ? <OtherSource>{children}</OtherSource> : children}
+          {otherWorkspace ? <OtherWorkspace>{children}</OtherWorkspace> : children}
         </TestProvider>
       </StrictMode>
     ),
@@ -94,6 +97,21 @@ it('sends a published document', () => {
   renderContext({displayedId: 'book-1', editState: PUBLISHED})
 
   expect(updates).toEqual([contextFor('book-1')])
+})
+
+it('sends the schema type of the document', () => {
+  const updates = captureContext()
+
+  renderContext({
+    displayedId: 'drafts.article-1',
+    editState: {
+      ...DRAFT,
+      type: 'article',
+      draft: {_id: 'drafts.article-1', _type: 'article', _createdAt: '', _updatedAt: '', _rev: '1'},
+    },
+  })
+
+  expect(updates).toEqual([contextFor('drafts.article-1', WORKSPACE_RESOURCE, 'article')])
 })
 
 it('sends the document once, not again when the document on screen changes', () => {
@@ -128,10 +146,10 @@ it('keeps the context when the pane closes', () => {
   expect(updates).toEqual([contextFor('drafts.book-1')])
 })
 
-it('sends the project and dataset of the source the pane shows', () => {
+it('sends the project and dataset of the workspace the pane shows', () => {
   const updates = captureContext()
 
-  renderContext({displayedId: 'drafts.book-1', editState: DRAFT}, {otherSource: true})
+  renderContext({displayedId: 'drafts.book-1', editState: DRAFT}, {otherWorkspace: true})
 
   expect(updates).toEqual([contextFor('drafts.book-1', 'other-project.other-dataset')])
 })

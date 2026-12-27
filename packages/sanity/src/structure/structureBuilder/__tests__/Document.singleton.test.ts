@@ -1,7 +1,7 @@
 import {type SchemaPluginOptions} from 'sanity'
 import {describe, expect, it} from 'vitest'
 
-import {getMockSource} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
+import {getMockWorkspace} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
 import {createStructureBuilder} from '../createStructureBuilder'
 import {SerializeError} from '../SerializeError'
 import {type StructureBuilder} from '../types'
@@ -25,7 +25,7 @@ const mockSchema: SchemaPluginOptions = {
 }
 
 async function createBuilder(schema: SchemaPluginOptions = mockSchema): Promise<StructureBuilder> {
-  const source = await getMockSource({
+  const workspace = await getMockWorkspace({
     config: {
       schema,
       document: {
@@ -35,7 +35,7 @@ async function createBuilder(schema: SchemaPluginOptions = mockSchema): Promise<
       },
     },
   })
-  return createStructureBuilder({source, perspectiveStack: []})
+  return createStructureBuilder({workspace, perspectiveStack: []})
 }
 
 describe('DocumentBuilder.singleton()', () => {

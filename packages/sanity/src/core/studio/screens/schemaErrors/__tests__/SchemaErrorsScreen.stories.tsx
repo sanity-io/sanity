@@ -19,12 +19,11 @@ type Story = StoryObj<typeof meta>
 /** No context: heading row straight into the problem list. */
 export const ErrorsOnly: Story = {}
 
-/** The thrower knew which workspace and source failed, so the location card renders. */
+/** The thrower knew which workspace failed, so the location card renders. */
 export const WithErrorLocation: Story = {
   args: {
     context: {
       workspaceName: 'media-gallery',
-      sourceName: 'secondary',
       projectId: 'ppsg7ml5',
       dataset: 'playground',
     },

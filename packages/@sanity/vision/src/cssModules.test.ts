@@ -1,7 +1,7 @@
 import {globSync, readFileSync} from 'node:fs'
 import path from 'node:path'
 
-import {cssModulesPattern} from '@repo/css-modules-kit'
+import {cssModulesPattern} from '@repo/package.bundle/css-modules'
 import {transform} from 'lightningcss'
 import {describe, expect, test} from 'vitest'
 
@@ -23,14 +23,6 @@ describe.each(modules)('%s', (file) => {
       [name, ...composes.map((composed) => composed.name)].join(' '),
     ]),
   )
-
-  test('its typings declare exactly the names Lightning CSS exports', () => {
-    const typings = readFileSync(path.join(packageRoot, 'generated', `${file}.d.ts`), 'utf8')
-    const declared = new Set(
-      Array.from(typings.matchAll(/^export \{ \w+ as '([^']+)' \};$/gm), ([, name]) => name),
-    )
-    expect([...declared].toSorted()).toEqual(Object.keys(names).toSorted())
-  })
 
   test('Vite compiles it to the class names of the package build', async () => {
     // Imported at runtime, so vitest compiles it with the `css` options of vitest.config.mts

@@ -1,4 +1,4 @@
-import {render, renderHook, screen, waitFor, within} from '@testing-library/react'
+import {act, render, renderHook, screen, waitFor, within} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {type ReactNode} from 'react'
 import {of} from 'rxjs'
@@ -108,13 +108,10 @@ describe('StudioAnnouncementsProvider', () => {
     // @ts-expect-error -- pre-existing, fix later
     wrapper = await createAnnouncementWrapper()
   })
-  describe('if seen announcements is loading', () => {
+  describe("if seen announcements aren't known, because they're loading or failed", () => {
     beforeEach(() => {
       vi.clearAllMocks()
-      seenAnnouncementsMock.mockReturnValue([
-        of({loading: true, value: null, error: null}),
-        vi.fn(),
-      ])
+      seenAnnouncementsMock.mockReturnValue([undefined, vi.fn()])
       mockClient(mockAnnouncements)
     })
     test('returns empty unseen announcements ', () => {
@@ -131,32 +128,10 @@ describe('StudioAnnouncementsProvider', () => {
       expect(screen.queryByText("What's new")).toBeNull()
     })
   })
-  describe('if seen announcements failed', () => {
-    beforeEach(() => {
-      vi.clearAllMocks()
-      seenAnnouncementsMock.mockReturnValue([
-        of({loading: false, value: null, error: new Error('something went wrong')}),
-        vi.fn(),
-      ])
-      mockClient(mockAnnouncements)
-    })
-    test('returns empty unseen announcements ', () => {
-      const {result} = renderHook(() => useStudioAnnouncements(), {
-        wrapper,
-      })
-
-      expect(result.current.unseenAnnouncements).toEqual([])
-      expect(result.current.studioAnnouncements).toEqual(mockAnnouncements)
-    })
-    test("if unseen is empty, card doesn't show ", () => {
-      render(null, {wrapper})
-      expect(screen.queryByText("What's new")).toBeNull()
-    })
-  })
   describe('if seen announcements is not loading and has no values', () => {
     beforeEach(() => {
       vi.clearAllMocks()
-      seenAnnouncementsMock.mockReturnValue([of({value: [], error: null, loading: false}), vi.fn()])
+      seenAnnouncementsMock.mockReturnValue([[], vi.fn()])
       mockClient(mockAnnouncements)
     })
     test('returns unseen announcements', () => {
@@ -177,10 +152,7 @@ describe('StudioAnnouncementsProvider', () => {
     beforeEach(() => {
       vi.clearAllMocks()
       // It doesn't show the first element
-      seenAnnouncementsMock.mockReturnValue([
-        of({value: ['studioAnnouncement-1'], error: null, loading: false}),
-        vi.fn(),
-      ])
+      seenAnnouncementsMock.mockReturnValue([['studioAnnouncement-1'], vi.fn()])
 
       mockClient(mockAnnouncements)
     })
@@ -202,10 +174,7 @@ describe('StudioAnnouncementsProvider', () => {
     beforeEach(() => {
       vi.clearAllMocks()
       // It doesn't show the first element
-      seenAnnouncementsMock.mockReturnValue([
-        of({value: ['studioAnnouncement-1'], error: null, loading: false}),
-        vi.fn(),
-      ])
+      seenAnnouncementsMock.mockReturnValue([['studioAnnouncement-1'], vi.fn()])
 
       mockClient(mockAnnouncements)
     })
@@ -219,7 +188,11 @@ describe('StudioAnnouncementsProvider', () => {
       expect(screen.getByText("What's new")).toBeInTheDocument()
       expect(screen.getByText(mockAnnouncements[1].title)).toBeInTheDocument()
       const cardButton = screen.getByLabelText('Open announcements')
-      await userEvent.click(cardButton)
+      // The dialog loads lazily on open, and a render that suspends only resumes inside an awaited act
+      // oxlint-disable-next-line testing-library/no-unnecessary-act -- the dialog suspends on the click
+      await act(async () => {
+        await userEvent.click(cardButton)
+      })
 
       await waitFor(
         () => {
@@ -228,6 +201,7 @@ describe('StudioAnnouncementsProvider', () => {
         },
         {timeout: 3000},
       )
+      await screen.findByRole('dialog')
       // The first announcement is seen, so it's not rendered
       expect(screen.queryByText(mockAnnouncements[0].title)).toBeNull()
       // The second announcement is unseen, so it's rendered (may appear multiple times - in dialog and elsewhere)
@@ -387,7 +361,7 @@ describe('StudioAnnouncementsProvider', () => {
     beforeEach(() => {
       vi.clearAllMocks()
       // It doesn't show the first element
-      seenAnnouncementsMock.mockReturnValue([of({value: [], error: null, loading: false}), vi.fn()])
+      seenAnnouncementsMock.mockReturnValue([[], vi.fn()])
     })
 
     test('if the audience is everyone, it shows the announcement regardless the version', () => {
@@ -585,10 +559,7 @@ describe('StudioAnnouncementsProvider', () => {
     })
     test('when the card is dismissed, and only 1 announcement received', async () => {
       const saveSeenAnnouncementsMock = vi.fn()
-      seenAnnouncementsMock.mockReturnValue([
-        of({value: [], error: null, loading: false}),
-        saveSeenAnnouncementsMock,
-      ])
+      seenAnnouncementsMock.mockReturnValue([[], saveSeenAnnouncementsMock])
       mockClient([mockAnnouncements[0]])
 
       render(null, {wrapper})
@@ -599,10 +570,7 @@ describe('StudioAnnouncementsProvider', () => {
     })
     test('when the card is dismissed, and 2 announcements are received', async () => {
       const saveSeenAnnouncementsMock = vi.fn()
-      seenAnnouncementsMock.mockReturnValue([
-        of({value: [], error: null, loading: false}),
-        saveSeenAnnouncementsMock,
-      ])
+      seenAnnouncementsMock.mockReturnValue([[], saveSeenAnnouncementsMock])
       mockClient(mockAnnouncements)
 
       render(null, {wrapper})
@@ -614,10 +582,7 @@ describe('StudioAnnouncementsProvider', () => {
     test("when the card is dismissed, doesn't persist previous stored values", async () => {
       const saveSeenAnnouncementsMock = vi.fn()
       // The id received here is not present anymore in the mock announcements, this id won't be stored in next save.
-      seenAnnouncementsMock.mockReturnValue([
-        of({value: ['not-to-be-persisted'], error: null, loading: false}),
-        saveSeenAnnouncementsMock,
-      ])
+      seenAnnouncementsMock.mockReturnValue([['not-to-be-persisted'], saveSeenAnnouncementsMock])
       mockClient(mockAnnouncements)
       render(null, {wrapper})
 
@@ -628,10 +593,7 @@ describe('StudioAnnouncementsProvider', () => {
     test('when the card is dismissed, persist previous stored values', async () => {
       const saveSeenAnnouncementsMock = vi.fn()
       // The id received here is present in the mock announcements, this id will be persisted in next save.
-      seenAnnouncementsMock.mockReturnValue([
-        of({value: [mockAnnouncements[0]._id], error: null, loading: false}),
-        saveSeenAnnouncementsMock,
-      ])
+      seenAnnouncementsMock.mockReturnValue([[mockAnnouncements[0]._id], saveSeenAnnouncementsMock])
       mockClient(mockAnnouncements)
 
       render(null, {wrapper})
@@ -642,10 +604,7 @@ describe('StudioAnnouncementsProvider', () => {
     })
     test('when the dialog is closed', async () => {
       const saveSeenAnnouncementsMock = vi.fn()
-      seenAnnouncementsMock.mockReturnValue([
-        of({value: [], error: null, loading: false}),
-        saveSeenAnnouncementsMock,
-      ])
+      seenAnnouncementsMock.mockReturnValue([[], saveSeenAnnouncementsMock])
       mockClient(mockAnnouncements)
 
       render(null, {wrapper})

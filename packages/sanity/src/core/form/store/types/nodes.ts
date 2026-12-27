@@ -174,7 +174,7 @@ export interface ObjectArrayFormNode<
   changesOpen?: boolean
 }
 
-/** @internal */
+/** @hidden @alpha */
 export type DocumentFormNode<
   T extends {[key in string]: unknown} = {[key in string]: unknown},
   S extends ObjectSchemaType = ObjectSchemaType,

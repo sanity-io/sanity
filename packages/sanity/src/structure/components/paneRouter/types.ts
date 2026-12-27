@@ -6,7 +6,8 @@ import {type RouterPanes, type RouterPaneSibling} from '../../types'
 
 /**
  * @hidden
- * @beta */
+ * @beta
+ */
 export interface ChildLinkProps {
   childId: string
   childParameters?: Record<string, string>
@@ -16,14 +17,16 @@ export interface ChildLinkProps {
 
 /**
  * @hidden
- * @beta */
+ * @beta
+ */
 export interface BackLinkProps {
   children?: ReactNode
 }
 
 /**
  * @hidden
- * @beta */
+ * @beta
+ */
 export interface ReferenceChildLinkProps {
   documentId: string
   documentType: string
@@ -34,7 +37,8 @@ export interface ReferenceChildLinkProps {
 
 /**
  * @hidden
- * @beta */
+ * @beta
+ */
 export interface ParameterizedLinkProps {
   params?: Record<string, string>
   payload?: unknown
@@ -54,7 +58,8 @@ export interface EditReferenceOptions {
 
 /**
  * @hidden
- * @beta */
+ * @beta
+ */
 export interface PaneRouterContextValue {
   /**
    * Zero-based index (position) of pane, visually

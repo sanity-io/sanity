@@ -11,27 +11,28 @@ import {
   urlSearchParamVercelSetBypassCookie,
   type VercelSetBypassCookieValue,
 } from '@sanity/preview-url-secret/constants'
-import {Card, Label, Spinner, usePrefersReducedMotion} from '@sanity/ui'
-import {Code} from '@sanity/ui/code'
+import {Card, usePrefersReducedMotion} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import {useSelector} from '@xstate/react'
 import {AnimatePresence, motion, MotionConfig} from 'motion/react'
 import {
+  addTransitionType,
   memo,
+  startTransition,
   useCallback,
   useEffect,
   useImperativeHandle,
   useMemo,
   useRef,
   useState,
-  useSyncExternalStore,
   type RefAttributes,
+  useEffectEvent,
 } from 'react'
-import {flushSync} from 'react-dom'
-import {Translate, useTranslation} from 'sanity'
-import {Text, Flex, VStack} from 'ui5'
-import {useEffectEvent} from 'use-effect-event'
+import {useCurrentUser} from 'sanity'
+import {Translate, useTranslation} from 'sanity/i18n'
+import {Spinner, Code, Text, Flex, VStack, Eyebrow} from 'ui5'
 
+import {STUDIO_RESIZE_TRANSITION_TYPE} from '../../core/viewTransitions/transitionTypes'
 import {Button} from '../../ui-components/button/Button'
 import {TooltipDelayGroupProvider} from '../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import {ErrorCard} from '../components/ErrorCard'
@@ -49,7 +50,8 @@ import {useAllowPatterns} from '../useAllowPatterns'
 import {usePresentationNavigate} from '../usePresentationNavigate'
 import {usePresentationTool} from '../usePresentationTool'
 import {encodeStudioPerspective} from '../util/encodeStudioPerspective'
-import {IFrame} from './IFrame'
+import {IFRAME_VIEWPORT_TRANSITION, IFrame} from './IFrame'
+import {MissingPreviewAccessCard} from './MissingPreviewAccessCard'
 import {PreviewHeader} from './PreviewHeader'
 
 const MotionFlex = motion.create(Flex)
@@ -59,6 +61,7 @@ export interface PreviewProps {
   canSharePreviewAccess: boolean
   canToggleSharePreviewAccess: boolean
   canUseSharedPreviewAccess: boolean
+  documentPanelOpen: boolean
   header?: HeaderOptions
   initialUrl: URL
   loadersConnection: ConnectionStatus
@@ -80,6 +83,7 @@ export interface PreviewProps {
   previewUrl?: string
   setViewport: (mode: 'desktop' | 'mobile') => void
   targetOrigin: string
+  toggleDocumentPanel: () => void
   toggleNavigator?: () => void
   toggleOverlay: () => void
   viewport: PresentationViewport
@@ -110,6 +114,15 @@ export const Preview = memo(function PreviewComponent(
   } = props
 
   const [stablePerspective, setStablePerspective] = useState<typeof perspective | null>(null)
+  /**
+   * Once we know the preview can handle perspective changes in-place — either because the iframe reported it
+   * over comlink, or because a loader is connected (legacy fallback) — we capture the perspective that was used
+   * to load the preview, so `src` on `iframe` no longer changes when the perspective changes. Otherwise the
+   * iframe would do a full page reload, which is what we're trying to avoid unless absolutely necessary.
+   */
+  if (handlesPerspectiveChange && stablePerspective === null) {
+    setStablePerspective(perspective)
+  }
   const urlPerspective = encodeStudioPerspective(
     stablePerspective === null ? perspective : stablePerspective,
   )
@@ -118,6 +131,14 @@ export const Preview = memo(function PreviewComponent(
    * meaning "no variant selected"
    */
   const [stableVariant, setStableVariant] = useState<string | undefined | null>(null)
+  /**
+   * Same freeze mechanism for the editing variant: once the preview can handle variant changes
+   * in-place — reported over comlink, or implied by a connected loader — we stop reflecting
+   * variant changes in `src` so they no longer cause a full page reload.
+   */
+  if (handlesVariantChange && stableVariant === null) {
+    setStableVariant(variant)
+  }
   const urlVariant = stableVariant === null ? variant : stableVariant
   const previewUrl = useMemo(() => {
     const url = new URL(initialUrl)
@@ -150,40 +171,10 @@ export const Preview = memo(function PreviewComponent(
     return url
   }, [initialUrl, urlPerspective, urlVariant, vercelProtectionBypass])
 
-  useEffect(() => {
-    /**
-     * Once we know the preview can handle perspective changes in-place — either because the iframe reported it
-     * over comlink, or because a loader is connected (legacy fallback) — we capture the perspective that was used
-     * to load the preview, so `src` on `iframe` no longer changes when the perspective changes. Otherwise the
-     * iframe would do a full page reload, which is what we're trying to avoid unless absolutely necessary.
-     */
-    if (handlesPerspectiveChange) {
-      /**
-       * Only set the stable perspective if it hasn't been set yet.
-       */
-      // oxlint-disable-next-line react/set-state-in-effect -- pre-existing violation, to be fixed in a follow-up
-      setStablePerspective((prev) => (prev === null ? perspective : prev))
-    }
-  }, [handlesPerspectiveChange, perspective])
-
-  useEffect(() => {
-    /**
-     * Same freeze mechanism for the editing variant: once the preview can handle variant changes
-     * in-place — reported over comlink, or implied by a connected loader — we stop reflecting
-     * variant changes in `src` so they no longer cause a full page reload.
-     */
-    if (handlesVariantChange) {
-      // oxlint-disable-next-line react/set-state-in-effect -- pre-existing violation, to be fixed in a follow-up
-      setStableVariant((prev) => (prev === null ? variant : prev))
-    }
-  }, [handlesVariantChange, variant])
-
   const {t} = useTranslation(presentationLocaleNamespace)
   const {devMode} = usePresentationTool()
   const prefersReducedMotion = usePrefersReducedMotion()
   const ref = useRef<HTMLIFrameElement | null>(null)
-
-  const previewHeader = <PreviewHeader {...props} iframeRef={ref} options={header} />
 
   // Forward the iframe ref to the parent component
   useImperativeHandle<HTMLIFrameElement | null, HTMLIFrameElement | null>(
@@ -203,25 +194,51 @@ export const Preview = memo(function PreviewComponent(
    * timeout, the escalating overlays connection status, and "continue anyway" dismissals — so the
    * loading and error UI is derived from its state tags instead of ad-hoc timers.
    */
-  const showLoadingOverlay = useSelector(presentationRef, (state) =>
+  const _showLoadingOverlay = useSelector(presentationRef, (state) =>
     state.hasTag('show loading overlay'),
   )
-  const showOverlaysConnectionStatus = useSelector(presentationRef, (state) =>
+  const _showOverlaysConnectionStatus = useSelector(presentationRef, (state) =>
     state.hasTag('show overlays connection status'),
   )
   const overlaysConnectionTimedOut = useSelector(presentationRef, (state) =>
     state.hasTag('overlays connection timed out'),
   )
   const showErrorCard = useSelector(presentationRef, (state) => state.hasTag('show error card'))
-  const preventIframeInteraction = useSelector(presentationRef, (state) =>
+  const _preventIframeInteraction = useSelector(presentationRef, (state) =>
     state.hasTag('prevent iframe interaction'),
   )
   // Read the machine's classification rather than the raw `overlaysConnection` aggregate: a new
   // connection on a page whose overlays already connected (a recreated channel) reports
   // `connecting` but is modelled as a reconnect, and the preview is interactive meanwhile.
-  const overlaysConnectingForTheFirstTime = useSelector(presentationRef, (state) =>
+  const _overlaysConnectingForTheFirstTime = useSelector(presentationRef, (state) =>
     state.matches({loaded: {idle: 'connecting'}}),
   )
+  /**
+   * Without a preview secret the page loads without preview mode, where visual editing usually
+   * isn't rendered at all. Waiting for its first connection would end in a misleading
+   * "Unable to connect", so the missing access is reported instead.
+   */
+  const missingPreviewSecretAccess = useSelector(
+    previewUrlRef,
+    (state) => state.context.missingPreviewSecretAccess,
+  )
+  const [missingPreviewSecretAccessDismissed, setMissingPreviewSecretAccessDismissed] =
+    useState(false)
+  const showMissingPreviewSecretAccess =
+    missingPreviewSecretAccess && !missingPreviewSecretAccessDismissed
+  const handleContinueWithoutPreviewSecret = useCallback(() => {
+    setMissingPreviewSecretAccessDismissed(true)
+  }, [])
+  const currentUser = useCurrentUser()
+  const ignoreFirstOverlaysConnection =
+    missingPreviewSecretAccess && _overlaysConnectingForTheFirstTime
+  const overlaysConnectingForTheFirstTime =
+    _overlaysConnectingForTheFirstTime && !ignoreFirstOverlaysConnection
+  const showLoadingOverlay = _showLoadingOverlay && !ignoreFirstOverlaysConnection
+  const showOverlaysConnectionStatus =
+    _showOverlaysConnectionStatus && !ignoreFirstOverlaysConnection
+  const preventIframeInteraction =
+    showMissingPreviewSecretAccess || (_preventIframeInteraction && !ignoreFirstOverlaysConnection)
   const iframeIsBusy = isLoading || isRefreshing || overlaysConnectingForTheFirstTime
 
   const handleContinueAnyway = useCallback(() => {
@@ -242,48 +259,34 @@ export const Preview = memo(function PreviewComponent(
     presentationRef.send({type: 'iframe loaded'})
   }, [presentationRef])
 
-  const canUseViewTransition = useSyncExternalStore(
-    useCallback(() => () => {}, []),
-    () => CSS.supports(`(view-transition-name: test)`),
-  )
   const iframeAnimations = useMemo(() => {
     return [
       preventIframeInteraction ? 'background' : 'active',
       isLoading ? 'reloading' : 'idle',
-      // If CSS View Transitions are supported, then transition iframe viewport dimensions with that instead of Motion
-      canUseViewTransition ? '' : viewport,
       showOverlaysConnectionStatus ? 'timedOut' : '',
     ]
-  }, [
-    canUseViewTransition,
-    isLoading,
-    preventIframeInteraction,
-    showOverlaysConnectionStatus,
-    viewport,
-  ])
+  }, [isLoading, preventIframeInteraction, showOverlaysConnectionStatus])
 
+  // The viewport comes from the router, whose updates are never transitions, so it is mirrored
+  // here to resize the iframe in one
   const [currentViewport, setCurrentViewport] = useState(viewport)
-  const [iframeStyle, setIframeStyle] = useState(iframeVariants[viewport])
   useEffect(() => {
-    if (canUseViewTransition && viewport !== currentViewport) {
-      const update = () => {
+    if (viewport === currentViewport) return
+    if (prefersReducedMotion) {
+      // oxlint-disable-next-line react/set-state-in-effect -- pre-existing violation, to be fixed in a follow-up
+      setCurrentViewport(viewport)
+    } else {
+      startTransition(() => {
+        addTransitionType(IFRAME_VIEWPORT_TRANSITION)
+        addTransitionType(STUDIO_RESIZE_TRANSITION_TYPE)
         setCurrentViewport(viewport)
-        setIframeStyle(iframeVariants[viewport])
-      }
-      if (
-        !prefersReducedMotion &&
-        'startViewTransition' in document &&
-        typeof document.startViewTransition === 'function'
-      ) {
-        document.startViewTransition({
-          update: () => flushSync(() => update()),
-          types: ['sanity-iframe-viewport'],
-        })
-      } else {
-        update()
-      }
+      })
     }
-  }, [canUseViewTransition, prefersReducedMotion, currentViewport, viewport])
+  }, [prefersReducedMotion, currentViewport, viewport])
+
+  const previewHeader = (
+    <PreviewHeader {...props} iframeRef={ref} options={header} viewport={currentViewport} />
+  )
 
   const toast = useToast()
   const allowOrigins = useAllowPatterns(previewUrlRef)
@@ -361,7 +364,6 @@ export const Preview = memo(function PreviewComponent(
       stop()
       controller.destroy()
     }
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- pre-existing violation, to be fixed in a follow-up
   }, [checkOrigin])
   useEffect(() => {
     if (overlaysConnection === 'connecting' || overlaysConnection === 'reconnecting') {
@@ -407,7 +409,6 @@ export const Preview = memo(function PreviewComponent(
       }
     }
     return undefined
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- pre-existing violation, to be fixed in a follow-up
   }, [overlaysConnection])
 
   return (
@@ -419,14 +420,36 @@ export const Preview = memo(function PreviewComponent(
             alignItems="center"
             height="100%"
             justifyContent="center"
-            padding={(canUseViewTransition ? currentViewport : viewport) === 'desktop' ? 0 : 2}
+            padding={currentViewport === 'desktop' ? 0 : 2}
             style={{
               position: 'relative',
               cursor: iframeIsBusy ? 'wait' : undefined,
             }}
           >
             <AnimatePresence>
-              {showOverlaysConnectionStatus ? (
+              {showMissingPreviewSecretAccess ? (
+                <MotionFlex
+                  key="missing-preview-secret-access"
+                  initial="initial"
+                  animate="animate"
+                  exit="exit"
+                  variants={errorVariants}
+                  justifyContent="center"
+                  alignItems="center"
+                  style={{
+                    background: 'var(--card-bg-color)',
+                    inset: '0',
+                    position: 'absolute',
+                    zIndex: 1,
+                  }}
+                >
+                  <MissingPreviewAccessCard
+                    flex={1}
+                    roles={currentUser?.roles}
+                    onContinueAnyway={handleContinueWithoutPreviewSecret}
+                  />
+                </MotionFlex>
+              ) : showOverlaysConnectionStatus ? (
                 <MotionFlex
                   initial="initial"
                   animate="animate"
@@ -450,7 +473,7 @@ export const Preview = memo(function PreviewComponent(
                   }}
                 >
                   <Flex
-                    style={{...sizes[viewport]}}
+                    style={sizes[currentViewport]}
                     justifyContent="center"
                     alignItems="center"
                     flexDirection="column"
@@ -476,7 +499,11 @@ export const Preview = memo(function PreviewComponent(
                         flexDirection="column"
                         gap={4}
                       >
-                        <Spinner muted />
+                        <Spinner
+                          style={{
+                            color: 'var(--sui-foreground-low)',
+                          }}
+                        />
                         <Text
                           muted
                           size={1}
@@ -515,13 +542,17 @@ export const Preview = memo(function PreviewComponent(
                   }}
                 >
                   <Flex
-                    style={{...sizes[viewport]}}
+                    style={sizes[currentViewport]}
                     justifyContent="center"
                     alignItems="center"
                     flexDirection="column"
                     gap={4}
                   >
-                    <Spinner muted />
+                    <Spinner
+                      style={{
+                        color: 'var(--sui-foreground-low)',
+                      }}
+                    />
                     <Text muted size={1} as="div" trim={true}>
                       {t('preview-frame.status', {context: 'loading'})}
                     </Text>
@@ -555,10 +586,10 @@ export const Preview = memo(function PreviewComponent(
                         {overlaysConnection !== 'connected' && (
                           <Card padding={3} radius={2} tone="critical">
                             <VStack gap={3}>
-                              <Label muted size={0}>
+                              <Eyebrow muted size={0} tone="critical" as="div" trim>
                                 {t('preview-frame.overlay.connection-status.label')}
-                              </Label>
-                              <Code size={1}>
+                              </Eyebrow>
+                              <Code size={1} trim>
                                 {t('channel.status', {context: overlaysConnection})}
                               </Code>
                             </VStack>
@@ -568,10 +599,10 @@ export const Preview = memo(function PreviewComponent(
                         {loadersConnection !== 'connected' && (
                           <Card padding={3} radius={2} tone="critical">
                             <VStack gap={3}>
-                              <Label muted size={0}>
+                              <Eyebrow muted size={0} tone="critical" as="div" trim>
                                 {t('preview-frame.loader.connection-status.label')}
-                              </Label>
-                              <Code size={1}>
+                              </Eyebrow>
+                              <Code size={1} trim>
                                 {t('channel.status', {context: loadersConnection})}
                               </Code>
                             </VStack>
@@ -590,7 +621,7 @@ export const Preview = memo(function PreviewComponent(
               preventClick={preventIframeInteraction}
               ref={ref}
               src={previewUrl.toString()}
-              style={iframeStyle}
+              style={iframeViewportStyles[currentViewport]}
               variants={iframeVariants}
             />
           </Flex>
@@ -623,7 +654,7 @@ const errorVariants = {
   exit: {opacity: [1, 0, 0]},
 }
 
-const iframeVariants = {
+const iframeViewportStyles = {
   desktop: {
     ...sizes.desktop,
     boxShadow: '0 0 0 0px var(--card-border-color)',
@@ -632,6 +663,9 @@ const iframeVariants = {
     ...sizes.mobile,
     boxShadow: '0 0 0 1px var(--card-border-color)',
   },
+}
+
+const iframeVariants = {
   background: {
     opacity: 0,
     scale: 1,

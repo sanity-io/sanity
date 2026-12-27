@@ -1,7 +1,7 @@
 import {type SchemaPluginOptions} from 'sanity'
 import {describe, expect, it} from 'vitest'
 
-import {getMockSource} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
+import {getMockWorkspace} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
 import {createStructureBuilder} from '../createStructureBuilder'
 import {type ListItem} from '../ListItem'
 import {SerializeError} from '../SerializeError'
@@ -27,7 +27,7 @@ const mockSchema: SchemaPluginOptions = {
 }
 
 async function createBuilder(): Promise<StructureBuilder> {
-  const source = await getMockSource({
+  const workspace = await getMockWorkspace({
     config: {
       schema: mockSchema,
       document: {
@@ -35,7 +35,7 @@ async function createBuilder(): Promise<StructureBuilder> {
       },
     },
   })
-  return createStructureBuilder({source, perspectiveStack: []})
+  return createStructureBuilder({workspace, perspectiveStack: []})
 }
 
 describe('ListBuilder.singletons()', () => {
@@ -124,8 +124,8 @@ describe('ListBuilder.singletons() without arguments', () => {
   })
 
   it('resolves to an empty list when no singletons are registered', async () => {
-    const source = await getMockSource({config: {schema: mockSchema}})
-    const S = createStructureBuilder({source, perspectiveStack: []})
+    const workspace = await getMockWorkspace({config: {schema: mockSchema}})
+    const S = createStructureBuilder({workspace, perspectiveStack: []})
 
     const list = S.list().id('singletons').title('Singletons').singletons().serialize()
 

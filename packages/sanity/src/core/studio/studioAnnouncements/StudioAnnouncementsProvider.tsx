@@ -1,11 +1,10 @@
 import {useTelemetry} from '@sanity/telemetry/react'
-import {useCallback, useMemo, useState} from 'react'
+import {lazy, Suspense, useCallback, useMemo, useState} from 'react'
 import {useObservable} from 'react-rx'
-import {catchError, combineLatest, map, type Observable, startWith} from 'rxjs'
+import {catchError, map, type Observable} from 'rxjs'
 import {StudioAnnouncementContext} from 'sanity/_singletons'
 
 import {useClient} from '../../hooks/useClient'
-import {useSource} from '../../studio/source'
 import {useWorkspace} from '../../studio/workspace'
 import {SANITY_VERSION} from '../../version'
 import {
@@ -14,7 +13,6 @@ import {
   ProductAnnouncementModalDismissed,
 } from './__telemetry__/studioAnnouncements.telemetry'
 import {StudioAnnouncementsCard} from './StudioAnnouncementsCard'
-import {StudioAnnouncementsDialog} from './StudioAnnouncementsDialog'
 import {
   type DialogMode,
   type StudioAnnouncementDocument,
@@ -23,54 +21,50 @@ import {
 import {useSeenAnnouncements} from './useSeenAnnouncements'
 import {isValidAnnouncementAudience, isValidAnnouncementRole} from './utils'
 
+// The dialog (and the Portable Text and icons its content renders) loads when it is opened
+const StudioAnnouncementsDialog = lazy(() => import('./StudioAnnouncementsDialog.lazy'))
+
 interface StudioAnnouncementsProviderProps {
   children: React.ReactNode
 }
 const CLIENT_OPTIONS = {apiVersion: 'v2024-09-19'}
+const EMPTY: StudioAnnouncementDocument[] = []
 
 function StudioAnnouncementsProviderInner({children}: StudioAnnouncementsProviderProps) {
   const telemetry = useTelemetry()
   const [dialogMode, setDialogMode] = useState<DialogMode | null>(null)
   const [isCardDismissed, setIsCardDismissed] = useState(false)
-  const [seenAnnouncements$, setSeenAnnouncements] = useSeenAnnouncements()
+  const [seenAnnouncements, setSeenAnnouncements] = useSeenAnnouncements()
   const {currentUser} = useWorkspace()
   const client = useClient(CLIENT_OPTIONS)
 
-  const getAnnouncements$: Observable<{
-    unseen: StudioAnnouncementDocument[]
-    all: StudioAnnouncementDocument[]
-  }> = useMemo(() => {
-    const allAnnouncements$ = client.observable
-      .request<StudioAnnouncementDocument[] | null>({url: '/journey/announcements'})
-      .pipe(
-        map((docs) => {
-          if (!docs) return []
-          const validDocs = docs.filter(
-            (doc) =>
-              isValidAnnouncementAudience(
-                {audience: doc.audience, studioVersion: doc.studioVersion},
-                SANITY_VERSION,
-              ) && isValidAnnouncementRole(doc.audienceRole, currentUser?.roles),
-          )
-          return validDocs
-        }),
-        catchError(() => []),
-        startWith([]),
-      )
+  const announcements$: Observable<StudioAnnouncementDocument[]> = useMemo(
+    () =>
+      client.observable
+        .request<StudioAnnouncementDocument[] | null>({url: '/journey/announcements'})
+        .pipe(
+          map((docs) =>
+            (docs ?? []).filter(
+              (doc) =>
+                isValidAnnouncementAudience(
+                  {audience: doc.audience, studioVersion: doc.studioVersion},
+                  SANITY_VERSION,
+                ) && isValidAnnouncementRole(doc.audienceRole, currentUser?.roles),
+            ),
+          ),
+          catchError(() => []),
+        ),
+    [client.observable, currentUser?.roles],
+  )
 
-    return combineLatest([allAnnouncements$, seenAnnouncements$]).pipe(
-      map(([all, seen]) => {
-        if (seen.loading || seen.error) return {unseen: [], all: all}
-        if (!seen.value) return {unseen: all, all: all}
-        const unseen = all.filter((doc) => !seen.value?.includes(doc._id))
-        return {unseen: unseen, all: all}
-      }),
-    )
-  }, [client.observable, currentUser?.roles, seenAnnouncements$])
-
-  const announcements = useObservable(getAnnouncements$, {unseen: [], all: []})
-  const unseenAnnouncements = announcements.unseen
-  const studioAnnouncements = announcements.all
+  const studioAnnouncements = useObservable(announcements$, EMPTY)
+  const unseenAnnouncements = useMemo(
+    () =>
+      seenAnnouncements
+        ? studioAnnouncements.filter((doc) => !seenAnnouncements.includes(doc._id))
+        : EMPTY,
+    [seenAnnouncements, studioAnnouncements],
+  )
 
   const saveSeenAnnouncements = useCallback(() => {
     // Mark all the announcements as seen
@@ -146,11 +140,13 @@ function StudioAnnouncementsProviderInner({children}: StudioAnnouncementsProvide
         />
       )}
       {dialogMode && (
-        <StudioAnnouncementsDialog
-          mode={dialogMode}
-          announcements={dialogMode === 'help_menu' ? studioAnnouncements : unseenAnnouncements}
-          onClose={handleDialogClose}
-        />
+        <Suspense fallback={null}>
+          <StudioAnnouncementsDialog
+            mode={dialogMode}
+            announcements={dialogMode === 'help_menu' ? studioAnnouncements : unseenAnnouncements}
+            onClose={handleDialogClose}
+          />
+        </Suspense>
       )}
     </StudioAnnouncementContext.Provider>
   )
@@ -161,10 +157,9 @@ function StudioAnnouncementsProviderInner({children}: StudioAnnouncementsProvide
  * @hidden
  */
 export function StudioAnnouncementsProvider(props: StudioAnnouncementsProviderProps) {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const source = useSource()
+  const workspace = useWorkspace()
 
-  if (source.announcements?.enabled) {
+  if (workspace.announcements?.enabled) {
     return <StudioAnnouncementsProviderInner {...props} />
   }
   return props.children

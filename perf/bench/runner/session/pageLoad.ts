@@ -373,6 +373,7 @@ export async function runPageLoadSample(options: {
   const session = await createSessionContext(browser, running.side, running.studioUrl, {
     cpuThrottleRate: config.cpuThrottleRate,
     auth,
+    localStorage: scenario.localStorage,
   })
   const {context} = session
 

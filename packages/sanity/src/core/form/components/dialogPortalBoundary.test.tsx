@@ -33,10 +33,6 @@ vi.mock('../../hooks/useDialogStack', () => ({
   }),
 }))
 
-vi.mock('../useFormBuilder', () => ({
-  useFormBuilder: () => ({__internal: {inspectOpen: false}}),
-}))
-
 // The breadcrumbs header needs the whole form context; the dialog chrome is not under test.
 vi.mock('./breadcrumbs/DialogBreadcrumbs', () => ({
   DialogBreadcrumbs: () => <div data-testid="breadcrumbs" />,

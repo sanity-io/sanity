@@ -4,7 +4,6 @@ import {IntentLink, type IntentLinkProps} from 'sanity/router'
 import {Button, type ButtonProps} from '../../ui-components/button/Button'
 
 /**
- *
  * @hidden
  * @beta
  */

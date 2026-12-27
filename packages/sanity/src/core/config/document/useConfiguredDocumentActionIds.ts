@@ -1,6 +1,6 @@
 import {useMemo} from 'react'
 
-import {useSource} from '../../studio/source'
+import {useWorkspace} from '../../studio/workspace'
 import {
   type DocumentActionsContext,
   type DocumentActionsVersionType,
@@ -21,9 +21,8 @@ const NO_ACTION_IDS: ReadonlySet<keyof DocumentActionKeys> = new Set()
 export function useConfiguredDocumentActionIds(
   context: PartialContext<DocumentActionsContext> | null,
 ): ReadonlySet<keyof DocumentActionKeys> {
-  // oxlint-disable-next-line no-deprecated -- deprecated for external consumers; the document pane resolves document.actions from this same source instance
-  const source = useSource()
-  const resolveDocumentActions = source.document.actions
+  const workspace = useWorkspace()
+  const resolveDocumentActions = workspace.document.actions
 
   const schemaType = context?.schemaType
   const documentId = context?.documentId

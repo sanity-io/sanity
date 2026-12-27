@@ -126,6 +126,12 @@ export const sqrlScore = defineType({
               type: 'number',
             }),
             defineField({
+              name: 'changePoints30d',
+              description:
+                'Points this input added to the headline over the last 30 days; they sum to score − score 30 days ago',
+              type: 'number',
+            }),
+            defineField({
               name: 'trend',
               description:
                 "Radar's drift rule on the per-commit values: last 7 commits vs the prior 21",

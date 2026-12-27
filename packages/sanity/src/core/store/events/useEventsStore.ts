@@ -6,7 +6,6 @@ import {of} from 'rxjs'
 import {useClient} from '../../hooks/useClient'
 import {useSchema} from '../../hooks/useSchema'
 import {RELEASES_STUDIO_CLIENT_OPTIONS} from '../../releases/util/releasesClient'
-import {getDocumentVariantType} from '../../util/getDocumentVariantType'
 import {createEventsStore} from './createEventsStore'
 import {getDocumentAtRevision as getDocumentAtRevisionFunction} from './getDocumentAtRevision'
 import {
@@ -68,6 +67,8 @@ export function useEventsStore({
       }),
     [client, documentId, documentType, isLiveEdit],
   )
+  // Only read when the user picks a revision, long after the type has resolved.
+  const documentVariantType = useObservable(eventsStore.documentVariantType$, undefined)
   // Deferred (per review): these events drive the review-changes list, which
   // users don't expect to update synchronously on every edit. `revisionId` /
   // `sinceId` and the `revision` / `sinceRevision` documents are all derived
@@ -128,7 +129,6 @@ export function useEventsStore({
 
   const sinceRevision = useSyncObservable(since$, null)
 
-  const documentVariantType = documentId ? getDocumentVariantType(documentId) : undefined
   const findRangeForRevision = useCallback(
     (nextRev: string): [string | null, string | null] =>
       findRangeForRevisionPure(nextRev, {events, since, revisionId, documentVariantType}),

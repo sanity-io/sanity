@@ -1,12 +1,9 @@
 import {type SchemaType} from '@sanity/types'
 import {isValidElementType} from 'react-is'
-import {
-  getConfigContextFromSource,
-  getPublishedId,
-  type PerspectiveStack,
-  type Source,
-} from 'sanity'
+import {type PerspectiveStack, type Workspace} from 'sanity'
 
+import {getConfigContextFromWorkspace} from '../../core/config/useConfigContextFromWorkspace'
+import {getPublishedId} from '../../core/util/draftUtils'
 import {structureLocaleNamespace} from '../i18n'
 import {ComponentBuilder, type ComponentInput} from './Component'
 import {DividerBuilder} from './Divider'
@@ -38,7 +35,7 @@ import * as views from './views'
 
 /** @internal */
 export interface StructureBuilderOptions {
-  source: Source
+  workspace: Workspace
   defaultDocumentNode?: DefaultDocumentNodeResolver
   perspectiveStack: PerspectiveStack
   selectedVariantName?: string
@@ -71,13 +68,13 @@ function getDefaultStructure(context: StructureContext): ListBuilder {
 /** @internal */
 export function createStructureBuilder({
   defaultDocumentNode,
-  source,
+  workspace,
   perspectiveStack,
   selectedVariantName,
 }: StructureBuilderOptions): StructureBuilder {
-  const configContext = getConfigContextFromSource(source)
+  const configContext = getConfigContextFromWorkspace(workspace)
   const context: StructureContext = {
-    ...source,
+    ...workspace,
     getStructureBuilder: () => structureBuilder,
     resolveDocumentNode: (options) => {
       let builder =

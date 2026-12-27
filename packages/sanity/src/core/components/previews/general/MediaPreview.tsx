@@ -18,7 +18,8 @@ import {
 
 /**
  * @hidden
- * @beta */
+ * @beta
+ */
 export type MediaPreviewProps = Omit<PreviewProps<'media'>, 'renderDefault'>
 
 const DEFAULT_MEDIA_DIMENSIONS: PreviewMediaDimensions = {
@@ -30,7 +31,8 @@ const DEFAULT_MEDIA_DIMENSIONS: PreviewMediaDimensions = {
 
 /**
  * @hidden
- * @beta */
+ * @beta
+ */
 export function MediaPreview(props: MediaPreviewProps) {
   const {
     media,

@@ -1351,6 +1351,15 @@ function mergeRunsPerCommit(points: TrendPoint[]): TrendPoint[] {
   return merged.sort((a, b) => a.date.getTime() - b.date.getTime())
 }
 
+/** What a chart calls a scenario whose id reads poorly; series keys keep the id */
+const SCENARIO_DISPLAY_NAMES: Record<string, string> = {
+  visionFetch: 'Vision tool - fetch query',
+}
+
+export function scenarioDisplayName(scenario: string): string {
+  return SCENARIO_DISPLAY_NAMES[scenario] ?? scenario
+}
+
 export function buildSeries(runs: TrendRun[]): TrendSeries[] {
   const series = new Map<string, TrendSeries>()
   const push = (
@@ -1445,7 +1454,7 @@ export function buildSeries(runs: TrendRun[]): TrendSeries[] {
             ...(styledComponentsVersion ? {styledComponentsVersion} : {}),
           }
           const key = `styles:${scenario.scenario}:${pair.key}`
-          const title = `${scenario.scenario} · ${pair.title}`
+          const title = `${scenarioDisplayName(scenario.scenario)} · ${pair.title}`
           const seriesMeta = {
             group: 'styles' as const,
             goal: 'higher' as const,
@@ -1479,7 +1488,7 @@ export function buildSeries(runs: TrendRun[]): TrendSeries[] {
           // Settle reuses kind 'pageload'; the mode keeps its keys from ever
           // colliding with a real pageload metric of the same scenario.
           `${isStyleRow ? 'styles' : scenario.mode === 'settle' ? 'settle' : scenario.kind}:${scenario.scenario}:${metric.label}`,
-          `${scenario.scenario} · ${metric.label}`,
+          `${scenarioDisplayName(scenario.scenario)} · ${metric.label}`,
           metric.unit,
           {
             ...meta,

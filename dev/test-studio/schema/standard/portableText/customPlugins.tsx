@@ -11,8 +11,8 @@ import {
   defineType,
   type PortableTextPluginsProps,
   useFormValue,
-  useZIndex,
 } from 'sanity'
+import {useZIndex} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 const CONTAINER_NODES = [
   defineContainer({
@@ -539,6 +539,7 @@ export const customPlugins = defineType({
               plugins: {
                 ...props.plugins,
                 markdown: {
+                  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
                   config: {
                     // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
                     boldDecorator: ({schema}) =>
@@ -611,6 +612,7 @@ export const customPlugins = defineType({
                   plugins: {
                     ...props.plugins,
                     markdown: {
+                      // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
                       config: {
                         ...props.plugins.markdown,
                         boldDecorator: undefined,

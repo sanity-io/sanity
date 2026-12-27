@@ -17,6 +17,7 @@ import {
   useCommentOperations,
 } from '../../hooks/use-comment-operations/useCommentOperations'
 import {useCommentsClient} from '../../hooks/useCommentsClient'
+import {useCommentsApiListenerStore} from '../../store/useCommentsApiListenerStore'
 import {useCommentsStore} from '../../store/useCommentsStore'
 import {
   type CommentPostPayload,
@@ -130,6 +131,7 @@ export const CommentsProvider = memo(function CommentsProvider(props: CommentsPr
     dataset: commentsClientDataset,
     loading: type === 'task' && !addonDataset.ready,
   })
+  const commentsListenerStore = useCommentsApiListenerStore(commentsClient)
 
   const documentValue = useMemo(() => {
     if (scopeId) return editState.version
@@ -159,6 +161,7 @@ export const CommentsProvider = memo(function CommentsProvider(props: CommentsPr
     versionId,
     type,
     client: commentsClient,
+    listenerStore: commentsListenerStore,
     transactionsIdMap,
     onLatestTransactionIdReceived: handleOnLatestTransactionIdReceived,
     ready: commentsReady,
@@ -262,6 +265,12 @@ export const CommentsProvider = memo(function CommentsProvider(props: CommentsPr
     [dispatch],
   )
 
+  const handleOnCreateSuccess = useCallback(() => {
+    // Creating the comment provisions the organization store, so a listener that is waiting
+    // for the store to exist connects now instead of on its timer.
+    commentsListenerStore?.retry()
+  }, [commentsListenerStore])
+
   const handleOnCreateError = useCallback(
     (id: string, err: Error) => {
       // When an error occurs during comment creation, we update the comment state
@@ -303,6 +312,7 @@ export const CommentsProvider = memo(function CommentsProvider(props: CommentsPr
         // event from the real time listener.
         onCreate: handleOnCreate,
         onCreateError: handleOnCreateError,
+        onCreateSuccess: handleOnCreateSuccess,
         onUpdate: handleOnUpdate,
         onTransactionStart: handleOnTransactionStart,
         getCommentLink,
@@ -320,6 +330,7 @@ export const CommentsProvider = memo(function CommentsProvider(props: CommentsPr
         workspaceName,
         handleOnCreate,
         handleOnCreateError,
+        handleOnCreateSuccess,
         handleOnUpdate,
         handleOnTransactionStart,
         getCommentLink,

@@ -1,6 +1,6 @@
 /**
  * SQRL inputs: what each one reads from a projected `benchRun` and the frozen
- * constants of formula version 1. The derivation and the measurements behind
+ * constants of formula version 3. The derivation and the measurements behind
  * every constant are in SPEC.md, "SQRL score".
  */
 
@@ -52,13 +52,15 @@ export interface SqrlInputDefinition {
   key: string
   label: string
   pillar: Exclude<SqrlPillarKey, 'reliability'>
+  /** Relative share within its pillar (default 1); split inputs share one equal slot. */
+  pillarWeight?: number
   unit: SqrlUnit
   /** Host-calibration exponent: value × (REFERENCE_CALIBRATION_MS / calibrationMs)^beta. */
   beta: number
   extract: (run: SqrlRun) => SqrlPart[] | null
 }
 
-export const FORMULA_VERSION = 1
+export const FORMULA_VERSION = 3
 export const REFERENCE_CALIBRATION_MS = 7
 /** Rolling-median length and reference-window length, in commits. */
 export const COMMIT_WINDOW = 7
@@ -182,10 +184,6 @@ function resourceInput(key: ResourceKey): (run: SqrlRun) => SqrlPart[] | null {
           : null
       }),
     )
-}
-
-function totalJsInput(run: SqrlRun): SqrlPart[] | null {
-  return run.totalJsBytes ? [{value: run.totalJsBytes, calibrationMs: null, epsilon: 0}] : null
 }
 
 /** Least-squares slope per minute, as `slopePerMinute` in tools/trends/data.ts, from `firstMinute` on. */
@@ -412,12 +410,22 @@ export const SQRL_INPUTS: readonly SqrlInputDefinition[] = [
     extract: singleString('pageload', 'boot-cold · boot JS'),
   },
   {
-    key: 'totalJs',
-    label: 'Total JS',
+    key: 'loginBootJs',
+    label: 'Boot JS, loginReady (boot-cold)',
     pillar: 'memory',
+    pillarWeight: 0.5,
     unit: 'bytes',
     beta: 0,
-    extract: totalJsInput,
+    extract: metricInput(['loginReady'], 'pageload', null, 'boot-cold · boot JS'),
+  },
+  {
+    key: 'toolBootJs',
+    label: 'Boot JS, toolReady (boot-cold)',
+    pillar: 'memory',
+    pillarWeight: 0.5,
+    unit: 'bytes',
+    beta: 0,
+    extract: metricInput(['toolReady'], 'pageload', null, 'boot-cold · boot JS'),
   },
   {
     key: 'pageCss',

@@ -1,22 +1,34 @@
 import {
   type EditorSelection,
-  type HotkeyOptions,
-  type OnCopyFn,
-  type OnPasteFn,
   PortableTextEditable,
   type PortableTextEditableProps,
   type RangeDecoration,
 } from '@portabletext/editor'
 import {type Path} from '@sanity/types'
-import {BoundaryElementProvider, useBoundaryElement, useGlobalKeyDown, useLayer} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
-import {type ReactNode, useCallback, useMemo, useState} from 'react'
-import {css, styled} from 'styled-components'
+import {
+  BoundaryElementProvider,
+  useBoundaryElement,
+  useGlobalKeyDown,
+  useLayer,
+  useTheme_v2 as useThemeV2,
+} from '@sanity/ui'
+import {clsx} from 'clsx'
+import {
+  type ComponentProps,
+  type CSSProperties,
+  type ReactNode,
+  useCallback,
+  useMemo,
+  useState,
+} from 'react'
 
 import {TooltipDelayGroupProvider} from '../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {PresenceOverlay} from '../../../presence/overlay/PresenceOverlay'
+import {type OnPasteFn, type PortableTextInputProps} from '../../types/inputProps'
 import {useFormBuilder} from '../../useFormBuilder'
+import {usePortableTextMemberSchemaTypes} from './contexts/PortableTextMemberSchemaTypes'
+import {placeholderColorVar, placeholderWrapper} from './Editor.css'
 import {
   EditableCard,
   EditableContent,
@@ -25,6 +37,8 @@ import {
   Scroller,
   ToolbarCard,
 } from './Editor.styles'
+import {type PortableTextInputHotkeys} from './hooks/useHotKeys'
+import {useInitialSelection} from './hooks/useInitialSelection'
 import {useScrollSelectionIntoView} from './hooks/useScrollSelectionIntoView'
 import {useSpellCheck} from './hooks/useSpellCheck'
 import {Toolbar} from './toolbar/Toolbar'
@@ -35,22 +49,33 @@ const noOutlineStyle = {outline: 'none'} as const
 // This is used to determine whether this editor should apply document pane specific styling.
 const FORM_BUILDER_DEFAULT_ID = 'root'
 
-const PlaceholderWrapper = styled.span((props) => {
-  const {color} = getTheme_v2(props.theme)
-  return css`
-    color: ${color.input.default.enabled.placeholder};
-  `
-})
+function PlaceholderWrapper(props: ComponentProps<'span'>) {
+  const {className, style, ...rest} = props
+  const {color} = useThemeV2()
+
+  return (
+    <span
+      {...rest}
+      className={clsx(placeholderWrapper, className)}
+      style={
+        {
+          [placeholderColorVar]: color.input.default.enabled.placeholder,
+          ...style,
+        } as CSSProperties
+      }
+    />
+  )
+}
 
 interface EditorProps {
   elementRef: React.RefObject<HTMLDivElement | null>
   hideToolbar?: boolean
-  hotkeys: HotkeyOptions
+  hotkeys: PortableTextInputHotkeys
   initialSelection?: EditorSelection
   isActive: boolean
   isFullscreen: boolean
   isOneLine: boolean
-  onCopy?: OnCopyFn
+  onCopy?: PortableTextInputProps['onCopy']
   onItemOpen: (path: Path) => void
   onPaste?: OnPasteFn
   onToggleFullscreen: () => void
@@ -120,32 +145,44 @@ export function Editor(props: EditorProps): ReactNode {
   const spellCheck = useSpellCheck()
 
   const scrollSelectionIntoView = useScrollSelectionIntoView(scrollElement)
+  const schemaTypes = usePortableTextMemberSchemaTypes()
+
+  useInitialSelection(initialSelection)
 
   const editable = useMemo(() => {
     const editableProps = {
       'aria-describedby': ariaDescribedBy,
+      // oxlint-disable-next-line no-deprecated -- custom hotkeys receive the React event and a PortableTextEditor, which keyboard.keydown Behaviors do not carry
       hotkeys,
+      // oxlint-disable-next-line no-deprecated -- the deprecated onCopy input prop receives the React clipboard event, which clipboard.copy Behaviors do not carry
       onCopy,
-      onPaste,
+      // Hands the deprecated onPaste input prop Studio's schema types instead of the editor's schema
+      // oxlint-disable-next-line no-deprecated -- that handler receives the React clipboard event, which clipboard.paste Behaviors do not carry
+      'onPaste': onPaste && ((data) => onPaste({...data, schemaTypes})),
       rangeDecorations,
       'ref': elementRef,
       renderPlaceholder,
       scrollSelectionIntoView,
-      'selection': initialSelection,
       spellCheck,
       'style': noOutlineStyle,
     } satisfies PortableTextEditableProps
 
-    return <PortableTextEditable {...editableProps} />
+    return (
+      <PortableTextEditable
+        // Stable CSS hook for styling the Portable Text editable area. Public contract: do not rename or remove.
+        data-sanity-portable-text-editable=""
+        {...editableProps}
+      />
+    )
   }, [
     ariaDescribedBy,
     elementRef,
     hotkeys,
-    initialSelection,
     onCopy,
     onPaste,
     rangeDecorations,
     renderPlaceholder,
+    schemaTypes,
     scrollSelectionIntoView,
     spellCheck,
   ])
@@ -178,13 +215,20 @@ export function Editor(props: EditorProps): ReactNode {
     <Root
       data-fullscreen={isFullscreen}
       data-testid="pt-editor"
+      // Stable CSS hook for styling the Portable Text editor root. Public contract: do not rename or remove.
+      data-sanity-portable-text-editor=""
       ref={setRootElement}
       $isOneLine={isOneLine}
     >
       {isActive && !hideToolbar && (
         <BoundaryElementProvider element={isFullscreen ? rootElement : boundaryElement}>
           <TooltipDelayGroupProvider>
-            <ToolbarCard data-testid="pt-editor__toolbar-card" shadow={1}>
+            <ToolbarCard
+              data-testid="pt-editor__toolbar-card"
+              // Stable CSS hook for styling the Portable Text toolbar. Public contract: do not rename or remove.
+              data-sanity-portable-text-toolbar=""
+              shadow={1}
+            >
               <Toolbar
                 collapsible={collapsibleToolbar}
                 hotkeys={hotkeys}
@@ -199,7 +243,12 @@ export function Editor(props: EditorProps): ReactNode {
       )}
 
       <EditableCard flex={1} tone={readOnly ? 'transparent' : 'default'}>
-        <Scroller ref={setScrollElement} data-testid="pt-editor__scroller">
+        <Scroller
+          ref={setScrollElement}
+          data-testid="pt-editor__scroller"
+          // Stable CSS hook for styling the Portable Text scroller. Public contract: do not rename or remove.
+          data-sanity-portable-text-scroller=""
+        >
           {/*
            * The presence cursors of other users register with the surrounding presence overlay
            * (the document pane's), which shows their avatar at the edge of this scroller when a

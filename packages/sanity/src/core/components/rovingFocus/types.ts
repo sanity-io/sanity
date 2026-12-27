@@ -1,11 +1,13 @@
 /**
  * @hidden
- * @beta */
+ * @beta
+ */
 export type RovingFocusNavigationType = 'arrows' | 'tab'
 
 /**
  * @hidden
- * @beta */
+ * @beta
+ */
 export interface RovingFocusProps {
   direction?: 'horizontal' | 'vertical'
   initialFocus?: 'first' | 'last'

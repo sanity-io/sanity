@@ -6,7 +6,6 @@ export const SQRL_RUNS_QUERY = `*[_type == "benchRun" && mode == "absolute" && g
   startedAt,
   git{sha, committedAt},
   runner{calibrationMs, cpuModel},
-  "totalJsBytes": bundle.experiment.totalJsBytes,
   "scenarios": scenarios[]{
     scenario,
     kind,

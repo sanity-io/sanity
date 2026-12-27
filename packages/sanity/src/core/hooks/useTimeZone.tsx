@@ -3,11 +3,9 @@ import {type ClientError} from '@sanity/client'
 import {useToast} from '@sanity/ui/toast'
 import {sanitizeLocale} from '@sanity/util/legacyDateFormat'
 import {format as dateFnsFormat} from 'date-fns/format'
-import {useCallback, useEffect, useMemo, useState} from 'react'
-import {useSyncObservable} from 'react-rx'
-import {startWith} from 'rxjs/operators'
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 
-import {useKeyValueStore} from '../store/datastores'
+import {useStudioPreference} from '../store/preferences/useStudioPreference'
 import {DATE_FORMAT} from '../studio/timezones/constants'
 import ToastDescription from '../studio/timezones/toastDescription/ToastDescription'
 import {type NormalizedTimeZone} from '../studio/timezones/types'
@@ -30,10 +28,6 @@ function createTZDateFromComponents(date: Date, timeZone: string): TZDate {
   )
 }
 
-const TimeZoneEvents = {
-  update: 'timeZoneEventUpdate' as const,
-}
-
 export type TimeZoneScopeType = 'scheduledPublishing' | 'contentReleases' | 'input'
 
 type NoIdRequiredTypes = 'scheduledPublishing' | 'contentReleases'
@@ -51,11 +45,15 @@ type InputScope = {
   relativeDate?: Date // offsets can change over time, so we use a relative date to get the offset
 }
 
+/**
+ * Which stored time zone preference a date belongs to: content releases, scheduled publishing,
+ * or a single input.
+ *
+ * @internal
+ */
 export type TimeZoneScope = ReleasesOrScheduledPublishingScope | InputScope
 
-const debug = debugWithName('useScheduleOperation')
-
-export const timeZoneLocalStorageNamespace = 'studio.timezone.'
+const debug = debugWithName('useTimeZone')
 
 const timeZoneCache = new Map<string, NormalizedTimeZone[]>()
 const offsetCache = new Map<
@@ -158,10 +156,10 @@ function getGloballyCachedTimeZones(locale: string, relativeDate?: Date): Normal
   return computedTimeZones
 }
 
-export const TIME_ZONE_SCOPE_TYPE = {
-  scheduledPublishing: 'scheduled-publishing',
-  contentReleases: 'content-releases',
-  input: 'input',
+function preferenceKeyFor(scope: TimeZoneScope) {
+  if (scope.type === 'input') return `studio.timezone.input.${scope.id}` as const
+  if (scope.type === 'scheduledPublishing') return 'studio.timezone.scheduled-publishing'
+  return 'studio.timezone.content-releases'
 }
 
 /**
@@ -172,16 +170,12 @@ export const TIME_ZONE_SCOPE_TYPE = {
  */
 export const useTimeZone = (scope: TimeZoneScope) => {
   const toast = useToast()
-  const keyValueStore = useKeyValueStore()
+  const {value: storedTimeZone, set: setStoredTimeZone} = useStudioPreference(
+    preferenceKeyFor(scope),
+  )
   const currentLocale = navigator.language
   const {defaultTimeZone} = scope
 
-  // used for the key to match formatting in cellar
-  const type = TIME_ZONE_SCOPE_TYPE[scope.type]
-  const keyStoreId =
-    'id' in scope
-      ? `${timeZoneLocalStorageNamespace}${type}.${scope.id}`
-      : `${timeZoneLocalStorageNamespace}${type}`
   const relativeDate = 'relativeDate' in scope ? scope.relativeDate : undefined
 
   // Check for legacy localStorage key and migrate if needed
@@ -193,15 +187,14 @@ export const useTimeZone = (scope: TimeZoneScope) => {
       const legacyValue = localStorage.getItem(legacyKey)
 
       if (legacyValue) {
-        // Migrate the value to key-value store
         const scheduledPublishingValue = JSON.parse(legacyValue)
-        void keyValueStore.setKey(keyStoreId, scheduledPublishingValue.name)
+        void setStoredTimeZone(scheduledPublishingValue.name)
         // Remove the legacy key
         localStorage.removeItem(legacyKey)
       }
     }
     // oxlint-disable-next-line react/exhaustive-effect-dependencies -- pre-existing violation, to be fixed in a follow-up
-  }, [scope.type, keyValueStore, keyStoreId, currentLocale, relativeDate])
+  }, [scope.type, setStoredTimeZone, currentLocale, relativeDate])
 
   const allTimeZones: NormalizedTimeZone[] = useMemo(() => {
     return getGloballyCachedTimeZones(currentLocale, relativeDate)
@@ -213,16 +206,6 @@ export const useTimeZone = (scope: TimeZoneScope) => {
       : undefined
     return normalizedDefaultTimezone
   }, [allTimeZones, defaultTimeZone])
-
-  const keyValueTimeZone$ = useMemo(
-    () => keyValueStore.getKey(keyStoreId).pipe(startWith(null)),
-    [keyValueStore, keyStoreId],
-  )
-
-  // Kept synchronous: `getStoredTimeZone` migrates legacy values by writing
-  // back to the key-value store, so a deferred snapshot could trigger stale or
-  // redundant writes after the store has already advanced.
-  const storedTimeZone = useSyncObservable(keyValueTimeZone$, null)
 
   const getStoredTimeZone = useCallback((): NormalizedTimeZone | undefined => {
     if (!storedTimeZone) return undefined
@@ -240,7 +223,7 @@ export const useTimeZone = (scope: TimeZoneScope) => {
 
       const fallbackTimeZone = allTimeZones.find((tz) => tz.offset === wholeTimeZone?.offset)
       if (fallbackTimeZone) {
-        void keyValueStore.setKey(keyStoreId, fallbackTimeZone.name)
+        void setStoredTimeZone(fallbackTimeZone.name)
         return fallbackTimeZone
       }
       return undefined
@@ -250,7 +233,7 @@ export const useTimeZone = (scope: TimeZoneScope) => {
     } catch {
       return undefined
     }
-  }, [allTimeZones, keyStoreId, keyValueStore, storedTimeZone])
+  }, [allTimeZones, setStoredTimeZone, storedTimeZone])
 
   const getLocalTimeZone = useCallback((): NormalizedTimeZone => {
     const localTzName = Intl.DateTimeFormat().resolvedOptions().timeZone
@@ -270,21 +253,19 @@ export const useTimeZone = (scope: TimeZoneScope) => {
 
   const [timeZone, setTimeZone] = useState<NormalizedTimeZone>(() => getInitialTimeZone())
 
+  const initialTimeZoneName = useRef<string | undefined>(undefined)
   useEffect(() => {
-    // oxlint-disable-next-line react/no-deriving-state-in-effects, react/set-state-in-effect -- @todo fix later
-    setTimeZone(getInitialTimeZone())
-  }, [getInitialTimeZone])
-
-  useEffect(() => {
-    const handler = () => {
-      setTimeZone(getInitialTimeZone())
-    }
-
-    window.addEventListener(TimeZoneEvents.update, handler)
-    return () => {
-      window.removeEventListener(TimeZoneEvents.update, handler)
-    }
-  }, [getInitialTimeZone])
+    const initialTimeZone = getInitialTimeZone()
+    const initialChanged = initialTimeZoneName.current !== initialTimeZone.name
+    initialTimeZoneName.current = initialTimeZone.name
+    // A new date only rebuilds the zone list with that day's offsets, so keep the selected zone,
+    // which isn't stored when the instance cannot store the preference
+    setTimeZone((current) =>
+      initialChanged
+        ? initialTimeZone
+        : (allTimeZones.find((tz) => tz.name === current.name) ?? initialTimeZone),
+    )
+  }, [getInitialTimeZone, allTimeZones])
 
   const formatDateTz = useCallback(
     ({
@@ -331,8 +312,7 @@ export const useTimeZone = (scope: TimeZoneScope) => {
         // The try/catch wrapper instead of doing it inline in try/catch is because of the React Compiler not fully supporting the syntax yet
         const run = () => {
           if (prevTz?.name !== tz.name) {
-            void keyValueStore.setKey(keyStoreId, tz.name)
-            window.dispatchEvent(new Event(TimeZoneEvents.update))
+            void setStoredTimeZone(tz.name)
           }
 
           toast.push({
@@ -364,7 +344,7 @@ export const useTimeZone = (scope: TimeZoneScope) => {
         return tz
       })
     },
-    [keyStoreId, toast, keyValueStore],
+    [setStoredTimeZone, toast],
   )
 
   const utcToCurrentZoneDate = useCallback(

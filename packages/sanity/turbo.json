@@ -15,6 +15,10 @@
       "outputs": [
         "dist/**"
       ]
+    },
+    "check:release-tags": {
+      "dependsOn": ["build"],
+      "outputs": []
     }
   }
 }

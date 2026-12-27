@@ -7,13 +7,13 @@ import {
 } from '@sanity/types'
 import {get} from '@sanity/util/paths'
 
-import {type Source} from '../../../../config/types'
+import {type Workspace} from '../../../../config/types'
 
 export async function resolveUserDefinedFilter(ctx: {
   options: ReferenceOptions | undefined
   document: SanityDocument
   valuePath: Path
-  getClient: Source['getClient']
+  getClient: Workspace['getClient']
   perspective: StackablePerspective[]
 }): Promise<ReferenceFilterSearchOptions> {
   const {options, document, valuePath, perspective, getClient} = ctx

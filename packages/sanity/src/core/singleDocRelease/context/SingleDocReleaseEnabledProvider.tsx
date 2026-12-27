@@ -1,4 +1,4 @@
-import {useContext, useMemo} from 'react'
+import {use, useMemo} from 'react'
 import {
   SingleDocReleaseEnabledContext,
   type SingleDocReleaseEnabledContextValue,
@@ -17,9 +17,8 @@ interface SingleDocReleaseEnabledProviderProps {
 
 export function SingleDocReleaseEnabledProvider({children}: SingleDocReleaseEnabledProviderProps) {
   const {enabled: featureEnabled, isLoading, error} = useFeatureEnabled(FEATURES.singleDocRelease)
-  // `scheduledDrafts` is a per-source option while the default plugins are added to every source
-  // from the root workspace's options, so a nested source that opted out still loads this plugin
-  // and the source's own resolved flag has to be checked here
+  // The default plugins already leave this plugin out of a workspace that turns scheduled drafts
+  // off (see `getDefaultPluginsOptions`); the resolved flag is checked again as a guard
   const isWorkspaceEnabled = useScheduledDraftsEnabled()
 
   const value: SingleDocReleaseEnabledContextValue = useMemo(() => {
@@ -48,6 +47,6 @@ export function SingleDocReleaseEnabledProvider({children}: SingleDocReleaseEnab
  * @internal
  */
 export function useSingleDocReleaseEnabled(): SingleDocReleaseEnabledContextValue {
-  const context = useContext(SingleDocReleaseEnabledContext)
+  const context = use(SingleDocReleaseEnabledContext)
   return context
 }

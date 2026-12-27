@@ -7,6 +7,7 @@ import {
   isArrayOfObjectsSchemaType,
   isArraySchemaType,
   isKeyedObject,
+  isKeySegment,
   isObjectSchemaType,
   type KeyedObject,
   type NumberSchemaType,
@@ -180,7 +181,7 @@ function findDuplicateKeyEntries(array: {_key: string}[]) {
 }
 
 function hasKey<T extends object>(value: T): value is T & {_key: string} {
-  return '_key' in value
+  return isKeyedObject(value) && value._key.length > 0
 }
 
 function everyItemHasKey<T extends object>(array: T[]): array is (T & {_key: string})[] {
@@ -225,6 +226,67 @@ function membersChangedFromBaseVariant(members: readonly (ObjectMember | HiddenF
 
     return false
   })
+}
+
+const keyedArrayIndexCache = new WeakMap<readonly unknown[], Map<string, KeyedObject>>()
+
+function getKeyedArrayItem(array: unknown, key: string | undefined): KeyedObject | undefined {
+  if (!Array.isArray(array) || key === undefined) {
+    return undefined
+  }
+  let index = keyedArrayIndexCache.get(array)
+  if (!index) {
+    index = new Map()
+    for (let i = 0; i < array.length; i++) {
+      const item = array[i]
+      if (isKeyedObject(item) && !index.has(item._key)) {
+        index.set(item._key, item)
+      }
+    }
+    keyedArrayIndexCache.set(array, index)
+  }
+  return index.get(key)
+}
+
+const keyedPathBucketCache = new WeakMap<
+  readonly {path: Path}[],
+  WeakMap<Path, Map<string, {path: Path}[]>>
+>()
+
+function getKeyedPathItems<T extends {path: Path}>(
+  items: readonly T[],
+  parentPath: Path,
+  key: string,
+): T[] {
+  if (items.length === 0) {
+    return EMPTY_ARRAY as T[]
+  }
+  let byParentPath = keyedPathBucketCache.get(items)
+  if (!byParentPath) {
+    byParentPath = new WeakMap()
+    keyedPathBucketCache.set(items, byParentPath)
+  }
+  let buckets = byParentPath.get(parentPath)
+  if (!buckets) {
+    buckets = new Map()
+    const depth = parentPath.length
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i]
+      if (item.path.length > depth && startsWith(parentPath, item.path)) {
+        const segment = item.path[depth]
+        if (isKeySegment(segment)) {
+          let bucket = buckets.get(segment._key)
+          if (!bucket) {
+            bucket = []
+            buckets.set(segment._key, bucket)
+          }
+          bucket.push(item)
+        }
+      }
+    }
+    byParentPath.set(parentPath, buckets)
+  }
+  return (buckets.get(key) as T[] | undefined) ?? (EMPTY_ARRAY as T[])
 }
 
 export interface CreatePrepareFormStateOptions {
@@ -398,23 +460,15 @@ export function createPrepareFormState({
     decorator: decorators.prepareArrayOfObjectsMember,
     getPath: ({parent, arrayItem}) => [...parent.path, {_key: arrayItem._key}],
     hashInput: ({parent, arrayItem}) => {
-      const comparisonValue = Array.isArray(parent.comparisonValue)
-        ? parent.comparisonValue.find((item) => isKeyedObject(item) && item._key === arrayItem._key)
-        : undefined
-
-      const baseVariantValue = Array.isArray(parent.baseVariantValue)
-        ? parent.baseVariantValue.find(
-            (item) => isKeyedObject(item) && item._key === arrayItem._key,
-          )
-        : undefined
-
       const key = arrayItem._key
+      const comparisonValue = getKeyedArrayItem(parent.comparisonValue, key)
+      const baseVariantValue = getKeyedArrayItem(parent.baseVariantValue, key)
       const path: Path = [...parent.path, {_key: key}]
 
       return {
         changesOpen: parent.changesOpen,
-        presence: parent.presence.filter((p) => startsWith(path, p.path)),
-        validation: parent.validation.filter((v) => startsWith(path, v.path)),
+        presence: getKeyedPathItems(parent.presence, parent.path, key),
+        validation: getKeyedPathItems(parent.validation, parent.path, key),
         focusPath: startsWith(path, parent.focusPath) ? parent.focusPath : [],
         openPath: startsWith(path, parent.openPath) ? parent.openPath : [],
         value: getId(arrayItem),
@@ -531,7 +585,22 @@ export function createPrepareFormState({
       parent.selectedGroup,
     )
 
+    // Resolved before any value check: a hidden field renders nothing, not even the alert for an
+    // invalid value (array items missing `_key`, an object stored on an array field).
+    const hidden =
+      parent.hidden === true || parent.hidden?.value || parent.hidden?.children?.[field.name]?.value
+
     if (isObjectSchemaType(field.type)) {
+      if (hidden) {
+        return {
+          kind: 'hidden',
+          key: `field-${field.name}`,
+          name: field.name,
+          index: index,
+          path: fieldPath,
+        }
+      }
+
       const fieldValue = parentValue?.[field.name]
       const fieldComparisonValue = isRecord(parentComparisonValue)
         ? parentComparisonValue?.[field.name]
@@ -552,21 +621,6 @@ export function createPrepareFormState({
             resolvedValueType: resolveTypeName(fieldValue),
             value: fieldValue,
           },
-        }
-      }
-
-      const hidden =
-        parent.hidden === true ||
-        parent?.hidden?.value ||
-        parent.hidden?.children?.[field.name]?.value
-
-      if (hidden) {
-        return {
-          kind: 'hidden',
-          key: `field-${field.name}`,
-          name: field.name,
-          index: index,
-          path: fieldPath,
         }
       }
 
@@ -644,6 +698,10 @@ export function createPrepareFormState({
         collapsible: defaultCollapsedState.collapsible,
       }
     } else if (isArraySchemaType(field.type)) {
+      if (hidden) {
+        return null
+      }
+
       const fieldValue = parentValue?.[field.name] as unknown[] | undefined
       const fieldComparisonValue = isRecord(parentComparisonValue)
         ? parentComparisonValue?.[field.name]
@@ -866,12 +924,6 @@ export function createPrepareFormState({
       const fieldBaseVariantValue = isRecord(parentBaseVariantValue)
         ? parentBaseVariantValue?.[field.name]
         : undefined
-
-      // note: we *only* want to call the conditional props here, as it's handled by the prepare<Object|Array>InputProps otherwise
-      const hidden =
-        parent.hidden === true ||
-        parent.hidden?.value ||
-        parent.hidden?.children?.[field.name]?.value
 
       if (hidden) {
         return null
@@ -1318,15 +1370,10 @@ export function createPrepareFormState({
       const scopedReadOnly =
         parent.readOnly === true || parent.readOnly?.value || parent.readOnly?.children?.[key]
 
-      const comparisonValue =
-        (Array.isArray(parent.comparisonValue) &&
-          parent.comparisonValue.find((i) => i._key === arrayItem._key)) ||
-        undefined
-
-      const baseVariantValue =
-        (Array.isArray(parent.baseVariantValue) &&
-          parent.baseVariantValue.find((i) => i._key === arrayItem._key)) ||
-        undefined
+      const comparisonValue = getKeyedArrayItem(parent.comparisonValue, key)
+      const baseVariantValue = getKeyedArrayItem(parent.baseVariantValue, key)
+      const itemPresence = getKeyedPathItems(parent.presence, parent.path, key)
+      const itemValidation = getKeyedPathItems(parent.validation, parent.path, key)
 
       const itemState = prepareObjectInputState(
         {
@@ -1345,8 +1392,8 @@ export function createPrepareFormState({
           currentUser: parent.currentUser,
           collapsedPaths: scopedCollapsedPaths,
           collapsedFieldSets: scopedCollapsedFieldsets,
-          presence: parent.presence,
-          validation: parent.validation,
+          presence: itemPresence,
+          validation: itemValidation,
           fieldGroupState,
           readOnly: scopedReadOnly,
           hidden: scopedHidden,

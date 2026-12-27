@@ -141,6 +141,7 @@ export async function runSettleSession(options: {
 
   const session = await createSessionContext(browser, running.side, running.studioUrl, {
     cpuThrottleRate: config.cpuThrottleRate,
+    localStorage: scenario.localStorage,
   })
   const {context, page} = session
 

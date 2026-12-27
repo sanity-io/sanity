@@ -29,6 +29,7 @@ import {useScheduledDraftsEnabled} from '../../../singleDocRelease/hooks/useSche
 import {CONTENT_RELEASES_TIME_ZONE_SCOPE} from '../../../studio/constants'
 import {useWorkspace} from '../../../studio/workspace'
 import {isCardinalityOneRelease, isPausedCardinalityOneRelease} from '../../../util/releaseUtils'
+import {useAllVariants} from '../../../variants/store/useAllVariants'
 import {CreateReleaseDialog} from '../../components/dialog/CreateReleaseDialog'
 import {useReleasesUpsell} from '../../contexts/upsell/useReleasesUpsell'
 import {useCreateReleaseAvailability} from '../../hooks/useCreateReleaseAvailability'
@@ -78,6 +79,17 @@ const DEFAULT_ARCHIVED_RELEASES_OVERVIEW_SORT: TableSort = {
   column: 'lastActivity',
   direction: 'desc',
 }
+const DEFAULT_ARCHIVED_SCHEDULED_DRAFTS_OVERVIEW_SORT: TableSort = {
+  column: 'publishAt',
+  direction: 'desc',
+}
+
+function getDefaultTableSort(cardinalityView: CardinalityView, releaseGroupMode: Mode): TableSort {
+  if (releaseGroupMode !== 'archived') return DEFAULT_RELEASES_OVERVIEW_SORT
+  return cardinalityView === 'drafts'
+    ? DEFAULT_ARCHIVED_SCHEDULED_DRAFTS_OVERVIEW_SORT
+    : DEFAULT_ARCHIVED_RELEASES_OVERVIEW_SORT
+}
 
 function toLocalDateComponents(utcDate: Date, utcToZoneDate: (date: Date) => Date): Date {
   const tz = utcToZoneDate(utcDate)
@@ -91,9 +103,11 @@ export function ReleasesOverview() {
     useReleasesUpsell()
   const {mode: scheduledDraftsMode} = useSingleDocReleaseEnabled()
   const isScheduledDraftsEnabled = useScheduledDraftsEnabled()
-  const {document, releases: releasesConfig} = useWorkspace()
+  const {document, releases: releasesConfig, beta} = useWorkspace()
   const isReleasesEnabled = Boolean(releasesConfig?.enabled)
   const isDraftModelEnabled = document?.drafts?.enabled
+  const variantsEnabled = Boolean(beta?.variants?.enabled)
+  const {byId: variantsById, loading: variantsLoading} = useAllVariants()
 
   const router = useRouter()
   const navigateRef = useRef(router.navigate)
@@ -473,18 +487,16 @@ export function ReleasesOverview() {
 
   const tableColumns = useMemo(() => {
     if (cardinalityView === 'drafts') {
-      return scheduledDraftsOverviewColumnDefs(t, releaseGroupMode)
+      return scheduledDraftsOverviewColumnDefs(t, releaseGroupMode, {
+        variantsById: variantsEnabled ? variantsById : undefined,
+        variantsLoading: variantsEnabled && variantsLoading,
+      })
     }
     return releasesOverviewColumnDefs(t, releaseGroupMode)
-  }, [cardinalityView, releaseGroupMode, t])
+  }, [cardinalityView, releaseGroupMode, t, variantsEnabled, variantsById, variantsLoading])
 
   const hasBannerAboveTable =
     showReleaseNotFound || showDraftsDisabledBanner || showConfirmActiveScheduledDraftsBanner
-
-  const isArchivedReleasesView = releaseGroupMode === 'archived' && cardinalityView === 'releases'
-  const defaultTableSort = isArchivedReleasesView
-    ? DEFAULT_ARCHIVED_RELEASES_OVERVIEW_SORT
-    : DEFAULT_RELEASES_OVERVIEW_SORT
 
   const releasesEmptyStateComponent = useCallback(
     () => <ReleasesEmptyState createReleaseButton={createReleaseButton} />,
@@ -596,9 +608,10 @@ export function ReleasesOverview() {
               overflow="auto"
             >
               <Table<TableRelease>
-                // for resetting filter and sort on table when filer changed
-                key={releaseFilterDate ? 'by_date' : releaseGroupMode}
-                defaultSort={defaultTableSort}
+                // Resets the table's search and sort, which it only takes from `defaultSort` when it
+                // mounts, when the date filter is set or cleared, or the view or group changes
+                key={`${releaseFilterDate ? 'by_date' : 'all'}-${cardinalityView}-${releaseGroupMode}`}
+                defaultSort={getDefaultTableSort(cardinalityView, releaseGroupMode)}
                 loading={loadingTableData}
                 data={filteredReleases}
                 columnDefs={tableColumns}

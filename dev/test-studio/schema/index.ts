@@ -69,6 +69,7 @@ import {hiddenCurrentUserTest} from './debug/hiddenCurrentUserTest'
 import {hiddenFieldValidationTypes} from './debug/hiddenFieldValidation'
 import {customBlock, hoistedPt, hoistedPtDocument} from './debug/hoistedPt'
 import {initialValuesTest, superlatives} from './debug/initialValuesTest'
+import {inspectorMenuItemsTestType} from './debug/inspectorMenuItems'
 import {inspectorsTestType} from './debug/inspectors'
 import invalidPreviews from './debug/invalidPreviews'
 import {issue4516AddFilterIntentLink} from './debug/issue4516AddFilterIntentLink'
@@ -125,6 +126,7 @@ import {virtualizationInObject} from './debug/virtualizationInObject'
 import {v3docs} from './docs/v3'
 import {documentInternationalizationTest} from './externalPlugins/documentInternationalization'
 import internationalizedArray from './externalPlugins/internationalizedArray'
+import {groqLintPlaygroundTypes} from './groqLintPost'
 import house from './house'
 import playlist from './playlist'
 import playlistTrack from './playlistTrack'
@@ -286,6 +288,7 @@ export function createSchemaTypes(projectId: string) {
     initialValuesTest,
     superlatives,
     inspectorsTestType,
+    inspectorMenuItemsTestType,
     invalidPreviews,
     presenceDebug,
     issue4516AddFilterIntentLink,
@@ -369,6 +372,7 @@ export function createSchemaTypes(projectId: string) {
     // Other documents
     author,
     book,
+    ...groqLintPlaygroundTypes,
     species,
     house,
     playlist,

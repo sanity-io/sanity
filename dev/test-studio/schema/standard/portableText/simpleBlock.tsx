@@ -256,5 +256,20 @@ export default defineType({
         }),
       ],
     }),
+    // Rendered as a checkbox list, at the end of the form so it starts below the fold. The
+    // Presentation preview binds it by field path: clicking it there scrolls the form to it.
+    defineField({
+      name: 'categories',
+      title: 'Categories',
+      type: 'array',
+      of: [defineArrayMember({type: 'string'})],
+      options: {
+        list: [
+          {title: 'News', value: 'news'},
+          {title: 'Opinion', value: 'opinion'},
+          {title: 'Reviews', value: 'reviews'},
+        ],
+      },
+    }),
   ],
 })

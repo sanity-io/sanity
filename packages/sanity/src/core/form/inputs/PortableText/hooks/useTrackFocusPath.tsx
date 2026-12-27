@@ -4,7 +4,7 @@ import {
   usePortableTextEditor,
   usePortableTextEditorSelection,
 } from '@portabletext/editor'
-import {getEnclosingBlock, getSpan} from '@portabletext/editor/traversal'
+import {getEnclosingBlock, getSpan} from '@portabletext/traversal'
 import {type Path} from '@sanity/types'
 import {isEqual} from '@sanity/util/paths'
 import {useLayoutEffect, useRef} from 'react'

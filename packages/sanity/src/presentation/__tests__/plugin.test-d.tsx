@@ -11,6 +11,15 @@ describe('presentationTool()', () => {
     assertType<PresentationToolPluginType>(presentationTool({previewUrl: 'https://example.com'}))
   })
 
+  describe('options.defaultDocumentPanelOpen', () => {
+    test('can hide the document panel by default', () => {
+      assertType<PresentationPluginOptions>({
+        defaultDocumentPanelOpen: false,
+        previewUrl: 'http://localhost:3000',
+      })
+    })
+  })
+
   describe('options.allowOrigins', () => {
     test('allow can be set', () => {
       assertType<PresentationPluginOptions>({
@@ -115,38 +124,28 @@ describe('presentationTool()', () => {
         },
       })
     })
+    test('cannot be a function', () => {
+      // @ts-expect-error the function form of previewUrl is not supported
+      assertType<PreviewUrlOption>(async () => 'https://example.com')
+    })
     describe('deprecated legacy options', () => {
-      test('can be an async function', () => {
-        assertType<PreviewUrlOption>(
-          async ({
-            client,
-            previewUrlSecret,
-            studioPreviewPerspective,
-            previewSearchParam,
-            studioBasePath,
-          }) => {
-            assertType<SanityClient>(client)
-            assertType<string>(previewUrlSecret)
-            assertType<string>(studioPreviewPerspective)
-            assertType<string | null | undefined>(previewSearchParam)
-            assertType<string | null | undefined>(studioBasePath)
-            return 'https://example.com'
-          },
-        )
-      })
       test('can pass object with origin', () => {
         assertType<PreviewUrlOption>({
+          // oxlint-disable-next-line no-deprecated -- tests deprecated legacy option
           origin: 'http://localhost:3000',
         })
       })
       test('can pass object with preview', () => {
         assertType<PreviewUrlOption>({
+          // oxlint-disable-next-line no-deprecated -- tests deprecated legacy option
           preview: '/',
         })
       })
       test('can pass object with origin, and preview', () => {
         assertType<PreviewUrlOption>({
+          // oxlint-disable-next-line no-deprecated -- tests deprecated legacy option
           origin: 'http://localhost:3000',
+          // oxlint-disable-next-line no-deprecated -- tests deprecated legacy option
           preview: '/',
         })
       })
@@ -159,6 +158,7 @@ describe('presentationTool()', () => {
       })
       test('can pass object with draftMode', () => {
         assertType<PreviewUrlOption>({
+          // oxlint-disable-next-line no-deprecated -- tests deprecated legacy option
           draftMode: {
             // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
             enable: '/api/draft-mode/enable',

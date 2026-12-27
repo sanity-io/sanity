@@ -26,6 +26,8 @@ interface CreateOperationProps {
   getThreadLength?: (threadId: string) => number
   onCreate?: (comment: CommentPostPayload) => void
   onCreateError: (id: string, error: Error) => void
+  /** Called once the comment has been created. The organization store exists from here. */
+  onCreateSuccess?: () => void
   workspace: string
 }
 
@@ -43,6 +45,7 @@ export async function createOperation(props: CreateOperationProps): Promise<void
     getThreadLength,
     onCreate,
     onCreateError,
+    onCreateSuccess,
     workspace,
   } = props
 
@@ -217,4 +220,6 @@ export async function createOperation(props: CreateOperationProps): Promise<void
     onCreateError?.(nextComment._id, err)
     throw err
   }
+
+  onCreateSuccess?.()
 }

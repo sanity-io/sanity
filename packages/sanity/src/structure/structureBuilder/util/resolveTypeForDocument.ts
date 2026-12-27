@@ -1,8 +1,11 @@
 import {type SanityClient} from '@sanity/client'
-import {DEFAULT_STUDIO_CLIENT_OPTIONS, getPublishedId, type SourceClientOptions} from 'sanity'
+import {type WorkspaceClientOptions} from 'sanity'
+
+import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../core/studioClient'
+import {getPublishedId} from '../../../core/util/draftUtils'
 
 export async function resolveTypeForDocument(
-  getClient: (options: SourceClientOptions) => SanityClient,
+  getClient: (options: WorkspaceClientOptions) => SanityClient,
   id: string,
 ): Promise<string | undefined> {
   const query = '*[sanity::versionOf($publishedId)][0]._type'

@@ -1,15 +1,12 @@
+import {useEffect, useRef} from 'react'
 import {type Tool, useClient} from 'sanity'
 
+import {useVisionTelemetry} from './__telemetry__/useVisionTelemetry'
 import {DEFAULT_API_VERSION} from './apiVersions'
-import {VisionGui} from './components/VisionGui'
 import {VisionContainer} from './containers/VisionContainer'
 import {VisionErrorBoundary} from './containers/VisionErrorBoundary'
+import {VisionRedesign} from './redesign/components/VisionRedesign'
 import {type VisionConfig} from './types'
-
-// The redesign (`./vista`) is switched off for everyone, whatever `beta.redesign.enabled` says:
-// its `@sanity-labs/groq-wasm` dependency breaks in some browsers. Nothing outside `./vista` may
-// import from it, so neither the redesign nor the WebAssembly module end up in the bundle. To
-// restore it, bring back the experience switch from #14894 here and in `SanityVision.test.tsx`.
 
 interface SanityVisionProps {
   tool: Tool<VisionConfig>
@@ -22,10 +19,19 @@ function SanityVision(props: SanityVisionProps) {
     ...props.tool.options,
   }
 
+  const telemetry = useVisionTelemetry()
+  // Once per mount: an `<Activity>` reveal re-runs effects without remounting
+  const openedRef = useRef(false)
+  useEffect(() => {
+    if (openedRef.current) return
+    openedRef.current = true
+    telemetry.opened('redesign')
+  }, [telemetry])
+
   return (
     <VisionErrorBoundary>
       <VisionContainer client={client} config={config}>
-        {(loaded) => <VisionGui {...loaded} client={client} config={config} />}
+        {(loaded) => <VisionRedesign {...loaded} config={config} />}
       </VisionContainer>
     </VisionErrorBoundary>
   )

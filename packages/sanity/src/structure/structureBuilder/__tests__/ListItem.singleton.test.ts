@@ -1,7 +1,7 @@
 import {type SchemaPluginOptions} from 'sanity'
 import {describe, expect, it} from 'vitest'
 
-import {getMockSource} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
+import {getMockWorkspace} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
 import {createStructureBuilder} from '../createStructureBuilder'
 import {type DocumentListItem} from '../DocumentListItem'
 import {type ListItemBuilder} from '../ListItem'
@@ -43,7 +43,7 @@ const mockSchema: SchemaPluginOptions = {
 }
 
 async function createBuilder(): Promise<StructureBuilder> {
-  const source = await getMockSource({
+  const workspace = await getMockWorkspace({
     config: {
       schema: mockSchema,
       document: {
@@ -68,7 +68,7 @@ async function createBuilder(): Promise<StructureBuilder> {
       },
     },
   })
-  return createStructureBuilder({source, perspectiveStack: []})
+  return createStructureBuilder({workspace, perspectiveStack: []})
 }
 
 describe('ListItemBuilder.singleton()', () => {
@@ -157,6 +157,58 @@ describe('ListItemBuilder.singleton()', () => {
     // id from its id; the definition id (unique by construction) is right.
     expect(item.id).toBe('settingsSingleton')
     expect((item.child as DocumentNode).options.id).toBe('settingsDocument')
+  })
+
+  it('carries the singleton document id without setting _id', async () => {
+    const S = await createBuilder()
+    const item = S.listItem().singleton('settingsSingleton').serialize()
+
+    expect(item).toMatchObject({singletonDocumentId: 'settingsDocument'})
+    expect('_id' in item).toBe(false)
+  })
+
+  it('keeps the singleton document id when the id is overridden after singleton()', async () => {
+    const S = await createBuilder()
+    const item = S.listItem().singleton('settingsSingleton').id('custom').serialize()
+
+    expect(item).toMatchObject({id: 'custom', singletonDocumentId: 'settingsDocument'})
+  })
+
+  it('clears the singleton document id when the child is overridden after singleton()', async () => {
+    const S = await createBuilder()
+    const item = S.listItem()
+      .singleton('settingsSingleton')
+      .child(S.documentTypeList('article'))
+      .serialize()
+
+    expect(item.singletonDocumentId).toBeUndefined()
+  })
+
+  it('clears the singleton document id when the schema type is overridden after singleton()', async () => {
+    const S = await createBuilder()
+    const item = S.listItem().singleton('settingsSingleton').schemaType('article').serialize()
+
+    expect(item.singletonDocumentId).toBeUndefined()
+  })
+
+  it('carries the document id when id equals documentId', async () => {
+    const S = await createBuilder()
+    const item = S.listItem().singleton('siteSettings').serialize()
+
+    expect(item).toMatchObject({singletonDocumentId: 'siteSettings'})
+  })
+
+  it('carries the singleton document id on every item of list().singletons()', async () => {
+    const S = await createBuilder()
+    const list = S.list()
+      .id('singletons')
+      .singletons(['siteSettings', 'settingsSingleton'])
+      .serialize()
+
+    expect(list.items).toMatchObject([
+      {singletonDocumentId: 'siteSettings'},
+      {singletonDocumentId: 'settingsDocument'},
+    ])
   })
 })
 

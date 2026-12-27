@@ -11,10 +11,14 @@ import {type DocumentPaneContextValue} from '../DocumentPaneContext'
 import {useDocumentPane} from '../useDocumentPane'
 import {DocumentStatusBarActions} from './DocumentStatusBarActions'
 
-vi.mock('sanity', async (importOriginal) => ({
-  ...(await importOriginal()),
-  usePausedScheduledDraft: vi.fn(() => ({isPaused: false, currentRelease: undefined})),
-}))
+// The component imports the hook relatively (it is an internal), so the source module is mocked
+vi.mock(
+  '../../../../core/singleDocRelease/hooks/usePausedScheduledDraft',
+  async (importOriginal) => ({
+    ...(await importOriginal()),
+    usePausedScheduledDraft: vi.fn(() => ({isPaused: false, currentRelease: undefined})),
+  }),
+)
 
 vi.mock('../useDocumentPane', () => ({
   useDocumentPane: vi.fn(),
@@ -119,12 +123,23 @@ describe('DocumentStatusBarActions', () => {
     expect(screen.queryByTestId('action-menu-button')).not.toBeInTheDocument()
   })
 
+  it('greys every action when the bar is disabled', () => {
+    render(
+      <DocumentActionsStateContext.Provider value={[PUBLISH_ACTION]}>
+        <DocumentStatusBarActions disabled />
+      </DocumentActionsStateContext.Provider>,
+      {wrapper: TestProvider},
+    )
+
+    expect(screen.getByTestId('action-publish')).toBeDisabled()
+  })
+
   describe('live-edit documents', () => {
     beforeEach(() => {
       const value = buildDocumentPaneValue()
       mockUseDocumentPane.mockReturnValue({
         ...value,
-        editState: {...value.editState!, liveEdit: true, draft: null},
+        editState: {...value.editState!, liveEdit: true, liveEditSchemaType: true, draft: null},
       })
     })
 
@@ -139,6 +154,46 @@ describe('DocumentStatusBarActions', () => {
     })
 
     it('keeps a Sanity-defined first action in the menu', () => {
+      renderActions([
+        {label: 'Duplicate', onHandle: vi.fn(), action: 'duplicate'},
+        {label: 'Delete', onHandle: vi.fn(), action: 'delete'},
+      ])
+
+      expect(screen.queryByTestId('action-duplicate')).not.toBeInTheDocument()
+      expect(screen.getByTestId('action-menu-button')).toBeInTheDocument()
+    })
+  })
+
+  describe('variant documents with a forced live edit', () => {
+    beforeEach(() => {
+      const value = buildDocumentPaneValue()
+      // A variant that is published but not yet drafted: the variant's version slot forces
+      // `liveEdit`, but the schema type is not live edit.
+      mockUseDocumentPane.mockReturnValue({
+        ...value,
+        editState: {
+          ...value.editState!,
+          liveEdit: true,
+          liveEditSchemaType: false,
+          version: null,
+          draft: null,
+        },
+      })
+    })
+
+    it('keeps a Sanity-defined first action such as Publish as primary', () => {
+      renderActions([
+        {...PUBLISH_ACTION, disabled: true},
+        {label: 'Duplicate', onHandle: vi.fn(), action: 'duplicate'},
+      ])
+
+      expect(screen.getByTestId('action-publish')).toBeInTheDocument()
+      expect(screen.getByTestId('action-menu-button')).toBeInTheDocument()
+    })
+
+    it('keeps Duplicate in the menu when the variant has nothing to publish', () => {
+      // Publish returns nothing for a variant with neither a draft nor a published version, so
+      // Duplicate comes first; it must not take the primary slot.
       renderActions([
         {label: 'Duplicate', onHandle: vi.fn(), action: 'duplicate'},
         {label: 'Delete', onHandle: vi.fn(), action: 'delete'},

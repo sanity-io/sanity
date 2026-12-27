@@ -1,23 +1,35 @@
 import {DesktopIcon} from '@sanity/icons/Desktop'
 import {MobileDeviceIcon} from '@sanity/icons/MobileDevice'
 import {PanelLeftIcon} from '@sanity/icons/PanelLeft'
+import {PanelRightIcon} from '@sanity/icons/PanelRight'
 import {RefreshIcon} from '@sanity/icons/Refresh'
 import {Card, Hotkeys, Switch} from '@sanity/ui'
 import {useSelector} from '@xstate/react'
-import {type RefObject, useCallback, useMemo} from 'react'
-import {useTranslation} from 'sanity'
+import {type RefObject, useCallback, useMemo, ViewTransition} from 'react'
+import {useTranslation} from 'sanity/i18n'
 import {Text, Flex, Box} from 'ui5'
 
+import {createRenderCallback} from '../../core/util/createRenderCallback'
+import {studioViewTransitionClass} from '../../core/viewTransitions/transitionTypes'
 import {Button} from '../../ui-components/button/Button'
 import {Tooltip} from '../../ui-components/tooltip/Tooltip'
 import {presentationLocaleNamespace} from '../i18n'
 import {type HeaderOptions} from '../types'
-import {useId} from '../useId'
+import {IFRAME_VIEWPORT_TRANSITION} from './IFrame'
 import {OpenPreviewButton} from './OpenPreviewButton'
 import {type PreviewProps} from './Preview'
 import {PreviewLocationInput} from './PreviewLocationInput'
 import {resolvePreviewLocationRoute} from './resolvePreviewLocationRoute'
 import {SharePreviewMenu} from './SharePreviewMenu'
+
+/*
+ * The toggle's tooltip is open while the iframe resizes, and has to be part of the transition to
+ * stay above the iframe's snapshot
+ */
+const VIEWPORT_TOGGLE = studioViewTransitionClass({
+  default: 'none',
+  [IFRAME_VIEWPORT_TRANSITION]: 'auto',
+})
 
 /** @public */
 export interface PreviewHeaderProps extends PreviewProps {
@@ -30,6 +42,7 @@ const PreviewHeaderDefault = (props: Omit<PreviewHeaderProps, 'renderDefault'>) 
     canSharePreviewAccess,
     canToggleSharePreviewAccess,
     canUseSharedPreviewAccess,
+    documentPanelOpen,
     iframeRef,
     initialUrl,
     navigatorEnabled,
@@ -44,6 +57,7 @@ const PreviewHeaderDefault = (props: Omit<PreviewHeaderProps, 'renderDefault'>) 
     previewUrl,
     setViewport,
     targetOrigin,
+    toggleDocumentPanel,
     toggleNavigator,
     toggleOverlay,
     viewport,
@@ -88,8 +102,6 @@ const PreviewHeaderDefault = (props: Omit<PreviewHeaderProps, 'renderDefault'>) 
     () => resolvePreviewLocationRoute(previewUrl, targetOrigin),
     [previewUrl, targetOrigin],
   )
-
-  const perspectiveToggleTooltipId = useId()
 
   /**
    * If the preview URL machine is busy it means it's about to change the target origin and reload the iframe,
@@ -224,32 +236,31 @@ const PreviewHeaderDefault = (props: Omit<PreviewHeaderProps, 'renderDefault'>) 
       </Box>
 
       <Flex alignItems="center" flexBasis="auto" flexGrow={0} flexShrink={0} gap={1}>
-        <Tooltip
-          animate
-          ref={(node) => {
-            node?.style.setProperty('view-transition-name', perspectiveToggleTooltipId)
-          }}
-          content={
-            <Text size={1} as="div" trim={true}>
-              {t('preview-frame.viewport-button.tooltip', {
-                context: viewport === 'desktop' ? 'narrow' : 'full',
-              })}
-            </Text>
-          }
-          fallbackPlacements={['bottom-start']}
-          placement="bottom"
-          portal
-        >
-          <Button
-            data-testid="preview-viewport-toggle"
-            data-viewport={viewport}
-            aria-label={t('preview-frame.viewport-button.aria-label')}
-            icon={viewport === 'desktop' ? MobileDeviceIcon : DesktopIcon}
-            mode="bleed"
-            onClick={toggleViewportSize}
-            tooltipProps={null}
-          />
-        </Tooltip>
+        <ViewTransition default={VIEWPORT_TOGGLE}>
+          <Tooltip
+            animate
+            content={
+              <Text size={1} as="div" trim={true}>
+                {t('preview-frame.viewport-button.tooltip', {
+                  context: viewport === 'desktop' ? 'narrow' : 'full',
+                })}
+              </Text>
+            }
+            fallbackPlacements={['bottom-start']}
+            placement="bottom"
+            portal
+          >
+            <Button
+              data-testid="preview-viewport-toggle"
+              data-viewport={viewport}
+              aria-label={t('preview-frame.viewport-button.aria-label')}
+              icon={viewport === 'desktop' ? MobileDeviceIcon : DesktopIcon}
+              mode="bleed"
+              onClick={toggleViewportSize}
+              tooltipProps={null}
+            />
+          </Tooltip>
+        </ViewTransition>
       </Flex>
 
       {canSharePreviewAccess && (
@@ -264,23 +275,38 @@ const PreviewHeaderDefault = (props: Omit<PreviewHeaderProps, 'renderDefault'>) 
           />
         </Flex>
       )}
+
+      <Button
+        aria-label={t('preview-frame.document-panel.toggle-button.aria-label')}
+        icon={PanelRightIcon}
+        mode="bleed"
+        onClick={toggleDocumentPanel}
+        selected={documentPanelOpen}
+        tooltipProps={{
+          content: (
+            <Text size={1} as="div" trim={true}>
+              {t('preview-frame.document-panel.toggle-button.tooltip')}
+            </Text>
+          ),
+          fallbackPlacements: ['bottom-end'],
+          placement: 'bottom',
+        }}
+      />
     </Flex>
   )
 }
+
+const renderDefaultPreviewHeader = createRenderCallback(PreviewHeaderDefault)
 
 /** @internal */
 export function PreviewHeader(
   props: Omit<PreviewHeaderProps, 'renderDefault'> & {options?: HeaderOptions},
 ): React.JSX.Element {
-  const renderDefault = useCallback((props: Omit<PreviewHeaderProps, 'renderDefault'>) => {
-    return <PreviewHeaderDefault {...props} />
-  }, [])
-
   const HeaderComponent = props.options?.component
   const header = HeaderComponent ? (
-    <HeaderComponent {...props} renderDefault={renderDefault} />
+    <HeaderComponent {...props} renderDefault={renderDefaultPreviewHeader} />
   ) : (
-    renderDefault(props)
+    renderDefaultPreviewHeader(props)
   )
 
   return (

@@ -17,10 +17,44 @@ export interface OperationImpl<
   execute(args: OperationArgs, ...extra: ExtraArgs): void
 }
 
-/** @internal */
-export interface Operation<ExtraArgs extends any[] = [], ErrorStrings extends string = string> {
+/**
+ * How an {@link Operation.executeAsync} call ended:
+ * - `success`: the request completed.
+ * - `error`: the request failed, or the operation could not run.
+ * - `cancelled`: a newer operation on the same document replaced this one. The request may still
+ *   have reached the server.
+ *
+ * @internal
+ */
+export type OperationOutcome =
+  | {type: 'success'}
+  | {type: 'error'; error: Error}
+  | {type: 'cancelled'}
+
+/**
+ * An operation on the local copy of the document, which is saved in the background. It has no
+ * outcome to await, because its success says nothing about the server.
+ *
+ * @internal
+ */
+export interface LocalOperation<
+  ExtraArgs extends any[] = [],
+  ErrorStrings extends string = string,
+> {
   disabled: false | ErrorStrings | 'NOT_READY'
   execute(...extra: ExtraArgs): void
+}
+
+/** @internal */
+export interface Operation<
+  ExtraArgs extends any[] = [],
+  ErrorStrings extends string = string,
+> extends LocalOperation<ExtraArgs, ErrorStrings> {
+  /**
+   * Does the same as `execute`, and resolves with the outcome of this call. A failure is an outcome
+   * too, not a rejection. The operation keeps running if the component that called it unmounts.
+   */
+  executeAsync(...extra: ExtraArgs): Promise<OperationOutcome>
 }
 
 type GuardedOperation = Operation<any[], 'NOT_READY'>
@@ -29,7 +63,7 @@ type Patch = any
 /** @internal */
 // Note: Changing this interface in a backwards incompatible manner will be a breaking change
 export interface OperationsAPI {
-  commit: Operation | GuardedOperation
+  commit: LocalOperation | GuardedOperation
   delete: Operation<[versions?: string[]], 'NOTHING_TO_DELETE' | 'NOT_READY' | 'TARGET_NOT_FOUND'>
   del: Operation<[versions?: string[]], 'NOTHING_TO_DELETE' | 'TARGET_NOT_FOUND'> | GuardedOperation
   publish:
@@ -42,7 +76,9 @@ export interface OperationsAPI {
         | 'TARGET_NOT_FOUND'
       >
     | GuardedOperation
-  patch: Operation<[patches: Patch[], initialDocument?: Record<string, any>]> | GuardedOperation
+  patch:
+    | LocalOperation<[patches: Patch[], initialDocument?: Record<string, any>]>
+    | GuardedOperation
   discardChanges:
     | Operation<[], 'NO_CHANGES' | 'NOT_PUBLISHED' | 'TARGET_NOT_FOUND'>
     | GuardedOperation

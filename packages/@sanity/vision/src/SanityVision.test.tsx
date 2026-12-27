@@ -1,128 +1,103 @@
 import {type SanityClient} from '@sanity/client'
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
-import {ToastProvider} from '@sanity/ui/toast'
-import {act, cleanup, render, screen} from '@testing-library/react'
-import {type ReactNode} from 'react'
+import {cleanup, render, screen} from '@testing-library/react'
+import {Activity, type ReactNode} from 'react'
 import {type Tool} from 'sanity'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
+import {VisionOpened} from './__telemetry__/vision.telemetry'
+import {DEFAULT_API_VERSION} from './apiVersions'
+import {type VisionRedesignProps} from './redesign/components/VisionRedesign'
 import SanityVision from './SanityVision'
 import {type VisionConfig} from './types'
-import {writeRedesignPreference} from './vista/redesignPreference'
-
-const theme = buildTheme()
+import {VISION_VERSION} from './version'
 
 const loadedModules = vi.hoisted(() => new Set<string>())
+const telemetry = vi.hoisted(() => ({log: vi.fn()}))
+const redesignProps = vi.hoisted(() => ({current: null as VisionRedesignProps | null}))
 
-// @sanity/ui's ToastProvider reads media queries, which jsdom does not implement
-vi.stubGlobal(
-  'matchMedia',
-  vi.fn((query: string) => ({
-    matches: false,
-    media: query,
-    onchange: null,
-    addListener: vi.fn(),
-    removeListener: vi.fn(),
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
-    dispatchEvent: vi.fn(),
-  })),
-)
+vi.mock('@sanity/telemetry/react', () => ({
+  useTelemetry: () => telemetry,
+}))
 
 vi.mock('sanity', () => ({
   useClient: () =>
     ({
-      config: () => ({projectId: 'switch-project', dataset: 'test'}),
+      config: () => ({projectId: 'vision-project', dataset: 'test'}),
     }) as unknown as SanityClient,
-  useTranslation: () => ({t: (key: string) => key}),
-  defineLocaleResourceBundle: (bundle: unknown) => bundle,
-  defineLocalesResources: (_namespace: string, resources: unknown) => resources,
-  VARIANTS_STUDIO_CLIENT_OPTIONS: {apiVersion: 'v2025-08-18'},
 }))
 
 vi.mock('./containers/VisionContainer', () => ({
   VisionContainer: ({children}: {children: (loaded: unknown) => ReactNode}) =>
-    children({datasets: ['test'], projectId: 'switch-project', defaultDataset: 'test'}),
+    children({datasets: ['test'], projectId: 'vision-project', defaultDataset: 'test'}),
 }))
 
-vi.mock('./components/VisionGui', () => ({
-  VisionGui: ({onSwitchToRedesign}: {onSwitchToRedesign?: () => void}) => (
-    <div data-testid="classic-vision">
-      {onSwitchToRedesign && (
-        <button data-testid="classic-try-redesign" onClick={onSwitchToRedesign} type="button" />
-      )}
-    </div>
-  ),
+vi.mock('./redesign/components/VisionRedesign', () => ({
+  VisionRedesign: (props: VisionRedesignProps) => {
+    redesignProps.current = props
+    return <div data-testid="vision" />
+  },
 }))
 
-// The factories only run when something imports the module, so they record whether the
-// redesign or its WebAssembly dependency was loaded
-vi.mock('./vista/components/VistaGui', () => {
-  loadedModules.add('VistaGui')
-  return {VistaGui: () => <div data-testid="vista" />}
-})
-
+// The factories run only when something imports the package. The tool must not import it.
 vi.mock('@sanity-labs/groq-wasm', () => {
   loadedModules.add('@sanity-labs/groq-wasm')
   return {}
 })
+vi.mock('@sanity-labs/groq-wasm/lazy', () => {
+  loadedModules.add('@sanity-labs/groq-wasm/lazy')
+  return {}
+})
 
-function renderTool(options: Partial<VisionConfig>) {
+// Untyped options, so a test can pass keys VisionConfig no longer declares
+function toolElement(options: object, mode: 'visible' | 'hidden' = 'visible') {
   const tool = {name: 'vision', title: 'Vision', options} as unknown as Tool<VisionConfig>
-  return render(
-    <ThemeProvider theme={theme}>
-      <ToastProvider>
-        <LayerProvider>
-          <SanityVision tool={tool} />
-        </LayerProvider>
-      </ToastProvider>
-    </ThemeProvider>,
+  // Inside an Activity boundary, as the studio keeps recent tools mounted (`reactActivityMode`)
+  return (
+    <Activity mode={mode}>
+      <SanityVision tool={tool} />
+    </Activity>
   )
 }
 
-describe('SanityVision with the redesign switched off', () => {
+describe('SanityVision', () => {
   beforeEach(() => {
+    loadedModules.clear()
+    redesignProps.current = null
     localStorage.clear()
-    // The preference module caches per project; start every test from a known state
-    writeRedesignPreference('switch-project', {optedIn: false, dismissed: false})
   })
 
-  afterEach(() => {
+  afterEach(async () => {
     cleanup()
-  })
-
-  it('renders the classic tool without an invitation when the beta flag is off', () => {
-    renderTool({})
-    expect(screen.getByTestId('classic-vision')).toBeTruthy()
-    expect(screen.queryByText('vista.redesign.toast.title')).toBeNull()
-    expect(screen.queryByTestId('classic-try-redesign')).toBeNull()
-  })
-
-  it('renders the classic tool without an invitation when the beta flag is on', async () => {
-    await act(async () => {
-      renderTool({beta: {redesign: {enabled: true}}})
-    })
-    expect(screen.getByTestId('classic-vision')).toBeTruthy()
-    expect(screen.queryByTestId('vision-redesign-accept')).toBeNull()
-    expect(screen.queryByTestId('classic-try-redesign')).toBeNull()
-  })
-
-  it('renders the classic tool for a project that opted in before the switch-off', async () => {
-    writeRedesignPreference('switch-project', {optedIn: true})
-    await act(async () => {
-      renderTool({beta: {redesign: {enabled: true}}})
-    })
-    expect(screen.getByTestId('classic-vision')).toBeTruthy()
-    expect(screen.queryByTestId('vista')).toBeNull()
-  })
-
-  it('never loads the redesign or groq-wasm', async () => {
-    writeRedesignPreference('switch-project', {optedIn: true})
-    await act(async () => {
-      renderTool({beta: {redesign: {enabled: true}}})
-    })
     await vi.dynamicImportSettled()
-    expect([...loadedModules]).toEqual([])
+    expect(loadedModules.has('@sanity-labs/groq-wasm')).toBe(false)
+    expect(loadedModules.has('@sanity-labs/groq-wasm/lazy')).toBe(false)
+  })
+
+  it('opens the redesigned tool without any configuration', () => {
+    render(toolElement({}))
+    expect(screen.getByTestId('vision')).toBeTruthy()
+    expect(redesignProps.current).toEqual({
+      config: {defaultApiVersion: DEFAULT_API_VERSION},
+      datasets: ['test'],
+      projectId: 'vision-project',
+      defaultDataset: 'test',
+    })
+  })
+
+  it('ignores the removed beta.redesign option', () => {
+    // Configs written for v6 may still pass it; it no longer gates or hides anything
+    render(toolElement({beta: {redesign: {enabled: false}}}))
+    expect(screen.getByTestId('vision')).toBeTruthy()
+  })
+
+  it('records one Vision Opened event per mount', () => {
+    const {rerender} = render(toolElement({}))
+    // Leaving the tool and coming back re-runs its effects without remounting it
+    rerender(toolElement({}, 'hidden'))
+    rerender(toolElement({}, 'visible'))
+    expect(telemetry.log).toHaveBeenCalledExactlyOnceWith(VisionOpened, {
+      ui: 'redesign',
+      visionVersion: VISION_VERSION,
+    })
   })
 })

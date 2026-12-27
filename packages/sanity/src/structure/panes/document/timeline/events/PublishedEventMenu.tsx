@@ -1,34 +1,32 @@
+import {useTelemetry} from '@sanity/telemetry/react'
 import {type BadgeTone, usePortal} from '@sanity/ui'
 import {
-  Menu,
   // oxlint-disable-next-line no-restricted-imports
   MenuItem,
 } from '@sanity/ui/menu'
 import {useCallback} from 'react'
-import {
-  ContextMenuButton,
-  getReleaseDocumentIdFromReleaseId,
-  getReleaseIdFromReleaseDocumentId,
-  getReleaseTone,
-  getVersionFromId,
-  isReleaseDocument,
-  type PublishDocumentVersionEvent,
-  RELEASES_INTENT,
-  ReleaseTitle,
-  Translate,
-  useAllReleases,
-  useSetPerspective,
-  useTranslation,
-  useWorkspace,
-  VersionInlineBadge,
-} from 'sanity'
+import {type PublishDocumentVersionEvent, useWorkspace} from 'sanity'
+import {Translate, useTranslation} from 'sanity/i18n'
 import {IntentLink} from 'sanity/router'
 import {Text, Flex} from 'ui5'
 
+import {ContextMenuButton} from '../../../../../core/components/contextMenuButton/ContextMenuButton'
+import {useSetPerspective} from '../../../../../core/perspective/useSetPerspective'
+import {ReleaseDetailLinkClicked} from '../../../../../core/releases/__telemetry__/releases.telemetry'
+import {ReleaseTitle} from '../../../../../core/releases/components/ReleaseTitle'
+import {VersionInlineBadge} from '../../../../../core/releases/components/VersionInlineBadge'
+import {RELEASES_INTENT} from '../../../../../core/releases/plugin'
+import {isReleaseDocument} from '../../../../../core/releases/store/types'
+import {useAllReleases} from '../../../../../core/releases/store/useAllReleases'
+import {getReleaseDocumentIdFromReleaseId} from '../../../../../core/releases/util/getReleaseDocumentIdFromReleaseId'
+import {getReleaseIdFromReleaseDocumentId} from '../../../../../core/releases/util/getReleaseIdFromReleaseDocumentId'
+import {getReleaseTone} from '../../../../../core/releases/util/getReleaseTone'
+import {getVersionFromId} from '../../../../../core/util/draftUtils'
+import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../ui-components/menuButton/MenuButton'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../../../i18n'
-import {TIMELINE_MENU_PORTAL} from '../timelineMenu'
+import {TIMELINE_MENU_PORTAL} from '../../constants'
 
 function VersionBadge({children, tone}: {children?: React.ReactNode; tone?: BadgeTone}) {
   return <VersionInlineBadge $tone={tone}>{children}</VersionInlineBadge>
@@ -37,6 +35,7 @@ function VersionBadge({children, tone}: {children?: React.ReactNode; tone?: Badg
 export function PublishedEventMenu({event}: {event: PublishDocumentVersionEvent}) {
   const {t} = useTranslation(structureLocaleNamespace)
   const {t: tCore} = useTranslation()
+  const telemetry = useTelemetry()
   const portalContext = usePortal()
   const {params, setParams} = usePaneRouter()
   const setPerspective = useSetPerspective()
@@ -115,11 +114,19 @@ export function PublishedEventMenu({event}: {event: PublishDocumentVersionEvent}
               <IntentLink
                 intent={RELEASES_INTENT}
                 params={{id: getReleaseIdFromReleaseDocumentId(release._id)}}
+                onClick={() =>
+                  telemetry.log(ReleaseDetailLinkClicked, {location: 'document_history'})
+                }
                 style={{textDecoration: 'none'}}
               >
                 <MenuItem padding={3}>
                   <Flex alignItems={'center'} justifyContent="flex-start">
-                    <Text size={1} style={{textDecoration: 'none'}} as="div" trim={true}>
+                    <Text
+                      size={1}
+                      style={{textDecoration: 'none', color: 'var(--card-fg-color)'}}
+                      as="div"
+                      trim={true}
+                    >
                       <ReleaseTitle title={releaseTitle} fallback={releaseFallback}>
                         {({displayTitle}) => (
                           <Translate
@@ -139,7 +146,7 @@ export function PublishedEventMenu({event}: {event: PublishDocumentVersionEvent}
               </IntentLink>
               <MenuItem onClick={handleOpenReleaseDocument}>
                 <Flex alignItems={'center'} justifyContent="flex-start">
-                  <Text size={1} as="div" trim={true}>
+                  <Text size={1} style={{color: 'var(--card-fg-color)'}} as="div" trim={true}>
                     <ReleaseTitle title={releaseTitle} fallback={releaseFallback}>
                       {({displayTitle}) => (
                         <Translate
@@ -160,7 +167,7 @@ export function PublishedEventMenu({event}: {event: PublishDocumentVersionEvent}
           ) : (
             <MenuItem onClick={handleOpenDraftDocument} disabled={!event.versionRevisionId}>
               <Flex alignItems={'center'}>
-                <Text size={1} as="div" trim={true}>
+                <Text size={1} style={{color: 'var(--card-fg-color)'}} as="div" trim={true}>
                   <Translate
                     components={{VersionBadge}}
                     componentProps={{tone: 'caution' as const}}

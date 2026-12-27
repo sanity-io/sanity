@@ -1,3 +1,5 @@
+import {type SeriesBreak} from './data'
+
 export const SQRL_SERIES_QUERY = `*[_type == "sqrlScore" && git.branch == "main"] | order(git.committedAt asc) {
   score,
   scoreCommit,
@@ -14,9 +16,13 @@ export const SQRL_LATEST_QUERY = `*[_type == "sqrlScore" && git.branch == "main"
   scoreRaw,
   host{calibrationMs, cpuModel},
   pillars[]{key, label, weight, score},
-  inputs[]{key, label, pillar, weight, unit, value, referenceValue, ratio, contributionPoints, trend},
+  inputs[]{key, label, pillar, weight, unit, value, referenceValue, ratio, contributionPoints, changePoints30d, trend},
   reliability{windowWeeks, count, referenceCount, events[]{kind, tag, day}}
 }`
+
+export const SQRL_SERIES_BREAKS: readonly SeriesBreak[] = [
+  {date: new Date('2026-12-08T16:03:30Z'), label: 'v7.0.0'},
+]
 
 export const SQRL_REFERENCE_CALIBRATION_MS = 7
 export const SQRL_REFERENCE_SCORE = 100
@@ -64,6 +70,7 @@ export interface SqrlInput {
   referenceValue: number
   ratio: number
   contributionPoints: number
+  changePoints30d?: number | null
   trend: SqrlTrend
 }
 
@@ -168,10 +175,25 @@ export function orderedPillars(pillars: SqrlPillar[] | null | undefined): SqrlPi
   return [...(pillars ?? [])].sort((left, right) => pillarRank(left.key) - pillarRank(right.key))
 }
 
+export function regressedInputPoints(input: SqrlInput): number {
+  return input.changePoints30d ?? input.contributionPoints
+}
+
 export function regressedInputs(inputs: SqrlInput[] | null | undefined): SqrlInput[] {
   return (inputs ?? [])
     .filter((input) => input.trend === 'regression')
-    .sort((left, right) => left.contributionPoints - right.contributionPoints)
+    .sort((left, right) => regressedInputPoints(left) - regressedInputPoints(right))
+}
+
+export function visibleSqrlBreaks(
+  breaks: readonly SeriesBreak[],
+  minMs: number,
+  maxMs: number,
+): SeriesBreak[] {
+  return breaks.filter((entry) => {
+    const ms = entry.date.getTime()
+    return ms >= minMs && ms <= maxMs
+  })
 }
 
 export function pillarLabelFor(latest: SqrlLatest, pillarKey: string): string {
@@ -188,14 +210,12 @@ export function formatCommitDate(ms: number): string {
 }
 
 export function hostNote(latest: SqrlLatest | null): string {
-  const reference = `Host-adjusted to a ${SQRL_REFERENCE_CALIBRATION_MS.toFixed(1)} ms reference calibration`
+  const reference = `Host-adjusted per scenario shard to a ${SQRL_REFERENCE_CALIBRATION_MS.toFixed(1)} ms reference calibration`
   if (latest === null) return `${reference}.`
   const calibration = latest.host?.calibrationMs
   const cpuModel = latest.host?.cpuModel
   const cpuSuffix = cpuModel ? ` on ${cpuModel}` : ''
-  const measured =
-    typeof calibration === 'number'
-      ? ` (this commit measured ${calibration.toFixed(1)} ms${cpuSuffix})`
-      : ''
-  return `${reference}${measured}; unadjusted score ${formatScore(latest.scoreRaw)}.`
+  const runnerSuffix =
+    typeof calibration === 'number' ? `; runner ${calibration.toFixed(1)} ms${cpuSuffix}` : ''
+  return `${reference} (this commit: ${formatScore(latest.scoreCommit)} adjusted vs ${formatScore(latest.scoreRaw)} unadjusted${runnerSuffix}).`
 }

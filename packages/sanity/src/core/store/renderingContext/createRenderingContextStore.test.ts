@@ -1,5 +1,5 @@
 import {firstValueFrom} from 'rxjs'
-import {describe, expect, it, onTestFinished, vi} from 'vitest'
+import {afterEach, describe, expect, it, onTestFinished, vi} from 'vitest'
 
 import {stubMessageBusHost} from '../../../../test/testUtils/stubMessageBusHost'
 import {getMessageBusConnection} from '../messageBus/getMessageBusConnection'
@@ -9,6 +9,9 @@ import {type CapabilityRecord} from './types'
 const CORE_UI_SEARCH = `?_context=${encodeURIComponent(
   JSON.stringify({mode: 'core-ui', env: 'test'}),
 )}`
+
+// A `core-ui` URL keeps its context in session storage for the next load of the frame.
+afterEach(() => sessionStorage.clear())
 
 describe('renderingContext', () => {
   it('emits rendering context', async () => {
@@ -71,6 +74,45 @@ describe('capabilities', () => {
       favorites: true,
       history: true,
     })
+  })
+})
+
+describe('after a reload of the frame drops the `core-ui` URL', () => {
+  it('keeps the context and every host capability in a frame', () => {
+    stubRenderedInFrame()
+    createRenderingContextStore(CORE_UI_SEARCH)
+
+    const {getRenderingContext, getCapabilities} = createRenderingContextStore('')
+
+    expect(getRenderingContext()).toEqual({name: 'coreUi', metadata: {environment: 'test'}})
+    expect(getCapabilities()).toEqual({
+      globalUserMenu: true,
+      globalWorkspaceControl: true,
+      comlink: true,
+      dashboard: true,
+      favorites: true,
+      history: true,
+    })
+  })
+
+  it('falls back to the default context outside a frame', () => {
+    createRenderingContextStore(CORE_UI_SEARCH)
+
+    expect(createRenderingContextStore('').getRenderingContext()).toEqual({
+      name: 'default',
+      metadata: {},
+    })
+  })
+
+  it('prefers a message bus host over the kept context', () => {
+    stubRenderedInFrame()
+    createRenderingContextStore(CORE_UI_SEARCH)
+    stubMessageBusHost()
+
+    const {getRenderingContext, getCapabilities} = createRenderingContextStore('')
+
+    expect(getRenderingContext()?.name).toBe('messageBus')
+    expect(getCapabilities()).toEqual({messageBus: true, dashboard: true})
   })
 })
 

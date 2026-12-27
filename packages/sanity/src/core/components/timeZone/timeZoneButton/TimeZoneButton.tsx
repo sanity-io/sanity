@@ -9,6 +9,9 @@ import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import useDialogTimeZone from '../../../hooks/useDialogTimeZone'
 import {type TimeZoneScope, useTimeZone} from '../../../hooks/useTimeZone'
 
+/**
+ * @internal
+ */
 export interface TimeZoneButtonZoneProps {
   useElementQueries?: boolean
   timeZoneScope: TimeZoneScope
@@ -16,6 +19,12 @@ export interface TimeZoneButtonZoneProps {
   tooltipContent: ReactNode
 }
 
+/**
+ * Shows the time zone selected for a scope, and opens the dialog that changes it when
+ * `allowTimeZoneSwitch` is on.
+ *
+ * @internal
+ */
 export const TimeZoneButton = (props: TimeZoneButtonZoneProps) => {
   const {useElementQueries, timeZoneScope, allowTimeZoneSwitch = true, tooltipContent} = props
   const {timeZone} = useTimeZone(timeZoneScope)

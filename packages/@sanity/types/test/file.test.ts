@@ -41,6 +41,7 @@ describe('file types', () => {
         options: {
           storeOriginalFilename: true,
           accept: 'application/msword',
+          // oxlint-disable-next-line no-deprecated -- legacy asset source test fixture
           sources: [{name: 'source', title: 'Source', icon: () => null, component: () => null}],
         },
         fields: [{type: 'string', name: 'string'}],

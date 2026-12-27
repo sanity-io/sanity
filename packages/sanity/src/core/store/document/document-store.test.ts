@@ -23,7 +23,7 @@ const schema = createSchema({
 let testId = 0
 
 function createOperationsAPIStub(): OperationsAPI {
-  const operation = {disabled: false as const, execute: vi.fn()}
+  const operation = {disabled: false as const, execute: vi.fn(), executeAsync: vi.fn()}
 
   return {
     commit: operation,
@@ -46,7 +46,7 @@ function setup() {
   const store = createDocumentStore({
     getClient: () => client,
     documentPreviewStore: {
-      unstable_observeDocumentPairAvailability: vi.fn(),
+      observeDocumentPairAvailability: vi.fn(),
     } as unknown as DocumentPreviewStore,
     historyStore: {} as unknown as HistoryStore,
     initialValueTemplates: [],

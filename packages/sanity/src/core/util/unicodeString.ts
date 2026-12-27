@@ -1,4 +1,4 @@
-const segmenter = typeof Intl === 'object' && 'Segmenter' in Intl ? new Intl.Segmenter() : undefined
+const segmenter = new Intl.Segmenter()
 
 /**
  * Truncates a string to a given length, taking into account surrogate pairs and grapheme clusters
@@ -24,10 +24,6 @@ export function sliceString(str: string, start: number, end: number): string {
     )
   }
 
-  if (!segmenter) {
-    return str.slice(start, end)
-  }
-
   let i = 0
   let sliced = ''
   for (const value of segmenter.segment(str)) {
@@ -51,6 +47,7 @@ export function sliceString(str: string, start: number, end: number): string {
  * @param str - String to truncate
  * @param maxLength - Maximum length in "characters"
  * @returns The truncated string
+ * @hidden
  * @internal
  */
 export function truncateString(str: string, maxLength: number): string {

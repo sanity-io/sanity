@@ -6,14 +6,11 @@ import {
   type VisualEditingControllerMsg,
   type VisualEditingNodeMsg,
 } from '@sanity/presentation-comlink'
-import {type PreviewUrlResolver} from '@sanity/preview-url-secret/define-preview-url'
 import {type ComponentType} from 'react'
 import {type Observable} from 'rxjs'
 import {type DocumentStore, type SanityClient} from 'sanity'
 
 import {type PreviewHeaderProps} from './preview/PreviewHeader'
-
-export type {PreviewUrlResolver}
 
 /**
  * Represents a document location
@@ -249,15 +246,8 @@ export interface PreviewUrlResolverOptions {
   }
 }
 
-/**
- * @deprecated the `previewUrl.initial`, `previewUrl.allowOrigins` and `previewUrl.previewMode.enable` supports async functions that offer advanced control over how preview URLs are resolved
- * @public
- */
-export type DeprecatedPreviewUrlResolver = PreviewUrlResolver<SanityClient>
-
 /** @public */
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-export type PreviewUrlOption = string | DeprecatedPreviewUrlResolver | PreviewUrlResolverOptions
+export type PreviewUrlOption = string | PreviewUrlResolverOptions
 
 /**
  * Object of document location resolver definitions per document type
@@ -413,9 +403,13 @@ export interface PresentationPluginOptions {
     unstable_navigator?: NavigatorOptions
   }
   /**
-   * @deprecated this feature flag is no longer needed
+   * Whether the document panel is open the first time someone opens Presentation. The panel sits
+   * to the right of the preview and shows the document being edited, or the documents used on the
+   * page. People can hide and show it with the toggle in the preview header, and the browser
+   * remembers their choice. Clicking an overlay in the preview opens the panel if it is hidden.
+   * @defaultValue true
    */
-  unstable_showUnsafeShareUrl?: boolean
+  defaultDocumentPanelOpen?: boolean
 }
 
 /**

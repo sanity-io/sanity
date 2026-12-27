@@ -7,11 +7,13 @@ import {EnvelopeIcon} from '@sanity/icons/Envelope'
 import {MobileDeviceIcon} from '@sanity/icons/MobileDevice'
 import {PresentationIcon} from '@sanity/icons/Presentation'
 import {SanityMonogram} from '@sanity/logos'
+import {buildTheme} from '@sanity/themer'
 import {themerTool} from '@sanity/themer/tool'
 import {visionTool} from '@sanity/vision'
 import {
   defineConfig,
   defineField,
+  defineType,
   definePlugin,
   type AuthProvider,
   type WorkspaceOptions,
@@ -46,6 +48,7 @@ import {useTestVersionAction} from './documentActions/actions/TestVersionAction'
 import {assistFieldActionGroup} from './fieldActions/assistFieldActionGroup'
 import {resolveInitialValueTemplates} from './initialValueTemplates'
 import {customInspector} from './inspectors/custom'
+import {noMenuItemInspector, tickingInspector} from './inspectors/menuItemsRepro'
 import {testStudioLocaleBundles} from './locales'
 import {documentFormOnly} from './plugins/document-form-only/plugin'
 import {errorReportingTestPlugin} from './plugins/error-reporting-test/plugin'
@@ -53,9 +56,13 @@ import {formBuilderReproTool} from './plugins/form-builder-repro/plugin'
 import {autoCloseBrackets} from './plugins/input/auto-close-brackets-plugin'
 import {wave} from './plugins/input/wave-plugin'
 import {languageFilter} from './plugins/language-filter/plugin'
+import {listenerFloodTool} from './plugins/listener-flood/plugin'
 import {presenceDebug} from './plugins/presence-debug/plugin'
 import {routerDebugTool} from './plugins/router-debug/plugin'
 import {styleOutline} from './plugins/style-outline/plugin'
+import {PokeballIcon} from './pokemon/PokeballIcon'
+import {pokemonSchemaTypes} from './pokemon/schema'
+import {pokemonStructure} from './pokemon/structure'
 import {useArchiveAndDeleteCustomAction} from './releases/customReleaseActions'
 import {createSchemaTypes} from './schema'
 import {StegaDebugger} from './schema/debug/components/DebugStega'
@@ -106,6 +113,11 @@ const sanitySandboxAuth = {
       : [...prev, sanitySandboxSsoProvider],
 }
 
+const warmTheme = buildTheme({
+  light: {accent: '#b4541a', text: '#6b4a32', background: '#fbf6ef'},
+  dark: {accent: '#e0894a', text: '#c9a88a', background: '#1e1510'},
+})
+
 const envConfig = {
   // use this for production workspaces
   production: isStaging
@@ -151,6 +163,9 @@ const sharedSettings = ({projectId}: {projectId: string}) => {
         if (ctx.documentType === 'inspectorsTest') {
           return [customInspector, ...prev]
         }
+        if (ctx.documentType === 'inspectorMenuItemsTest') {
+          return [noMenuItemInspector, tickingInspector, ...prev]
+        }
 
         return prev
       },
@@ -180,11 +195,13 @@ const sharedSettings = ({projectId}: {projectId: string}) => {
       presentationTool({
         allowOrigins: ['https://*.sanity.dev', 'http://localhost:*'],
         previewUrl: {
+          // oxlint-disable-next-line no-deprecated -- legacy previewUrl config
           origin:
             process.env.SANITY_STUDIO_PREVIEW_IFRAME_ORIGIN ??
             (process.env.NODE_ENV === 'development'
               ? 'http://localhost:3334'
               : 'https://test-studio-preview-iframe.sanity.dev'),
+          // oxlint-disable-next-line no-deprecated -- legacy previewUrl config
           preview: '/',
         },
         resolve: {
@@ -270,10 +287,10 @@ const sharedSettings = ({projectId}: {projectId: string}) => {
       visionTool({
         // uncomment to test
         //defaultApiVersion: '2025-02-05',
-        beta: {redesign: {enabled: true}},
       }),
       themerTool(),
       routerDebugTool(),
+      listenerFloodTool(),
       // Opt-in (Vercel test-studio). Must stay this exact member expression.
       ...(process.env.SANITY_STUDIO_STYLE_OUTLINE === 'true' ? [styleOutline()] : []),
       formBuilderReproTool(),
@@ -303,6 +320,14 @@ const sharedSettings = ({projectId}: {projectId: string}) => {
   })()
 }
 
+/**
+ * The OAuth workspaces sign in through a redirect relay, which the OAuth applications register as
+ * their only redirect URL. It sends each sign-in back to the Studio that started it, so the same
+ * setup works locally (localhost:3333), on test-studio.sanity.dev and on branch deploys, whose
+ * URLs can't be registered ahead of time.
+ */
+const OAUTH_REDIRECT_RELAY = 'https://test-studio-oauth-relay.sanity.dev/'
+
 const defaultWorkspace = defineConfig({
   name: 'default',
   title: 'Test Studio',
@@ -318,10 +343,6 @@ const defaultWorkspace = defineConfig({
   },
   basePath: '/test',
   icon: SanityMonogram,
-  scheduledPublishing: {
-    enabled: true,
-    inputDateTimeFormat: 'MM/dd/yy h:mm a',
-  },
   tasks: {
     enabled: true,
   },
@@ -412,12 +433,38 @@ const defaultWorkspace = defineConfig({
           },
         },
       },
+      metadata: {
+        fields: [
+          defineField({name: 'owner', title: 'Owner', type: 'string'}),
+          defineField({name: 'expiresAt', title: 'Expires at', type: 'datetime'}),
+        ],
+      },
     },
-    reactActivityMode: {
+    releaseBackgroundListeners: {
       enabled: true,
     },
   },
 })
+
+/** `/test`, with a release metadata field. `/test-oauth` is the same, with OAuth sign-in. */
+const testWorkspace = {
+  ...defaultWorkspace,
+  releases: {
+    ...defaultWorkspace.releases,
+    metadata: {
+      ...defaultWorkspace.releases?.metadata,
+      fields: [
+        ...(defaultWorkspace.releases?.metadata?.fields ?? []),
+        defineField({
+          name: 'reviewNote',
+          title: 'Review note',
+          type: 'string',
+          validation: (rule) => rule.required().min(3),
+        }),
+      ],
+    },
+  },
+}
 
 export default defineConfig([
   {
@@ -428,24 +475,22 @@ export default defineConfig([
     basePath: '/default-hidden',
     hidden: true,
   },
+  // The first visible workspace, so the Studio opens it by default.
   {
-    ...defaultWorkspace,
-    releases: {
-      ...defaultWorkspace.releases,
-      metadata: {
-        ...defaultWorkspace.releases?.metadata,
-        fields: [
-          ...(defaultWorkspace.releases?.metadata?.fields ?? []),
-          defineField({
-            name: 'reviewNote',
-            title: 'Review note',
-            type: 'string',
-            validation: (rule) => rule.required().min(3),
-          }),
-        ],
+    ...testWorkspace,
+    name: 'test-oauth',
+    title: 'Test Studio (OAuth)',
+    basePath: '/test-oauth',
+    // OAuth 2.1. The other workspaces keep the legacy sign-in.
+    auth: {
+      experimental_oauth: {
+        // An OAuth application on `ppsg7ml5`.
+        clientId: 'oc-88d793a8d1b3',
+        redirectRelayUri: OAUTH_REDIRECT_RELAY,
       },
     },
   },
+  testWorkspace,
   {
     ...defaultWorkspace,
     title: 'Test Studio (variants disabled)',
@@ -459,13 +504,12 @@ export default defineConfig([
   },
   {
     ...defaultWorkspace,
-    name: 'comments-v2',
-    title: 'Comments v2',
-    subtitle: 'Default workspace with the comments v2 beta enabled',
-    basePath: '/comments-v2',
-    beta: {
-      ...defaultWorkspace.beta,
-      comments: {v2: true},
+    name: 'comments-legacy',
+    title: 'Comments legacy',
+    subtitle: 'Default workspace with legacy comments enabled',
+    basePath: '/comments-legacy',
+    comments: {
+      legacy: true,
     },
   },
   {
@@ -573,10 +617,7 @@ export default defineConfig([
         enabled: true,
       },
     },
-    scheduledPublishing: {
-      enabled: false,
-    },
-    unstable_tasks: {
+    tasks: {
       enabled: false,
     },
     mediaLibrary: {
@@ -648,7 +689,7 @@ export default defineConfig([
     auth: {
       loginMethod: 'token',
     },
-    unstable_tasks: {
+    tasks: {
       enabled: true,
     },
     mediaLibrary: {
@@ -661,6 +702,30 @@ export default defineConfig([
     },
   },
   {
+    name: 'oauth',
+    title: 'OAuth 2.1 (staging)',
+    subtitle: 'Signs in with an OAuth application',
+    projectId: 'exx11uqh',
+    dataset: 'playground',
+    ...envConfig.staging,
+    plugins: [sharedSettings({projectId: 'exx11uqh'})],
+    basePath: '/oauth',
+    auth: {
+      experimental_oauth: {
+        // An OAuth application on the staging project `exx11uqh`.
+        clientId: 'oc-3f7b8ef7fb70',
+        redirectRelayUri: OAUTH_REDIRECT_RELAY,
+      },
+    },
+    tasks: {
+      enabled: true,
+    },
+    mediaLibrary: {
+      enabled: true,
+    },
+  },
+
+  {
     name: 'growth',
     title: 'Growth (staging)',
 
@@ -672,7 +737,7 @@ export default defineConfig([
     auth: {
       loginMethod: 'token',
     },
-    unstable_tasks: {
+    tasks: {
       enabled: true,
     },
     mediaLibrary: {
@@ -805,7 +870,6 @@ export default defineConfig([
     title: 'Presentation with preview-kit',
     basePath: '/presentation-preview-kit',
     announcements: {enabled: false},
-    scheduledPublishing: {enabled: false},
     tasks: {enabled: false},
     releases: {enabled: true},
     projectId: 'pv8y60vp',
@@ -840,7 +904,7 @@ export default defineConfig([
           unstable_navigator: {minWidth: 120, maxWidth: 240, component: CustomNavigator},
         },
       }),
-      visionTool({beta: {redesign: {enabled: true}}}),
+      visionTool(),
     ],
     mediaLibrary: {
       enabled: true,
@@ -867,11 +931,59 @@ export default defineConfig([
           previewMode: {enable: '/api/draft-mode/enable'},
         },
       }),
-      visionTool({beta: {redesign: {enabled: true}}}),
+      visionTool(),
     ],
     mediaLibrary: {
       enabled: true,
     },
+  },
+  {
+    name: 'pokemon',
+    title: 'Pokédex',
+    subtitle: 'Pokémon, types and abilities from PokéAPI',
+    projectId: 'ppsg7ml5',
+    dataset: 'pokedex',
+    ...envConfig.production,
+    auth: sanitySandboxAuth,
+    basePath: '/pokemon',
+    icon: PokeballIcon,
+    schema: {types: pokemonSchemaTypes},
+    plugins: [
+      structureTool({icon: PokeballIcon, structure: pokemonStructure}),
+      visionTool(),
+      themerTool(),
+    ],
+    releases: {enabled: false},
+    scheduledDrafts: {enabled: false},
+    tasks: {enabled: false},
+    mediaLibrary: {enabled: false},
+    apps: {canvas: {enabled: false}},
+  },
+  {
+    name: 'custom-theme',
+    title: 'Custom theme',
+    subtitle: 'A warm custom theme, for checking that tools follow the studio theme',
+    projectId: 'ppsg7ml5',
+    dataset: 'test',
+    ...envConfig.production,
+    auth: sanitySandboxAuth,
+    basePath: '/custom-theme',
+    schema: {
+      types: [
+        defineType({
+          name: 'note',
+          type: 'document',
+          fields: [defineField({name: 'title', type: 'string'})],
+        }),
+      ],
+    },
+    theme: warmTheme,
+    plugins: [structureTool(), visionTool()],
+    releases: {enabled: false},
+    scheduledDrafts: {enabled: false},
+    tasks: {enabled: false},
+    mediaLibrary: {enabled: false},
+    apps: {canvas: {enabled: false}},
   },
   {
     name: 'document-form-only',

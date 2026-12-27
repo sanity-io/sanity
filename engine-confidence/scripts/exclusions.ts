@@ -208,17 +208,47 @@ export function describeExclusionProblems(problems: readonly ExclusionProblem[])
   )
 }
 
-export class ExclusionRegisterError extends Error {
-  readonly problems: ExclusionProblem[]
-
-  constructor(problems: ExclusionProblem[]) {
-    super(
-      [
-        `Exclusion register check failed, ${problems.length} problem${problems.length === 1 ? '' : 's'}:`,
-        ...describeExclusionProblems(problems).map((line) => `  ${line}`),
-      ].join('\n'),
-    )
-    this.name = 'ExclusionRegisterError'
-    this.problems = problems
+function occurrenceOffsetsOf(source: string, snippet: string): number[] {
+  const next = (from: number): number[] => {
+    const offset = source.indexOf(snippet, from)
+    return offset === -1 ? [] : [offset, ...next(offset + 1)]
   }
+  return snippet.length === 0 ? [] : next(0)
+}
+
+function isPresentInSource(entry: ExclusionEntry, source: string): boolean {
+  const lines = source.split('\n')
+  const offsets = lineOffsetsOf(lines)
+  const lineAt = (offset: number) => offsets.filter((lineOffset) => lineOffset <= offset).length
+  return occurrenceOffsetsOf(source, entry.originalSnippet).some((startOffset) => {
+    const startLine = lineAt(startOffset)
+    return (
+      entry.contextHash === undefined ||
+      entry.contextHash ===
+        contextHashOf({
+          lines,
+          startLine,
+          endLine: lineAt(startOffset + entry.originalSnippet.length),
+          startOffset,
+          lineStartOffset: offsets[startLine - 1],
+          originalSnippet: entry.originalSnippet,
+        })
+    )
+  })
+}
+
+/**
+ * Finds entries whose snippet, or the lines around it, no longer exist in the source. That is the
+ * stale case of `matchExclusions` judged without a Stryker report; detected mutants need one.
+ */
+export function findStaleExclusions(
+  entries: readonly ExclusionEntry[],
+  readSource: (file: string) => string | undefined,
+): ExclusionProblem[] {
+  return entries.flatMap((entry) => {
+    const source = readSource(entry.file)
+    return source !== undefined && isPresentInSource(entry, source)
+      ? []
+      : [{kind: 'stale' as const, entry}]
+  })
 }

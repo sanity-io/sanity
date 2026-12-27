@@ -1,19 +1,15 @@
 /* oxlint-disable @sanity/i18n/no-attribute-string-literals */
 /* oxlint-disable i18next/no-literal-string */
-import {Button, Card, Heading} from '@sanity/ui'
-import {Code} from '@sanity/ui/code'
+import {Card} from '@sanity/ui'
 import {Component, type PropsWithChildren} from 'react'
-import {Container, VStack} from 'ui5'
+import {Heading, Code, Container, VStack, Button} from 'ui5'
 
 import {clearLocalStorage} from '../util/localStorage'
 
 /**
  * @internal
  */
-export type VisionErrorBoundaryProps = PropsWithChildren<{
-  /** Called before the children are rendered again, so a failed lazy import gets another try */
-  onRetry?: () => void
-}>
+export type VisionErrorBoundaryProps = PropsWithChildren
 
 /**
  * @internal
@@ -41,7 +37,6 @@ export class VisionErrorBoundary extends Component<
   }
 
   handleRetryRender = () => {
-    this.props.onRetry?.()
     this.setState((prev) => ({error: null, numRetries: prev.numRetries + 1}))
   }
 
@@ -73,16 +68,17 @@ export class VisionErrorBoundary extends Component<
               <Button
                 onClick={withCacheClear ? this.handleRetryWithCacheClear : this.handleRetryRender}
                 text={withCacheClear ? 'Clear cache and retry' : 'Retry'}
-                tone="default"
               />
             </div>
 
-            <Heading>An error occurred</Heading>
+            <Heading as="h2" trim>
+              An error occurred
+            </Heading>
 
             <Card border radius={2} overflow="auto" padding={4} tone="inherit">
               <VStack gap={4}>
                 {message && (
-                  <Code size={1}>
+                  <Code size={1} trim>
                     <strong>Error: {message}</strong>
                   </Code>
                 )}

@@ -118,6 +118,7 @@ function HotspotSchemaInput(props: SchemaImageInputProps) {
   const baseProps = useBaseImageInputProps(imageInputProps)
   return (
     <ImageInputHotspotInput
+      accessPolicy="public"
       handleCloseDialog={() => undefined}
       imageInputProps={baseProps}
       inputProps={imageInputProps}

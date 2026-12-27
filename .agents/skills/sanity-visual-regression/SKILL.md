@@ -1,39 +1,36 @@
 ---
 name: sanity-visual-regression
-description: Add, review, and maintain Chromatic visual regression coverage in the Sanity monorepo via dev/storybook stories, the vitest browser-mode suite, and Playwright e2e snapshots. Use when adding visual test coverage, writing stories, reviewing Chromatic diffs, working on the styled-components to vanilla-extract or @sanity/ui to ui5 migrations, or when a PR needs visual regression protection.
+description: Add, review, and maintain Chromatic visual regression coverage in the Sanity monorepo via dev/storybook stories and the vitest browser-mode suite. Use when adding visual test coverage, writing stories, reviewing Chromatic diffs, working on the styled-components to vanilla-extract or @sanity/ui to ui5 migrations, or when a PR needs visual regression protection.
 ---
 
 # Sanity Visual Regression Testing
 
 Visual regression runs on [Chromatic](https://www.chromatic.com), wired via
-[.github/workflows/chromatic.yml](../../../.github/workflows/chromatic.yml). Three snapshot
+[.github/workflows/chromatic.yml](../../../.github/workflows/chromatic.yml). Two snapshot
 sources, one Chromatic project each:
 
-| Source                          | Chromatic project          | Repo secret                         | Status                 |
-| ------------------------------- | -------------------------- | ----------------------------------- | ---------------------- |
-| `dev/storybook` stories         | "sanity studio"            | `CHROMATIC_PROJECT_TOKEN_STORYBOOK` | Active                 |
-| Vitest browser tests (in place) | "sanity studio vitest"     | `CHROMATIC_PROJECT_TOKEN_VITEST`    | Active                 |
-| Playwright e2e `takeSnapshot()` | "sanity studio playwright" | `CHROMATIC_PROJECT_TOKEN_E2E`       | Active, curated opt-in |
+| Source                          | Chromatic project      | Repo secret                         | Status |
+| ------------------------------- | ---------------------- | ----------------------------------- | ------ |
+| `dev/storybook` stories         | "sanity studio"        | `CHROMATIC_PROJECT_TOKEN_STORYBOOK` | Active |
+| Vitest browser tests (in place) | "sanity studio vitest" | `CHROMATIC_PROJECT_TOKEN_VITEST`    | Active |
 
 All checks are non-gating during burn-in (`exitZeroOnChanges`); merges to `main` auto-accept
 baselines. Review diffs on the Chromatic build linked from the PR check.
 
-The two `chromatic.yml` sources only run on a pull request that carries the `trigger:chromatic`
-label — a PR without it shows both jobs as skipped and produces no Chromatic build to review. The
-label persists, so every later push re-runs them until it is removed. Pushes to `main` always run,
-which is what keeps the baselines current. The Playwright source rides along with the e2e suite in
-`e2e.yml` and is not gated by the label.
+Both sources only run on a pull request that carries the `trigger:chromatic` label — a PR
+without it shows the jobs as skipped and produces no Chromatic build to review. The label persists,
+so every later push re-runs them until it is removed. Pushes to `main` always run, which is what
+keeps the baselines current.
 
 ## Which source owns a state
 
 Each source owns a disjoint set of states. Decide by how the state is reached, and never move a
 state between sources:
 
-| The state is…                                                                                         | It belongs in                                                                                                   |
-| ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Reachable from props/fixtures alone, or one `play` interaction (open a menu, hover a tooltip)         | A `*.stories.tsx` in the owning package (`dev/storybook` snapshots it)                                          |
-| Reached by driving the UI: typing, drag, clipboard, focus tracking, viewport changes, server commands | A `*.browser.test.tsx` — its end state is the snapshot; `takeSnapshot()` for mid-test states (see below)        |
-| Full-studio chrome against a real deployment and dataset                                              | A Playwright spec using `e2e/studio-visual-test.ts` ("sanity studio playwright" project), read-only states only |
+| The state is…                                                                                         | It belongs in                                                                                            |
+| ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Reachable from props/fixtures alone, or one `play` interaction (open a menu, hover a tooltip)         | A `*.stories.tsx` in the owning package (`dev/storybook` snapshots it)                                   |
+| Reached by driving the UI: typing, drag, clipboard, focus tracking, viewport changes, server commands | A `*.browser.test.tsx` — its end state is the snapshot; `takeSnapshot()` for mid-test states (see below) |
 
 Consequences:
 
@@ -44,8 +41,9 @@ Consequences:
   with an elaborate `play` function.
 - Every `*Story.tsx` file is a Storybook harness imported by a `*.stories.tsx`. Stories cover the
   states no browser test renders.
-- Playwright stays in `e2e/`. Do not put specs, `@chromatic-com/playwright`, or e2e fixtures under
-  `dev/storybook`, and do not turn an e2e spec into a story (or the reverse) to get a snapshot.
+- The Playwright e2e suite in `e2e/` takes no Chromatic snapshots. Do not add
+  `@chromatic-com/playwright` to it, do not put specs or e2e fixtures under `dev/storybook`, and do
+  not turn an e2e spec into a story (or the reverse) to get a snapshot.
   `dev/storybook`'s `playwright` dependency is only the browser runner for `@storybook/addon-vitest`.
 - Do not add a `Chromatic / …` job that uploads one source's output to another source's project;
   Chromatic requires one project per integration type.
@@ -164,14 +162,6 @@ test is gone (see "Which source owns a state").
   `takeSnapshot()` call, into the gitignored `.vitest/chromatic`.
 
 See [REFERENCE.md](REFERENCE.md) for local capture runs, TurboSnap, sharding and cost controls.
-
-## Playwright e2e snapshots
-
-`e2e/studio-test.ts` wraps `@chromatic-com/playwright` with auto-snapshots disabled globally —
-the suite runs against per-PR staging datasets (live timestamps, presence, parallel mutations),
-so blanket end-of-test snapshots would be pure diff noise. Opt in per spec with `takeSnapshot()`
-at deterministic moments only. See [REFERENCE.md](REFERENCE.md#playwright-e2e-snapshots) before
-adding e2e snapshots.
 
 ## More
 

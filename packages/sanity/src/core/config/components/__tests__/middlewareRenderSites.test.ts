@@ -148,7 +148,7 @@ describe('middleware component render sites', () => {
         {file: 'core/form/studio/FormBuilder.tsx', hook: 'useInputComponent', component: 'Input'},
         {file: 'core/studio/StudioLayout.tsx', hook: 'useLayoutComponent', component: 'Layout'},
         {
-          file: 'structure/diffView/components/DiffViewPane.tsx',
+          file: 'core/diffView/components/DiffViewPane.tsx',
           hook: MIDDLEWARE_HOOK,
           component: 'DocumentLayout',
         },
@@ -167,7 +167,7 @@ describe('middleware component render sites', () => {
         'core/studio/StudioLayout.tsx <Layout>',
         'core/studio/StudioLayoutComponent.tsx <ActiveToolLayout>',
         'structure/panes/document/DocumentPane.tsx <DocumentLayout>',
-        'structure/diffView/components/DiffViewPane.tsx <DocumentLayout>',
+        'core/diffView/components/DiffViewPane.tsx <DocumentLayout>',
       ]),
     )
     // Exact match both ways: a new unwrapped site must be added here on purpose, and a site that

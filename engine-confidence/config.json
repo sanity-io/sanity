@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "pinnedHash": "66509d3510778a0861b1626cc40beef94603f40a4dddd16dc79c9fefb3f3a819",
+  "version": 4,
+  "pinnedHash": "177fc4b2cd8713671e2a6e5a52c644abb75c9fc449d5b50f31163fc32ecc292a",
   "stryker": {
     "timeoutMs": 60000,
     "concurrency": 4,

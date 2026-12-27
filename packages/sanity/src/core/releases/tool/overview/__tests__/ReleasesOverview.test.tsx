@@ -5,7 +5,8 @@ import {userEvent} from '@testing-library/user-event'
 import {format} from 'date-fns/format'
 import {set} from 'date-fns/set'
 import {useEffect, useMemo, useRef, useState} from 'react'
-import {RouterContext, useRouter} from 'sanity/router'
+import {RouterContext} from 'sanity/_singletons'
+import {useRouter} from 'sanity/router'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {getByDataUi} from '../../../../../../test/setup/customQueries'
@@ -104,16 +105,20 @@ vi.mock('../../../store/useReleasePermissions', () => ({
   useReleasePermissions: vi.fn(() => useReleasePermissionsMockReturn),
 }))
 
-const {mockNavigate, mockResolveIntentLink, mockRouterReturn} = vi.hoisted(() => {
+const {mockNavigate, mockNavigateUrl, mockResolveIntentLink, mockRouterReturn} = vi.hoisted(() => {
   const mockNavigate = vi.fn()
-  const mockResolveIntentLink = vi.fn(() => '/test')
+  const mockNavigateUrl = vi.fn()
+  const mockResolveIntentLink = vi.fn((intent: string, params?: {id?: string}) =>
+    intent === 'release' && params?.id ? `/intent/release/id=${params.id}/` : '/test',
+  )
   // Stable reference so the `[router]` effect dependency doesn't fire on every render
   const mockRouterReturn = {
     state: {},
     navigate: mockNavigate,
+    navigateUrl: mockNavigateUrl,
     resolveIntentLink: mockResolveIntentLink,
   }
-  return {mockNavigate, mockResolveIntentLink, mockRouterReturn}
+  return {mockNavigate, mockNavigateUrl, mockResolveIntentLink, mockRouterReturn}
 })
 
 // Mock the router at module level
@@ -223,6 +228,35 @@ async function mountAndFlush(...args: Parameters<typeof render>) {
   return view
 }
 
+async function mountOverviewRows(searchParams: [string, string][]) {
+  mockRouterReturn.state = {_searchParams: searchParams}
+  await mountAndFlush(<TestComponent />, {wrapper: await getWrapper()})
+  return screen.getAllByTestId('table-row')
+}
+
+function scheduledDraft(
+  id: string,
+  overrides: Partial<ReleaseDocument>,
+  intendedPublishAt?: string,
+): ReleaseDocument {
+  return {
+    ...activeScheduledRelease,
+    _id: `_.releases.${id}`,
+    name: id,
+    state: 'published',
+    metadata: {
+      ...activeScheduledRelease.metadata,
+      title: id,
+      cardinality: 'one',
+      intendedPublishAt,
+    },
+    finalDocumentStates: [{id: `versions.${id}.document`}],
+    ...overrides,
+  }
+}
+
+const shownDate = (iso: string) => format(new Date(iso), 'PP')
+
 describe('ReleasesOverview', () => {
   beforeEach(() => {
     mockUseActiveReleases.mockRestore()
@@ -237,6 +271,7 @@ describe('ReleasesOverview', () => {
       upsellDialogOpen: false,
       handleOpenDialog: vi.fn(),
       upsellDataPromise: null,
+      requestUpsellData: vi.fn(),
       telemetryLogs: {
         dialogSecondaryClicked: vi.fn(),
         dialogPrimaryClicked: vi.fn(),
@@ -254,6 +289,7 @@ describe('ReleasesOverview', () => {
 
     mockUseSingleDocReleaseUpsell.mockImplementation(() => ({
       upsellDataPromise: null,
+      requestUpsellData: vi.fn(),
       telemetryLogs: {
         panelViewed: vi.fn(),
         panelDismissed: vi.fn(),
@@ -779,7 +815,7 @@ describe('ReleasesOverview', () => {
     })
 
     it('should navigate to release when row clicked', async () => {
-      mockNavigate.mockClear()
+      mockNavigateUrl.mockClear()
 
       // Row 1 is activeASAPRelease (row 0 is activeScheduledRelease)
       const releaseRows = screen.getAllByTestId('table-row')
@@ -789,23 +825,20 @@ describe('ReleasesOverview', () => {
 
       expect(asapReleaseRow).toBeDefined()
 
-      // Click on the card within the row
-      const card = within(asapReleaseRow!).getByText('active asap Release')
-      expect(card).toBeInTheDocument()
+      const link = within(asapReleaseRow!).getByRole('link', {name: 'active asap Release'})
+      expect(link).toHaveAttribute('href', '/intent/release/id=rASAP/')
 
-      await userEvent.click(card)
+      await userEvent.click(link)
 
-      // Wait for navigate to be called
       await waitFor(
         () => {
-          expect(mockNavigate).toHaveBeenCalled()
+          expect(mockNavigateUrl).toHaveBeenCalledWith({
+            path: '/intent/release/id=rASAP/',
+            replace: false,
+          })
         },
         {timeout: 3000},
       )
-
-      // The mock was called, which means the card click triggered navigation
-      // This verifies the navigation functionality works
-      expect(mockNavigate).toHaveBeenCalled()
     })
   })
 
@@ -1263,6 +1296,7 @@ describe('ReleasesOverview', () => {
         upsellDialogOpen: false,
         handleOpenDialog: vi.fn(),
         upsellDataPromise: mockUpsellDataPromise,
+        requestUpsellData: vi.fn(),
         telemetryLogs: {
           dialogSecondaryClicked: vi.fn(),
           dialogPrimaryClicked: vi.fn(),
@@ -1359,6 +1393,7 @@ describe('ReleasesOverview', () => {
           })
           mockUseSingleDocReleaseUpsell.mockImplementation(() => ({
             upsellDataPromise: mockUpsellDataPromise,
+            requestUpsellData: vi.fn(),
             telemetryLogs: {
               panelViewed: vi.fn(),
               panelDismissed: vi.fn(),
@@ -1500,6 +1535,104 @@ describe('ReleasesOverview', () => {
       for (const call of mockNavigate.mock.calls) {
         expect(call[1]).toEqual({replace: true})
       }
+    })
+  })
+
+  describe('archived scheduled drafts', () => {
+    const publishedOnTime = scheduledDraft('rOnTime', {
+      publishAt: '2026-06-01T10:00:00Z',
+      publishedAt: '2026-06-01T10:00:01Z',
+    })
+    // Sorting by `publishAt` would put this one below `publishedOnTime`
+    const publishedLate = scheduledDraft('rLate', {
+      publishAt: '2026-04-24T08:34:00Z',
+      publishedAt: '2026-07-01T16:48:08Z',
+    })
+    const newest = scheduledDraft('rNewest', {
+      publishAt: '2026-09-30T09:03:00Z',
+      publishedAt: '2026-09-30T09:03:01Z',
+    })
+    // Archived before it ran, so it has no `publishAt` and shows its intended publish date
+    const archivedBeforeRunning = scheduledDraft(
+      'rNeverRan',
+      {state: 'archived'},
+      '2026-08-01T12:00:00Z',
+    )
+    // Published with no document, so there is nothing to list
+    const publishedWithoutDocument = scheduledDraft('rNoDocument', {
+      publishAt: '2026-10-15T10:00:00Z',
+      publishedAt: '2026-10-15T10:00:01Z',
+      finalDocumentStates: undefined,
+    })
+    const archivedScheduledDrafts = [
+      publishedOnTime,
+      publishedLate,
+      newest,
+      archivedBeforeRunning,
+      publishedWithoutDocument,
+    ]
+
+    beforeEach(async () => {
+      // Earlier tests replace the router's return value, which outlives them
+      vi.mocked(useRouter).mockReset()
+      vi.mocked(useScheduledDraftsEnabled).mockReturnValue(true)
+      mockUseActiveReleases.mockReturnValue({...useActiveReleasesMockReturn, data: []})
+      mockUseArchivedReleases.mockReturnValue({
+        ...useArchivedReleasesMockReturn,
+        data: archivedScheduledDrafts,
+      })
+      mockUseAllReleases.mockReturnValue({
+        ...useAllReleasesMockReturn,
+        data: archivedScheduledDrafts,
+        map: new Map(archivedScheduledDrafts.map((release) => [release._id, release])),
+      })
+    })
+
+    afterEach(() => {
+      mockRouterReturn.state = {}
+    })
+
+    it('lists the latest published first, by the date each row shows', async () => {
+      const rows = await mountOverviewRows([
+        ['group', 'archived'],
+        ['view', 'drafts'],
+      ])
+
+      expect(rows).toHaveLength(4)
+      within(rows[0]).getByText(new RegExp(shownDate(newest.publishedAt!)))
+      within(rows[1]).getByText(new RegExp(shownDate('2026-08-01T12:00:00Z')))
+      within(rows[2]).getByText(new RegExp(shownDate(publishedLate.publishedAt!)))
+      within(rows[3]).getByText(new RegExp(shownDate(publishedOnTime.publishedAt!)))
+    })
+
+    it('does not list scheduled drafts that were published without a document', async () => {
+      await mountOverviewRows([
+        ['group', 'archived'],
+        ['view', 'drafts'],
+      ])
+
+      expect(
+        screen.queryByText(new RegExp(shownDate(publishedWithoutDocument.publishedAt!))),
+      ).toBeNull()
+    })
+
+    it('keeps listing active scheduled drafts with the soonest first', async () => {
+      const later = scheduledDraft('rLater', {
+        state: 'scheduled',
+        publishAt: '2027-03-01T10:00:00Z',
+      })
+      const sooner = scheduledDraft('rSooner', {
+        state: 'scheduled',
+        publishAt: '2027-01-01T10:00:00Z',
+      })
+      mockUseActiveReleases.mockReturnValue({...useActiveReleasesMockReturn, data: [later, sooner]})
+      mockUseReleasesMetadata.mockReturnValue({...useReleasesMetadataMockReturn, data: {}})
+
+      const rows = await mountOverviewRows([['view', 'drafts']])
+
+      expect(rows).toHaveLength(2)
+      within(rows[0]).getByText(new RegExp(shownDate(sooner.publishAt!)))
+      within(rows[1]).getByText(new RegExp(shownDate(later.publishAt!)))
     })
   })
 })

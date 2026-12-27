@@ -10,14 +10,21 @@ import {defineBehavior, forward, raise} from '@portabletext/editor/behaviors'
 import {BehaviorPlugin, EventListenerPlugin} from '@portabletext/editor/plugins'
 import {OneLinePlugin} from '@portabletext/plugin-one-line'
 import {stegaClean} from '@sanity/client/stega'
-import {Card, useRootTheme} from '@sanity/ui'
-import {type RefObject, useCallback, useEffect, useState} from 'react'
-import {styled} from 'styled-components'
+import {Card, useRootTheme, useTheme_v2 as useThemeV2} from '@sanity/ui'
+import {clsx} from 'clsx'
+import {
+  type ComponentProps,
+  type CSSProperties,
+  type RefObject,
+  useCallback,
+  useEffect,
+  useState,
+} from 'react'
 
 import {set, unset} from '../../../patch/patch'
 import {type StringInputProps} from '../../../types/inputProps'
 import {DeletedSegment} from '../../common/diff/string/segments'
-import {stringDiffContainerStyles} from '../../common/diff/string/styles'
+import {stringDiffContainerStyles} from '../../common/diff/string/styles.css'
 import {UpdateReadOnlyPlugin} from '../../PortableText/PortableTextInput'
 import {useOptimisticDiff} from './diff/useOptimisticDiff'
 import {packageValue} from './packageValue'
@@ -31,6 +38,7 @@ import {
   type TextInputResponsivePaddingStyleProps,
   textInputRootStyle,
 } from './styles'
+import {root} from './styles.css'
 import {unpackageValue} from './unpackageValue'
 
 const INVALID_CLASS_NAME = 'invalid'
@@ -39,30 +47,101 @@ const PADDING = [3]
 const RADIUS = [2]
 const SPACE = [3]
 
-const StyledRoot = styled.div`
-  flex: 1;
-  min-width: 0;
-  display: block;
-  position: relative;
-`
+function StyledInput(
+  props: TextInputInputStyleProps &
+    TextInputResponsivePaddingStyleProps &
+    ComponentProps<typeof PortableTextEditable>,
+) {
+  const {
+    $fontSize,
+    $iconLeft,
+    $iconRight,
+    $padding,
+    $scheme,
+    $space,
+    $tone,
+    $weight,
+    className,
+    style,
+    ...rest
+  } = props
+  const theme = useThemeV2()
+  const rootStyle = textInputRootStyle()
+  const baseStyle = textInputBaseStyle({$fontSize, $scheme, $tone, $weight}, theme)
+  const paddingStyle = responsiveInputPaddingStyle(
+    {$fontSize, $iconLeft, $iconRight, $padding, $space},
+    theme,
+  )
+  const fontSizeStyle = textInputFontSizeStyle({$fontSize, $scheme, $tone, $weight}, theme)
 
-const StyledInput = styled(PortableTextEditable)<
-  TextInputInputStyleProps & TextInputResponsivePaddingStyleProps
->`
-  ${textInputRootStyle}
-  ${textInputBaseStyle}
-  ${responsiveInputPaddingStyle}
-  ${textInputFontSizeStyle}
-  ${stringDiffContainerStyles}
-`
+  return (
+    <PortableTextEditable
+      {...rest}
+      className={clsx(
+        rootStyle.className,
+        baseStyle.className,
+        paddingStyle.className,
+        fontSizeStyle.className,
+        stringDiffContainerStyles,
+        className,
+      )}
+      style={
+        {
+          ...rootStyle.vars,
+          ...baseStyle.vars,
+          ...paddingStyle.vars,
+          ...fontSizeStyle.vars,
+          ...style,
+        } as CSSProperties
+      }
+    />
+  )
+}
 
-const StyledEditorRepresentation = styled(Card)<TextInputRepresentationStyleProps>(
-  textInputRepresentationStyle,
-)
+function StyledEditorRepresentation(
+  props: TextInputRepresentationStyleProps & ComponentProps<typeof Card>,
+) {
+  const {
+    $hasPrefix,
+    $hasSuffix,
+    $scheme,
+    $tone,
+    $unstableDisableFocusRing,
+    className,
+    style,
+    ...rest
+  } = props
+  const theme = useThemeV2()
+  const representationStyle = textInputRepresentationStyle(
+    {$hasPrefix, $hasSuffix, $scheme, $tone, $unstableDisableFocusRing},
+    theme,
+  )
 
-const StyledPlaceholder = styled.span<TextInputResponsivePaddingStyleProps>`
-  ${responsiveInputPaddingStyle}
-`
+  return (
+    <Card
+      {...rest}
+      className={clsx(representationStyle.className, className)}
+      style={{...representationStyle.vars, ...style} as CSSProperties}
+    />
+  )
+}
+
+function StyledPlaceholder(props: TextInputResponsivePaddingStyleProps & ComponentProps<'span'>) {
+  const {$fontSize, $iconLeft, $iconRight, $padding, $space, className, style, ...rest} = props
+  const theme = useThemeV2()
+  const paddingStyle = responsiveInputPaddingStyle(
+    {$fontSize, $iconLeft, $iconRight, $padding, $space},
+    theme,
+  )
+
+  return (
+    <span
+      {...rest}
+      className={clsx(paddingStyle.className, className)}
+      style={{...paddingStyle.vars, ...style} as CSSProperties}
+    />
+  )
+}
 
 /**
  * This string input implementation is powered by the Portable Text Editor. It's used when inline
@@ -73,7 +152,19 @@ const StyledPlaceholder = styled.span<TextInputResponsivePaddingStyleProps>`
  * @beta
  */
 export function StringInputPortableText(props: StringInputProps) {
+  return <PortableTextStringInput {...props} multiline={false} />
+}
+
+/**
+ * The Portable Text Editor input behind {@link StringInputPortableText}. With `multiline`, the
+ * value keeps its line breaks and wraps over as many lines as it needs, for a `text` field's
+ * inline changes; the string stays one span, so the diff offsets are the same as a string's.
+ *
+ * @internal
+ */
+export function PortableTextStringInput(props: StringInputProps & {multiline: boolean}) {
   const {
+    multiline,
     elementProps,
     onChange,
     value: definitiveValue,
@@ -168,14 +259,20 @@ export function StringInputPortableText(props: StringInputProps) {
   }, [diff.fromValue, diff.toValue, diffSegments])
 
   return (
-    <StyledRoot>
+    <div className={root}>
       <EditorProvider initialConfig={initialConfig}>
-        <OneLinePlugin />
+        {!multiline && <OneLinePlugin />}
         <EventListenerPlugin on={handleEditorEvent} />
         <FocusBridgePlugin focusRef={focusRef} />
         <UpdateValuePlugin value={props.value} />
         <UpdateReadOnlyPlugin readOnly={props.readOnly ?? false} />
-        <BehaviorPlugin behaviors={[plainTextPasteBehaviour, plainTextOneLineBehaviour]} />
+        <BehaviorPlugin
+          behaviors={
+            multiline
+              ? [plainTextPasteBehaviour, plainTextLineBreakBehaviour]
+              : [plainTextPasteBehaviour, plainTextOneLineBehaviour]
+          }
+        />
         <StyledInput
           className={props.validationError ? INVALID_CLASS_NAME : undefined}
           style={style}
@@ -189,6 +286,7 @@ export function StringInputPortableText(props: StringInputProps) {
           data-scheme={rootTheme.scheme}
           data-tone={rootTheme.tone}
           data-testid="string-input-portable-text"
+          data-multiline={multiline || undefined}
         />
       </EditorProvider>
       <StyledEditorRepresentation
@@ -199,7 +297,7 @@ export function StringInputPortableText(props: StringInputProps) {
         data-tone={rootTheme.tone}
         data-border
       />
-    </StyledRoot>
+    </div>
   )
 }
 
@@ -281,4 +379,13 @@ const plainTextOneLineBehaviour = defineBehavior({
       }),
     ],
   ],
+})
+
+/**
+ * A line break in a `text` value is a new line character in its one span, not a new block, so
+ * the value stays a plain string.
+ */
+const plainTextLineBreakBehaviour = defineBehavior({
+  on: 'insert.break',
+  actions: [() => [raise({type: 'insert.text', text: '\n'})]],
 })

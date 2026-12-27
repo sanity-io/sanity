@@ -1,15 +1,28 @@
 import {type SanityClient} from '@sanity/client'
 import {type SanityDocument} from '@sanity/types'
 import groupBy from 'lodash-es/groupBy.js'
-import {defer, EMPTY, merge, type Observable, of, throwError} from 'rxjs'
-import {catchError, concatMap, filter, map, mergeMap, scan, share} from 'rxjs/operators'
+import {concat, defer, EMPTY, merge, type Observable, of, throwError} from 'rxjs'
+import {
+  catchError,
+  concatMap,
+  filter,
+  finalize,
+  map,
+  mergeMap,
+  scan,
+  share,
+  tap,
+} from 'rxjs/operators'
 
 import {shareReplayLatest} from '../../preview/utils/shareReplayLatest'
 import {RELEASES_STUDIO_CLIENT_OPTIONS} from '../../releases/util/releasesClient'
-import {isConnectionSessionError} from '../../util/apiErrors'
+import {isConnectionSessionError, isUnauthorizedError} from '../../util/apiErrors'
 import {getVersionFromId} from '../../util/draftUtils'
+import {reconnectListener} from '../../util/reconnectListener'
+import {pauseWhileDocumentHidden} from '../listenerGate/listenerGate'
 import {type StoreRequestErrorHandler} from '../requestErrorHandler'
 import {debug} from './debug'
+import {getShardInfo$} from './document-pair/getShardInfo'
 import {
   type IdPair,
   type MutationEvent,
@@ -21,6 +34,9 @@ import {
 } from './types'
 import {dedupeListenerEvents} from './utils/dedupeListenerEvents'
 import {OutOfSyncError, sequentializeListenerEvents} from './utils/sequentializeListenerEvents'
+
+/** See the 401 branch of the listener's `catchError`. */
+const MAX_CREDENTIAL_CHECKS = 3
 
 interface Snapshots {
   draft: SanityDocument | null
@@ -69,6 +85,12 @@ export interface DocumentRebaseTelemetryEvent {
 }
 
 /** @internal */
+export interface EffectsFallbackTelemetryEvent {
+  /** Why the listener's effects could not be used to update the stored copy */
+  reason: 'apply-failed' | 'not-a-document'
+}
+
+/** @internal */
 export interface CommitCancelledTelemetryEvent {
   /** The terminal HTTP status the commit failed with */
   statusCode: number
@@ -100,6 +122,33 @@ export interface SyncErrorRecoveryTelemetryInfo {
 }
 
 /** @internal */
+export interface ListenerWelcomeTimeTelemetryEvent {
+  /** Time in milliseconds from listener subscription to welcome event */
+  durationMs: number
+  /** The shard that handled the connection, if known */
+  shard?: string
+}
+
+/** @internal */
+export interface ListenerResumeTimeTelemetryEvent {
+  /** Time in milliseconds from reconnect to welcomeback event */
+  durationMs: number
+  /** The shard that handled the connection, if known */
+  shard?: string
+}
+
+/** @internal */
+export interface ListenerResumePayloadTelemetryEvent {
+  /**
+   * Number of mutations received after a resume until the next connection event.
+   * Includes both replayed mutations and any live mutations in that window.
+   */
+  mutationsAfterResumeCount: number
+  /** The shard that handled the connection, if known */
+  shard?: string
+}
+
+/** @internal */
 export interface DocumentStoreExtraOptions {
   tag?: string
 
@@ -125,12 +174,23 @@ export interface DocumentStoreExtraOptions {
   onDocumentPairLoaded?: (event: DocumentPairLoadedEvent) => void
   onReportMutationPerformance?: (event: MutationPerformanceEvent) => void
   onDocumentRebase?: (event: DocumentRebaseTelemetryEvent) => void
+  /**
+   * Called when an incoming mutation's effects could not be applied to the stored copy of a
+   * document, so it was rebuilt from the mutation instead. Means the stored copy had drifted.
+   */
+  onEffectsFallback?: (event: EffectsFallbackTelemetryEvent) => void
   /** Called when a commit fails with a terminal status and its buffered mutations are reset */
   onCommitCancelled?: (event: CommitCancelledTelemetryEvent) => void
   /** Called once when a commit that was being retried with backoff stops being tracked */
   onCommitRetriesEnded?: (event: CommitRetriesEndedTelemetryEvent) => void
   /** Called when a pair is torn down while local mutations are pending */
   onPairTornDownWithPendingMutations?: () => void
+  /** Called when the listener receives its initial welcome event */
+  onListenerWelcomeTime?: (event: ListenerWelcomeTimeTelemetryEvent) => void
+  /** Called when the listener successfully resumes after a reconnection */
+  onListenerResumeTime?: (event: ListenerResumeTimeTelemetryEvent) => void
+  /** Called after a listener resumes, with the count of replayed mutations */
+  onListenerResumePayload?: (event: ListenerResumePayloadTelemetryEvent) => void
 }
 
 /** @internal */
@@ -178,8 +238,29 @@ export function getPairListener(
   ) {
     throw new Error('VersionId cannot be "published" or "drafts"')
   }
-  const sharedEvents = defer(() =>
-    (
+  // 401s in a row on the listener, each followed by a credential check and a reconnect. A welcome
+  // resets it. Each check renews at most once through the auth store, so a session that is
+  // really over ends the retries by itself; the bound covers a server that keeps refusing a
+  // credential the store keeps accepting.
+  let credentialChecks = 0
+
+  // Timing state for listener telemetry
+  let subscriptionStartedAt: number | null = null
+  let hasReceivedFirstWelcome = false
+  let reconnectStartedAt: number | null = null
+  let isCountingResumePayload = false
+  let resumePayloadMutationCount = 0
+
+  // Shard info for telemetry context - fetched once per client, shared across listeners
+  let currentShard: string | undefined
+  const shardSubscription = getShardInfo$(client).subscribe((shard) => {
+    currentShard = shard
+  })
+
+  const sharedEvents = defer(() => {
+    // Track when the subscription starts for time-to-welcome measurement
+    subscriptionStartedAt = Date.now()
+    return (
       client.observable.listen(
         `*[_id in $ids]`,
         {
@@ -195,7 +276,62 @@ export function getPairListener(
         },
       ) as Observable<WelcomeEvent | MutationEvent | ReconnectEvent | WelcomeBackEvent | ResetEvent>
     ).pipe(
+      reconnectListener(),
+      // A paused listener is a dropped connection: `reconnect` marks the pair as reconnecting
+      // until the new connection's `welcome` fetches fresh snapshots.
+      pauseWhileDocumentHidden({onPause: (): ReconnectEvent => ({type: 'reconnect'})}),
+      tap((event) => {
+        if (event.type === 'welcome' || event.type === 'welcomeback') credentialChecks = 0
+      }),
       dedupeListenerEvents(),
+      // Listener timing telemetry
+      tap((event) => {
+        if (
+          event.type === 'welcome' &&
+          !hasReceivedFirstWelcome &&
+          subscriptionStartedAt !== null
+        ) {
+          // Time to welcome: first welcome after subscription
+          hasReceivedFirstWelcome = true
+          const durationMs = Date.now() - subscriptionStartedAt
+          options.onListenerWelcomeTime?.({durationMs, shard: currentShard})
+        } else if (event.type === 'reconnect') {
+          // Track when reconnect starts for time-to-resume measurement
+          reconnectStartedAt = Date.now()
+          // If we were counting resume payload, finalize it (reconnect interrupts the replay)
+          if (isCountingResumePayload) {
+            options.onListenerResumePayload?.({
+              mutationsAfterResumeCount: resumePayloadMutationCount,
+              shard: currentShard,
+            })
+          }
+          isCountingResumePayload = false
+          resumePayloadMutationCount = 0
+        } else if (event.type === 'welcomeback' && reconnectStartedAt !== null) {
+          // Time to resume: welcomeback after reconnect
+          const durationMs = Date.now() - reconnectStartedAt
+          options.onListenerResumeTime?.({durationMs, shard: currentShard})
+          reconnectStartedAt = null
+          // Start counting mutations for resume payload measurement
+          isCountingResumePayload = true
+          resumePayloadMutationCount = 0
+        } else if (event.type === 'mutation' && isCountingResumePayload) {
+          // Count mutations during resume replay
+          resumePayloadMutationCount++
+        } else if (
+          isCountingResumePayload &&
+          event.type !== 'mutation' &&
+          event.type !== 'welcomeback'
+        ) {
+          // Non-mutation event signals end of replay, report payload size (including zero)
+          options.onListenerResumePayload?.({
+            mutationsAfterResumeCount: resumePayloadMutationCount,
+            shard: currentShard,
+          })
+          isCountingResumePayload = false
+          resumePayloadMutationCount = 0
+        }
+      }),
       map((event): WelcomeEvent | MutationEvent | ReconnectEvent | WelcomeBackEvent | ResetEvent =>
         event.type === 'mutation'
           ? {
@@ -213,25 +349,42 @@ export function getPairListener(
           event.type === 'reset' ||
           event.type === 'welcomeback',
       }),
-    ),
-  )
+    )
+  })
 
-  const pairEvents$ = sharedEvents.pipe(
-    concatMap((event) => {
-      const shouldSyncDocument =
-        event.type === 'reset' ||
-        // note: resumability may not be enabled – if so, treat welcome the same way as a reset
-        event.type === 'welcome'
-      return shouldSyncDocument
-        ? fetchInitialDocumentSnapshots().pipe(
-            mergeMap(({draft, published, version}) => [
-              createSnapshotEvent(draftId, draft),
-              createSnapshotEvent(publishedId, published),
-              ...(versionId ? [createSnapshotEvent(versionId, version)] : []),
-            ]),
-          )
-        : of(event)
-    }),
+  const pairEvents$ = defer(() => {
+    let hasSnapshots = false
+    return sharedEvents.pipe(
+      concatMap((event) => {
+        const shouldSyncDocument =
+          event.type === 'reset' ||
+          // note: resumability may not be enabled – if so, treat welcome the same way as a reset
+          event.type === 'welcome' ||
+          // The listener is down before it delivered anything: the snapshots are fetched without
+          // it, so the document can be shown while it reconnects, and again once it welcomes.
+          (event.type === 'reconnect' && !hasSnapshots)
+        if (!shouldSyncDocument) {
+          return of(event)
+        }
+        hasSnapshots = true
+        const snapshots$ = fetchInitialDocumentSnapshots().pipe(
+          mergeMap(({draft, published, version}) => [
+            createSnapshotEvent(draftId, draft),
+            createSnapshotEvent(publishedId, published),
+            ...(versionId ? [createSnapshotEvent(versionId, version)] : []),
+          ]),
+        )
+        // The connection state follows the connection events alone, and a form is editable once
+        // it reads connected. A reconnect goes before its snapshots, so they are not shown as
+        // live. A welcome or reset goes after them: until the fresh snapshots have replaced the
+        // documents, the pair still holds the copies from before the outage, and edits made on
+        // those would be built on content the listener missed.
+        return event.type === 'reconnect'
+          ? concat(of(event), snapshots$)
+          : concat(snapshots$, of(event))
+      }),
+    )
+  }).pipe(
     scan(
       (
         acc: {
@@ -312,19 +465,44 @@ export function getPairListener(
         return caught$
       }
 
-      // A listener 401 is a dead session (see isConnectionSessionError), so
-      // complete the stream rather than rethrow — an errored stream is rethrown
-      // by `useSyncObservable` during render and crashes the tool. Forced logout
-      // is not triggered here; it's owned by the request handler, which 401s on
-      // the ordinary HTTP requests a mounted pane also fires (users, grants, …).
-      // The pane keeps its last value (or stays loading if it never got a
-      // snapshot) until that logout lands.
+      // The listener's credential was refused, usually a token a renewal just replaced. One
+      // request through the client lets the auth store renew it or end the session; then
+      // reconnect. If that fails, complete (an errored stream crashes the tool).
       if (isConnectionSessionError(err)) {
-        debug('Listener connection rejected (HTTP 401), terminating (invalid session)')
-        return EMPTY
+        credentialChecks += 1
+        if (credentialChecks > MAX_CREDENTIAL_CHECKS) {
+          debug('Listener connection rejected (HTTP 401) %d times, giving up', credentialChecks - 1)
+          return EMPTY
+        }
+        debug(
+          'Listener connection rejected (HTTP 401), checking the credential before reconnecting',
+        )
+        return concat(
+          of({type: 'reconnect'} as ReconnectEvent),
+          client.observable.request({url: '/users/me', tag: 'document.pair.reauthorize'}).pipe(
+            // Only the check: errors from the reconnected listener take the usual paths above.
+            catchError((checkError: unknown) => {
+              const message = checkError instanceof Error ? checkError.message : checkError
+              // Only a rejected credential ends the listener. Any other failure (network, timeout,
+              // 5xx) says nothing about the credential, so reconnect anyway; the limit above still
+              // applies if the listener keeps rejecting it.
+              if (isUnauthorizedError(checkError) || isConnectionSessionError(checkError)) {
+                debug('Listener credential could not be restored, terminating: %s', message)
+                return EMPTY
+              }
+              debug('Listener credential check failed, reconnecting anyway: %s', message)
+              return of(undefined)
+            }),
+            mergeMap(() => caught$),
+          ),
+        )
       }
 
       return throwError(() => err)
+    }),
+    finalize(() => {
+      // Clean up shard subscription when listener is torn down
+      shardSubscription.unsubscribe()
     }),
   )
 

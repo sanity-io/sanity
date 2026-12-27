@@ -18,7 +18,8 @@ import {
 
 /**
  * @hidden
- * @beta */
+ * @beta
+ */
 export type DetailPreviewProps = PreviewProps<'detail'>
 
 const DEFAULT_MEDIA_DIMENSIONS: PreviewMediaDimensions = {
@@ -30,7 +31,8 @@ const DEFAULT_MEDIA_DIMENSIONS: PreviewMediaDimensions = {
 
 /**
  * @hidden
- * @beta */
+ * @beta
+ */
 export function DetailPreview(props: DetailPreviewProps) {
   const {
     title,
@@ -128,7 +130,7 @@ export function DetailPreview(props: DetailPreviewProps) {
 
             {description && (
               <Box marginTop={1}>
-                <DescriptionText muted size={1} forwardedAs="div" trim={true} truncate={2}>
+                <DescriptionText muted size={1} as="div" trim={true} truncate={2}>
                   {renderPreviewNode(description, 'detail')}
                 </DescriptionText>
               </Box>

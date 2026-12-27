@@ -1,6 +1,7 @@
 import {type CurrentUser} from '@sanity/types'
-import {Card, Flex, Stack, Text} from '@sanity/ui'
+import {Card, Flex, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
+import {Text} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
 import {
@@ -13,7 +14,7 @@ const editor: CurrentUser = {
   id: 'jane',
   name: 'Jane Editor',
   email: 'jane@example.com',
-  // oxlint-disable-next-line no-deprecated -- `role` is still a required field on CurrentUser
+  // oxlint-disable-next-line no-deprecated -- `CurrentUser.role` is deprecated; use `roles`
   role: 'editor',
   roles: [{name: 'editor', title: 'Editor'}],
 }
@@ -62,7 +63,7 @@ export const AllContexts: Story = {
         {CONTEXTS.map((context) => (
           <Card key={context} padding={4} radius={2} shadow={1} style={{width: 300}}>
             <Stack gap={3}>
-              <Text muted size={0} weight="medium">
+              <Text muted size={0} weight="medium" as="div" trim={true}>
                 {context}
               </Text>
               <InsufficientPermissionsMessage context={context} currentUser={editor} />

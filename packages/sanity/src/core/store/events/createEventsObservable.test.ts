@@ -1,6 +1,7 @@
 import {BehaviorSubject, of} from 'rxjs'
 import {describe, expect, it} from 'vitest'
 
+import {getDocumentVariantType} from '../../util/getDocumentVariantType'
 import {collectEmissions} from './__fixtures__/collect.fixture'
 import {
   createDocumentVersionEvent,
@@ -12,7 +13,9 @@ import {
   updateLiveDocumentEvent,
   VERSION_ID,
 } from './__fixtures__/events.fixture'
+import {editTransaction} from './__fixtures__/transactions.fixture'
 import {applyVariantTransforms, createEventsObservable} from './createEventsObservable'
+import {getEditEvents} from './getEditEvents'
 import {type DocumentGroupEvent, type EventsObservableValue} from './types'
 
 function eventsValue(events: DocumentGroupEvent[]): EventsObservableValue {
@@ -22,7 +25,7 @@ function eventsValue(events: DocumentGroupEvent[]): EventsObservableValue {
 function setup({documentId, events}: {documentId: string; events: DocumentGroupEvent[]}) {
   const events$ = new BehaviorSubject(eventsValue(events))
   const observable = createEventsObservable({
-    documentId,
+    documentVariantType$: of(getDocumentVariantType(documentId)),
     events$,
     remoteEdits$: of([]),
     expandedEvents$: of([]),
@@ -144,6 +147,38 @@ describe('createEventsObservable', () => {
     subscription.unsubscribe()
 
     expect(values[0].events.map((event) => event.id)).toEqual(['live-2'])
+  })
+
+  it('groups fetched and live edit events within the merge window into one edit event', () => {
+    const fetchedEdit = editTransaction({id: 'tx-fetched', timestamp: minutesAfterBase(1)})
+    const liveEdit = editTransaction({
+      id: 'tx-live',
+      author: 'author-2',
+      timestamp: minutesAfterBase(2),
+    })
+    const create = createDocumentVersionEvent()
+
+    const observable = createEventsObservable({
+      documentVariantType$: of('draft'),
+      events$: of(eventsValue([...getEditEvents([fetchedEdit], DRAFT_ID), create])),
+      remoteEdits$: of(getEditEvents([liveEdit], DRAFT_ID)),
+      expandedEvents$: of([]),
+    })
+    const {values, subscription} = collectEmissions(observable)
+    subscription.unsubscribe()
+
+    expect(values[0].events).toEqual([
+      expect.objectContaining({
+        type: 'editDocumentVersion',
+        id: 'tx-live',
+        contributors: ['author-2', 'author-1'],
+        transactions: [
+          expect.objectContaining({revisionId: 'tx-live'}),
+          expect.objectContaining({revisionId: 'tx-fetched'}),
+        ],
+      }),
+      expect.objectContaining({type: 'createDocumentVersion', id: create.id}),
+    ])
   })
 
   it('recomputes only when an event source emits', () => {

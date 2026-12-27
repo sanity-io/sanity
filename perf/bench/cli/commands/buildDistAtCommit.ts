@@ -8,8 +8,8 @@
  * - **product** — a worktree at `sha`, installed with `--frozen-lockfile`
  *   (a replay of that commit's own CI install: no resolution, nothing for
  *   the supply-chain age gate to judge), built, and packed into tarballs
- *   exactly as `npm publish` would: `sanity` and the workspace packages it
- *   depends on (`@sanity/types`, `@sanity/schema`, …).
+ *   exactly as `npm publish` would: `sanity`, `@sanity/vision` and the
+ *   workspace packages they depend on (`@sanity/types`, `@sanity/schema`, …).
  * - **harness** — a sparse worktree of HEAD's *committed* tree holding only
  *   `perf/bench` and the internal `@repo/*` tooling it needs (uncommitted
  *   harness edits are not measured). The tarballs are wired in as
@@ -44,6 +44,12 @@ export const REPO_ROOT = path.dirname(path.dirname(BENCH_ROOT))
 
 /** The package the bench studio imports — everything else it needs comes from HEAD. */
 const PRODUCT_PACKAGE = 'sanity'
+
+/**
+ * The workspace plugins the bench studio imports, packed from the same commit
+ * so a historical build never measures HEAD's plugin over an older `sanity`.
+ */
+const PLUGIN_PACKAGES = ['@sanity/vision']
 
 /** Shape of `pnpm ls --depth -1 --json` entries. */
 export interface WorkspaceProject {
@@ -129,8 +135,33 @@ export function withOverrides(yaml: string, overrides: Record<string, string>): 
 }
 
 /**
- * The manifest's direct dependencies that a tarball replaces — the names
- * `pnpm update` has to be pointed at (see installHarness).
+ * Rewrite lockfile `link:` dependency values that point at packages this
+ * harness replaces with tarball overrides into the matching `file:` specs.
+ *
+ * `linkWorkspacePackages: deep` records those links on registry packages that
+ * peer on workspace `sanity` (and friends). They are fine in a full checkout,
+ * but the sparse harness removes the link targets, and pnpm 12.23+ then rejects
+ * the lockfile with `ERR_PNPM_LOCAL_SUBDEP_NOT_ALLOWED` before install can
+ * re-resolve. Pointing the same edges at the override tarballs keeps the
+ * snapshots authorized (overrides may declare local deps) so
+ * `pnpm install --fix-lockfile` can run.
+ */
+export function scrubUnauthorizedLockfileLinks(
+  lockfile: string,
+  replacements: ReadonlyMap<string, string>,
+): string {
+  if (replacements.size === 0) return lockfile
+  let result = lockfile
+  for (const [linkTarget, fileSpec] of replacements) {
+    const escaped = linkTarget.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    result = result.replace(new RegExp(`link:${escaped}(?=[\\s\\n]|$)`, 'g'), fileSpec)
+  }
+  return result
+}
+
+/**
+ * The manifest's direct dependencies that a tarball replaces — used by
+ * installHarness to refuse a harness that depends on none of them.
  */
 export function packedDirectDependencies(
   manifest: Manifest,
@@ -238,8 +269,8 @@ function copyBuiltDist(sha: string, builtDist: string, targetDist: string): void
 }
 
 /**
- * Check out `sha`, replay its install, build `sanity` and the workspace
- * packages it depends on, and pack them. Returns package name → tarball path.
+ * Check out `sha`, replay its install, build `sanity`, the plugins and the
+ * workspace packages they depend on, and pack them. Returns package name → tarball path.
  */
 function packProductAt(sha: string, tree: string, tarballDir: string): Map<string, string> {
   step('git', ['worktree', 'add', tree, sha], REPO_ROOT)
@@ -248,9 +279,13 @@ function packProductAt(sha: string, tree: string, tarballDir: string): Map<strin
   }
   step('pnpm', ['install', '--frozen-lockfile'], tree)
   // pnpm's `sanity...`: sanity and the workspace packages it depends on
-  const productFilter = `${PRODUCT_PACKAGE}...`
-  const publishable = listProjects(tree, [productFilter]).filter((project) => !project.private)
-  step('pnpm', ['exec', 'turbo', 'run', 'build', `--filter=${productFilter}`], tree)
+  const productFilters = [PRODUCT_PACKAGE, ...PLUGIN_PACKAGES].map((name) => `${name}...`)
+  const publishable = listProjects(tree, productFilters).filter((project) => !project.private)
+  step(
+    'pnpm',
+    ['exec', 'turbo', 'run', 'build', ...productFilters.map((filter) => `--filter=${filter}`)],
+    tree,
+  )
 
   fs.mkdirSync(tarballDir)
   const tarballs = new Map<string, string>()
@@ -272,6 +307,8 @@ function packProductAt(sha: string, tree: string, tarballDir: string): Map<strin
 function installHarness(headSha: string, tree: string, tarballs: Map<string, string>): void {
   const harness = readManifest(BENCH_ROOT)
   const harnessPath = path.relative(REPO_ROOT, BENCH_ROOT)
+  const repoRoot = fs.realpathSync(REPO_ROOT)
+  const productFilters = [PRODUCT_PACKAGE, ...PLUGIN_PACKAGES].map((name) => `${name}...`)
   const projects = listProjects(REPO_ROOT, [
     `${harness.name}...`,
     `${readManifest(REPO_ROOT).name}...`,
@@ -280,7 +317,17 @@ function installHarness(headSha: string, tree: string, tarballs: Map<string, str
   // symlink, and pnpm's reported paths need not agree with REPO_ROOT on that
   const dirs = sparseCheckoutPaths(
     projects.map((project) => ({...project, path: fs.realpathSync(project.path)})),
-    {repoRoot: fs.realpathSync(REPO_ROOT), replaced: new Set(tarballs.keys())},
+    {repoRoot, replaced: new Set(tarballs.keys())},
+  )
+  // Lockfile `link:` targets use repo-relative paths; map each packed
+  // package's path from the live workspace onto its override tarball.
+  const replacedLinkTargets = new Map(
+    listProjects(REPO_ROOT, productFilters)
+      .filter((project) => tarballs.has(project.name))
+      .map((project) => {
+        const linkTarget = path.relative(repoRoot, fs.realpathSync(project.path))
+        return [linkTarget, `file:${tarballs.get(project.name)!}`] as const
+      }),
   )
 
   step('git', ['worktree', 'add', '--no-checkout', tree, headSha], REPO_ROOT)
@@ -293,17 +340,27 @@ function installHarness(headSha: string, tree: string, tarballs: Map<string, str
   )
   fs.writeFileSync(workspaceFile, withOverrides(fs.readFileSync(workspaceFile, 'utf8'), overrides))
 
-  // `pnpm install` would honour the overrides everywhere except where it
-  // matters most: for the harness's own `workspace:*` dependencies it keeps
-  // the lockfile's recorded `link:` to the (now absent) workspace package.
-  // `pnpm update` of exactly those dependencies re-resolves them — and
-  // installs the filtered projects in the same pass — so it is the install
-  // step. Everything else keeps HEAD's lockfile pins.
+  // HEAD's lockfile records `link:packages/sanity` (etc.) on registry
+  // packages that peer on the workspace, thanks to linkWorkspacePackages:
+  // deep. Those links are gone from the sparse tree; rewrite them to the
+  // override tarballs so pnpm 12.23+ does not reject the lockfile with
+  // ERR_PNPM_LOCAL_SUBDEP_NOT_ALLOWED before it can install.
+  const lockfilePath = path.join(tree, 'pnpm-lock.yaml')
+  fs.writeFileSync(
+    lockfilePath,
+    scrubUnauthorizedLockfileLinks(fs.readFileSync(lockfilePath, 'utf8'), replacedLinkTargets),
+  )
+
+  // `pnpm install` alone would keep the harness's own `workspace:*` pins as
+  // `link:` to the (now absent) packages. After the rewrite above, those pins
+  // are already `file:` tarballs; `--fix-lockfile` repairs the matching
+  // packages/snapshots entries and installs the filtered projects while
+  // keeping every other HEAD lockfile pin.
   const direct = packedDirectDependencies(harness, new Set(tarballs.keys()))
   if (direct.length === 0) {
     throw new Error(`${harness.name} does not depend on any packed package — nothing to measure`)
   }
-  step('pnpm', ['--filter', `${harness.name}...`, 'update', ...direct], tree)
+  step('pnpm', ['--filter', `${harness.name}...`, 'install', '--fix-lockfile'], tree)
 
   // Tripwire: the harness must have got the tarball, not a workspace link
   // or a registry copy of the same version number

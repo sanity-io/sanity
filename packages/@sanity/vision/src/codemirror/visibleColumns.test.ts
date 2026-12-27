@@ -1,4 +1,4 @@
-import {describe, expect, it} from 'vitest'
+import {afterEach, describe, expect, it} from 'vitest'
 
 import {getVisibleColumns, lineNumberDigits, type MeasurableEditorView} from './visibleColumns'
 
@@ -17,7 +17,8 @@ interface FakeEditorOptions {
 /**
  * The DOM CodeMirror lays out, with the sizes jsdom cannot compute defined by hand: the
  * scroller's visible width and height, the gutters' width, and the insets the theme puts
- * around the text.
+ * around the text. The tree is attached to the document, since `getComputedStyle` resolves
+ * nothing for a detached element.
  */
 function createFakeEditor({
   scrollerWidth,
@@ -48,6 +49,7 @@ function createFakeEditor({
   contentDOM.append(line)
 
   scrollDOM.append(gutters, contentDOM)
+  document.body.append(scrollDOM)
   return {
     scrollDOM,
     contentDOM,
@@ -57,13 +59,18 @@ function createFakeEditor({
   }
 }
 
+afterEach(() => {
+  document.body.replaceChildren()
+})
+
 describe('lineNumberDigits', () => {
-  it('reserves the digits of 9, 99, 999 for the gutter, as CodeMirror does', () => {
-    expect(lineNumberDigits(1)).toBe(1)
-    expect(lineNumberDigits(9)).toBe(1)
-    expect(lineNumberDigits(10)).toBe(2)
-    expect(lineNumberDigits(99)).toBe(2)
+  it('reserves the digits of 999, 9999, ... for the gutter, as CodeMirror and the theme do', () => {
+    expect(lineNumberDigits(1)).toBe(3)
+    expect(lineNumberDigits(10)).toBe(3)
     expect(lineNumberDigits(100)).toBe(3)
+    expect(lineNumberDigits(999)).toBe(3)
+    expect(lineNumberDigits(1000)).toBe(4)
+    expect(lineNumberDigits(10_000)).toBe(5)
   })
 })
 
@@ -82,11 +89,18 @@ describe('getVisibleColumns', () => {
 
   it('gives up a column to the line-number gutter for every digit the document is about to gain', () => {
     const view = createFakeEditor({scrollerWidth: 380, guttersWidth: 40, charWidth: 10, lines: 1})
-    expect(getVisibleColumns(view, {lines: 9})).toBe(30)
-    expect(getVisibleColumns(view, {lines: 12})).toBe(29)
-    expect(getVisibleColumns(view, {lines: 120})).toBe(28)
+    // The gutter already has room for three digits
+    expect(getVisibleColumns(view, {lines: 12})).toBe(30)
+    expect(getVisibleColumns(view, {lines: 999})).toBe(30)
+    expect(getVisibleColumns(view, {lines: 1200})).toBe(29)
+    expect(getVisibleColumns(view, {lines: 12_000})).toBe(28)
     // A document that shrinks to fewer digits gets the column back
-    const tall = createFakeEditor({scrollerWidth: 380, guttersWidth: 50, charWidth: 10, lines: 12})
+    const tall = createFakeEditor({
+      scrollerWidth: 380,
+      guttersWidth: 50,
+      charWidth: 10,
+      lines: 1200,
+    })
     expect(getVisibleColumns(tall, {lines: 3})).toBe(30)
   })
 

@@ -1,3 +1,4 @@
+import {preloadFeatures} from 'motion/react'
 import {Fragment, type ReactNode, Suspense, use} from 'react'
 import {type ObservablePromise} from 'react-rx'
 import {useClient} from 'sanity'
@@ -19,9 +20,23 @@ export interface VisionContainerProps extends VisionProps {
   children: (loaded: LoadedVisionProps) => ReactNode
 }
 
+/**
+ * motion fetches its layout and drag code the first time a component needs it, and drops a press
+ * made before it arrives when the drag is started with `useDragControls` and `dragListener={false}`,
+ * as the tab strip does. The tool waits for it with the datasets, so the tabs never render without
+ * it. A failed fetch renders them anyway: motion then fetches the code itself when it is needed.
+ */
+let motionFeatures: Promise<unknown> | undefined
+function preloadMotionFeatures(): Promise<unknown> {
+  motionFeatures ??= preloadFeatures().catch(() => undefined)
+  return motionFeatures
+}
+
 export function VisionContainer(props: VisionContainerProps) {
   const datasetsClient = useClient({apiVersion: 'v2025-06-27'})
   const datasetsPromise = useDatasets({client: datasetsClient, datasets: props.config.datasets})
+  // Started beside the datasets request, so neither waits for the other
+  void preloadMotionFeatures()
 
   return (
     <Suspense
@@ -43,6 +58,7 @@ function LoadedVisionContainer({
   datasetsPromise,
 }: VisionContainerProps & {datasetsPromise: ObservablePromise<string[] | Error>}) {
   const loadedDatasets = use(datasetsPromise)
+  use(preloadMotionFeatures())
   const clientConfig = client.config()
 
   const datasets =

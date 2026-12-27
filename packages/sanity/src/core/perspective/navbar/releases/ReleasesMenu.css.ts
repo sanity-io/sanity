@@ -31,6 +31,29 @@ export const globalPerspectiveMenu = css({
   },
 })
 
+/**
+ * The variants beta's menu layout: the layer line runs through the centre of the 21px leading
+ * column of each row, and section labels start where release titles start.
+ */
+export const releasesMenuVariantsLayout = css({
+  '--releases-indicator-left': '16px',
+  '--releases-label-indent': '33px',
+})
+
+/**
+ * The lock of a scheduled release in the variants beta's menu. At rest it is muted; on the
+ * selected fill the muted grey almost vanishes into the accent colour, so it takes the row's text
+ * colour.
+ */
+export const releasesMenuLockIcon = css({
+  '[data-ui="MenuItem"][data-selected] &': {
+    '& svg': {
+      '--icon-color': 'var(--card-fg-color)',
+      'color': 'var(--card-fg-color)',
+    },
+  },
+})
+
 export const releasesMenuItemIcon = css({
   '&&:not([hidden])': {
     display: 'inline',

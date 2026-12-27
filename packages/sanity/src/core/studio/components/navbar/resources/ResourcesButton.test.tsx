@@ -12,6 +12,7 @@ import {type WorkspaceSummary} from '../../../../config/types'
 import {FEEDBACK_TUNNEL_URL} from '../../../../feedback/feedbackClient'
 import type * as RenderingContextStoreModule from '../../../../store/renderingContext/createRenderingContextStore'
 import {usePackageVersionStatus} from '../../../packageVersionStatus/usePackageVersionStatus'
+import {createWorkspaceSummaries} from '../__tests__/workspaceSummaryFixtures'
 import {type ResourcesResponse} from './helper-functions/types'
 import {ResourcesButton} from './ResourcesButton'
 
@@ -28,6 +29,18 @@ vi.mock(
     }
   },
 )
+
+// Studio hides "Register studio" in development, which is what tests run as
+const {environment} = vi.hoisted(() => ({environment: {isDev: true}}))
+vi.mock('../../../../environment', () => ({
+  get isDev() {
+    return environment.isDev
+  },
+  get isProd() {
+    return !environment.isDev
+  },
+}))
+vi.mock('./useCanDeployStudio', () => ({useCanDeployStudio: () => true}))
 
 const {helpRequests, helpResponse$} = vi.hoisted(() => ({
   helpRequests: {count: 0},
@@ -68,11 +81,11 @@ const PACKAGE_VERSION_INFO = {
 // `StudioRegistration` reads the workspaces once the menu opens
 const NO_WORKSPACES: WorkspaceSummary[] = []
 
-async function renderResourcesButton() {
+async function renderResourcesButton(workspaces = NO_WORKSPACES) {
   const TestProvider = await createTestProvider()
   render(
     <TestProvider>
-      <WorkspacesContext.Provider value={NO_WORKSPACES}>
+      <WorkspacesContext.Provider value={workspaces}>
         <PackageVersionInfoContext.Provider value={PACKAGE_VERSION_INFO}>
           <ResourcesButton />
         </PackageVersionInfoContext.Provider>
@@ -82,6 +95,14 @@ async function renderResourcesButton() {
   // `useFeedbackAvailable` sets state from the probe's `fetch().then()`: settle it here, so its
   // re-render of the button does not land in the middle of a later assertion
   await flushMicrotasksThisIsACodeSmell()
+}
+
+async function openMenu() {
+  // oxlint-disable-next-line testing-library/no-unnecessary-act -- the click reveals a menu whose help sections read the promise with use(), and a sync act cannot flush that suspension
+  await act(async () => {
+    // oxlint-disable-next-line testing-library/prefer-user-event -- userEvent lowers IS_REACT_ACT_ENVIRONMENT while it runs, and the popover's layout updates inside this act scope would then warn
+    fireEvent.click(screen.getByTestId('button-resources-menu'))
+  })
 }
 
 afterEach(() => {
@@ -131,14 +152,6 @@ describe('help resources', () => {
   }
 
   const buttonRenders = () => vi.mocked(usePackageVersionStatus).mock.calls.length
-
-  async function openMenu() {
-    // oxlint-disable-next-line testing-library/no-unnecessary-act -- the click reveals a menu whose help sections read the promise with use(), and a sync act cannot flush that suspension
-    await act(async () => {
-      // oxlint-disable-next-line testing-library/prefer-user-event -- userEvent lowers IS_REACT_ACT_ENVIRONMENT while it runs, and the popover's layout updates inside this act scope would then warn
-      fireEvent.click(screen.getByTestId('button-resources-menu'))
-    })
-  }
 
   beforeEach(() => {
     helpRequests.count = 0
@@ -205,5 +218,35 @@ describe('help resources', () => {
     expect(screen.getByText('Help and support')).toBeInTheDocument()
     expect(screen.getByTestId('menu-item-studio-version')).toBeInTheDocument()
     expect(LoadingBlock).not.toHaveBeenCalled()
+  })
+})
+
+describe('registering the studio', () => {
+  beforeEach(() => {
+    environment.isDev = false
+    // Answers the feedback probe the button sends on mount
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null, {status: 200}))
+  })
+  afterEach(() => {
+    environment.isDev = true
+  })
+
+  it('shows the command that deploys the studio at its address, instead of opening Manage', async () => {
+    const open = vi.spyOn(window, 'open')
+    await renderResourcesButton(
+      createWorkspaceSummaries([{name: 'studio', title: 'Studio', projectId: 'p1', dataset: 'd'}]),
+    )
+    await openMenu()
+
+    // oxlint-disable-next-line testing-library/no-unnecessary-act -- the click opens a lazy dialog
+    await act(async () => {
+      // oxlint-disable-next-line testing-library/prefer-user-event -- see `openMenu`
+      fireEvent.click(screen.getByText('Register studio'))
+    })
+
+    expect(await screen.findByTestId('deploy-studio-command')).toHaveTextContent(
+      `npx sanity@latest deploy --external --url ${window.location.origin}/studio`,
+    )
+    expect(open).not.toHaveBeenCalled()
   })
 })

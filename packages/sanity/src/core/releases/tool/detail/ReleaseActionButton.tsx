@@ -44,7 +44,7 @@ export function ReleaseActionButton({
       )
     }
 
-    if (release.metadata.releaseType === 'asap') {
+    if (release.metadata.releaseType === 'asap' || release.metadata.releaseType === 'undecided') {
       return (
         <ReleasePublishAllButton
           release={release}

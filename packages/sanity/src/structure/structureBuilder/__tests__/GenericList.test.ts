@@ -5,7 +5,7 @@ import {createStructureBuilder} from '../createStructureBuilder'
 // oxfmt-ignore
 import {type SchemaPluginOptions} from 'sanity'
 
-import {getMockSource} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
+import {getMockWorkspace} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
 
 const mockSchema: SchemaPluginOptions = {
   name: 'mockSchema',
@@ -20,9 +20,9 @@ const mockSchema: SchemaPluginOptions = {
 }
 
 async function getStructureBuilder() {
-  const source = await getMockSource({config: {schema: mockSchema}})
+  const workspace = await getMockWorkspace({config: {schema: mockSchema}})
   // @ts-expect-error -- pre-existing, fix later
-  return createStructureBuilder({source})
+  return createStructureBuilder({workspace})
 }
 
 describe('GenericListBuilder', () => {

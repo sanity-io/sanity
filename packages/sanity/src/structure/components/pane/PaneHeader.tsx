@@ -1,8 +1,8 @@
 import {Card, LayerProvider, useElementSize} from '@sanity/ui'
 import {type ReactNode, type RefAttributes, useCallback, useMemo} from 'react'
-import {LegacyLayerProvider} from 'sanity'
 import {Flex, Box} from 'ui5'
 
+import {LegacyLayerProvider} from '../../../core/components/transitional/LegacyLayerProvider'
 import {Layout, Root, TitleCard, TitleText, TitleTextSkeleton} from './PaneHeader.styles'
 import {usePane} from './usePane'
 
@@ -102,13 +102,7 @@ export function PaneHeader(props: PaneHeaderProps & RefAttributes<HTMLDivElement
                   )}
                   {!loading && (
                     <Flex alignItems="center" gap={1}>
-                      <TitleText
-                        size={1}
-                        truncate={1}
-                        weight="semibold"
-                        forwardedAs="div"
-                        trim={true}
-                      >
+                      <TitleText size={1} truncate={1} weight="semibold" as="div" trim={true}>
                         {title}
                       </TitleText>
                       {appendTitle}

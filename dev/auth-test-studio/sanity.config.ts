@@ -1,4 +1,4 @@
-import {createAuthStore, defineConfig, type WorkspaceOptions} from 'sanity'
+import {defineConfig, type WorkspaceOptions} from 'sanity'
 import {structureTool} from 'sanity/structure'
 
 // ── Environment toggle ──────────────────────────────────────────────────────
@@ -113,19 +113,17 @@ function createWorkspaces(env: {projectId: string; dataset: string; apiHost?: st
       auth: {loginMethod: 'dual', redirectOnSingle: true, providers: [github]},
     },
 
-    // SSO — uses createAuthStore with a single SAML provider replacing defaults
+    // SSO — uses a single SAML provider replacing defaults
     {
       ...shared,
       ...env,
       name: `${prefix}sso-cookie`,
       title: `SSO (cookie)${titleSuffix}`,
       basePath: `${pathPrefix}/sso-cookie`,
-      // oxlint-disable-next-line no-deprecated -- auth-test-studio intentionally exercises createAuthStore
-      auth: createAuthStore({
-        ...env,
+      auth: {
         loginMethod: 'cookie',
         providers: [ssoProvider],
-      }),
+      },
     },
     {
       ...shared,
@@ -133,12 +131,10 @@ function createWorkspaces(env: {projectId: string; dataset: string; apiHost?: st
       name: `${prefix}sso-token`,
       title: `SSO (token)${titleSuffix}`,
       basePath: `${pathPrefix}/sso-token`,
-      // oxlint-disable-next-line no-deprecated -- auth-test-studio intentionally exercises createAuthStore
-      auth: createAuthStore({
-        ...env,
+      auth: {
         loginMethod: 'token',
         providers: [ssoProvider],
-      }),
+      },
     },
     {
       ...shared,
@@ -146,12 +142,10 @@ function createWorkspaces(env: {projectId: string; dataset: string; apiHost?: st
       name: `${prefix}sso-dual`,
       title: `SSO (dual)${titleSuffix}`,
       basePath: `${pathPrefix}/sso-dual`,
-      // oxlint-disable-next-line no-deprecated -- auth-test-studio intentionally exercises createAuthStore
-      auth: createAuthStore({
-        ...env,
+      auth: {
         loginMethod: 'dual',
         providers: [ssoProvider],
-      }),
+      },
     },
 
     // SSO + redirectOnSingle — skips provider chooser, redirects straight to SSO
@@ -161,13 +155,11 @@ function createWorkspaces(env: {projectId: string; dataset: string; apiHost?: st
       name: `${prefix}sso-cookie-redirectOnSingle`,
       title: `SSO (cookie) + redirectOnSingle${titleSuffix}`,
       basePath: `${pathPrefix}/sso-cookie-redirectOnSingle`,
-      // oxlint-disable-next-line no-deprecated -- auth-test-studio intentionally exercises createAuthStore
-      auth: createAuthStore({
-        ...env,
+      auth: {
         loginMethod: 'cookie',
         redirectOnSingle: true,
         providers: [ssoProvider],
-      }),
+      },
     },
     {
       ...shared,
@@ -175,13 +167,11 @@ function createWorkspaces(env: {projectId: string; dataset: string; apiHost?: st
       name: `${prefix}sso-token-redirectOnSingle`,
       title: `SSO (token) + redirectOnSingle${titleSuffix}`,
       basePath: `${pathPrefix}/sso-token-redirectOnSingle`,
-      // oxlint-disable-next-line no-deprecated -- auth-test-studio intentionally exercises createAuthStore
-      auth: createAuthStore({
-        ...env,
+      auth: {
         loginMethod: 'token',
         redirectOnSingle: true,
         providers: [ssoProvider],
-      }),
+      },
     },
     {
       ...shared,
@@ -189,19 +179,44 @@ function createWorkspaces(env: {projectId: string; dataset: string; apiHost?: st
       name: `${prefix}sso-dual-redirectOnSingle`,
       title: `SSO (dual) + redirectOnSingle${titleSuffix}`,
       basePath: `${pathPrefix}/sso-dual-redirectOnSingle`,
-      // oxlint-disable-next-line no-deprecated -- auth-test-studio intentionally exercises createAuthStore
-      auth: createAuthStore({
-        ...env,
+      auth: {
         loginMethod: 'dual',
         redirectOnSingle: true,
         providers: [ssoProvider],
-      }),
+      },
     },
   ] satisfies WorkspaceOptions[]
 }
 
 export default defineConfig([
   ...envs.flatMap(createWorkspaces),
+  // OAuth 2.1: signs in with an OAuth application instead of the login providers. Against
+  // production, through the test studio's redirect relay, where the application is registered.
+  {
+    ...shared,
+    ...production.ppsg7ml5,
+    name: envs.length > 1 ? `${production.ppsg7ml5.projectId}-oauth-workspace` : 'oauth-workspace',
+    title: envs.length > 1 ? `OAuth 2.1 (${production.ppsg7ml5.projectId})` : 'OAuth 2.1',
+    basePath:
+      envs.length > 1 ? `/${production.ppsg7ml5.projectId}/oauth-workspace` : '/oauth-workspace',
+    auth: {
+      experimental_oauth: {
+        // An OAuth application on `ppsg7ml5`.
+        clientId: 'oc-88d793a8d1b3',
+        redirectRelayUri: 'https://test-studio-oauth-relay.sanity.dev/',
+      },
+    },
+  } satisfies WorkspaceOptions,
+  // The same against staging, with an OAuth application on the staging project.
+  {
+    ...shared,
+    ...staging,
+    name: envs.length > 1 ? `${staging.projectId}-oauth-workspace` : 'oauth-workspace-staging',
+    title: envs.length > 1 ? `OAuth 2.1 (${staging.projectId}, staging)` : 'OAuth 2.1 (staging)',
+    basePath:
+      envs.length > 1 ? `/${staging.projectId}/oauth-workspace` : '/oauth-workspace-staging',
+    auth: {experimental_oauth: {clientId: 'oc-3f7b8ef7fb70'}},
+  } satisfies WorkspaceOptions,
   {
     ...shared,
     ...production.ppsg7ml5,

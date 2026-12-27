@@ -126,15 +126,23 @@ function withHistoryEvent<OperationName extends keyof OperationsAPI>({
       return api
     }
 
+    const operation = api[operationName]
+    const record = () => preRecordEvent(() => recordEvent(eventType))
+
     return {
       ...api,
       [operationName]: {
-        ...api[operationName],
+        ...operation,
         execute: (...args: ExecuteParameters<OperationName>) => {
-          const next = () => recordEvent(eventType)
-          preRecordEvent(next)
-          api[operationName].execute(...args)
+          record()
+          operation.execute(...args)
         },
+        ...('executeAsync' in operation && {
+          executeAsync: (...args: ExecuteParameters<OperationName>) => {
+            record()
+            return operation.executeAsync(...args)
+          },
+        }),
       },
     }
   }

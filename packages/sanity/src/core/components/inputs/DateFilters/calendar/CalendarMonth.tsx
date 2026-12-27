@@ -1,7 +1,7 @@
-import {Card, Label} from '@sanity/ui'
+import {Card} from '@sanity/ui'
 import {isSameDay} from 'date-fns/isSameDay'
 import {isSameMonth} from 'date-fns/isSameMonth'
-import {Grid, Box} from 'ui5'
+import {Grid, Box, Eyebrow} from 'ui5'
 
 import {type TimeZoneScope, useTimeZone} from '../../../../hooks/useTimeZone'
 import {useCurrentLocale} from '../../../../i18n/hooks/useLocale'
@@ -41,9 +41,9 @@ export function CalendarMonth(props: CalendarMonthProps) {
         {/* Header */}
         {weekDayNames.map((weekday) => (
           <Card key={weekday} paddingY={3}>
-            <Label size={1} style={{textAlign: 'center'}}>
+            <Eyebrow align="center" size={1} as="div" trim>
               {weekday.slice(0, 1)}
-            </Label>
+            </Eyebrow>
           </Card>
         ))}
 

@@ -1,18 +1,18 @@
 import {type ClientPerspective} from '@sanity/client'
 import {type ResolvedSchemaTypeMap, type UnresolvedPath} from '@sanity/presentation-comlink'
 import {memo, useEffect} from 'react'
+import {useClient, useWorkspace} from 'sanity'
+
 import {
-  getPublishedId,
   isReleasePerspective,
   RELEASES_STUDIO_CLIENT_OPTIONS,
-  useClient,
-  useWorkspace,
-  VARIANTS_STUDIO_CLIENT_OPTIONS,
-} from 'sanity'
-
+} from '../../../core/releases/util/releasesClient'
+import {getPublishedId} from '../../../core/util/draftUtils'
+import {VARIANTS_STUDIO_CLIENT_OPTIONS} from '../../../core/variants/store/constants'
 import {API_VERSION} from '../../constants'
 import {type VisualEditingConnection} from '../../types'
 import {extractSchema} from './extract'
+import {getUnionTypeProjection} from './unionTypeQuery'
 
 export interface PostMessageSchemaProps {
   comlink: VisualEditingConnection
@@ -77,7 +77,7 @@ function PostMessageSchema(props: PostMessageSchemaProps): React.JSX.Element | n
       const unionTypes = await Promise.all(
         documentPathArray.map(async ([id, paths]) => {
           const arr = Array.from(paths)
-          const projection = arr.map((path, i) => `"${i}": ${path}[0]._type`).join(',')
+          const projection = arr.map(getUnionTypeProjection).join(',')
           const query = `*[_id == $id][0]{${projection}}`
           // Should implement max 25 concurrent queries here
           const result = await client.fetch<Record<number, string | null> | null>(

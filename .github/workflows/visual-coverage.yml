@@ -1,10 +1,11 @@
 name: Visual coverage
 permissions: {}
 
-# Posts a sticky "Visual regression coverage" comment on PRs that touch Studio
-# UI files: for each changed component, which story or browser test renders it,
-# or which open PR is about to. Static import analysis, no Storybook build;
-# see scripts/visualCoverage.ts and .agents/skills/sanity-visual-coverage.
+# Publishes a "Visual regression coverage" PR artifact, with a short sticky
+# comment, on PRs that touch Studio UI files: for each changed component, which
+# story or browser test renders it, or which open PR is about to. Static import
+# analysis, no Storybook build; see scripts/visualCoverage.ts and
+# .agents/skills/sanity-visual-coverage.
 # Informational only, like the Chromatic burn-in checks.
 
 on:
@@ -27,7 +28,7 @@ jobs:
     if: github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: read
-      pull-requests: write # for the sticky PR comment
+      pull-requests: write # for the PR artifact and the sticky PR comment
     steps:
       - uses: actions/checkout@v7
         with:
@@ -44,10 +45,10 @@ jobs:
         run: |
           pnpm --silent visual-coverage --format markdown --prs --changed --base "origin/$BASE_REF" \
             > /tmp/visual-coverage.md
-          cat /tmp/visual-coverage.md >> "$GITHUB_STEP_SUMMARY"
 
-      - name: PR comment with report
-        uses: thollander/actions-comment-pull-request@24bffb9b452ba05a4f3f77933840a6a841d1b32b # v3
+      - name: Publish report
+        uses: ./.github/actions/pr-artifact
         with:
+          name: Visual coverage
+          file: /tmp/visual-coverage.md
           comment-tag: "visual-coverage"
-          file-path: /tmp/visual-coverage.md

@@ -3,6 +3,8 @@ import {StackCompactIcon} from '@sanity/icons/StackCompact'
 import {type SchemaType} from '@sanity/types'
 import startCase from 'lodash-es/startCase.js'
 
+import {RELEASE_DOCUMENT_TYPE} from '../../core/releases/store/constants'
+import {VARIANT_DOCUMENT_TYPE} from '../../core/variants/store/constants'
 import {structureLocaleNamespace} from '../i18n'
 import {type DocumentListBuilder} from './DocumentList'
 import {DocumentTypeListBuilder, type DocumentTypeListInput} from './DocumentTypeList'
@@ -15,7 +17,12 @@ import {type Collection} from './StructureNodes'
 import {type StructureContext} from './types'
 import {markDefaultDocumentTypeChild} from './util/defaultDocumentTypeChild'
 
-const BUNDLED_DOC_TYPES = ['sanity.imageAsset', 'sanity.fileAsset']
+const BUNDLED_DOC_TYPES = [
+  'sanity.imageAsset',
+  'sanity.fileAsset',
+  RELEASE_DOCUMENT_TYPE,
+  VARIANT_DOCUMENT_TYPE,
+]
 
 function isBundledDocType(typeName: string) {
   return BUNDLED_DOC_TYPES.includes(typeName)
@@ -31,15 +38,23 @@ function isList(collection: Collection): collection is List {
 
 function getDocumentTypes({schema, document}: StructureContext): string[] {
   // Schema types used by at least one singleton definition are excluded from
-  // default document lists. Developers surface singletons explicitly via
+  // default document lists, unless one of those definitions sets
+  // `allowNonSingletonDocuments`. Developers surface singletons explicitly via
   // `S.document().singleton()`, `S.listItem().singleton()`, or
   // `S.list().singletons()`.
   //
   // `S.documentTypeList(typeName)`, which is never filtered, can be used to
   // create document list showing singleton and non-singleton documents that
   // share a schema type.
+  const allowsNonSingletonDocuments = new Set(
+    document.singletons
+      .filter((singleton) => singleton.allowNonSingletonDocuments)
+      .map((singleton) => singleton.schemaType),
+  )
   const singletonSchemaTypeNames = new Set(
-    document.singletons.map((singleton) => singleton.schemaType),
+    document.singletons
+      .map((singleton) => singleton.schemaType)
+      .filter((schemaType) => !allowsNonSingletonDocuments.has(schemaType)),
   )
 
   return schema
@@ -121,7 +136,7 @@ export function getDocumentTypeList(
         {
           id: 'sorting',
           title: 'Sort',
-          i18n: {title: {key: 'menu-item-groups.actions-group', ns: structureLocaleNamespace}},
+          i18n: {title: {key: 'menu-item-groups.sorting-group', ns: structureLocaleNamespace}},
         },
         {
           id: 'layout',
@@ -131,7 +146,7 @@ export function getDocumentTypeList(
         {
           id: 'actions',
           title: 'Actions',
-          i18n: {title: {key: 'menu-item-groups.sorting-group', ns: structureLocaleNamespace}},
+          i18n: {title: {key: 'menu-item-groups.actions-group', ns: structureLocaleNamespace}},
         },
       ],
     )

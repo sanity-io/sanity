@@ -58,7 +58,6 @@ export interface PerspectiveContextValue {
    * Empty when no variant is requested. A bare id is type `variant`.
    * Each id is available synchronously, before its definition has resolved.
    * Document editing uses the first id only until multi variants are supported.
-   * @beta
    * @internal
    */
   selectedVariantNames: string[]
@@ -67,7 +66,6 @@ export interface PerspectiveContextValue {
    * An entry is undefined while definitions are loading (see `useAllVariants().loading`) or
    * when that id matches no definition.
    * Document editing uses the first entry only until multi variants are supported.
-   * @beta
    * @internal
    */
   selectedVariants: (SystemVariant | undefined)[]
@@ -76,7 +74,6 @@ export interface PerspectiveContextValue {
    * Undefined when no variant is requested.
    *
    * @deprecated Use `selectedVariantNames`. This is the first selected id.
-   * @beta
    * @internal
    */
   selectedVariantName: string | undefined
@@ -86,7 +83,6 @@ export interface PerspectiveContextValue {
    * matches no definition.
    *
    * @deprecated Use `selectedVariants`. This is the first selected definition.
-   * @beta
    * @internal
    */
   selectedVariant: SystemVariant | undefined

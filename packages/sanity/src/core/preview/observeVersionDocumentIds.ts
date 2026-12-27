@@ -1,6 +1,6 @@
 import {type SanityClient} from '@sanity/client'
 import {dequal as isEqual} from 'dequal/lite'
-import {concat, from, type Observable, of, type OperatorFunction, retry, Subject, timer} from 'rxjs'
+import {concat, from, type Observable, of, type OperatorFunction, Subject} from 'rxjs'
 import {
   bufferWhen,
   distinctUntilChanged,
@@ -18,6 +18,7 @@ import {RELEASES_STUDIO_CLIENT_OPTIONS} from '../releases/util/releasesClient'
 import {versionedClient} from '../studioClient'
 import {MAX_DOCUMENT_ID_CHUNK_SIZE} from '../util/const'
 import {getPublishedId} from '../util/draftUtils'
+import {retryTransientFetch} from '../util/fetchErrors'
 import {type InvalidationChannelEvent} from './types'
 import {debounceCollect} from './utils/debounceCollect'
 
@@ -154,7 +155,7 @@ function fetchBatch(client: SanityClient, ids: string[]): Observable<string[][]>
   return client.observable
     .fetch<string[][]>(buildQuery(ids), {}, {tag: 'preview.observe-version-ids'})
     .pipe(
-      retry({delay: (_: unknown, attempt) => timer(Math.min(30_000, attempt * 1000))}),
+      retryTransientFetch(),
       // Sort each set ascending so consumers get a stable order.
       map((result) => result.map((versionIds) => [...versionIds].sort())),
     )

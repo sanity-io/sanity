@@ -1,14 +1,6 @@
 import {type EditorSelection} from '@portabletext/editor'
 import {type Path, type User} from '@sanity/types'
 
-import {type Session, type Status} from '../store/presence/types'
-
-/** @internal */
-export type Position = 'top' | 'bottom' | 'inside' | null
-
-/** @internal */
-export type Size = 'xsmall' | 'small' | 'medium'
-
 /** @internal */
 export type ReportedRegionWithRect<T> = T & {
   id: string
@@ -44,19 +36,6 @@ export type FieldPresenceData = {
    * at the top or bottom edge of this element instead.
    */
   clipElement?: HTMLElement | null
-}
-
-/** @internal */
-export type PresentUser = {
-  user: User
-  status?: Status
-  sessions?: Session[]
-}
-
-/** @internal */
-export interface Location {
-  documentId: string
-  path: Path
 }
 
 /**

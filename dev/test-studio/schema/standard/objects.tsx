@@ -1,7 +1,13 @@
 // import {FaPuzzlePiece as icon} from 'react-icons/fa'
 
-import {useCallback} from 'react'
-import {defineField, defineType, type FormPatch, set, TransformPatches} from 'sanity'
+import {lazy, useCallback} from 'react'
+import {defineField, defineType, type FormPatch, set} from 'sanity'
+
+const TransformPatches = lazy(() =>
+  import('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy').then(
+    (module) => ({default: module.TransformPatches}),
+  ),
+)
 
 export const myObject = defineType({
   type: 'object',

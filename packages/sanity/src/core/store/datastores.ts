@@ -1,4 +1,3 @@
-import {type SanityClient} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {useToast} from '@sanity/ui/toast'
 import {useCallback, useEffect, useMemo} from 'react'
@@ -12,7 +11,6 @@ import {
   type DocumentPreviewStore,
 } from '../preview/documentPreviewStore'
 import {useStudioErrorHandler} from '../studio/requestErrors/useStudioErrorHandler'
-import {useSource} from '../studio/source'
 import {useWorkspace} from '../studio/workspace'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../studioClient'
 import {createComlinkStore} from './comlink/createComlinkStore'
@@ -23,10 +21,16 @@ import {
 } from './connection-status/connection-status-store'
 import {DocumentCommitCancelled} from './document/__telemetry__/commitCancelled.telemetry'
 import {DocumentCommitRetriesEnded} from './document/__telemetry__/commitRetries.telemetry'
+import {DocumentEffectsFallback} from './document/__telemetry__/documentEffectsFallback.telemetry'
 import {DocumentDesynced} from './document/__telemetry__/documentOutOfSyncEvents.telemetry'
 import {DocumentPairLoadingMeasured} from './document/__telemetry__/documentPairLoading.telemetry'
 import {DocumentRebaseOccurred} from './document/__telemetry__/documentRebase.telemetry'
-import {HighListenerLatencyOccurred} from './document/__telemetry__/listenerLatency.telemetry'
+import {
+  HighListenerLatencyOccurred,
+  ListenerResumePayloadMeasured,
+  ListenerResumeTimeMeasured,
+  ListenerWelcomeTimeMeasured,
+} from './document/__telemetry__/listenerLatency.telemetry'
 import {MutationPerformanceMeasured} from './document/__telemetry__/mutationPerformance.telemetry'
 import {DocumentPairTornDownWithPendingMutations} from './document/__telemetry__/pendingMutations.telemetry'
 import {createDocumentStore, type DocumentStore} from './document/document-store'
@@ -35,16 +39,22 @@ import {
   type CommitRetriesEndedTelemetryEvent,
   type DocumentPairLoadedEvent,
   type DocumentRebaseTelemetryEvent,
+  type EffectsFallbackTelemetryEvent,
   type LatencyReportEvent,
+  type ListenerResumePayloadTelemetryEvent,
+  type ListenerResumeTimeTelemetryEvent,
+  type ListenerWelcomeTimeTelemetryEvent,
   type MutationPerformanceEvent,
   type SyncErrorRecoveryTelemetryInfo,
 } from './document/getPairListener'
 import {type OutOfSyncError} from './document/utils/sequentializeListenerEvents'
+import {
+  createGlobalListenerStore,
+  type GlobalListenerStore,
+} from './globalListener/createGlobalListenerStore'
 import {createGrantsStore} from './grants/grantsStore'
 import {type GrantsStore} from './grants/types'
 import {createHistoryStore, type HistoryStore} from './history/createHistoryStore'
-import {createKeyValueStore} from './key-value/keyValueStore'
-import {type KeyValueStore} from './key-value/types'
 import {createPresenceStore, type PresenceStore} from './presence/presence-store'
 import {createProjectStore} from './project/projectStore'
 import {type ProjectStore} from './project/types'
@@ -65,11 +75,10 @@ const SLOW_COMMIT_TOAST_COOLDOWN_MS = 30_000
 const slowCommitCooldown = {lastToastAt: 0}
 
 /**
- * @hidden
- * @beta */
+ * @internal
+ */
 export function useUserStore(): UserStore {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {getClient, currentUser} = useSource()
+  const {getClient, currentUser} = useWorkspace()
   const resourceCache = useResourceCache()
   const client = getClient(DEFAULT_STUDIO_CLIENT_OPTIONS)
 
@@ -91,13 +100,14 @@ export function useUserStore(): UserStore {
 }
 
 /**
- * @hidden
- * @beta */
+ * Returns the {@link GrantsStore} for checking the current user's document permissions.
+ *
+ * @public
+ */
 export function useGrantsStore(): GrantsStore {
-  // `currentUser` is read from the source directly (instead of via `useCurrentUser` from
+  // `currentUser` is read from the workspace directly (instead of via `useCurrentUser` from
   // `./user/hooks`) to avoid a circular import: `./user/hooks` imports `useUserStore` from here.
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {getClient, currentUser} = useSource()
+  const {getClient, currentUser} = useWorkspace()
   const client = getClient(DEFAULT_STUDIO_CLIENT_OPTIONS)
   const resourceCache = useResourceCache()
   const errorHandler = useStudioErrorHandler()
@@ -120,8 +130,8 @@ export function useGrantsStore(): GrantsStore {
 }
 
 /**
- * @hidden
- * @beta */
+ * @internal
+ */
 export function useHistoryStore(): HistoryStore {
   const client = useClient(DEFAULT_STUDIO_CLIENT_OPTIONS)
   const resourceCache = useResourceCache()
@@ -144,35 +154,64 @@ export function useHistoryStore(): HistoryStore {
 }
 
 /**
+ * The workspace's shared listener on every document in its dataset. Prefer it to opening a
+ * listener of your own: every listener holds one of the browser's limited connections.
+ *
+ * @internal
+ */
+export function useGlobalListenerStore(): GlobalListenerStore {
+  const client = useClient(DEFAULT_STUDIO_CLIENT_OPTIONS)
+  const resourceCache = useResourceCache()
+
+  return useMemo(() => {
+    const globalListenerStore =
+      resourceCache.get<GlobalListenerStore>({
+        namespace: 'globalListenerStore',
+        dependencies: [client],
+      }) || createGlobalListenerStore({client})
+
+    resourceCache.set({
+      namespace: 'globalListenerStore',
+      dependencies: [client],
+      value: globalListenerStore,
+    })
+
+    return globalListenerStore
+  }, [client, resourceCache])
+}
+
+/**
  * @hidden
- * @beta */
+ * @beta
+ */
 export function useDocumentPreviewStore(): DocumentPreviewStore {
   const client = useClient(DEFAULT_STUDIO_CLIENT_OPTIONS)
+  const globalListenerStore = useGlobalListenerStore()
   const resourceCache = useResourceCache()
 
   return useMemo(() => {
     const documentPreviewStore =
       resourceCache.get<DocumentPreviewStore>({
         namespace: 'documentPreviewStore',
-        dependencies: [client],
-      }) || createDocumentPreviewStore({client})
+        dependencies: [client, globalListenerStore],
+      }) || createDocumentPreviewStore({client, globalListenerStore})
 
     resourceCache.set({
       namespace: 'documentPreviewStore',
-      dependencies: [client],
+      dependencies: [client, globalListenerStore],
       value: documentPreviewStore,
     })
 
     return documentPreviewStore
-  }, [client, resourceCache])
+  }, [client, globalListenerStore, resourceCache])
 }
 
 /**
  * @hidden
- * @beta */
+ * @beta
+ */
 export function useDocumentStore(): DocumentStore {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {getClient, i18n, currentUser} = useSource()
+  const {getClient, i18n, currentUser} = useWorkspace()
   const schema = useSchema()
   const templates = useTemplates()
   const resourceCache = useResourceCache()
@@ -245,6 +284,13 @@ export function useDocumentStore(): DocumentStore {
     [telemetry],
   )
 
+  const handleEffectsFallback = useCallback(
+    (event: EffectsFallbackTelemetryEvent) => {
+      telemetry.log(DocumentEffectsFallback, event)
+    },
+    [telemetry],
+  )
+
   const handleCommitCancelled = useCallback(
     (event: CommitCancelledTelemetryEvent) => {
       telemetry.log(DocumentCommitCancelled, event)
@@ -262,6 +308,27 @@ export function useDocumentStore(): DocumentStore {
   const handlePairTornDownWithPendingMutations = useCallback(() => {
     telemetry.log(DocumentPairTornDownWithPendingMutations)
   }, [telemetry])
+
+  const handleListenerWelcomeTime = useCallback(
+    (event: ListenerWelcomeTimeTelemetryEvent) => {
+      telemetry.log(ListenerWelcomeTimeMeasured, event)
+    },
+    [telemetry],
+  )
+
+  const handleListenerResumeTime = useCallback(
+    (event: ListenerResumeTimeTelemetryEvent) => {
+      telemetry.log(ListenerResumeTimeMeasured, event)
+    },
+    [telemetry],
+  )
+
+  const handleListenerResumePayload = useCallback(
+    (event: ListenerResumePayloadTelemetryEvent) => {
+      telemetry.log(ListenerResumePayloadMeasured, event)
+    },
+    [telemetry],
+  )
 
   return useMemo(() => {
     const documentStore =
@@ -293,9 +360,13 @@ export function useDocumentStore(): DocumentStore {
           onDocumentPairLoaded: handleDocumentPairLoaded,
           onReportMutationPerformance: handleReportMutationPerformance,
           onDocumentRebase: handleDocumentRebase,
+          onEffectsFallback: handleEffectsFallback,
           onCommitCancelled: handleCommitCancelled,
           onCommitRetriesEnded: handleCommitRetriesEnded,
           onPairTornDownWithPendingMutations: handlePairTornDownWithPendingMutations,
+          onListenerWelcomeTime: handleListenerWelcomeTime,
+          onListenerResumeTime: handleListenerResumeTime,
+          onListenerResumePayload: handleListenerResumePayload,
           snapshotFetchErrorHandler: errorHandler,
         },
       })
@@ -332,19 +403,22 @@ export function useDocumentStore(): DocumentStore {
     handleDocumentPairLoaded,
     handleReportMutationPerformance,
     handleDocumentRebase,
+    handleEffectsFallback,
     handleCommitCancelled,
     handleCommitRetriesEnded,
     handlePairTornDownWithPendingMutations,
+    handleListenerWelcomeTime,
+    handleListenerResumeTime,
+    handleListenerResumePayload,
     errorHandler,
   ])
 }
 
 /** @internal */
-export function useConnectionStatusStore(): ConnectionStatusStore {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const source = useSource()
-  const {bifur} = source.__internal
-  const token$ = source.auth.token
+function useConnectionStatusStore(): ConnectionStatusStore {
+  const workspace = useWorkspace()
+  const {bifur} = workspace.__internal
+  const token$ = workspace.auth.token
   const resourceCache = useResourceCache()
 
   return useMemo(() => {
@@ -366,12 +440,12 @@ export function useConnectionStatusStore(): ConnectionStatusStore {
 
 /**
  * @hidden
- * @beta */
+ * @beta
+ */
 export function usePresenceStore(): PresenceStore {
   const {
     __internal: {bifur},
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  } = useSource()
+  } = useWorkspace()
   const resourceCache = useResourceCache()
   const userStore = useUserStore()
   const connectionStatusStore = useConnectionStatusStore()
@@ -394,8 +468,8 @@ export function usePresenceStore(): PresenceStore {
 }
 
 /**
- * @hidden
- * @beta */
+ * @internal
+ */
 export function useProjectStore(): ProjectStore {
   const client = useClient(DEFAULT_STUDIO_CLIENT_OPTIONS)
   const resourceCache = useResourceCache()
@@ -415,46 +489,6 @@ export function useProjectStore(): ProjectStore {
 
     return projectStore
   }, [client, resourceCache])
-}
-
-/**
- * Module-level cache for KeyValueStore instances, keyed by project identity.
- * Uses a simple Map with string keys since the ResourceCache's WeakMap
- * doesn't support primitive-based cache keys.
- */
-const keyValueStoreCache = new Map<string, KeyValueStore>()
-
-/**
- * Generates a cache key for KeyValueStore based on project identity.
- * The /users/me/keyvalue endpoint is project-scoped, so we only need
- * projectId and apiHost (not dataset) to identify unique stores.
- */
-function getKeyValueStoreCacheKey(client: SanityClient): string {
-  const config = client.config()
-  return `${config.projectId}:${config.apiHost || 'default'}`
-}
-
-/**
- * Returns a KeyValueStore instance for storing user preferences.
- *
- * The store is cached by project identity (projectId + apiHost) rather than
- * workspace, because the /users/me/keyvalue endpoint is project-scoped -
- * user preferences are shared across all datasets within a project.
- *
- * @internal
- */
-export function useKeyValueStore(): KeyValueStore {
-  const client = useClient(DEFAULT_STUDIO_CLIENT_OPTIONS)
-
-  return useMemo(() => {
-    const cacheKey = getKeyValueStoreCacheKey(client)
-    const cached = keyValueStoreCache.get(cacheKey)
-    if (cached) return cached
-
-    const keyValueStore = createKeyValueStore({client})
-    keyValueStoreCache.set(cacheKey, keyValueStore)
-    return keyValueStore
-  }, [client])
 }
 
 /** @internal */
@@ -510,3 +544,5 @@ export function useComlinkStore(): ComlinkStore {
 
   return comlinkStore
 }
+
+export {useConnectionStatusStore}

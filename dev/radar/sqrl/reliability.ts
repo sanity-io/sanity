@@ -9,6 +9,17 @@ export interface SqrlTag {
   taggedAt: string
   publishedAt?: string | null
   deprecated?: string | null
+  /**
+   * Whether the commits since the previous tag on this minor line include a
+   * user-facing fix to published runtime package code. Omitted when git
+   * history was not inspected (defaults to counted).
+   */
+  hasUserFacingFix?: boolean
+}
+
+export interface PatchCommit {
+  subject: string
+  files: string[]
 }
 
 export interface ReliabilityEvent {
@@ -21,6 +32,72 @@ const HOT_PATCH_HOURS = 72
 const HOUR_MS = 60 * 60 * 1000
 const DAY_MS = 24 * HOUR_MS
 const WINDOW_DAYS = RELIABILITY_WINDOW_WEEKS * 7
+
+const NON_INCIDENT_SCOPES = new Set([
+  'deps',
+  'types',
+  'release',
+  'ci',
+  'docs',
+  'test',
+  'tests',
+  'lint',
+])
+const FIX_SUBJECT_RE = /^(?:fix(?:\(([^)]*)\))?!?:\s|revert\b)/i
+const PUBLISHED_RUNTIME_FILE_RE = /^packages\/(?:sanity|groq|@sanity\/(?!types\/)[^/]+)\/src\//
+const NON_RUNTIME_PATH_RE =
+  /(?:^|\/)(?:__tests__|__mocks__|__fixtures__)\/|\.(?:test|spec|d)\.[cm]?[jt]sx?$|\.md$/i
+
+/** Whether a file path belongs to published runtime package source (not types, tests, or docs). */
+export function isPublishedRuntimeFile(filePath: string): boolean {
+  return PUBLISHED_RUNTIME_FILE_RE.test(filePath) && !NON_RUNTIME_PATH_RE.test(filePath)
+}
+
+/** Whether a commit is a user-facing fix or revert touching published runtime package code. */
+export function isUserFacingFixCommit(commit: PatchCommit): boolean {
+  const match = FIX_SUBJECT_RE.exec(commit.subject)
+  if (!match) return false
+  const scope = match[1]?.toLowerCase().trim()
+  if (scope && NON_INCIDENT_SCOPES.has(scope)) return false
+  return commit.files.some(isPublishedRuntimeFile)
+}
+
+/** Whether a patch release's commits contain at least one user-facing runtime fix. */
+export function hasUserFacingFix(commits: readonly PatchCommit[]): boolean {
+  return commits.some(isUserFacingFixCommit)
+}
+
+/**
+ * Stable patch tags published within 72h of their minor, each paired with the
+ * previous stable tag on the same minor line so callers can inspect the git
+ * range `previousTag..tag`.
+ */
+export function hotpatchCandidates(
+  tags: readonly SqrlTag[],
+): {tag: SqrlTag; previousTag: SqrlTag}[] {
+  const stable = tags.filter((tag) => tag.prerelease == null)
+  const minors = new Map(
+    stable.filter((tag) => tag.patch === 0).map((tag) => [`${tag.major}.${tag.minor}`, tag]),
+  )
+  const byMinor = stable.reduce((groups, tag) => {
+    const key = `${tag.major}.${tag.minor}`
+    groups.set(key, [...(groups.get(key) ?? []), tag])
+    return groups
+  }, new Map<string, SqrlTag[]>())
+
+  return stable.flatMap((tag) => {
+    const minorKey = `${tag.major}.${tag.minor}`
+    const base = minors.get(minorKey)
+    if (tag.patch === 0 || base === undefined) return []
+    const hours = (tagTime(tag) - tagTime(base)) / HOUR_MS
+    if (hours > HOT_PATCH_HOURS) return []
+    const earlier = (byMinor.get(minorKey) ?? [])
+      .filter((candidate) => candidate.patch < tag.patch)
+      .toSorted((left, right) => right.patch - left.patch)
+    const previousTag = earlier[0]
+    return previousTag ? [{tag, previousTag}] : []
+  })
+}
 
 /**
  * Trailing-window event count of the reference window (1 Jan to 2 Apr 2026),
@@ -67,9 +144,11 @@ function deprecationClusters(stable: SqrlTag[]): Cluster[] {
 
 /**
  * gitTag-derived incidents: one per deprecation cluster, plus each patch
- * published within 72h of its minor. The patch that fixes a cluster is not a
- * second incident, and with `dedupeClusters` neither is a hot-patch that was
- * itself deprecated, since it already sits inside a cluster.
+ * published within 72h of its minor that contains a user-facing runtime fix
+ * (releases touching only types, dependencies or release CI are excluded).
+ * The patch that fixes a cluster is not a second incident, and with
+ * `dedupeClusters` neither is a hot-patch that was itself deprecated, since
+ * it already sits inside a cluster.
  */
 export function reliabilityEvents(
   tags: SqrlTag[],
@@ -94,6 +173,7 @@ export function reliabilityEvents(
     .filter((tag) => {
       const base = minors.get(`${tag.major}.${tag.minor}`)
       if (tag.patch === 0 || base === undefined) return false
+      if (tag.hasUserFacingFix === false) return false
       const hours = (tagTime(tag) - tagTime(base)) / HOUR_MS
       return hours <= HOT_PATCH_HOURS && !notIncidents.has(tag.tag)
     })

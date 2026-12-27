@@ -1,7 +1,7 @@
 import {TrashIcon} from '@sanity/icons/Trash'
 import {Stack} from '@sanity/ui'
 import {useId} from 'react'
-import {Flex, Box} from 'ui5'
+import {Flex, Box, Text} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
@@ -19,6 +19,8 @@ interface ConditionMappedRowProps {
   onRemove: () => void
   onSelectKey: (key: string) => void
   onSelectValue: (value: string) => void
+  /** 1-based position of the row, used to name its remove button. */
+  position: number
   selectedKey: string
   selectedValue: string
   usedKeys: ReadonlySet<string>
@@ -34,6 +36,7 @@ export function ConditionMappedRow(props: ConditionMappedRowProps): React.JSX.El
     onRemove,
     onSelectKey,
     onSelectValue,
+    position,
     selectedKey,
     selectedValue,
     usedKeys,
@@ -71,6 +74,9 @@ export function ConditionMappedRow(props: ConditionMappedRowProps): React.JSX.El
             testId="variant-form-condition-key"
           />
         </Box>
+        <Text muted size={1} as="div" trim={true}>
+          {t('dialog.create.conditions.is')}
+        </Text>
         <Box flexBasis="0%" flexGrow={1}>
           <ConditionMenuButton
             describedBy={!keyError && valueError ? errorId : undefined}
@@ -85,6 +91,7 @@ export function ConditionMappedRow(props: ConditionMappedRowProps): React.JSX.El
           />
         </Box>
         <Button
+          aria-label={t('dialog.create.remove-condition.aria-label', {position})}
           disabled={disableRemove}
           icon={TrashIcon}
           mode="bleed"

@@ -3,8 +3,8 @@ import {
   ErrorBoundary as UIErrorBoundary,
   type ErrorBoundaryProps as UIErrorBoundaryProps,
 } from '@sanity/ui'
-import {useCallback, useContext} from 'react'
-import {SourceContext} from 'sanity/_singletons'
+import {useCallback, use} from 'react'
+import {WorkspaceContext} from 'sanity/_singletons'
 
 export type ErrorBoundaryProps = UIErrorBoundaryProps
 
@@ -13,16 +13,16 @@ export type ErrorBoundaryProps = UIErrorBoundaryProps
  * It also calls the onCatch prop if it exists.
  */
 export function ErrorBoundary({onCatch, ...rest}: ErrorBoundaryProps): React.JSX.Element {
-  // Use context, because source could be undefined and we don't want to throw in that case
-  const source = useContext(SourceContext)
+  // Read the context directly: there is no workspace above the workspace loader, and that must not throw
+  const workspace = use(WorkspaceContext)
 
   const handleCatch = useCallback(
     ({error: caughtError, info: caughtInfo}: {error: Error; info: React.ErrorInfo}) => {
-      // Send the error to the source if it has an onUncaughtError method
+      // Send the error to the workspace if it has an onUncaughtError method
 
       // Workaround for React Compiler not yet fully supporting try/catch/finally syntax
       const run = () => {
-        source?.onUncaughtError?.(caughtError, caughtInfo)
+        workspace?.onUncaughtError?.(caughtError, caughtInfo)
       }
       try {
         run()
@@ -34,7 +34,7 @@ export function ErrorBoundary({onCatch, ...rest}: ErrorBoundaryProps): React.JSX
       // Call the onCatch prop if it exists
       onCatch?.({error: caughtError, info: caughtInfo})
     },
-    [source, onCatch],
+    [workspace, onCatch],
   )
 
   return <UIErrorBoundary {...rest} onCatch={handleCatch} />

@@ -4,6 +4,13 @@ export const Z_OFFSET = {
   toast: [100, 11000],
 }
 
+/**
+ * Name of the studio's root portal element in `usePortal().elements`.
+ *
+ * @internal
+ */
+export const STUDIO_ROOT_PORTAL_ELEMENT = 'studioRoot'
+
 // timezone scopes
 export const SCHEDULED_PUBLISHING_TIME_ZONE_SCOPE: TimeZoneScope = {type: 'scheduledPublishing'}
 /**

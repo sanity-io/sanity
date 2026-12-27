@@ -1,6 +1,6 @@
 import {type MutationPayload} from './buffered-doc/types'
 
-/** @internal */
+/** @hidden @alpha */
 export interface MutationEvent {
   type: 'mutation'
   documentId: string
@@ -30,6 +30,16 @@ export interface IdPair {
   publishedId: string
   versionId?: string
 }
+
+/**
+ * Where a document is read from: `document` checks out the document pair, which opens a listener
+ * for it and sees local edits as they are made, and `global` follows the document through the
+ * document preview store's shared global listener, which opens no listener of its own but sees a
+ * change only once the server has it.
+ *
+ * @beta
+ */
+export type DocumentPairPermissionsListener = 'document' | 'global'
 
 /**
  * The document targeted by the selected perspective and variant, as declared by a caller of the

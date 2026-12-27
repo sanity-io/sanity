@@ -1,19 +1,19 @@
 import {type ListenOptions} from '@sanity/client'
-import {uuid} from '@sanity/uuid' // Import the UUID library
-import {dequal as isEqual} from 'dequal/lite'
-import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
-import {type KeyValueStoreValue, useClient, useCurrentUser, useKeyValueStore} from 'sanity'
+import {useCallback, useEffect, useMemo, useState} from 'react'
+import {useClient, useCurrentUser} from 'sanity'
+import {useStudioPreferenceList} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
 import {DEFAULT_API_VERSION} from '../apiVersions'
 
-const STORED_QUERIES_NAMESPACE = 'studio.vision-tool.saved-queries'
 const SHARED_QUERY_DOCUMENT_TYPE = 'vision.sharedQuery'
 const SHARED_QUERIES_QUERY = `*[_type == $sharedQueryType]{
   _id,
   authorId,
   savedAt,
   title,
-  url
+  url,
+  query,
+  params
 } | order(savedAt desc)`
 const SHARED_QUERY_LISTEN_OPTIONS: ListenOptions = {
   events: ['welcome', 'mutation', 'reconnect'],
@@ -21,7 +21,7 @@ const SHARED_QUERY_LISTEN_OPTIONS: ListenOptions = {
   visibility: 'query',
 }
 
-export interface QueryConfig {
+export type QueryConfig = {
   _key: string
   url: string
   savedAt: string
@@ -29,16 +29,25 @@ export interface QueryConfig {
   shared?: boolean
   authorId?: string
   isOwnedByCurrentUser?: boolean
+  /**
+   * The query and params a shared query's collaborators have edited it to, ahead of its `url`,
+   * which is rebuilt as they edit but only while the params parse. Absent on one shared before
+   * tabs were edited together.
+   */
+  query?: string
+  rawParams?: string
 }
 
-export interface StoredQueries {
-  queries: QueryConfig[]
+/** The fields of a shared query its collaborators edit together */
+export interface SharedQueryFields {
+  query: string
+  rawParams: string
+  /** The tab's options, as `toStoredOptions` stores them */
+  options: Record<string, unknown>
 }
 
-const defaultValue = {
-  queries: [],
-}
-const keyValueStoreKey = STORED_QUERIES_NAMESPACE
+/** What a shared query is created with: the tab's request, and the fields edited together */
+export type SharedQueryInit = Pick<QueryConfig, 'url' | 'title' | 'savedAt'> & SharedQueryFields
 
 interface SharedQueryDocument {
   _id: string
@@ -47,112 +56,49 @@ interface SharedQueryDocument {
   savedAt: string
   title?: string
   url: string
-}
-
-/** What one hook instance has written to the personal list since the list it last took from the store */
-interface OwnWrites {
-  /** The list the store holds as far as the hook knows: its last write that went through */
-  latest: QueryConfig[]
-  /** The keys its writes changed, or tried to; an emission has to show them as in `latest` */
-  keys: Set<string>
-}
-
-/** The keys whose entry differs between two lists */
-function changedKeys(before: QueryConfig[], after: QueryConfig[]): string[] {
-  const was = new Map(before.map((query) => [query._key, query]))
-  const is = new Map(after.map((query) => [query._key, query]))
-  return [...new Set([...was.keys(), ...is.keys()])].filter(
-    (key) => !isEqual(was.get(key), is.get(key)),
-  )
+  query?: unknown
+  params?: unknown
+  options?: unknown
 }
 
 /**
- * Whether `queries` shows every entry the hook's writes touched as the hook last wrote it, or
- * as the store kept it when a write failed. The store's initial read predates the writes and
- * never does, and neither does an echo of a write that failed; an own echo of a write that went
- * through, or another instance's write built on it, does.
+ * The shared queries, which tabs are shared as, and the personal queries saved in the classic
+ * tool, which open as tabs once. Nothing writes to the personal queries.
  */
-function reflectsOwnWrites(queries: QueryConfig[], {latest, keys}: OwnWrites): boolean {
-  const shown = new Map(queries.map((query) => [query._key, query]))
-  const wanted = new Map(latest.map((query) => [query._key, query]))
-  for (const key of keys) {
-    if (!isEqual(shown.get(key), wanted.get(key))) return false
-  }
-  return true
-}
-
-/** The error for a failed move whose rollback failed too: the query is now in both lists */
-function moveLeftBothCopies(error: unknown, keptCopy: 'shared' | 'personal'): Error {
-  const message = error instanceof Error ? error.message : String(error)
-  return new Error(
-    `${message} Removing the ${keptCopy} copy made for the move failed as well, so the query is now in both lists; delete the one you do not want.`,
-    {cause: error},
-  )
-}
-
 export function useSavedQueries(): {
   queries: QueryConfig[]
-  /** Resolves with the key of the saved query (the document id of a shared one) */
-  saveQuery: (query: Omit<QueryConfig, '_key'>) => Promise<string>
-  updateQuery: (query: QueryConfig) => Promise<void>
-  deleteQuery: (key: string) => Promise<void>
-  /** Moves a personal query to the shared list, keeping its title */
-  shareQuery: (key: string) => Promise<void>
-  /** Moves a shared query the current user owns back to their personal list */
+  /** Whether the shared queries have been fetched, so one missing from the list is not shared */
+  sharedQueriesLoaded: boolean
+  /** Creates a shared query, and resolves with its document id */
+  shareQuery: (query: SharedQueryInit) => Promise<string>
+  /**
+   * Replaces what a shared query the current user authored holds, and with `fields` the query,
+   * params and options edited together too
+   */
+  updateSharedQuery: (query: QueryConfig, fields?: SharedQueryFields) => Promise<void>
+  /** Deletes a shared query the current user authored; rejects when that fails */
   unshareQuery: (key: string) => Promise<void>
-  /** Removes every personal query; shared ones are left alone */
-  clearQueries: () => Promise<void>
   saving: boolean
-  deleting: string[]
-  /** Keys of the queries a share or unshare is moving right now */
-  moving: string[]
-  saveQueryError: Error | undefined
-  deleteQueryError: Error | undefined
   error: Error | undefined
 } {
-  const keyValueStore = useKeyValueStore()
+  const {items: personalItems, error: personalError} = useStudioPreferenceList(
+    'studio.vision-tool.saved-queries',
+  )
   const workspaceClient = useClient({apiVersion: DEFAULT_API_VERSION})
   const currentUser = useCurrentUser()
 
-  const [value, setValue] = useState<StoredQueries>(defaultValue)
   const [sharedQueries, setSharedQueries] = useState<QueryConfig[]>([])
-  // Saves and updates may overlap (a share's save next to a user's own), so `saving` is derived
-  // from how many are in flight rather than cleared by whichever one settles first
+  const [sharedQueriesLoaded, setSharedQueriesLoaded] = useState(false)
+  // Shares and updates may overlap, so `saving` is derived from how many are in flight rather
+  // than cleared by whichever one settles first
   const [pendingSaves, setPendingSaves] = useState(0)
-  const [deleting, setDeleting] = useState<string[]>([])
-  const [moving, setMoving] = useState<string[]>([])
-  const [saveQueryError, setSaveQueryError] = useState<Error | undefined>()
-  const [deleteQueryError, setDeleteQueryError] = useState<Error | undefined>()
   const [error, setError] = useState<Error | undefined>()
 
-  // The personal list is one key-value entry that every mutation rewrites whole, so the writes
-  // are queued and each one starts from the list the previous write produced rather than from a
-  // render's snapshot: overlapping saves, deletes and moves cannot lose each other's changes
-  const latestQueriesRef = useRef<QueryConfig[]>(defaultValue.queries)
-  const personalWritesRef = useRef<Promise<unknown>>(Promise.resolve())
-  // The store's emissions are not that base while a write is pending: the write's outcome is.
-  // Nor is a server read from before this hook's writes: the store forwards writes (this hook's,
-  // and those of another Vision instance kept mounted under `<Activity>`, which shares it) only
-  // after a subscription's initial read is done, so a write made before has its events dropped
-  // for that subscriber and the read arrives afterwards with the list from before the write; and
-  // the read of a subscription started while a write is in flight (a hidden tool shown again) is
-  // the same request the write raced. Such a read is the one emission that does not reflect the
-  // writes this hook has made since the list it last took from the store, so those are kept
-  // until an emission reflects them (an own echo, another instance's write built on them), which
-  // proves the read is done and every later emission a live write and the base the next one
-  // starts from. Each subscription has its own read to wait out
-  const pendingPersonalWritesRef = useRef(0)
-  const ownWritesRef = useRef<OwnWrites | null>(null)
-  const storeEventsLiveRef = useRef(false)
-  const loadedPersonalQueriesRef = useRef(false)
-  // The moves in progress, by the key of the query being moved. A move copies the query first
-  // and removes the original last, so until it settles the original is still there to be moved
-  // again; a second share or unshare of it joins the pending move instead of making another copy
-  const movesRef = useRef(new Map<string, Promise<void>>())
-
-  const personalQueries = useMemo(() => {
-    return keyValueStore.getKey(keyValueStoreKey)
-  }, [keyValueStore])
+  const personalQueries: QueryConfig[] = useMemo(
+    // Older lists had `_key`s with `:`, which an item's ID can't have, so the ID is the key now
+    () => personalItems.map(({itemId, value}) => ({...value, _key: itemId})),
+    [personalItems],
+  )
 
   const mapSharedQueries = useCallback(
     (docs: SharedQueryDocument[]): QueryConfig[] => {
@@ -166,50 +112,12 @@ export function useSavedQueries(): {
         shared: true,
         title: doc.title,
         url: doc.url,
+        query: typeof doc.query === 'string' ? doc.query : undefined,
+        rawParams: typeof doc.params === 'string' ? doc.params : undefined,
       }))
     },
     [currentUser],
   )
-
-  useEffect(() => {
-    // The store emits its localStorage copy synchronously (`null` without one), the server's
-    // list once read, and then every write. Nothing is prepended: this effect runs again when a
-    // hidden `<Activity>` shows the tool again, and an initial value would reset the list, and
-    // with it the base the next write starts from, to empty. Each subscription starts a new
-    // server read, and the store's events reach it only once that read is done
-    storeEventsLiveRef.current = false
-    let subscribing = true
-    const sub = personalQueries.subscribe({
-      next: (data) => {
-        const stored = data ? (data as unknown as StoredQueries) : null
-        const ownWrites = ownWritesRef.current
-        if (ownWrites && !storeEventsLiveRef.current) {
-          if (!reflectsOwnWrites(stored?.queries ?? defaultValue.queries, ownWrites)) return
-          // The localStorage copy comes synchronously while subscribing, ahead of the read;
-          // anything after it is the read or an event, both of which mean the read is done
-          if (!subscribing) storeEventsLiveRef.current = true
-        }
-        if (pendingPersonalWritesRef.current > 0) return
-        // A list taken from the store while its events are live is the store's own, with nothing
-        // of this hook's left to see reflected
-        if (storeEventsLiveRef.current) ownWritesRef.current = null
-        if (!stored) {
-          // No localStorage copy; the server's answer follows, and a list already shown stays
-          if (loadedPersonalQueriesRef.current) return
-          latestQueriesRef.current = defaultValue.queries
-          setValue(defaultValue)
-          return
-        }
-        loadedPersonalQueriesRef.current = true
-        latestQueriesRef.current = stored.queries
-        setValue(stored)
-      },
-      error: (err) => setError(err as Error),
-    })
-    subscribing = false
-
-    return () => sub.unsubscribe()
-  }, [personalQueries])
 
   useEffect(() => {
     let cancelled = false
@@ -221,6 +129,7 @@ export function useSavedQueries(): {
       const nextDocs = docs || []
       if (!cancelled) {
         setSharedQueries(mapSharedQueries(nextDocs))
+        setSharedQueriesLoaded(true)
       }
     }
 
@@ -259,163 +168,74 @@ export function useSavedQueries(): {
     }
   }, [workspaceClient, mapSharedQueries])
 
-  /** Runs `task` after every personal write queued so far, whatever their outcome */
-  const enqueuePersonalWrite = useCallback(<T>(task: () => Promise<T>): Promise<T> => {
-    pendingPersonalWritesRef.current += 1
-    const run = () =>
-      task().finally(() => {
-        pendingPersonalWritesRef.current -= 1
-      })
-    const result = personalWritesRef.current.then(run, run)
-    personalWritesRef.current = result.catch(() => undefined)
-    return result
-  }, [])
-
-  /**
-   * Records a write of `attempted` over `before`, and `kept` as the list the store holds as a
-   * result: `attempted` itself, or `before` again once the write has failed
-   */
-  const recordOwnWrite = useCallback(
-    (before: QueryConfig[], attempted: QueryConfig[], kept: QueryConfig[]) => {
-      const keys = new Set(ownWritesRef.current?.keys)
-      for (const key of changedKeys(before, attempted)) keys.add(key)
-      ownWritesRef.current = {latest: kept, keys}
-    },
-    [],
-  )
-
-  /**
-   * Writes the personal list to the store. A failed server write does not reject there: the
-   * store logs it and resolves `null`, which is turned back into an error here so callers can
-   * roll back and report it.
-   */
-  const storePersonalQueries = useCallback(
-    async (queries: QueryConfig[]) => {
-      const stored = await keyValueStore.setKey(keyValueStoreKey, {
-        queries,
-      } as unknown as KeyValueStoreValue)
-      if (stored === null) {
-        throw new Error('The saved queries could not be stored.')
-      }
-    },
-    [keyValueStore],
-  )
-
-  /**
-   * Replaces the personal list with `update(latest)`, optimistically in the UI and then in the
-   * store; a failed store write puts the previous list back. Resolves with the written list.
-   */
-  const writePersonalQueries = useCallback(
-    (update: (queries: QueryConfig[]) => QueryConfig[]): Promise<QueryConfig[]> =>
-      enqueuePersonalWrite(async () => {
-        const before = latestQueriesRef.current
-        const next = update(before)
-        recordOwnWrite(before, next, next)
-        latestQueriesRef.current = next
-        setValue({queries: next})
-        try {
-          await storePersonalQueries(next)
-        } catch (err) {
-          // The store kept the previous list, so the UI shows it again
-          recordOwnWrite(before, next, before)
-          latestQueriesRef.current = before
-          setValue({queries: before})
-          throw err
-        }
-        return next
-      }),
-    [enqueuePersonalWrite, recordOwnWrite, storePersonalQueries],
-  )
-
   const queries = useMemo(() => {
-    return [...sharedQueries, ...value.queries].sort((a, b) => {
+    return [...sharedQueries, ...personalQueries].sort((a, b) => {
       return new Date(b.savedAt || 0).getTime() - new Date(a.savedAt || 0).getTime()
     })
-  }, [sharedQueries, value.queries])
+  }, [sharedQueries, personalQueries])
 
-  /**
-   * Runs a save or update as one of the saves in flight (`saving` holds until the last of them
-   * has settled) and reports its failure through `saveQueryError` before rejecting with it
-   */
+  /** Runs a share or update as one of the saves in flight, which `saving` holds until all settle */
   const runSave = useCallback(<T>(task: () => Promise<T>): Promise<T> => {
     setPendingSaves((count) => count + 1)
-    setSaveQueryError(undefined)
-    return task()
-      .catch((err: unknown) => {
-        const saveError = err instanceof Error ? err : new Error(String(err))
-        setSaveQueryError(saveError)
-        throw saveError
-      })
-      .finally(() => setPendingSaves((count) => count - 1))
+    return task().finally(() => setPendingSaves((count) => count - 1))
   }, [])
 
-  // Resolves with the key of the saved query (the document id of a shared one)
-  const saveQuery = useCallback(
-    (query: Omit<QueryConfig, '_key'>): Promise<string> =>
+  const shareQuery = useCallback(
+    (query: SharedQueryInit): Promise<string> =>
       runSave(async () => {
-        if (query.shared) {
-          if (!currentUser?.id) {
-            throw new Error('No current user found. Unable to save shared query.')
-          }
-          const createdDoc = (await workspaceClient.create({
-            _type: SHARED_QUERY_DOCUMENT_TYPE,
-            authorId: currentUser.id,
+        if (!currentUser?.id) {
+          throw new Error('No current user found. Unable to save shared query.')
+        }
+        const createdDoc = (await workspaceClient.create({
+          _type: SHARED_QUERY_DOCUMENT_TYPE,
+          authorId: currentUser.id,
+          savedAt: query.savedAt,
+          title: query.title,
+          url: query.url,
+          query: query.query,
+          params: query.rawParams,
+          options: query.options,
+        })) as SharedQueryDocument
+        setSharedQueries((prev) => [...mapSharedQueries([createdDoc]), ...prev])
+        return createdDoc._id
+      }),
+    [currentUser, workspaceClient, mapSharedQueries, runSave],
+  )
+
+  const updateSharedQuery = useCallback(
+    (query: QueryConfig, fields?: SharedQueryFields): Promise<void> =>
+      runSave(async () => {
+        if (!query.shared || !currentUser?.id || query.authorId !== currentUser.id) {
+          throw new Error('Only the author can update a shared query.')
+        }
+        const updatedDoc = (await workspaceClient
+          .patch(query._key)
+          .set({
             savedAt: query.savedAt,
             title: query.title,
             url: query.url,
-          })) as SharedQueryDocument
-          setSharedQueries((prev) => [...mapSharedQueries([createdDoc]), ...prev])
-          return createdDoc._id
-        }
+            ...(fields && {query: fields.query, params: fields.rawParams, options: fields.options}),
+          })
+          .commit()) as SharedQueryDocument
 
-        const newQuery = {...query, _key: uuid()}
-        await writePersonalQueries((queries) => [newQuery, ...queries])
-        return newQuery._key
-      }),
-    [currentUser, workspaceClient, mapSharedQueries, runSave, writePersonalQueries],
-  )
-
-  const updateQuery = useCallback(
-    (query: QueryConfig): Promise<void> =>
-      runSave(async () => {
-        if (query.shared) {
-          if (!currentUser?.id || query.authorId !== currentUser.id) {
-            throw new Error('Only the author can update a shared query.')
-          }
-          const updatedDoc = (await workspaceClient
-            .patch(query._key)
-            .set({
-              savedAt: query.savedAt,
-              title: query.title,
-              url: query.url,
-            })
-            .commit()) as SharedQueryDocument
-
-          const [updatedSharedQuery] = mapSharedQueries([updatedDoc])
-          setSharedQueries((prev) =>
-            prev.map((existingQuery) =>
-              existingQuery._key === query._key ? updatedSharedQuery : existingQuery,
-            ),
-          )
-          return
-        }
-
-        await writePersonalQueries((queries) =>
-          queries.map((q) => (q._key === query._key ? {...q, ...query} : q)),
+        const [updatedSharedQuery] = mapSharedQueries([updatedDoc])
+        setSharedQueries((prev) =>
+          prev.map((existingQuery) =>
+            existingQuery._key === query._key ? updatedSharedQuery : existingQuery,
+          ),
         )
       }),
-    [workspaceClient, currentUser, mapSharedQueries, runSave, writePersonalQueries],
+    [workspaceClient, currentUser, mapSharedQueries, runSave],
   )
 
-  // Rejects when the document could not be deleted; `deleteQuery` turns that into state
-  const deleteSharedQuery = useCallback(
+  const unshareQuery = useCallback(
     async (key: string) => {
       const sharedQuery = sharedQueries.find((query) => query._key === key && query.shared)
       if (!sharedQuery) {
         throw new Error(`No shared query with key "${key}"`)
       }
       if (!currentUser?.id || sharedQuery.authorId !== currentUser.id) {
-        throw new Error('Only the author can delete a shared query.')
+        throw new Error('Only the author can unshare a shared query.')
       }
       await workspaceClient.delete(key)
       setSharedQueries((prev) => prev.filter((query) => query._key !== key))
@@ -423,155 +243,13 @@ export function useSavedQueries(): {
     [currentUser, sharedQueries, workspaceClient],
   )
 
-  // Optimistic like the other personal mutations; rejects when the store write fails
-  const deletePersonalQuery = useCallback(
-    async (key: string) => {
-      await writePersonalQueries((queries) => queries.filter((q) => q._key !== key))
-    },
-    [writePersonalQueries],
-  )
-
-  const deleteQuery = useCallback(
-    async (key: string) => {
-      setDeleting((prev) => [...prev, key])
-      setDeleteQueryError(undefined)
-      try {
-        if (sharedQueries.some((query) => query._key === key && query.shared)) {
-          await deleteSharedQuery(key)
-        } else {
-          await deletePersonalQuery(key)
-        }
-      } catch (err) {
-        setDeleteQueryError(err instanceof Error ? err : new Error(String(err)))
-      }
-      setDeleting((prev) => prev.filter((k) => k !== key))
-    },
-    [deletePersonalQuery, deleteSharedQuery, sharedQueries],
-  )
-
-  /**
-   * Runs `move` for `key` unless one is pending already, in which case that one is returned. The
-   * move reports the copy it makes in the other list through `alsoMoving`: that copy shows up
-   * before the original is removed, and is moving (a second move of it joins this one, and the
-   * lists offer it no actions) until the move settles, since a failure takes it back.
-   */
-  const runMove = useCallback(
-    (key: string, move: (alsoMoving: (copyKey: string) => void) => Promise<void>) => {
-      const pending = movesRef.current.get(key)
-      if (pending) {
-        return pending
-      }
-      const keys = new Set([key])
-      const alsoMoving = (copyKey: string) => {
-        const thisMove = movesRef.current.get(key)
-        if (thisMove) movesRef.current.set(copyKey, thisMove)
-        keys.add(copyKey)
-        setMoving((prev) => [...prev, copyKey])
-      }
-      setMoving((prev) => [...prev, key])
-      const result = move(alsoMoving).finally(() => {
-        for (const moved of keys) movesRef.current.delete(moved)
-        setMoving((prev) => prev.filter((moved) => !keys.has(moved)))
-      })
-      movesRef.current.set(key, result)
-      return result
-    },
-    [],
-  )
-
-  // Moving a query between the personal store and the shared documents takes two writes to two
-  // stores, so it cannot be atomic. When the second write fails, the first is taken back so the
-  // query does not end up in both places and a retry cannot pile up copies; the move then rejects
-  // with the original error. Should taking it back fail as well, both copies stay in the lists,
-  // as they do in the stores, and the error says so.
-  const shareQuery = useCallback(
-    (key: string) =>
-      runMove(key, async (alsoMoving) => {
-        const query = latestQueriesRef.current.find((q) => q._key === key)
-        if (!query) {
-          throw new Error(`No personal saved query with key "${key}"`)
-        }
-        const sharedKey = await saveQuery({
-          shared: true,
-          title: query.title,
-          url: query.url,
-          savedAt: new Date().toISOString(),
-        })
-        alsoMoving(sharedKey)
-        try {
-          await deletePersonalQuery(key)
-        } catch (err) {
-          try {
-            await workspaceClient.delete(sharedKey)
-            setSharedQueries((prev) => prev.filter((q) => q._key !== sharedKey))
-          } catch {
-            throw moveLeftBothCopies(err, 'shared')
-          }
-          throw err
-        }
-      }),
-    [deletePersonalQuery, runMove, saveQuery, workspaceClient],
-  )
-
-  const unshareQuery = useCallback(
-    (key: string) =>
-      runMove(key, async (alsoMoving) => {
-        const query = sharedQueries.find((q) => q._key === key)
-        if (!query) {
-          throw new Error(`No shared query with key "${key}"`)
-        }
-        const personalKey = await saveQuery({
-          shared: false,
-          title: query.title,
-          url: query.url,
-          savedAt: new Date().toISOString(),
-        })
-        alsoMoving(personalKey)
-        try {
-          await deleteSharedQuery(key)
-        } catch (err) {
-          try {
-            await deletePersonalQuery(personalKey)
-          } catch {
-            throw moveLeftBothCopies(err, 'personal')
-          }
-          throw err
-        }
-      }),
-    [deletePersonalQuery, deleteSharedQuery, runMove, saveQuery, sharedQueries],
-  )
-
-  const clearQueries = useCallback(
-    () =>
-      enqueuePersonalWrite(async () => {
-        // Nothing disappears from the list until the store confirms the write
-        const before = latestQueriesRef.current
-        recordOwnWrite(before, defaultValue.queries, defaultValue.queries)
-        try {
-          await storePersonalQueries(defaultValue.queries)
-        } catch (err) {
-          recordOwnWrite(before, defaultValue.queries, before)
-          throw err
-        }
-        latestQueriesRef.current = defaultValue.queries
-        setValue(defaultValue)
-      }),
-    [enqueuePersonalWrite, recordOwnWrite, storePersonalQueries],
-  )
-
   return {
     queries,
-    saveQuery,
-    updateQuery,
-    deleteQuery,
+    sharedQueriesLoaded,
     shareQuery,
+    updateSharedQuery,
     unshareQuery,
-    clearQueries,
     saving: pendingSaves > 0,
-    deleting,
-    moving,
-    saveQueryError,
-    deleteQueryError,
-    error,
+    error: error ?? (personalError instanceof Error ? personalError : undefined),
   }
 }

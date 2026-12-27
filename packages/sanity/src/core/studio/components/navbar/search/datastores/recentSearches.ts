@@ -1,14 +1,15 @@
 import {type ObjectSchemaType, type Schema} from '@sanity/types'
 import {dequal as isEqual} from 'dequal/lite'
 import omit from 'lodash-es/omit.js'
-import {useMemo} from 'react'
+import {use, useMemo} from 'react'
 
 import {useSchema} from '../../../../../hooks/useSchema'
 import {type SearchTerms} from '../../../../../search/common/types'
-import {useSource} from '../../../../source'
+import {useWorkspace} from '../../../../workspace'
 import {
   createFieldDefinitionDictionary,
   createFieldDefinitions,
+  schemaHasComponentTitles,
   type SearchFieldDefinitionDictionary,
 } from '../definitions/fields'
 import {
@@ -21,22 +22,11 @@ import {
 } from '../definitions/operators'
 import {type SearchFilter} from '../types'
 import {validateFilter} from '../utils/filterUtils'
+import {loadComponentTitleRenderer} from '../utils/sanitizeField'
 import {getSearchableOmnisearchTypes} from '../utils/selectors'
-import {useStoredSearch} from './useStoredSearch'
+import {RECENT_SEARCH_VERSION, useStoredSearch} from './useStoredSearch'
 
 export const MAX_RECENT_SEARCHES = 5
-/**
- * Current recent search version.
- *
- * Users with recent searches containing mismatching versions will have their recent searches cleared.
- * This value should only be incremented when search filter operator `value` data types are updated,
- * ensuring that users don't have stored recent searches containing invalid operator values.
- *
- * This is a bit of a blunt instrument: in future we could look to validate individual filter values and
- * remove outdated entries individually.
- */
-const RECENT_SEARCH_VERSION = 3
-
 export type RecentSearch = SearchTerms & {
   __recent: {
     index: number
@@ -68,8 +58,11 @@ export function useRecentSearchesStore(): RecentSearchesStore {
   const schema = useSchema()
   const {
     search: {operators, filters},
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  } = useSource()
+  } = useWorkspace()
+
+  // Titles that contain a component need `react-dom/server` before the field definitions exist,
+  // or validating the stored searches against them would drop the ones that filter on such a field
+  if (schemaHasComponentTitles(schema)) use(loadComponentTitleRenderer())
 
   // Create field, filter and operator dictionaries
   const {fieldDefinitions, filterDefinitions, operatorDefinitions} = useMemo(() => {

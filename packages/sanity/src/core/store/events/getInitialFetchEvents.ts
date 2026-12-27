@@ -1,8 +1,8 @@
 import {type SanityClient} from '@sanity/client'
-import {BehaviorSubject, from, of} from 'rxjs'
+import {BehaviorSubject, from, type Observable, of} from 'rxjs'
 import {catchError, map, scan, shareReplay, startWith, switchMap, tap} from 'rxjs/operators'
 
-import {type DocumentVariantType, getDocumentVariantType} from '../../util/getDocumentVariantType'
+import {type DocumentVariantType} from '../../util/getDocumentVariantType'
 import {getDocumentTransactions} from './getDocumentTransactions'
 import {getEditEvents} from './getEditEvents'
 import {
@@ -22,6 +22,7 @@ export const HISTORY_CLEARED_EVENT_ID = 'history-cleared'
 interface InitialFetchEventsOptions {
   client: SanityClient
   documentId: string
+  documentVariantType$: Observable<DocumentVariantType>
 }
 
 /**
@@ -136,8 +137,11 @@ export function accumulateEvents(
  *
  * `loadMore` is a no-op unless a cursor exists and differs from the last cursor requested.
  */
-export function getInitialFetchEvents({client, documentId}: InitialFetchEventsOptions) {
-  const documentVariantType = getDocumentVariantType(documentId)
+export function getInitialFetchEvents({
+  client,
+  documentId,
+  documentVariantType$,
+}: InitialFetchEventsOptions) {
   const refetchEventsTrigger$ = new BehaviorSubject<{
     cursor: string | null
     origin: 'loadMore' | 'reload' | 'initial'
@@ -146,7 +150,15 @@ export function getInitialFetchEvents({client, documentId}: InitialFetchEventsOp
     origin: 'initial',
   })
 
-  const fetchEvents = ({limit, nextCursor}: {limit: number; nextCursor: string | null}) => {
+  const fetchEvents = ({
+    limit,
+    nextCursor,
+    documentVariantType,
+  }: {
+    limit: number
+    nextCursor: string | null
+    documentVariantType: DocumentVariantType
+  }) => {
     const params = new URLSearchParams({
       limit: limit.toString(),
     })
@@ -174,7 +186,10 @@ export function getInitialFetchEvents({client, documentId}: InitialFetchEventsOp
       )
   }
 
-  const fetchEditEvents = (events: DocumentGroupEvent[]) => {
+  const fetchEditEvents = (
+    events: DocumentGroupEvent[],
+    documentVariantType: DocumentVariantType,
+  ) => {
     const baselineRevisionId = findEditEventsBaseline(events, documentVariantType)
     return from(
       getDocumentTransactions({
@@ -185,7 +200,7 @@ export function getInitialFetchEvents({client, documentId}: InitialFetchEventsOp
       }),
     ).pipe(
       map((transactions) =>
-        withHistoryClearedEvent(getEditEvents(transactions, documentId, false), {
+        withHistoryClearedEvent(getEditEvents(transactions, documentId), {
           apiEvents: events,
           transactions,
           documentId,
@@ -197,30 +212,35 @@ export function getInitialFetchEvents({client, documentId}: InitialFetchEventsOp
   let nextCursor: string = ''
 
   return {
-    events$: refetchEventsTrigger$.pipe(
-      switchMap(({cursor, origin}) => {
-        return fetchEvents({
-          nextCursor: cursor,
-          limit: origin === 'reload' ? 10 : 100,
-        }).pipe(
-          switchMap((response) => {
-            if (documentVariantType === 'published' || origin === 'loadMore') {
-              // For the published document we don't need to fetch the edit transactions.
-              return of({...response, origin})
-            }
-            return fetchEditEvents(response.events).pipe(
-              map((editEvents) => {
-                return {...response, events: [...editEvents, ...response.events], origin}
+    events$: documentVariantType$.pipe(
+      switchMap((documentVariantType) =>
+        refetchEventsTrigger$.pipe(
+          switchMap(({cursor, origin}) => {
+            return fetchEvents({
+              nextCursor: cursor,
+              limit: origin === 'reload' ? 10 : 100,
+              documentVariantType,
+            }).pipe(
+              switchMap((response) => {
+                if (documentVariantType === 'published' || origin === 'loadMore') {
+                  // For the published document we don't need to fetch the edit transactions.
+                  return of({...response, origin})
+                }
+                return fetchEditEvents(response.events, documentVariantType).pipe(
+                  map((editEvents) => {
+                    return {...response, events: [...editEvents, ...response.events], origin}
+                  }),
+                )
               }),
+              catchError((error: Error) => {
+                console.error('Error fetching events', error)
+                return [{events: [], nextCursor: '', loading: false, error: error, origin}]
+              }),
+              startWith({events: [], nextCursor: '', loading: true, error: null, origin}),
             )
           }),
-          catchError((error: Error) => {
-            console.error('Error fetching events', error)
-            return [{events: [], nextCursor: '', loading: false, error: error, origin}]
-          }),
-          startWith({events: [], nextCursor: '', loading: true, error: null, origin}),
-        )
-      }),
+        ),
+      ),
       scan(accumulateEvents, INITIAL_EVENTS_VALUE),
       tap((response) => {
         nextCursor = response.nextCursor

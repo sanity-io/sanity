@@ -35,6 +35,20 @@ describe('serializeError', () => {
     expect(error).toBeUndefined()
   })
 
+  it('lists the message first and splits the stack into lines', async () => {
+    const error = Object.assign(new Error('Test'), {statusCode: 503})
+    error.stack = 'Error: Test\n    at render (studio.js:12:3)\n    at mount (main.js:4:1)'
+
+    const {error: serialized} = await reassembleError({error})
+
+    expect(Object.keys(serialized as object)).toEqual(['message', 'stack', 'statusCode'])
+    expect((serialized as any).stack).toEqual([
+      'Error: Test',
+      'at render (studio.js:12:3)',
+      'at mount (main.js:4:1)',
+    ])
+  })
+
   it('includes event id if one is provided', async () => {
     const {eventId} = await reassembleError({
       error: new Error(),

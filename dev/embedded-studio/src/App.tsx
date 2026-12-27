@@ -1,6 +1,6 @@
 import {Button, Card, studioTheme, ThemeProvider, usePrefersDark} from '@sanity/ui'
 import {useCallback, useMemo, useState} from 'react'
-import {Studio, StudioLayout, StudioProvider, type StudioThemeColorSchemeKey} from 'sanity'
+import {type StudioThemeColorSchemeKey, StudioLayout, Studio, StudioProvider} from 'sanity'
 import {Flex} from 'ui5'
 
 import config from '../sanity.config'
@@ -58,7 +58,7 @@ export function App() {
           </Flex>
         </Card>
 
-        <Flex flexDirection="column" flexBasis="0%" flexGrow={1}>
+        <Flex data-sanity-studio="" flexDirection="column" flexBasis="0%" flexGrow={1}>
           {variant === 'layout' && (
             <StudioProvider config={config} onSchemeChange={handleSchemeChange}>
               <StudioLayout />

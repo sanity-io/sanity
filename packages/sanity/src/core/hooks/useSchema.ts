@@ -1,6 +1,6 @@
 import {type Schema} from '@sanity/types'
 
-import {useSource} from '../studio/source'
+import {useWorkspace} from '../studio/workspace'
 
 /**
  * React hook that returns the schema registry for the current project
@@ -16,6 +16,5 @@ import {useSource} from '../studio/source'
  * ```
  */
 export function useSchema(): Schema {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  return useSource().schema
+  return useWorkspace().schema
 }

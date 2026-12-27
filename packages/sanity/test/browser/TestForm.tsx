@@ -6,34 +6,45 @@ import {
   type ValidationMarker,
 } from '@sanity/types'
 import {BoundaryElementProvider} from '@sanity/ui'
-import {useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState} from 'react'
 import {
-  createPatchChannel,
+  type CSSProperties,
+  type RefAttributes,
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
+import {
   type DocumentFieldAction,
-  EMPTY_ARRAY,
   FormBuilder,
   type FormBuilderProps,
   type FormNodePresence,
-  getExpandOperations,
-  type PatchEvent,
-  ScrollContainer,
-  setAtPath,
   type StateTree,
-  useCopyPaste,
-  useFormState,
-  useGlobalCopyPasteElementHandler,
-  useSource,
   useWorkspace,
-  validateDocument,
-  VirtualizerScrollInstanceProvider,
   type Workspace,
 } from 'sanity'
-import {css, styled} from 'styled-components'
 import {Box} from 'ui5'
 
+import {
+  ScrollContainer,
+  type ScrollContainerProps,
+} from '../../src/core/components/scroll/scrollContainer'
+import {VirtualizerScrollInstanceProvider} from '../../src/core/form/inputs/arrays/ArrayOfObjectsInput/List/VirtualizerScrollInstanceProvider'
 import {applyAll} from '../../src/core/form/patch/applyPatch'
+import {createPatchChannel} from '../../src/core/form/patch/PatchChannel'
+import {type PatchEvent} from '../../src/core/form/patch/PatchEvent'
+import {setAtPath} from '../../src/core/form/store/stateTreeHelper'
+import {useFormState} from '../../src/core/form/store/useFormState'
+import {getExpandOperations} from '../../src/core/form/store/utils/getExpandOperations'
 import {PresenceProvider} from '../../src/core/form/studio/contexts/Presence'
 import {type FormDocumentValue} from '../../src/core/form/types/formDocumentValue'
+import {useGlobalCopyPasteElementHandler} from '../../src/core/hooks/useGlobalCopyPasteElementHandler'
+import {useCopyPaste} from '../../src/core/studio/copyPaste/CopyPasteProvider'
+import {EMPTY_ARRAY} from '../../src/core/util/empty'
+import {validateDocument} from '../../src/core/validation'
 import {createMockSanityClient} from './createMockSanityClient'
 import {setValidationPending} from './validationPending'
 
@@ -57,19 +68,30 @@ interface TestFormProps {
   readOnly?: boolean
 }
 
-const Scroller = styled(ScrollContainer)<{$disabled: boolean}>(({$disabled}) => {
-  if ($disabled) {
-    return {height: '100%'}
-  }
+// Inline rather than Panda CSS: `test/` is outside the `include` globs of `panda.config.ts`, so a
+// `css()` call here would never be extracted.
+const SCROLLER_DISABLED_STYLE: CSSProperties = {height: '100%'}
+const SCROLLER_STYLE: CSSProperties = {
+  height: '100%',
+  overflow: 'auto',
+  position: 'relative',
+  scrollBehavior: 'smooth',
+  outline: 'none',
+}
 
-  return css`
-    height: 100%;
-    overflow: auto;
-    position: relative;
-    scroll-behavior: smooth;
-    outline: none;
-  `
-})
+function Scroller(
+  props: ScrollContainerProps<'div'> & RefAttributes<HTMLDivElement> & {$disabled: boolean},
+) {
+  const {$disabled, style, ref, ...rest} = props
+
+  return (
+    <ScrollContainer
+      {...rest}
+      style={{...($disabled ? SCROLLER_DISABLED_STYLE : SCROLLER_STYLE), ...style}}
+      ref={ref}
+    />
+  )
+}
 
 export function TestForm(props: TestFormProps) {
   const {
@@ -155,8 +177,7 @@ export function TestForm(props: TestFormProps) {
   const schemaType = workspace.schema.get('test')
   const {
     document: {unstable_fieldActions: fieldActionsResolver},
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  } = useSource()
+  } = useWorkspace()
 
   if (!schemaType) {
     throw new Error('missing schema type')

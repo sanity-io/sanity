@@ -64,7 +64,6 @@ export function ManageMenu({
           target="_blank"
           icon={CogIcon}
           text={t('user-menu.action.manage-project-aria-label')}
-          // @ts-expect-error -- Custom CSS property for Button component, needs to be unset so the border works as default
           style={{'--card-border-color': 'unset'}}
         />
         {canInviteMembers && (
@@ -75,7 +74,6 @@ export function ManageMenu({
             target="_blank"
             icon={AddUserIcon}
             text={t('user-menu.action.invite-members')}
-            // @ts-expect-error -- Custom CSS property for Button component, needs to be unset so the border works as default
             style={{'--card-border-color': 'unset'}}
           />
         )}

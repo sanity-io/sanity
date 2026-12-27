@@ -42,6 +42,7 @@ describe('image types', () => {
         hotspot: true,
         storeOriginalFilename: true,
         accept: 'yolo/files',
+        // oxlint-disable-next-line no-deprecated -- legacy asset source test fixture
         sources: [{name: 'source', title: 'Source', icon: () => null, component: () => null}],
       },
     })

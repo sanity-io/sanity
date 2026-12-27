@@ -7,12 +7,14 @@ export interface StudioAppResponse {
   id: string
   title?: string
   type: 'studio' | string
-  urlType: 'internal' | 'external' | string
-  appHost: string
+  /** A hosted studio is served at `<slug>.sanity.studio` */
+  slug: string | null
+  /** Where an external studio is served, which takes precedence over `slug` */
+  externalUrl: string | null
 }
 
 export interface StudioApp extends StudioAppResponse {
-  studioUrl: string
+  studioUrl: string | undefined
 }
 
 export interface CompatibleStudioAppId {
@@ -34,9 +36,13 @@ async function fetchStudiosWithUrl(
   projectId: string,
   internalSuffix: string,
 ) {
-  const apps = await client.request<StudioAppResponse[]>({
+  // The applications API is only served on the experimental API version
+  const {data: apps} = await client.withConfig({apiVersion: 'vX'}).request<{
+    data: StudioAppResponse[]
+  }>({
     method: 'GET',
-    url: `/projects/${projectId}/user-applications`,
+    url: `/projects/${projectId}/applications`,
+    query: {type: 'studio', limit: 'none'},
   })
 
   return apps.map((app) => ({
@@ -67,8 +73,8 @@ export async function fetchCreateCompatibleAppId(args: {
     return app && origin && app.studioUrl?.startsWith(origin)
   })
 
-  if (appMatchingOrigin?.appHost) {
-    const manifest = await checkStudioManifest(getStudioUrl(appMatchingOrigin, internalSuffix))
+  if (appMatchingOrigin?.studioUrl) {
+    const manifest = await checkStudioManifest(appMatchingOrigin.studioUrl)
     if (manifest) {
       return {
         appId: appMatchingOrigin.id,
@@ -87,6 +93,7 @@ export async function fetchCreateCompatibleAppId(args: {
   }
 }
 
-function getStudioUrl(app: StudioAppResponse, internalSuffix: string): string {
-  return app.urlType === 'internal' ? `https://${app.appHost}.${internalSuffix}` : app.appHost
+function getStudioUrl(app: StudioAppResponse, internalSuffix: string): string | undefined {
+  if (app.externalUrl) return app.externalUrl
+  return app.slug ? `https://${app.slug}.${internalSuffix}` : undefined
 }

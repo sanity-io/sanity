@@ -13,10 +13,12 @@
  * Writes need RADAR_SANITY_WRITE_TOKEN (CI only). A dry run reads with
  * SANITY_AUTH_TOKEN, falling back to the `sanity login` token.
  */
+import {execFileSync} from 'node:child_process'
 import {existsSync, readFileSync} from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import process from 'node:process'
+import {fileURLToPath} from 'node:url'
 import {parseArgs} from 'node:util'
 
 import {readEnv} from '@repo/utils'
@@ -24,7 +26,12 @@ import {createClient} from '@sanity/client'
 
 import {type SqrlRun} from '../sqrl/inputs'
 import {SQRL_RUNS_PARAMS, SQRL_RUNS_QUERY, SQRL_TAGS_QUERY} from '../sqrl/queries'
-import {type SqrlTag} from '../sqrl/reliability'
+import {
+  hasUserFacingFix,
+  hotpatchCandidates,
+  type PatchCommit,
+  type SqrlTag,
+} from '../sqrl/reliability'
 import {computeSqrlScores, type SqrlScoreDocument} from '../sqrl/score'
 
 const METRICS_PROJECT_ID = 'mhfozd0z'
@@ -32,6 +39,44 @@ const METRICS_DATASET = 'bench'
 
 /** sqrlScore documents are ~10 KB each; 50 keeps a backfill transaction well under the request limit. */
 const MUTATIONS_PER_TRANSACTION = 50
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..')
+
+function parsePatchCommits(raw: string): PatchCommit[] {
+  return raw
+    .split('\x1e')
+    .map((block) => block.trim())
+    .filter((block) => block.length > 0)
+    .map((block) => {
+      const [subject = '', ...files] = block.split('\n')
+      return {
+        subject: subject.trim(),
+        files: files.map((file) => file.trim()).filter((file) => file.length > 0),
+      }
+    })
+}
+
+function commitsForPatchRange(previousTag: string, tag: string): PatchCommit[] {
+  const raw = execFileSync(
+    'git',
+    ['log', '--format=%x1e%s', '--name-only', '--end-of-options', `${previousTag}..${tag}`],
+    {cwd: REPO_ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024},
+  )
+  return parsePatchCommits(raw)
+}
+
+function enrichPatchTags(tags: SqrlTag[]): SqrlTag[] {
+  const candidates = hotpatchCandidates(tags)
+  const classification = new Map(
+    candidates.map(({tag, previousTag}) => [
+      tag.tag,
+      hasUserFacingFix(commitsForPatchRange(previousTag.tag, tag.tag)),
+    ]),
+  )
+  return tags.map((tag) => {
+    const isFix = classification.get(tag.tag)
+    return isFix === undefined ? tag : {...tag, hasUserFacingFix: isFix}
+  })
+}
 
 function cliLoginToken(): string | undefined {
   const configPath = path.join(os.homedir(), '.config', 'sanity', 'config.json')
@@ -84,6 +129,7 @@ function printSummary(document: SqrlScoreDocument): void {
       reference: formatNumber(input.referenceValue, 3),
       ratio: formatNumber(input.ratio, 3),
       points: formatNumber(input.contributionPoints, 2),
+      change30d: formatNumber(input.changePoints30d, 2),
       trend: input.trend,
     })),
   )
@@ -119,7 +165,7 @@ async function main(): Promise<void> {
     client.fetch<SqrlRun[]>(SQRL_RUNS_QUERY, SQRL_RUNS_PARAMS),
     client.fetch<SqrlTag[]>(SQRL_TAGS_QUERY),
   ])
-  const scores = computeSqrlScores(runs, tags)
+  const scores = computeSqrlScores(runs, enrichPatchTags(tags))
   const latest = scores.at(-1)
   if (latest === undefined) throw new Error('No main-branch benchRun documents to score')
   console.log(

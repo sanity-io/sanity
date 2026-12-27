@@ -1,7 +1,7 @@
 import {type SchemaPluginOptions, type UnresolvedSingletonDefinition} from 'sanity'
 import {describe, expect, it} from 'vitest'
 
-import {getMockSource} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
+import {getMockWorkspace} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
 import {createStructureBuilder} from '../createStructureBuilder'
 import {type List} from '../List'
 import {type ListItem} from '../ListItem'
@@ -30,13 +30,13 @@ async function createBuilder(
   singletons: UnresolvedSingletonDefinition[],
   schema: SchemaPluginOptions = mockSchema,
 ): Promise<StructureBuilder> {
-  const source = await getMockSource({
+  const workspace = await getMockWorkspace({
     config: {
       schema,
       document: {singletons},
     },
   })
-  return createStructureBuilder({source, perspectiveStack: []})
+  return createStructureBuilder({workspace, perspectiveStack: []})
 }
 
 function MockIcon() {
@@ -174,5 +174,35 @@ describe('explicit document type lists', () => {
     const S = await createBuilder(['settings'])
     const item = S.documentTypeListItem('settings').serialize()
     expect(item.id).toBe('settings')
+  })
+})
+
+describe('default content list filtering with `allowNonSingletonDocuments`', () => {
+  it('keeps schema types whose singleton allows non-singleton documents', async () => {
+    const S = await createBuilder([
+      'settings',
+      {documentId: 'featuredArticle', schemaType: 'article', allowNonSingletonDocuments: true},
+    ])
+    const ids = S.documentTypeListItems().map((item) => item.getId())
+    expect(ids).toContain('article')
+    expect(ids).not.toContain('settings')
+  })
+
+  it('keeps a shared schema type when any singleton sharing it sets the option', async () => {
+    const S = await createBuilder([
+      {documentId: 'featuredArticle', schemaType: 'article', allowNonSingletonDocuments: true},
+      {documentId: 'editorsPick', schemaType: 'article'},
+    ])
+    const ids = S.documentTypeListItems().map((item) => item.getId())
+    expect(ids).toContain('article')
+  })
+
+  it('lists both the type and the singleton in the default structure', async () => {
+    const S = await createBuilder([
+      {documentId: 'featuredArticle', schemaType: 'article', allowNonSingletonDocuments: true},
+    ])
+    const list = S.defaults().serialize()
+
+    expect(contentItemIds(list)).toEqual(['settings', 'article', 'featuredArticle'])
   })
 })

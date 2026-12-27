@@ -3,7 +3,7 @@ import {SyncIcon as ReplaceIcon} from '@sanity/icons/Sync'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {type Reference} from '@sanity/types'
 import {Card, type CardTone} from '@sanity/ui'
-import {Menu, MenuDivider} from '@sanity/ui/menu'
+import {MenuDivider} from '@sanity/ui/menu'
 import {
   type ComponentProps,
   type FocusEvent,
@@ -17,12 +17,13 @@ import {
 import {IntentLink} from 'sanity/router'
 import {Box, Flex, VStack} from 'ui5'
 
+import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {TooltipDelayGroupProvider} from '../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import {ContextMenuButton} from '../../../components/contextMenuButton/ContextMenuButton'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
-import {withFocusRing} from '../../components/withFocusRing/withFocusRing'
+import {useFocusRing} from '../../components/focusRing/useFocusRing'
 import {useDidUpdate} from '../../hooks/useDidUpdate'
 import {set, unset} from '../../patch/patch'
 import {EditReferenceLink} from './EditReferenceLink'
@@ -34,8 +35,6 @@ import {ReferenceStrengthMismatchAlertStrip} from './ReferenceStrengthMismatchAl
 import {type ReferenceInfo, type ReferenceInputProps} from './types'
 import {type Loadable, useReferenceInfo} from './useReferenceInfo'
 import {useReferenceInput} from './useReferenceInput'
-
-const WithFocusRingCard = withFocusRing(Card)
 
 function getTone({
   readOnly,
@@ -217,12 +216,22 @@ export function ReferenceInputPreview(props: ReferenceInputProps & {children: Re
     }
   }, [focused, cardRef])
 
+  const focusRing = useFocusRing({radius: 2})
+
   if (isEditing) {
     return <Box>{children}</Box>
   }
 
   return (
-    <WithFocusRingCard border $radius={2} padding={1} tone={tone} ref={setCardRef} tabIndex={-1}>
+    <Card
+      border
+      className={focusRing.className}
+      style={focusRing.style}
+      padding={1}
+      tone={tone}
+      ref={setCardRef}
+      tabIndex={-1}
+    >
       <VStack gap={1}>
         <Flex gap={1} alignItems="center" style={{lineHeight: 0}}>
           <TooltipDelayGroupProvider>
@@ -262,6 +271,6 @@ export function ReferenceInputPreview(props: ReferenceInputProps & {children: Re
         </Flex>
         {footer}
       </VStack>
-    </WithFocusRingCard>
+    </Card>
   )
 }

@@ -1,10 +1,11 @@
 import {CloseIcon} from '@sanity/icons/Close'
 import {UnpublishIcon} from '@sanity/icons/Unpublish'
-import {Card, Label} from '@sanity/ui'
-import {Menu, MenuDivider} from '@sanity/ui/menu'
+import {Card} from '@sanity/ui'
+import {MenuDivider} from '@sanity/ui/menu'
 import {memo, useMemo, useState} from 'react'
-import {Box} from 'ui5'
+import {Box, Eyebrow} from 'ui5'
 
+import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
 import {ContextMenuButton} from '../../../../components/contextMenuButton/ContextMenuButton'
@@ -144,18 +145,22 @@ const DocumentActionsInner = memo(
     const version = getVersionFromId(document.document._id)
     const variantId = getDocumentVersionVariantId(document.document)
 
+    // Every row of the table checks permissions, and nobody edits the documents here: the global
+    // listener keeps the table from opening a listener per row.
     const [discardVersionPermission, isDiscardVersionPermissionsLoading] =
       useDocumentPairPermissions({
         id: publishedId,
         type,
         version,
         permission: 'discardVersion',
+        listener: 'global',
       })
     const [unpublishPermission, isUnpublishPermissionsLoading] = useDocumentPairPermissions({
       id: publishedId,
       type,
       version,
       permission: 'unpublish',
+      listener: 'global',
     })
 
     const hasDiscardVersionPermission = Boolean(discardVersionPermission?.granted)
@@ -209,7 +214,9 @@ const DocumentActionsInner = memo(
                   <>
                     {showDiscardVersion && <MenuDivider />}
                     <Box padding={3} paddingBottom={2}>
-                      <Label size={1}>{t('menu.group.when-releasing')}</Label>
+                      <Eyebrow size={1} as="div" trim>
+                        {t('menu.group.when-releasing')}
+                      </Eyebrow>
                     </Box>
                     {variantId ? (
                       <VariantUnpublishMenuItem

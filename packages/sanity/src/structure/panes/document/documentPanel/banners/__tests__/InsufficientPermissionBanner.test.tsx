@@ -5,7 +5,8 @@ import {describe, expect, it, type Mock, vi} from 'vitest'
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
 import {useDocumentPane} from '../../../useDocumentPane'
-import {InsufficientPermissionBanner} from '../InsufficientPermissionBanner'
+import {DocumentBannerView} from '../DocumentBanner'
+import {useInsufficientPermissionBanner} from '../InsufficientPermissionBanner'
 
 vi.mock('../../../useDocumentPane', () => ({
   useDocumentPane: vi.fn(),
@@ -31,11 +32,21 @@ vi.mock(
 
 const mockUseDocumentPane = useDocumentPane as Mock<typeof useDocumentPane>
 
-function setupDocumentPaneMock() {
+function setupDocumentPaneMock(pane: Partial<ReturnType<typeof useDocumentPane>> = {}) {
   mockUseDocumentPane.mockReturnValue({
     documentId: 'test-doc-id',
     schemaType: {name: 'testType'} as ObjectSchemaType,
+    views: [],
+    activeViewId: null,
+    isPermissionsLoading: false,
+    permissions: {granted: false, reason: 'test'},
+    value: {_id: 'test-doc-id', _type: 'testType', _createdAt: '2025-01-02T12:00:00Z'},
+    ...pane,
   } as ReturnType<typeof useDocumentPane>)
+}
+
+function InsufficientPermissionBanner() {
+  return <DocumentBannerView banner={useInsufficientPermissionBanner()} />
 }
 
 describe('InsufficientPermissionBanner', () => {
@@ -46,7 +57,7 @@ describe('InsufficientPermissionBanner', () => {
       resources: [structureUsEnglishLocaleBundle],
     })
 
-    render(<InsufficientPermissionBanner requiredPermission="update" />, {wrapper})
+    render(<InsufficientPermissionBanner />, {wrapper})
 
     await waitFor(() => {
       expect(screen.getByTestId('permission-check-banner')).toBeInTheDocument()
@@ -67,7 +78,7 @@ describe('InsufficientPermissionBanner', () => {
       resources: [structureUsEnglishLocaleBundle],
     })
 
-    render(<InsufficientPermissionBanner requiredPermission="update" />, {wrapper})
+    render(<InsufficientPermissionBanner />, {wrapper})
 
     // The banner should still appear (read-only state is preserved)
     await waitFor(() => {
@@ -92,7 +103,7 @@ describe('InsufficientPermissionBanner', () => {
       resources: [structureUsEnglishLocaleBundle],
     })
 
-    render(<InsufficientPermissionBanner requiredPermission="update" />, {wrapper})
+    render(<InsufficientPermissionBanner />, {wrapper})
 
     // The banner should still appear
     await waitFor(() => {
@@ -117,7 +128,7 @@ describe('InsufficientPermissionBanner', () => {
       resources: [structureUsEnglishLocaleBundle],
     })
 
-    render(<InsufficientPermissionBanner requiredPermission="update" />, {wrapper})
+    render(<InsufficientPermissionBanner />, {wrapper})
 
     // The banner should still appear
     await waitFor(() => {
@@ -138,10 +149,42 @@ describe('InsufficientPermissionBanner', () => {
       resources: [structureUsEnglishLocaleBundle],
     })
 
-    render(<InsufficientPermissionBanner requiredPermission="update" />, {wrapper})
+    render(<InsufficientPermissionBanner />, {wrapper})
 
     await waitFor(() => {
       expect(screen.getByTestId('permission-check-banner')).toBeInTheDocument()
     })
+  })
+
+  it('names the edit permission for an existing document and publish for a new one', async () => {
+    const wrapper = await createTestProvider({resources: [structureUsEnglishLocaleBundle]})
+
+    setupDocumentPaneMock()
+    const {rerender} = render(<InsufficientPermissionBanner />, {wrapper})
+    await waitFor(() => {
+      expect(screen.getByTestId('permission-check-banner').textContent).toMatch(
+        /permission to edit/,
+      )
+    })
+
+    setupDocumentPaneMock({value: {_id: 'test-doc-id', _type: 'testType'}})
+    rerender(<InsufficientPermissionBanner />)
+    await waitFor(() => {
+      expect(screen.getByTestId('permission-check-banner').textContent).toMatch(
+        /permission to publish/,
+      )
+    })
+  })
+
+  it('shows nothing while the permissions load or once they are granted', async () => {
+    const wrapper = await createTestProvider({resources: [structureUsEnglishLocaleBundle]})
+
+    setupDocumentPaneMock({isPermissionsLoading: true})
+    const {rerender} = render(<InsufficientPermissionBanner />, {wrapper})
+    expect(screen.queryByTestId('permission-check-banner')).toBeNull()
+
+    setupDocumentPaneMock({permissions: {granted: true, reason: 'test'}})
+    rerender(<InsufficientPermissionBanner />)
+    expect(screen.queryByTestId('permission-check-banner')).toBeNull()
   })
 })

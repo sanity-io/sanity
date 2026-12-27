@@ -20,11 +20,10 @@ const TasksStudioActiveToolLayout = lazy(lazyTasksStudioActiveToolLayout)
 /**
  * @internal
  */
-export const TASKS_NAME = 'sanity/tasks'
+const TASKS_NAME = 'sanity/tasks'
 
 /**
  * @internal
- * @beta
  */
 export const tasks = definePlugin({
   name: TASKS_NAME,

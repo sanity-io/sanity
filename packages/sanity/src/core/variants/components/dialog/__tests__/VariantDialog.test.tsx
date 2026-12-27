@@ -123,6 +123,101 @@ describe('VariantDialog', () => {
     expect(onSubmit).not.toHaveBeenCalled()
   })
 
+  it('marks the title as required and links its error once validation shows', async () => {
+    const user = userEvent.setup()
+
+    await renderDialog()
+
+    const title = screen.getByTestId('variant-form-title')
+    expect(title).toHaveAttribute('aria-required', 'true')
+    expect(title).not.toHaveAttribute('aria-describedby')
+
+    await user.click(screen.getByTestId('save-variant-button'))
+
+    const error = screen.getByTestId('variant-form-title-error')
+    expect(error.id).not.toBe('')
+    expect(title).toHaveAttribute('aria-describedby', error.id)
+    expect(title).toHaveAccessibleDescription('Title is required')
+  })
+
+  it('describes the priority field with help text that is always visible', async () => {
+    const user = userEvent.setup()
+    const helpText = 'When variants match equally, the higher priority wins.'
+
+    await renderDialog()
+
+    const priority = screen.getByTestId('variant-form-priority')
+    expect(screen.getByTestId('variant-form-priority-description')).toHaveTextContent(helpText)
+    expect(priority).toHaveAccessibleDescription(helpText)
+
+    await user.clear(priority)
+    await user.click(screen.getByTestId('save-variant-button'))
+
+    expect(priority).toHaveAccessibleDescription(`${helpText} Priority must be a number`)
+  })
+
+  it('links a condition key error to the key input', async () => {
+    const user = userEvent.setup()
+
+    await renderDialog()
+
+    const keyInput = screen.getByTestId('variant-form-condition-key')
+    await user.type(keyInput, 'Bad Key')
+
+    const error = screen.getByTestId('variant-form-condition-key-error')
+    expect(keyInput).toHaveAttribute('aria-describedby', error.id)
+    expect(keyInput).toHaveAccessibleDescription(error.textContent ?? '')
+    expect(screen.getByTestId('variant-form-condition-value')).not.toHaveAttribute(
+      'aria-describedby',
+    )
+  })
+
+  it('names each freeform remove condition button by its row', async () => {
+    await renderDialog({
+      initialValue: {
+        ...getVariantDefaults(),
+        metadata: {title: 'Alpha audience', description: []},
+        conditions: [
+          {_key: 'audience', name: 'audience', value: 'alpha'},
+          {_key: 'locale', name: 'locale', value: 'en-US'},
+        ],
+      },
+    })
+
+    expect(screen.getByRole('button', {name: 'Remove condition 1'})).toBeInTheDocument()
+    expect(screen.getByRole('button', {name: 'Remove condition 2'})).toBeInTheDocument()
+  })
+
+  it('names the remove condition button of a configured condition row', async () => {
+    await renderDialog({
+      config: {
+        beta: {
+          variants: {
+            enabled: true,
+            types: {
+              variant: {
+                conditions: [
+                  {
+                    name: 'audience',
+                    title: 'Audience',
+                    values: [{value: 'loyal', title: 'Loyal customers'}],
+                  },
+                ],
+              },
+            },
+          },
+        },
+      },
+      initialValue: {
+        ...getVariantDefaults(),
+        metadata: {title: 'Loyal audience', description: []},
+        conditions: [{_key: 'audience', name: 'audience', value: 'loyal'}],
+      },
+    })
+
+    expect(await screen.findByRole('button', {name: 'Remove condition 1'})).toBeInTheDocument()
+  })
+
   it('shows priority validation when the field is cleared', async () => {
     const user = userEvent.setup()
 
@@ -130,7 +225,7 @@ describe('VariantDialog', () => {
       initialValue: {
         ...getVariantDefaults(),
         metadata: {title: 'Alpha audience', description: []},
-        conditions: {audience: 'alpha'},
+        conditions: [{_key: 'audience', name: 'audience', value: 'alpha'}],
         priority: 10,
       },
       renderCancelButton: true,
@@ -180,7 +275,7 @@ describe('VariantDialog', () => {
       initialValue: {
         ...getVariantDefaults(),
         metadata: {title: 'Alpha audience', description: []},
-        conditions: {audience: 'alpha'},
+        conditions: [{_key: 'audience', name: 'audience', value: 'alpha'}],
       },
       renderCancelButton: true,
     })
@@ -225,7 +320,7 @@ describe('VariantDialog', () => {
       initialValue: {
         ...getVariantDefaults(),
         metadata: {title: 'Legacy audience', description: []},
-        conditions: {legacy: 'old-value'},
+        conditions: [{_key: 'legacy', name: 'legacy', value: 'old-value'}],
       },
     })
 
@@ -284,9 +379,65 @@ describe('VariantDialog', () => {
 
     await waitFor(() => {
       expect(onSubmit).toHaveBeenCalledWith(
-        expect.objectContaining({conditions: {audience: 'loyal'}}),
+        // The retargeted row keeps the `_key` of the stale condition it replaced.
+        expect.objectContaining({
+          conditions: [{_key: 'legacy', _type: 'condition', name: 'audience', value: 'loyal'}],
+        }),
       )
     })
+  })
+
+  it('exposes the chosen configured key and value as the checked radio items', async () => {
+    const user = userEvent.setup()
+
+    await renderDialog({
+      config: {
+        beta: {
+          variants: {
+            enabled: true,
+            types: {
+              variant: {
+                conditions: [
+                  {
+                    name: 'audience',
+                    title: 'Audience',
+                    values: [
+                      {value: 'loyal', title: 'Loyal customers'},
+                      {value: 'new', title: 'New customers'},
+                    ],
+                  },
+                  {name: 'market', title: 'Market', values: [{value: 'nordics', title: 'Nordics'}]},
+                ],
+              },
+            },
+          },
+        },
+      },
+      initialValue: {
+        ...getVariantDefaults(),
+        metadata: {title: 'Loyal audience', description: []},
+        conditions: [{_key: 'audience', name: 'audience', value: 'loyal'}],
+      },
+    })
+
+    await user.click(screen.getByTestId('variant-form-condition-key-menu-button'))
+    const audience = screen.getByTestId('variant-form-condition-key-option-audience')
+    const market = screen.getByTestId('variant-form-condition-key-option-market')
+    expect(audience).toHaveAttribute('role', 'menuitemradio')
+    expect(audience).toHaveAttribute('aria-checked', 'true')
+    expect(market).toHaveAttribute('role', 'menuitemradio')
+    expect(market).toHaveAttribute('aria-checked', 'false')
+    await user.keyboard('{Escape}')
+
+    await user.click(screen.getByTestId('variant-form-condition-value-menu-button'))
+    expect(screen.getByTestId('variant-form-condition-value-option-loyal')).toHaveAttribute(
+      'aria-checked',
+      'true',
+    )
+    expect(screen.getByTestId('variant-form-condition-value-option-new')).toHaveAttribute(
+      'aria-checked',
+      'false',
+    )
   })
 
   it('marks an unknown value as an error and blocks save', async () => {
@@ -312,7 +463,7 @@ describe('VariantDialog', () => {
       initialValue: {
         ...getVariantDefaults(),
         metadata: {title: 'Legacy audience', description: []},
-        conditions: {audience: 'old-value'},
+        conditions: [{_key: 'audience', name: 'audience', value: 'old-value'}],
       },
     })
 
@@ -365,7 +516,7 @@ describe('VariantDialog', () => {
       initialValue: {
         ...getVariantDefaults(),
         metadata: {title: 'Padded audience', description: []},
-        conditions: {' audience ': 'loyal'},
+        conditions: [{_key: 'audience', name: ' audience ', value: 'loyal'}],
       },
     })
 
@@ -408,7 +559,7 @@ describe('VariantDialog', () => {
       initialValue: {
         ...getVariantDefaults(),
         metadata: {title: 'Padded audience', description: []},
-        conditions: {audience: ' loyal '},
+        conditions: [{_key: 'audience', name: 'audience', value: ' loyal '}],
       },
     })
 
@@ -442,7 +593,7 @@ describe('VariantDialog', () => {
       initialValue: {
         ...getVariantDefaults(),
         metadata: {title: 'Loyal audience', description: []},
-        conditions: {audience: 'loyal'},
+        conditions: [{_key: 'audience', name: 'audience', value: 'loyal'}],
       },
     })
 

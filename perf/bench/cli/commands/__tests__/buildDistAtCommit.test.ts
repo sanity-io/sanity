@@ -3,6 +3,7 @@ import {parse} from 'yaml'
 
 import {
   packedDirectDependencies,
+  scrubUnauthorizedLockfileLinks,
   sparseCheckoutPaths,
   tarballFilename,
   withOverrides,
@@ -114,5 +115,53 @@ describe('sparseCheckoutPaths', () => {
     expect(
       sparseCheckoutPaths(projects, {repoRoot: '/repo', replaced: new Set(['sanity'])}),
     ).toEqual(['packages/@repo/utils', 'packages/@sanity/types', 'perf/bench'])
+  })
+})
+
+describe('scrubUnauthorizedLockfileLinks', () => {
+  const lockfile = [
+    '---',
+    "lockfileVersion: '9.0'",
+    '',
+    'snapshots:',
+    '',
+    "  'keep@1.0.0':",
+    '    dependencies:',
+    '      react: 19.0.0',
+    '',
+    "  'plugin@1.0.0(sanity@packages+sanity)':",
+    '    dependencies:',
+    '      sanity: link:packages/sanity',
+    '      react: 19.0.0',
+    '',
+    "  'also@1.0.0':",
+    '    optionalDependencies:',
+    '      "@sanity/types": link:packages/@sanity/types',
+    '',
+    "  'untouched-link@1.0.0':",
+    '    dependencies:',
+    '      "@repo/utils": link:packages/@repo/utils',
+    '',
+  ].join('\n')
+
+  it('rewrites link targets for replaced packages to their file: overrides', () => {
+    const scrubbed = scrubUnauthorizedLockfileLinks(
+      lockfile,
+      new Map([
+        ['packages/sanity', 'file:/tmp/sanity.tgz'],
+        ['packages/@sanity/types', 'file:/tmp/types.tgz'],
+      ]),
+    )
+    expect(scrubbed).toContain('sanity: file:/tmp/sanity.tgz')
+    expect(scrubbed).toContain('"@sanity/types": file:/tmp/types.tgz')
+    expect(scrubbed).toContain('link:packages/@repo/utils')
+    expect(scrubbed).not.toContain('link:packages/sanity')
+    expect(scrubbed).not.toContain('link:packages/@sanity/types')
+    // Snapshot keys (peer suffixes) stay put for pnpm update to re-resolve
+    expect(scrubbed).toContain('plugin@1.0.0(sanity@packages+sanity)')
+  })
+
+  it('is a no-op when nothing is replaced', () => {
+    expect(scrubUnauthorizedLockfileLinks(lockfile, new Map())).toBe(lockfile)
   })
 })

@@ -68,6 +68,7 @@ export interface SqrlScoreDocument {
     referenceValue: number
     ratio: number
     contributionPoints: number
+    changePoints30d: number | null
     trend: SqrlTrend
   }[]
   reliability: {
@@ -99,6 +100,7 @@ interface CommitPoint {
 
 const RELIABILITY_LABEL =
   'Incidents, trailing 13 weeks (deprecation clusters + 72h hot-patches, +1)'
+const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000
 
 const DRIFT_UNITS: Record<SqrlUnit, TrendUnit> = {
   ms: 'ms',
@@ -183,13 +185,14 @@ function composite(
   series: ValueMap[],
   keys: string[],
   pillarOf: (key: string) => SqrlPillarKey,
+  weightOf: (key: string) => number,
 ): Composite {
   const references = {
     ...referenceValues(series, keys),
     [RELIABILITY_KEY]: RELIABILITY_REFERENCE_COUNT + 1,
   }
   const rows = logRatioRows(series, references, keys)
-  const result = chain(rows, keys, (row) => headlineWeights(row, keys, pillarOf))
+  const result = chain(rows, keys, (row) => headlineWeights(row, keys, pillarOf, weightOf))
   return {...result, references, rows}
 }
 
@@ -232,30 +235,51 @@ function trendFor(
 }
 
 /**
- * Splits `score - 100` across inputs: weight × ln(reference-window value ÷
- * current value), on the logarithmic mean of score and 100, with the
- * chain-linking residual spread by weight so the points add up exactly. The
- * reference-window value is the median of the first 7 commits, which is each
- * performance input's reference; for Reliability it is the window's own count,
- * not the Jan-Apr reference, since the rebase already pins that head start to 100.
+ * Splits `score - baselineScore` across inputs: weight × ln(baselineValue ÷
+ * currentValue), on the logarithmic mean of score and baselineScore, with the
+ * chain-linking residual spread by weight so the points add up exactly. Used
+ * both against 100 (reference window) and against the 30-day baseline score.
  */
-function contributionPoints(
+function splitPoints(
   score: number,
+  baselineScore: number,
   weights: Weights,
   values: ValueMap,
-  windowReferences: ValueMap,
+  baselineValues: ValueMap,
 ): (key: string) => number {
-  const totalLog = Math.log(score / 100)
-  const pointsPerLog = Math.abs(totalLog) < 1e-12 ? 100 : (score - 100) / totalLog
+  const totalLog = Math.log(score / baselineScore)
+  const pointsPerLog =
+    Math.abs(totalLog) < 1e-12 ? baselineScore : (score - baselineScore) / totalLog
   const keys = Object.keys(weights)
   const logOf = (key: string) => {
     const value = values[key]
-    const windowReference = windowReferences[key]
-    return value && windowReference ? weights[key] * Math.log(windowReference / value) : 0
+    const baselineValue = baselineValues[key]
+    return value && baselineValue ? weights[key] * Math.log(baselineValue / value) : 0
   }
   const residual = totalLog - keys.reduce((total, key) => total + logOf(key), 0)
   const weightTotal = keys.reduce((total, key) => total + weights[key], 0)
   return (key) => pointsPerLog * (logOf(key) + (residual * (weights[key] ?? 0)) / weightTotal)
+}
+
+/**
+ * Baseline values at `baselineIndex`, falling back to the first measured value
+ * in `(baselineIndex, index]` for inputs that chain-linked in after the baseline.
+ */
+function baselineValuesForWindow(
+  series: ValueMap[],
+  keys: string[],
+  baselineIndex: number,
+  index: number,
+): ValueMap {
+  return Object.fromEntries(
+    keys.map((key) => {
+      for (let cursor = baselineIndex; cursor <= index; cursor++) {
+        const value = series[cursor][key]
+        if (present(value)) return [key, value]
+      }
+      return [key, null]
+    }),
+  )
 }
 
 /** A sqrlScore document for every main commit with a benchRun, oldest first. */
@@ -270,6 +294,7 @@ export function computeSqrlScores(
   const inputKeys = inputs.map((input) => input.key)
   const keys = [...inputKeys, RELIABILITY_KEY]
   const pillarOf = (key: string): SqrlPillarKey => inputByKey.get(key)?.pillar ?? 'reliability'
+  const weightOf = (key: string): number => inputByKey.get(key)?.pillarWeight ?? 1
 
   const events = reliabilityEvents(tags, {dedupeClusters: options.dedupeClusters ?? true})
   const points = commitPoints(runs, inputs)
@@ -286,9 +311,9 @@ export function computeSqrlScores(
   )
   const raw = withReliability(points.map((point) => point.raw))
 
-  const commit = composite(adjusted, keys, pillarOf)
-  const headline = composite(smoothed, keys, pillarOf)
-  const unadjusted = composite(raw, keys, pillarOf)
+  const commit = composite(adjusted, keys, pillarOf, weightOf)
+  const headline = composite(smoothed, keys, pillarOf, weightOf)
+  const unadjusted = composite(raw, keys, pillarOf, weightOf)
   const scale = rebaseScale(commit.levels)
   const rawScale = rebaseScale(unadjusted.levels)
   const windowReferences = referenceValues(smoothed, keys)
@@ -297,8 +322,9 @@ export function computeSqrlScores(
   const pillarScores = new Map(
     PILLAR_ORDER.map((pillar) => {
       const members = keys.filter((key) => pillarOf(key) === pillar)
-      const pillarScale = rebaseScale(chain(commit.rows, members, pillarWeights(members)).levels)
-      const levels = chain(headline.rows, members, pillarWeights(members)).levels
+      const weights = pillarWeights(members, weightOf)
+      const pillarScale = rebaseScale(chain(commit.rows, members, weights).levels)
+      const levels = chain(headline.rows, members, weights).levels
       return [pillar, levels.map((level) => scoreFromLevel(level, pillarScale))] as const
     }),
   )
@@ -306,7 +332,20 @@ export function computeSqrlScores(
   return points.map((point, index) => {
     const weights = headline.weights[index]
     const score = scoreFromLevel(headline.levels[index], scale)
-    const pointsFor = contributionPoints(score, weights, smoothed[index], windowReferences)
+    const pointsFor = splitPoints(score, 100, weights, smoothed[index], windowReferences)
+    const baselineIndex = points.findLastIndex(
+      (candidate) => candidate.time <= point.time - THIRTY_DAYS_MS,
+    )
+    const changePointsFor =
+      baselineIndex === -1
+        ? null
+        : splitPoints(
+            score,
+            scoreFromLevel(headline.levels[baselineIndex], scale),
+            weights,
+            smoothed[index],
+            baselineValuesForWindow(smoothed, keys, baselineIndex, index),
+          )
     const history = points.slice(0, index + 1)
     const activeKeys = keys.filter((key) => weights[key] !== undefined)
     const pillarKeys = PILLAR_ORDER.filter((pillar) =>
@@ -351,6 +390,7 @@ export function computeSqrlScores(
           referenceValue,
           ratio: value ? referenceValue / value : 1,
           contributionPoints: pointsFor(key),
+          changePoints30d: changePointsFor ? changePointsFor(key) : null,
           trend: trendFor(
             key,
             unit,

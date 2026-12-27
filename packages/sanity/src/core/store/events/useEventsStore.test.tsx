@@ -4,6 +4,7 @@ import {BehaviorSubject, type Observable, of, Subscription} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {useSchema} from '../../hooks/useSchema'
+import {getDocumentVariantType} from '../../util/getDocumentVariantType'
 import {
   createDocumentVersionEvent,
   deleteDocumentGroupEvent,
@@ -85,6 +86,7 @@ function setup(
   })
   const store = {
     eventsObservable$: events$,
+    documentVariantType$: of(getDocumentVariantType(documentId ?? '')),
     loadMoreEvents: vi.fn(),
     reloadEvents: vi.fn(),
     handleExpandEvent: vi.fn(),

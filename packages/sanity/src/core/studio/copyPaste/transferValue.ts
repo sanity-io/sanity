@@ -31,8 +31,8 @@ import {
   type StringSchemaType,
   type TypedObject,
 } from '@sanity/types'
+import {accepts} from '@sanity/util/accepts'
 import {resolveTypeName} from '@sanity/util/content'
-import {accepts} from '@sanity/validation/_internal'
 import last from 'lodash-es/last.js'
 
 import {getValueAtPath} from '../../field/paths/helpers'
@@ -594,7 +594,7 @@ async function collateObjectValue({
         const query = targetSchemaType.options?.filter
           ? `*[sanity::versionOf($publishedId)]|order(_updatedAt)[0]`
           : `*[sanity::versionOf($publishedId)]|order(_updatedAt)[0]{_id, _type}`
-        const reference = await (options.client as SanityClient).fetch(query, {
+        const reference = await options.client.fetch(query, {
           publishedId: getPublishedId(sourceValue._ref),
         })
 

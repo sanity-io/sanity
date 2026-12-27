@@ -4,7 +4,7 @@ import {type ValidationScheduling} from '@sanity/validation/_internal'
 import {type Observable, of} from 'rxjs'
 import {filter, map} from 'rxjs/operators'
 
-import {type SourceClientOptions} from '../../config/types'
+import {type WorkspaceClientOptions} from '../../config/types'
 import {type LocaleSource} from '../../i18n/types'
 import {type DocumentPreviewStore} from '../../preview/documentPreviewStore'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../studioClient'
@@ -44,7 +44,7 @@ import {type InitialValueMsg} from './initialValue/types'
 import {listenQuery, type ListenQueryOptions} from './listenQuery'
 import {getPairTargetScopeId, normalizeDocumentPairTarget} from './normalizeDocumentPairTarget'
 import {resolveTypeForDocument} from './resolveTypeForDocument'
-import {type DocumentPairTarget, type IdPair} from './types'
+import {type DocumentPairPermissionsListener, type DocumentPairTarget, type IdPair} from './types'
 
 /**
  * @hidden
@@ -131,11 +131,21 @@ export interface DocumentStore {
         /**
          * `immediate` validates without waiting for idle callbacks while a user waits on the
          * result, and speeds up a run already in flight rather than starting it over.
-         * Scheduling is shared per document: it stays `immediate` until the last immediate
-         * subscription unsubscribes, and idle subscribers on the same stream get those results
-         * too.
+         * Scheduling is shared per document and `listener`: it stays `immediate` until the last
+         * immediate subscription with that listener unsubscribes, and idle subscribers on the
+         * same stream get those results too. Subscribers with the other listener keep
+         * validating in idle time.
          */
         scheduling?: ValidationScheduling
+        /**
+         * Where the validated document comes from. `global`, the default, follows the document
+         * through the document preview store's shared global listener, so it opens no listener
+         * of its own, but validates a change only once the server has it. `document` checks out
+         * the document pair instead: that opens a listener for the document, and validates local
+         * edits as they are made. Use it where the document is edited and the pair is checked out
+         * already, like the document pane.
+         */
+        listener?: DocumentPairPermissionsListener
       },
     ) => Observable<ValidationStatus>
   }
@@ -143,7 +153,7 @@ export interface DocumentStore {
 
 /** @internal */
 export interface DocumentStoreOptions {
-  getClient: (options: SourceClientOptions) => SanityClient
+  getClient: (options: WorkspaceClientOptions) => SanityClient
   documentPreviewStore: DocumentPreviewStore
   historyStore: HistoryStore
   schema: Schema
@@ -169,8 +179,7 @@ export function createDocumentStore({
   extraOptions = {},
   currentUser,
 }: DocumentStoreOptions): DocumentStore {
-  const observeDocumentPairAvailability =
-    documentPreviewStore.unstable_observeDocumentPairAvailability
+  const observeDocumentPairAvailability = documentPreviewStore.observeDocumentPairAvailability
 
   // Note that we're both passing a shared `client` here which is used by the
   // internal operations, and a `getClient` method that we expose to user-land
@@ -183,14 +192,19 @@ export function createDocumentStore({
     onSlowCommit,
     onReportMutationPerformance,
     onDocumentRebase,
+    onEffectsFallback,
     onCommitCancelled,
     onCommitRetriesEnded,
     onPairTornDownWithPendingMutations,
+    onListenerWelcomeTime,
+    onListenerResumeTime,
+    onListenerResumePayload,
   } = extraOptions
   const ctx = {
     client,
     getClient,
     observeDocumentPairAvailability,
+    observeDocument: documentPreviewStore.observeDocument,
     historyStore,
     schema,
     i18n,
@@ -207,9 +221,13 @@ export function createDocumentStore({
         onSlowCommit,
         onReportMutationPerformance,
         onDocumentRebase,
+        onEffectsFallback,
         onCommitCancelled,
         onCommitRetriesEnded,
         onPairTornDownWithPendingMutations,
+        onListenerWelcomeTime,
+        onListenerResumeTime,
+        onListenerResumePayload,
       })
     },
     initialValue(opts, context) {
@@ -312,7 +330,15 @@ export function createDocumentStore({
         const publishedId = getPublishedId(validationTargetId)
         const idPair = getIdPair(publishedId, {version: getVersionFromId(validationTargetId)})
         const validationTarget = getDocumentVariantType(validationTargetId)
-        return validation(ctx, idPair, type, validationTarget, undefined, options?.scheduling)
+        return validation(
+          ctx,
+          idPair,
+          type,
+          validationTarget,
+          undefined,
+          options?.scheduling,
+          options?.listener,
+        )
       },
     },
   }

@@ -1,7 +1,7 @@
 import {useEffect, useMemo, useState} from 'react'
 
 import {useClient} from '../../hooks/useClient'
-import {useSource} from '../../studio/source'
+import {useWorkspace} from '../../studio/workspace'
 import {useRenderingContextStore} from '../datastores'
 import {type AppIdCache, type AppIdFetcher} from './appIdCache'
 import {useAppIdCache} from './AppIdCacheProvider'
@@ -23,8 +23,7 @@ export function useStudioAppIdStore(config: {
 }): ResolvedStudioApp {
   const client = useClient({apiVersion: '2024-09-01'})
   const cache = useAppIdCache()
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {projectId} = useSource()
+  const {projectId} = useWorkspace()
   const connection = useRenderingContextStore().getMessageBusConnection()
   // With a message bus host the page's origin is the host's, so the origin lookup finds nothing.
   const messageBusAppId = config.enabled ? connection?.appId : undefined

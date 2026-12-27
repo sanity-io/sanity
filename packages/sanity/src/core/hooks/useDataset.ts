@@ -1,4 +1,4 @@
-import {useSource} from '../studio/source'
+import {useWorkspace} from '../studio/workspace'
 
 /**
  * React hook that returns the name of the current dataset
@@ -14,6 +14,5 @@ import {useSource} from '../studio/source'
  * ```
  */
 export function useDataset(): string {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  return useSource().dataset
+  return useWorkspace().dataset
 }

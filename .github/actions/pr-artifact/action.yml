@@ -1,0 +1,204 @@
+name: Publish PR artifact
+description: >
+  Publishes a Markdown report as a pull request artifact (the PR's Artifacts
+  tab) and keeps a short sticky comment that points at it: the report's first
+  heading, the first line after it and a link. The full report also goes to
+  the run's summary page. When the artifact cannot be published, the sticky
+  comment carries the whole report instead, as before.
+  PR artifacts are a feature preview that each reader turns on for themselves.
+  The job needs `pull-requests: write`, which fork PRs never get.
+inputs:
+  name:
+    description: >
+      Artifact name. Starts and ends with a letter or number; may contain
+      letters, numbers, spaces, periods, hyphens and underscores. Publishing
+      again under the same name adds a new version of the same artifact.
+    required: true
+  file:
+    description: >
+      The Markdown report. Its first heading, the first line of text after it
+      and any quoted warning lines (`> ⚠️ …`) become the sticky comment. If the
+      file is missing, the comment says so. The report should not reference local
+      images: the publish step would try to upload them as attachments.
+    required: true
+  comment-tag:
+    description: Tag of the sticky comment to create or update.
+    required: true
+  legacy-marker:
+    description: >
+      A marker (such as an HTML comment) that identified this report's comment
+      before it used `comment-tag`. A github-actions[bot] comment containing it
+      is taken over and updated in place, or deleted when a tagged comment
+      already exists, so open pull requests don't end up with two comments.
+    default: ""
+  pr-number:
+    description: The pull request number. Defaults to the pull request that triggered the run.
+    default: ${{ github.event.pull_request.number }}
+  github-token:
+    description: "Token with `pull-requests: write`."
+    default: ${{ github.token }}
+outputs:
+  url:
+    description: The artifact's page, or empty when it was not published.
+    value: ${{ steps.publish.outputs.url }}
+runs:
+  using: composite
+  steps:
+    - name: Publish PR artifact
+      id: publish
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+        PR_NUMBER: ${{ inputs.pr-number }}
+        ARTIFACT_NAME: ${{ inputs.name }}
+        REPORT_FILE: ${{ inputs.file }}
+        COMMENT_TAG: ${{ inputs.comment-tag }}
+        # The head commit the report describes. github.sha is the merge commit on
+        # pull_request events, and the extension's own default (the PR head when it
+        # publishes) can already be a newer push.
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        # The extension is a preview: its flags and piped output may change between versions.
+        EXTENSION_VERSION: v0.5.1
+      run: |
+        set -uo pipefail
+        comment_file="$RUNNER_TEMP/pr-artifact-comment-$COMMENT_TAG.md"
+
+        if [ ! -s "$REPORT_FILE" ]; then
+          echo "::warning::$REPORT_FILE is missing or empty, nothing to publish"
+          printf '### %s\n\nNo report was written. See the [workflow run](%s) logs.\n' \
+            "$ARTIFACT_NAME" "$RUN_URL" > "$comment_file"
+          cat "$comment_file" >> "$GITHUB_STEP_SUMMARY"
+          echo "comment-file=$comment_file" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+
+        # The run's summary page keeps the full report for readers without the preview
+        cat "$REPORT_FILE" >> "$GITHUB_STEP_SUMMARY"
+
+        # Falls back to the full report in the comment
+        fallback() {
+          echo "::warning::$*. Posting the full report as a comment instead."
+          echo "comment-file=$(realpath "$REPORT_FILE")" >> "$GITHUB_OUTPUT"
+          exit 0
+        }
+
+        # A second use in the same job finds it installed; installing again would fail
+        if ! gh extension list | grep -q 'github/gh-pr-artifact'; then
+          gh extension install github/gh-pr-artifact --pin "$EXTENSION_VERSION" \
+            || fallback "Could not install gh-pr-artifact $EXTENSION_VERSION"
+        fi
+
+        commit_args=()
+        if [ -n "$HEAD_SHA" ]; then
+          commit_args=(--commit "$HEAD_SHA")
+        fi
+
+        # Captured, so the output is piped: one tab-separated row of status,
+        # artifact number, name, source and reason. `<file>#<name>` names the
+        # artifact; the .md extension makes it a Markdown (generic) document.
+        result=$(gh pr-artifact publish "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
+          "${commit_args[@]}" "$REPORT_FILE#$ARTIFACT_NAME")
+        exit_code=$?
+        # cut keeps empty fields, which `read` with a tab IFS would collapse
+        row=$(head -n 1 <<< "$result")
+        status=$(cut -f 1 <<< "$row")
+        number=$(cut -f 2 <<< "$row")
+        reason=$(cut -f 5 <<< "$row")
+        case "$status" in
+          created | updated | skipped) ;;
+          *)
+            fallback "Publishing the PR artifact failed" \
+              "(exit $exit_code, status '${status:-none}'): ${reason:-see the log above}"
+            ;;
+        esac
+        if [ -z "$number" ]; then
+          fallback "gh-pr-artifact reported '$status' without an artifact number"
+        fi
+
+        # The API returns no page URL; the extension documents this shape.
+        url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/pull/$PR_NUMBER/artifacts/$number"
+        echo "url=$url" >> "$GITHUB_OUTPUT"
+        echo "Published '$ARTIFACT_NAME' ($status): $url"
+
+        # The comment keeps the report's heading and its first line of text,
+        # skipping headings, HTML, tables, quotes and code blocks.
+        heading=$(grep -m1 -E '^#+ ' "$REPORT_FILE" || true)
+        found=1
+        if [ -n "$heading" ]; then
+          found=0
+        else
+          heading="### $ARTIFACT_NAME"
+        fi
+        summary=$(awk -v found="$found" '
+          /^```/ { fence = !fence; next }
+          fence { next }
+          !found { if (/^#+ /) found = 1; next }
+          NF && !/^(#|<|\||>)/ { print; exit }
+        ' "$REPORT_FILE")
+        # Warnings stay in the comment: a report can open with a green headline
+        # while one of its quoted warnings says part of it is missing.
+        warnings=$(grep -E '^> ?⚠️' "$REPORT_FILE" || true)
+        for_commit=""
+        if [ -n "$HEAD_SHA" ]; then
+          for_commit=" for ${HEAD_SHA:0:7}"
+        fi
+
+        {
+          printf '%s\n\n' "$heading"
+          if [ -n "$summary" ]; then
+            printf '%s\n\n' "$summary"
+          fi
+          if [ -n "$warnings" ]; then
+            printf '%s\n\n' "$warnings"
+          fi
+          printf '📎 **[Full report](%s)** (PR artifact%s)\n\n' "$url" "$for_commit"
+          printf '%s' '<sub>PR artifacts are a GitHub feature preview. If the link does not '
+          printf '%s' 'open, turn on <b>Pull Request Artifacts</b> under your avatar → '
+          printf '%s' '<b>Feature preview</b>, or read the report on the summary page of the '
+          printf '<a href="%s">workflow run</a>.</sub>\n' "$RUN_URL"
+        } > "$comment_file"
+        echo "comment-file=$comment_file" >> "$GITHUB_OUTPUT"
+
+    - name: Take over the legacy comment
+      if: inputs.legacy-marker != ''
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+        PR_NUMBER: ${{ inputs.pr-number }}
+        LEGACY_MARKER: ${{ inputs.legacy-marker }}
+        # The hidden tag the comment action looks for (pinned version below)
+        TAG: '<!-- thollander/actions-comment-pull-request "${{ inputs.comment-tag }}" -->'
+      run: |
+        set -uo pipefail
+        comments=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" \
+          --jq '.[] | select(.user.login == "github-actions[bot]") | {id, body}') || {
+          echo "::warning::Could not list the PR comments, leaving any legacy comment in place"
+          exit 0
+        }
+        legacy=$(jq -s --arg marker "$LEGACY_MARKER" --arg tag "$TAG" \
+          'map(select(.body | contains($marker) and (contains($tag) | not))) | first // empty' \
+          <<< "$comments")
+        if [ -z "$legacy" ]; then
+          exit 0
+        fi
+        id=$(jq -r .id <<< "$legacy")
+        if jq -s --arg tag "$TAG" -e 'any(.body | contains($tag))' <<< "$comments" > /dev/null; then
+          echo "Deleting legacy comment $id: a tagged comment already exists"
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/issues/comments/$id" > /dev/null \
+            || echo "::warning::Could not delete legacy comment $id"
+        else
+          # Adding the tag makes the comment action update this comment in place
+          echo "Taking over legacy comment $id"
+          printf -v body '%s\n%s' "$TAG" "$(jq -r .body <<< "$legacy")"
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -f body="$body" \
+            > /dev/null || echo "::warning::Could not take over legacy comment $id"
+        fi
+
+    - name: Sticky PR comment
+      uses: thollander/actions-comment-pull-request@24bffb9b452ba05a4f3f77933840a6a841d1b32b # v3
+      with:
+        github-token: ${{ inputs.github-token }}
+        pr-number: ${{ inputs.pr-number }}
+        comment-tag: ${{ inputs.comment-tag }}
+        file-path: ${{ steps.publish.outputs.comment-file }}

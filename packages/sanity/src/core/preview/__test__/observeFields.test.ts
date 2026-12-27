@@ -1,3 +1,4 @@
+import {ClientError, createClient, ServerError} from '@sanity/client'
 import {firstValueFrom, of, Subject} from 'rxjs'
 import {take, tap} from 'rxjs/operators'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
@@ -141,6 +142,36 @@ describe('observeFields', () => {
     // Verify all documents got results
     const nonNullResults = Object.values(results).filter(Boolean)
     expect(nonNullResults).toHaveLength(documentIds.length)
+  })
+
+  it('treats a null query result as missing documents instead of throwing', async () => {
+    const documentIds = ['doc-1', 'doc-2']
+    const client: ClientLike = {
+      observable: {
+        fetch: () => of(null),
+      },
+      withConfig: () => client,
+    }
+    const invalidationChannel = new Subject<InvalidationChannelEvent>()
+    const observeFields = createObserveFields({
+      invalidationChannel,
+      client: client as unknown as SanityClient,
+    })
+
+    const results: Record<string, unknown> = {}
+    const subscriptions = documentIds.map((id) =>
+      observeFields(id, ['title'])
+        .pipe(take(1))
+        .subscribe((value) => {
+          results[id] = value
+        }),
+    )
+
+    invalidationChannel.next({type: 'connected'})
+    await new Promise((resolve) => setTimeout(resolve, 200))
+    subscriptions.forEach((sub) => sub.unsubscribe())
+
+    expect(results).toEqual({'doc-1': null, 'doc-2': null})
   })
 
   it('should merge results correctly when selections are chunked (multiple chunks)', async () => {
@@ -519,6 +550,97 @@ describe('observeFields', () => {
       await vi.advanceTimersByTimeAsync(SETTLE_TIME)
 
       expect(harness.fetches.length).toBe(afterConnect)
+      sub.unsubscribe()
+    })
+  })
+
+  describe('retry behavior on fetch errors', () => {
+    beforeEach(() => {
+      vi.useFakeTimers()
+    })
+
+    afterEach(() => {
+      vi.useRealTimers()
+    })
+
+    it('does not retry on 401 expired session errors', async () => {
+      const expiredSessionError = new ClientError({
+        statusCode: 401,
+        headers: {},
+        body: {error: 'Unauthorized', errorCode: 'SIO-401-AEX', message: 'Session expired'},
+        url: 'https://test.api.sanity.io/v2021-06-07/data/query/test',
+        method: 'GET',
+      } as never)
+
+      let fetchCount = 0
+      const client = createClient({
+        projectId: 'test',
+        dataset: 'test',
+        apiVersion: '2024-08-27',
+        useCdn: false,
+        requestHandler: async () => {
+          fetchCount++
+          throw expiredSessionError
+        },
+      })
+
+      const invalidationChannel = new Subject<InvalidationChannelEvent>()
+      const observeFields = createObserveFields({
+        invalidationChannel,
+        client,
+      })
+
+      const errors: unknown[] = []
+      const sub = observeFields('foo', ['title']).subscribe({
+        error: (err) => errors.push(err),
+      })
+
+      invalidationChannel.next({type: 'connected'})
+      await vi.advanceTimersByTimeAsync(60_000)
+
+      expect(fetchCount).toBe(1)
+      expect(errors).toEqual([expiredSessionError])
+      sub.unsubscribe()
+    })
+
+    it('retries transient 5xx fetch errors until the query succeeds', async () => {
+      const serverError = new ServerError({
+        statusCode: 503,
+        headers: {},
+        body: {error: 'Service Unavailable'},
+        url: 'https://test.api.sanity.io/v2021-06-07/data/query/test',
+        method: 'GET',
+      } as never)
+
+      let fetchCount = 0
+      const client = createClient({
+        projectId: 'test',
+        dataset: 'test',
+        apiVersion: '2024-08-27',
+        useCdn: false,
+        requestHandler: async () => {
+          fetchCount++
+          if (fetchCount === 1) {
+            throw serverError
+          }
+          return {result: [[{_id: 'foo', _rev: 'rev1', _type: 'testDoc', title: 'Recovered'}]]}
+        },
+      })
+
+      const invalidationChannel = new Subject<InvalidationChannelEvent>()
+      const observeFields = createObserveFields({
+        invalidationChannel,
+        client,
+      })
+
+      const values: unknown[] = []
+      const sub = observeFields('foo', ['title']).subscribe((value) => values.push(value))
+
+      invalidationChannel.next({type: 'connected'})
+      await vi.advanceTimersByTimeAsync(2_000)
+
+      expect(fetchCount).toBe(2)
+      expect(values).toEqual([{_id: 'foo', _rev: 'rev1', _type: 'testDoc', title: 'Recovered'}])
       sub.unsubscribe()
     })
   })

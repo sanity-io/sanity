@@ -40,7 +40,7 @@ export function WorkspaceRouterProvider({
     throw error
   }, [])
 
-  // `state` is only null if the Studio is somehow rendering in SSR or using hydrateRoot in combination with `unstable_noAuthBoundary`.
+  // `state` is only null if the Studio is somehow rendering in SSR or hydrating with `hydrateRoot`.
   // Which makes this loading condition extremely rare, most of the time it'll render `RouteProvider` right away.
   if (!state) return <LoadingComponent />
 

@@ -13,8 +13,11 @@ import {message} from '@optique/core/message'
 import {run} from '@optique/run'
 
 import {resolveFromInvocation} from './benchRoot'
+import {bundleStepsCommand} from './commands/bundleSteps'
 import {certPathCommand, writeCertificateFile} from './commands/certPath'
 import {devCommand} from './commands/dev'
+import {exportCostsCommand} from './commands/exportCosts'
+import {listenerStallCommand} from './commands/listenerStall'
 import {prepareBackfill, prepareBackfillCommand} from './commands/prepareBackfill'
 import {prepareReference, prepareReferenceCommand} from './commands/prepareReference'
 import {reportCommand} from './commands/report'
@@ -25,13 +28,16 @@ import {storeCommand} from './commands/store'
 const result = run(
   or(
     runCommand,
+    bundleStepsCommand,
     reportCommand,
     storeCommand,
     devCommand,
+    listenerStallCommand,
     scenariosCommand,
     prepareReferenceCommand,
     prepareBackfillCommand,
     certPathCommand,
+    exportCostsCommand,
   ),
   {
     programName: 'bench',
@@ -53,6 +59,9 @@ switch (result.action) {
   case 'run':
     await (await import('./commands/runImpl')).runBench(result)
     break
+  case 'bundle-steps':
+    await (await import('./commands/bundleStepsImpl')).runBundleSteps(result)
+    break
   case 'report':
     ;(await import('../report/writeReport')).writeMergedReport(
       result.dir ? resolveFromInvocation(result.dir) : undefined,
@@ -68,6 +77,9 @@ switch (result.action) {
       await import('../runner/devServer')
     ).startBenchDev({customizations: result.customizations})
     break
+  case 'listener-stall':
+    await (await import('./commands/listenerStallImpl')).runListenerStall(result)
+    break
   case 'scenarios':
     listScenarios(result.json)
     break
@@ -79,5 +91,17 @@ switch (result.action) {
     break
   case 'cert-path':
     console.log(await writeCertificateFile())
+    break
+  case 'export-costs':
+    await (
+      await import('../exportCost/run')
+    ).runExportCosts({
+      outDir: resolveFromInvocation(result.outDir),
+      verify: result.verify,
+      verifyNames: [...result.verifyName],
+      repeat: result.repeat,
+      headless: !result.headed,
+      top: result.top,
+    })
     break
 }

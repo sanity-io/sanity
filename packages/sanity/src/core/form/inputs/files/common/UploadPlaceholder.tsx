@@ -8,7 +8,7 @@ import {Flex} from 'ui5'
 import {Button} from '../../../../../ui-components/button/Button'
 import {useClient} from '../../../../hooks/useClient'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
-import {useSource} from '../../../../studio/source'
+import {useWorkspace} from '../../../../studio/workspace'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../../studioClient'
 import {
   createDatasetFileAssetSource,
@@ -56,8 +56,7 @@ function UploadPlaceholderComponent(props: UploadPlaceholderProps) {
   const collapsed = rect?.border && rect.border.width < 440
   const {t} = useTranslation()
   const client = useClient(DEFAULT_STUDIO_CLIENT_OPTIONS)
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const source = useSource()
+  const workspace = useWorkspace()
   const disableNew = schemaType.options?.disableNew === true
 
   const assetSourcesWithUpload = useMemo(() => {
@@ -66,7 +65,7 @@ function UploadPlaceholderComponent(props: UploadPlaceholderProps) {
     if (result.length === 0) {
       const options = {
         client,
-        title: source.title || source.name,
+        title: workspace.title || workspace.name,
       }
       const isFileType = type === 'file'
       result.push(
@@ -74,7 +73,7 @@ function UploadPlaceholderComponent(props: UploadPlaceholderProps) {
       )
     }
     return result
-  }, [assetSources, client, source, type])
+  }, [assetSources, client, workspace, type])
 
   const handleSelectFiles = useCallback(
     (assetSource: AssetSource, files: File[]) => {

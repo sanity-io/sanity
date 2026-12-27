@@ -151,7 +151,7 @@ describe('makeVFlagSafe', () => {
 
   for (const source of SOURCES) {
     test(`${source} compiles under both u and v once escaped`, () => {
-      // Every source is meant to be valid under `u`, which is what the polyfill uses.
+      // Every source is meant to be valid under `u`, which path-to-regexp v6 compiled them with.
       expect(compiles(source, 'u')).toBe(true)
       const safe = makeVFlagSafe(source)
       expect(compiles(safe, 'u')).toBe(true)

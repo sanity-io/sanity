@@ -35,6 +35,34 @@ export const variantsMenu = css({
   },
 })
 
+/**
+ * The leading column of an audience row. It is the box a release row's avatar takes in the
+ * releases menu, a size 2 icon (25px) less its `-0.4375rem` margins, so the rows of both pickers
+ * are as tall and their titles start at the same inset.
+ */
+export const audienceMarkSlot = css({
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  width: '11px',
+  height: '11px',
+})
+
+/**
+ * The trailing column of an audience row, for an icon such as the condition mismatch warning. The
+ * box a size 1 icon takes (21px), and it never shrinks, so the
+ * title truncates before it instead of running under it.
+ */
+export const audienceTrailingSlot = css({
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  flexShrink: 0,
+  width: '21px',
+  height: '21px',
+  marginInlineEnd: 'var(--sui-space-1)',
+})
+
 /** Positions a variant's detail link over its menu item. */
 export const variantMenuItemRow = css({
   position: 'relative',

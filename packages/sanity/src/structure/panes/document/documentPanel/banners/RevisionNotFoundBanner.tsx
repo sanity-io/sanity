@@ -1,27 +1,28 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {useTranslation} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 import {Text} from 'ui5'
 
 import {structureLocaleNamespace} from '../../../../i18n'
 import {useDocumentPane} from '../../useDocumentPane'
-import {Banner} from './Banner'
+import {useFormBannersAllowed} from './bannerConditions'
+import {type DocumentBannerDescription} from './types'
 
-export function RevisionNotFoundBanner() {
-  const {revisionNotFound} = useDocumentPane()
+/** The revision in the URL was not found. */
+export function useRevisionNotFoundBanner(): DocumentBannerDescription | null {
   const {t} = useTranslation(structureLocaleNamespace)
+  const {revisionNotFound} = useDocumentPane()
+  const allowed = useFormBannersAllowed()
 
-  if (!revisionNotFound) return null
+  if (!allowed || !revisionNotFound) return null
 
-  return (
-    <Banner
-      tone="caution"
-      data-test-id="revision-not-found-banner"
-      icon={WarningOutlineIcon}
-      content={
-        <Text size={1} as="div" trim={true} tone="caution">
-          {t('banners.revision-not-found.description')}
-        </Text>
-      }
-    />
-  )
+  return {
+    tone: 'caution',
+    icon: WarningOutlineIcon,
+    testId: 'revision-not-found-banner',
+    content: (
+      <Text size={1} as="div" trim={true} tone="caution">
+        {t('banners.revision-not-found.description')}
+      </Text>
+    ),
+  }
 }

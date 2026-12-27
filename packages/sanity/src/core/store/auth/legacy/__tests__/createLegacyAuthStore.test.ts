@@ -393,7 +393,7 @@ describe('createLegacyAuthStore: cross-tab sync', () => {
       // 3. For token mode, calls tokenStorage.update({token}) which broadcasts to other tabs
       const result = await store1.handleCallbackUrl!()
       expect(result.success).toBe(true)
-      expect(result.authMethod).toBe('token')
+      expect(result).toMatchObject({authMethod: 'token'})
 
       // Store2 should receive the token broadcast and become authenticated
       const state2 = await store2Auth
@@ -498,7 +498,7 @@ describe('createLegacyAuthStore: cross-tab sync', () => {
       // /auth/id. Since the probe succeeds, it uses cookie auth (no token fallback).
       const result = await store.handleCallbackUrl!()
       expect(result.success).toBe(true)
-      expect(result.authMethod).toBe('cookie')
+      expect(result).toMatchObject({authMethod: 'cookie'})
     })
 
     it('single store logout transitions to unauthenticated', async () => {
@@ -1134,7 +1134,7 @@ describe('createLegacyAuthStore: handleCallbackUrl settle contract', () => {
 
     const result = await store.handleCallbackUrl!()
     expect(result.success).toBe(true)
-    expect(result.authMethod).toBe('cookie')
+    expect(result).toMatchObject({authMethod: 'cookie'})
     expect(result.stateSettleTimedOut).toBe(false)
     expect(emissions[emissions.length - 1]).toBe(true)
 
@@ -1608,14 +1608,25 @@ describe('createLegacyAuthStore: currentUser attributes', () => {
     vi.restoreAllMocks()
   })
 
-  it('preserves attributes from /users/me response', async () => {
-    const mock = createMockClientFactory()
+  it('opts in to attributes on the /users/me request', async () => {
+    const makeClient = (options: SanityClientConfig): SanityClient =>
+      ({
+        request: vi.fn(({url, query}: {url: string; query?: Record<string, string>}) => {
+          if (url !== '/users/me') return Promise.resolve({})
+
+          const {attributes, ...user} = MOCK_USER
+          const optedIn =
+            options.apiVersion === 'v2026-11-24' && query?.includeUserAttributes === 'true'
+
+          return Promise.resolve(optedIn ? {...user, attributes} : user)
+        }),
+      }) as unknown as SanityClient
 
     const store = _createLegacyAuthStore({
       projectId: PROJECT_ID,
       dataset: DATASET,
       loginMethod: 'cookie',
-      clientFactory: mock.factory,
+      clientFactory: makeClient,
       getSessionId: () => undefined,
       consumeHashToken: () => undefined,
     })

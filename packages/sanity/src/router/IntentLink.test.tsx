@@ -114,6 +114,36 @@ describe('IntentLink', () => {
     )
   })
 
+  it('should remove a sticky parameter when overridden with an empty string', () => {
+    const router = route.create('/test', [route.intents('/intent')])
+    const component = render(
+      <IntentLink
+        intent="edit"
+        params={{
+          id: 'document-id-123',
+          type: 'document-type',
+        }}
+        searchParams={[['aTestStickyParam', '']]}
+      />,
+      {
+        wrapper: ({children}) => (
+          <RouterProvider
+            onNavigate={noop}
+            router={router}
+            state={{
+              _searchParams: [['aTestStickyParam', 'aStickyParam.value']],
+            }}
+          >
+            {children}
+          </RouterProvider>
+        ),
+      },
+    )
+    expect(component.container.querySelector('a')?.getAttribute('href')).toBe(
+      '/test/intent/edit/id=document-id-123;type=document-type/',
+    )
+  })
+
   it('should honor `replace` when navigating instead of forwarding it to the DOM', async () => {
     const router = route.create('/test', [route.intents('/intent')])
     const onNavigate = vi.fn()

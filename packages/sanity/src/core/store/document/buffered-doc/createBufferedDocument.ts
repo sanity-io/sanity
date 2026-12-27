@@ -4,6 +4,7 @@ import {type Observable} from 'rxjs'
 import {type ListenerEvent} from '../getPairListener'
 import {
   type CommitRequest,
+  type EffectsFallbackEvent,
   createObservableBufferedDocument,
 } from './createObservableBufferedDocument'
 import {
@@ -35,6 +36,8 @@ export interface BufferedDocumentWrapper {
   remoteSnapshot$: Observable<RemoteSnapshotEvent>
   events: Observable<BufferedDocumentEvent>
   commitRequest$: Observable<CommitRequest>
+  /** Incoming mutations whose effects could not be used, for telemetry */
+  effectsFallback$: Observable<EffectsFallbackEvent>
   // helper functions
   patch: (patches: any[]) => MutationPayload[]
   create: (document: Partial<SanityDocument>) => MutationPayload
@@ -65,6 +68,7 @@ export const createBufferedDocument = (
     consistency$: bufferedDocument.consistency$,
     remoteSnapshot$: bufferedDocument.remoteSnapshot$,
     commitRequest$: bufferedDocument.commitRequest$,
+    effectsFallback$: bufferedDocument.effectsFallback$,
 
     patch: (patches) => patches.map((patch) => ({patch: {...patch, id: documentId}})),
     create: (document) => ({create: prepareDoc(document)}),

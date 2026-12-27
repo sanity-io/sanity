@@ -17,6 +17,7 @@ describe('getTransactionsLogs', () => {
       token: 'mockToken',
     })),
     getUrl: vi.fn((path) => `https://mock.sanity.api${path}`),
+    getAuth: vi.fn(async () => ({token: 'mockToken'})),
   } as unknown as SanityClient
 
   const mockStream = {
@@ -43,8 +44,24 @@ describe('getTransactionsLogs', () => {
     expect(getJsonStream).toHaveBeenCalledWith(
       'https://mock.sanity.api/data/history/mockDataset/transactions/doc1?tag=sanity.studio.transactions-log&excludeContent=true&limit=50&includeIdentifiedDocumentsOnly=true',
       'mockToken',
+      undefined,
     )
     expect(result).toEqual([])
+  })
+
+  it('sends the token the client resolves through getAuth(), not config().token', async () => {
+    // Under a reactive `auth`, `config().token` is the token last resolved and can be stale
+    // right after a rotation; `getAuth()` waits for the current one.
+    getJsonStreamMock.mockResolvedValueOnce(mockStream)
+    const client = {
+      config: vi.fn(() => ({dataset: 'mockDataset', token: 'staleToken'})),
+      getUrl: vi.fn((path) => `https://mock.sanity.api${path}`),
+      getAuth: vi.fn(async () => ({token: 'currentToken'})),
+    } as unknown as SanityClient
+
+    await getTransactionsLogs(client, 'doc1', {})
+
+    expect(getJsonStream).toHaveBeenCalledWith(expect.any(String), 'currentToken', undefined)
   })
 
   it('should handle multiple document IDs', async () => {
@@ -59,6 +76,7 @@ describe('getTransactionsLogs', () => {
     expect(getJsonStream).toHaveBeenCalledWith(
       'https://mock.sanity.api/data/history/mockDataset/transactions/doc1,doc2?tag=sanity.studio.transactions-log&excludeContent=true&limit=50&includeIdentifiedDocumentsOnly=true',
       'mockToken',
+      undefined,
     )
   })
 
@@ -114,5 +132,27 @@ describe('getTransactionsLogs', () => {
     const result = await getTransactionsLogs(mockClient as any, documentId, {})
 
     expect(result).toEqual([{id: 'txn1'}, {id: 'txn2'}, {id: 'txn3'}])
+  })
+
+  it('forwards the studio request handler so an invalid session can reach the login screen', async () => {
+    const requestHandler = vi.fn()
+    const client = {
+      config: vi.fn(() => ({
+        dataset: 'mockDataset',
+        token: 'mockToken',
+        requestHandler,
+      })),
+      getUrl: vi.fn((path: string) => `https://mock.sanity.api${path}`),
+      getAuth: vi.fn(async () => ({token: 'mockToken'})),
+    } as unknown as SanityClient
+    getJsonStreamMock.mockResolvedValueOnce(mockStream)
+
+    await getTransactionsLogs(client, 'doc1', {})
+
+    expect(getJsonStream).toHaveBeenCalledWith(
+      'https://mock.sanity.api/data/history/mockDataset/transactions/doc1?tag=sanity.studio.transactions-log&excludeContent=true&limit=50&includeIdentifiedDocumentsOnly=true',
+      'mockToken',
+      requestHandler,
+    )
   })
 })

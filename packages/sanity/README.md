@@ -76,6 +76,10 @@ Check out [the docs](https://www.sanity.io/docs/sanity-studio) and [plugins](htt
 - Query images for metadata like dominant colors, sizes, geo-location, and EXIF metadata.
 - [Rich text that can be serialized into any markup language](https://www.sanity.io/guides/introduction-to-portable-text).
 
+## Browser support
+
+Sanity Studio v7 supports the browsers of [Baseline 2025](https://web.dev/baseline), the current and recent versions of Chrome, Edge, Firefox and Safari. [BASELINE.md](https://github.com/sanity-io/sanity/blob/main/BASELINE.md) says what that means for studios, plugins and contributors. For editors on older browsers, see [Run Sanity Studio in older browsers](https://github.com/sanity-io/sanity/blob/main/dev/studio-e2e-testing/OLDER_BROWSERS.md).
+
 ## Stay up to date
 
 - Follow us on [X](https://x.com/sanity_io)

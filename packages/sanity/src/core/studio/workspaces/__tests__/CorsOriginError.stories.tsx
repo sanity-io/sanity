@@ -1,5 +1,6 @@
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 
+import {FallbackLocaleProvider} from '../../../i18n/components/LocaleProvider'
 import {CorsOriginErrorScreen} from '../CorsOriginErrorScreen'
 
 /**
@@ -16,6 +17,14 @@ import {CorsOriginErrorScreen} from '../CorsOriginErrorScreen'
 const meta = {
   title: 'Studio/CORS Origin Error',
   component: CorsOriginErrorScreen,
+  // The Studio renders the screen under the fallback locale, before any workspace resolves
+  decorators: [
+    (Story) => (
+      <FallbackLocaleProvider>
+        <Story />
+      </FallbackLocaleProvider>
+    ),
+  ],
   args: {
     isStaging: false,
     origin: 'https://cms.example.com',
@@ -27,8 +36,13 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/** Registerable origin: two-column grid with the "Register Studio" card. */
-export const RegisterAndAddCors: Story = {}
+/**
+ * Registerable origin: two-column grid with the "Register Studio" card, whose command fills in the
+ * origin plus the path the Studio is served under.
+ */
+export const RegisterAndAddCors: Story = {
+  args: {basePath: '/studio'},
+}
 
 /** Localhost origins cannot be registered as a Studio host: single-column grid. */
 export const AddCorsOnly: Story = {

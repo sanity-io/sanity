@@ -56,9 +56,6 @@ import type {
   set,
   setAtPath,
   setIfMissing,
-  Source,
-  SourceClientOptions,
-  SourceProvider,
   StateTree,
   StringInputProps,
   StudioLocaleResourceKeys,
@@ -76,6 +73,7 @@ import type {
   ValidationMarker,
   VirtualizerScrollInstanceProvider,
   Workspace,
+  WorkspaceClientOptions,
   WorkspaceProvider,
 } from 'sanity/_unstable-embedded'
 import {describe, expectTypeOf, test} from 'vitest'
@@ -242,15 +240,6 @@ describe('sanity/_unstable-embedded', () => {
   test('setIfMissing', () => {
     expectTypeOf<typeof setIfMissing>().toBeFunction()
   })
-  test('Source', () => {
-    expectTypeOf<Source>().toBeObject()
-  })
-  test('SourceClientOptions', () => {
-    expectTypeOf<SourceClientOptions>().toBeObject()
-  })
-  test('SourceProvider', () => {
-    expectTypeOf<typeof SourceProvider>().toBeFunction()
-  })
   test('StateTree', () => {
     expectTypeOf<StateTree<any>>().toBeObject()
   })
@@ -301,6 +290,9 @@ describe('sanity/_unstable-embedded', () => {
   })
   test('Workspace', () => {
     expectTypeOf<Workspace>().toBeObject()
+  })
+  test('WorkspaceClientOptions', () => {
+    expectTypeOf<WorkspaceClientOptions>().toBeObject()
   })
   test('WorkspaceProvider', () => {
     expectTypeOf<typeof WorkspaceProvider>().toBeFunction()

@@ -1,11 +1,14 @@
 import {type PortableTextMemberSchemaTypes} from '@portabletext/sanity-bridge'
 import {useMemo} from 'react'
 
+import {createRenderCallback} from '../../../../util/createRenderCallback'
 import {type BlockListItemProps} from '../../../types/blockProps'
 
 const DefaultComponent = (dProps: BlockListItemProps) => {
   return <>{dProps.children}</>
 }
+
+const renderDefaultListItem = createRenderCallback(DefaultComponent)
 
 type ListItemProps = Pick<BlockListItemProps, 'block' | 'children' | 'focused' | 'selected'> & {
   /**
@@ -29,7 +32,7 @@ export const ListItem = (props: ListItemProps) => {
       block,
       focused,
       level: block.level ?? 1,
-      renderDefault: DefaultComponent,
+      renderDefault: renderDefaultListItem,
       schemaType: sanitySchemaType,
       selected,
       title,

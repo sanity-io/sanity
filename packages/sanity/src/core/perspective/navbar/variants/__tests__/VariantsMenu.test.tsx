@@ -1,11 +1,17 @@
 import {render, screen, waitFor} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
+import {act} from 'react'
+import {VariantsModePromiseContext} from 'sanity/_singletons'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
 import {type SingleWorkspace} from '../../../../config/types'
+import {useUpsellData} from '../../../../hooks/useUpsellData'
 import {perspectiveContextValueMock} from '../../../../perspective/__mocks__/usePerspective.mock'
 import {variantAlphaAudience} from '../../../../variants/__fixtures__/variants.fixture'
+import {variantsUpsellData$} from '../../../../variants/__fixtures__/variantsUpsellData'
+import {type VariantsMode} from '../../../../variants/contexts/mode/types'
+import {VariantsUpsellProvider} from '../../../../variants/contexts/upsell/VariantsUpsellProvider'
 import {variantsUsEnglishLocaleBundle} from '../../../../variants/i18n'
 import {VARIANTS_INTENT} from '../../../../variants/plugin'
 import {getVariantId} from '../../../../variants/tool/util'
@@ -28,6 +34,14 @@ const variantOperationsMock = vi.hoisted(() => ({
   deleteVariant: vi.fn(),
 }))
 
+const telemetryMock = vi.hoisted(() => ({
+  log: vi.fn(),
+}))
+
+vi.mock('@sanity/telemetry/react', () => ({
+  useTelemetry: vi.fn(() => telemetryMock),
+}))
+
 vi.mock('../../../../perspective/useSetVariant', () => ({
   useSetVariant: vi.fn(() => setVariant),
 }))
@@ -40,9 +54,48 @@ vi.mock('../../../../variants/store/useVariantOperations', () => ({
   useVariantOperations: vi.fn(() => variantOperationsMock),
 }))
 
+// `createTestProvider` mocks `useUpsellData` with no content. The upsell-mode test renders the
+// dialog, so it answers with the journey document the endpoint publishes.
+const useUpsellDataMock = vi.mocked(useUpsellData)
+
+const telemetryLogs = {
+  dialogViewed: vi.fn(),
+  dialogDismissed: vi.fn(),
+  dialogPrimaryClicked: vi.fn(),
+  dialogSecondaryClicked: vi.fn(),
+  panelViewed: vi.fn(),
+  panelDismissed: vi.fn(),
+  panelPrimaryClicked: vi.fn(),
+  panelSecondaryClicked: vi.fn(),
+}
+
+async function renderMenuInMode(mode: VariantsMode) {
+  const wrapper = await createTestProvider({resources: [variantsUsEnglishLocaleBundle]})
+  const settledMode = Object.assign(Promise.resolve(mode), {
+    status: 'fulfilled' as const,
+    value: mode,
+  })
+  // The new audience item reads the mode with `use()`; a sync `render` act drops the commit's
+  // passive effects once a render has called `use()` on a thenable, so mount inside an awaited act
+  // oxlint-disable-next-line testing-library/no-unnecessary-act -- see above
+  await act(async () => {
+    render(
+      <VariantsModePromiseContext value={settledMode}>
+        <VariantsUpsellProvider>
+          <VariantsMenu trigger={<button type="button">Open variants</button>} />
+        </VariantsUpsellProvider>
+      </VariantsModePromiseContext>,
+      {wrapper},
+    )
+  })
+  await userEvent.setup().click(await screen.findByRole('button', {name: 'Open variants'}))
+  await screen.findByTestId('variants-nav-menu')
+}
+
 describe('VariantsMenu', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    useUpsellDataMock.mockReturnValue({upsellData$: variantsUpsellData$, telemetryLogs})
     variantOperationsMock.createVariant.mockResolvedValue(undefined)
     variantsMock.data = [variantAlphaAudience]
     variantsMock.byId = new Map([[variantAlphaAudience._id, variantAlphaAudience]])
@@ -68,22 +121,58 @@ describe('VariantsMenu', () => {
     return view
   }
 
+  /**
+   * The menu moves the focus to its selected row one animation frame after it opens. Typing before
+   * that frame loses the first characters to the row, so wait for it, then type in the field.
+   */
+  async function typeInFilter(text: string) {
+    await waitFor(() => expect(document.activeElement).toHaveAttribute('data-ui', 'MenuItem'))
+    await userEvent.type(screen.getByPlaceholderText('Search variant definitions…'), text)
+  }
+
   it('marks the variant selected by the perspective provider', async () => {
     perspectiveContextValueMock.selectedVariants = [variantAlphaAudience]
     perspectiveContextValueMock.selectedVariantNames = [getVariantId(variantAlphaAudience._id)]
 
     await renderMenu()
 
-    expect(screen.getByTestId(`variant-${getVariantId(variantAlphaAudience._id)}`)).toHaveAttribute(
-      'data-selected',
+    const selectedItem = screen.getByTestId(`variant-${getVariantId(variantAlphaAudience._id)}`)
+    expect(selectedItem).toHaveAttribute('data-selected')
+    expect(selectedItem).toHaveAttribute('role', 'menuitemradio')
+    expect(selectedItem).toHaveAttribute('aria-checked', 'true')
+    const defaultItem = screen.getByTestId('variant-default')
+    expect(defaultItem).not.toHaveAttribute('data-selected')
+    expect(defaultItem).toHaveAttribute('role', 'menuitemradio')
+    expect(defaultItem).toHaveAttribute('aria-checked', 'false')
+  })
+
+  it('labels the filter input', async () => {
+    await renderMenu()
+
+    expect(screen.getByLabelText('Search variant definitions…')).toBe(
+      screen.getByPlaceholderText('Search variant definitions…'),
     )
-    expect(screen.getByTestId('variant-default')).not.toHaveAttribute('data-selected')
   })
 
   it('links view all to the variants tool overview', async () => {
     await renderMenu()
 
     expect(screen.getByTestId('view-all')).toHaveAttribute('href', `/intent/${VARIANTS_INTENT}`)
+  })
+
+  it('reports following the detail link of a variant', async () => {
+    await renderMenu()
+
+    await userEvent
+      .setup()
+      .click(screen.getByTestId(`variant-detail-link-${getVariantId(variantAlphaAudience._id)}`))
+
+    expect(telemetryMock.log).toHaveBeenCalledTimes(1)
+    expect(telemetryMock.log).toHaveBeenCalledWith(
+      expect.objectContaining({name: 'Variant Detail Link Clicked'}),
+      {location: 'navbar_menu'},
+    )
+    expect(setVariant).not.toHaveBeenCalled()
   })
 
   it('names the unselected option Default', async () => {
@@ -93,11 +182,9 @@ describe('VariantsMenu', () => {
   })
 
   it('filters the default option with the rest of the list', async () => {
-    const user = userEvent.setup()
-
     await renderMenu()
 
-    await user.type(screen.getByPlaceholderText('Find audience'), 'alpha')
+    await typeInFilter('alpha')
 
     expect(screen.queryByTestId('variant-default')).not.toBeInTheDocument()
     expect(
@@ -106,11 +193,9 @@ describe('VariantsMenu', () => {
   })
 
   it('keeps the default option when the query matches its label', async () => {
-    const user = userEvent.setup()
-
     await renderMenu()
 
-    await user.type(screen.getByPlaceholderText('Find audience'), 'default')
+    await typeInFilter('default')
 
     expect(screen.getByTestId('variant-default')).toBeInTheDocument()
     expect(
@@ -120,11 +205,9 @@ describe('VariantsMenu', () => {
   })
 
   it('shows a message when the filter matches nothing', async () => {
-    const user = userEvent.setup()
-
     await renderMenu()
 
-    await user.type(screen.getByPlaceholderText('Find audience'), 'zzz')
+    await typeInFilter('zzz')
 
     expect(screen.getByTestId('perspective-filter-no-matches')).toHaveTextContent(
       'Nothing matches "zzz"',
@@ -200,9 +283,50 @@ describe('VariantsMenu', () => {
       type: 'language',
       variantId: createdVariant._id,
     })
+    expect(telemetryMock.log).toHaveBeenCalledWith(
+      expect.objectContaining({name: 'Variant Definition Created'}),
+      {location: 'navbar_menu', conditionCount: 1},
+    )
     expect(
       screen.queryByRole('dialog', {name: 'Create variant definition'}),
     ).not.toBeInTheDocument()
+  })
+
+  describe('gated on the content variants feature', () => {
+    it('opens the upsell dialog instead of the create form when the plan lacks variants', async () => {
+      const user = userEvent.setup()
+
+      await renderMenuInMode('upsell')
+      await user.click(screen.getByTestId('new-audience'))
+
+      expect(
+        await screen.findByRole('heading', {
+          level: 2,
+          name: 'Upgrade to create variant definitions',
+        }),
+      ).toBeInTheDocument()
+      expect(
+        screen.queryByRole('dialog', {name: 'Create variant definition'}),
+      ).not.toBeInTheDocument()
+    })
+
+    it('opens the create form when the plan has variants', async () => {
+      const user = userEvent.setup()
+
+      await renderMenuInMode('default')
+      await user.click(screen.getByTestId('new-audience'))
+
+      expect(
+        await screen.findByRole('dialog', {name: 'Create variant definition'}),
+      ).toBeInTheDocument()
+    })
+
+    it('leaves out the new audience item when the feature check failed', async () => {
+      await renderMenuInMode(null)
+
+      expect(screen.getByTestId('view-all')).toBeInTheDocument()
+      expect(screen.queryByTestId('new-audience')).not.toBeInTheDocument()
+    })
   })
 
   it('leaves out the new audience item when creating is not allowed', async () => {

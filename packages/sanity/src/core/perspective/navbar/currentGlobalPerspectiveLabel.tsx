@@ -1,11 +1,14 @@
 import {type ReleaseDocument} from '@sanity/client'
+import {useTelemetry} from '@sanity/telemetry/react'
 // oxlint-disable-next-line no-restricted-imports -- Bundle Button requires more fine-grained styling than studio button
 import {Button} from '@sanity/ui'
+import {clsx} from 'clsx'
+import {type ComponentProps} from 'react'
 import {IntentLink} from 'sanity/router'
-import {styled} from 'styled-components'
-import {Text, Box} from 'ui5'
+import {Box, Text} from 'ui5'
 
 import {useTranslation} from '../../i18n/hooks/useTranslation'
+import {ReleaseDetailLinkClicked} from '../../releases/__telemetry__/releases.telemetry'
 import {ReleaseTitle} from '../../releases/components/ReleaseTitle'
 import {RELEASES_INTENT} from '../../releases/plugin'
 import {isReleaseDocument} from '../../releases/store/types'
@@ -13,16 +16,18 @@ import {getReleaseIdFromReleaseDocumentId} from '../../releases/util/getReleaseI
 import {isDraftPerspective, isPublishedPerspective} from '../../releases/util/util'
 import {isAgentBundleName} from '../../store/agent/createAgentBundlesStore'
 import {useAgentBundles} from '../../store/agent/useAgentBundles'
-import {oversizedButtonStyle} from '../styles'
+import {oversizedButtonStyle} from '../styles.css'
 import {type TargetPerspective} from '../types'
 import {AnimatedTextWidth} from './AnimatedTextWidth'
 
-const OversizedButton = styled(IntentLink)`
-  ${oversizedButtonStyle}
-`
+function OversizedButton(props: ComponentProps<typeof IntentLink>) {
+  const {className, ...rest} = props
+  return <IntentLink {...rest} className={clsx(oversizedButtonStyle, className)} />
+}
 
 const ReleasesLink = ({selectedPerspective}: {selectedPerspective: ReleaseDocument}) => {
   const {t} = useTranslation()
+  const telemetry = useTelemetry()
 
   return (
     <ReleaseTitle
@@ -36,6 +41,7 @@ const ReleasesLink = ({selectedPerspective}: {selectedPerspective: ReleaseDocume
           rel="noopener noreferrer"
           intent={RELEASES_INTENT}
           params={{id: getReleaseIdFromReleaseDocumentId(selectedPerspective._id)}}
+          onClick={() => telemetry.log(ReleaseDetailLinkClicked, {location: 'navbar_label'})}
           mode="bleed"
           padding={2}
           radius="full"

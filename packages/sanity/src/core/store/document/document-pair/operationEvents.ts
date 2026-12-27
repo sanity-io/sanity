@@ -1,11 +1,23 @@
 import {type SanityClient} from '@sanity/client'
 import {type Schema} from '@sanity/types'
-import {asyncScheduler, defer, EMPTY, merge, type Observable, of, Subject, timer} from 'rxjs'
+import {
+  asyncScheduler,
+  defer,
+  EMPTY,
+  firstValueFrom,
+  merge,
+  type Observable,
+  of,
+  Subject,
+  timer,
+} from 'rxjs'
 import {
   catchError,
   concatMap,
   filter,
+  finalize,
   groupBy,
+  ignoreElements,
   last,
   map,
   mergeMap,
@@ -32,7 +44,7 @@ import {duplicate} from './operations/duplicate'
 import {patch} from './operations/patch'
 import {publish} from './operations/publish'
 import {restore} from './operations/restore'
-import {type OperationArgs, type OperationsAPI} from './operations/types'
+import {type OperationArgs, type OperationOutcome, type OperationsAPI} from './operations/types'
 import {unpublish} from './operations/unpublish'
 import {del as serverDel} from './serverOperations/delete'
 import {discardChanges as serverDiscardChanges} from './serverOperations/discardChanges'
@@ -90,6 +102,9 @@ const execute = (
 }
 
 const operationCalls$ = new Subject<ExecuteArgs>()
+
+// How each call ended, including the ones a newer operation replaced, which emit no event
+const callOutcomes$ = new Subject<{call: ExecuteArgs; outcome: OperationOutcome}>()
 
 /** @internal */
 export function emitOperation(
@@ -177,6 +192,16 @@ export const operationEvents = memoize(
         }),
         map((): IntermediarySuccess => ({type: 'success', args})),
         catchError((err): Observable<IntermediaryError> => of({type: 'error', args, error: err})),
+        // Announced before the listeners get the event: one of them can start another operation on
+        // the document right away, which ends this one as cancelled
+        tap((result) =>
+          callOutcomes$.next({
+            call: args,
+            outcome:
+              result.type === 'success' ? {type: 'success'} : {type: 'error', error: result.error},
+          }),
+        ),
+        finalize(() => callOutcomes$.next({call: args, outcome: {type: 'cancelled'}})),
       )
 
     const result$: Observable<IntermediarySuccess | IntermediaryError> = operationCalls$.pipe(
@@ -227,3 +252,40 @@ export const operationEvents = memoize(
     // getClientCredentialSegments.
     createMemoKey(getClientCredentialSegments(ctx.client)),
 )
+
+/**
+ * Emits an operation like {@link emitOperation}, and resolves with the outcome of this call. A
+ * failure is an outcome too, not a rejection.
+ *
+ * @internal
+ */
+export function emitOperationAsync(
+  ctx: Pick<OperationArgs, 'client' | 'historyStore' | 'schema'>,
+  operationName: keyof OperationsAPI,
+  idPair: IdPair,
+  typeName: string,
+  extraArgs: any[],
+): Promise<OperationOutcome> {
+  const call: ExecuteArgs = {
+    operationName,
+    idPair,
+    typeName,
+    storeKey: getOperationStoreKey(ctx.client),
+    extraArgs,
+  }
+
+  // Listen before emitting: the operation can complete synchronously, and it only runs while
+  // something listens to `operationEvents`, which the calling component may stop doing.
+  const outcome = firstValueFrom(
+    merge(
+      operationEvents(ctx).pipe(ignoreElements()),
+      callOutcomes$.pipe(
+        filter((ended) => ended.call === call),
+        map((ended) => ended.outcome),
+      ),
+    ),
+  )
+  operationCalls$.next(call)
+
+  return outcome
+}

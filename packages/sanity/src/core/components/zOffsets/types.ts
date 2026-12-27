@@ -38,13 +38,11 @@ export interface ZIndexContextValue {
   /** Used for UI that sits on top of the entire application */
   fullscreen: number | number[]
 
-  /** Used for inspector dialog */
-  inspectorDialog: number | number[]
-
   /** Used for toasts */
   toast: number | number[]
 
   // THESE ARE NOT IN USE:
+  inspectorDialog: number | number[]
   dropdown: number | number[]
   navbarFixed: number | number[]
   fullscreenEdit: number | number[]

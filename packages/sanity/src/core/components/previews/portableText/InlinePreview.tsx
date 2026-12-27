@@ -7,7 +7,8 @@ import {MediaSpan, RootSpan, TextSpan} from './InlinePreview.styled'
 
 /**
  * @hidden
- * @beta */
+ * @beta
+ */
 export type InlinePreviewProps = Omit<PreviewProps<'inline'>, 'renderDefault'>
 
 const DEFAULT_MEDIA_DIMENSIONS: PreviewMediaDimensions = {
@@ -19,7 +20,8 @@ const DEFAULT_MEDIA_DIMENSIONS: PreviewMediaDimensions = {
 
 /**
  * @hidden
- * @beta */
+ * @beta
+ */
 export function InlinePreview(props: InlinePreviewProps) {
   const {
     title,

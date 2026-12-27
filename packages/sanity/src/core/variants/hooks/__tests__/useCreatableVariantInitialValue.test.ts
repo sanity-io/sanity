@@ -14,9 +14,7 @@ import {
 } from '../useCreatableVariantInitialValue'
 
 const documentPreviewStoreMock = vi.hoisted(() => ({
-  unstable_observeDocument: vi.fn((_id: string): Observable<SanityDocument | undefined> =>
-    of(undefined),
-  ),
+  observeDocument: vi.fn((_id: string): Observable<SanityDocument | undefined> => of(undefined)),
 }))
 const mockRandomKey = vi.hoisted(() => vi.fn(() => 'k-123'))
 
@@ -121,8 +119,8 @@ describe('buildCreatableVariantInitialValue', () => {
 
 describe('useCreatableVariantInitialValue', () => {
   beforeEach(() => {
-    documentPreviewStoreMock.unstable_observeDocument.mockReset()
-    documentPreviewStoreMock.unstable_observeDocument.mockReturnValue(of(undefined))
+    documentPreviewStoreMock.observeDocument.mockReset()
+    documentPreviewStoreMock.observeDocument.mockReturnValue(of(undefined))
   })
 
   it('passes the fallback through untouched for non-creatable states', async () => {
@@ -140,7 +138,7 @@ describe('useCreatableVariantInitialValue', () => {
     })
 
     expect(result.current).toBe(fallback)
-    expect(documentPreviewStoreMock.unstable_observeDocument).not.toHaveBeenCalled()
+    expect(documentPreviewStoreMock.observeDocument).not.toHaveBeenCalled()
   })
 
   it('passes the fallback through for a variant-missing state without a published sibling', async () => {
@@ -157,7 +155,7 @@ describe('useCreatableVariantInitialValue', () => {
     })
 
     expect(result.current).toBe(fallback)
-    expect(documentPreviewStoreMock.unstable_observeDocument).not.toHaveBeenCalled()
+    expect(documentPreviewStoreMock.observeDocument).not.toHaveBeenCalled()
   })
 
   it('passes the fallback through for a missing variant on a release, even when the published sibling advertises a draft id', async () => {
@@ -174,7 +172,7 @@ describe('useCreatableVariantInitialValue', () => {
     })
 
     expect(result.current).toBe(fallback)
-    expect(documentPreviewStoreMock.unstable_observeDocument).not.toHaveBeenCalled()
+    expect(documentPreviewStoreMock.observeDocument).not.toHaveBeenCalled()
   })
 
   it('stays loading (with the draft target id) until the published sibling arrives', async () => {
@@ -189,12 +187,12 @@ describe('useCreatableVariantInitialValue', () => {
       error: null,
       value: {_id: DRAFT_TARGET.id, _type: 'book'},
     })
-    expect(documentPreviewStoreMock.unstable_observeDocument).toHaveBeenCalledWith(SIBLING_ID)
+    expect(documentPreviewStoreMock.observeDocument).toHaveBeenCalledWith(SIBLING_ID)
   })
 
   it('serves the published-sibling seed once it arrives', async () => {
     const wrapper = await createTestProvider()
-    documentPreviewStoreMock.unstable_observeDocument.mockReturnValue(of(siblingDocument))
+    documentPreviewStoreMock.observeDocument.mockReturnValue(of(siblingDocument))
 
     const {result} = renderHook(() => useCreatableVariantInitialValue(creatableState, fallback), {
       wrapper,

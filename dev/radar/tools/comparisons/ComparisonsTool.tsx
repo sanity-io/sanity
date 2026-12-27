@@ -5,10 +5,11 @@ import {Badge, type BadgeTone, Button, Card} from '@sanity/ui'
 import {useMemo, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {catchError, map, of} from 'rxjs'
-import {InlineCode, useDocumentStore} from 'sanity'
+import {useDocumentStore} from 'sanity'
+import {InlineCode} from 'sanity/i18n'
 import {Text, Container, Flex, Box, VStack, Link} from 'ui5'
 
-import {formatValue} from '../trends/data'
+import {formatValue, scenarioDisplayName} from '../trends/data'
 import {ciRunUrl, commitUrl, dispatchRunsUrl} from '../trends/links'
 import {
   type ComparisonMetric,
@@ -196,7 +197,7 @@ function ComparisonCard(props: {run: ComparisonRun; expanded: boolean; onToggle:
           (run.scenarios ?? []).map((scenario) => (
             <VStack key={`${scenario.mode ?? scenario.kind}-${scenario.scenario}`} gap={3}>
               <Text size={1} weight="medium" as="div" trim={true}>
-                {scenario.scenario} · {scenario.mode ?? scenario.kind}
+                {scenarioDisplayName(scenario.scenario)} · {scenario.mode ?? scenario.kind}
               </Text>
               <VStack gap={2}>
                 {(scenario.metrics ?? []).map((metric) => (

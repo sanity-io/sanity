@@ -4,12 +4,9 @@ import {type WorkspaceSummary} from '../../config/types'
 import {getMessageBusConnection} from '../../store/messageBus/getMessageBusConnection'
 import {type UserApplication, type UserApplicationCache} from '../../store/userApplications'
 
-function getAppUrl(app: UserApplication, internalHost: string): string {
-  if (app.urlType === 'internal') {
-    return `https://${app.appHost}.${internalHost}`
-  }
-
-  return app.appHost
+function getAppUrl(app: UserApplication, internalHost: string): string | undefined {
+  if (app.externalUrl) return app.externalUrl
+  return app.slug ? `https://${app.slug}.${internalHost}` : undefined
 }
 
 /**

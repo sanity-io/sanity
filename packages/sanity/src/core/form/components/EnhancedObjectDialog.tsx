@@ -7,13 +7,12 @@ import {
   type ReactNode,
   Suspense,
   useCallback,
-  useContext,
+  use,
   useEffect,
   useRef,
   useState,
 } from 'react'
 import {EnhancedObjectDialogScrollContext} from 'sanity/_singletons'
-import {styled} from 'styled-components'
 import {Box} from 'ui5'
 
 import {Dialog} from '../../../ui-components/dialog/Dialog'
@@ -23,34 +22,15 @@ import {pathToString} from '../../field/paths/helpers'
 import {useDialogStack} from '../../hooks/useDialogStack'
 import {PresenceOverlay} from '../../presence/overlay/PresenceOverlay'
 import {isNativeEditableElement} from '../../studio/copyPaste/utils'
+import {EMPTY_ARRAY} from '../../util/empty'
 import {VirtualizerScrollInstanceProvider} from '../inputs/arrays/ArrayOfObjectsInput/List/VirtualizerScrollInstanceProvider'
 import {
   NestedDialogClosed,
   NestedDialogOpened,
   NestedObjectOpened,
 } from '../studio/tree-editing/__telemetry__/nestedObjects.telemetry'
-import {useFormBuilder} from '../useFormBuilder'
 import {DialogBreadcrumbs} from './breadcrumbs/DialogBreadcrumbs'
-
-/**
- * Styled Dialog component that conditionally hides the dialog card and backdrop.
- * Used to keep non-top dialogs in the DOM but hidden from view.
- */
-const StyledDialog = styled(Dialog)<{$isHidden: boolean}>`
-  ${(props) =>
-    props.$isHidden &&
-    `
-    /* Hide the backdrop (the semi-transparent overlay) */
-    background: transparent !important;
-
-    /* Hide the dialog card */
-    [data-ui='DialogCard'] {
-      opacity: 0 !important;
-      pointer-events: none !important;
-      transform: scale(0.95) !important;
-    }
-  `}
-`
+import {hiddenDialog} from './EnhancedObjectDialog.css'
 
 const PRESENCE_MARGINS: [number, number, number, number] = [0, 0, 1, 0]
 
@@ -73,6 +53,9 @@ interface PopoverProps extends SharedProps {
   onClose: () => void
 }
 
+/** @internal */
+export type EnhancedObjectDialogProps = PopoverProps | DialogProps
+
 function onDragEnter(event: DragEvent<HTMLDivElement>) {
   return event.stopPropagation()
 }
@@ -89,14 +72,11 @@ function onDrop(event: DragEvent<HTMLDivElement>) {
  * When multiple dialogs are open, only the top-most dialog is visible.
  * Non-top dialogs are hidden via CSS while preserving their state.
  */
-export function EnhancedObjectDialog(props: PopoverProps | DialogProps): React.JSX.Element {
+export function EnhancedObjectDialog(props: EnhancedObjectDialogProps): React.JSX.Element {
   const {children, header, type, width} = props
   const [documentScrollElement, setDocumentScrollElement] = useState<HTMLDivElement | null>(null)
   const containerElement = useRef<HTMLDivElement | null>(null)
   const telemetry = useTelemetry()
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {__internal} = useFormBuilder()
-  const isInspectOpen = Boolean(__internal.inspectOpen)
   const {absolutePath, path} = (children as React.ReactElement)?.props as {
     absolutePath?: Path
     path?: Path
@@ -111,7 +91,7 @@ export function EnhancedObjectDialog(props: PopoverProps | DialogProps): React.J
     path: currentPath,
   })
 
-  const parentScrollToTop = useContext(EnhancedObjectDialogScrollContext)
+  const parentScrollToTop = use(EnhancedObjectDialogScrollContext)
   const scrollToTop = useCallback(
     (targetPath: Path) => {
       if (currentPath && isEqual(targetPath, currentPath)) {
@@ -133,14 +113,20 @@ export function EnhancedObjectDialog(props: PopoverProps | DialogProps): React.J
     setDocumentScrollElement(element)
   }, [])
 
-  // Log telemetry when the dialog opens
+  const currentPathString = pathToString(currentPath ?? EMPTY_ARRAY)
+
+  // navigateTo drops entries at or below the target depth, so the stack can empty while this dialog
+  // stays mounted. Without the ref that reads as a second open.
+  const hasLoggedOpen = useRef(false)
+
   useEffect(() => {
-    if (stack.length === 0) {
-      telemetry.log(NestedDialogOpened, {
-        path: pathToString([]),
-      })
+    if (hasLoggedOpen.current || stack.length > 0) {
+      return
     }
-  }, [stack, telemetry])
+
+    hasLoggedOpen.current = true
+    telemetry.log(NestedDialogOpened, {path: currentPathString})
+  }, [currentPathString, stack.length, telemetry])
 
   const contents = (
     <PresenceOverlay margins={PRESENCE_MARGINS}>
@@ -200,7 +186,9 @@ export function EnhancedObjectDialog(props: PopoverProps | DialogProps): React.J
 
   const handleStackedDialogClose = useCallback(
     (closeAll?: boolean) => {
-      if (!closeAll && stack.length >= 2) {
+      // The dialog's header button passes its click event here, so only an explicit `true`
+      // (from the breadcrumbs) means "close everything"
+      if (closeAll !== true && stack.length >= 2) {
         telemetry.log(NestedObjectOpened, {path: 'close_button'})
         close({toParent: true})
       } else {
@@ -212,11 +200,9 @@ export function EnhancedObjectDialog(props: PopoverProps | DialogProps): React.J
   )
 
   const handleCompleteDialogClose = useCallback(() => {
-    if (isInspectOpen) return
-
     telemetry.log(NestedDialogClosed)
     close()
-  }, [close, isInspectOpen, telemetry])
+  }, [close, telemetry])
 
   useGlobalKeyDown(handleGlobalKeyDown)
 
@@ -227,8 +213,8 @@ export function EnhancedObjectDialog(props: PopoverProps | DialogProps): React.J
           scrollElement={documentScrollElement}
           containerElement={containerElement}
         >
-          <StyledDialog
-            $isHidden={!isTop}
+          <Dialog
+            className={isTop ? undefined : hiddenDialog}
             __unstable_autoFocus={isTop ? props.autofocus : false}
             contentRef={handleContentRef}
             data-testid="nested-object-dialog"
@@ -250,7 +236,7 @@ export function EnhancedObjectDialog(props: PopoverProps | DialogProps): React.J
             <BoundaryElementProvider element={documentScrollElement}>
               {contents}
             </BoundaryElementProvider>
-          </StyledDialog>
+          </Dialog>
         </VirtualizerScrollInstanceProvider>
       </EnhancedObjectDialogScrollContext>
     )
