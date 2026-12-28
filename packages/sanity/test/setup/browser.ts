@@ -20,11 +20,19 @@ import '@sanity/ui/styles.css'
 // oxlint-disable-next-line no-unassigned-import
 import '@repo/test-config/vitest/failOnReactDomPropWarnings'
 
+import {scopeProps} from 'ui5/scope'
 import {afterEach, beforeEach} from 'vitest'
 import {cleanup} from 'vitest-browser-react'
 import {page, server, userEvent} from 'vitest/browser'
 
 import {parkPointer, releaseFloatingUiSnapLock, removePointerPark} from '../browser/testHelpers'
+
+// The `ui5` stylesheet applies only inside its scope, which the studio renders in `StudioProvider`.
+// Components mounted on their own need it too, and on `<html>` its page rules land where they did
+// before the stylesheet was scoped.
+for (const [name, value] of Object.entries(scopeProps)) {
+  document.documentElement.setAttribute(name, value)
+}
 
 // Keep this in sync with the `browser.viewport` default in
 // vitest.browser.config.mts. Tests that call `page.viewport(...)` (e.g. toolbar

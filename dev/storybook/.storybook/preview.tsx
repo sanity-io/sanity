@@ -14,6 +14,14 @@ import {Card, LayerProvider, ThemeProvider} from '@sanity/ui'
 import {buildTheme, type RootTheme} from '@sanity/ui/theme'
 import {ToastProvider} from '@sanity/ui/toast'
 import {type Decorator, type Preview} from '@storybook/react-vite'
+import {scopeProps} from 'ui5/scope'
+
+// The `ui5` stylesheet applies only inside its scope, which the studio renders in `StudioProvider`.
+// Stories that render components on their own need it too, and on `<html>` its page rules land
+// where they did before the stylesheet was scoped.
+for (const [name, value] of Object.entries(scopeProps)) {
+  document.documentElement.setAttribute(name, value)
+}
 
 const studioTheme: RootTheme = buildTheme()
 

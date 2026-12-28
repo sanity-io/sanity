@@ -1,0 +1,20 @@
+{
+  "generatedBy": "@sanity/ui",
+  "version": "5.0.0-alpha.36",
+  "scope": "[data-sanity-ui5]",
+  "prefix": null,
+  "name": "ui5",
+  "files": {
+    "index.d.ts": "a2b0fa903d072fb2a849bad443d52667eecd04e76fd41a169765c85aa850bd5b",
+    "index.js": "55c0e1866767b76660b8eb79b9e82a702b06e5ee57ced71a9842f49e9b4225cb",
+    "LazyRefractor-CQ22IeXB.js": "671004993fe62ac4225315825e8b0b4ee97a61d1ca2bbad21a5c6faf823e2d1c",
+    "package.json": "6259d0136c14883129bede389d8095188416616486683a8fe34529c70dfba3b1",
+    "polyfills.d.ts": "15f7a63851b11f68cd5c255d20acbdaa635cf0f07282e13f1ff7c07efbf57c48",
+    "polyfills.js": "12e5c4df4d821fd54e23a726e29f71dacc7c502bc9189b0c6359292d3c9d24af",
+    "scope.d.ts": "2f114456ab63f63480142a88ace2c67355a7d9ba0d06ac116c276bd095e33e22",
+    "scope.js": "c9a90e5e7eed64d6e5388c0d6509b4bb9edff36c7a15a956ae28c6342c077920",
+    "styles.css": "b54e6944a6fde0a9db964b2693c4daff979fa2c4025e536d71349545fa27b70c",
+    "styles.css.d.ts": "44bd83c21b1b9e679fca0eec135bd9eaad548258bc8250555ab5da9ff34a4c8b",
+    "styles.css.node.js": "f4b74722d096dc9f514ec7f3fdf41c45da3d5321d0cda6e418abb2b3cec8aa26"
+  }
+}

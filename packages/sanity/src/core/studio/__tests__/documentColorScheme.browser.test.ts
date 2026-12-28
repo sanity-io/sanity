@@ -1,6 +1,8 @@
+import {getPortalContainer, scopeProps} from 'ui5/scope'
 import {afterEach, describe, expect, test} from 'vitest'
 
 import {
+  COLOR_SCHEME_ATTRIBUTE,
   LIGHTNINGCSS_DARK_VARIABLE,
   LIGHTNINGCSS_LIGHT_VARIABLE,
   setDocumentColorScheme,
@@ -102,4 +104,33 @@ describe('setDocumentColorScheme (real CSSOM)', () => {
     rootStyle.setProperty(LIGHTNINGCSS_DARK_VARIABLE, '')
     expect(getComputedStyle(probe).color).not.toBe(LIGHT_COLOR)
   })
+})
+
+describe('setDocumentColorScheme with the scoped ui5 stylesheet', () => {
+  afterEach(() => {
+    document.documentElement.removeAttribute('style')
+    document.documentElement.removeAttribute(COLOR_SCHEME_ATTRIBUTE)
+    document.body.replaceChildren()
+  })
+
+  test.each(['light', 'dark'] as const)(
+    'a pinned %s scheme reaches the scope roots and the portal container',
+    (scheme) => {
+      const scopeRoot = document.createElement('div')
+      for (const [name, value] of Object.entries(scopeProps)) scopeRoot.setAttribute(name, value)
+      document.body.appendChild(scopeRoot)
+      const portalContainer = getPortalContainer()
+
+      // The vendored stylesheet's scope root rule, which the pinned scheme has to beat
+      expect(getComputedStyle(scopeRoot).colorScheme).toBe('light dark')
+      expect(getComputedStyle(portalContainer).colorScheme).toBe('light dark')
+
+      const dispose = setDocumentColorScheme(scheme)
+      expect(getComputedStyle(scopeRoot).colorScheme).toBe(scheme)
+      expect(getComputedStyle(portalContainer).colorScheme).toBe(scheme)
+
+      dispose()
+      expect(getComputedStyle(scopeRoot).colorScheme).toBe('light dark')
+    },
+  )
 })

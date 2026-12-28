@@ -49,9 +49,10 @@
     "@sanity/client": "catalog:",
     "@sanity/icons": "^5.4.1",
     "@sanity/ui": "catalog:",
+    "clsx": "^2.1.1",
+    "react-refractor": "^4.0.0",
     "react-rx": "catalog:",
-    "rxjs": "^7.8.2",
-    "ui5": "catalog:"
+    "rxjs": "^7.8.2"
   },
   "devDependencies": {
     "@repo/test-config": "workspace:*",
@@ -71,11 +72,13 @@
     "styled-components": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:",
+    "ui5": "workspace:*",
     "vite": "catalog:",
     "vitest": "catalog:"
   },
   "peerDependencies": {
-    "react": "^19.3.1"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "browserslist": [
     "node >=22.21",

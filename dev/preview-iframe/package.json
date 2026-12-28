@@ -25,7 +25,7 @@
     "react-refractor": "^4.0.0",
     "refractor": "^5.0.0",
     "styled-components": "catalog:",
-    "ui5": "catalog:"
+    "ui5": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "catalog:",
