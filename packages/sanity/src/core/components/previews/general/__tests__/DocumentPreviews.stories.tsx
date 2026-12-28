@@ -2,6 +2,7 @@ import {BookIcon} from '@sanity/icons/Book'
 import {Card, Grid, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {type ReactNode} from 'react'
+import {expect, within} from 'storybook/test'
 import {Text} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
@@ -111,8 +112,17 @@ type Story = StoryObj<typeof meta>
 /**
  * Reuses the in-package harness: Box padding on default / compact / detail
  * previews after the ui5 Box migration. Media vs no-media changes paddingLeft.
+ * Direct `Media` string/icon/border states pin the Panda CSS wrapper.
  */
-export const States: Story = {}
+export const States: Story = {
+  play: async ({canvasElement}) => {
+    const canvas = within(canvasElement)
+    const media = await canvas.findAllByTestId('Media', {}, {timeout: 5_000})
+    await expect(media.length).toBeGreaterThanOrEqual(4)
+    const initials = await canvas.findAllByText('AB', {}, {timeout: 5_000})
+    await expect(initials).toHaveLength(2)
+  },
+}
 
 /**
  * Each general layout loaded with media, and the same layout without a
