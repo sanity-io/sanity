@@ -29,3 +29,11 @@ export const copyPasteLocalNamespace = 'copy-paste' as const
  * @hidden
  */
 export const feedbackLocaleNamespace = 'feedback' as const
+
+/**
+ * The namespace for the document editor's strings (`src/document-editor/i18n`).
+ *
+ * @internal
+ * @hidden
+ */
+export const documentEditorLocaleNamespace = 'document-editor' as const

@@ -1,6 +1,7 @@
-import {type EditStateFor, type SanityDocument} from 'sanity'
+import {type SanityDocument} from '@sanity/types'
 import {describe, expect, it} from 'vitest'
 
+import {type EditStateFor} from '../../core/store/document/document-pair/editState'
 import {isDocumentLoading} from '../isDocumentLoading'
 
 const document = {

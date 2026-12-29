@@ -41,7 +41,7 @@ interface TestWrapperProps {
   schemaTypes: SchemaTypeDefinition[]
   /**
    * Plugin locale bundles (e.g. presentation, variants) to load alongside the
-   * structure bundle the wrapper always provides — mirrors
+   * structure and document editor bundles the wrapper always provides — mirrors
    * `createTestProvider({resources})`.
    */
   i18nBundles?: LocaleResourceBundle[]
@@ -83,9 +83,11 @@ const getCachedMockWorkspace = memoize(
       schema: {
         types: schemaTypes,
       },
-      // The wrapper renders structure chrome (Pane/PaneLayout), so structure
-      // locale resources belong in the mock workspace by default.
-      i18n: {bundles: [structureUsEnglishLocaleBundle, ...i18nBundles]},
+      // The wrapper renders structure chrome (Pane/PaneLayout), so the bundle that
+      // `structureTool()` registers belongs in the mock workspace by default.
+      i18n: {
+        bundles: [structureUsEnglishLocaleBundle, ...i18nBundles],
+      },
       ...(betaFeatures ? {beta: betaFeatures} : {}),
     }) as SingleWorkspace
 

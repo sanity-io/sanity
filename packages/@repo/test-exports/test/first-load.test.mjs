@@ -35,6 +35,10 @@ const PUBLIC_FORM_FACADES = `${FORM_DIR}/publicLazy.tsx`
 const FIRST_LOAD_EXPORTS = `src/_exports/${INTERNALS}.ts`
 const FACADES = `the form component facades (${FORM_FACADES})`
 
+const DOCUMENT_EDITOR_DIR = 'src/document-editor/'
+/** The one module of the document editor core imports statically: the definition of its strings. */
+const DOCUMENT_EDITOR_LOCALE_BUNDLE = `${DOCUMENT_EDITOR_DIR}i18n/index.ts`
+
 /** @param {string} file - relative to the `sanity` package */
 function readSanitySource(file) {
   return fs.readFileSync(path.join(sanityPackage, file), 'utf8')
@@ -64,6 +68,20 @@ function internalsEntryOf(id) {
 }
 
 /**
+ * The source modules a built `sanity` chunk contains, relative to the package, read from its
+ * sourcemap.
+ *
+ * @param {string} id - a resolved module id
+ */
+function sourcesOf(id) {
+  const file = id.split('?')[0]
+  if (path.dirname(file) !== sanityLib || !fs.existsSync(`${file}.map`)) return []
+  /** @type {{sources: string[]}} */
+  const map = JSON.parse(fs.readFileSync(`${file}.map`, 'utf8'))
+  return map.sources.map((source) => path.posix.relative('..', source))
+}
+
+/**
  * The form components whose implementation or facade a built `sanity` chunk contains, read from
  * its sourcemap. The chunk that re-exports them all for the facades has no sourcemap of its own.
  *
@@ -74,11 +92,7 @@ function formComponentsIn(id) {
   if (path.dirname(file) !== sanityLib) return []
   if (path.basename(file).startsWith('publicComponents.lazy-'))
     return [...formComponentModules.values()]
-  if (!fs.existsSync(`${file}.map`)) return []
-  /** @type {{sources: string[]}} */
-  const map = JSON.parse(fs.readFileSync(`${file}.map`, 'utf8'))
-  return map.sources.flatMap((source) => {
-    const module = path.posix.relative('..', source)
+  return sourcesOf(file).flatMap((module) => {
     if (module === FORM_FACADES) return [FACADES]
     const name = formComponentModules.get(module.replace(/\.tsx?$/, ''))
     return name ? [name] : []
@@ -95,20 +109,24 @@ function displayId(id) {
 }
 
 /**
- * Builds the studio entry for `configPath` and returns what of the private internals and the form
- * components its static import graph holds, each with the chain of imports that reaches it.
+ * Builds the studio entry for `configPath` and returns what of the private internals, the form
+ * components and the document editor its static import graph holds, each with the chain of imports
+ * that reaches it.
  *
- * @param {string} configPath - absolute path to a `sanity.config.ts`
+ * @param {string} [configPath] - absolute path to a `sanity.config.ts`. Without one, the graph is
+ *   that of the `sanity` entry alone, which every studio loads whatever its plugins are.
  */
 async function firstLoadGraph(configPath) {
   /** @type {{entry: string, chain: string[]}[]} */
   const internals = []
   /** @type {{components: string[], chain: string[]}[]} */
   const formComponents = []
+  /** @type {{module: string, chain: string[]}[]} */
+  const documentEditorModules = []
   await build({
     configFile: false,
     logLevel: 'silent',
-    root: path.dirname(configPath),
+    root: configPath ? path.dirname(configPath) : path.dirname(fileURLToPath(import.meta.url)),
     oxc: {jsx: {runtime: 'automatic'}},
     build: {write: false, minify: false, rolldownOptions: {input: ENTRY}},
     plugins: [
@@ -119,7 +137,9 @@ async function firstLoadGraph(configPath) {
         load: (id) =>
           id === ENTRY
             ? [
-                `import studioConfig from ${JSON.stringify(configPath)}`,
+                configPath
+                  ? `import studioConfig from ${JSON.stringify(configPath)}`
+                  : `const studioConfig = {}`,
                 `import {renderStudio} from 'sanity'`,
                 `renderStudio(document.getElementById('sanity'), studioConfig)`,
               ].join('\n')
@@ -144,6 +164,10 @@ async function firstLoadGraph(configPath) {
             }
             const components = formComponentsIn(id)
             if (components.length > 0) formComponents.push({components, chain: chainTo(id)})
+            for (const module of sourcesOf(id)) {
+              if (!module.startsWith(DOCUMENT_EDITOR_DIR)) continue
+              documentEditorModules.push({module, chain: chainTo(id)})
+            }
             for (const imported of this.getModuleInfo(id)?.importedIds ?? []) {
               if (parents.has(imported)) continue
               parents.set(imported, id)
@@ -154,7 +178,7 @@ async function firstLoadGraph(configPath) {
       },
     ],
   })
-  return {internals, formComponents}
+  return {internals, formComponents, documentEditorModules}
 }
 
 void test('reads the form components', () => {
@@ -180,6 +204,21 @@ void test('only holds facades of public components in the module the root entry 
     notPublic,
     [],
     `Every studio loads packages/sanity/${PUBLIC_FORM_FACADES} before the login screen. Facades of components that are not public API belong in packages/sanity/${FORM_FACADES}.`,
+  )
+})
+
+void test('the sanity entry only loads the string definition of the document editor', async () => {
+  const {documentEditorModules} = await firstLoadGraph()
+  assert.deepEqual(
+    documentEditorModules
+      .filter(({module}) => module !== DOCUMENT_EDITOR_LOCALE_BUNDLE)
+      .map(({module, chain}) => `${module}, imported through ${chain.join(' → ')}`),
+    [],
+    `Every studio loads this before the login screen. Load the document editor from core with a dynamic \`import()\` of a \`.lazy.ts\` entrypoint, and keep packages/sanity/${DOCUMENT_EDITOR_LOCALE_BUNDLE} free of other imports from the editor.`,
+  )
+  assert.ok(
+    documentEditorModules.some(({module}) => module === DOCUMENT_EDITOR_LOCALE_BUNDLE),
+    `expected the \`sanity\` entry to load packages/sanity/${DOCUMENT_EDITOR_LOCALE_BUNDLE}; if it moved, update this test`,
   )
 })
 

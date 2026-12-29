@@ -1,8 +1,8 @@
 import {type Path} from '@sanity/types'
 import {useCallback, useMemo} from 'react'
 
-import {useDocumentPane} from '../useDocumentPane'
 import {getDocumentTitleFieldPath} from './getDocumentTitleFieldPath'
+import {useDocumentEditor} from './useDocumentEditor'
 
 export interface DocumentTitleField {
   /** The `preview.select.title` path, when it names a field on this document. */
@@ -28,7 +28,7 @@ export interface DocumentTitleField {
  * own heading. Both resolve the field behind it the same way.
  */
 export function useDocumentTitleField(): DocumentTitleField {
-  const {formState, onFocus, onPathOpen, schemaType} = useDocumentPane()
+  const {formState, onFocus, onPathOpen, schemaType} = useDocumentEditor()
   const path = useMemo(() => getDocumentTitleFieldPath(schemaType), [schemaType])
 
   // Read-only forms (history, permissions, published perspective, …) cannot
