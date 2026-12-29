@@ -13,13 +13,35 @@ rules:
       - ".github/**"
     nested: inherit
     verdict: {claude: comments, seats: [{count: 1, from: [humans, "!pr/authors"]}]}
-  - purpose: "Every change except dependency manifests and dts fixtures takes one person who isn't an author. When every author is a person other than the cursoragent machine user, one who didn't open the pull request is enough, whoever wrote and pushed the latest commit counts without approving, and GitHub's review rule still asks for an approval from someone other than the opener"
+  - purpose: "Every change except dependency manifests, dts fixtures and unit test files takes one person who isn't an author. When every author is a person other than the cursoragent machine user, one who didn't open the pull request is enough, whoever wrote and pushed the latest commit counts without approving, and GitHub's review rule still asks for an approval from someone other than the opener"
     paths:
       - "**"
       - "!**/package.json"
       - "!pnpm-lock.yaml"
       - "!pnpm-workspace.yaml"
       - "!packages/@repo/test-dts-exports/test/fixtures/*.test-d.ts"
+      - "!**/*.test.ts"
+      - "!**/*.test.tsx"
+    nested: inherit
+    verdict: {claude: comments, seats: [{count: 1, from: [humans, "!pr/authors"]}]}
+    override:
+      - if: "ALL pr/authors = [humans, '!cursoragent']"
+        verdict: {claude: comments, seats: [{count: 1, from: [humans, "!pr/opened_by"]}]}
+  - purpose: "Unit test files take one person who isn't an author, or one who didn't open the pull request when every author is a person other than the cursoragent machine user. When the Cursor bot, which any Cursor user can drive, opened the pull request on main or next-major, only it and cursoragent pushed, and it only adds unit test files or new tests to them in at most 400 changed lines that repo/test_coverage_clean finds clean, Claude approves with no person"
+    paths:
+      - "**/*.test.ts"
+      - "**/*.test.tsx"
+      - "!**/*.browser.test.ts"
+      - "!**/*.browser.test.tsx"
+    nested: inherit
+    verdict: {claude: comments, seats: [{count: 1, from: [humans, "!pr/authors"]}]}
+    override:
+      - if: "ALL pr/authors = [humans, '!cursoragent']"
+        verdict: {claude: comments, seats: [{count: 1, from: [humans, "!pr/opened_by"]}]}
+      - if: "ALL pr/authors = ['cursoragent', bot:cursor] AND pr/opened_by = bot:cursor AND (pr/base = 'main' OR pr/base = 'next-major') AND pr/diff_lines <= 400 AND rule/files_changed = pr/files_changed AND rule/files_added = pr/files_added AND pr/files_removed = 0 AND repo/test_coverage_clean = allowed"
+        verdict: {claude: approves, seats: 0}
+  - purpose: "Browser test files run in a real browser and their end states become Chromatic baselines that main auto-accepts, so they take one person who isn't an author, or one who didn't open the pull request when every author is a person other than the cursoragent machine user"
+    paths: ["**/*.browser.test.ts", "**/*.browser.test.tsx"]
     nested: inherit
     verdict: {claude: comments, seats: [{count: 1, from: [humans, "!pr/authors"]}]}
     override:
