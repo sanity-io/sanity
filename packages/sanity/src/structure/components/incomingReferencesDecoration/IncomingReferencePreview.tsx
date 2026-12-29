@@ -5,7 +5,7 @@ import {pathToString} from '../../../core/field/paths/helpers'
 import {useDocumentPreviewStore} from '../../../core/store/datastores'
 import {useDocumentPresence} from '../../../core/store/presence/useDocumentPresence'
 import {getPublishedId} from '../../../core/util/draftUtils'
-import {PaneItemPreview} from '../paneItem/PaneItemPreview'
+import {useDocumentPaneInfo} from '../../panes/document/useDocumentPaneInfo'
 import {usePaneRouter} from '../paneRouter/usePaneRouter'
 
 interface IncomingReferencePreviewProps {
@@ -25,6 +25,7 @@ export function IncomingReferencePreview(props: IncomingReferencePreviewProps) {
   const documentPresence = useDocumentPresence(publishedId)
   const documentPreviewStore = useDocumentPreviewStore()
   const {ChildLink} = usePaneRouter()
+  const {DocumentPreview} = useDocumentPaneInfo().host.components
 
   return (
     <PreviewCard
@@ -38,7 +39,7 @@ export function IncomingReferencePreview(props: IncomingReferencePreviewProps) {
       data-as="a"
       radius={2}
     >
-      <PaneItemPreview
+      <DocumentPreview
         documentPreviewStore={documentPreviewStore}
         icon={type.icon || false}
         layout="default"

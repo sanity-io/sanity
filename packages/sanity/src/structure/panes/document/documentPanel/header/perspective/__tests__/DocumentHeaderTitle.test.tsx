@@ -11,6 +11,7 @@ import {useActiveReleases} from '../../../../../../../core/releases/store/useAct
 import {useArchivedReleases} from '../../../../../../../core/releases/store/useArchivedReleases'
 import {usePerspectiveMockReturn} from '../../../../../../__mocks__/usePerspective.mock'
 import {structureUsEnglishLocaleBundle} from '../../../../../../i18n'
+import {mockDocumentEditorHost} from '../../../../__mocks__/documentEditorHost.mock'
 import {
   mockUseDocumentTitle,
   useDocumentTitleMockReturn,
@@ -83,6 +84,7 @@ describe('DocumentHeaderTitle', () => {
   const mockUseRouter = useRouter as MockedFunction<typeof useRouter>
   const defaultProps = {
     connectionState: 'connected',
+    host: mockDocumentEditorHost(),
     schemaType: {title: 'Test Schema', name: 'testSchema'},
     editState: {draft: {title: 'Test Value', _createdAt: new Date()}},
   }

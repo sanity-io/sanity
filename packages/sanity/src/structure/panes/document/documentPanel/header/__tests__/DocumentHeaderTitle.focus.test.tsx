@@ -7,9 +7,10 @@ import {beforeAll, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
 import {useDocumentTitle} from '../../../../../../document-editor/hooks/useDocumentTitle'
-import {usePane} from '../../../../../components/pane/usePane'
+import {usePaneState} from '../../../../../../document-editor/hooks/usePaneState'
 import {usePaneRouter} from '../../../../../components/paneRouter/usePaneRouter'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
+import {mockDocumentEditorHost} from '../../../__mocks__/documentEditorHost.mock'
 import {type DocumentPaneContextValue} from '../../../DocumentPaneContext'
 import {useDocumentPane} from '../../../useDocumentPane'
 import {DocumentHeaderTitle} from '../DocumentHeaderTitle'
@@ -26,8 +27,8 @@ vi.mock('../../../../../../document-editor/hooks/useDocumentTitle', () => ({
   useDocumentTitle: vi.fn(() => ({title: 'Hello', error: undefined})),
 }))
 
-vi.mock('../../../../../components/pane/usePane', () => ({
-  usePane: vi.fn(() => ({collapsed: false, isLast: true})),
+vi.mock('../../../../../../document-editor/hooks/usePaneState', () => ({
+  usePaneState: vi.fn(() => ({collapsed: false, isLast: true})),
 }))
 
 vi.mock('../../../../../components/paneRouter/usePaneRouter', () => ({
@@ -77,7 +78,7 @@ function schemaType(name: string): ObjectSchemaType {
 
 const mockUseDocumentPane = vi.mocked(useDocumentPane)
 const mockUseDocumentTitle = vi.mocked(useDocumentTitle)
-const mockUsePane = vi.mocked(usePane)
+const mockUsePaneState = vi.mocked(usePaneState)
 const mockUsePaneRouter = vi.mocked(usePaneRouter)
 
 const formView = {id: 'editor', type: 'form' as const, title: 'Editor'}
@@ -86,6 +87,7 @@ const jsonView = {id: 'json', type: 'component' as const, title: 'JSON'}
 function paneState(overrides: Partial<DocumentPaneContextValue> = {}): DocumentPaneContextValue {
   return {
     connectionState: 'connected',
+    host: mockDocumentEditorHost(),
     schemaType: schemaType('article'),
     value: {_id: 'article-1', _type: 'article', title: 'Hello'},
     activeViewId: 'editor',
@@ -108,7 +110,7 @@ describe('DocumentHeaderTitle title field focus', () => {
   beforeEach(() => {
     mockUseDocumentPane.mockReturnValue(paneState())
     mockUseDocumentTitle.mockReturnValue({title: 'Hello', error: undefined})
-    mockUsePane.mockReturnValue({collapsed: false, isLast: true} as ReturnType<typeof usePane>)
+    mockUsePaneState.mockReturnValue({collapsed: false, isLast: true})
     mockUsePaneRouter.mockReturnValue({setView: vi.fn()} as unknown as ReturnType<
       typeof usePaneRouter
     >)
@@ -237,7 +239,7 @@ describe('DocumentHeaderTitle title field focus', () => {
   it('leaves the title as text while the pane is collapsed so the click can expand it', async () => {
     const user = userEvent.setup()
     const onPaneClick = vi.fn()
-    mockUsePane.mockReturnValue({collapsed: true, isLast: true} as ReturnType<typeof usePane>)
+    mockUsePaneState.mockReturnValue({collapsed: true, isLast: true})
     const state = paneState()
     mockUseDocumentPane.mockReturnValue(state)
 

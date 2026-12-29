@@ -6,9 +6,9 @@ import {InspectInspectorValueContext} from 'sanity/_singletons'
 import {useTranslation} from 'sanity/i18n'
 import {Code, Flex} from 'ui5'
 
+import {useStudioPreference} from '../../../../../core/store/preferences/useStudioPreference'
 import {Tab} from '../../../../../ui-components/tab/Tab'
 import {structureLocaleNamespace} from '../../../../i18n'
-import {useStructureToolSetting} from '../../../../useStructureToolSetting'
 import {DocumentInspectorHeader} from '../../documentInspector/DocumentInspectorHeader'
 import {useDocumentPane} from '../../useDocumentPane'
 import {VIEW_MODE_PARSED, VIEW_MODE_RAW, VIEW_MODES} from './constants'
@@ -35,20 +35,18 @@ export function InspectInspector(props: DocumentInspectorProps) {
     [codeLineHeightVar]: `${font.code.sizes[1].lineHeight}px`,
   } as CSSProperties
 
-  const [viewModeId, onViewModeChange] = useStructureToolSetting(
-    'inspect-view-mode',
-    null,
-    VIEW_MODE_PARSED.id,
+  const {value: viewModeId, set: setViewModeId} = useStudioPreference(
+    'studio.structure-tool.inspect-view-mode',
   )
   const viewMode = VIEW_MODES.find((mode) => mode.id === viewModeId) ?? VIEW_MODE_PARSED
 
   const setParsedViewMode = useCallback(async () => {
-    await onViewModeChange(VIEW_MODE_PARSED.id)
-  }, [onViewModeChange])
+    await setViewModeId(VIEW_MODE_PARSED.id)
+  }, [setViewModeId])
 
   const setRawViewMode = useCallback(async () => {
-    await onViewModeChange(VIEW_MODE_RAW.id)
-  }, [onViewModeChange])
+    await setViewModeId(VIEW_MODE_RAW.id)
+  }, [setViewModeId])
 
   return (
     <Flex flexDirection="column" height="100%" overflow="hidden">
