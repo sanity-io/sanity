@@ -3,7 +3,7 @@ import {type DocumentSystem} from '@sanity/types'
 
 import {type TargetPerspective} from '../../perspective/types'
 import {getVersionFromId, isVersionId} from '../../util/draftUtils'
-import {formatRelativeLocaleParts} from '../../util/formatRelativeLocale'
+import {formatRelativeLocale, formatRelativeLocaleParts} from '../../util/formatRelativeLocale'
 import {isCardinalityOneRelease, isPausedCardinalityOneRelease} from '../../util/releaseUtils'
 import {type CardinalityView, type Mode} from '../tool/overview/queryParamUtils'
 import {DEFAULT_RELEASE_TYPE, LATEST} from './const'
@@ -77,7 +77,10 @@ export function formatRelativeLocalePublishDate(
   release: ReleaseDocument,
   timeZone?: string,
 ): string {
-  return formatRelativeLocalePublishDateParts(release, timeZone).text
+  const publishDate = getPublishDateFromRelease(release)
+
+  if (!publishDate) return ''
+  return formatRelativeLocale(publishDate, new Date(), timeZone)
 }
 
 /** @internal */
