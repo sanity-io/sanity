@@ -11,11 +11,17 @@ import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {INITIAL_COMPANION_DOCS} from '../../../canvas/store/createCanvasCompanionDocsStore'
 import {useCanvasCompanionDocsStore} from '../../../canvas/store/useCanvasCompanionDocsStore'
 import {useReleasesToolAvailable} from '../../../schedules/hooks/useReleasesToolAvailable'
-import {getDraftId, getPublishedId, getVersionId} from '../../../util/draftUtils'
+import {
+  getDraftId,
+  getPublishedId,
+  getVersionId,
+  isDraftId,
+  isVersionId,
+} from '../../../util/draftUtils'
 import {isPausedCardinalityOneRelease} from '../../../util/releaseUtils'
 import {useReleasesEnabled} from '../../hooks/useReleasesEnabled'
 import {useVersionContextMenu} from '../../hooks/useVersionContextMenu'
-import {LATEST, PUBLISHED} from '../../util/const'
+import {LATEST} from '../../util/const'
 import {Chip} from '../Chip'
 import {ReleaseAvatarIcon} from '../ReleaseAvatar'
 import {VersionContextMenuDialogs} from './contextMenu/VersionContextMenuDialogs'
@@ -131,8 +137,9 @@ export const VersionChip = memo(function VersionChip(props: {
     onCopyToDraftsComplete,
   })
 
-  // Every published chip menu item needs releases; scheduled drafts alone leave it empty.
-  const hasContextMenu = releasesEnabled || (releasesToolAvailable && bundleId !== PUBLISHED)
+  // With releases off only Discard can show, and it never applies to a published id.
+  const hasContextMenu =
+    releasesEnabled || (releasesToolAvailable && (isDraftId(versionId) || isVersionId(versionId)))
   const contextMenuHandler = hasContextMenu && !disabled ? handleContextMenu : undefined
 
   const isPaused = isPausedCardinalityOneRelease(release)

@@ -110,7 +110,7 @@ describe('VersionChip', () => {
   })
 
   describe('context menu', () => {
-    async function openContextMenu(bundleId: string, releasesEnabled: boolean) {
+    async function openContextMenu(bundleId: string, versionId: string, releasesEnabled: boolean) {
       const handleContextMenu = vi.fn()
       mockContextMenu(PUBLISHED, handleContextMenu)
       const wrapper = await createTestProvider({config: {releases: {enabled: releasesEnabled}}})
@@ -121,7 +121,7 @@ describe('VersionChip', () => {
           text="Chip"
           tone="neutral"
           onClick={noop}
-          contextValues={{...contextValues, bundleId}}
+          contextValues={{...contextValues, bundleId, versionId}}
         />,
         {wrapper},
       )
@@ -131,17 +131,27 @@ describe('VersionChip', () => {
     }
 
     it('does not open on the published chip when releases are disabled', async () => {
-      const handleContextMenu = await openContextMenu('published', false)
+      const handleContextMenu = await openContextMenu('published', 'foo', false)
       expect(handleContextMenu).not.toHaveBeenCalled()
     })
 
     it('opens on the draft chip when releases are disabled', async () => {
-      const handleContextMenu = await openContextMenu('draft', false)
+      const handleContextMenu = await openContextMenu('draft', 'drafts.foo', false)
+      expect(handleContextMenu).toHaveBeenCalledOnce()
+    })
+
+    it('does not open on the draft chip when there is no draft and releases are disabled', async () => {
+      const handleContextMenu = await openContextMenu('draft', 'foo', false)
+      expect(handleContextMenu).not.toHaveBeenCalled()
+    })
+
+    it('opens on a release chip when releases are disabled', async () => {
+      const handleContextMenu = await openContextMenu('rabc', 'versions.rabc.foo', false)
       expect(handleContextMenu).toHaveBeenCalledOnce()
     })
 
     it('opens on the published chip when releases are enabled', async () => {
-      const handleContextMenu = await openContextMenu('published', true)
+      const handleContextMenu = await openContextMenu('published', 'foo', true)
       expect(handleContextMenu).toHaveBeenCalledOnce()
     })
   })
