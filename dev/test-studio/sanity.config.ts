@@ -60,6 +60,7 @@ import {listenerFloodTool} from './plugins/listener-flood/plugin'
 import {presenceDebug} from './plugins/presence-debug/plugin'
 import {routerDebugTool} from './plugins/router-debug/plugin'
 import {styleOutline} from './plugins/style-outline/plugin'
+import {webMcpDemo} from './plugins/webmcp-demo/plugin'
 import {webMcp} from './plugins/webmcp/plugin'
 import {PokeballIcon} from './pokemon/PokeballIcon'
 import {pokemonSchemaTypes} from './pokemon/schema'
@@ -447,9 +448,16 @@ const defaultWorkspace = defineConfig({
   },
 })
 
-/** `/test`, with a release metadata field. `/test-oauth` is the same, with OAuth sign-in. */
+/**
+ * `/test`, with a release metadata field and WebMCP. `/test-oauth` is the same, with OAuth sign-in.
+ */
 const testWorkspace = {
   ...defaultWorkspace,
+  plugins: [...(defaultWorkspace.plugins ?? []), webMcpDemo()],
+  beta: {
+    ...defaultWorkspace.beta,
+    webmcp: {enabled: true},
+  },
   releases: {
     ...defaultWorkspace.releases,
     metadata: {

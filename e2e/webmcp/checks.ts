@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 
 import {expect, type Page} from '@playwright/test'
 
+import {WORKSPACE_PATH} from './config'
 import {type Fixture} from './dataset'
 import {type PageToolClient} from './mcpClient'
 import {getNameInput} from './studio'
@@ -21,6 +22,18 @@ export interface Check {
 
 /** Checks run in order against one document. */
 export const checks: Check[] = [
+  {
+    name: 'returns the workspace the Studio has open',
+    tool: 'studio_get_context',
+    run: async ({tools}) => {
+      const {status, output} = await tools.callTool('studio_get_context', {})
+      assert.equal(status, 'Completed')
+      // The workspace at `/test` has no name of its own, so the Studio calls it `default`
+      assert.partialDeepStrictEqual(output, {
+        workspace: {name: 'default', basePath: WORKSPACE_PATH, dataset: 'test'},
+      })
+    },
+  },
   {
     name: 'returns the document the Studio has open',
     tool: 'get_document',

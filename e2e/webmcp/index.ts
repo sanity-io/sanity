@@ -1,7 +1,7 @@
 import {parseArgs} from 'node:util'
 
 import {checks} from './checks'
-import {CONTROL_WORKSPACE_PATH, WORKSPACE_PATH} from './config'
+import {CONTROL_WORKSPACE_PATH, STUDIO_TOOL_PREFIX, WORKSPACE_PATH} from './config'
 import {defineFixture, removeStaleFixtures} from './dataset'
 import {connectMcpClient} from './mcpClient'
 import {createRecording} from './recording'
@@ -98,14 +98,21 @@ const main = async (): Promise<boolean> => {
   console.log(`\nNegative control against ${CONTROL_WORKSPACE_PATH}: every check must fail`)
   const controlPage = await openDocument(context, CONTROL_WORKSPACE_PATH, fixture.documentId)
   const revisionBefore = (await fixture.readDraft())?._rev
+  const controlTools = await mcp.forPage(controlPage.url())
   const controlOutcomes = await runChecks(checks, {
-    tools: await mcp.forPage(controlPage.url()),
+    tools: controlTools,
     page: controlPage,
     fixture,
   })
   report(controlOutcomes)
+  // Read after the checks, which wait for tools to register
+  const studioTools = (await controlTools.listTools())
+    .map((tool) => tool.name)
+    .filter((name) => name.startsWith(STUDIO_TOOL_PREFIX))
+  console.log(`  ${STUDIO_TOOL_PREFIX} tools listed: ${studioTools.join(', ') || 'none'}`)
 
   const isControlValid =
+    studioTools.length === 0 &&
     controlOutcomes.every((outcome) => outcome.type === 'not-listed') &&
     (await fixture.readDraft())?._rev === revisionBefore
   const isPassing = outcomes.every((outcome) => outcome.type === 'passed')

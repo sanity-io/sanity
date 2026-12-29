@@ -31,7 +31,8 @@ MCP SDK client -- stdio --> chrome-devtools-mcp -- DevTools protocol --> Chromiu
 - Nothing is polyfilled.
 
 The negative control runs the same checks against `/stega`, which has the same project, dataset and
-schema as `/test` but not the `webMcp()` plugin. Do not add the plugin to that workspace.
+schema as `/test` but neither the `webMcp()` plugin nor `beta.webmcp.enabled`. It also fails if that
+page lists any `studio_` tool. Do not add the plugin or the flag to that workspace.
 
 ## Data
 
@@ -40,6 +41,9 @@ with `webmcp-poc-`, and deletes them after every run. Leftovers from a killed ru
 next run once they are an hour old.
 
 ## Add a tool
+
+Tools named `studio_*` are part of Studio and live in `packages/sanity/src/core/webmcp/tools`. The
+steps below add a tool to the test Studio's own `webMcp()` plugin instead.
 
 1. Create `dev/test-studio/plugins/webmcp/tools/<name>.ts` that exports a `CreateWebMcpTool`. Copy
    `getDocument.ts` for a read or `setStringField.ts` for a write.
