@@ -3,6 +3,7 @@ import {afterEach, beforeAll, describe, expect, test, vi} from 'vitest'
 
 import {getMockWorkspace} from '../../../../../test/testUtils/getMockWorkspaceFromConfig'
 import {type Workspace} from '../../../config/types'
+import {RESOLVE_INITIAL_VALUE_TIMEOUT_MS} from '../../../templates/resolve'
 import {defineCapability} from '../../defineCapability'
 import {type CapabilityInputField, type WebMcpRuntime} from '../../types'
 import {validateInput} from '../validateInput'
@@ -40,6 +41,7 @@ beforeAll(async () => {
 })
 
 afterEach(() => {
+  vi.useRealTimers()
   vi.restoreAllMocks()
 })
 
@@ -339,6 +341,59 @@ describe('validateInput', () => {
     await expect(validate([fixed], {})).resolves.toEqual({isValid: true, input: {a: 'x'}})
     await expect(validate([conditional, note], {a: 'y', note: 'z'})).resolves.toEqual(issue)
     await expect(validate([conditional, note], {a: 'y'})).resolves.toMatchObject({isValid: true})
+  })
+
+  test('stops waiting for an initial value that never arrives', async () => {
+    vi.useFakeTimers()
+    vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    const field = defineField({
+      name: 'a',
+      type: 'string',
+      initialValue: () => new Promise<string>(() => undefined),
+    })
+
+    const result = validate([field], {})
+    await vi.advanceTimersByTimeAsync(RESOLVE_INITIAL_VALUE_TIMEOUT_MS)
+    await expect(result).resolves.toEqual(
+      invalid('a', 'The default could not be worked out. Provide a string.'),
+    )
+  })
+
+  test('stops waiting for an initial value when the call is aborted', async () => {
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    const controller = new AbortController()
+    const field = defineField({
+      name: 'a',
+      type: 'string',
+      initialValue: () => {
+        setTimeout(() => controller.abort(new Error('Cancelled')))
+        return new Promise<string>(() => undefined)
+      },
+    })
+
+    await expect(validate([field], {}, {signal: controller.signal})).rejects.toThrow('Cancelled')
+    expect(logged).not.toHaveBeenCalled()
+  })
+
+  test('blocks the call when a condition of the field throws', async () => {
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    const fail = () => {
+      throw new Error('Broken')
+    }
+    const readOnly = defineField({name: 'a', type: 'string', readOnly: fail})
+    const rules = defineField({
+      name: 'a',
+      type: 'string',
+      validation: (rule, ruleContext) => (ruleContext ? fail() : rule),
+    })
+
+    await expect(validate([readOnly], {a: 'x'})).resolves.toEqual(
+      invalid('a', 'Could not check whether this field is read-only. Leave "a" out.'),
+    )
+    await expect(validate([rules], {a: 'x'})).resolves.toEqual(
+      invalid('', 'The rules could not be checked, so another value may not help.'),
+    )
+    expect(logged).toHaveBeenCalledTimes(2)
   })
 
   test('stops when the call is aborted', async () => {

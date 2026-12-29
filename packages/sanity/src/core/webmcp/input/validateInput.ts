@@ -1,10 +1,10 @@
 import {type RuleSpec, type ValidationMarker} from '@sanity/types'
 import {validationMarkerCodes} from '@sanity/validation'
 import {validateItem, type ValidationScheduling} from '@sanity/validation/_internal'
-import {BehaviorSubject} from 'rxjs'
+import {BehaviorSubject, firstValueFrom, from, fromEvent, map, merge, NEVER, timeout} from 'rxjs'
 
 import {resolveConditionalProperty} from '../../form/store/conditional-property/resolveConditionalProperty'
-import {resolveValue} from '../../templates/resolve'
+import {RESOLVE_INITIAL_VALUE_TIMEOUT_MS, resolveValue} from '../../templates/resolve'
 import {isRecord} from '../../util/isRecord'
 import {type CapabilityInputField, type InputValidationResult, type WebMcpRuntime} from '../types'
 import {
@@ -80,10 +80,25 @@ const checkValues = (values: InputValues, {fields}: CompiledInput): InputIssue[]
     return message ? [{field: field.name, message}] : []
   })
 
+/** A resolver may never settle, for example when its request is stuck. */
+const settleInTime = <T>(promise: Promise<T>, signal: AbortSignal | undefined): Promise<T> => {
+  const aborted$ = signal
+    ? fromEvent(signal, 'abort').pipe(
+        map((): never => {
+          throw signal.reason
+        }),
+      )
+    : NEVER
+  return firstValueFrom(
+    merge(from(promise), aborted$).pipe(timeout(RESOLVE_INITIAL_VALUE_TIMEOUT_MS)),
+  )
+}
+
 const resolveDefaults = async (
   values: InputValues,
   {fields}: CompiledInput,
   workspace: Workspace,
+  signal: AbortSignal | undefined,
 ): Promise<{defaults: InputValues; issues: InputIssue[]}> => {
   const {projectId, dataset, schema, currentUser, getClient} = workspace
   const defaults: InputValues = {}
@@ -95,11 +110,15 @@ const resolveDefaults = async (
       .map(async ({name, definition, kind}) => {
         try {
           const context = {projectId, dataset, schema, currentUser, getClient}
-          const value: unknown = await resolveValue(definition.initialValue, {}, context)
+          const value: unknown = await settleInTime(
+            resolveValue(definition.initialValue, {}, context),
+            signal,
+          )
           if (isEmptyValue(value)) return
           if (!kind.isValid(value)) throw new Error('The initial value has the wrong type')
           defaults[name] = value
         } catch (error) {
+          signal?.throwIfAborted()
           console.error(`The initial value of input field "${name}" could not be used`, error)
           issues.push({
             field: name,
@@ -117,17 +136,26 @@ const checkReadOnly = (
   {fields}: CompiledInput,
   {currentUser}: Workspace,
 ): InputIssue[] =>
-  [...fields.values()]
-    .filter(({name, definition}) => {
-      if (!Object.hasOwn(provided, name)) return false
-      return resolveConditionalProperty(definition.readOnly, {
+  [...fields.values()].flatMap(({name, definition}) => {
+    if (!Object.hasOwn(provided, name)) return []
+    try {
+      const isReadOnly = resolveConditionalProperty(definition.readOnly, {
         parent: input,
         value: input[name],
         currentUser,
         path: [name],
       })
-    })
-    .map(({name}) => ({field: name, message: `Read-only. Leave "${name}" out.`}))
+      return isReadOnly ? [{field: name, message: `Read-only. Leave "${name}" out.`}] : []
+    } catch (error) {
+      console.error(`The "readOnly" function of input field "${name}" failed`, error)
+      return [
+        {
+          field: name,
+          message: `Could not check whether this field is read-only. Leave "${name}" out.`,
+        },
+      ]
+    }
+  })
 
 const explainMarker = (code: string | undefined, field: CompiledInputField): string => {
   if (code === validationMarkerCodes.valueRequired) return `Provide ${field.kind.label}.`
@@ -216,7 +244,12 @@ export const validateInput = async (
   if (shapeIssues.length > 0) return invalid(shapeIssues)
 
   const {workspace} = runtime.getStudioState()
-  const {defaults, issues: defaultIssues} = await resolveDefaults(provided, compiled, workspace)
+  const {defaults, issues: defaultIssues} = await resolveDefaults(
+    provided,
+    compiled,
+    workspace,
+    signal,
+  )
   signal?.throwIfAborted()
   if (defaultIssues.length > 0) return invalid(defaultIssues)
 
@@ -224,6 +257,15 @@ export const validateInput = async (
   const readOnlyIssues = checkReadOnly(provided, complete, compiled, workspace)
   if (readOnlyIssues.length > 0) return invalid(readOnlyIssues)
 
-  const ruleIssues = await checkRules(complete, compiled, workspace, signal)
-  return ruleIssues.length > 0 ? invalid(ruleIssues) : {isValid: true, input: complete}
+  try {
+    const ruleIssues = await checkRules(complete, compiled, workspace, signal)
+    return ruleIssues.length > 0 ? invalid(ruleIssues) : {isValid: true, input: complete}
+  } catch (error) {
+    signal?.throwIfAborted()
+    // A custom rule that throws becomes an issue, but a `validation` function that throws does not.
+    console.error('The validation rules of the input fields failed', error)
+    return invalid([
+      {field: '', message: 'The rules could not be checked, so another value may not help.'},
+    ])
+  }
 }
