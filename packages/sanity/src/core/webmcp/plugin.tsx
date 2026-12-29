@@ -1,10 +1,10 @@
-import {lazy, Suspense, useState} from 'react'
+import {lazy, useState} from 'react'
 import {WebMcpRuntimeContext} from 'sanity/_singletons'
 
-import {ErrorBoundary} from '../../ui-components/errorBoundary/ErrorBoundary'
 import {definePlugin} from '../config/definePlugin'
 import {type ProviderProps} from '../config/studio/types'
 import {useWorkspace} from '../studio/workspace'
+import {WebMcpBoundary} from './components/WebMcpBoundary'
 import {hasAgentToolApi} from './hasAgentToolApi'
 import {webmcpUsEnglishLocaleBundle} from './i18n'
 import {getCapabilityDocumentActions} from './surfaces/documentAction'
@@ -19,20 +19,16 @@ const WebMcpStudioProvider = (props: ProviderProps) => {
   const {beta, capabilities = []} = useWorkspace()
   const [hasApi] = useState(hasAgentToolApi)
   const [runtime, setRuntime] = useState<WebMcpRuntime | null>(null)
-  const [hasFailed, setHasFailed] = useState(false)
   const isOfferedToAgents = hasApi && beta?.webmcp?.enabled !== false
-  const isNeeded = (isOfferedToAgents || capabilities.length > 0) && !hasFailed
+  const isNeeded = isOfferedToAgents || capabilities.length > 0
 
   return (
     <WebMcpRuntimeContext value={runtime}>
       {props.renderDefault(props)}
       {isNeeded ? (
-        // Every Studio gets this without asking for it, so a failure must not take the Studio down
-        <ErrorBoundary onCatch={() => setHasFailed(true)}>
-          <Suspense fallback={null}>
-            <WebMcpRoot isOfferedToAgents={isOfferedToAgents} onRuntimeChange={setRuntime} />
-          </Suspense>
-        </ErrorBoundary>
+        <WebMcpBoundary>
+          <WebMcpRoot onRuntimeChange={setRuntime} />
+        </WebMcpBoundary>
       ) : null}
     </WebMcpRuntimeContext>
   )

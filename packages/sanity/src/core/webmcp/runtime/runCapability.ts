@@ -8,6 +8,14 @@ import {
 } from '../types'
 
 /**
+ * Whether `runCapability` can run anything. While it cannot, no capability is offered to agents.
+ * Delete it together with the stub below: `tools/createStudioTools.ts` is its only user.
+ *
+ * @internal
+ */
+export const isCapabilityRuntimeReady: boolean = false
+
+/**
  * Resolves the target, then runs guards, input validation, `check`, confirmation and `check` again
  * before `run`. Blocks every call for now.
  *

@@ -1,5 +1,6 @@
 import {isRecord} from '../../util/isRecord'
 import {type AgentToolHost} from '../types'
+import {createExecuteCallback} from './createExecuteCallback'
 
 /**
  * `document.modelContext`, the API as Chrome ships it.
@@ -28,7 +29,7 @@ export const createModelContextHost = (): AgentToolHost | null => {
             consequentialHint: effect === 'consequential',
             untrustedContentHint: Boolean(tool.isOutputUntrusted),
           },
-          execute: async (input: unknown) => tool.execute(isRecord(input) ? input : {}, {}),
+          execute: createExecuteCallback(tool),
         },
         {signal},
       )

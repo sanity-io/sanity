@@ -6,11 +6,13 @@ import {afterEach, describe, expect, test, vi} from 'vitest'
 import {createTestProvider} from '../../../../test/testUtils/TestProvider'
 import {type ProviderProps} from '../../config/studio/types'
 import {type SingleWorkspace} from '../../config/types'
+import {AgentTools} from '../components/AgentTools'
 import type * as WebMcpRootModule from '../components/WebMcpRoot.lazy'
 import {defineCapability} from '../defineCapability'
 import {webmcp} from '../plugin'
 
-const {rootLoaded, rootRendered} = vi.hoisted(() => ({
+const {registrarLoaded, rootLoaded, rootRendered} = vi.hoisted(() => ({
+  registrarLoaded: vi.fn(),
   rootLoaded: vi.fn(),
   rootRendered: vi.fn(),
 }))
@@ -24,6 +26,11 @@ vi.mock('../components/WebMcpRoot.lazy', async (importOriginal) => {
       return <WebMcpRoot {...props} />
     },
   }
+})
+
+vi.mock('../components/AgentRegistrar.lazy', (importOriginal) => {
+  registrarLoaded()
+  return importOriginal()
 })
 
 const WebMcpStudioProvider = webmcp().studio!.components!.provider!
@@ -47,6 +54,7 @@ const renderPlugin = async (config: Partial<SingleWorkspace> = {}) => {
       <WebMcpStudioProvider renderDefault={renderDefault}>
         <span>studio</span>
         <Runtime />
+        <AgentTools />
       </WebMcpStudioProvider>
     </TestProvider>,
   )
@@ -73,6 +81,7 @@ describe('webmcp plugin', () => {
 
     expect(screen.getByText('studio')).toBeInTheDocument()
     expect(rootLoaded).not.toHaveBeenCalled()
+    expect(registrarLoaded).not.toHaveBeenCalled()
   })
 
   test('registers Studio tools without any configuration', async () => {
@@ -85,6 +94,22 @@ describe('webmcp plugin', () => {
         expect.objectContaining({signal: expect.any(AbortSignal)}),
       ),
     )
+  })
+
+  test('offers no tools while the Studio layout is not shown', async () => {
+    const registerTool = stubModelContext()
+    const TestProvider = await createTestProvider()
+    render(
+      <TestProvider>
+        <WebMcpStudioProvider renderDefault={renderDefault}>
+          <span>Accept the policy first</span>
+          <Runtime />
+        </WebMcpStudioProvider>
+      </TestProvider>,
+    )
+
+    expect(await screen.findByText('runtime: ready')).toBeInTheDocument()
+    expect(registerTool).not.toHaveBeenCalled()
   })
 
   test('serves capabilities to the UI in browsers without WebMCP', async () => {

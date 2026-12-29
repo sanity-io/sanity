@@ -59,6 +59,10 @@ vi.mock('../StudioErrorBoundary', () => ({
   StudioErrorBoundary: ({children}: {children: React.ReactNode}) => <>{children}</>,
 }))
 
+vi.mock('../../webmcp/components/AgentTools', () => ({
+  AgentTools: () => null,
+}))
+
 vi.mock('../unclaimedProject/UnclaimedProjectNudge', () => ({
   UnclaimedProjectNudge: () => null,
 }))

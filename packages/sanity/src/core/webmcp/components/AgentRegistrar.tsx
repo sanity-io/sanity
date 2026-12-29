@@ -1,29 +1,39 @@
-import {useEffect} from 'react'
+import {useEffect, useState} from 'react'
 
-import {agentToolFactories} from '../tools'
-import {type AgentToolHost, type WebMcpRuntime} from '../types'
+import {useWorkspace} from '../../studio/workspace'
+import {createToolRegistrar} from '../browser/createToolRegistrar'
+import {getAgentToolHost} from '../browser/getAgentToolHost'
+import {createStudioTools} from '../tools/createStudioTools'
+import {type Capability, type WebMcpRuntime} from '../types'
 
 interface AgentRegistrarProps {
-  host: AgentToolHost
   runtime: WebMcpRuntime
 }
 
-/** @internal */
-export const AgentRegistrar = ({host, runtime}: AgentRegistrarProps) => {
-  useEffect(() => {
-    const controller = new AbortController()
-    const {signal} = controller
-    const tools = agentToolFactories.flatMap((createTool) => createTool(runtime) ?? [])
+const NO_CAPABILITIES: readonly Capability[] = []
 
-    for (const tool of tools) {
-      host.register(tool, {signal}).catch((error: unknown) => {
-        if (!signal.aborted) {
-          console.error(`Could not register the WebMCP tool "${tool.name}"`, error)
-        }
-      })
+/**
+ * Offers the workspace's tools, and those of mounted components, while it is mounted and visible.
+ *
+ * @internal
+ */
+export const AgentRegistrar = ({runtime}: AgentRegistrarProps) => {
+  const [host] = useState(getAgentToolHost)
+  const {capabilities = NO_CAPABILITIES} = useWorkspace()
+
+  useEffect(() => {
+    if (!host) return undefined
+
+    const registrar = createToolRegistrar(host)
+    const studioTools = createStudioTools(runtime, capabilities)
+    const subscription = runtime.componentTools.items$.subscribe((componentTools) =>
+      registrar.sync([...studioTools, ...componentTools]),
+    )
+    return () => {
+      subscription.unsubscribe()
+      registrar.dispose()
     }
-    return () => controller.abort()
-  }, [host, runtime])
+  }, [host, runtime, capabilities])
 
   return null
 }

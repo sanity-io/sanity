@@ -25,6 +25,7 @@ import {type ActiveToolLayoutProps} from '../config/studio/types'
 import {type Tool} from '../config/types'
 import {DocumentLimitsUpsellPanel} from '../limits/context/documents/DocumentLimitsUpsellPanel'
 import {isDocumentLimitError} from '../limits/context/documents/isDocumentLimitError'
+import {AgentTools} from '../webmcp/components/AgentTools'
 import {StudioReadyMeasured} from './__telemetry__/bootstrap.telemetry'
 import {useMountedTools} from './mountedTools/useMountedTools'
 import {useNetworkProtocolCheck} from './networkCheck/useNetworkProtocolCheck'
@@ -287,6 +288,7 @@ export function StudioLayoutComponent() {
           </StudioErrorBoundary>
         )}
       </Flex>
+      <AgentTools />
     </MountedToolsContext.Provider>
   )
 }
