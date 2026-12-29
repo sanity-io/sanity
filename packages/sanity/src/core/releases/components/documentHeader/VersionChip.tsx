@@ -11,8 +11,15 @@ import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {INITIAL_COMPANION_DOCS} from '../../../canvas/store/createCanvasCompanionDocsStore'
 import {useCanvasCompanionDocsStore} from '../../../canvas/store/useCanvasCompanionDocsStore'
 import {useReleasesToolAvailable} from '../../../schedules/hooks/useReleasesToolAvailable'
-import {getDraftId, getPublishedId, getVersionId} from '../../../util/draftUtils'
+import {
+  getDraftId,
+  getPublishedId,
+  getVersionId,
+  isDraftId,
+  isVersionId,
+} from '../../../util/draftUtils'
 import {isPausedCardinalityOneRelease} from '../../../util/releaseUtils'
+import {useReleasesEnabled} from '../../hooks/useReleasesEnabled'
 import {useVersionContextMenu} from '../../hooks/useVersionContextMenu'
 import {LATEST} from '../../util/const'
 import {Chip} from '../Chip'
@@ -91,6 +98,7 @@ export const VersionChip = memo(function VersionChip(props: {
     },
   } = props
   const releasesToolAvailable = useReleasesToolAvailable()
+  const releasesEnabled = useReleasesEnabled()
   const isLinked = useVersionIsLinked(documentGroupId, bundleId)
   const chipRef = useRef<HTMLSpanElement | null>(null)
 
@@ -129,7 +137,10 @@ export const VersionChip = memo(function VersionChip(props: {
     onCopyToDraftsComplete,
   })
 
-  const contextMenuHandler = disabled || !releasesToolAvailable ? undefined : handleContextMenu
+  // With releases off only Discard can show, and it never applies to a published id.
+  const hasContextMenu =
+    releasesEnabled || (releasesToolAvailable && (isDraftId(versionId) || isVersionId(versionId)))
+  const contextMenuHandler = hasContextMenu && !disabled ? handleContextMenu : undefined
 
   const isPaused = isPausedCardinalityOneRelease(release)
   // Draft chips may act on the published document when no draft exists (so "add

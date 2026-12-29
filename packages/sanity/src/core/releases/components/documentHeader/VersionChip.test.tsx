@@ -1,4 +1,4 @@
-import {render, screen, within} from '@testing-library/react'
+import {fireEvent, render, screen, within} from '@testing-library/react'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
@@ -30,10 +30,13 @@ const emptyMenuAction = {
   disabled: false,
 }
 
-function mockContextMenu(sourceReleasePerspective: typeof LATEST | typeof PUBLISHED) {
+function mockContextMenu(
+  sourceReleasePerspective: typeof LATEST | typeof PUBLISHED,
+  handleContextMenu: () => void = noop,
+) {
   mockUseVersionContextMenu.mockReturnValue({
     contextMenu: {open: false},
-    handleContextMenu: noop,
+    handleContextMenu,
     closeContextMenu: noop,
     popoverRef: {current: null},
     referenceElement: null,
@@ -59,6 +62,28 @@ function mockContextMenu(sourceReleasePerspective: typeof LATEST | typeof PUBLIS
     },
     sourceReleasePerspective,
   })
+}
+
+async function openContextMenu(bundleId: string, versionId: string, releasesEnabled: boolean) {
+  const handleContextMenu = vi.fn()
+  mockContextMenu(PUBLISHED, handleContextMenu)
+  const wrapper = await createTestProvider({
+    config: {releases: {enabled: releasesEnabled}, scheduledDrafts: {enabled: true}},
+  })
+
+  render(
+    <VersionChip
+      selected={false}
+      text="Chip"
+      tone="neutral"
+      onClick={noop}
+      contextValues={{...contextValues, bundleId, versionId}}
+    />,
+    {wrapper},
+  )
+
+  fireEvent.contextMenu(screen.getByRole('button', {name: 'Chip'}))
+  return handleContextMenu
 }
 
 describe('VersionChip', () => {
@@ -104,5 +129,41 @@ describe('VersionChip', () => {
 
     const chip = screen.getByRole('button', {name: 'Published'})
     expect(within(chip).getByTestId('release-avatar-positive')).toBeInTheDocument()
+  })
+
+  describe('context menu', () => {
+    it('does not open on the published chip when releases are disabled', async () => {
+      const handleContextMenu = await openContextMenu('published', 'foo', false)
+      expect(handleContextMenu).not.toHaveBeenCalled()
+    })
+
+    it('opens on the draft chip when releases are disabled', async () => {
+      const handleContextMenu = await openContextMenu('draft', 'drafts.foo', false)
+      expect(handleContextMenu).toHaveBeenCalledOnce()
+    })
+
+    it('does not open on the draft chip when there is no draft and releases are disabled', async () => {
+      const handleContextMenu = await openContextMenu('draft', 'foo', false)
+      expect(handleContextMenu).not.toHaveBeenCalled()
+    })
+
+    it('opens on a release chip when releases are disabled', async () => {
+      const handleContextMenu = await openContextMenu('rabc', 'versions.rabc.foo', false)
+      expect(handleContextMenu).toHaveBeenCalledOnce()
+    })
+
+    it('opens on a scheduled draft chip when releases are disabled', async () => {
+      const handleContextMenu = await openContextMenu(
+        'rscheduled',
+        'versions.rscheduled.foo',
+        false,
+      )
+      expect(handleContextMenu).toHaveBeenCalledOnce()
+    })
+
+    it('opens on the published chip when releases are enabled', async () => {
+      const handleContextMenu = await openContextMenu('published', 'foo', true)
+      expect(handleContextMenu).toHaveBeenCalledOnce()
+    })
   })
 })
