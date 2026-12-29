@@ -660,8 +660,8 @@ const CommentsPortableTextInputInner = memo(function CommentsPortableTextInputIn
         <AnimatePresence>
           {showFloatingButton && !showFloatingInput && (
             <FloatingButtonPopover
+              boundaryElement={selectionScrollParent}
               disabled={currentSelectionIsOverlapping || Boolean(addonDatasetError)}
-              floatingBoundary={selectionScrollParent}
               onClick={handleSelectCurrentSelection}
               onClickOutside={resetStates}
               referenceElement={selectionReferenceElement}

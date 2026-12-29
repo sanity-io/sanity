@@ -19,14 +19,14 @@ const VARIANTS: Variants = {
 
 interface FloatingButtonPopoverProps {
   disabled: boolean
-  floatingBoundary?: PopoverProps['floatingBoundary']
+  boundaryElement?: HTMLElement | null
   onClick: () => void
   onClickOutside: (e: MouseEvent) => void
   referenceElement: PopoverProps['referenceElement']
 }
 
 export function FloatingButtonPopover(props: FloatingButtonPopoverProps) {
-  const {disabled, floatingBoundary, onClick, onClickOutside, referenceElement} = props
+  const {boundaryElement, disabled, onClick, onClickOutside, referenceElement} = props
   const buttonRef = useRef<HTMLButtonElement | null>(null)
   const {t} = useTranslation(commentsLocaleNamespace)
 
@@ -56,11 +56,12 @@ export function FloatingButtonPopover(props: FloatingButtonPopoverProps) {
       content={content}
       contentEditable={false}
       fallbackPlacements={POPOVER_FALLBACK_PLACEMENTS}
-      floatingBoundary={floatingBoundary}
+      floatingBoundary={boundaryElement}
       open
       padding={1}
       placement="bottom"
       portal
+      referenceBoundary={boundaryElement}
       referenceElement={referenceElement}
     />
   )

@@ -1,4 +1,5 @@
 import {configure} from '@chromatic-com/vitest'
+import {BoundaryElementProvider} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {AnimatePresence} from 'motion/react'
 import {useMemo, useState} from 'react'
@@ -15,6 +16,7 @@ import {FloatingButtonPopover} from '../FloatingButtonPopover'
 const SCHEMA_TYPES: [] = []
 const LINES = Array.from({length: 30}, (_, index) => `Line ${index + 1}`)
 const EDITOR_HEIGHT = 120
+const TOOLBAR_HEIGHT = 40
 
 const IMPLEMENTATIONS = [
   {name: 'comments', FloatingButtonPopover, createSelectionEndReferenceElement},
@@ -35,51 +37,70 @@ function selectLines(container: HTMLElement, firstLine: number, lastLine: number
   return range
 }
 
+function selectLinesUpToNextLineStart(
+  container: HTMLElement,
+  firstLine: number,
+  lastLine: number,
+): Range {
+  const range = selectLines(container, firstLine, lastLine)
+  const nextLine = container.querySelectorAll('p')[lastLine + 1]
+  range.setEnd(nextLine.firstChild as Text, 0)
+  return range
+}
+
 function ScrollableEditorHarness({
+  endsAtNextLineStart = false,
   firstLine,
   implementation,
   lastLine,
 }: {
+  endsAtNextLineStart?: boolean
   firstLine: number
   implementation: Implementation
   lastLine: number
 }) {
   const {FloatingButtonPopover: Popover, createSelectionEndReferenceElement: createReference} =
     implementation
+  const [inputRoot, setInputRoot] = useState<HTMLDivElement | null>(null)
   const [scrollContainer, setScrollContainer] = useState<HTMLDivElement | null>(null)
 
-  const referenceElement = useMemo(
-    () =>
-      scrollContainer ? createReference(selectLines(scrollContainer, firstLine, lastLine)) : null,
-    [createReference, firstLine, lastLine, scrollContainer],
-  )
+  const referenceElement = useMemo(() => {
+    if (!scrollContainer) return null
+    const select = endsAtNextLineStart ? selectLinesUpToNextLineStart : selectLines
+    return createReference(select(scrollContainer, firstLine, lastLine))
+  }, [createReference, endsAtNextLineStart, firstLine, lastLine, scrollContainer])
 
   return (
     <TestWrapper schemaTypes={SCHEMA_TYPES}>
       <div style={{paddingTop: 200, paddingBottom: 200}}>
-        <div
-          data-testid="editor-scroll-container"
-          ref={setScrollContainer}
-          style={{height: EDITOR_HEIGHT, overflowY: 'auto'}}
-        >
-          {LINES.map((line) => (
-            <p key={line} style={{margin: 0, lineHeight: '20px'}}>
-              {line}
-            </p>
-          ))}
+        <div ref={setInputRoot}>
+          <div style={{height: TOOLBAR_HEIGHT}}>Toolbar</div>
+          <div
+            data-testid="editor-scroll-container"
+            ref={setScrollContainer}
+            style={{height: EDITOR_HEIGHT, overflowY: 'auto'}}
+          >
+            {LINES.map((line) => (
+              <p key={line} style={{margin: 0, lineHeight: '20px'}}>
+                {line}
+              </p>
+            ))}
+          </div>
         </div>
       </div>
-      <AnimatePresence>
-        {referenceElement && (
-          <Popover
-            disabled={false}
-            floatingBoundary={scrollContainer}
-            onClick={noop}
-            onClickOutside={noop}
-            referenceElement={referenceElement}
-          />
-        )}
-      </AnimatePresence>
+      <BoundaryElementProvider element={inputRoot}>
+        <AnimatePresence>
+          {referenceElement && (
+            <Popover
+              boundaryElement={scrollContainer}
+              disabled={false}
+              onClick={noop}
+              onClickOutside={noop}
+              referenceElement={referenceElement}
+            />
+          )}
+        </AnimatePresence>
+      </BoundaryElementProvider>
     </TestWrapper>
   )
 }
@@ -158,6 +179,42 @@ describe.each(IMPLEMENTATIONS)(
       await scrollEditorTo(300)
 
       await expect.element(button).not.toBeVisible()
+    })
+
+    test('hides the button while the end of the selection is scrolled just behind the toolbar', async () => {
+      await render(
+        <ScrollableEditorHarness firstLine={0} implementation={implementation} lastLine={2} />,
+      )
+      const button = page.getByTestId('inline-comment-button')
+      await expect.element(button).toBeVisible()
+
+      await scrollEditorTo(TOOLBAR_HEIGHT * 2)
+
+      await expect.element(button).not.toBeVisible()
+    })
+
+    test('anchors the button to the last selected line when the selection ends at the start of the next line', async () => {
+      await render(
+        <ScrollableEditorHarness
+          endsAtNextLineStart
+          firstLine={0}
+          implementation={implementation}
+          lastLine={1}
+        />,
+      )
+      const button = page.getByTestId('inline-comment-button')
+      await expect.element(button).toBeVisible()
+      const nextLine = page
+        .getByTestId('editor-scroll-container')
+        .element()
+        .querySelectorAll('p')[2]
+
+      await expect
+        .poll(
+          () =>
+            button.element().getBoundingClientRect().top < nextLine.getBoundingClientRect().bottom,
+        )
+        .toBe(true)
     })
   },
 )

@@ -105,7 +105,8 @@ export function getCurrentSelectionRange(): Range | null {
 }
 
 function getRangeEndRect(range: Range): DOMRect {
-  return Array.from(range.getClientRects()).at(-1) ?? range.getBoundingClientRect()
+  const lineRects = Array.from(range.getClientRects()).filter(({width}) => width > 0)
+  return lineRects.at(-1) ?? range.getBoundingClientRect()
 }
 
 export function getRangeEndElement(range: Range): Element | null {
