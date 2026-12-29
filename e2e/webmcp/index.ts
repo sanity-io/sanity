@@ -6,7 +6,8 @@ import {defineFixture, removeStaleFixtures} from './dataset'
 import {connectMcpClient} from './mcpClient'
 import {createRecording} from './recording'
 import {type CheckOutcome, runChecks} from './runChecks'
-import {ensureStudio, launchStudioBrowser, openDocument} from './studio'
+import {type Scenario, type ScenarioContext, scenarios} from './scenarios'
+import {createStudioContext, ensureStudio, launchStudioBrowser, openDocument} from './studio'
 
 type Cleanup = () => Promise<void> | void
 
@@ -49,6 +50,20 @@ const report = (outcomes: CheckOutcome[]): void => {
     if (outcome.type !== 'passed') {
       console.log(`        ${outcome.error.replaceAll('\n', '\n        ')}`)
     }
+  }
+}
+
+const runScenario = async (scenario: Scenario, options: ScenarioContext): Promise<boolean> => {
+  try {
+    await scenario.run(options)
+    console.log(`  PASS  ${scenario.name}`)
+    return true
+  } catch (error) {
+    console.log(`  FAIL  ${scenario.name}`)
+    console.log(`        ${error instanceof Error ? error.message : String(error)}`)
+    return false
+  } finally {
+    await options.context.close()
   }
 }
 
@@ -111,16 +126,27 @@ const main = async (): Promise<boolean> => {
     .filter((name) => name.startsWith(STUDIO_TOOL_PREFIX))
   console.log(`  ${STUDIO_TOOL_PREFIX} tools listed: ${studioTools.join(', ') || 'none'}`)
 
+  // The MCP client finds a page by its URL, so no other page may show the same document
+  await context.close()
+  console.log('\nScenarios, each in a browser context of its own')
+  const scenarioResults: boolean[] = []
+  for (const scenario of scenarios) {
+    const scenarioContext = await createStudioContext(browser)
+    scenarioResults.push(await runScenario(scenario, {context: scenarioContext, mcp, fixture}))
+  }
+
   const isControlValid =
     studioTools.length === 0 &&
     controlOutcomes.every((outcome) => outcome.type === 'not-listed') &&
     (await fixture.readDraft())?._rev === revisionBefore
+  const areScenariosPassing = scenarioResults.every(Boolean)
   const isPassing = outcomes.every((outcome) => outcome.type === 'passed')
   console.log(`\nChecks: ${isPassing ? 'passed' : 'FAILED'}`)
+  console.log(`Scenarios: ${areScenariosPassing ? 'passed' : 'FAILED'}`)
   console.log(
     `Negative control: ${isControlValid ? 'failed for the expected reason' : 'DID NOT FAIL AS EXPECTED'}`,
   )
-  return isPassing && isControlValid
+  return isPassing && areScenariosPassing && isControlValid
 }
 
 for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP'] as const) {

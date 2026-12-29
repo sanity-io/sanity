@@ -65,24 +65,14 @@ export interface StudioBrowser {
   debuggingUrl: string
 }
 
-export const launchStudioBrowser = async (options: {
-  headed: boolean
-  videoDir?: string
-}): Promise<StudioBrowser> => {
-  const port = await getFreePort()
-  const browser = await chromium.launch({
-    // Full Chromium in both modes: Playwright's default headless shell is a different build
-    channel: 'chromium',
-    headless: !options.headed,
-    // Playwright would exit the process on a signal, before the test documents are deleted
-    handleSIGINT: false,
-    handleSIGTERM: false,
-    handleSIGHUP: false,
-    args: ['--enable-features=WebMCP', `--remote-debugging-port=${port}`],
-  })
+/** A context that is signed in to the Studio. */
+export const createStudioContext = async (
+  browser: Browser,
+  videoDir?: string,
+): Promise<BrowserContext> => {
   const context = await browser.newContext({
     viewport: VIEWPORT,
-    recordVideo: options.videoDir ? {dir: options.videoDir, size: VIEWPORT} : undefined,
+    recordVideo: videoDir ? {dir: videoDir, size: VIEWPORT} : undefined,
     storageState: {
       cookies: [],
       origins: [
@@ -98,6 +88,27 @@ export const launchStudioBrowser = async (options: {
       ],
     },
   })
+  // `tsx` wraps named functions in this helper, which init scripts would not find in the page
+  await context.addInitScript('globalThis.__name = (value) => value')
+  return context
+}
+
+export const launchStudioBrowser = async (options: {
+  headed: boolean
+  videoDir?: string
+}): Promise<StudioBrowser> => {
+  const port = await getFreePort()
+  const browser = await chromium.launch({
+    // Full Chromium in both modes: Playwright's default headless shell is a different build
+    channel: 'chromium',
+    headless: !options.headed,
+    // Playwright would exit the process on a signal, before the test documents are deleted
+    handleSIGINT: false,
+    handleSIGTERM: false,
+    handleSIGHUP: false,
+    args: ['--enable-features=WebMCP', `--remote-debugging-port=${port}`],
+  })
+  const context = await createStudioContext(browser, options.videoDir)
   return {browser, context, debuggingUrl: `http://127.0.0.1:${port}`}
 }
 

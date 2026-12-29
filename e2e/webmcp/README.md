@@ -10,8 +10,8 @@ STUDIO_AUTH_TOKEN=... pnpm --filter e2e webmcp
 ```
 
 It uses the dev server on `http://localhost:3333`, or starts one and stops it afterwards. The exit
-code is 0 only when every check passes, the negative control fails because the tools are not listed,
-and the test documents are deleted.
+code is 0 only when every check and scenario passes, the negative control fails because the tools
+are not listed, and the test documents are deleted.
 
 | Flag                  | Effect                                                    |
 | --------------------- | --------------------------------------------------------- |
@@ -28,12 +28,34 @@ MCP SDK client -- stdio --> chrome-devtools-mcp -- DevTools protocol --> Chromiu
 - **Native:** Chromium's own `document.modelContext`, switched on with `--enable-features=WebMCP`.
 - **Bridged:** `chrome-devtools-mcp` exposes the page's tools as `list_webmcp_tools` and
   `execute_webmcp_tool`. The Studio's tools are not MCP tools of their own in `tools/list`.
-- Nothing is polyfilled.
+- Nothing is polyfilled, except in the scenarios that say so.
 
 The negative control runs the same checks against `/stega`, which has the same project, dataset and
 schema as `/test`, but sets `beta.webmcp.enabled` to `false` and has no `webMcp()` plugin. The run also
 fails if that page lists any `studio_` tool. `/test` has no WebMCP config, because Studio tools must
 work without any. Keep both workspaces that way.
+
+## Scenarios
+
+`scenarios.ts` covers what needs a browser context of its own: each browser API alone and both
+together, a workspace switch, signing out, and a browser without WebMCP.
+
+- The Chromium that Playwright installs has no `window.toolManager`. A test double that
+  follows the W3C draft checks the shape of each tool, then passes it on to `document.modelContext`,
+  so the MCP client can still call it.
+- The sign-out request is intercepted. Letting it through would end the session of everyone who uses
+  the token.
+
+## Errors from `studio_*` tools
+
+A failed call has the status `Completed` and returns this instead of throwing, because Chrome hides
+the message of an error from agents in the page:
+
+```json
+{"isError": true, "code": "INVALID_INPUT", "message": "\"documentId\" is required"}
+```
+
+Check `output.isError`, not only `status`.
 
 ## Data
 
@@ -72,5 +94,5 @@ Add an entry to `checks` in `checks.ts`:
 ```
 
 The runner checks that the page lists `tool` first, and adds the check to the negative control. Use
-`fixture.readDraft()` for the dataset and `page` for the Studio UI. `status` is `Error` when the tool
-threw, and `NotCalled` when the call never reached the page.
+`fixture.readDraft()` for the dataset and `page` for the Studio UI. `status` is `Error` when a tool
+of the test Studio's plugin threw, and `NotCalled` when the call never reached the page.
