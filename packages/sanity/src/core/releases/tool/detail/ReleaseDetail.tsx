@@ -20,6 +20,8 @@ import {ReleaseDashboardActivityPanel} from './ReleaseDashboardActivityPanel'
 import {ReleaseDashboardDetails} from './ReleaseDashboardDetails'
 import {ReleaseDashboardFooter} from './ReleaseDashboardFooter'
 import {ReleaseDashboardHeader} from './ReleaseDashboardHeader'
+import {ReleaseDocumentEditorPanel} from './ReleaseDocumentEditorPanel'
+import {findReleaseDocument, useReleaseDocumentSelection} from './releaseDocumentSelection'
 import {ReleaseSummary} from './ReleaseSummary'
 import {useReleaseDocuments} from './useReleaseDocuments'
 
@@ -55,6 +57,11 @@ export function ReleaseDetail() {
         getReleaseIdFromReleaseDocumentId(candidate._id) === releaseId &&
         (releasesEnabled || isCardinalityOneRelease(candidate)),
     )
+
+  const {selectedDocumentId, openDocument, closeDocument} = useReleaseDocumentSelection({
+    release: releaseInDetail,
+    documents: results,
+  })
 
   const isNotFound = !loading && !releaseInDetail
 
@@ -103,9 +110,28 @@ export function ReleaseDetail() {
     if (!releaseInDetail) return null
 
     return (
-      <ReleaseSummary isLoading={documentsLoading} documents={results} release={releaseInDetail} />
+      <ReleaseSummary
+        isLoading={documentsLoading}
+        documents={results}
+        onEditDocument={openDocument}
+        release={releaseInDetail}
+        selectedDocumentId={selectedDocumentId}
+      />
     )
-  }, [bundleDocumentsError, documentsLoading, releaseInDetail, results, t])
+  }, [
+    bundleDocumentsError,
+    documentsLoading,
+    releaseInDetail,
+    results,
+    openDocument,
+    selectedDocumentId,
+    t,
+  ])
+
+  const selectedDocument =
+    releaseInDetail?.state === 'active'
+      ? findReleaseDocument(results, selectedDocumentId)
+      : undefined
 
   if (loading) {
     return (
@@ -123,54 +149,58 @@ export function ReleaseDetail() {
       // right-anchored drawer covers the top action rail (Run release + menu) too — not just the
       // content below it.
       <Flex
-        flexDirection="column"
         flexBasis="0%"
         flexGrow={1}
         height="100%"
         overflow="hidden"
         style={{position: 'relative'}}
       >
-        <Card flex="none">
-          <ReleaseDashboardHeader
-            documents={results}
-            release={releaseInDetail}
-            inspector={inspector}
-            setInspector={setInspector}
-          />
-        </Card>
+        <Flex flexDirection="column" flexBasis="0%" flexGrow={1} height="100%">
+          <Card flex="none">
+            <ReleaseDashboardHeader
+              documents={results}
+              release={releaseInDetail}
+              inspector={inspector}
+              setInspector={setInspector}
+            />
+          </Card>
 
-        <Flex flexBasis="0%" flexGrow={1}>
-          <Flex flexDirection="column" flexBasis="0%" flexGrow={1} height="100%">
-            <Card flex={1} overflow="auto">
-              <ReleaseDashboardDetails
-                release={releaseInDetail}
-                documents={results}
-                events={releaseEvents.events}
-                loading={documentsLoading}
-              />
-              {detailContent}
-            </Card>
+          <Flex flexBasis="0%" flexGrow={1}>
+            <Flex flexDirection="column" flexBasis="0%" flexGrow={1} height="100%">
+              <Card flex={1} overflow="auto">
+                <ReleaseDashboardDetails
+                  release={releaseInDetail}
+                  documents={results}
+                  events={releaseEvents.events}
+                  loading={documentsLoading}
+                />
+                {detailContent}
+              </Card>
 
-            {/* In beta the footer's action cluster moved to the top rail and its Created status
-                moved into the properties panel, so the footer is dropped entirely. */}
+              {/* In beta the footer's action cluster moved to the top rail and its Created status
+                  moved into the properties panel, so the footer is dropped entirely. */}
+              {!variantsEnabled && (
+                <ReleaseDashboardFooter
+                  documents={results}
+                  release={releaseInDetail}
+                  events={releaseEvents.events}
+                />
+              )}
+            </Flex>
+
+            {/* Production: activity is an in-flow panel that pushes the content column aside. */}
             {!variantsEnabled && (
-              <ReleaseDashboardFooter
-                documents={results}
+              <ReleaseDashboardActivityPanel
+                events={releaseEvents}
                 release={releaseInDetail}
-                events={releaseEvents.events}
+                show={inspector === 'activity'}
               />
             )}
           </Flex>
-
-          {/* Production: activity is an in-flow panel that pushes the content column aside. */}
-          {!variantsEnabled && (
-            <ReleaseDashboardActivityPanel
-              events={releaseEvents}
-              release={releaseInDetail}
-              show={inspector === 'activity'}
-            />
-          )}
         </Flex>
+
+        {/* The editor takes the full height of the pane, so the header's actions sit beside it */}
+        <ReleaseDocumentEditorPanel document={selectedDocument} onClose={closeDocument} />
 
         {/* Beta: activity floats as a right-anchored drawer over the entire pane (covering the
             rail), rather than pushing the layout. */}

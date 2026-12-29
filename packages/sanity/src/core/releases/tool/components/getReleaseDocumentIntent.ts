@@ -21,6 +21,26 @@ interface ReleaseDocumentIntentOptions {
 }
 
 /**
+ * The perspective a document version of a release opens in: the release, and the variant the
+ * version targets, in the format of the `variant` sticky param. Shared by the `edit` intent and the
+ * release detail page's own editor, so both show the same version.
+ *
+ * @internal
+ */
+export function getReleaseDocumentPerspective({
+  releaseId,
+  variantId,
+}: {
+  releaseId: string
+  variantId?: string
+}): {perspectiveName: string; variantName: string | undefined} {
+  return {
+    perspectiveName: getReleaseIdFromReleaseDocumentId(releaseId),
+    variantName: variantId ? encodeVariantLinkParam(variantId) : undefined,
+  }
+}
+
+/**
  * Builds the `edit` intent params and search params used to open a document version
  * within a release perspective. Shared so that both the document preview link and the
  * validation deep-link resolve to the exact same document/perspective.
@@ -40,7 +60,10 @@ export function getReleaseDocumentIntent({
   params: Record<string, string | undefined>
   searchParams: [string, string][] | undefined
 } {
-  const releaseName = getReleaseIdFromReleaseDocumentId(releaseId)
+  const {perspectiveName: releaseName, variantName} = getReleaseDocumentPerspective({
+    releaseId,
+    variantId,
+  })
 
   let intentParams: Record<string, string | undefined> = {}
   if (isCardinalityOneRelease) {
@@ -62,9 +85,7 @@ export function getReleaseDocumentIntent({
     }
   }
 
-  const variantSearchParams: [string, string][] = variantId
-    ? [['variant', encodeVariantLinkParam(variantId)]]
-    : []
+  const variantSearchParams: [string, string][] = variantName ? [['variant', variantName]] : []
 
   let searchParams: [string, string][] | undefined
   if (isArchivedRelease(releaseState)) {

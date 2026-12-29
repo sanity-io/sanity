@@ -35,6 +35,8 @@ const releasesLocaleStrings = defineLocalesResources('releases', {
   'action.duplicate-release': 'Duplicate release',
   /** Action text for editing a release */
   'action.edit': 'Edit release',
+  /** Tooltip and label of the button that opens a document of the release in the editor panel */
+  'action.edit-document': 'Edit document',
   /** Action text for opening a release */
   'action.open': 'Active',
   /** Menu item label for showing releases (multi-document releases) */
@@ -189,6 +191,13 @@ const releasesLocaleStrings = defineLocalesResources('releases', {
     'A draft version of this document already exists. Copy the current version to the draft and override the existing draft version.',
   /** Confirm button text for overriding existing draft */
   'copy-to-draft-dialog.confirm-button': 'Yes, override Draft',
+
+  /** Tooltip and label of the button that closes the document editor panel of the release detail page */
+  'document-editor-panel.close': 'Close editor',
+  /** Text shown while the document editor panel of the release detail page loads */
+  'document-editor-panel.loading': 'Loading editor',
+  /** Title of the document editor panel of the release detail page */
+  'document-editor-panel.title': 'Edit document',
 
   /** Label for when a document in a release has multiple validation warnings */
   'document-validation.error_other': '{{count}} validation errors',
