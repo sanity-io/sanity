@@ -3,10 +3,12 @@ import {type ReleaseDocument, usePerspective, useWorkspace} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
 import {Text, type TextProps} from 'ui5'
 
-import {useFormatRelativeLocalePublishDate} from '../../../../../core/releases/hooks/useFormatRelativeLocalePublishDate'
+import {useTimeZone} from '../../../../../core/hooks/useTimeZone'
 import {LATEST} from '../../../../../core/releases/util/const'
 import {getReleaseTone} from '../../../../../core/releases/util/getReleaseTone'
+import {formatRelativeLocalePublishDateParts} from '../../../../../core/releases/util/util'
 import {usePauseToEditScheduledDraft} from '../../../../../core/singleDocRelease/hooks/usePauseToEditScheduledDraft'
+import {CONTENT_RELEASES_TIME_ZONE_SCOPE} from '../../../../../core/studio/constants'
 import {getVersionFromId} from '../../../../../core/util/draftUtils'
 import {isCardinalityOneRelease} from '../../../../../core/util/releaseUtils'
 import {useDocumentPane} from '../../useDocumentPane'
@@ -44,16 +46,20 @@ export function useScheduledReleaseBanner(): DocumentBannerDescription | null {
 
 function ScheduledForPublishingText({release}: {release: ReleaseDocument}) {
   const {t: tCore} = useTranslation()
-  const formatPublishDate = useFormatRelativeLocalePublishDate()
+  const {timeZone} = useTimeZone(CONTENT_RELEASES_TIME_ZONE_SCOPE)
   const tone = getReleaseTone(release ?? LATEST)
+  const {isAbsolute, text} = formatRelativeLocalePublishDateParts(release, timeZone.name)
+  const i18nKey = isAbsolute
+    ? 'release.banner.scheduled-for-publishing-on'
+    : 'release.banner.scheduled-for-publishing'
 
   return (
     <Text size={1} as="div" trim={true} tone={tone as TextProps['tone']}>
       <Translate
         t={tCore}
-        i18nKey="release.banner.scheduled-for-publishing-on"
+        i18nKey={i18nKey}
         values={{
-          date: formatPublishDate(release),
+          date: text,
         }}
       />
     </Text>
