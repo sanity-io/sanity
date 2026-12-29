@@ -40,6 +40,7 @@
     ".agents/skills/ask-sonner/**",
     ".agents/skills/break-ui/**",
     ".agents/skills/choreograph/**",
+    ".agents/skills/editor-experience-best-practices/**",
     ".agents/skills/emil-design-eng/**",
     ".agents/skills/find-animation-opportunities/**",
     ".agents/skills/gestures/**",
@@ -48,8 +49,10 @@
     ".agents/skills/mobile-native/**",
     ".agents/skills/modern-web-guidance/**",
     ".agents/skills/pick-ui-library/**",
+    ".agents/skills/product-copy/**",
     ".agents/skills/prototype/**",
     ".agents/skills/remove-animations/**",
-    ".agents/skills/review-animations/**"
+    ".agents/skills/review-animations/**",
+    ".cursor/skills/**"
   ]
 }
