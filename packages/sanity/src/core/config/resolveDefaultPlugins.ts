@@ -8,6 +8,7 @@ import {schedules} from '../schedules/plugin'
 import {singleDocRelease} from '../singleDocRelease/plugin'
 import {tasks} from '../tasks/plugin'
 import {variants} from '../variants/plugin'
+import {webmcp} from '../webmcp/plugin'
 import {type DefaultPluginsOptions, isDefaultPluginIncluded} from './defaultPluginsOptions'
 
 const defaultPlugins = (options: DefaultPluginsOptions) => [
@@ -20,6 +21,7 @@ const defaultPlugins = (options: DefaultPluginsOptions) => [
   schedules(options),
   singleDocRelease(),
   diffView(),
+  webmcp(),
 ]
 
 export function getDefaultPlugins(options: DefaultPluginsOptions) {

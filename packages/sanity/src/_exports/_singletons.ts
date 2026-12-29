@@ -202,6 +202,7 @@ export {VariantsUpsellContext} from '../_singletons/context/VariantsUpsellContex
 export {ValidationMarkersContext} from '../_singletons/context/ValidationMarkersContext'
 export {VirtualizerScrollInstanceContext} from '../_singletons/context/VirtualizerScrollInstanceContext'
 export {VisibleWorkspacesContext} from '../_singletons/context/VisibleWorkspacesContext'
+export {WebMcpRuntimeContext} from '../_singletons/context/WebMcpRuntimeContext'
 export {WorkspaceContext} from '../_singletons/context/WorkspaceContext'
 export {WorkspacesContext} from '../_singletons/context/WorkspacesContext'
 export {ZIndexContext, zIndexContextDefaults} from '../_singletons/context/ZIndexContext'

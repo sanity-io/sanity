@@ -596,3 +596,5 @@ export {
   STUDIO_SCHEME_TRANSITION_TYPE,
   STUDIO_SKIP_TRANSITION_TYPE,
 } from '../../core/viewTransitions/transitionTypes'
+export {getAgentToolHost} from '../../core/webmcp/browser/getAgentToolHost'
+export {type AgentToolHost} from '../../core/webmcp/types'

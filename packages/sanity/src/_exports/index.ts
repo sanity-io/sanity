@@ -918,6 +918,31 @@ export {
 export {type ValidateDocumentOptions, validateDocument} from '../core/validation'
 export {type SystemVariant} from '../core/variants/types'
 export {SANITY_VERSION} from '../core/version'
+export {defineCapability} from '../core/webmcp/defineCapability'
+export {useAgentTool} from '../core/webmcp/surfaces/useAgentTool'
+export {useCapability} from '../core/webmcp/surfaces/useCapability'
+export {
+  type AgentTool,
+  type AgentToolInputSchema,
+  type Capability,
+  type CapabilityAvailability,
+  type CapabilityCheckContext,
+  type CapabilityDefinition,
+  type CapabilityDocument,
+  type CapabilityDocumentSnapshot,
+  type CapabilityDocumentTarget,
+  type CapabilityEffect,
+  type CapabilityInputField,
+  type CapabilityInputValues,
+  type CapabilityOutcome,
+  type CapabilityPatch,
+  type CapabilityRunContext,
+  type CapabilityServices,
+  type CapabilitySurfaces,
+  type CapabilityTarget,
+  type InferCapabilityInput,
+  type UseCapabilityResult,
+} from '../core/webmcp/types'
 export {
   type ReconnectEvent,
   type ReleaseDocument,
