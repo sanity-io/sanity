@@ -1,0 +1,90 @@
+import assert from 'node:assert/strict'
+
+import {expect, type Page} from '@playwright/test'
+
+import {type Fixture} from './dataset'
+import {type PageToolClient} from './mcpClient'
+import {getNameInput} from './studio'
+
+export interface CheckContext {
+  tools: PageToolClient
+  page: Page
+  fixture: Fixture
+}
+
+export interface Check {
+  name: string
+  /** The tool under test. The runner asserts that the page lists it before it calls `run`. */
+  tool: string
+  run: (context: CheckContext) => Promise<void>
+}
+
+/** Checks run in order against one document. */
+export const checks: Check[] = [
+  {
+    name: 'returns the document the Studio has open',
+    tool: 'get_document',
+    run: async ({tools, fixture}) => {
+      const {status, output} = await tools.callTool('get_document', {
+        documentId: fixture.documentId,
+      })
+      assert.equal(status, 'Completed')
+      assert.partialDeepStrictEqual(output, {
+        _id: `drafts.${fixture.documentId}`,
+        _type: 'author',
+        name: fixture.initialName,
+      })
+    },
+  },
+  {
+    name: 'changes the dataset and the open form, and leaves the published document alone',
+    tool: 'set_string_field',
+    run: async ({tools, page, fixture}) => {
+      const value = `WebMCP after ${Date.now()}`
+      await expect(getNameInput(page)).toHaveValue(fixture.initialName)
+      const {status, output} = await tools.callTool('set_string_field', {
+        documentId: fixture.documentId,
+        field: 'name',
+        value,
+      })
+      // Read once, without retries: the tool promises that the change is saved when it resolves
+      const draft = await fixture.readDraft()
+      assert.equal(status, 'Completed')
+      assert.deepEqual(output, {
+        documentId: fixture.documentId,
+        field: 'name',
+        previousValue: fixture.initialName,
+        value,
+      })
+      assert.equal(draft?.name, value)
+      assert.equal(await fixture.readPublished(), undefined)
+      await expect(getNameInput(page)).toHaveValue(value)
+    },
+  },
+  {
+    name: 'rejects an unknown field and changes nothing',
+    tool: 'set_string_field',
+    run: async ({tools, fixture}) => {
+      const before = await fixture.readDraft()
+      const {status, error} = await tools.callTool('set_string_field', {
+        documentId: fixture.documentId,
+        field: 'doesNotExist',
+        value: 'x',
+      })
+      assert.equal(status, 'Error')
+      assert.match(error ?? '', /"doesNotExist" is not a string field of type "author"/)
+      assert.equal((await fixture.readDraft())?._rev, before?._rev)
+    },
+  },
+  {
+    name: 'rejects a missing document',
+    tool: 'get_document',
+    run: async ({tools, fixture}) => {
+      const {status, error} = await tools.callTool('get_document', {
+        documentId: `${fixture.documentId}-missing`,
+      })
+      assert.equal(status, 'Error')
+      assert.match(error ?? '', /was not found/)
+    },
+  },
+]

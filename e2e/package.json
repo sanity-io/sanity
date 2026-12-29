@@ -19,9 +19,11 @@
     "test:auth": "playwright test --config=playwright.auth.config.ts",
     "test:cdn": "playwright test --config=playwright.cdn.config.ts",
     "test:unit": "vitest run",
-    "version-compare": "tsx scripts/versionCompare/index.ts"
+    "version-compare": "tsx scripts/versionCompare/index.ts",
+    "webmcp": "tsx webmcp/index.ts"
   },
   "devDependencies": {
+    "@modelcontextprotocol/client": "catalog:",
     "@playwright/test": "catalog:",
     "@repo/test-config": "workspace:*",
     "@repo/tsconfig": "workspace:*",
@@ -29,6 +31,7 @@
     "@sanity/client": "catalog:",
     "@sanity/uuid": "^3.0.3",
     "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "chrome-devtools-mcp": "catalog:",
     "esbuild": "catalog:",
     "fflate": "^0.8.4",
     "tsx": "^4.23.16",

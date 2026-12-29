@@ -26,6 +26,7 @@ allowBuilds:
   unrs-resolver: false
 
 catalog:
+  '@modelcontextprotocol/client': 2.4.0
   '@oddbird/popover-polyfill': ^0.7.3
   '@optique/core': ^1.4.0
   '@optique/run': ^1.4.0
@@ -47,6 +48,7 @@ catalog:
   '@types/react-is': ^19.3.0
   '@vitejs/plugin-react': ^6.4.0
   '@vitest/browser-playwright': ^5.1.2
+  chrome-devtools-mcp: 1.17.0
   cobe: ^2.2.1
   dequal: ^2.0.3
   esbuild: ^0.28.2
