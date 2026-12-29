@@ -31,6 +31,7 @@ import {useFieldActions} from '../../../../form/field/actions/useFieldActions'
 import {type EditorChange, type PortableTextInputProps} from '../../../../form/types/inputProps'
 import {useCurrentUser} from '../../../../store/user/hooks'
 import {useAddonDataset} from '../../../../studio/addonDataset/useAddonDataset'
+import {getScrollParent} from '../../../../util/getScrollParent'
 import {CommentInlineHighlightSpan} from '../../../components/pte/CommentInlineHighlightSpan'
 import {isTextSelectionComment, parseCommentFieldPath} from '../../../helpers'
 import {useComments} from '../../../hooks/useComments'
@@ -51,7 +52,12 @@ import {
   buildTextSelectionFromFragment,
   getCommentFieldPath,
 } from '../../../utils/inline-comments/buildTextSelectionFromFragment'
-import {getSelectionBoundingRect, useAuthoringReferenceElement} from '../helpers'
+import {
+  createSelectionEndReferenceElement,
+  getCurrentSelectionRange,
+  getRangeEndElement,
+  useAuthoringReferenceElement,
+} from '../helpers'
 import {FloatingButtonPopover} from './FloatingButtonPopover'
 import {InlineCommentInputPopover} from './InlineCommentInputPopover'
 
@@ -122,7 +128,7 @@ const CommentsPortableTextInputInner = memo(function CommentsPortableTextInputIn
   const [nextCommentSelection, setNextCommentSelection] = useState<EditorSelection | null>(null)
 
   const [currentSelection, setCurrentSelection] = useState<EditorSelection | null>(null)
-  const [currentSelectionRect, setCurrenSelectionRect] = useState<DOMRect | null>(null)
+  const [currentSelectionRange, setCurrentSelectionRange] = useState<Range | null>(null)
 
   const [currentHoveredCommentId, setCurrentHoveredCommentId] = useState<string | null>(null)
 
@@ -141,14 +147,13 @@ const CommentsPortableTextInputInner = memo(function CommentsPortableTextInputIn
     return PortableTextEditor.getFragment(editorRef.current)
   }, [])
 
-  const handleSetCurrentSelectionRect = useCallback(() => {
-    const rect = getSelectionBoundingRect()
-    setCurrenSelectionRect(rect)
+  const handleSetCurrentSelectionRange = useCallback(() => {
+    setCurrentSelectionRange(getCurrentSelectionRange())
   }, [])
 
   const resetStates = useCallback(() => {
     setCurrentSelection(null)
-    setCurrenSelectionRect(null)
+    setCurrentSelectionRange(null)
     setNextCommentSelection(null)
     setNextCommentValue(null)
     setCanSubmit(false)
@@ -329,17 +334,17 @@ const CommentsPortableTextInputInner = memo(function CommentsPortableTextInputIn
         blurred.current = false
         return
       }
-      // If the mouse is not down, we want to set the current selection rect
+      // If the mouse is not down, we want to set the current selection range
       // when the selection changes. Otherwise, we want to wait until the mouse
-      // is up to set the current selection rect (see `handleMouseUp`).
+      // is up to set the current selection range (see `handleMouseUp`).
       if (!mousePressed) {
-        handleSetCurrentSelectionRect()
+        handleSetCurrentSelectionRange()
       }
 
       setCurrentSelection(selection)
       setCanSubmit(true)
     },
-    [getFragment, handleSetCurrentSelectionRect, mousePressed],
+    [getFragment, handleSetCurrentSelectionRange, mousePressed],
   )
 
   const debounceSelectionChange = useDebounceSelectionChange(handleSelectionChange)
@@ -358,9 +363,9 @@ const CommentsPortableTextInputInner = memo(function CommentsPortableTextInputIn
   const handleMouseUp = useCallback(() => {
     startTransition(() => setMousePressed(false))
 
-    // When the mouse is up, we want to set the current selection rect.
-    handleSetCurrentSelectionRect()
-  }, [handleSetCurrentSelectionRect])
+    // When the mouse is up, we want to set the current selection range.
+    handleSetCurrentSelectionRange()
+  }, [handleSetCurrentSelectionRange])
 
   const handleRangeDecorationMoved = useCallback((details: RangeDecorationOnMovedDetails) => {
     const {rangeDecoration, newSelection} = details
@@ -589,25 +594,17 @@ const CommentsPortableTextInputInner = memo(function CommentsPortableTextInputIn
     selector: '[data-inline-comment-state="authoring"]',
   })
 
-  const selectionReferenceElement = useMemo(() => {
-    if (!currentSelectionRect) return null
+  const selectionReferenceElement = useMemo(
+    () =>
+      currentSelectionRange ? createSelectionEndReferenceElement(currentSelectionRange) : null,
+    [currentSelectionRange],
+  )
 
-    return {
-      getBoundingClientRect: () => currentSelectionRect,
-    } as HTMLElement
-  }, [currentSelectionRect])
-
-  // This effect is needed to update the reference element for the popover
-  // when the current selection changes so that it is always positioned
-  // on the current selection.
-  useEffect(() => {
-    if (!currentSelection) return undefined
-    scrollElement?.addEventListener('wheel', handleSetCurrentSelectionRect)
-
-    return () => {
-      scrollElement?.removeEventListener('wheel', handleSetCurrentSelectionRect)
-    }
-  }, [currentSelection, scrollElement, handleSetCurrentSelectionRect])
+  const selectionScrollParent = useMemo(
+    () =>
+      currentSelectionRange ? getScrollParent(getRangeEndElement(currentSelectionRange)) : null,
+    [currentSelectionRange],
+  )
 
   // This is effect is needed to handle remote changes to the comments.
   // That is, when another user adds, updates or deletes a comment, we need
@@ -664,6 +661,7 @@ const CommentsPortableTextInputInner = memo(function CommentsPortableTextInputIn
           {showFloatingButton && !showFloatingInput && (
             <FloatingButtonPopover
               disabled={currentSelectionIsOverlapping || Boolean(addonDatasetError)}
+              floatingBoundary={selectionScrollParent}
               onClick={handleSelectCurrentSelection}
               onClickOutside={resetStates}
               referenceElement={selectionReferenceElement}

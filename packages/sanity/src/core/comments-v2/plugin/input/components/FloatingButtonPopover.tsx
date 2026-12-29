@@ -10,8 +10,6 @@ import {CommentDisabledIcon} from '../../../components/icons/CommentDisabledIcon
 import {commentsLocaleNamespace} from '../../../i18n'
 import {motionPopover} from './FloatingButtonPopover.css'
 
-const MotionPopover = motion.create(Popover)
-
 const POPOVER_FALLBACK_PLACEMENTS: PopoverProps['fallbackPlacements'] = ['bottom', 'top']
 
 const VARIANTS: Variants = {
@@ -21,13 +19,14 @@ const VARIANTS: Variants = {
 
 interface FloatingButtonPopoverProps {
   disabled: boolean
+  floatingBoundary?: PopoverProps['floatingBoundary']
   onClick: () => void
   onClickOutside: (e: MouseEvent) => void
   referenceElement: PopoverProps['referenceElement']
 }
 
 export function FloatingButtonPopover(props: FloatingButtonPopoverProps) {
-  const {disabled, onClick, onClickOutside, referenceElement} = props
+  const {disabled, floatingBoundary, onClick, onClickOutside, referenceElement} = props
   const buttonRef = useRef<HTMLButtonElement | null>(null)
   const {t} = useTranslation(commentsLocaleNamespace)
 
@@ -38,31 +37,31 @@ export function FloatingButtonPopover(props: FloatingButtonPopoverProps) {
   const text = disabled ? disabledText : enabledText
 
   const content = (
-    <Button
-      data-testid="inline-comment-button"
-      disabled={disabled}
-      icon={disabled ? CommentDisabledIcon : AddCommentIcon}
-      mode="bleed"
-      onClick={onClick}
-      ref={buttonRef}
-      text={text}
-    />
+    <motion.div animate="visible" initial="hidden" variants={VARIANTS}>
+      <Button
+        data-testid="inline-comment-button"
+        disabled={disabled}
+        icon={disabled ? CommentDisabledIcon : AddCommentIcon}
+        mode="bleed"
+        onClick={onClick}
+        ref={buttonRef}
+        text={text}
+      />
+    </motion.div>
   )
 
   return (
-    <MotionPopover
-      animate="visible"
+    <Popover
       className={motionPopover}
       content={content}
       contentEditable={false}
       fallbackPlacements={POPOVER_FALLBACK_PLACEMENTS}
-      initial="hidden"
+      floatingBoundary={floatingBoundary}
       open
       padding={1}
       placement="bottom"
       portal
       referenceElement={referenceElement}
-      variants={VARIANTS}
     />
   )
 }

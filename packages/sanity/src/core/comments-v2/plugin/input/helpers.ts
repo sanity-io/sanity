@@ -96,14 +96,30 @@ export function useAuthoringReferenceElement(
   return element
 }
 
-export function getSelectionBoundingRect(): DOMRect | null {
+export function getCurrentSelectionRange(): Range | null {
   const selection = window.getSelection()
-  let range = null
-
   if (selection && selection.rangeCount > 0) {
-    range = selection.getRangeAt(0)
+    return selection.getRangeAt(0).cloneRange()
   }
-  const rect = range?.getBoundingClientRect()
+  return null
+}
 
-  return rect || null
+function getRangeEndRect(range: Range): DOMRect {
+  return Array.from(range.getClientRects()).at(-1) ?? range.getBoundingClientRect()
+}
+
+export function getRangeEndElement(range: Range): Element | null {
+  const {endContainer} = range
+  return endContainer instanceof Element ? endContainer : endContainer.parentElement
+}
+
+/**
+ * A reference element on the last line of `range`, measured on every read and scoped to the
+ * range's element so the popover follows and hides with the editor's scroll container.
+ */
+export function createSelectionEndReferenceElement(range: Range): HTMLElement {
+  return {
+    contextElement: getRangeEndElement(range),
+    getBoundingClientRect: () => getRangeEndRect(range),
+  } as unknown as HTMLElement
 }
