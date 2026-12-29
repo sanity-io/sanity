@@ -33,6 +33,7 @@ export function useDocumentTitle(): UseDocumentTitle {
     lastRevisionDocument,
     value: documentPaneValue,
     editState,
+    title: paneTitle,
   } = useDocumentPane()
   const {t} = useTranslation(structureLocaleNamespace)
 
@@ -70,6 +71,10 @@ export function useDocumentTitle(): UseDocumentTitle {
 
   if (connectionState === 'connecting' && !subscribed) {
     return {error: undefined, title: undefined}
+  }
+
+  if (paneTitle) {
+    return {error: undefined, title: paneTitle}
   }
 
   // For deleted documents, use the directly prepared preview

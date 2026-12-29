@@ -130,6 +130,45 @@ describe('useDocumentTitle', () => {
     })
   })
 
+  it('returns the structure builder pane title over the preview title', async () => {
+    mockUseDocumentPane.mockReturnValue({
+      ...defaultDocumentPaneValue,
+      title: 'Pane Title',
+    } as DocumentPaneContextValue)
+
+    const {result} = renderHook(() => useDocumentTitle())
+
+    await waitFor(() => {
+      expect(result.current).toEqual({
+        error: undefined,
+        title: 'Pane Title',
+      })
+    })
+  })
+
+  it('returns the structure builder pane title for a new document', async () => {
+    mockUseDocumentPane.mockReturnValue({
+      ...defaultDocumentPaneValue,
+      title: 'Pane Title',
+      value: baseValue,
+      editState: null,
+    } as DocumentPaneContextValue)
+    mockUseValuePreview.mockReturnValue({
+      error: undefined,
+      value: undefined,
+      isLoading: false,
+    })
+
+    const {result} = renderHook(() => useDocumentTitle())
+
+    await waitFor(() => {
+      expect(result.current).toEqual({
+        error: undefined,
+        title: 'Pane Title',
+      })
+    })
+  })
+
   it('should return "New {schemaType.title}" when preview has no title for base value', async () => {
     mockUseDocumentPane.mockReturnValue({
       ...defaultDocumentPaneValue,

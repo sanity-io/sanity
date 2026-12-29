@@ -17,7 +17,7 @@ interface StructureTitleProps {
  * Sets the browser title from the displayed document of the surrounding document pane.
  */
 export function DocumentTitle() {
-  const {displayed, isDeleted, ready, schemaType} = useDocumentPane()
+  const {displayed, isDeleted, ready, schemaType, title: paneTitle} = useDocumentPane()
   const {t} = useTranslation(structureLocaleNamespace)
   const isNewDocument = !displayed?._createdAt
   const {value, isLoading: previewValueIsLoading} = useValuePreview({
@@ -27,13 +27,14 @@ export function DocumentTitle() {
   })
 
   // if the document is deleted, we don't want to show the title
-  const documentTitle = isDeleted
+  const previewTitle = isDeleted
     ? ''
     : isNewDocument
       ? t('browser-document-title.new-document', {
           schemaType: schemaType?.title || schemaType?.name,
         })
       : value?.title || t('browser-document-title.untitled-document')
+  const documentTitle = paneTitle || previewTitle
 
   const newTitle = useConstructDocumentTitle(documentTitle)
   useEffect(() => {

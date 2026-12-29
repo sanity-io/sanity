@@ -46,7 +46,7 @@ function author(id: string, name: string): Partial<SanityDocument> {
 }
 
 function paneValue(
-  overrides: Partial<Pick<DocumentPaneContextValue, 'displayed' | 'isDeleted' | 'ready'>>,
+  overrides: Partial<Pick<DocumentPaneContextValue, 'displayed' | 'isDeleted' | 'ready' | 'title'>>,
 ): DocumentPaneContextValue {
   return {
     displayed: author('author-1', 'Foo'),
@@ -113,6 +113,23 @@ describe('DocumentTitle', () => {
     ]
     await renderTitle(paneValue({}), <StructureTitle resolvedPanes={resolvedPanes} />)
     await waitFor(() => expect(document.title).toBe('Foo | My Structure Tool'))
+  })
+
+  it('keeps the structure builder title when the document pane has one', async () => {
+    const resolvedPanes: Panes['resolvedPanes'] = [
+      {id: 'content', type: 'list', title: 'Content'},
+      {
+        id: 'documentEditor',
+        type: 'document',
+        title: 'Pane Title',
+        options: {id: 'author-1', type: 'author'},
+      },
+    ]
+    await renderTitle(
+      paneValue({title: 'Pane Title'}),
+      <StructureTitle resolvedPanes={resolvedPanes} />,
+    )
+    await waitFor(() => expect(document.title).toBe('Pane Title | My Structure Tool'))
   })
 
   it('names the schema type for a new document', async () => {
