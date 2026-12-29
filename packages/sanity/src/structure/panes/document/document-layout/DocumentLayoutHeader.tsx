@@ -3,14 +3,14 @@ import {useTranslation} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
 
 import {useCompareVersionsMenuItem} from '../../../../core/diffView/hooks/useCompareVersionsMenuItem'
-import {structureLocaleNamespace} from '../../../i18n'
-import {type PaneMenuItem} from '../../../types'
-import {useStructureTool} from '../../../useStructureTool'
+import {DocumentPanelHeader} from '../../../../document-editor/header/DocumentPanelHeader'
 import {
   DocumentInspectorMenuItemsResolver,
   type DocumentInspectorMenuItems,
-} from '../DocumentInspectorMenuItemsResolver'
-import {DocumentPanelHeader} from '../documentPanel/header/DocumentPanelHeader'
+} from '../../../../document-editor/inspectors/DocumentInspectorMenuItemsResolver'
+import {structureLocaleNamespace} from '../../../i18n'
+import {type PaneMenuItem} from '../../../types'
+import {useStructureTool} from '../../../useStructureTool'
 import {getMenuItems} from '../menuItems'
 import {useDocumentPane} from '../useDocumentPane'
 

@@ -4,9 +4,9 @@ import {type DocumentInspector} from 'sanity'
 import {type TFunction} from 'sanity/i18n'
 
 import {type CompareVersionsMenuItem} from '../../../core/diffView/hooks/useCompareVersionsMenuItem'
+import {type DocumentInspectorMenuItems} from '../../../document-editor/inspectors/DocumentInspectorMenuItemsResolver'
 import {type PaneMenuItem, type StructureToolFeatures} from '../../types'
 import {INSPECT_ACTION_PREFIX} from './constants'
-import {type DocumentInspectorMenuItems} from './DocumentInspectorMenuItemsResolver'
 
 interface GetMenuItemsParams {
   currentInspector?: DocumentInspector

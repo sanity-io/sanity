@@ -10,11 +10,11 @@ import {describe, expect, it} from 'vitest'
 
 import {defaultLocale} from '../core/i18n/locales'
 import {createSchema} from '../core/schema/createSchema'
-import {useLiveEditBadge} from './documentBadges/LiveEditBadge'
-import {useSingletonBadge} from './documentBadges/SingletonBadge'
+import {useLiveEditBadge} from '../document-editor/actions/documentBadges/LiveEditBadge'
+import {useSingletonBadge} from '../document-editor/actions/documentBadges/SingletonBadge'
+import {documentGroupInspector} from '../document-editor/inspectors/documentGroup'
+import {inspectInspector} from '../document-editor/inspectors/inspect'
 import {structureLocaleNamespace} from './i18n'
-import {documentGroupInspector} from './panes/document/inspectors/documentGroup'
-import {inspectInspector} from './panes/document/inspectors/inspect'
 import {structureTool} from './structureTool'
 
 const stubContext: ConfigContext = {

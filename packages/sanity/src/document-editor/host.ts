@@ -42,6 +42,8 @@ export interface DocumentEditorDocumentPreviewProps {
   icon: ComponentType | false
   layout: GeneralPreviewLayoutKey
   presence?: DocumentPresence[]
+  /** No versions popover on hover, for rows that only link to the document. */
+  quietVersionsStatus?: boolean
   schemaType: SchemaType
   value: SanityDocument | {_id: string; _type: string}
 }
