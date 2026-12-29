@@ -8,6 +8,8 @@ import type {
   ActiveWorkspaceMatcherContextValue,
   ActiveWorkspaceMatcherProps,
   AddonDatasetContextValue,
+  AgentTool,
+  AgentToolInputSchema,
   AgentVersionDisplay,
   ALL_FIELDS_GROUP,
   Annotation,
@@ -125,6 +127,22 @@ import type {
   buildLegacyTheme,
   CanvasAppOptions,
   CanvasNotificationPayload,
+  Capability,
+  CapabilityAvailability,
+  CapabilityCheckContext,
+  CapabilityDefinition,
+  CapabilityDocument,
+  CapabilityDocumentSnapshot,
+  CapabilityDocumentTarget,
+  CapabilityEffect,
+  CapabilityInputField,
+  CapabilityInputValues,
+  CapabilityOutcome,
+  CapabilityPatch,
+  CapabilityRunContext,
+  CapabilityServices,
+  CapabilitySurfaces,
+  CapabilityTarget,
   CardinalityOneRelease,
   ChangeConnectorRootProps,
   ChangeIndicatorProps,
@@ -269,6 +287,7 @@ import type {
   defineArrayMember,
   DefineArrayMemberBase,
   defineAssetAspect,
+  defineCapability,
   defineConfig,
   defineDocumentFieldAction,
   defineDocumentInspector,
@@ -584,6 +603,7 @@ import type {
   inc,
   IncompatibleTypeError,
   IndexTuple,
+  InferCapabilityInput,
   InitialSnapshotEvent,
   InitialValueErrorMsg,
   InitialValueLoadingMsg,
@@ -1137,7 +1157,10 @@ import type {
   UrlOptions,
   UrlRule,
   useAddonDataset,
+  useAgentTool,
   useCanvasCompanionDoc,
+  useCapability,
+  UseCapabilityResult,
   useClient,
   useColorSchemeValue,
   useCopyPaste,
@@ -1258,6 +1281,12 @@ describe('sanity', () => {
   })
   test('AddonDatasetContextValue', () => {
     expectTypeOf<AddonDatasetContextValue>().toBeObject()
+  })
+  test('AgentTool', () => {
+    expectTypeOf<AgentTool>().toBeObject()
+  })
+  test('AgentToolInputSchema', () => {
+    expectTypeOf<AgentToolInputSchema>().toBeObject()
   })
   test('AgentVersionDisplay', () => {
     expectTypeOf<AgentVersionDisplay>().not.toBeNever()
@@ -1616,6 +1645,54 @@ describe('sanity', () => {
   })
   test('CanvasNotificationPayload', () => {
     expectTypeOf<CanvasNotificationPayload>().toBeObject()
+  })
+  test('Capability', () => {
+    expectTypeOf<Capability<any, any, any>>().toBeObject()
+  })
+  test('CapabilityAvailability', () => {
+    expectTypeOf<CapabilityAvailability>().not.toBeNever()
+  })
+  test('CapabilityCheckContext', () => {
+    expectTypeOf<CapabilityCheckContext<any, any>>().toBeObject()
+  })
+  test('CapabilityDefinition', () => {
+    expectTypeOf<CapabilityDefinition<any, any, any>>().toBeObject()
+  })
+  test('CapabilityDocument', () => {
+    expectTypeOf<CapabilityDocument>().toBeObject()
+  })
+  test('CapabilityDocumentSnapshot', () => {
+    expectTypeOf<CapabilityDocumentSnapshot>().toBeObject()
+  })
+  test('CapabilityDocumentTarget', () => {
+    expectTypeOf<CapabilityDocumentTarget>().toBeObject()
+  })
+  test('CapabilityEffect', () => {
+    expectTypeOf<CapabilityEffect>().not.toBeNever()
+  })
+  test('CapabilityInputField', () => {
+    expectTypeOf<CapabilityInputField>().not.toBeNever()
+  })
+  test('CapabilityInputValues', () => {
+    expectTypeOf<CapabilityInputValues>().toBeObject()
+  })
+  test('CapabilityOutcome', () => {
+    expectTypeOf<CapabilityOutcome<any>>().not.toBeNever()
+  })
+  test('CapabilityPatch', () => {
+    expectTypeOf<CapabilityPatch>().toBeObject()
+  })
+  test('CapabilityRunContext', () => {
+    expectTypeOf<CapabilityRunContext<any, any>>().toBeObject()
+  })
+  test('CapabilityServices', () => {
+    expectTypeOf<CapabilityServices>().toBeObject()
+  })
+  test('CapabilitySurfaces', () => {
+    expectTypeOf<CapabilitySurfaces<any, any>>().toBeObject()
+  })
+  test('CapabilityTarget', () => {
+    expectTypeOf<CapabilityTarget>().not.toBeNever()
   })
   test('CardinalityOneRelease', () => {
     expectTypeOf<CardinalityOneRelease>().not.toBeNever()
@@ -2051,6 +2128,9 @@ describe('sanity', () => {
   })
   test('defineAssetAspect', () => {
     expectTypeOf<typeof defineAssetAspect>().toBeFunction()
+  })
+  test('defineCapability', () => {
+    expectTypeOf<typeof defineCapability>().not.toBeNever()
   })
   test('defineConfig', () => {
     expectTypeOf<typeof defineConfig>().toBeFunction()
@@ -3002,6 +3082,9 @@ describe('sanity', () => {
   })
   test('IndexTuple', () => {
     expectTypeOf<IndexTuple>().not.toBeNever()
+  })
+  test('InferCapabilityInput', () => {
+    expectTypeOf<InferCapabilityInput<any>>().not.toBeNever()
   })
   test('InitialSnapshotEvent', () => {
     expectTypeOf<InitialSnapshotEvent>().toBeObject()
@@ -4671,8 +4754,17 @@ describe('sanity', () => {
   test('useAddonDataset', () => {
     expectTypeOf<typeof useAddonDataset>().toBeFunction()
   })
+  test('useAgentTool', () => {
+    expectTypeOf<typeof useAgentTool>().not.toBeNever()
+  })
   test('useCanvasCompanionDoc', () => {
     expectTypeOf<typeof useCanvasCompanionDoc>().not.toBeNever()
+  })
+  test('useCapability', () => {
+    expectTypeOf<typeof useCapability>().not.toBeNever()
+  })
+  test('UseCapabilityResult', () => {
+    expectTypeOf<UseCapabilityResult<any, any>>().toBeObject()
   })
   test('useClient', () => {
     // This export has 2 declarations, run `TEST_DTS_EXPORTS_DIAGNOSTICS=duplicates pnpm generate:dts-exports` to see where each declaration is coming from

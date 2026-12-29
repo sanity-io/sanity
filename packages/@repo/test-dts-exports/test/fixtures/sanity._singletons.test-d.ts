@@ -158,6 +158,7 @@ import type {
   VariantsUpsellContext,
   VirtualizerScrollInstanceContext,
   VisibleWorkspacesContext,
+  WebMcpRuntimeContext,
   WorkspaceContext,
   WorkspacesContext,
   ZIndexContext,
@@ -630,6 +631,9 @@ describe('sanity/_singletons', () => {
   })
   test('VisibleWorkspacesContext', () => {
     expectTypeOf<typeof VisibleWorkspacesContext>().not.toBeNever()
+  })
+  test('WebMcpRuntimeContext', () => {
+    expectTypeOf<typeof WebMcpRuntimeContext>().not.toBeNever()
   })
   test('WorkspaceContext', () => {
     expectTypeOf<typeof WorkspaceContext>().not.toBeNever()

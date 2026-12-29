@@ -68,6 +68,7 @@
   "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy": {
     "ActiveWorkspaceMatcher": "value",
     "AddonDatasetProvider": "value",
+    "AgentToolHost": "type",
     "ArrayOfObjectOptionsInput": "value",
     "ArrayOfOptionsInput": "value",
     "ArrayOfPrimitiveOptionsInput": "value",
@@ -322,6 +323,7 @@
     "formatRelativeLocale": "value",
     "formatRelativeLocalePublishDate": "value",
     "fromMutationPatches": "value",
+    "getAgentToolHost": "value",
     "getAnnotationAtPath": "value",
     "getAnnotationColor": "value",
     "getApiErrorCode": "value",

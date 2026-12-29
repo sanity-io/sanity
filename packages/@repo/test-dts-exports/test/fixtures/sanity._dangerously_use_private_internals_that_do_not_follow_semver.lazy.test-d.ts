@@ -9,6 +9,7 @@ import type {
   _isType,
   ActiveWorkspaceMatcher,
   AddonDatasetProvider,
+  AgentToolHost,
   ArrayOfObjectOptionsInput,
   ArrayOfOptionsInput,
   ArrayOfPrimitiveOptionsInput,
@@ -165,6 +166,7 @@ import type {
   fromMutationPatches,
   FromTo,
   FromToArrow,
+  getAgentToolHost,
   getAnnotationAtPath,
   getAnnotationColor,
   getApiErrorCode,
@@ -527,6 +529,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   })
   test('AddonDatasetProvider', () => {
     expectTypeOf<typeof AddonDatasetProvider>().toBeFunction()
+  })
+  test('AgentToolHost', () => {
+    expectTypeOf<AgentToolHost>().toBeObject()
   })
   test('ArrayOfObjectOptionsInput', () => {
     expectTypeOf<typeof ArrayOfObjectOptionsInput>().toBeFunction()
@@ -995,6 +1000,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   })
   test('FromToArrow', () => {
     expectTypeOf<typeof FromToArrow>().toBeFunction()
+  })
+  test('getAgentToolHost', () => {
+    expectTypeOf<typeof getAgentToolHost>().not.toBeNever()
   })
   test('getAnnotationAtPath', () => {
     expectTypeOf<typeof getAnnotationAtPath>().toBeFunction()
