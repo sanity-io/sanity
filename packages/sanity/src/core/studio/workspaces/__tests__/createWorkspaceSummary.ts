@@ -31,6 +31,7 @@ export function createWorkspaceSummary(
     tasks: {enabled: false},
     scheduledDrafts: {enabled: false},
     variants: {enabled: false},
+    webmcp: {enabled: false},
     releases: {enabled: false},
     ...overrides,
   }

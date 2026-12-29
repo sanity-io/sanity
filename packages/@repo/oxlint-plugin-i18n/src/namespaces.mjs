@@ -94,6 +94,12 @@ export const namespaces = {
     registeredBy: 'the variants default plugin (only when `beta.variants.enabled`)',
     allowedIn: ['packages/sanity/src/core/variants/'],
   },
+  'webmcp': {
+    constants: ['webmcpLocaleNamespace'],
+    resources: ['packages/sanity/src/core/webmcp/i18n/resources.ts'],
+    registeredBy: 'the WebMCP default plugin (only when `beta.webmcp.enabled`)',
+    allowedIn: ['packages/sanity/src/core/webmcp/', 'packages/sanity/src/structure/webmcp/'],
+  },
   'media-library': {
     constants: ['mediaLibraryLocaleNamespace'],
     resources: ['packages/sanity/src/media-library/plugin/i18n/resources.ts'],

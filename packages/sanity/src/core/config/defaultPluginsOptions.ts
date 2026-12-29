@@ -9,7 +9,8 @@ import {singleDocReleaseUsEnglishLocaleBundle} from '../singleDocRelease/i18n'
 import {tasksUsEnglishLocaleBundle} from '../tasks/i18n'
 import {getPrintableType} from '../util/getPrintableType'
 import {variantsUsEnglishLocaleBundle} from '../variants/i18n'
-import {scheduledDraftsEnabledReducer} from './configPropertyReducers'
+import {webmcpUsEnglishLocaleBundle} from '../webmcp/i18n'
+import {scheduledDraftsEnabledReducer, webmcpEnabledReducer} from './configPropertyReducers'
 import {resolveReleaseMetadataConfig} from './releases/metadataFields'
 import {
   type AppsOptions,
@@ -50,6 +51,7 @@ function getDefaultPluginsLocaleBundles(
     {name: 'sanity/schedules', bundles: [releasesUsEnglishLocaleBundle]},
     {name: 'sanity/singleDocRelease', bundles: [singleDocReleaseUsEnglishLocaleBundle]},
     {name: 'sanity/diff-view', bundles: [diffViewUsEnglishLocaleBundle]},
+    {name: 'sanity/webmcp', bundles: [webmcpUsEnglishLocaleBundle]},
   ]
 }
 
@@ -76,6 +78,8 @@ export function isDefaultPluginIncluded(name: string, options: DefaultPluginsOpt
       return !!options.releases.enabled || !!options.scheduledDrafts?.enabled
     case 'sanity/singleDocRelease':
       return !!options.scheduledDrafts?.enabled
+    case 'sanity/webmcp':
+      return options.webmcp.enabled
     default:
       return true
   }
@@ -153,6 +157,10 @@ export function getDefaultPluginsOptions(
       // Reduced across the workspace's plugins, so the variants plugin adds the same metadata to
       // the schema as the resolved `Workspace.beta.variants.metadata` describes
       metadata: resolveVariantMetadataConfig(workspace as PluginOptions),
+    },
+    webmcp: {
+      // Reduced across the workspace's plugins, like the resolved `Workspace.beta.webmcp.enabled`
+      enabled: webmcpEnabledReducer({config: workspace as PluginOptions, initialValue: false}),
     },
   }
 }

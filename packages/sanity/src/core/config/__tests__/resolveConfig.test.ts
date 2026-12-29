@@ -5,6 +5,7 @@ import {describe, expect, it} from 'vitest'
 
 import {createMockAuthStore} from '../../store/auth/mock/createMockAuthStore'
 import {VARIANTS_NAME} from '../../variants/plugin'
+import {defineCapability} from '../../webmcp/defineCapability'
 import {definePlugin} from '../definePlugin'
 import {createWorkspaceFromConfig, resolveConfig} from '../resolveConfig'
 import {type DocumentInspectorContext, type PluginOptions} from '../types'
@@ -434,6 +435,69 @@ describe('beta eventsAPI config', () => {
     })
 
     expect(workspace.beta?.eventsAPI?.releases).toBe(true)
+  })
+})
+
+describe('capabilities config', () => {
+  const projectId = 'ppsg7ml5'
+  const dataset = 'production'
+  const createCapability = (name: string) =>
+    defineCapability({
+      name,
+      title: name,
+      description: name,
+      target: 'studio',
+      run: () => null,
+    })
+  const fromPlugin = createCapability('from_plugin')
+  const fromRoot = createCapability('from_root')
+
+  it('defaults to no capabilities and WebMCP off', async () => {
+    const workspace = await createWorkspaceFromConfig({projectId, dataset})
+
+    expect(workspace.capabilities).toEqual([])
+    expect(workspace.beta?.webmcp?.enabled).toBe(false)
+  })
+
+  it('adds capabilities from plugins and the root config', async () => {
+    const workspace = await createWorkspaceFromConfig({
+      projectId,
+      dataset,
+      plugins: [{name: 'plugin', capabilities: [fromPlugin]}],
+      capabilities: [fromRoot],
+      beta: {webmcp: {enabled: true}},
+    })
+
+    expect(workspace.capabilities).toEqual([fromPlugin, fromRoot])
+    expect(workspace.beta?.webmcp?.enabled).toBe(true)
+  })
+
+  it('lets a function replace the capabilities of plugins', async () => {
+    const workspace = await createWorkspaceFromConfig({
+      projectId,
+      dataset,
+      plugins: [{name: 'plugin', capabilities: [fromPlugin]}],
+      capabilities: (prev) => prev.filter(({name}) => name !== 'from_plugin'),
+    })
+
+    expect(workspace.capabilities).toEqual([])
+  })
+
+  it('rejects two capabilities with the same name', async () => {
+    await expect(
+      createWorkspaceFromConfig({
+        projectId,
+        dataset,
+        plugins: [{name: 'plugin', capabilities: [fromRoot]}],
+        capabilities: [fromRoot],
+      }),
+    ).rejects.toMatchObject({
+      causes: [
+        expect.objectContaining({
+          message: expect.stringContaining('Duplicate capability names found: from_root'),
+        }),
+      ],
+    })
   })
 })
 

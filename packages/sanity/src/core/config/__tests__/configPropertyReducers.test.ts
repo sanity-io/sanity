@@ -33,6 +33,7 @@ import {
   searchStrategyReducer,
   toolsReducer,
   variantsEnabledReducer,
+  webmcpEnabledReducer,
 } from '../configPropertyReducers'
 import {type PluginOptions} from '../types'
 
@@ -830,5 +831,21 @@ describe('schemaTypesReducer', () => {
     )
 
     expect(fromRoot).toEqual([typeA, typeB])
+  })
+})
+
+describe('webmcpEnabledReducer', () => {
+  const config = (webmcp: unknown): PluginOptions => ({
+    name: 'default',
+    beta: {webmcp: webmcp as {}},
+  })
+
+  it('rejects values of the wrong type', () => {
+    expect(() => webmcpEnabledReducer({config: config(true), initialValue: false})).toThrow(
+      'Expected `beta.webmcp` to be an object, but received boolean',
+    )
+    expect(() =>
+      webmcpEnabledReducer({config: config({enabled: 'yes'}), initialValue: false}),
+    ).toThrow('Expected `beta.webmcp.enabled` to be a boolean, but received string')
   })
 })

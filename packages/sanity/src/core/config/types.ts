@@ -36,6 +36,7 @@ import {
   type TemplateItem,
 } from '../templates/types'
 import {type StudioTheme} from '../theme'
+import {type Capability} from '../webmcp/types'
 import {type AuthConfig} from './auth/types'
 import {type DocumentActionComponent} from './document/actions'
 import {type DocumentBadgeComponent} from './document/badges'
@@ -666,6 +667,17 @@ export interface PluginOptions {
   // components?: ComponentPluginOptions
   document?: DocumentPluginOptions
   tools?: Tool[] | ComposableOption<Tool[], ConfigContext>
+  /**
+   * What the Studio can do, defined once with `defineCapability` for the UI and for browser agents.
+   * Has no effect unless `beta.webmcp.enabled` is `true`.
+   *
+   * A list is added to the capabilities of earlier plugins. A function receives them, and returns
+   * the list to use.
+   *
+   * @hidden
+   * @beta
+   */
+  capabilities?: Capability[] | ComposableOption<Capability[], ConfigContext>
   form?: SanityFormConfig
 
   studio?: {
@@ -980,6 +992,13 @@ export interface DocumentActionsContext extends ConfigContext {
    * the full {@link SingletonDefinition} is not provided.
    */
   singleton?: string
+
+  /**
+   * The workspace's resolved capabilities.
+   *
+   * @internal
+   */
+  capabilities?: Capability[]
 }
 
 /**
@@ -1150,6 +1169,13 @@ export interface Workspace {
   templates: ResolvedTemplate[]
   /** The tools of the workspace. */
   tools: Tool[]
+  /**
+   * The capabilities of the workspace.
+   *
+   * @hidden
+   * @beta
+   */
+  capabilities?: Capability[]
   /** The current user of the workspace. */
   currentUser: CurrentUser | null
   /** Whether the user is authenticated. */
@@ -1523,6 +1549,7 @@ export type DefaultPluginsWorkspaceOptions = {
     /** @alpha */
     metadata?: VariantMetadataConfig
   }
+  webmcp: {enabled: boolean}
   releases: {
     enabled?: boolean
     /**
@@ -1867,6 +1894,15 @@ export interface BetaFeatures {
    * staging environments.
    */
   releaseBackgroundListeners?: {
+    enabled?: boolean
+  }
+  /**
+   * Offer Studio tools to browser agents through WebMCP, and switch on `capabilities`.
+   *
+   * The tools act with the signed-in user's permissions. This feature is not ready for production
+   * yet, and does nothing in browsers without WebMCP.
+   */
+  webmcp?: {
     enabled?: boolean
   }
 }

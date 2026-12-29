@@ -45,9 +45,11 @@ import {
   type StructureNodeIdValidationResult,
   validateStructureNodeId,
 } from '../util/validateStructureNodeId'
+import {type Capability} from '../webmcp/types'
 import {
   advancedVersionControlEnabledReducer,
   announcementsEnabledReducer,
+  capabilitiesReducer,
   collapseArrayItemsReducer,
   directUploadsReducer,
   documentActionsReducer,
@@ -84,6 +86,7 @@ import {
   toolsReducer,
   variantsTypesReducer,
   variantsEnabledReducer,
+  webmcpEnabledReducer,
 } from './configPropertyReducers'
 import {ConfigResolutionError} from './ConfigResolutionError'
 import {createBifurClient} from './createBifurClient'
@@ -567,6 +570,29 @@ function buildWorkspace({
     throw new Error('A tool cannot have the name "tool". Please enter a different name.')
   }
 
+  let capabilities: Capability[] = []
+  try {
+    capabilities = resolveConfigProperty({
+      config,
+      context,
+      initialValue: [],
+      propertyName: 'capabilities',
+      reducer: capabilitiesReducer,
+    })
+  } catch (error) {
+    errors.push(error)
+  }
+
+  const duplicateCapabilityNames = findDuplicates(capabilities.map(({name}) => name))
+  if (duplicateCapabilityNames.length > 0) {
+    errors.push(
+      new Error(
+        `Duplicate capability names found: ${duplicateCapabilityNames.join(', ')}. ` +
+          `Each capability \`name\` must be unique.`,
+      ),
+    )
+  }
+
   const initialTemplatesResponses = templates
     // filter out the ones with parameters to fill
     .filter((template) => !template.parameters?.length)
@@ -700,6 +726,9 @@ function buildWorkspace({
     releaseBackgroundListeners: {
       enabled: releaseBackgroundListenersEnabledReducer({config, initialValue: false}),
     },
+    webmcp: {
+      enabled: webmcpEnabledReducer({config, initialValue: false}),
+    },
   }
 
   const reactActivityMode = {
@@ -731,6 +760,7 @@ function buildWorkspace({
     schema,
     getClient,
     tools,
+    capabilities,
     currentUser,
     authenticated,
     templates,
@@ -739,7 +769,7 @@ function buildWorkspace({
         const singleton = getSingletonId(partialContext.documentId, partialContext.schemaType)
         const resolvedActions = resolveConfigProperty({
           config,
-          context: {...context, ...partialContext, singleton},
+          context: {...context, ...partialContext, singleton, capabilities},
           initialValue: initialDocumentActions,
           propertyName: 'document.actions',
           reducer: documentActionsReducer,

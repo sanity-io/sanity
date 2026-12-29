@@ -16,6 +16,7 @@ import {type Template, type TemplateItem} from '../templates/types'
 import {getPrintableType} from '../util/getPrintableType'
 import {isRecord} from '../util/isRecord'
 import {assertOnlyVariantType} from '../variants/util/variantType'
+import {type Capability} from '../webmcp/types'
 import {type DocumentActionComponent} from './document/actions'
 import {type DocumentBadgeComponent} from './document/badges'
 import {type DocumentInspector} from './document/inspector'
@@ -87,6 +88,22 @@ export const toolsReducer: ConfigPropertyReducer<Tool[], ConfigContext> = (
 
   throw new Error(
     `Expected \`tools\` to be an array or a function, but received ${getPrintableType(tools)}`,
+  )
+}
+
+export const capabilitiesReducer: ConfigPropertyReducer<Capability[], ConfigContext> = (
+  prev,
+  {capabilities},
+  context,
+) => {
+  if (!capabilities) return prev
+  if (typeof capabilities === 'function') return capabilities(prev, context)
+  if (Array.isArray(capabilities)) return [...prev, ...capabilities]
+
+  throw new Error(
+    `Expected \`capabilities\` to be an array or a function, but received ${getPrintableType(
+      capabilities,
+    )}`,
   )
 }
 
@@ -806,6 +823,33 @@ export const releaseBackgroundListenersEnabledReducer = ({
     )
   }, initialValue)
 }
+
+export const webmcpEnabledReducer = ({
+  config,
+  initialValue,
+}: {
+  config: PluginOptions
+  initialValue: boolean
+}): boolean =>
+  flattenConfig(config, []).reduce<boolean>((value, {config: innerConfig}) => {
+    const webmcp: unknown = innerConfig.beta?.webmcp
+
+    if (typeof webmcp === 'undefined') return value
+    if (!isRecord(webmcp)) {
+      throw new Error(
+        `Expected \`beta.webmcp\` to be an object, but received ${getPrintableType(webmcp)}`,
+      )
+    }
+
+    const {enabled} = webmcp
+
+    if (typeof enabled === 'undefined') return value
+    if (typeof enabled === 'boolean') return enabled
+
+    throw new Error(
+      `Expected \`beta.webmcp.enabled\` to be a boolean, but received ${getPrintableType(enabled)}`,
+    )
+  }, initialValue)
 
 export const mediaLibraryEnabledReducer = (opts: {
   config: PluginOptions
