@@ -79,7 +79,12 @@ const compileField = (definition: CapabilityInputField, type: SchemaType): Compi
   }
 }
 
-const compile = (fields: readonly CapabilityInputField[]): CompiledInput => {
+/**
+ * Compiles input fields with the Studio's own schema compiler. Throws when a field is not valid.
+ *
+ * @internal
+ */
+export const compileInputFields = (fields: readonly CapabilityInputField[]): CompiledInput => {
   // Config written in JavaScript is not covered by the type of `fields`.
   const unsupported = fields.find((field) => !isFieldKindName(field.type))
   if (unsupported) {
@@ -100,19 +105,4 @@ const compile = (fields: readonly CapabilityInputField[]): CompiledInput => {
       }),
     ),
   }
-}
-
-const cache = new WeakMap<readonly CapabilityInputField[], CompiledInput>()
-
-/**
- * Compiles input fields with the Studio's own schema compiler. Throws when a field is not valid.
- *
- * @internal
- */
-export const compileInputFields = (fields: readonly CapabilityInputField[]): CompiledInput => {
-  const cached = cache.get(fields)
-  if (cached) return cached
-  const compiled = compile(fields)
-  cache.set(fields, compiled)
-  return compiled
 }
