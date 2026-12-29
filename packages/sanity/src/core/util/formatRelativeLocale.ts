@@ -11,6 +11,26 @@ const isDateFnsAbsoluteFallback = (relative: string): boolean =>
   isValid(parse(relative, 'MM/dd/yyyy', new Date()))
 
 /**
+ * Renders `date` relative to `baseDate` in `timeZone`, reporting whether the result is an
+ * absolute locale date. Replaces date-fns's en-US `MM/dd/yyyy` fallback (used for dates more
+ * than ~6 days out) with the browser's locale date format, so non-en-US users don't see
+ * American-style dates.
+ *
+ * @internal
+ */
+export const formatRelativeLocaleParts = (
+  date: DateInput,
+  baseDate: DateInput,
+  timeZone: string = RUNTIME_TIME_ZONE,
+): {isAbsolute: boolean; text: string} => {
+  const relative = formatRelative(date, baseDate, {in: tzHelper(timeZone)})
+  if (isDateFnsAbsoluteFallback(relative)) {
+    return {isAbsolute: true, text: new Date(date).toLocaleDateString(undefined, {timeZone})}
+  }
+  return {isAbsolute: false, text: relative}
+}
+
+/**
  * Renders `date` relative to `baseDate` in `timeZone`. Replaces date-fns's en-US
  * `MM/dd/yyyy` fallback (used for dates more than ~6 days out) with the browser's
  * locale date format, so non-en-US users don't see American-style dates.
@@ -25,22 +45,4 @@ export const formatRelativeLocale = (
   date: DateInput,
   baseDate: DateInput,
   timeZone: string = RUNTIME_TIME_ZONE,
-): string => {
-  const relative = formatRelative(date, baseDate, {in: tzHelper(timeZone)})
-  if (isDateFnsAbsoluteFallback(relative)) {
-    return new Date(date).toLocaleDateString(undefined, {timeZone})
-  }
-  return relative
-}
-
-/**
- * Whether `formatRelativeLocale` renders `date` as an absolute locale date
- * (e.g. "1/15/2027") rather than a relative phrase (e.g. "today at 2:47 PM").
- *
- * @internal
- */
-export const formatsAsAbsoluteDate = (
-  date: DateInput,
-  baseDate: DateInput,
-  timeZone: string = RUNTIME_TIME_ZONE,
-): boolean => isDateFnsAbsoluteFallback(formatRelative(date, baseDate, {in: tzHelper(timeZone)}))
+): string => formatRelativeLocaleParts(date, baseDate, timeZone).text

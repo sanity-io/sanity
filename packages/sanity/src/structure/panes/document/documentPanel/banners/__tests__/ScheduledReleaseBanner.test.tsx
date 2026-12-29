@@ -129,9 +129,12 @@ describe('ScheduledReleaseBanner', () => {
 
     it('keeps "on" before an absolute date for a release weeks away', async () => {
       await renderBanner({...scheduledRelease, publishAt: '2023-11-15T22:00:00Z'})
+      const expectedDate = new Date('2023-11-15T22:00:00Z').toLocaleDateString(undefined, {
+        timeZone: 'America/Los_Angeles',
+      })
 
       expect(screen.getByTestId('scheduled-release-banner')).toHaveTextContent(
-        'Scheduled to be published on 11/15/2023',
+        `Scheduled to be published on ${expectedDate}`,
       )
     })
   })

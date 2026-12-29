@@ -2,7 +2,7 @@ import {tz} from '@date-fns/tz'
 import {formatRelative} from 'date-fns/formatRelative'
 import {describe, expect, it} from 'vitest'
 
-import {formatRelativeLocale, formatsAsAbsoluteDate} from '../formatRelativeLocale'
+import {formatRelativeLocale, formatRelativeLocaleParts} from '../formatRelativeLocale'
 
 const currentDate = new Date('2023-10-01')
 
@@ -58,18 +58,31 @@ describe('formatRelativeLocale', () => {
   })
 })
 
-describe('formatsAsAbsoluteDate', () => {
-  it('is false for dates rendered as a relative phrase', () => {
+describe('formatRelativeLocaleParts', () => {
+  it('is not absolute and returns the relative phrase for dates within a week', () => {
     const dateWithinWeek = new Date(currentDate.getTime() + 2 * 24 * 60 * 60 * 1000)
 
-    expect(formatsAsAbsoluteDate(dateWithinWeek, currentDate, 'UTC')).toBe(false)
+    const parts = formatRelativeLocaleParts(dateWithinWeek, currentDate, 'UTC')
+
+    expect(parts.isAbsolute).toBe(false)
+    expect(parts.text).toBe(formatRelativeLocale(dateWithinWeek, currentDate, 'UTC'))
+    expect(parts.text).toMatch(/at/i)
   })
 
-  it('is true for dates rendered as a locale date', () => {
+  it('is absolute and returns the locale date for dates beyond a week', () => {
     const dateMoreThanAWeek = new Date(currentDate.getTime() + 10 * 24 * 60 * 60 * 1000)
     const dateMoreThanAWeekAgo = new Date(currentDate.getTime() - 10 * 24 * 60 * 60 * 1000)
 
-    expect(formatsAsAbsoluteDate(dateMoreThanAWeek, currentDate, 'UTC')).toBe(true)
-    expect(formatsAsAbsoluteDate(dateMoreThanAWeekAgo, currentDate, 'UTC')).toBe(true)
+    const results = [dateMoreThanAWeek, dateMoreThanAWeekAgo].map((date) =>
+      formatRelativeLocaleParts(date, currentDate, 'UTC'),
+    )
+
+    expect(results).toEqual([
+      {isAbsolute: true, text: dateMoreThanAWeek.toLocaleDateString(undefined, {timeZone: 'UTC'})},
+      {
+        isAbsolute: true,
+        text: dateMoreThanAWeekAgo.toLocaleDateString(undefined, {timeZone: 'UTC'}),
+      },
+    ])
   })
 })
