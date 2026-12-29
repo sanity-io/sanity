@@ -165,7 +165,7 @@ describe('AgentRegistrar', () => {
 
     expect(browser.listNames()).toEqual(['review', 'studio_test'])
     expect(console.warn).toHaveBeenCalledWith(
-      'Could not create the WebMCP tool "faulty"',
+      'Could not create the WebMCP tool of the capability "faulty"',
       expect.any(Error),
     )
   })
