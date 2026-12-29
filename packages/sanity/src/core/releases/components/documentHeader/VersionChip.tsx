@@ -13,8 +13,9 @@ import {useCanvasCompanionDocsStore} from '../../../canvas/store/useCanvasCompan
 import {useReleasesToolAvailable} from '../../../schedules/hooks/useReleasesToolAvailable'
 import {getDraftId, getPublishedId, getVersionId} from '../../../util/draftUtils'
 import {isPausedCardinalityOneRelease} from '../../../util/releaseUtils'
+import {useReleasesEnabled} from '../../hooks/useReleasesEnabled'
 import {useVersionContextMenu} from '../../hooks/useVersionContextMenu'
-import {LATEST} from '../../util/const'
+import {LATEST, PUBLISHED} from '../../util/const'
 import {Chip} from '../Chip'
 import {ReleaseAvatarIcon} from '../ReleaseAvatar'
 import {VersionContextMenuDialogs} from './contextMenu/VersionContextMenuDialogs'
@@ -91,6 +92,7 @@ export const VersionChip = memo(function VersionChip(props: {
     },
   } = props
   const releasesToolAvailable = useReleasesToolAvailable()
+  const releasesEnabled = useReleasesEnabled()
   const isLinked = useVersionIsLinked(documentGroupId, bundleId)
   const chipRef = useRef<HTMLSpanElement | null>(null)
 
@@ -129,7 +131,9 @@ export const VersionChip = memo(function VersionChip(props: {
     onCopyToDraftsComplete,
   })
 
-  const contextMenuHandler = disabled || !releasesToolAvailable ? undefined : handleContextMenu
+  // Every published chip menu item needs releases; scheduled drafts alone leave it empty.
+  const hasContextMenu = releasesEnabled || (releasesToolAvailable && bundleId !== PUBLISHED)
+  const contextMenuHandler = hasContextMenu && !disabled ? handleContextMenu : undefined
 
   const isPaused = isPausedCardinalityOneRelease(release)
   // Draft chips may act on the published document when no draft exists (so "add

@@ -1,4 +1,4 @@
-import {render, screen, within} from '@testing-library/react'
+import {fireEvent, render, screen, within} from '@testing-library/react'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
@@ -30,10 +30,13 @@ const emptyMenuAction = {
   disabled: false,
 }
 
-function mockContextMenu(sourceReleasePerspective: typeof LATEST | typeof PUBLISHED) {
+function mockContextMenu(
+  sourceReleasePerspective: typeof LATEST | typeof PUBLISHED,
+  handleContextMenu: () => void = noop,
+) {
   mockUseVersionContextMenu.mockReturnValue({
     contextMenu: {open: false},
-    handleContextMenu: noop,
+    handleContextMenu,
     closeContextMenu: noop,
     popoverRef: {current: null},
     referenceElement: null,
@@ -104,5 +107,42 @@ describe('VersionChip', () => {
 
     const chip = screen.getByRole('button', {name: 'Published'})
     expect(within(chip).getByTestId('release-avatar-positive')).toBeInTheDocument()
+  })
+
+  describe('context menu', () => {
+    async function openContextMenu(bundleId: string, releasesEnabled: boolean) {
+      const handleContextMenu = vi.fn()
+      mockContextMenu(PUBLISHED, handleContextMenu)
+      const wrapper = await createTestProvider({config: {releases: {enabled: releasesEnabled}}})
+
+      render(
+        <VersionChip
+          selected={false}
+          text="Chip"
+          tone="neutral"
+          onClick={noop}
+          contextValues={{...contextValues, bundleId}}
+        />,
+        {wrapper},
+      )
+
+      fireEvent.contextMenu(screen.getByRole('button', {name: 'Chip'}))
+      return handleContextMenu
+    }
+
+    it('does not open on the published chip when releases are disabled', async () => {
+      const handleContextMenu = await openContextMenu('published', false)
+      expect(handleContextMenu).not.toHaveBeenCalled()
+    })
+
+    it('opens on the draft chip when releases are disabled', async () => {
+      const handleContextMenu = await openContextMenu('draft', false)
+      expect(handleContextMenu).toHaveBeenCalledOnce()
+    })
+
+    it('opens on the published chip when releases are enabled', async () => {
+      const handleContextMenu = await openContextMenu('published', true)
+      expect(handleContextMenu).toHaveBeenCalledOnce()
+    })
   })
 })
