@@ -1,12 +1,13 @@
 import {createClient} from '@sanity/client'
 import {firstValueFrom, lastValueFrom, of} from 'rxjs'
 import {bufferTime} from 'rxjs/operators'
-import {describe, expect, it} from 'vitest'
+import {describe, expect, it, vi} from 'vitest'
 
 import {createMockAuthStore} from '../../store/auth/mock/createMockAuthStore'
 import {VARIANTS_NAME} from '../../variants/plugin'
 import {defineCapability} from '../../webmcp/defineCapability'
 import {definePlugin} from '../definePlugin'
+import {type DocumentActionComponent} from '../document/actions'
 import {createWorkspaceFromConfig, resolveConfig} from '../resolveConfig'
 import {type DocumentInspectorContext, type PluginOptions} from '../types'
 
@@ -148,6 +149,7 @@ describe('resolveConfig', () => {
       {name: 'sanity/schedules'},
       {name: 'sanity/singleDocRelease'},
       {name: 'sanity/diff-view'},
+      {name: 'sanity/webmcp'},
     ])
   })
   it('resolves a single schedules tool when @sanity/scheduled-publishing is installed', async () => {
@@ -452,11 +454,29 @@ describe('capabilities config', () => {
   const fromPlugin = createCapability('from_plugin')
   const fromRoot = createCapability('from_root')
 
-  it('defaults to no capabilities and WebMCP off', async () => {
+  it('defaults to no capabilities and WebMCP on', async () => {
     const workspace = await createWorkspaceFromConfig({projectId, dataset})
 
     expect(workspace.capabilities).toEqual([])
-    expect(workspace.beta?.webmcp?.enabled).toBe(false)
+    expect(workspace.beta?.webmcp?.enabled).toBe(true)
+  })
+
+  it('resolves the same document actions with and without WebMCP', async () => {
+    const actions = vi.fn((prev: DocumentActionComponent[]) => prev)
+    const config = {projectId, dataset, document: {actions}}
+    const enabled = await createWorkspaceFromConfig(config)
+    const disabled = await createWorkspaceFromConfig({
+      ...config,
+      beta: {webmcp: {enabled: false}},
+    })
+    const context = {schemaType: 'article', releaseId: undefined, versionType: 'draft' as const}
+
+    expect(enabled.document.actions(context)).toEqual(disabled.document.actions(context))
+    expect(actions).toHaveBeenCalledTimes(2)
+    expect(actions).not.toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({capabilities: expect.anything()}),
+    )
   })
 
   it('adds capabilities from plugins and the root config', async () => {
@@ -465,11 +485,9 @@ describe('capabilities config', () => {
       dataset,
       plugins: [{name: 'plugin', capabilities: [fromPlugin]}],
       capabilities: [fromRoot],
-      beta: {webmcp: {enabled: true}},
     })
 
     expect(workspace.capabilities).toEqual([fromPlugin, fromRoot])
-    expect(workspace.beta?.webmcp?.enabled).toBe(true)
   })
 
   it('lets a function replace the capabilities of plugins', async () => {

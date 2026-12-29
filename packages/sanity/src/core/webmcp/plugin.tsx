@@ -1,57 +1,54 @@
-import {lazy, Suspense, useMemo, useState} from 'react'
+import {lazy, Suspense, useState} from 'react'
 import {WebMcpRuntimeContext} from 'sanity/_singletons'
 
+import {ErrorBoundary} from '../../ui-components/errorBoundary/ErrorBoundary'
 import {definePlugin} from '../config/definePlugin'
 import {type ProviderProps} from '../config/studio/types'
-import {useDocumentStore, useGrantsStore} from '../store/datastores'
-import {getAgentToolHost} from './browser/getAgentToolHost'
-import {StudioStateSync} from './components/StudioStateSync'
+import {useWorkspace} from '../studio/workspace'
+import {hasAgentToolApi} from './hasAgentToolApi'
 import {webmcpUsEnglishLocaleBundle} from './i18n'
-import {createStudioStateStore} from './runtime/createStudioStateStore'
-import {createWebMcpRuntime} from './runtime/createWebMcpRuntime'
 import {getCapabilityDocumentActions} from './surfaces/documentAction'
+import {type WebMcpRuntime} from './types'
 
-const AgentRegistrar = lazy(() => import('./components/AgentRegistrar.lazy'))
-const ConfirmationHost = lazy(() => import('./components/ConfirmationHost.lazy'))
+const WebMcpRoot = lazy(() => import('./components/WebMcpRoot.lazy'))
 
 /** @internal */
 export const WEBMCP_NAME = 'sanity/webmcp'
 
 const WebMcpStudioProvider = (props: ProviderProps) => {
-  const documentStore = useDocumentStore()
-  const grantsStore = useGrantsStore()
-  const [host] = useState(getAgentToolHost)
-  const [stateStore] = useState(createStudioStateStore)
-  const runtime = useMemo(
-    () => createWebMcpRuntime({getStudioState: stateStore.get, documentStore, grantsStore}),
-    [stateStore, documentStore, grantsStore],
-  )
+  const {beta, capabilities = []} = useWorkspace()
+  const [hasApi] = useState(hasAgentToolApi)
+  const [runtime, setRuntime] = useState<WebMcpRuntime | null>(null)
+  const [hasFailed, setHasFailed] = useState(false)
+  const isOfferedToAgents = hasApi && beta?.webmcp?.enabled !== false
+  const isNeeded = (isOfferedToAgents || capabilities.length > 0) && !hasFailed
 
   return (
     <WebMcpRuntimeContext value={runtime}>
-      <StudioStateSync store={stateStore} />
       {props.renderDefault(props)}
-      <Suspense fallback={null}>
-        <ConfirmationHost confirmation={runtime.confirmation} />
-        {host ? <AgentRegistrar host={host} runtime={runtime} /> : null}
-      </Suspense>
+      {isNeeded ? (
+        // Every Studio gets this without asking for it, so a failure must not take the Studio down
+        <ErrorBoundary onCatch={() => setHasFailed(true)}>
+          <Suspense fallback={null}>
+            <WebMcpRoot isOfferedToAgents={isOfferedToAgents} onRuntimeChange={setRuntime} />
+          </Suspense>
+        </ErrorBoundary>
+      ) : null}
     </WebMcpRuntimeContext>
   )
 }
 
 /**
  * Offers Studio tools and the workspace's capabilities to browser agents, and capabilities as
- * document actions. `getDefaultPlugins` only includes it when `beta.webmcp.enabled` is on.
+ * document actions. `beta.webmcp.enabled` only controls what agents get.
  *
  * @internal
  */
 export const webmcp = definePlugin({
   name: WEBMCP_NAME,
   document: {
-    actions: (prev, {capabilities = [], schemaType}) => [
-      ...prev,
-      ...getCapabilityDocumentActions(capabilities, schemaType),
-    ],
+    actions: (prev, {capabilities, schemaType}) =>
+      capabilities ? [...prev, ...getCapabilityDocumentActions(capabilities, schemaType)] : prev,
   },
   studio: {components: {provider: WebMcpStudioProvider}},
   i18n: {bundles: [webmcpUsEnglishLocaleBundle]},

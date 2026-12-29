@@ -3,7 +3,8 @@ import {createContext} from 'react'
 import type {WebMcpRuntime} from '../../core/webmcp/types'
 
 /**
- * `null` unless `beta.webmcp.enabled` is on.
+ * `null` while the runtime loads, and when nothing needs it: the workspace has no capabilities, and
+ * WebMCP is turned off or missing in the browser.
  *
  * @internal
  */

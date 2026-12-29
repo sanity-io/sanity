@@ -840,6 +840,15 @@ describe('webmcpEnabledReducer', () => {
     beta: {webmcp: webmcp as {}},
   })
 
+  it('lets a plugin turn WebMCP off, unless the root turns it on', () => {
+    const plugins = [config({enabled: false})]
+
+    expect(webmcpEnabledReducer({config: {name: 'root', plugins}, initialValue: true})).toBe(false)
+    expect(
+      webmcpEnabledReducer({config: {...config({enabled: true}), plugins}, initialValue: true}),
+    ).toBe(true)
+  })
+
   it('rejects values of the wrong type', () => {
     expect(() => webmcpEnabledReducer({config: config(true), initialValue: false})).toThrow(
       'Expected `beta.webmcp` to be an object, but received boolean',

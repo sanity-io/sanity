@@ -84,21 +84,9 @@ describe('getDefaultPlugins', () => {
     expect(pluginNames(workspace({tasks: {enabled: false}}))).not.toContain('sanity/tasks')
   })
 
-  it('leaves the WebMCP plugin out unless `beta.webmcp.enabled` is true', () => {
-    expect(pluginNames(workspace())).not.toContain('sanity/webmcp')
-    expect(pluginNames(workspace({beta: {webmcp: {enabled: false}}}))).not.toContain(
-      'sanity/webmcp',
-    )
-    expect(pluginNames(workspace({beta: {webmcp: {enabled: true}}}))).toContain('sanity/webmcp')
-  })
-
-  it('includes the WebMCP plugin when a plugin turns it on, unless the root turns it off', () => {
-    const enablesWebMcp = definePlugin({name: 'enables-webmcp', beta: {webmcp: {enabled: true}}})
-
-    expect(pluginNames(workspace({plugins: [enablesWebMcp()]}))).toContain('sanity/webmcp')
-    expect(
-      pluginNames(workspace({plugins: [enablesWebMcp()], beta: {webmcp: {enabled: false}}})),
-    ).not.toContain('sanity/webmcp')
+  it('always registers the WebMCP plugin, since capabilities also work in the UI', () => {
+    expect(pluginNames(workspace())).toContain('sanity/webmcp')
+    expect(pluginNames(workspace({beta: {webmcp: {enabled: false}}}))).toContain('sanity/webmcp')
   })
 
   it('always registers the diff view plugin', () => {
@@ -137,7 +125,6 @@ describe('getDefaultPluginsLocalePlugins', () => {
       'variants and the media library',
       workspace({beta: {variants: {enabled: true}}, mediaLibrary: {enabled: true}}),
     ],
-    ['WebMCP', workspace({beta: {webmcp: {enabled: true}}})],
     [
       'every optional default plugin turned off',
       workspace({

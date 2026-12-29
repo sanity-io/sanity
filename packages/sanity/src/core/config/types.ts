@@ -669,7 +669,6 @@ export interface PluginOptions {
   tools?: Tool[] | ComposableOption<Tool[], ConfigContext>
   /**
    * What the Studio can do, defined once with `defineCapability` for the UI and for browser agents.
-   * Has no effect unless `beta.webmcp.enabled` is `true`.
    *
    * A list is added to the capabilities of earlier plugins. A function receives them, and returns
    * the list to use.
@@ -994,7 +993,7 @@ export interface DocumentActionsContext extends ConfigContext {
   singleton?: string
 
   /**
-   * The workspace's resolved capabilities.
+   * The workspace's resolved capabilities. Left out when there are none.
    *
    * @internal
    */
@@ -1549,7 +1548,6 @@ export type DefaultPluginsWorkspaceOptions = {
     /** @alpha */
     metadata?: VariantMetadataConfig
   }
-  webmcp: {enabled: boolean}
   releases: {
     enabled?: boolean
     /**
@@ -1897,12 +1895,16 @@ export interface BetaFeatures {
     enabled?: boolean
   }
   /**
-   * Offer Studio tools to browser agents through WebMCP, and switch on `capabilities`.
-   *
-   * The tools act with the signed-in user's permissions. This feature is not ready for production
-   * yet, and does nothing in browsers without WebMCP.
+   * Studio tools for browser agents, through WebMCP. They act with the signed-in user's
+   * permissions, and do nothing in browsers without WebMCP.
    */
   webmcp?: {
+    /**
+     * `false` keeps every tool from browser agents. The workspace's `capabilities` still work in
+     * the Studio's own UI.
+     *
+     * @defaultValue `true`
+     */
     enabled?: boolean
   }
 }

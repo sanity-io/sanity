@@ -97,7 +97,7 @@ export const namespaces = {
   'webmcp': {
     constants: ['webmcpLocaleNamespace'],
     resources: ['packages/sanity/src/core/webmcp/i18n/resources.ts'],
-    registeredBy: 'the WebMCP default plugin (only when `beta.webmcp.enabled`)',
+    registeredBy: 'the WebMCP default plugin (always registered)',
     allowedIn: ['packages/sanity/src/core/webmcp/', 'packages/sanity/src/structure/webmcp/'],
   },
   'media-library': {

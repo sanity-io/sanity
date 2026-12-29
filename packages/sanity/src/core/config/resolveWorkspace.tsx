@@ -727,7 +727,7 @@ function buildWorkspace({
       enabled: releaseBackgroundListenersEnabledReducer({config, initialValue: false}),
     },
     webmcp: {
-      enabled: webmcpEnabledReducer({config, initialValue: false}),
+      enabled: webmcpEnabledReducer({config, initialValue: true}),
     },
   }
 
@@ -769,7 +769,12 @@ function buildWorkspace({
         const singleton = getSingletonId(partialContext.documentId, partialContext.schemaType)
         const resolvedActions = resolveConfigProperty({
           config,
-          context: {...context, ...partialContext, singleton, capabilities},
+          context: {
+            ...context,
+            ...partialContext,
+            singleton,
+            ...(capabilities.length > 0 && {capabilities}),
+          },
           initialValue: initialDocumentActions,
           propertyName: 'document.actions',
           reducer: documentActionsReducer,
