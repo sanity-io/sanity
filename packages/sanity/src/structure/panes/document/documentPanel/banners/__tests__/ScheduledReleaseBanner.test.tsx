@@ -110,7 +110,7 @@ describe('ScheduledReleaseBanner', () => {
     expect(mockUsePauseToEditScheduledDraft).not.toHaveBeenCalled()
   })
 
-  describe('when the release publishes later today', () => {
+  describe('publish date copy', () => {
     beforeEach(() => {
       vi.useFakeTimers({toFake: ['Date'], now: new Date('2023-10-10T15:00:00Z')})
     })
@@ -119,11 +119,19 @@ describe('ScheduledReleaseBanner', () => {
       vi.useRealTimers()
     })
 
-    it('reads naturally with a relative date', async () => {
+    it('reads naturally with a relative date for a release later today', async () => {
       await renderBanner({...scheduledRelease, publishAt: '2023-10-10T22:00:00Z'})
 
       expect(screen.getByTestId('scheduled-release-banner')).toHaveTextContent(
         'Scheduled to be published today at 3:00 PM',
+      )
+    })
+
+    it('keeps "on" before an absolute date for a release weeks away', async () => {
+      await renderBanner({...scheduledRelease, publishAt: '2023-11-15T22:00:00Z'})
+
+      expect(screen.getByTestId('scheduled-release-banner')).toHaveTextContent(
+        'Scheduled to be published on 11/15/2023',
       )
     })
   })

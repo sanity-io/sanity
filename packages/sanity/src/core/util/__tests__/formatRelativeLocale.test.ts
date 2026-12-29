@@ -2,7 +2,7 @@ import {tz} from '@date-fns/tz'
 import {formatRelative} from 'date-fns/formatRelative'
 import {describe, expect, it} from 'vitest'
 
-import {formatRelativeLocale} from '../formatRelativeLocale'
+import {formatRelativeLocale, formatsAsAbsoluteDate} from '../formatRelativeLocale'
 
 const currentDate = new Date('2023-10-01')
 
@@ -55,5 +55,21 @@ describe('formatRelativeLocale', () => {
 
     expect(singapore).toMatch(/today at/i) // Oct 1 23:00 in Singapore (+08), same day as base
     expect(brisbane).toMatch(/tomorrow at/i) // Oct 2 01:00 in Brisbane (+10), next day from base
+  })
+})
+
+describe('formatsAsAbsoluteDate', () => {
+  it('is false for dates rendered as a relative phrase', () => {
+    const dateWithinWeek = new Date(currentDate.getTime() + 2 * 24 * 60 * 60 * 1000)
+
+    expect(formatsAsAbsoluteDate(dateWithinWeek, currentDate, 'UTC')).toBe(false)
+  })
+
+  it('is true for dates rendered as a locale date', () => {
+    const dateMoreThanAWeek = new Date(currentDate.getTime() + 10 * 24 * 60 * 60 * 1000)
+    const dateMoreThanAWeekAgo = new Date(currentDate.getTime() - 10 * 24 * 60 * 60 * 1000)
+
+    expect(formatsAsAbsoluteDate(dateMoreThanAWeek, currentDate, 'UTC')).toBe(true)
+    expect(formatsAsAbsoluteDate(dateMoreThanAWeekAgo, currentDate, 'UTC')).toBe(true)
   })
 })

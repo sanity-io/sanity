@@ -3,7 +3,7 @@ import {type DocumentSystem} from '@sanity/types'
 
 import {type TargetPerspective} from '../../perspective/types'
 import {getVersionFromId, isVersionId} from '../../util/draftUtils'
-import {formatRelativeLocale} from '../../util/formatRelativeLocale'
+import {formatRelativeLocale, formatsAsAbsoluteDate} from '../../util/formatRelativeLocale'
 import {isCardinalityOneRelease, isPausedCardinalityOneRelease} from '../../util/releaseUtils'
 import {type CardinalityView, type Mode} from '../tool/overview/queryParamUtils'
 import {DEFAULT_RELEASE_TYPE, LATEST} from './const'
@@ -65,6 +65,17 @@ export function formatRelativeLocalePublishDate(
 
   if (!publishDate) return ''
   return formatRelativeLocale(publishDate, new Date(), timeZone)
+}
+
+/**
+ * Whether `formatRelativeLocalePublishDate` renders the release's publish date as an
+ * absolute locale date rather than a relative phrase such as "today at 2:47 PM".
+ *
+ * @internal
+ */
+export function formatsPublishDateAsAbsolute(release: ReleaseDocument, timeZone?: string): boolean {
+  const publishDate = getPublishDateFromRelease(release)
+  return publishDate ? formatsAsAbsoluteDate(publishDate, new Date(), timeZone) : false
 }
 
 /** @internal */
