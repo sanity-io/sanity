@@ -81,6 +81,15 @@ describe('useDocumentTitleField', () => {
     expect(calls).toEqual(['open', 'focus'])
   })
 
+  it('has no field to focus when a structure builder title replaces the preview title', () => {
+    mockUseDocumentPane.mockReturnValue(paneState({title: 'Pane Title'}))
+
+    const {result} = renderHook(() => useDocumentTitleField())
+
+    expect(result.current.path).toBeUndefined()
+    expect(result.current.editable).toBe(false)
+  })
+
   it('is not editable on a read-only form', () => {
     mockUseDocumentPane.mockReturnValue(
       paneState({formState: {readOnly: true} as DocumentPaneContextValue['formState']}),
