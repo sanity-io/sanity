@@ -30,23 +30,27 @@ function getActionErrorEntries(error: unknown): ActionErrorEntry[] {
 }
 
 /**
- * Skips item descriptions the top-level one already contains, which `@sanity/client` would repeat.
+ * For mutation and action errors, skips item descriptions the top-level one already contains,
+ * which `@sanity/client` would repeat.
  *
  * @internal
  */
 export function getActionErrorMessage(error: Error): string {
   const [topLevel, ...itemErrors] = getActionErrorEntries(error)
   const description = topLevel?.description
-  if (typeof description !== 'string') return error.message
+  const listsItems = topLevel?.type === 'mutationError' || topLevel?.type === 'actionError'
+  if (listsItems && typeof description === 'string') {
+    const extraDescriptions = itemErrors
+      .map((item) => item.description)
+      .filter((item): item is string => typeof item === 'string' && !description.includes(item))
+    const traceSuffix =
+      'traceId' in error && typeof error.traceId === 'string' ? ` (traceId: ${error.traceId})` : ''
+    const itemsSuffix = extraDescriptions.length ? `:\n- ${extraDescriptions.join('\n- ')}` : ''
 
-  const extraDescriptions = itemErrors
-    .map((item) => item.description)
-    .filter((item): item is string => typeof item === 'string' && !description.includes(item))
-  const traceSuffix =
-    'traceId' in error && typeof error.traceId === 'string' ? ` (traceId: ${error.traceId})` : ''
-  const itemsSuffix = extraDescriptions.length ? `:\n- ${extraDescriptions.join('\n- ')}` : ''
+    return `${description}${traceSuffix}${itemsSuffix}`
+  }
 
-  return `${description}${traceSuffix}${itemsSuffix}`
+  return error.message
 }
 
 /** @internal */

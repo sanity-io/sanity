@@ -143,6 +143,14 @@ describe('getActionErrorMessage', () => {
     )
   })
 
+  it('keeps the client message for errors other than mutation and action errors', () => {
+    const error = Object.assign(new Error('GROQ query parse error:\n> 1 | *[\n    | ^'), {
+      details: {type: 'queryParseError', description: 'unexpected end of query'},
+    })
+
+    expect(getActionErrorMessage(error)).toBe(error.message)
+  })
+
   it('falls back to the error message when there are no details', () => {
     expect(getActionErrorMessage(new Error('network down'))).toBe('network down')
     expect(getActionErrorMessage(clientError({type: 'mutationError'}))).toBe('request failed')
