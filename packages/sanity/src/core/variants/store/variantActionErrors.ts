@@ -3,6 +3,7 @@ import {getPublishedId} from '../../util/draftUtils'
 
 interface ActionErrorEntry {
   type?: string
+  description?: unknown
   referencingIDs?: unknown
 }
 
@@ -26,6 +27,26 @@ function getActionErrorEntries(error: unknown): ActionErrorEntry[] {
     : []
 
   return [details, ...itemErrors]
+}
+
+/**
+ * Skips item descriptions the top-level one already contains, which `@sanity/client` would repeat.
+ *
+ * @internal
+ */
+export function getActionErrorMessage(error: Error): string {
+  const [topLevel, ...itemErrors] = getActionErrorEntries(error)
+  const description = topLevel?.description
+  if (typeof description !== 'string') return error.message
+
+  const extraDescriptions = itemErrors
+    .map((item) => item.description)
+    .filter((item): item is string => typeof item === 'string' && !description.includes(item))
+  const traceSuffix =
+    'traceId' in error && typeof error.traceId === 'string' ? ` (traceId: ${error.traceId})` : ''
+  const itemsSuffix = extraDescriptions.length ? `:\n- ${extraDescriptions.join('\n- ')}` : ''
+
+  return `${description}${traceSuffix}${itemsSuffix}`
 }
 
 /** @internal */
