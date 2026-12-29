@@ -1,17 +1,14 @@
 import {type ModelContext} from './types'
 
 declare global {
-  interface Window {
-    toolManager?: ModelContext
-  }
   interface Document {
     modelContext?: ModelContext
   }
 }
 
 /**
- * The W3C draft names the entry point `window.toolManager`. Chrome 161 and older ship the same
- * `registerTool()` as `document.modelContext`. `undefined` when the browser has no WebMCP.
+ * The API as Chrome ships it, `undefined` in browsers without WebMCP. The W3C draft has since moved
+ * to `window.toolManager`, whose `registerTool()` takes a different tool shape, so that one needs an
+ * adapter here rather than a fallback.
  */
-export const getModelContext = (): ModelContext | undefined =>
-  window.toolManager ?? document.modelContext
+export const getModelContext = (): ModelContext | undefined => document.modelContext
