@@ -1,4 +1,5 @@
 import {type DocumentEditorPaneRouterValue} from './hooks/usePaneRouter'
+import {type PaneMenuItemGroup} from './paneMenuNodes'
 
 /**
  * Document pane param that asks for a variant to be created, as `createVariant=<variant id>`, set
@@ -29,6 +30,11 @@ export const DOCUMENT_GROUP_INSPECTOR_NAME = 'sanity/structure/document-group'
 export const INSPECT_INSPECTOR_NAME = 'sanity/structure/inspect'
 
 export const EMPTY_PARAMS: NonNullable<DocumentEditorPaneRouterValue['params']> = {}
+
+export const DEFAULT_MENU_ITEM_GROUPS: PaneMenuItemGroup[] = [{id: 'inspectors'}, {id: 'links'}]
+
+export const DOCUMENT_PANEL_MIN_WIDTH = 320
+export const DOCUMENT_PANEL_INITIAL_MIN_WIDTH = 600
 
 export const DOCUMENT_INSPECTOR_MIN_WIDTH = 320
 export const DOCUMENT_INSPECTOR_MAX_WIDTH = 540

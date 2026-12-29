@@ -5,29 +5,28 @@ import {type ComponentProps, useCallback, useRef, useState} from 'react'
 import {type DocumentFieldActionNode, type Path} from 'sanity'
 import {Flex} from 'ui5'
 
-import {ChangeConnectorRoot} from '../../../../core/changeIndicators/overlay/ChangeConnectorRoot'
-import {useZIndex} from '../../../../core/components/zOffsets/useZIndex'
-import {GetFormValueProvider} from '../../../../core/form/contexts/GetFormValue'
-import {FieldActionsProvider} from '../../../../core/form/field/actions/FieldActionsProvider'
-import {FieldActionsResolver} from '../../../../core/form/field/actions/FieldActionsResolver'
-import {useGlobalCopyPasteElementHandler} from '../../../../core/hooks/useGlobalCopyPasteElementHandler'
-import {DocumentActionsProvider} from '../../../../document-editor/actions/DocumentActionsProvider'
-import {DocumentActionShortcuts} from '../../../../document-editor/actions/keyboardShortcuts/DocumentActionShortcuts'
-import {Pane} from '../../../components/pane/Pane'
-import {usePaneLayout} from '../../../components/pane/usePaneLayout'
-import {usePaneRouter} from '../../../components/paneRouter/usePaneRouter'
-import {type PaneMenuItem} from '../../../types'
+import {ChangeConnectorRoot} from '../../core/changeIndicators/overlay/ChangeConnectorRoot'
+import {useZIndex} from '../../core/components/zOffsets/useZIndex'
+import {GetFormValueProvider} from '../../core/form/contexts/GetFormValue'
+import {FieldActionsProvider} from '../../core/form/field/actions/FieldActionsProvider'
+import {FieldActionsResolver} from '../../core/form/field/actions/FieldActionsResolver'
+import {useGlobalCopyPasteElementHandler} from '../../core/hooks/useGlobalCopyPasteElementHandler'
+import {DocumentActionsProvider} from '../actions/DocumentActionsProvider'
+import {DocumentActionShortcuts} from '../actions/keyboardShortcuts/DocumentActionShortcuts'
+import {DocumentEditorBody} from '../body/DocumentEditorBody'
 import {
   DOCUMENT_INSPECTOR_MIN_WIDTH,
   DOCUMENT_PANEL_INITIAL_MIN_WIDTH,
   DOCUMENT_PANEL_MIN_WIDTH,
 } from '../constants'
-import {DocumentOperationResults} from '../DocumentOperationResults'
-import {DocumentPanel} from '../documentPanel/DocumentPanel'
-import {useDocumentPane} from '../useDocumentPane'
-import {changeConnectorRoot} from './DocumentLayout.css'
-import {DocumentLayoutError} from './DocumentLayoutError'
-import {DocumentLayoutHeader} from './DocumentLayoutHeader'
+import {useDocumentEditor} from '../hooks/useDocumentEditor'
+import {usePaneRouter} from '../hooks/usePaneRouter'
+import {usePaneLayoutState} from '../hooks/usePaneState'
+import {type PaneMenuItem} from '../paneMenuNodes'
+import {changeConnectorRoot} from './DocumentEditorLayout.css'
+import {DocumentEditorLayoutError} from './DocumentEditorLayoutError'
+import {DocumentEditorLayoutHeader} from './DocumentEditorLayoutHeader'
+import {DocumentOperationResults} from './DocumentOperationResults'
 
 const EMPTY_ARRAY: [] = []
 
@@ -45,13 +44,18 @@ function StyledChangeConnectorRoot(props: ComponentProps<typeof ChangeConnectorR
   return <ChangeConnectorRoot {...restProps} className={clsx(changeConnectorRoot, className)} />
 }
 
-export function DocumentLayout() {
+/**
+ * The default document layout: the pane with the header, the body and the document's actions.
+ * The `document.components.layout` middleware wraps it, see `useDocumentEditorLayoutComponent`.
+ */
+export function DocumentEditorLayout() {
   const {
     changesOpen,
     documentId,
     documentType,
     fieldActions,
     focusPath,
+    host,
     inspector,
     onFocus,
     onHistoryOpen,
@@ -62,9 +66,10 @@ export function DocumentLayout() {
     value,
     isInitialValueLoading,
     ready,
-  } = useDocumentPane()
+  } = useDocumentEditor()
   const {params: paneParams} = usePaneRouter()
-  const {collapsed: layoutCollapsed} = usePaneLayout()
+  const {collapsed: layoutCollapsed} = usePaneLayoutState()
+  const {Pane} = host.components
 
   const zOffsets = useZIndex()
 
@@ -120,7 +125,7 @@ export function DocumentLayout() {
 
   if (!schemaType) {
     return (
-      <DocumentLayoutError
+      <DocumentEditorLayoutError
         currentMinWidth={currentMinWidth}
         documentType={documentType}
         minWidth={minWidth}
@@ -156,7 +161,7 @@ export function DocumentLayout() {
             onKeyUp={handleKeyUp}
             rootRef={setRootElement}
           >
-            <DocumentLayoutHeader ref={setHeaderElement} menuItemsRef={menuItemsRef} />
+            <DocumentEditorLayoutHeader ref={setHeaderElement} menuItemsRef={menuItemsRef} />
             <DialogProvider position={DIALOG_PROVIDER_POSITION} zOffset={zOffsets.paneDialog}>
               <Flex
                 flexDirection="column"
@@ -170,7 +175,7 @@ export function DocumentLayout() {
                   onOpenReviewChanges={handleOpenReviewChanges}
                   onSetFocus={onConnectorSetFocus}
                 >
-                  <DocumentPanel
+                  <DocumentEditorBody
                     headerHeight={headerHeight || null}
                     rootElement={rootElement}
                     setActionsBoxElement={setActionsBoxElement}

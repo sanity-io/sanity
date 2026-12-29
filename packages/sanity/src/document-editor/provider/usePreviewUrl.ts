@@ -4,8 +4,8 @@ import {useObservable} from 'react-rx'
 import {BehaviorSubject, from, of} from 'rxjs'
 import {catchError, debounceTime, distinctUntilChanged, switchMap} from 'rxjs/operators'
 
-import {useWorkspace} from '../../../core/studio/workspace'
-import {isRecord} from '../../../core/util/isRecord'
+import {useWorkspace} from '../../core/studio/workspace'
+import {isRecord} from '../../core/util/isRecord'
 
 const isSanityDocument = (value: unknown): value is SanityDocument =>
   isRecord(value) && typeof value._id === 'string' && typeof value._type === 'string'

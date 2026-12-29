@@ -629,10 +629,62 @@ const documentEditorLocaleStrings = defineLocalesResources('document-editor', {
   'panes.document-header-title.untitled.text': 'Untitled',
   /** The error text on the document list pane */
   'panes.document-list-pane.error.text': 'Encountered an error while fetching documents.',
+  /** The summary title when displaying an error for a document operation result */
+  'panes.document-operation-results.error.summary.title': 'Details',
+  /** The text when a generic operation failed (fallback, generally not shown)  */
+  'panes.document-operation-results.operation-error': 'An error occurred during {{context}}',
+  /** The text when a delete operation failed  */
+  'panes.document-operation-results.operation-error_delete':
+    'An error occurred while attempting to delete this document. This usually means that there are other documents that refers to it.',
+  /** The text when an unpublish operation failed  */
+  'panes.document-operation-results.operation-error_unpublish':
+    'An error occurred while attempting to unpublish this document. This usually means that there are other documents that refers to it.',
+  /** The text when a generic operation succeeded (fallback, generally not shown)  */
+  'panes.document-operation-results.operation-success': 'Successfully performed {{op}} on document',
   /** The text when copy document ID operation succeeded */
   'panes.document-operation-results.operation-success_copy-id': 'Document ID copied to clipboard',
   /** The text when copy URL operation succeeded  */
   'panes.document-operation-results.operation-success_copy-url': 'Document URL copied to clipboard',
+  /** The text when a document was added to a release */
+  'panes.document-operation-results.operation-success_createVersion':
+    '<Strong>{{title}}</Strong> was added to the release',
+  /** The text when a delete operation succeeded  */
+  'panes.document-operation-results.operation-success_delete':
+    'The document was successfully deleted',
+  /** The text when a discard changes operation succeeded  */
+  'panes.document-operation-results.operation-success_discardChanges':
+    'All changes has now been discarded. The discarded draft can still be recovered from history',
+  /** The text when a duplicate operation succeeded  */
+  'panes.document-operation-results.operation-success_duplicate':
+    'The document was successfully duplicated',
+  /** The text when a publish operation succeeded  */
+  'panes.document-operation-results.operation-success_publish':
+    '<Strong>{{title}}</Strong> was published',
+  /** The text when a publish operation succeeded in an anonymous version */
+  'panes.document-operation-results.operation-success_publishVersion': 'Version was published',
+  /** The text when a restore operation succeeded  */
+  'panes.document-operation-results.operation-success_restore':
+    '<Strong>{{title}}</Strong> was restored',
+  /** The text when an unpublish operation succeeded  */
+  'panes.document-operation-results.operation-success_unpublish':
+    '<Strong>{{title}}</Strong> was unpublished. A draft has been created from the latest published revision.',
+  /** The text when an unpublish operation succeeded for a document in a release */
+  'panes.document-operation-results.operation-success_unpublishVersion':
+    'Version will be unpublished when the release is published',
+  /** The document title shown when document title is "undefined" in operation message */
+  'panes.document-operation-results.operation-undefined-title': 'Untitled',
+  /** The text of the document not found pane if the schema is not found */
+  'panes.document-pane.document-unknown-type.text':
+    'This document has the schema type <Code>{{documentType}}</Code>, which is not defined as a type in the local content studio schema.',
+  /** The title of the document not found pane if the schema is not found or unknown */
+  'panes.document-pane.document-unknown-type.title':
+    'Unknown document type: <Code>{{documentType}}</Code>',
+  /** The title of the document not found pane if the schema is unknown */
+  'panes.document-pane.document-unknown-type.without-schema.text':
+    'This document does not exist, and no schema type was specified for it.',
+
+  /** The text for the "Open preview" action for a document */
+  'production-preview.menu-item.title': 'Open preview',
 
   /** The text for the confirm button in the request permission dialog used in the permissions banner */
   'request-permission-dialog.confirm-button.text': 'Send request',
@@ -665,6 +717,9 @@ const documentEditorLocaleStrings = defineLocalesResources('document-editor', {
   'timeline-item.menu.action-expand': 'Expand',
   /** The text for the published event menu tooltip when the release is not found */
   'timeline-item.not-found-release.tooltip': 'Release with id "{{releaseId}}" not found',
+
+  /** The text for the "Inline changes" action, which is used to toggle the visibility of content diffs inside inputs */
+  'toggle-inline-changes.menu-item.title': 'Inline changes',
 })
 
 /**

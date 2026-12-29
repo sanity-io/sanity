@@ -13,32 +13,32 @@ import {PaneRouterContext, PerspectiveContext} from 'sanity/_singletons'
 import {route, RouterProvider, type RouterState} from 'sanity/router'
 import {afterEach, beforeAll, beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
+import {createTestProvider} from '../../../../test/testUtils/TestProvider'
+import {perspectiveContextValueMock} from '../../../core/perspective/__mocks__/usePerspective.mock'
 import {
   activeCardinalityOneRelease,
   archivedScheduledRelease,
-} from '../../../../core/releases/__fixtures__/release.fixture'
-import {useDocumentVersions} from '../../../../core/releases/hooks/useDocumentVersions'
-import {type EventsStore} from '../../../../core/store/events/types'
-import {useEventsStore} from '../../../../core/store/events/useEventsStore'
-import {perspectiveContextValueMock} from '../../../__mocks__/usePerspective.mock'
-import {type PaneRouterContextValue} from '../../../components/paneRouter/types'
-import {DocumentPaneProviderWrapper} from '../DocumentPaneProviderWrapper'
+} from '../../../core/releases/__fixtures__/release.fixture'
+import {useDocumentVersions} from '../../../core/releases/hooks/useDocumentVersions'
+import {type EventsStore} from '../../../core/store/events/types'
+import {useEventsStore} from '../../../core/store/events/useEventsStore'
+import {mockDocumentEditorHost} from '../../__mocks__/documentEditorHost.mock'
+import {DocumentEditorRoot, type DocumentEditorRootProps} from '../../DocumentEditorRoot'
+import {type DocumentEditorPaneRouterValue} from '../../hooks/usePaneRouter'
 import {DocumentPerspectiveProvider} from '../DocumentPerspectiveProvider'
-import {type DocumentPaneProviderProps} from '../types'
 import {useDocumentHistory} from '../useDocumentHistory'
 
-vi.mock('../../../../core/releases/hooks/useDocumentVersions', async (importOriginal) => ({
+vi.mock('../../../core/releases/hooks/useDocumentVersions', async (importOriginal) => ({
   ...(await importOriginal()),
   useDocumentVersions: vi.fn(),
 }))
-vi.mock('../../../../core/store/events/useEventsStore', () => ({useEventsStore: vi.fn()}))
+vi.mock('../../../core/store/events/useEventsStore', () => ({useEventsStore: vi.fn()}))
 // The pane's form state needs the whole document store. The wrapper tests only need the perspective
 // the pane renders in.
-vi.mock('../DocumentPaneProvider', async () => {
+vi.mock('../DocumentEditorProvider', async () => {
   const {usePerspective: usePanePerspective} = await import('sanity')
   return {
-    DocumentPaneProvider: function DocumentPaneProvider() {
+    DocumentEditorProvider: function DocumentEditorProvider() {
       const {selectedPerspectiveName} = usePanePerspective()
       return <output data-testid="pane-perspective">{selectedPerspectiveName ?? 'drafts'}</output>
     },
@@ -104,7 +104,7 @@ function eventsStore(): EventsStore {
   }
 }
 
-function paneRouter(params: Record<string, string | undefined>): PaneRouterContextValue {
+function paneRouter(params: Record<string, string | undefined>): DocumentEditorPaneRouterValue {
   return {
     index: 0,
     groupIndex: 0,
@@ -225,22 +225,22 @@ describe('the perspective of a document pane', () => {
   })
 })
 
-const PANE: DocumentPaneProviderProps = {
+const PANE: DocumentEditorRootProps = {
+  host: mockDocumentEditorHost(),
   paneKey: 'document-pane',
   index: 0,
-  itemId: 'doc-1',
-  pane: {id: 'doc-1', type: 'document', title: 'Article', options: {id: 'doc-1', type: 'article'}},
+  pane: {title: 'Article', options: {id: 'doc-1', type: 'article'}},
 }
 
 function renderPane(params: Record<string, string | undefined>) {
-  render(<DocumentPaneProviderWrapper {...PANE} />, {wrapper: paneWrapper({params})})
+  render(<DocumentEditorRoot {...PANE} />, {wrapper: paneWrapper({params})})
 }
 
 function panePerspective() {
   return screen.getByTestId('pane-perspective').textContent
 }
 
-// `DocumentPaneProvider` loads the pane's events with `useDocumentHistory`, so the perspective it
+// `DocumentEditorProvider` loads the pane's events with `useDocumentHistory`, so the perspective it
 // renders in decides which document they load for.
 describe('the perspective a document pane renders in', () => {
   it('is the perspective around the pane without either param', () => {

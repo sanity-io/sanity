@@ -1,6 +1,9 @@
-import {useMemo} from 'react'
+import {type ReactNode, useMemo} from 'react'
 
+import {DocumentBannerProvider} from '../../../document-editor/banners/DocumentBannerProvider'
 import {type DocumentEditorHost} from '../../../document-editor/host'
+import {Pane} from '../../components/pane/Pane'
+import {PaneContent} from '../../components/pane/PaneContent'
 import {PaneContextMenuButton} from '../../components/pane/PaneContextMenuButton'
 import {PaneFooter} from '../../components/pane/PaneFooter'
 import {PaneHeader} from '../../components/pane/PaneHeader'
@@ -8,6 +11,7 @@ import {PaneHeaderActionButton} from '../../components/pane/PaneHeaderActionButt
 import {PaneItemPreview} from '../../components/paneItem/PaneItemPreview'
 import {useResolvedPanesList} from '../../structureResolvers/useResolvedPanesList'
 import {useStructureTool} from '../../useStructureTool'
+import {useReferenceChangedBanner} from './documentPanel/banners/ReferenceChangedBanner'
 import {DocumentHeaderBreadcrumb} from './documentPanel/header/DocumentHeaderBreadcrumb'
 
 function MaximizedPaneTitle({currentPaneIndex}: {currentPaneIndex: number}) {
@@ -18,9 +22,22 @@ function MaximizedPaneTitle({currentPaneIndex}: {currentPaneIndex: number}) {
   )
 }
 
+function StructureDocumentBannerProvider({children}: {children: ReactNode}) {
+  const referenceChangedBanner = useReferenceChangedBanner()
+
+  return (
+    <DocumentBannerProvider referenceChangedBanner={referenceChangedBanner}>
+      {children}
+    </DocumentBannerProvider>
+  )
+}
+
 const STRUCTURE_HOST_COMPONENTS: DocumentEditorHost['components'] = {
+  DocumentBannerProvider: StructureDocumentBannerProvider,
   DocumentPreview: PaneItemPreview,
   MaximizedPaneTitle,
+  Pane,
+  PaneContent,
   PaneContextMenuButton,
   PaneFooter,
   PaneHeader,

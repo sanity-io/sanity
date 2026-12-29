@@ -28,6 +28,18 @@ The `boundaries` policies in `.oxlintrc.json` enforce these:
 Structure's `useDocumentPane()` reads. Plugins and document actions that call `useDocumentPane()`
 see the same document as the editor.
 
+`DocumentEditorRoot` provides that context. The tool that renders the editor passes it a
+`DocumentEditorHost` (`host.ts`) and the pane that shows the document, and renders the document
+layout inside it. The pane's params come from `PaneRouterContext`.
+
+`useDocumentEditorLayoutComponent()` returns that layout: `DocumentEditorLayout`, composed with the
+`document.components.layout` middleware. The layout renders the header and `DocumentEditorBody`
+inside the host's `Pane`, so the tool decides how the pane is sized and laid out.
+
+The context value types stay in `src/structure/panes/document/DocumentPaneContext.ts`, because
+some fields are typed with Structure's public types (views and menu items). The editor reads them
+through the singleton contexts.
+
 ## Translations
 
 Strings use the `document-editor` locale namespace. Core registers it for every workspace, in

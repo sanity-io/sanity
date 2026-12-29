@@ -3,38 +3,32 @@ import {type KeyboardEventHandler, type ReactNode, useSyncExternalStore} from 'r
 import {defineDocumentInspector, defineType, isObjectSchemaType} from 'sanity'
 import {afterEach, beforeAll, beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
-import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
-import {createSchema} from '../../../../../core/schema/createSchema'
-import {usePaneLayout} from '../../../../components/pane/usePaneLayout'
-import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
-import {structureUsEnglishLocaleBundle} from '../../../../i18n'
-import {type PaneMenuItem} from '../../../../types'
-import {useStructureTool} from '../../../../useStructureTool'
+import {createTestProvider} from '../../../../test/testUtils/TestProvider'
+import {createSchema} from '../../../core/schema/createSchema'
+import {mockDocumentEditorHost} from '../../__mocks__/documentEditorHost.mock'
 import {INSPECT_ACTION_PREFIX} from '../../constants'
-import {type DocumentPaneContextValue} from '../../DocumentPaneContext'
-import {useDocumentPane} from '../../useDocumentPane'
-import {DocumentLayout} from '../DocumentLayout'
+import {type DocumentEditorContextValue, useDocumentEditor} from '../../hooks/useDocumentEditor'
+import {documentEditorUsEnglishLocaleBundle} from '../../i18n'
+import {type PaneMenuItem} from '../../paneMenuNodes'
+import {DocumentEditorLayout} from '../DocumentEditorLayout'
 
-vi.mock('../../useDocumentPane')
-vi.mock('../../../../components/pane/usePaneLayout')
-vi.mock('../../../../components/paneRouter/usePaneRouter')
-vi.mock('../../../../useStructureTool')
+vi.mock('../../hooks/useDocumentEditor')
 
-vi.mock('../../../../../core/diffView/hooks/useCompareVersionsMenuItem', () => ({
+vi.mock('../../../core/diffView/hooks/useCompareVersionsMenuItem', () => ({
   useCompareVersionsMenuItem: () => null,
 }))
 
 /** How many times the layout below the actions provider rendered. */
 const layoutRenders = vi.hoisted(() => ({count: 0}))
 
-vi.mock('../../../../../document-editor/actions/DocumentActionsProvider', () => ({
+vi.mock('../../actions/DocumentActionsProvider', () => ({
   DocumentActionsProvider: ({children}: {children: ReactNode}) => {
     layoutRenders.count += 1
     return children
   },
 }))
 
-vi.mock('../../../../../document-editor/actions/keyboardShortcuts/DocumentActionShortcuts', () => ({
+vi.mock('../../actions/keyboardShortcuts/DocumentActionShortcuts', () => ({
   DocumentActionShortcuts: ({
     children,
     onKeyUp,
@@ -48,7 +42,7 @@ vi.mock('../../../../../document-editor/actions/keyboardShortcuts/DocumentAction
   ),
 }))
 
-vi.mock('../../../../../document-editor/header/DocumentPanelHeader', () => ({
+vi.mock('../../header/DocumentPanelHeader', () => ({
   DocumentPanelHeader: ({menuItems}: {menuItems: PaneMenuItem[]}) => (
     <ul data-testid="menu-items">
       {menuItems.map((item) => (
@@ -61,9 +55,9 @@ vi.mock('../../../../../document-editor/header/DocumentPanelHeader', () => ({
   ),
 }))
 
-vi.mock('../../documentPanel/DocumentPanel', () => ({DocumentPanel: () => null}))
-vi.mock('../../DocumentOperationResults', () => ({DocumentOperationResults: () => null}))
-vi.mock('../../../../../core/changeIndicators/overlay/ChangeConnectorRoot', () => ({
+vi.mock('../../body/DocumentEditorBody', () => ({DocumentEditorBody: () => null}))
+vi.mock('../DocumentOperationResults', () => ({DocumentOperationResults: () => null}))
+vi.mock('../../../core/changeIndicators/overlay/ChangeConnectorRoot', () => ({
   ChangeConnectorRoot: ({children}: {children: ReactNode}) => children,
 }))
 
@@ -85,18 +79,15 @@ const articleType = (() => {
 
 // Typed as a partial so every field below is checked against the real context, without
 // having to build the fields the layout never reads.
-const mockUseDocumentPane = useDocumentPane as Mock<() => Partial<DocumentPaneContextValue>>
-const mockUsePaneLayout = usePaneLayout as Mock<typeof usePaneLayout>
-const mockUsePaneRouter = usePaneRouter as Mock<typeof usePaneRouter>
-const mockUseStructureTool = useStructureTool as Mock<typeof useStructureTool>
+const mockUseDocumentEditor = useDocumentEditor as Mock<() => Partial<DocumentEditorContextValue>>
 
 function NoopInspector() {
   return null
 }
 
 function documentPaneValue(
-  inspectors: DocumentPaneContextValue['inspectors'],
-): Partial<DocumentPaneContextValue> {
+  inspectors: DocumentEditorContextValue['inspectors'],
+): Partial<DocumentEditorContextValue> {
   return {
     changesOpen: false,
     documentId: 'doc-1',
@@ -104,6 +95,15 @@ function documentPaneValue(
     editState: null,
     fieldActions: [],
     focusPath: [],
+    host: mockDocumentEditorHost({
+      features: {
+        backButton: false,
+        resizablePanes: false,
+        reviewChanges: false,
+        splitPanes: false,
+        splitViews: false,
+      },
+    }),
     inspector: null,
     inspectors,
     onFocus: vi.fn(),
@@ -128,23 +128,12 @@ function menuItem(inspectorName: string) {
 let wrapper: React.ComponentType<{children: React.ReactNode}>
 
 beforeAll(async () => {
-  wrapper = await createTestProvider({resources: [structureUsEnglishLocaleBundle]})
+  wrapper = await createTestProvider({resources: [documentEditorUsEnglishLocaleBundle]})
 })
 
-describe('DocumentLayout inspector menu items', () => {
+describe('DocumentEditorLayout inspector menu items', () => {
   beforeEach(() => {
     layoutRenders.count = 0
-    mockUsePaneLayout.mockReturnValue({collapsed: false} as ReturnType<typeof usePaneLayout>)
-    mockUsePaneRouter.mockReturnValue({params: {}} as ReturnType<typeof usePaneRouter>)
-    mockUseStructureTool.mockReturnValue({
-      features: {
-        backButton: false,
-        resizablePanes: false,
-        reviewChanges: false,
-        splitPanes: false,
-        splitViews: false,
-      },
-    } as ReturnType<typeof useStructureTool>)
   })
 
   afterEach(() => {
@@ -152,7 +141,7 @@ describe('DocumentLayout inspector menu items', () => {
   })
 
   it('gives each inspector its own menu item when an inspector before it has none', async () => {
-    mockUseDocumentPane.mockReturnValue(
+    mockUseDocumentEditor.mockReturnValue(
       documentPaneValue([
         defineDocumentInspector({name: 'without-menu-item', component: NoopInspector}),
         defineDocumentInspector({
@@ -168,7 +157,7 @@ describe('DocumentLayout inspector menu items', () => {
       ]),
     )
 
-    render(<DocumentLayout />, {wrapper})
+    render(<DocumentEditorLayout />, {wrapper})
 
     expect(await screen.findByText('First inspector (Ctrl+Alt+F)')).toBeInTheDocument()
     expect(menuItem('first')).toHaveTextContent('First inspector (Ctrl+Alt+F)')
@@ -188,7 +177,7 @@ describe('DocumentLayout inspector menu items', () => {
       return () => listeners.delete(listener)
     }
 
-    mockUseDocumentPane.mockReturnValue(
+    mockUseDocumentEditor.mockReturnValue(
       documentPaneValue([
         defineDocumentInspector({
           name: 'changing',
@@ -198,7 +187,7 @@ describe('DocumentLayout inspector menu items', () => {
       ]),
     )
 
-    render(<DocumentLayout />, {wrapper})
+    render(<DocumentEditorLayout />, {wrapper})
     expect(await screen.findByText('Title 0')).toBeInTheDocument()
 
     const rendersBefore = layoutRenders.count
@@ -217,9 +206,9 @@ describe('DocumentLayout inspector menu items', () => {
         useMenuItem: () => ({title: 'First inspector', hotkeys: ['Ctrl', 'Alt', 'F']}),
       }),
     ])
-    mockUseDocumentPane.mockReturnValue(paneValue)
+    mockUseDocumentEditor.mockReturnValue(paneValue)
 
-    render(<DocumentLayout />, {wrapper})
+    render(<DocumentEditorLayout />, {wrapper})
     await screen.findByText('First inspector (Ctrl+Alt+F)')
 
     // oxlint-disable-next-line testing-library/prefer-user-event -- the hotkey matcher reads `keyCode`, which user-event leaves at 0

@@ -4,30 +4,30 @@ import {Subject} from 'rxjs'
 import {usePerspective} from 'sanity'
 import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
-import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
-import {useDocumentOperationEvent} from '../../../../core/hooks/useDocumentOperationEvent'
-import {useSetPerspective} from '../../../../core/perspective/useSetPerspective'
-import {useDocumentTitle} from '../../../../document-editor/hooks/useDocumentTitle'
-import {perspectiveContextValueMock} from '../../../__mocks__/usePerspective.mock'
-import {usePaneRouter} from '../../../components/paneRouter/usePaneRouter'
-import {structureUsEnglishLocaleBundle} from '../../../i18n'
+import {createTestProvider} from '../../../../test/testUtils/TestProvider'
+import {useDocumentOperationEvent} from '../../../core/hooks/useDocumentOperationEvent'
+import {perspectiveContextValueMock} from '../../../core/perspective/__mocks__/usePerspective.mock'
+import {useSetPerspective} from '../../../core/perspective/useSetPerspective'
+import {useDocumentEditor} from '../../hooks/useDocumentEditor'
+import {useDocumentEditorInfo} from '../../hooks/useDocumentEditorInfo'
+import {useDocumentTitle} from '../../hooks/useDocumentTitle'
+import {usePaneRouter} from '../../hooks/usePaneRouter'
+import {documentEditorUsEnglishLocaleBundle} from '../../i18n'
 import {DocumentOperationResults} from '../DocumentOperationResults'
-import {useDocumentPane} from '../useDocumentPane'
-import {useDocumentPaneInfo} from '../useDocumentPaneInfo'
 
 vi.mock('sanity', async (importOriginal) => ({
   ...(await importOriginal()),
   usePerspective: vi.fn(),
 }))
-vi.mock('../../../../core/hooks/useDocumentOperationEvent')
-vi.mock('../../../../core/perspective/useSetPerspective', async (importOriginal) => ({
+vi.mock('../../../core/hooks/useDocumentOperationEvent')
+vi.mock('../../../core/perspective/useSetPerspective', async (importOriginal) => ({
   ...(await importOriginal()),
   useSetPerspective: vi.fn(),
 }))
-vi.mock('../../../../document-editor/hooks/useDocumentTitle')
-vi.mock('../../../components/paneRouter/usePaneRouter')
-vi.mock('../useDocumentPane')
-vi.mock('../useDocumentPaneInfo')
+vi.mock('../../hooks/useDocumentTitle')
+vi.mock('../../hooks/usePaneRouter')
+vi.mock('../../hooks/useDocumentEditor')
+vi.mock('../../hooks/useDocumentEditorInfo')
 
 type OperationEvent = NonNullable<ReturnType<typeof useDocumentOperationEvent>>
 type Perspective = Partial<ReturnType<typeof usePerspective>>
@@ -38,11 +38,11 @@ const mockUseDocumentOperationEvent = useDocumentOperationEvent as Mock<
 const mockUsePerspective = usePerspective as Mock<typeof usePerspective>
 const mockUseSetPerspective = useSetPerspective as Mock<typeof useSetPerspective>
 const mockUsePaneRouter = usePaneRouter as Mock<() => Partial<ReturnType<typeof usePaneRouter>>>
-const mockUseDocumentPane = useDocumentPane as Mock<
-  () => Partial<ReturnType<typeof useDocumentPane>>
+const mockUseDocumentEditor = useDocumentEditor as Mock<
+  () => Partial<ReturnType<typeof useDocumentEditor>>
 >
-const mockUseDocumentPaneInfo = useDocumentPaneInfo as Mock<
-  () => Partial<ReturnType<typeof useDocumentPaneInfo>>
+const mockUseDocumentEditorInfo = useDocumentEditorInfo as Mock<
+  () => Partial<ReturnType<typeof useDocumentEditorInfo>>
 >
 const mockUseDocumentTitle = useDocumentTitle as Mock<typeof useDocumentTitle>
 
@@ -66,7 +66,7 @@ async function emitOperation(
   mockUsePerspective.mockReturnValue({...perspectiveContextValueMock, ...perspective})
   const wrapper = await createTestProvider({
     config: {document: {drafts: {enabled: draftsEnabled}}},
-    resources: [structureUsEnglishLocaleBundle],
+    resources: [documentEditorUsEnglishLocaleBundle],
   })
   render(<DocumentOperationResults />, {wrapper})
   act(() => operationEvents$.next(event))
@@ -80,8 +80,8 @@ describe('DocumentOperationResults', () => {
     )
     mockUseSetPerspective.mockReturnValue(setPerspective)
     mockUsePaneRouter.mockReturnValue({closeCurrentAndAfter: vi.fn()})
-    mockUseDocumentPane.mockReturnValue({value: {_id: 'book-1', _type: 'book'}})
-    mockUseDocumentPaneInfo.mockReturnValue({documentId: 'book-1', documentType: 'book'})
+    mockUseDocumentEditor.mockReturnValue({value: {_id: 'book-1', _type: 'book'}})
+    mockUseDocumentEditorInfo.mockReturnValue({documentId: 'book-1', documentType: 'book'})
     mockUseDocumentTitle.mockReturnValue({title: 'My book'})
   })
 
