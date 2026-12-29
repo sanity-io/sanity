@@ -64,6 +64,28 @@ function mockContextMenu(
   })
 }
 
+async function openContextMenu(bundleId: string, versionId: string, releasesEnabled: boolean) {
+  const handleContextMenu = vi.fn()
+  mockContextMenu(PUBLISHED, handleContextMenu)
+  const wrapper = await createTestProvider({
+    config: {releases: {enabled: releasesEnabled}, scheduledDrafts: {enabled: true}},
+  })
+
+  render(
+    <VersionChip
+      selected={false}
+      text="Chip"
+      tone="neutral"
+      onClick={noop}
+      contextValues={{...contextValues, bundleId, versionId}}
+    />,
+    {wrapper},
+  )
+
+  fireEvent.contextMenu(screen.getByRole('button', {name: 'Chip'}))
+  return handleContextMenu
+}
+
 describe('VersionChip', () => {
   beforeEach(() => {
     vi.clearAllMocks()
@@ -110,26 +132,6 @@ describe('VersionChip', () => {
   })
 
   describe('context menu', () => {
-    async function openContextMenu(bundleId: string, versionId: string, releasesEnabled: boolean) {
-      const handleContextMenu = vi.fn()
-      mockContextMenu(PUBLISHED, handleContextMenu)
-      const wrapper = await createTestProvider({config: {releases: {enabled: releasesEnabled}}})
-
-      render(
-        <VersionChip
-          selected={false}
-          text="Chip"
-          tone="neutral"
-          onClick={noop}
-          contextValues={{...contextValues, bundleId, versionId}}
-        />,
-        {wrapper},
-      )
-
-      fireEvent.contextMenu(screen.getByRole('button', {name: 'Chip'}))
-      return handleContextMenu
-    }
-
     it('does not open on the published chip when releases are disabled', async () => {
       const handleContextMenu = await openContextMenu('published', 'foo', false)
       expect(handleContextMenu).not.toHaveBeenCalled()
@@ -147,6 +149,15 @@ describe('VersionChip', () => {
 
     it('opens on a release chip when releases are disabled', async () => {
       const handleContextMenu = await openContextMenu('rabc', 'versions.rabc.foo', false)
+      expect(handleContextMenu).toHaveBeenCalledOnce()
+    })
+
+    it('opens on a scheduled draft chip when releases are disabled', async () => {
+      const handleContextMenu = await openContextMenu(
+        'rscheduled',
+        'versions.rscheduled.foo',
+        false,
+      )
       expect(handleContextMenu).toHaveBeenCalledOnce()
     })
 
