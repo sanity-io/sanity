@@ -1981,7 +1981,13 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   'release.action.view-release': 'View release',
   /** Action message for when the view scheduled drafts is pressed */
   'release.action.view-scheduled-drafts': 'View scheduled drafts',
-  /** Label for banner when release is scheduled */
+  /** Label for banner when release is scheduled, where the date can be relative, e.g. "today at 2:47 PM" */
+  'release.banner.scheduled-for-publishing': 'Scheduled to be published {{date}}',
+  /**
+   * Label for banner when release is scheduled
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'release.banner.scheduled-for-publishing-on': 'Scheduled to be published on {{date}}',
 
   /** Label for button to show other variants in the document perspective list */

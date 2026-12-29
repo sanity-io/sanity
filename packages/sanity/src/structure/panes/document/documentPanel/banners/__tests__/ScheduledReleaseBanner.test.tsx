@@ -1,7 +1,7 @@
 import {render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {type PerspectiveContextValue, type ReleaseDocument, usePerspective} from 'sanity'
-import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
+import {afterEach, beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
 import {type TargetDocumentState} from '../../../../../../core/hooks/useTargetDocumentState'
@@ -108,6 +108,24 @@ describe('ScheduledReleaseBanner', () => {
     expect(screen.getByText(/scheduled to be published/i)).toBeInTheDocument()
     expect(screen.queryByRole('button', {name: 'Pause to edit'})).not.toBeInTheDocument()
     expect(mockUsePauseToEditScheduledDraft).not.toHaveBeenCalled()
+  })
+
+  describe('when the release publishes later today', () => {
+    beforeEach(() => {
+      vi.useFakeTimers({toFake: ['Date'], now: new Date('2023-10-10T15:00:00Z')})
+    })
+
+    afterEach(() => {
+      vi.useRealTimers()
+    })
+
+    it('reads naturally with a relative date', async () => {
+      await renderBanner({...scheduledRelease, publishAt: '2023-10-10T22:00:00Z'})
+
+      expect(screen.getByTestId('scheduled-release-banner')).toHaveTextContent(
+        'Scheduled to be published today at 3:00 PM',
+      )
+    })
   })
 
   it('shows nothing when the displayed document is not the version in the release', async () => {

@@ -51,7 +51,7 @@ function ScheduledForPublishingText({release}: {release: ReleaseDocument}) {
     <Text size={1} as="div" trim={true} tone={tone as TextProps['tone']}>
       <Translate
         t={tCore}
-        i18nKey="release.banner.scheduled-for-publishing-on"
+        i18nKey="release.banner.scheduled-for-publishing"
         values={{
           date: formatPublishDate(release),
         }}
