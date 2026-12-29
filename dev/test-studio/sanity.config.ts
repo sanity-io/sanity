@@ -60,6 +60,7 @@ import {listenerFloodTool} from './plugins/listener-flood/plugin'
 import {presenceDebug} from './plugins/presence-debug/plugin'
 import {routerDebugTool} from './plugins/router-debug/plugin'
 import {styleOutline} from './plugins/style-outline/plugin'
+import {webMcp} from './plugins/webmcp/plugin'
 import {PokeballIcon} from './pokemon/PokeballIcon'
 import {pokemonSchemaTypes} from './pokemon/schema'
 import {pokemonStructure} from './pokemon/structure'
@@ -334,7 +335,7 @@ const defaultWorkspace = defineConfig({
   projectId: 'ppsg7ml5',
   dataset: 'test',
   ...envConfig.production,
-  plugins: [sharedSettings({projectId: 'ppsg7ml5'})],
+  plugins: [sharedSettings({projectId: 'ppsg7ml5'}), webMcp()],
   auth: sanitySandboxAuth,
 
   onUncaughtError: (error, errorInfo) => {
