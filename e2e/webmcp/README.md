@@ -31,8 +31,9 @@ MCP SDK client -- stdio --> chrome-devtools-mcp -- DevTools protocol --> Chromiu
 - Nothing is polyfilled.
 
 The negative control runs the same checks against `/stega`, which has the same project, dataset and
-schema as `/test` but neither the `webMcp()` plugin nor `beta.webmcp.enabled`. It also fails if that
-page lists any `studio_` tool. Do not add the plugin or the flag to that workspace.
+schema as `/test`, but sets `beta.webmcp.enabled` to `false` and has no `webMcp()` plugin. The run also
+fails if that page lists any `studio_` tool. `/test` has no WebMCP config, because Studio tools must
+work without any. Keep both workspaces that way.
 
 ## Data
 

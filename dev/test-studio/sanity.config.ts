@@ -449,15 +449,12 @@ const defaultWorkspace = defineConfig({
 })
 
 /**
- * `/test`, with a release metadata field and WebMCP. `/test-oauth` is the same, with OAuth sign-in.
+ * `/test`, with a release metadata field and the WebMCP demo. It has no WebMCP config on purpose:
+ * `e2e/webmcp` checks that it works without any. `/test-oauth` is the same, with OAuth sign-in.
  */
 const testWorkspace = {
   ...defaultWorkspace,
   plugins: [...(defaultWorkspace.plugins ?? []), webMcpDemo()],
-  beta: {
-    ...defaultWorkspace.beta,
-    webmcp: {enabled: true},
-  },
   releases: {
     ...defaultWorkspace.releases,
     metadata: {
@@ -863,6 +860,8 @@ export default defineConfig([
     ...envConfig.production,
     plugins: [sharedSettings({projectId: 'ppsg7ml5'})],
     basePath: '/stega',
+    // The negative control of `e2e/webmcp`
+    beta: {webmcp: {enabled: false}},
     auth: sanitySandboxAuth,
     form: {
       components: {
