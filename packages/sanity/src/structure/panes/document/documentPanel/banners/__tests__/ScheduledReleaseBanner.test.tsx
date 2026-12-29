@@ -110,6 +110,31 @@ describe('ScheduledReleaseBanner', () => {
     expect(mockUsePauseToEditScheduledDraft).not.toHaveBeenCalled()
   })
 
+  it('omits "on" when the publish date is today', async () => {
+    vi.useFakeTimers({toFake: ['Date']})
+    vi.setSystemTime(new Date('2023-10-10T08:00:00.000Z'))
+    try {
+      await renderBanner(scheduledRelease)
+
+      expect(screen.getByText(/scheduled to be published today at/i)).toBeInTheDocument()
+      expect(screen.queryByText(/on today/i)).not.toBeInTheDocument()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('keeps "on" when the publish date is a calendar date', async () => {
+    vi.useFakeTimers({toFake: ['Date']})
+    vi.setSystemTime(new Date('2023-10-01T08:00:00.000Z'))
+    try {
+      await renderBanner(scheduledRelease)
+
+      expect(screen.getByText(/scheduled to be published on /i)).toBeInTheDocument()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('shows nothing when the displayed document is not the version in the release', async () => {
     await renderBanner(scheduledRelease, 'drafts.doc1')
 

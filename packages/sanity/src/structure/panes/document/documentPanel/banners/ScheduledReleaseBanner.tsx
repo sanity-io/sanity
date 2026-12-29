@@ -8,6 +8,7 @@ import {LATEST} from '../../../../../core/releases/util/const'
 import {getReleaseTone} from '../../../../../core/releases/util/getReleaseTone'
 import {usePauseToEditScheduledDraft} from '../../../../../core/singleDocRelease/hooks/usePauseToEditScheduledDraft'
 import {getVersionFromId} from '../../../../../core/util/draftUtils'
+import {formatRelativeLocaleNeedsOn} from '../../../../../core/util/formatRelativeLocale'
 import {isCardinalityOneRelease} from '../../../../../core/util/releaseUtils'
 import {useDocumentPane} from '../../useDocumentPane'
 import {useDocumentTitle} from '../../useDocumentTitle'
@@ -46,16 +47,14 @@ function ScheduledForPublishingText({release}: {release: ReleaseDocument}) {
   const {t: tCore} = useTranslation()
   const formatPublishDate = useFormatRelativeLocalePublishDate()
   const tone = getReleaseTone(release ?? LATEST)
+  const date = formatPublishDate(release)
+  const i18nKey = formatRelativeLocaleNeedsOn(date)
+    ? 'release.banner.scheduled-for-publishing-on'
+    : 'release.banner.scheduled-for-publishing'
 
   return (
     <Text size={1} as="div" trim={true} tone={tone as TextProps['tone']}>
-      <Translate
-        t={tCore}
-        i18nKey="release.banner.scheduled-for-publishing-on"
-        values={{
-          date: formatPublishDate(release),
-        }}
-      />
+      <Translate t={tCore} i18nKey={i18nKey} values={{date}} />
     </Text>
   )
 }

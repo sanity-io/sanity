@@ -30,3 +30,19 @@ export const formatRelativeLocale = (
   }
   return relative
 }
+
+/**
+ * Whether surrounding English copy should put "on" in front of a
+ * `formatRelativeLocale` string. Nearby relative labels already include the day
+ * word ("today at …", "last Monday at …"); weekday-only labels ("Monday at …")
+ * and calendar dates still take "on".
+ *
+ * date-fns `formatRelative` currently always emits these English prefixes
+ * (no locale is passed), so matching them is the contract with the visible
+ * string rather than a second calendar-day calculation.
+ *
+ * @internal
+ */
+export function formatRelativeLocaleNeedsOn(formatted: string): boolean {
+  return !/^(today|tomorrow|yesterday|last )\b/i.test(formatted)
+}

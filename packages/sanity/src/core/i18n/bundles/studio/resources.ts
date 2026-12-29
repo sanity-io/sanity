@@ -1981,7 +1981,9 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   'release.action.view-release': 'View release',
   /** Action message for when the view scheduled drafts is pressed */
   'release.action.view-scheduled-drafts': 'View scheduled drafts',
-  /** Label for banner when release is scheduled */
+  /** Label for banner when a scheduled release publishes on a relative day (today, tomorrow, yesterday, last weekday) */
+  'release.banner.scheduled-for-publishing': 'Scheduled to be published {{date}}',
+  /** Label for banner when a scheduled release publishes on a calendar date or upcoming weekday */
   'release.banner.scheduled-for-publishing-on': 'Scheduled to be published on {{date}}',
 
   /** Label for button to show other variants in the document perspective list */

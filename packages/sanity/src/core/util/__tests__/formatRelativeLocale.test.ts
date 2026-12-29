@@ -2,7 +2,7 @@ import {tz} from '@date-fns/tz'
 import {formatRelative} from 'date-fns/formatRelative'
 import {describe, expect, it} from 'vitest'
 
-import {formatRelativeLocale} from '../formatRelativeLocale'
+import {formatRelativeLocale, formatRelativeLocaleNeedsOn} from '../formatRelativeLocale'
 
 const currentDate = new Date('2023-10-01')
 
@@ -55,5 +55,36 @@ describe('formatRelativeLocale', () => {
 
     expect(singapore).toMatch(/today at/i) // Oct 1 23:00 in Singapore (+08), same day as base
     expect(brisbane).toMatch(/tomorrow at/i) // Oct 2 01:00 in Brisbane (+10), next day from base
+  })
+})
+
+describe('formatRelativeLocaleNeedsOn', () => {
+  const now = new Date('2023-10-04T12:00:00Z') // Wednesday
+
+  it('is false for relative day words that already include the day', () => {
+    const today = formatRelativeLocale(now, now, 'UTC')
+    const tomorrow = formatRelativeLocale(new Date('2023-10-05T12:00:00Z'), now, 'UTC')
+    const yesterday = formatRelativeLocale(new Date('2023-10-03T12:00:00Z'), now, 'UTC')
+    const lastWeek = formatRelativeLocale(new Date('2023-10-01T12:00:00Z'), now, 'UTC') // Sunday, 3 days ago
+
+    expect(today).toMatch(/^today /i)
+    expect(tomorrow).toMatch(/^tomorrow /i)
+    expect(yesterday).toMatch(/^yesterday /i)
+    expect(lastWeek).toMatch(/^last /i)
+
+    expect(formatRelativeLocaleNeedsOn(today)).toBe(false)
+    expect(formatRelativeLocaleNeedsOn(tomorrow)).toBe(false)
+    expect(formatRelativeLocaleNeedsOn(yesterday)).toBe(false)
+    expect(formatRelativeLocaleNeedsOn(lastWeek)).toBe(false)
+  })
+
+  it('is true for upcoming weekdays and calendar dates', () => {
+    const nextWeek = formatRelativeLocale(new Date('2023-10-06T12:00:00Z'), now, 'UTC') // Friday
+    const calendar = formatRelativeLocale(new Date('2023-10-20T12:00:00Z'), now, 'UTC')
+
+    expect(nextWeek).toMatch(/^\w+ at /i)
+    expect(nextWeek).not.toMatch(/^(today|tomorrow|yesterday|last )/i)
+    expect(formatRelativeLocaleNeedsOn(nextWeek)).toBe(true)
+    expect(formatRelativeLocaleNeedsOn(calendar)).toBe(true)
   })
 })
