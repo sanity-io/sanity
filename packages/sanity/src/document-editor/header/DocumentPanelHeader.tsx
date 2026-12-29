@@ -15,6 +15,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type ReactNode,
   type RefAttributes,
   type CSSProperties,
 } from 'react'
@@ -177,6 +178,47 @@ export const DocumentPanelHeader = memo(function DocumentPanelHeader(
     [BackLink, showBackButton, t],
   )
 
+  // Variants switch the inventory on today; checking both keeps the navigation for variants if
+  // that coupling is ever removed.
+  const showDocumentPanelNavigation = beta?.variants?.enabled === true || hasDocumentGroupInventory
+  let perspectives: ReactNode
+  if (features.perspectivePicker === false) {
+    perspectives = <Box flexBasis="0%" flexGrow={1} />
+  } else if (showDocumentPanelNavigation) {
+    perspectives = (
+      <HorizontalScroller $showGradient={showGradient}>
+        <Flex
+          flexBasis="0%"
+          flexGrow={1}
+          alignItems="center"
+          overflow="auto"
+          paddingX={3}
+          data-testid="document-panel-navigation"
+          ref={scrollContainerRef}
+          style={{minWidth: 0}}
+        >
+          <DocumentPanelNavigation />
+        </Flex>
+      </HorizontalScroller>
+    )
+  } else {
+    perspectives = (
+      <HorizontalScroller $showGradient={showGradient}>
+        <Flex
+          flexBasis="0%"
+          flexGrow={1}
+          gap={1}
+          overflow="auto"
+          paddingX={3}
+          data-testid="document-perspective-list"
+          ref={scrollContainerRef}
+        >
+          <DocumentPerspectiveList />
+        </Flex>
+      </HorizontalScroller>
+    )
+  }
+
   return (
     <TooltipDelayGroupProvider>
       {collapsed ? (
@@ -197,40 +239,7 @@ export const DocumentPanelHeader = memo(function DocumentPanelHeader(
           borderBottom
         >
           <Flex gap={3} paddingY={3} justifyContent="space-between" alignItems="center">
-            {
-              // Variants switch the inventory on today; checking both keeps the navigation for variants if
-              // that coupling is ever removed.
-              beta?.variants?.enabled === true || hasDocumentGroupInventory ? (
-                <HorizontalScroller $showGradient={showGradient}>
-                  <Flex
-                    flexBasis="0%"
-                    flexGrow={1}
-                    alignItems="center"
-                    overflow="auto"
-                    paddingX={3}
-                    data-testid="document-panel-navigation"
-                    ref={scrollContainerRef}
-                    style={{minWidth: 0}}
-                  >
-                    <DocumentPanelNavigation />
-                  </Flex>
-                </HorizontalScroller>
-              ) : (
-                <HorizontalScroller $showGradient={showGradient}>
-                  <Flex
-                    flexBasis="0%"
-                    flexGrow={1}
-                    gap={1}
-                    overflow="auto"
-                    paddingX={3}
-                    data-testid="document-perspective-list"
-                    ref={scrollContainerRef}
-                  >
-                    <DocumentPerspectiveList />
-                  </Flex>
-                </HorizontalScroller>
-              )
-            }
+            {perspectives}
 
             <Box flexBasis="auto" flexGrow={0} flexShrink={0} paddingRight={3}>
               <Flex alignItems="center" gap={1}>

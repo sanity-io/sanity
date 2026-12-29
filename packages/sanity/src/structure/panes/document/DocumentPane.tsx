@@ -12,6 +12,7 @@ import {useDocumentType} from '../../../core/store/document/hooks/useDocumentTyp
 import {useTemplatePermissions} from '../../../core/store/grants/templatePermissions'
 import {useWorkspace} from '../../../core/studio/workspace'
 import {getPublishedId} from '../../../core/util/draftUtils'
+import {useResetHistoryParams} from '../../../document-editor/hooks/useResetHistoryParams'
 import {useDocumentEditorLayoutComponent} from '../../../document-editor/layout/useDocumentEditorLayoutComponent'
 import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
 import {DocumentTitle} from '../../components/structureTool/StructureTitle'
@@ -22,7 +23,6 @@ import {LoadingPane} from '../loading'
 import {StructureDocumentEditorRoot} from './DocumentPaneProviderWrapper'
 import {type DocumentPaneProviderProps} from './types'
 import {usePaneOptions} from './usePaneOptions'
-import {useResetHistoryParams} from './useResetHistoryParams'
 
 type DocumentPaneOptions = DocumentPaneNode['options']
 
