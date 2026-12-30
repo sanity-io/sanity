@@ -280,12 +280,16 @@ function ReplaceableTextHarness() {
   )
 }
 
-function selectWorld(span: HTMLElement): void {
+function selectText(span: HTMLElement, start: number, end: number): void {
   const range = document.createRange()
-  range.setStart(span.firstChild as Text, 6)
-  range.setEnd(span.firstChild as Text, 11)
+  range.setStart(span.firstChild as Text, start)
+  range.setEnd(span.firstChild as Text, end)
   window.getSelection()?.removeAllRanges()
   window.getSelection()?.addRange(range)
+}
+
+function selectWorld(span: HTMLElement): void {
+  selectText(span, 6, 11)
 }
 
 describe.each(IMPLEMENTATIONS)('$name selection end reference element', (implementation) => {
@@ -307,5 +311,21 @@ describe.each(IMPLEMENTATIONS)('$name selection end reference element', (impleme
     expect(remeasured.width).toBeCloseTo(width, 0)
     expect(remeasured.left).toBeCloseTo(left, 0)
     expect(remeasured.top).toBeCloseTo(top, 0)
+  })
+
+  test('stays on the stored selection while a newer selection waits to be picked up', async () => {
+    await render(<ReplaceableTextHarness />)
+    const span = page.getByTestId('replaceable-span').element() as HTMLElement
+    selectWorld(span)
+    const range = implementation.getCurrentSelectionRange()
+    expect(range).not.toBeNull()
+    const reference = implementation.createSelectionEndReferenceElement(range as Range)
+    const {left, width} = reference.getBoundingClientRect()
+
+    selectText(span, 0, 5)
+
+    const remeasured = reference.getBoundingClientRect()
+    expect(remeasured.width).toBeCloseTo(width, 0)
+    expect(remeasured.left).toBeCloseTo(left, 0)
   })
 })

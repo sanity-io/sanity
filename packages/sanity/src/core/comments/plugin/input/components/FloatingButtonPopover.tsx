@@ -14,8 +14,8 @@ import {motionPopover} from './FloatingButtonPopover.css'
 const POPOVER_FALLBACK_PLACEMENTS: PopoverProps['fallbackPlacements'] = ['bottom', 'top']
 
 const VARIANTS: Variants = {
-  hidden: {opacity: 0, y: -4},
-  visible: {opacity: 1, y: 0},
+  hidden: {y: -4},
+  visible: {y: 0},
 }
 
 interface FloatingButtonPopoverProps {

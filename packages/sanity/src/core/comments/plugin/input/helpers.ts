@@ -116,25 +116,38 @@ export function getRangeEndElement(range: Range): Element | null {
   return endContainer instanceof Element ? endContainer : endContainer.parentElement
 }
 
-function getMeasurableRange(storedRange: Range, editableRoot: Element | null): Range {
+function getEditableRoot(range: Range): Element | null {
+  return getRangeEndElement(range)?.closest('[contenteditable="true"]') ?? null
+}
+
+function getMeasurableRange(
+  storedRange: Range,
+  storedText: string,
+  editableRoot: Element | null,
+): Range {
   const liveRange = getCurrentSelectionRange()
-  if (liveRange?.collapsed === false && editableRoot?.contains(liveRange.endContainer)) {
+  if (
+    liveRange &&
+    liveRange.toString() === storedText &&
+    editableRoot?.contains(liveRange.endContainer)
+  ) {
     return liveRange
   }
   return storedRange
 }
 
 /**
- * A reference element on the last line of the selection, measured on every read from the live
- * selection (the editor re-renders text nodes under a stored range) and scoped to the editable root
- * so the popover follows and hides with the editor's scroll containers.
+ * A reference element on the last line of the selection, measured on every read. It reads the live
+ * selection while it still holds the same text, because the editor re-renders the text nodes under
+ * a stored range, and it is scoped to the editable root so the popover follows the editor's scroll.
  */
 export function createSelectionEndReferenceElement(range: Range): HTMLElement {
-  const endElement = getRangeEndElement(range)
-  const editableRoot = endElement?.closest('[contenteditable="true"]') ?? null
+  const editableRoot = getEditableRoot(range)
+  const storedText = range.toString()
   return {
-    contextElement: editableRoot ?? endElement,
-    getBoundingClientRect: () => getRangeEndRect(getMeasurableRange(range, editableRoot)),
+    contextElement: editableRoot ?? getRangeEndElement(range),
+    getBoundingClientRect: () =>
+      getRangeEndRect(getMeasurableRange(range, storedText, editableRoot)),
   } as unknown as HTMLElement
 }
 
@@ -148,9 +161,9 @@ export interface SelectionBoundaries {
  * the nearest container that clips it: that scroll container, or the pane when the editor grows.
  */
 export function getSelectionBoundaries(range: Range): SelectionBoundaries {
-  const endElement = getRangeEndElement(range)
+  const boundaryStart = getEditableRoot(range) ?? getRangeEndElement(range)
   return {
-    floatingBoundary: getScrollParent(endElement),
-    referenceBoundary: getClippingScrollParent(endElement),
+    floatingBoundary: getScrollParent(boundaryStart),
+    referenceBoundary: getClippingScrollParent(boundaryStart),
   }
 }

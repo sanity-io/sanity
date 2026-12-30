@@ -333,9 +333,6 @@ const CommentsPortableTextInputInner = memo(function CommentsPortableTextInputIn
         blurred.current = false
         return
       }
-      // If the mouse is not down, we want to set the current selection range
-      // when the selection changes. Otherwise, we want to wait until the mouse
-      // is up to set the current selection range (see `handleMouseUp`).
       if (!mousePressed) {
         handleSetCurrentSelectionRange()
       }
@@ -362,7 +359,6 @@ const CommentsPortableTextInputInner = memo(function CommentsPortableTextInputIn
   const handleMouseUp = useCallback(() => {
     startTransition(() => setMousePressed(false))
 
-    // When the mouse is up, we want to set the current selection range.
     handleSetCurrentSelectionRange()
   }, [handleSetCurrentSelectionRange])
 
