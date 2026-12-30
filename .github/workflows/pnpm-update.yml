@@ -43,17 +43,14 @@ jobs:
 
       - uses: ./.github/actions/setup
 
-      # Only set for an opted-in manual run, so every other run keeps pnpm's strict default and fails
-      # on immature versions instead of excluding them
-      - name: Allow immature versions
-        if: github.event_name == 'workflow_dispatch' && inputs.allow-immature-versions == true
-        run: echo "PNPM_CONFIG_MINIMUM_RELEASE_AGE_STRICT=false" >> "$GITHUB_ENV"
-
       # Complements Renovate: pnpm itself resolves the whole workspace (catalogs, overrides, the
       # minimumReleaseAge and trustPolicy gates), so this also refreshes the lockfile's transitive
       # dependencies, which Renovate does not do. TURBO_TOKEN is left out on purpose: post-update
       # builds code with freshly installed dependencies, so it only gets a cold local cache.
       - uses: pnpm/update@5bd0720faaf9d3a74c4f8363b069a602a532ac4b # v0.1.1
+        env:
+          # Fail on versions younger than minimumReleaseAge, unless a manual run opts in to excluding them
+          PNPM_CONFIG_MINIMUM_RELEASE_AGE_STRICT: ${{ github.event_name == 'workflow_dispatch' && inputs.allow-immature-versions == true && 'false' || 'true' }}
         with:
           token: ${{ steps.app-token.outputs.token }}
           update-deps: ranges
@@ -76,3 +73,17 @@ jobs:
             pnpm dedupe --config.ignore-scripts=true || echo "::warning::pnpm dedupe failed, the lockfile is not deduped"
             pnpm generate:dts-exports || echo "::warning::pnpm generate:dts-exports failed, the dts export fixtures are not regenerated"
             pnpm lint:fix || echo "::warning::pnpm lint:fix reported issues it could not fix"
+
+      # pnpm/update has no outputs, so find the PR by its branch. `--head` also matches PRs from forks
+      # that use the same branch name, and those must never get automerge.
+      - name: Enable automerge on Pull Request
+        env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          PR_NUMBER=$(gh pr list --head actions/pnpm-update --base main --state open --json number,isCrossRepository --jq '.[] | select(.isCrossRepository | not) | .number')
+          if [ -z "$PR_NUMBER" ]; then
+            echo "No open update PR."
+            exit 0
+          fi
+          gh pr merge --squash --auto "$PR_NUMBER"
