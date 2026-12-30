@@ -33,7 +33,7 @@ catalog:
   '@pandacss/vite': ^2.8.0
   '@playwright/test': 1.66.1
   '@sanity/client': ^8.18.0
-  '@sanity/migrate': ^8.0.6
+  '@sanity/migrate': ^8.1.0
   '@sanity/pandacss-tsdown-plugin': ^0.4.3
   '@sanity/schema-descriptor-utils': 1.4.0
   '@sanity/sdk': ^3.22.0
