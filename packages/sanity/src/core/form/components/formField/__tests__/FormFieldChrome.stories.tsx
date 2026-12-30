@@ -5,8 +5,9 @@ import {FormFieldChromeStory} from './FormFieldChromeStory'
 
 /**
  * Chromatic sentinel: form-field header and fieldset chrome after the Panda
- * CSS migration. Titled, untitled, described, deprecated, and collapsible
- * fieldset states. Validation tooltip stays closed.
+ * CSS migration. Titled, untitled, described, deprecated, collapsible
+ * fieldset, hovered field-actions floating card, and the base-variant gutter
+ * mark. Validation and field-action tooltips stay closed.
  */
 const meta = {
   title: 'Form/Field Chrome',
@@ -30,5 +31,10 @@ export const States: Story = {
     await expect(nested).toHaveLength(2)
     await canvas.findByRole('button', {name: 'Collapsed fieldset'}, {timeout: 5_000})
     await canvas.findByText('Details', {}, {timeout: 5_000})
+    await canvas.findByText('Hovered field', {}, {timeout: 5_000})
+    await canvas.findByTestId('field-actions-menu-hovered-field', {}, {timeout: 5_000})
+    await canvas.findByTestId('field-actions-trigger', {}, {timeout: 5_000})
+    await canvas.findByText('Differs from base', {}, {timeout: 5_000})
+    await canvas.findByTestId('base-variant-diff-mark', {}, {timeout: 5_000})
   },
 }
