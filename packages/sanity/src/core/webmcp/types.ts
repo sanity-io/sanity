@@ -474,7 +474,8 @@ export interface WebMcpStudioState {
   /** The active releases, by document id. */
   releases: ReadonlyMap<string, ReleaseDocument>
   router: RouterContextValue
-  previewStore: DocumentPreviewStore
+  /** Always set in the Studio. Tools read it with `getPreviewStore`. */
+  previewStore?: DocumentPreviewStore
 }
 
 /**

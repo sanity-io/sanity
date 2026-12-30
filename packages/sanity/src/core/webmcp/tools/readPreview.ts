@@ -5,6 +5,7 @@ import {map} from 'rxjs/operators'
 import {INVALID_PREVIEW_FALLBACK} from '../../preview/constants'
 import {type Previewable} from '../../preview/types'
 import {type WebMcpStudioState} from '../types'
+import {getPreviewStore} from './getPreviewStore'
 import {readFirst} from './readFirst'
 import {clipText} from './resultBudget'
 
@@ -46,13 +47,13 @@ interface ReadPreviewOptions {
  * @internal
  */
 export const readPreview = async (
-  {previewStore}: Pick<WebMcpStudioState, 'previewStore'>,
+  state: Pick<WebMcpStudioState, 'previewStore'>,
   value: Previewable,
   {type, perspective, variant, signal, isComplete = false}: ReadPreviewOptions,
 ): Promise<PreviewText> => {
   const source = isComplete ? withSelectedFields(value, type) : value
   const snapshot = await readFirst(
-    previewStore
+    getPreviewStore(state)
       .observeForPreview(source, type, {perspective, variant})
       .pipe(map((preview) => preview.snapshot)),
     {signal, timeoutMs: TIMEOUT_MS, fallback: undefined},

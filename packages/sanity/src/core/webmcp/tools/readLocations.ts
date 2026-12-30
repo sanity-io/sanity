@@ -5,6 +5,7 @@ import {catchError} from 'rxjs/operators'
 
 import {observeDocumentLocations} from '../../../presentation/observeDocumentLocations'
 import {type CapabilityDocumentSnapshot, type WebMcpRuntime} from '../types'
+import {getPreviewStore} from './getPreviewStore'
 import {getPresentationTools} from './presentationTools'
 import {readFirst} from './readFirst'
 
@@ -35,7 +36,7 @@ export const readLocations = async (
   document: Pick<CapabilityDocumentSnapshot, 'id' | 'version'>,
   {type, perspectiveStack, variant, signal}: ReadLocationsOptions,
 ): Promise<ToolLocation[]> => {
-  const {previewStore, ...state} = getStudioState()
+  const state = getStudioState()
   const isRelease = document.version !== 'drafts' && document.version !== 'published'
 
   const readTool = async ({name, options}: ReturnType<typeof getPresentationTools>[number]) => {
@@ -49,7 +50,7 @@ export const readLocations = async (
         perspectiveStack,
         variant,
         documentStore,
-        documentPreviewStore: previewStore,
+        documentPreviewStore: getPreviewStore(state),
       })
       if (!locations$) return []
       const resolved = await readFirst(locations$.pipe(catchError(() => of(null))), {

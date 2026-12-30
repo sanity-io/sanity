@@ -27,10 +27,18 @@ export interface Scenario {
 }
 
 const CONTEXT_TOOL = 'studio_get_context'
+/** Sorted by name. */
+const STUDIO_TOOLS = [
+  'studio_describe_schema',
+  'studio_find_documents',
+  CONTEXT_TOOL,
+  'studio_get_document',
+  'studio_open',
+]
 const TIMEOUT_MS = 30_000
 
 const filterStudioTools = (names: string[]): string[] =>
-  names.filter((name) => name.startsWith(STUDIO_TOOL_PREFIX))
+  names.filter((name) => name.startsWith(STUDIO_TOOL_PREFIX)).toSorted()
 
 const listStudioTools = async (mcp: McpConnection, page: Page): Promise<string[]> => {
   const tools = await (await mcp.forPage(page.url())).listTools()
@@ -58,7 +66,7 @@ export const scenarios: Scenario[] = [
     name: 'only `document.modelContext`: a tool runs, and bad input gives the error shape',
     run: async ({context, mcp, fixture}) => {
       const page = await openDocument(context, WORKSPACE_PATH, fixture.documentId)
-      await expectStudioTools(mcp, page, [CONTEXT_TOOL])
+      await expectStudioTools(mcp, page, STUDIO_TOOLS)
       await expectContextTool(mcp, page)
 
       const result = await page.evaluate(callToolInPage, {name: CONTEXT_TOOL, input: []})
@@ -74,11 +82,11 @@ export const scenarios: Scenario[] = [
     run: async ({context, mcp, fixture}) => {
       await context.addInitScript(installToolManager, {keepModelContext: false})
       const page = await openDocument(context, WORKSPACE_PATH, fixture.documentId)
-      await expectStudioTools(mcp, page, [CONTEXT_TOOL])
+      await expectStudioTools(mcp, page, STUDIO_TOOLS)
       await expectContextTool(mcp, page)
       assert.deepEqual(
         filterStudioTools(await page.evaluate(readRegisteredNames, '__toolManagerNames')),
-        [CONTEXT_TOOL],
+        STUDIO_TOOLS,
       )
     },
   },
@@ -87,12 +95,12 @@ export const scenarios: Scenario[] = [
     run: async ({context, mcp, fixture}) => {
       await context.addInitScript(installToolManager, {keepModelContext: true})
       const page = await openDocument(context, WORKSPACE_PATH, fixture.documentId)
-      await expectStudioTools(mcp, page, [CONTEXT_TOOL])
+      await expectStudioTools(mcp, page, STUDIO_TOOLS)
       await expectContextTool(mcp, page)
 
       assert.deepEqual(
         filterStudioTools(await page.evaluate(readRegisteredNames, '__toolManagerNames')),
-        [CONTEXT_TOOL],
+        STUDIO_TOOLS,
       )
       const modelContextNames = await page.evaluate(readRegisteredNames, '__modelContextNames')
       // The test Studio's own plugin registers here, which shows that the double sees the calls
@@ -104,13 +112,13 @@ export const scenarios: Scenario[] = [
     name: 'switching to a workspace without WebMCP removes the tools, and switching back adds them',
     run: async ({context, mcp, fixture}) => {
       const page = await openDocument(context, WORKSPACE_PATH, fixture.documentId)
-      await expectStudioTools(mcp, page, [CONTEXT_TOOL])
+      await expectStudioTools(mcp, page, STUDIO_TOOLS)
       await page.evaluate(() => document.documentElement.setAttribute('data-same-page', ''))
 
       await switchWorkspace(page, CONTROL_WORKSPACE_PATH)
       await expectStudioTools(mcp, page, [])
       await switchWorkspace(page, WORKSPACE_PATH)
-      await expectStudioTools(mcp, page, [CONTEXT_TOOL])
+      await expectStudioTools(mcp, page, STUDIO_TOOLS)
 
       await expect(page.locator('html')).toHaveAttribute('data-same-page', '')
     },
@@ -133,7 +141,7 @@ export const scenarios: Scenario[] = [
         })
       })
       const page = await openDocument(context, WORKSPACE_PATH, fixture.documentId)
-      await expectStudioTools(mcp, page, [CONTEXT_TOOL])
+      await expectStudioTools(mcp, page, STUDIO_TOOLS)
 
       await page.locator('#user-menu').click()
       await page.getByText('Sign out').click()

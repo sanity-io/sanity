@@ -20,6 +20,12 @@ export interface Check {
   run: (context: CheckContext) => Promise<void>
 }
 
+/** A recording slows every call down, and the search index needs a moment. */
+const POLL_TIMEOUT_MS = 30_000
+
+const getContext = async (tools: PageToolClient): Promise<unknown> =>
+  (await tools.callTool('studio_get_context', {})).output
+
 /** Checks run in order against one document. */
 export const checks: Check[] = [
   {
@@ -32,6 +38,131 @@ export const checks: Check[] = [
       assert.partialDeepStrictEqual(output, {
         workspace: {name: 'default', basePath: WORKSPACE_PATH, dataset: 'test'},
       })
+    },
+  },
+  {
+    name: 'returns the open document and the field focused last',
+    tool: 'studio_get_context',
+    run: async ({tools, page, fixture}) => {
+      await getNameInput(page).focus()
+      await expect
+        .poll(() => getContext(tools), {timeout: POLL_TIMEOUT_MS})
+        .toMatchObject({
+          perspective: 'drafts',
+          tool: {name: 'structure'},
+          openDocuments: [
+            {
+              documentId: fixture.documentId,
+              type: 'author',
+              version: 'drafts',
+              focusedPath: 'name',
+            },
+          ],
+        })
+    },
+  },
+  {
+    name: 'lists document types, and describes the fields of one',
+    tool: 'studio_describe_schema',
+    run: async ({tools}) => {
+      const list = await tools.callTool('studio_describe_schema', {})
+      expect(list.output).toMatchObject({types: expect.any(Array), nextOffset: expect.any(Number)})
+      const {status, output} = await tools.callTool('studio_describe_schema', {type: 'author'})
+      assert.equal(status, 'Completed')
+      expect(output).toMatchObject({
+        fields: expect.arrayContaining([expect.objectContaining({name: 'name', type: 'string'})]),
+      })
+    },
+  },
+  {
+    name: 'returns an error for an unknown type',
+    tool: 'studio_describe_schema',
+    run: async ({tools}) => {
+      const {output} = await tools.callTool('studio_describe_schema', {type: 'doesNotExist'})
+      assert.partialDeepStrictEqual(output, {isError: true, code: 'INVALID_INPUT'})
+    },
+  },
+  {
+    name: 'finds a recently edited draft with its preview title',
+    tool: 'studio_find_documents',
+    run: async ({tools, fixture}) => {
+      await expect
+        .poll(
+          async () => (await tools.callTool('studio_find_documents', {type: 'author'})).output,
+          {timeout: POLL_TIMEOUT_MS},
+        )
+        .toMatchObject({
+          documents: expect.arrayContaining([
+            expect.objectContaining({
+              documentId: fixture.documentId,
+              title: fixture.initialName,
+              hasDraft: true,
+              isPublished: false,
+            }),
+          ]),
+        })
+    },
+  },
+  {
+    name: 'reads the open draft, with its revision and preview title',
+    tool: 'studio_get_document',
+    run: async ({tools, fixture}) => {
+      const {status, output} = await tools.callTool('studio_get_document', {
+        documentId: fixture.documentId,
+      })
+      assert.equal(status, 'Completed')
+      assert.partialDeepStrictEqual(output, {
+        documentId: fixture.documentId,
+        type: 'author',
+        version: 'drafts',
+        revision: (await fixture.readDraft())?._rev,
+        title: fixture.initialName,
+        hasUnsavedChanges: false,
+        versions: [],
+        validation: [],
+        fields: {name: fixture.initialName},
+      })
+    },
+  },
+  {
+    name: 'returns an error for a missing document',
+    tool: 'studio_get_document',
+    run: async ({tools, fixture}) => {
+      const {output} = await tools.callTool('studio_get_document', {
+        documentId: `${fixture.documentId}-missing`,
+      })
+      assert.partialDeepStrictEqual(output, {isError: true, code: 'NOT_FOUND'})
+    },
+  },
+  {
+    name: 'opens a document beside the preview, and then in the editor at a field',
+    tool: 'studio_open',
+    run: async ({tools, fixture}) => {
+      const {documentId} = fixture
+      const preview = await tools.callTool('studio_open', {documentId, preview: true})
+      assert.partialDeepStrictEqual(preview.output, {documentId, isVisible: true})
+      expect(await getContext(tools)).toMatchObject({tool: {name: 'presentation'}})
+
+      const editor = await tools.callTool('studio_open', {documentId, preview: false, path: 'bio'})
+      assert.partialDeepStrictEqual(editor.output, {documentId, path: 'bio', isVisible: true})
+      await expect
+        .poll(() => getContext(tools), {timeout: POLL_TIMEOUT_MS})
+        .toMatchObject({
+          tool: {name: 'structure'},
+          openDocuments: [{documentId, focusedPath: 'bio'}],
+        })
+    },
+  },
+  {
+    name: 'switches to the published version and back',
+    tool: 'studio_open',
+    run: async ({tools}) => {
+      const published = await tools.callTool('studio_open', {version: 'published'})
+      assert.deepEqual(published.output, {version: 'published', isSelected: true})
+      expect(await getContext(tools)).toMatchObject({perspective: 'published'})
+      const drafts = await tools.callTool('studio_open', {version: 'drafts'})
+      assert.deepEqual(drafts.output, {version: 'drafts', isSelected: true})
+      expect(await getContext(tools)).toMatchObject({perspective: 'drafts'})
     },
   },
   {

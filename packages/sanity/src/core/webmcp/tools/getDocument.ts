@@ -18,6 +18,7 @@ import {
   type WebMcpRuntime,
   type WebMcpStudioState,
 } from '../types'
+import {getPreviewStore} from './getPreviewStore'
 import {readFirst} from './readFirst'
 import {readInteger, readOffset, readRequiredText, readText} from './readInput'
 import {readLocations} from './readLocations'
@@ -62,7 +63,7 @@ const readVersions = async (
   const releases = [...state.releases.values()]
   const found = await readFirst(
     getOrCreateDocumentVersionsObservable({
-      documentPreviewStore: state.previewStore,
+      documentPreviewStore: getPreviewStore(state),
       publishedId: document.id,
       projectId,
       dataset,
