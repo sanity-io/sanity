@@ -149,8 +149,11 @@ export function releaseLevel(declarationTags: readonly ReadonlySet<string>[]): R
   return RELEASE_ORDER[narrowest]!
 }
 
-/** Entries that ship a stylesheet or the manifest rather than a module, which no rule is about. */
-const SKIPPED_ENTRIES = ['sanity/bundle.css', 'sanity/package.json']
+/**
+ * Entries that ship a stylesheet rather than a module, which no rule is about. So are the entries
+ * that ship JSON, such as the manifest: see `readPackageEntries`.
+ */
+const SKIPPED_ENTRIES = ['sanity/bundle.css']
 
 const ALLOW_LIST_PATH = 'packages/@repo/test-dts-exports/export-rules/allowList.ts'
 const ENTRIES_PATH = 'packages/@repo/test-dts-exports/export-rules/entries.ts'
@@ -211,13 +214,15 @@ function entryName(subpath: string): string {
 
 /**
  * The module entries of the package manifest, read from `publishConfig.exports` when it has one.
- * `sanity/bundle.css` and `sanity/package.json` are left out.
+ * `sanity/bundle.css` and the JSON entries (`sanity/package.json`, `sanity/_deprecated-exports.json`)
+ * are left out.
  */
 export function readPackageEntries(manifest: PackageManifest): PackageEntry[] {
   const exportsMap = manifest.publishConfig?.exports ?? manifest.exports ?? {}
   return Object.entries(exportsMap).flatMap(([subpath, target]) => {
     if (SKIPPED_ENTRIES.includes(entryName(subpath))) return []
     const file = pathFor(target, ['types', 'import', 'default', 'require'])
+    if (file?.endsWith('.json')) return []
     const dts = file?.endsWith('.d.ts')
       ? file
       : file?.endsWith('.js')

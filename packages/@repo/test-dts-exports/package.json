@@ -8,6 +8,7 @@
   },
   "scripts": {
     "check:export-rules-release": "tsx export-rules/releaseCheck.ts",
+    "generate:deprecated-exports": "tsx deprecated-exports/generate.ts && cd ../../.. && oxfmt packages/sanity/src/_exports/deprecatedExports.json",
     "generate:dts-exports": "node generate.mjs",
     "generate:export-rules-baseline": "tsx export-rules/generateBaseline.ts && oxfmt export-rules/baseline.json",
     "generate:internals-contract": "tsx export-rules/generateContract.ts && oxfmt export-rules/internals-contract.json",
