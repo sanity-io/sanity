@@ -337,6 +337,219 @@ describe('validationFromManifest', () => {
     ])
   })
 
+  it.each([
+    {
+      name: 'either',
+      validation: (rule: Rule) => rule.either([rule.min(5), rule.uppercase()]),
+      valid: ['ABC', 'abcde', undefined],
+      invalid: 'abc',
+      code: validationMarkerCodes.ruleEitherFailed,
+    },
+    {
+      name: 'all',
+      validation: (rule: Rule) => rule.all([rule.min(5), rule.uppercase()]),
+      valid: ['ABCDE', undefined],
+      invalid: 'abcde',
+      code: validationMarkerCodes.ruleAllFailed,
+    },
+  ])('rebuilds an extracted $name rule', async ({validation, valid, invalid, code}) => {
+    const schema = await roundtrip(
+      [
+        {
+          name: 'article',
+          type: 'document',
+          fields: [{name: 'value', type: 'string', validation}],
+        },
+      ],
+      'manifest',
+    )
+
+    for (const value of valid) {
+      await expect(validateDocument({schema, document: {...document, value}})).resolves.toEqual({
+        status: 'passed',
+        complete: true,
+        markers: [],
+      })
+    }
+    const result = await validateDocument({schema, document: {...document, value: invalid}})
+    expect(result.complete).toBe(true)
+    expect(result.markers).toEqual([expect.objectContaining({code, path: ['value']})])
+  })
+
+  it('keeps the messages inside an either rule and the level of its group', async () => {
+    const manifestValidation = extractFieldValidation('string', (rule) =>
+      rule
+        .either([rule.min(5).error('Write more'), rule.uppercase().error('Use capitals')])
+        .warning(),
+    )
+
+    const result = await validateValue('string', manifestValidation, 'abc')
+    expect(result.markers).toEqual([
+      expect.objectContaining({level: 'warning', message: 'Write more or Use capitals'}),
+    ])
+  })
+
+  it('rebuilds an either rule inside an all rule', async () => {
+    const child = (spec: object) => ({_type: 'String', _level: 'error', _rules: [spec]})
+    const either = {
+      flag: 'either',
+      constraint: [
+        child({flag: 'min', constraint: 5}),
+        child({flag: 'stringCasing', constraint: 'uppercase'}),
+      ],
+    }
+    const manifestValidation = [
+      {rules: [{flag: 'all', constraint: [child(either), child({flag: 'max', constraint: 8})]}]},
+    ]
+
+    await expect(validateValue('string', manifestValidation, 'ABC')).resolves.toEqual({
+      status: 'passed',
+      complete: true,
+      markers: [],
+    })
+    for (const value of ['abc', 'abcdefghi']) {
+      const result = await validateValue('string', manifestValidation, value)
+      expect(result.complete).toBe(true)
+      expect(result.markers).toEqual([
+        expect.objectContaining({code: validationMarkerCodes.ruleAllFailed, path: ['value']}),
+      ])
+    }
+  })
+
+  it.each([
+    {
+      name: 'regex',
+      type: 'string',
+      validation: (rule: Rule) => rule.either([rule.regex(/^x/), rule.min(5)]),
+      value: 'abc',
+    },
+    {
+      name: 'valid',
+      type: 'string',
+      validation: (rule: Rule) => rule.either([rule.valid(['x', 'y']), rule.min(5)]),
+      value: 'abc',
+    },
+    {
+      name: 'uri',
+      type: 'string',
+      validation: (rule: Rule) => rule.either([rule.uri({scheme: ['https']}), rule.min(50)]),
+      value: 'http://example.com',
+    },
+    {
+      name: 'field reference',
+      type: 'number',
+      validation: (rule: Rule) => rule.either([rule.min(rule.valueOfField('other')), rule.min(5)]),
+      value: 1,
+    },
+    {
+      name: 'either',
+      type: 'string',
+      validation: (rule: Rule) =>
+        rule.all([rule.either([rule.min(5), rule.uppercase()]), rule.max(8)]),
+      value: 'ABC',
+    },
+    {
+      name: 'all',
+      type: 'string',
+      validation: (rule: Rule) =>
+        rule.either([rule.all([rule.min(5), rule.uppercase()]), rule.max(1)]),
+      value: 'ABCDE',
+    },
+  ])(
+    'reports a nested $name rule that lost its value as not evaluated',
+    async ({type, validation, value}) => {
+      const manifestValidation = extractFieldValidation(type, validation)
+
+      await expect(validateValue(type, manifestValidation, value)).resolves.toEqual({
+        status: 'notEvaluated',
+        complete: false,
+        markers: [],
+      })
+    },
+  )
+
+  it('still runs the other rules of a group when one lost its value', async () => {
+    const manifestValidation = extractFieldValidation('string', (rule) =>
+      rule.all([rule.regex(/^a/), rule.min(5)]),
+    )
+
+    const result = await validateValue('string', manifestValidation, 'abc')
+    expect(result).toMatchObject({status: 'failed', complete: false})
+    expect(result.markers).toEqual([
+      expect.objectContaining({code: validationMarkerCodes.ruleAllFailed, path: ['value']}),
+    ])
+  })
+
+  it.each([
+    {
+      name: 'integer',
+      type: 'number',
+      validation: (rule: Rule) => rule.all([rule.integer(), rule.min(1)]),
+      valid: 2,
+      invalid: 1.5,
+    },
+    {
+      name: 'unique',
+      type: 'tags',
+      validation: (rule: Rule) => rule.all([rule.unique(), rule.min(1)]),
+      valid: ['a', 'b'],
+      invalid: ['a', 'a'],
+    },
+    {
+      name: 'email',
+      type: 'string',
+      validation: (rule: Rule) => rule.all([rule.email(), rule.min(1)]),
+      valid: 'name@example.com',
+      invalid: 'name',
+    },
+  ])(
+    'runs a nested $name rule, which never has a value',
+    async ({type, validation, valid, invalid}) => {
+      const schema = await roundtrip(
+        [
+          {name: 'tags', type: 'array', of: [{type: 'string'}]},
+          {name: 'article', type: 'document', fields: [{name: 'value', type, validation}]},
+        ],
+        'manifest',
+      )
+
+      await expect(
+        validateDocument({schema, document: {...document, value: valid}}),
+      ).resolves.toEqual({status: 'passed', complete: true, markers: []})
+      const result = await validateDocument({schema, document: {...document, value: invalid}})
+      expect(result.complete).toBe(true)
+      expect(result.markers).toEqual([
+        expect.objectContaining({code: validationMarkerCodes.ruleAllFailed, path: ['value']}),
+      ])
+    },
+  )
+
+  it('keeps a skipped rule inside an either rule', async () => {
+    const manifestValidation = extractFieldValidation('string', (rule) =>
+      rule.either([rule.skip(), rule.min(5)]),
+    )
+
+    await expect(validateValue('string', manifestValidation, 'abc')).resolves.toEqual({
+      status: 'passed',
+      complete: true,
+      markers: [],
+    })
+  })
+
+  it('reports a custom rule inside an either rule as not evaluated', async () => {
+    const custom = vi.fn(() => 'Never valid')
+    const manifestValidation = extractFieldValidation('string', (rule) =>
+      rule.either([rule.custom(custom), rule.min(5)]),
+    )
+
+    await expect(validateValue('string', manifestValidation, 'abc')).resolves.toEqual({
+      status: 'notEvaluated',
+      complete: false,
+      markers: [],
+    })
+    expect(custom).not.toHaveBeenCalled()
+  })
+
   it('reports an inferred list rule once', async () => {
     const source = createSchema({
       name: 'source',
