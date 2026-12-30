@@ -30,7 +30,6 @@ import {useFormValue} from '../../../../form/contexts/FormValue'
 import {useFieldActions} from '../../../../form/field/actions/useFieldActions'
 import {type EditorChange, type PortableTextInputProps} from '../../../../form/types/inputProps'
 import {useCurrentUser} from '../../../../store/user/hooks'
-import {getScrollParent} from '../../../../util/getScrollParent'
 import {CommentInlineHighlightSpan} from '../../../components/pte/CommentInlineHighlightSpan'
 import {isTextSelectionComment, parseCommentFieldPath} from '../../../helpers'
 import {useComments} from '../../../hooks/useComments'
@@ -55,7 +54,7 @@ import {selectionToRange} from '../../../utils/inline-comments/selectionToRange'
 import {
   createSelectionEndReferenceElement,
   getCurrentSelectionRange,
-  getRangeEndElement,
+  getSelectionBoundaries,
   useAuthoringReferenceElement,
 } from '../helpers'
 import {FloatingButtonPopover} from './FloatingButtonPopover'
@@ -644,9 +643,8 @@ const CommentsPortableTextInputInner = memo(function CommentsPortableTextInputIn
     [currentSelectionRange],
   )
 
-  const selectionScrollParent = useMemo(
-    () =>
-      currentSelectionRange ? getScrollParent(getRangeEndElement(currentSelectionRange)) : null,
+  const selectionBoundaries = useMemo(
+    () => (currentSelectionRange ? getSelectionBoundaries(currentSelectionRange) : null),
     [currentSelectionRange],
   )
 
@@ -707,7 +705,7 @@ const CommentsPortableTextInputInner = memo(function CommentsPortableTextInputIn
         <AnimatePresence>
           {showFloatingButton && !showFloatingInput && (
             <FloatingButtonPopover
-              boundaryElement={selectionScrollParent}
+              boundaries={selectionBoundaries}
               disabled={currentSelectionIsOverlapping || readOnly}
               onClick={handleSelectCurrentSelection}
               onClickOutside={resetStates}

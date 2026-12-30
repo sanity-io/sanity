@@ -8,6 +8,7 @@ import {Popover, type PopoverProps} from '../../../../../ui-components/popover/P
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {CommentDisabledIcon} from '../../../components/icons/CommentDisabledIcon'
 import {commentsLocaleNamespace} from '../../../i18n'
+import {type SelectionBoundaries} from '../helpers'
 import {motionPopover} from './FloatingButtonPopover.css'
 
 const POPOVER_FALLBACK_PLACEMENTS: PopoverProps['fallbackPlacements'] = ['bottom', 'top']
@@ -18,15 +19,15 @@ const VARIANTS: Variants = {
 }
 
 interface FloatingButtonPopoverProps {
+  boundaries?: SelectionBoundaries | null
   disabled: boolean
-  boundaryElement?: HTMLElement | null
   onClick: () => void
   onClickOutside: (e: MouseEvent) => void
   referenceElement: PopoverProps['referenceElement']
 }
 
 export function FloatingButtonPopover(props: FloatingButtonPopoverProps) {
-  const {boundaryElement, disabled, onClick, onClickOutside, referenceElement} = props
+  const {boundaries, disabled, onClick, onClickOutside, referenceElement} = props
   const buttonRef = useRef<HTMLButtonElement | null>(null)
   const {t} = useTranslation(commentsLocaleNamespace)
 
@@ -56,12 +57,12 @@ export function FloatingButtonPopover(props: FloatingButtonPopoverProps) {
       content={content}
       contentEditable={false}
       fallbackPlacements={POPOVER_FALLBACK_PLACEMENTS}
-      floatingBoundary={boundaryElement}
+      floatingBoundary={boundaries?.floatingBoundary}
       open
       padding={1}
       placement="bottom"
       portal
-      referenceBoundary={boundaryElement}
+      referenceBoundary={boundaries?.referenceBoundary}
       referenceElement={referenceElement}
     />
   )

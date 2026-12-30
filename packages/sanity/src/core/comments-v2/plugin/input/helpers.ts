@@ -1,5 +1,7 @@
 import {useEffect, useMemo, useState} from 'react'
 
+import {getClippingScrollParent, getScrollParent} from '../../../util/getScrollParent'
+
 /**
  * A function that creates a DOMRect from an array of elements.
  */
@@ -114,13 +116,41 @@ export function getRangeEndElement(range: Range): Element | null {
   return endContainer instanceof Element ? endContainer : endContainer.parentElement
 }
 
+function getMeasurableRange(storedRange: Range, editableRoot: Element | null): Range {
+  const liveRange = getCurrentSelectionRange()
+  if (liveRange?.collapsed === false && editableRoot?.contains(liveRange.endContainer)) {
+    return liveRange
+  }
+  return storedRange
+}
+
 /**
- * A reference element on the last line of `range`, measured on every read and scoped to the
- * range's element so the popover follows and hides with the editor's scroll container.
+ * A reference element on the last line of the selection, measured on every read from the live
+ * selection (the editor re-renders text nodes under a stored range) and scoped to the editable root
+ * so the popover follows and hides with the editor's scroll containers.
  */
 export function createSelectionEndReferenceElement(range: Range): HTMLElement {
+  const endElement = getRangeEndElement(range)
+  const editableRoot = endElement?.closest('[contenteditable="true"]') ?? null
   return {
-    contextElement: getRangeEndElement(range),
-    getBoundingClientRect: () => getRangeEndRect(range),
+    contextElement: editableRoot ?? endElement,
+    getBoundingClientRect: () => getRangeEndRect(getMeasurableRange(range, editableRoot)),
   } as unknown as HTMLElement
+}
+
+export interface SelectionBoundaries {
+  floatingBoundary: HTMLElement | null
+  referenceBoundary: HTMLElement | null
+}
+
+/**
+ * The button flips inside the editor's scroll container, and hides once the selection end leaves
+ * the nearest container that clips it: that scroll container, or the pane when the editor grows.
+ */
+export function getSelectionBoundaries(range: Range): SelectionBoundaries {
+  const endElement = getRangeEndElement(range)
+  return {
+    floatingBoundary: getScrollParent(endElement),
+    referenceBoundary: getClippingScrollParent(endElement),
+  }
 }

@@ -9,21 +9,38 @@ import {page} from 'vitest/browser'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
 import {FloatingButtonPopover as FloatingButtonPopoverV2} from '../../../../../comments-v2/plugin/input/components/FloatingButtonPopover'
-import {createSelectionEndReferenceElement as createSelectionEndReferenceElementV2} from '../../../../../comments-v2/plugin/input/helpers'
-import {createSelectionEndReferenceElement} from '../../helpers'
+import {
+  createSelectionEndReferenceElement as createSelectionEndReferenceElementV2,
+  getCurrentSelectionRange as getCurrentSelectionRangeV2,
+  getSelectionBoundaries as getSelectionBoundariesV2,
+} from '../../../../../comments-v2/plugin/input/helpers'
+import {
+  createSelectionEndReferenceElement,
+  getCurrentSelectionRange,
+  getSelectionBoundaries,
+} from '../../helpers'
 import {FloatingButtonPopover} from '../FloatingButtonPopover'
 
 const SCHEMA_TYPES: [] = []
 const LINES = Array.from({length: 30}, (_, index) => `Line ${index + 1}`)
 const EDITOR_HEIGHT = 120
 const TOOLBAR_HEIGHT = 40
+const PANE_HEIGHT = 200
 
 const IMPLEMENTATIONS = [
-  {name: 'comments', FloatingButtonPopover, createSelectionEndReferenceElement},
+  {
+    name: 'comments',
+    FloatingButtonPopover,
+    createSelectionEndReferenceElement,
+    getCurrentSelectionRange,
+    getSelectionBoundaries,
+  },
   {
     name: 'comments-v2',
     FloatingButtonPopover: FloatingButtonPopoverV2,
     createSelectionEndReferenceElement: createSelectionEndReferenceElementV2,
+    getCurrentSelectionRange: getCurrentSelectionRangeV2,
+    getSelectionBoundaries: getSelectionBoundariesV2,
   },
 ]
 
@@ -51,40 +68,57 @@ function selectLinesUpToNextLineStart(
 function ScrollableEditorHarness({
   endsAtNextLineStart = false,
   firstLine,
+  growsWithContent = false,
   implementation,
   lastLine,
 }: {
   endsAtNextLineStart?: boolean
   firstLine: number
+  growsWithContent?: boolean
   implementation: Implementation
   lastLine: number
 }) {
-  const {FloatingButtonPopover: Popover, createSelectionEndReferenceElement: createReference} =
-    implementation
+  const {
+    FloatingButtonPopover: Popover,
+    createSelectionEndReferenceElement: createReference,
+    getSelectionBoundaries: getBoundaries,
+  } = implementation
   const [inputRoot, setInputRoot] = useState<HTMLDivElement | null>(null)
   const [scrollContainer, setScrollContainer] = useState<HTMLDivElement | null>(null)
 
-  const referenceElement = useMemo(() => {
+  const range = useMemo(() => {
     if (!scrollContainer) return null
     const select = endsAtNextLineStart ? selectLinesUpToNextLineStart : selectLines
-    return createReference(select(scrollContainer, firstLine, lastLine))
-  }, [createReference, endsAtNextLineStart, firstLine, lastLine, scrollContainer])
+    return select(scrollContainer, firstLine, lastLine)
+  }, [endsAtNextLineStart, firstLine, lastLine, scrollContainer])
+  const referenceElement = useMemo(
+    () => (range ? createReference(range) : null),
+    [createReference, range],
+  )
+  const boundaries = useMemo(() => (range ? getBoundaries(range) : null), [getBoundaries, range])
 
   return (
     <TestWrapper schemaTypes={SCHEMA_TYPES}>
       <div style={{paddingTop: 200, paddingBottom: 200}}>
-        <div ref={setInputRoot}>
-          <div style={{height: TOOLBAR_HEIGHT}}>Toolbar</div>
-          <div
-            data-testid="editor-scroll-container"
-            ref={setScrollContainer}
-            style={{height: EDITOR_HEIGHT, overflowY: 'auto'}}
-          >
-            {LINES.map((line) => (
-              <p key={line} style={{margin: 0, lineHeight: '20px'}}>
-                {line}
-              </p>
-            ))}
+        <div
+          data-testid="outer-scroll-pane"
+          style={growsWithContent ? {height: PANE_HEIGHT, overflowY: 'auto'} : undefined}
+        >
+          <div ref={setInputRoot}>
+            <div style={{height: TOOLBAR_HEIGHT}}>Toolbar</div>
+            <div
+              data-testid="editor-scroll-container"
+              ref={setScrollContainer}
+              style={{height: growsWithContent ? undefined : EDITOR_HEIGHT, overflowY: 'auto'}}
+            >
+              <div contentEditable suppressContentEditableWarning>
+                {LINES.map((line) => (
+                  <p key={line} style={{margin: 0, lineHeight: '20px'}}>
+                    {line}
+                  </p>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -92,7 +126,7 @@ function ScrollableEditorHarness({
         <AnimatePresence>
           {referenceElement && (
             <Popover
-              boundaryElement={scrollContainer}
+              boundaries={boundaries}
               disabled={false}
               onClick={noop}
               onClickOutside={noop}
@@ -193,6 +227,25 @@ describe.each(IMPLEMENTATIONS)(
       await expect.element(button).not.toBeVisible()
     })
 
+    test('hides the button when the document pane scrolls a grown editor selection out of view', async () => {
+      await render(
+        <ScrollableEditorHarness
+          firstLine={0}
+          growsWithContent
+          implementation={implementation}
+          lastLine={2}
+        />,
+      )
+      const button = page.getByTestId('inline-comment-button')
+      await expect.element(button).toBeVisible()
+
+      const pane = page.getByTestId('outer-scroll-pane').element()
+      pane.scrollTop = PANE_HEIGHT
+      await expect.poll(() => pane.scrollTop).toBe(PANE_HEIGHT)
+
+      await expect.element(button).not.toBeVisible()
+    })
+
     test('anchors the button to the last selected line when the selection ends at the start of the next line', async () => {
       await render(
         <ScrollableEditorHarness
@@ -218,3 +271,41 @@ describe.each(IMPLEMENTATIONS)(
     })
   },
 )
+
+function ReplaceableTextHarness() {
+  return (
+    <div contentEditable suppressContentEditableWarning style={{padding: 40}}>
+      <span data-testid="replaceable-span">hello world</span>
+    </div>
+  )
+}
+
+function selectWorld(span: HTMLElement): void {
+  const range = document.createRange()
+  range.setStart(span.firstChild as Text, 6)
+  range.setEnd(span.firstChild as Text, 11)
+  window.getSelection()?.removeAllRanges()
+  window.getSelection()?.addRange(range)
+}
+
+describe.each(IMPLEMENTATIONS)('$name selection end reference element', (implementation) => {
+  configure({disableAutoSnapshot: true})
+
+  test('keeps measuring the selection after the editor replaces the selected text node', async () => {
+    await render(<ReplaceableTextHarness />)
+    const span = page.getByTestId('replaceable-span').element() as HTMLElement
+    selectWorld(span)
+    const range = implementation.getCurrentSelectionRange()
+    expect(range).not.toBeNull()
+    const reference = implementation.createSelectionEndReferenceElement(range as Range)
+    const {left, top, width} = reference.getBoundingClientRect()
+
+    span.firstChild?.replaceWith(document.createTextNode('hello world'))
+    selectWorld(span)
+
+    const remeasured = reference.getBoundingClientRect()
+    expect(remeasured.width).toBeCloseTo(width, 0)
+    expect(remeasured.left).toBeCloseTo(left, 0)
+    expect(remeasured.top).toBeCloseTo(top, 0)
+  })
+})
