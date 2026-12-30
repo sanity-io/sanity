@@ -204,7 +204,7 @@ export function OptionMenuButton({
 }
 
 /** A group heading, as the navbar perspective menu labels its release types */
-export function OptionMenuGroupLabel({children}: {children: string}) {
+function OptionMenuGroupLabel({children}: {children: string}) {
   return (
     <Box paddingBottom={1} paddingLeft={2} paddingTop={2}>
       <Eyebrow muted size={0}>
