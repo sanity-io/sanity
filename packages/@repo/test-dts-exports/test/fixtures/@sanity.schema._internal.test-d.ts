@@ -23,6 +23,7 @@ import type {
   groupProblems,
   IconResolver,
   isActionEnabled,
+  isGuessedPreview,
   isInternalValidator,
   ManifestRuleBuilder,
   ManifestSchemaType,
@@ -119,6 +120,9 @@ describe('@sanity/schema/_internal', () => {
   })
   test('isActionEnabled', () => {
     expectTypeOf<typeof isActionEnabled>().not.toBeNever()
+  })
+  test('isGuessedPreview', () => {
+    expectTypeOf<typeof isGuessedPreview>().toBeFunction()
   })
   test('isInternalValidator', () => {
     expectTypeOf<typeof isInternalValidator>().toBeFunction()
