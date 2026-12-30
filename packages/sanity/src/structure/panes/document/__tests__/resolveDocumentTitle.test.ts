@@ -72,7 +72,7 @@ describe('resolveDocumentTitle', () => {
     ).toBe('Hello')
   })
 
-  test('a title from a custom prepare is kept', () => {
+  test('a non-empty custom prepare title is kept and an empty one falls back to the pane title', () => {
     expect(
       resolveDocumentTitle({
         previewTitle: 'Prepared',
@@ -86,7 +86,7 @@ describe('resolveDocumentTitle', () => {
         paneTitle: 'Pane',
         schemaType: type('customPrepare'),
       }),
-    ).toBeUndefined()
+    ).toBe('Pane')
   })
 
   test('a title from a referenced document is kept', () => {
