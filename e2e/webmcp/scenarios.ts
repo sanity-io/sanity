@@ -29,9 +29,12 @@ export interface Scenario {
 const CONTEXT_TOOL = 'studio_get_context'
 const TIMEOUT_MS = 30_000
 
+const filterStudioTools = (names: string[]): string[] =>
+  names.filter((name) => name.startsWith(STUDIO_TOOL_PREFIX))
+
 const listStudioTools = async (mcp: McpConnection, page: Page): Promise<string[]> => {
   const tools = await (await mcp.forPage(page.url())).listTools()
-  return tools.map(({name}) => name).filter((name) => name.startsWith(STUDIO_TOOL_PREFIX))
+  return filterStudioTools(tools.map(({name}) => name))
 }
 
 const expectStudioTools = (mcp: McpConnection, page: Page, names: string[]) =>
@@ -73,9 +76,10 @@ export const scenarios: Scenario[] = [
       const page = await openDocument(context, WORKSPACE_PATH, fixture.documentId)
       await expectStudioTools(mcp, page, [CONTEXT_TOOL])
       await expectContextTool(mcp, page)
-      assert.deepEqual(await page.evaluate(readRegisteredNames, '__toolManagerNames'), [
-        CONTEXT_TOOL,
-      ])
+      assert.deepEqual(
+        filterStudioTools(await page.evaluate(readRegisteredNames, '__toolManagerNames')),
+        [CONTEXT_TOOL],
+      )
     },
   },
   {
@@ -86,16 +90,14 @@ export const scenarios: Scenario[] = [
       await expectStudioTools(mcp, page, [CONTEXT_TOOL])
       await expectContextTool(mcp, page)
 
-      assert.deepEqual(await page.evaluate(readRegisteredNames, '__toolManagerNames'), [
-        CONTEXT_TOOL,
-      ])
+      assert.deepEqual(
+        filterStudioTools(await page.evaluate(readRegisteredNames, '__toolManagerNames')),
+        [CONTEXT_TOOL],
+      )
       const modelContextNames = await page.evaluate(readRegisteredNames, '__modelContextNames')
       // The test Studio's own plugin registers here, which shows that the double sees the calls
       assert.ok(modelContextNames.includes('get_document'))
-      assert.deepEqual(
-        modelContextNames.filter((name) => name.startsWith(STUDIO_TOOL_PREFIX)),
-        [],
-      )
+      assert.deepEqual(filterStudioTools(modelContextNames), [])
     },
   },
   {

@@ -100,4 +100,35 @@ export const checks: Check[] = [
       assert.match(error ?? '', /was not found/)
     },
   },
+  {
+    name: 'runs a consequential capability only after the user confirms, and tells them it ran',
+    tool: 'demo_confirm',
+    run: async ({tools, page}) => {
+      const input = {message: 'Hello <b>there</b>', sendAt: '2027-01-05T09:00:00Z'}
+      const call = tools.callTool('demo_confirm', input)
+      const dialog = page.getByTestId('webmcp-confirmation')
+      await expect(dialog).toContainText(input.message)
+      await expect(dialog).toContainText(/2027.*(UTC|GMT|[A-Z]{3,4})/)
+      // Someone who is typing must not answer by accident
+      await page.keyboard.press('Enter')
+      await expect(dialog).toBeVisible()
+      await dialog.getByTestId('confirm-button').click()
+
+      const {status, output} = await call
+      assert.equal(status, 'Completed')
+      assert.deepEqual(output, {status: 'completed', result: input})
+      await expect(dialog).toBeHidden()
+      await expect(page.getByText('An agent ran “Try the confirmation”')).toBeVisible()
+    },
+  },
+  {
+    name: 'reports that the user declined',
+    tool: 'demo_confirm',
+    run: async ({tools, page}) => {
+      const call = tools.callTool('demo_confirm', {message: 'Hello'})
+      await page.getByTestId('webmcp-confirmation').getByTestId('cancel-button').click()
+
+      assert.partialDeepStrictEqual((await call).output, {isError: true, code: 'USER_DECLINED'})
+    },
+  },
 ]

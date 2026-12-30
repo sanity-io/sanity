@@ -78,6 +78,10 @@ Chrome does not validate a call against `inputSchema`, so check the input in `ex
 `readString.ts`). Throw to report an error. A tool that writes should resolve only once the change is
 saved.
 
+Capabilities of the test Studio live in `dev/test-studio/plugins/webmcp-demo`. `demo_confirm` changes
+nothing and exists to check the confirmation dialog. A `consequential` capability waits for the user:
+start the call without awaiting it, then click in `page`.
+
 ## Add a check
 
 Add an entry to `checks` in `checks.ts`:
