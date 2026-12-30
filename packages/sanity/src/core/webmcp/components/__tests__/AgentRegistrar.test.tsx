@@ -15,13 +15,6 @@ import {createRegistry} from '../../runtime/createRegistry'
 import {type AgentTool, type WebMcpRuntime} from '../../types'
 import {AgentRegistrar} from '../AgentRegistrar'
 
-const runtimeGate = vi.hoisted(() => ({isCapabilityRuntimeReady: false}))
-
-vi.mock('../../runtime/runCapability', () => ({
-  get isCapabilityRuntimeReady() {
-    return runtimeGate.isCapabilityRuntimeReady
-  },
-}))
 vi.mock('../../tools', () => ({
   agentToolFactories: [
     () => null,
@@ -80,7 +73,6 @@ beforeEach(() => {
 afterEach(() => {
   removeBrowserApis()
   vi.restoreAllMocks()
-  runtimeGate.isCapabilityRuntimeReady = false
 })
 
 describe('AgentRegistrar', () => {
@@ -126,15 +118,7 @@ describe('AgentRegistrar', () => {
     expect(await browser.getTool('studio_test').execute({})).toBe('studio_test')
   })
 
-  test('offers no capability while none can run', () => {
-    const {browser} = setup()
-    render(<TestStudio runtime={createRuntime()} workspace={createWorkspace(['review'])} />)
-
-    expect(browser.listNames()).toEqual(['studio_test'])
-  })
-
-  test('swaps capabilities with the workspace once they can run', () => {
-    runtimeGate.isCapabilityRuntimeReady = true
+  test('swaps capabilities with the workspace', () => {
     const {browser} = setup()
     const props = {runtime: createRuntime()}
     const {rerender} = render(<TestStudio {...props} workspace={createWorkspace(['first'])} />)
@@ -145,7 +129,6 @@ describe('AgentRegistrar', () => {
   })
 
   test('offers neither of two capabilities with the same name', () => {
-    runtimeGate.isCapabilityRuntimeReady = true
     vi.spyOn(console, 'error').mockImplementation(() => {})
     const {browser} = setup()
     const workspace = createWorkspace(['review', 'review', 'other'])
@@ -158,7 +141,6 @@ describe('AgentRegistrar', () => {
   })
 
   test('leaves out every kind of tool that the config excludes', () => {
-    runtimeGate.isCapabilityRuntimeReady = true
     const {browser} = setup()
     const runtime = createRuntime()
     runtime.componentTools.register(createTool('from_component'))
@@ -172,7 +154,6 @@ describe('AgentRegistrar', () => {
   })
 
   test('leaves out a capability with invalid input and keeps the others', () => {
-    runtimeGate.isCapabilityRuntimeReady = true
     const {browser} = setup()
     const faulty = defineCapability({
       name: 'faulty',

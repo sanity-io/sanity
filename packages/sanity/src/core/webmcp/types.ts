@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import {type ReleaseDocument, type SanityClient} from '@sanity/client'
 import {
   type CurrentUser,
   type FieldDefinitionBase,
@@ -358,18 +358,27 @@ export interface Registry<TItem> {
 /** @internal */
 export interface ConfirmationRequest {
   title: string
+  /** Tells the user whether an agent asks, or they started it themselves. */
+  surface: RunCapabilitySurface
   /** The input as it will be used, so that the user sees what they approve. */
-  input: {title: string; value: unknown}[]
+  input: {title: string; type: CapabilityInputField['type']; value: unknown}[]
   document?: CapabilityDocumentSnapshot
 }
 
-/** @internal */
-export type ConfirmationDecision = 'approved' | 'declined' | 'timed_out'
+/**
+ * `timed_out` when the user saw the request and did not answer, `unavailable` when nobody saw it.
+ *
+ * @internal
+ */
+export type ConfirmationDecision = 'approved' | 'declined' | 'timed_out' | 'unavailable'
 
 /** @internal */
 export interface PendingConfirmation {
+  id: number
   request: ConfirmationRequest
-  settle: (decision: ConfirmationDecision) => void
+  /** The dialog calls it once it is on a visible page. */
+  markSeen: () => void
+  settle: (decision: 'approved' | 'declined') => void
 }
 
 /** @internal */
@@ -461,6 +470,8 @@ export interface OpenDocument {
 export interface WebMcpStudioState {
   workspace: Workspace
   perspective: PerspectiveContextValue
+  /** The active releases, by document id. */
+  releases: ReadonlyMap<string, ReleaseDocument>
   router: RouterContextValue
 }
 
@@ -475,7 +486,10 @@ export interface WebMcpRuntime {
   grantsStore: GrantsStore
   documents: DocumentService
   confirmation: ConfirmationController
-  /** The one path every surface runs capabilities through: guards, validation, checks, consent. */
+  /**
+   * The one path every surface runs capabilities through: guards, validation, checks, consent. Never
+   * rejects.
+   */
   runCapability: <
     TFields extends readonly CapabilityInputField[],
     TTarget extends CapabilityTarget,
@@ -489,13 +503,16 @@ export interface WebMcpRuntime {
 }
 
 /** @internal */
+export type RunCapabilitySurface = 'agent' | 'documentAction' | 'component'
+
+/** @internal */
 export interface RunCapabilityOptions<
   TFields extends readonly CapabilityInputField[],
   TTarget extends CapabilityTarget,
   TResult,
 > {
   capability: Capability<TFields, TTarget, TResult>
-  surface: 'agent' | 'documentAction' | 'component'
+  surface: RunCapabilitySurface
   /** Not validated. */
   input: Record<string, unknown>
   /** Required when the capability targets a document. */

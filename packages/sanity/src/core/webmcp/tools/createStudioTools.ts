@@ -1,4 +1,3 @@
-import {isCapabilityRuntimeReady} from '../runtime/runCapability'
 import {type AgentTool, type Capability, type WebMcpRuntime} from '../types'
 import {createCapabilityTool} from './createCapabilityTool'
 import {agentToolFactories} from './index'
@@ -37,8 +36,6 @@ export const createStudioTools = (
   const builtInTools = agentToolFactories.flatMap((createTool) =>
     createSafely('built into the Studio', () => createTool(runtime)),
   )
-  if (!isCapabilityRuntimeReady) return builtInTools
-
   const capabilityTools = withoutNameClashes(capabilities).flatMap((capability) =>
     createSafely(`of the capability "${capability.name}"`, () =>
       createCapabilityTool(capability, runtime),
