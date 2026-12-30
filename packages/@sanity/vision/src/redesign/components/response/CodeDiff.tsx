@@ -1,8 +1,14 @@
 import {type FileContents, FileDiff, registerCustomTheme} from '@pierre/diffs'
-import {useTheme, useTheme_v2 as useThemeV2} from '@sanity/ui'
 import {type CSSProperties, useEffect, useMemo, useRef} from 'react'
+import {useColorSchemeValue} from 'sanity'
 
 import {createHighlightSpecs} from '../../../codemirror/useCodemirrorTheme'
+import {
+  CODE_FONT_FAMILY,
+  CODE_FONT_SIZES,
+  CODE_LINE_HEIGHT,
+  TEXT_FONT_FAMILY,
+} from '../../../themeTokens'
 import {
   type CodeDiffScheme,
   codeDiffSyntaxProperties,
@@ -36,11 +42,8 @@ export interface CodeDiffProps {
  * Only loaded through `lazy()` once a history entry's changes are expanded.
  */
 export default function CodeDiff({previous, next, lang}: CodeDiffProps) {
-  const theme = useTheme()
-  const {color, font} = useThemeV2()
-  const codeSize = font.code.sizes[1]
   const wrapperRef = useRef<HTMLDivElement>(null)
-  const syntax = useMemo(() => codeDiffSyntaxProperties(createHighlightSpecs(theme)), [theme])
+  const syntax = useMemo(() => codeDiffSyntaxProperties(createHighlightSpecs()), [])
   const oldFile = useMemo<FileContents>(
     () => ({name: `diff.${lang}`, contents: previous, lang}),
     [lang, previous],
@@ -51,7 +54,7 @@ export default function CodeDiff({previous, next, lang}: CodeDiffProps) {
   )
   // Picks the theme whose type sets the shadow root's color scheme, which the colors pierre mixes
   // for its chrome depend on
-  const themeType: CodeDiffScheme = color._dark ? 'dark' : 'light'
+  const themeType: CodeDiffScheme = useColorSchemeValue()
 
   // The library's React components keep their container and hydrate whatever markup a previous
   // instance left in it, so after StrictMode detaches and re-attaches their ref they render
@@ -77,10 +80,10 @@ export default function CodeDiff({previous, next, lang}: CodeDiffProps) {
 
   const style: DiffsStyle = {
     ...syntax,
-    '--diffs-font-family': font.code.family,
-    '--diffs-font-size': `${codeSize.fontSize}px`,
-    '--diffs-line-height': `${codeSize.lineHeight}px`,
-    '--diffs-header-font-family': font.text.family,
+    '--diffs-font-family': CODE_FONT_FAMILY,
+    '--diffs-font-size': `${CODE_FONT_SIZES[1]}px`,
+    '--diffs-line-height': `${CODE_FONT_SIZES[1] * CODE_LINE_HEIGHT}px`,
+    '--diffs-header-font-family': TEXT_FONT_FAMILY,
   }
 
   return <div className={styles.codeDiff} ref={wrapperRef} style={style} />

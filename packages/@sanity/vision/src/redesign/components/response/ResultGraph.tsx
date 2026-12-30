@@ -4,7 +4,6 @@ import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {CopyIcon} from '@sanity/icons/Copy'
 import {ExpandIcon} from '@sanity/icons/Expand'
 import {RemoveIcon} from '@sanity/icons/Remove'
-import {useTheme_v2 as useThemeV2} from '@sanity/ui'
 import {
   type CSSProperties,
   type KeyboardEvent,
@@ -22,6 +21,7 @@ import {Text, IconButton} from 'ui5'
 
 import {type ResultViewCopy} from '../../../components/ResultView'
 import {visionLocaleNamespace} from '../../../i18n'
+import {CODE_FONT_FAMILY, CODE_FONT_SIZES, syntaxColors} from '../../../themeTokens'
 import {describeKeypath, getAtKeypath} from '../../../util/getAtKeypath'
 import {useContentSize} from '../../hooks/useContentSize'
 import {cx} from '../../util/cx'
@@ -268,9 +268,7 @@ export interface ResultGraphProps {
  */
 export function ResultGraph({className, id, value, copy}: ResultGraphProps) {
   const {t} = useTranslation(visionLocaleNamespace)
-  const {color, font} = useThemeV2()
-  const codeSize = font.code.sizes[1]
-  const charWidth = codeSize.fontSize * CHAR_WIDTH_RATIO
+  const charWidth = CODE_FONT_SIZES[1] * CHAR_WIDTH_RATIO
 
   const graph = useMemo(() => buildResultGraph(value), [value])
   const leftOut = describeLeftOut(graph, t)
@@ -401,13 +399,13 @@ export function ResultGraph({className, id, value, copy}: ResultGraphProps) {
   ]
 
   const viewportStyle: GraphViewportStyle = {
-    '--vision-graph-code-family': font.code.family,
-    '--vision-graph-code-size': `${codeSize.fontSize}px`,
-    '--vision-graph-property': color.syntax.property,
-    '--vision-graph-string': color.syntax.string,
-    '--vision-graph-number': color.syntax.number,
-    '--vision-graph-boolean': color.syntax.boolean,
-    '--vision-graph-constant': color.syntax.constant,
+    '--vision-graph-code-family': CODE_FONT_FAMILY,
+    '--vision-graph-code-size': `${CODE_FONT_SIZES[1]}px`,
+    '--vision-graph-property': syntaxColors.property,
+    '--vision-graph-string': syntaxColors.string,
+    '--vision-graph-number': syntaxColors.number,
+    '--vision-graph-boolean': syntaxColors.boolean,
+    '--vision-graph-constant': syntaxColors.constant,
     '--vision-graph-header-height': `${GRAPH_METRICS.headerHeight}px`,
     '--vision-graph-row-height': `${GRAPH_METRICS.rowHeight}px`,
     '--vision-graph-padding-x': `${GRAPH_METRICS.paddingX}px`,

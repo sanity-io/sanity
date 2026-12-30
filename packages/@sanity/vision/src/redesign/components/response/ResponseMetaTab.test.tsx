@@ -39,6 +39,7 @@ vi.mock('../../util/timeZoneLocation', () => ({
 
 vi.mock('sanity', () => ({
   useNumberFormat: (options?: Intl.NumberFormatOptions) => new Intl.NumberFormat('en', options),
+  useColorSchemeValue: () => 'light',
   defineLocalesResources: (_namespace: string, resources: unknown) => resources,
 }))
 vi.mock('sanity/i18n', () => ({

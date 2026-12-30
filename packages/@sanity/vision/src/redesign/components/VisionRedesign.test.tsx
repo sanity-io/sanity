@@ -272,6 +272,7 @@ vi.mock('sanity', async () => {
     useCurrentUser: () => ({id: 'user-1'}),
     useDateTimeFormat: () => ({format: () => 'a date'}),
     useSchema: () => undefined,
+    useColorSchemeValue: () => 'light',
   }
 })
 vi.mock('sanity/i18n', () => ({
@@ -1019,7 +1020,7 @@ describe('VisionRedesign', () => {
   it('sets the empty result in the box of the query editor first line', () => {
     renderRedesign()
     const empty = within(screen.getByTestId('vision-result')).getByTestId('vision-result-empty')
-    expect(empty.style.paddingTop).toBe(editorContentPaddingTop([], true))
+    expect(empty.style.paddingTop).toBe(editorContentPaddingTop(true))
     expect(empty.style.lineHeight).toBe(editorLineHeight)
   })
 

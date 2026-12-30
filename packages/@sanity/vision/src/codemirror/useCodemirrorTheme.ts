@@ -2,26 +2,28 @@ import {HighlightStyle, syntaxHighlighting, type TagStyle} from '@codemirror/lan
 import {type Extension} from '@codemirror/state'
 import {EditorView} from '@codemirror/view'
 import {tags as t} from '@lezer/highlight'
-import {rem, type Theme} from '@sanity/ui'
 import {useMemo} from 'react'
+import {useColorSchemeValue} from 'sanity'
 
+import {
+  cardColors as card,
+  CODE_FONT_FAMILY,
+  syntaxColors as s,
+  TEXT_FONT_FAMILY,
+} from '../themeTokens'
 import {EDITOR_LINE_HEIGHT} from './editorMetrics'
 
 // The explicit return type keeps declaration emit portable (TS2883): without it the inferred
 // type references `Extension` from @codemirror/state through a non-portable .pnpm path
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-export function useCodemirrorTheme(theme: Theme): Extension[] {
-  const cmTheme = useMemo(() => createTheme(theme), [theme])
-  const cmHighlight = useMemo(() => syntaxHighlighting(createHighlight(theme)), [theme])
+export function useCodemirrorTheme(): Extension[] {
+  const dark = useColorSchemeValue() === 'dark'
+  const cmTheme = useMemo(() => createTheme(dark), [dark])
+  const cmHighlight = useMemo(() => syntaxHighlighting(createHighlight()), [])
 
   return [cmTheme, cmHighlight]
 }
 
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-function createTheme(theme: Theme) {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {color, fonts} = theme.sanity
-  const card = color.card.enabled
+function createTheme(dark: boolean) {
   // The editors render inside a studio card, so its tokens follow the theme, custom ones too
   const cursor = 'var(--card-focus-ring-color)'
   const selection = 'color-mix(in srgb, var(--card-focus-ring-color) 22%, transparent)'
@@ -42,8 +44,7 @@ function createTheme(theme: Theme) {
       },
 
       '.cm-editor': {
-        fontFamily: fonts.code.family,
-        fontSize: rem(fonts.code.sizes[1].fontSize),
+        font: 'var(--sui-code-1)',
         lineHeight: 'inherit',
       },
 
@@ -53,7 +54,7 @@ function createTheme(theme: Theme) {
       // at the first line, below the content's top padding, rather than at the top of the editor
       '.cm-gutters': {
         backgroundColor: card.bg,
-        color: card.muted.fg,
+        color: card.mutedFg,
         border: 'none',
         borderRight: '1px solid transparent',
         backgroundImage: `linear-gradient(${card.border}, ${card.border})`,
@@ -83,47 +84,41 @@ function createTheme(theme: Theme) {
       },
       // Rule messages quote whole rewrites of the query; wrap them rather than span the screen
       // (in a hover tooltip the lint content is a section of the shared tooltip element)
-      '.cm-tooltip-lint': {fontFamily: fonts.text.family, maxWidth: '520px'},
+      '.cm-tooltip-lint': {fontFamily: TEXT_FONT_FAMILY, maxWidth: '520px'},
       '.cm-panel.cm-panel-lint ul [aria-selected]': {backgroundColor: selection},
       '.cm-panel.cm-panel-lint ul [aria-selected] .cm-diagnostic': {color: card.fg},
 
       // Function documentation on hover and next to completions, and the extract button
       '.cm-vision-function-doc, .cm-vision-extract-button': {
-        fontFamily: fonts.text.family,
-        fontSize: rem(fonts.text.sizes[1].fontSize),
+        font: 'var(--sui-body-1)',
+        lineHeight: 'inherit',
       },
       '.cm-vision-function-code, .cm-vision-function-doc code': {
-        fontFamily: fonts.code.family,
-        fontSize: rem(fonts.code.sizes[1].fontSize),
+        font: 'var(--sui-code-1)',
+        lineHeight: 'inherit',
       },
-      '.cm-vision-function-note': {color: card.muted.fg},
-      '.cm-vision-function-link': {color: card.link.fg},
+      '.cm-vision-function-note': {color: card.mutedFg},
+      '.cm-vision-function-link': {color: card.linkFg},
       '.cm-vision-extract-button:hover, .cm-vision-extract-button:focus-visible': {
         backgroundColor: selection,
       },
-      '.cm-tooltip.cm-tooltip-autocomplete > ul': {fontFamily: fonts.code.family},
+      '.cm-tooltip.cm-tooltip-autocomplete > ul': {fontFamily: CODE_FONT_FAMILY},
       '.cm-tooltip.cm-tooltip-autocomplete > ul > li[aria-selected]': {
         backgroundColor: selection,
         color: card.fg,
       },
-      '.cm-completionDetail': {color: card.muted.fg, fontStyle: 'normal', marginLeft: '1em'},
+      '.cm-completionDetail': {color: card.mutedFg, fontStyle: 'normal', marginLeft: '1em'},
     },
-    {dark: color.dark},
+    {dark},
   )
 }
 
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-function createHighlight(theme: Theme) {
-  return HighlightStyle.define(createHighlightSpecs(theme))
+function createHighlight() {
+  return HighlightStyle.define(createHighlightSpecs())
 }
 
 /** The editors' syntax colors by highlight tag, which code shown outside an editor uses too */
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-export function createHighlightSpecs(theme: Theme): TagStyle[] {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const c = theme.sanity.color.base
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const s = theme.sanity.color.syntax
+export function createHighlightSpecs(): TagStyle[] {
   return [
     {tag: t.keyword, color: s.keyword},
     {tag: [t.propertyName, t.name, t.deleted, t.character, t.macroName], color: s.property},
@@ -154,6 +149,6 @@ export function createHighlightSpecs(theme: Theme): TagStyle[] {
     {tag: t.heading, fontWeight: 'bold', color: s.property},
     {tag: [t.atom, t.bool, t.special(t.variableName)], color: s.boolean},
     {tag: [t.processingInstruction, t.string, t.inserted], color: s.string},
-    {tag: t.invalid, color: c.fg},
+    {tag: t.invalid, color: card.fg},
   ]
 }

@@ -1,7 +1,6 @@
 import {history, undo} from '@codemirror/commands'
 import {type Extension} from '@codemirror/state'
 import {EditorView} from '@codemirror/view'
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {act, render, screen} from '@testing-library/react'
 import {Activity, type RefObject} from 'react'
 import {describe, expect, it, vi} from 'vitest'
@@ -9,6 +8,8 @@ import {describe, expect, it, vi} from 'vitest'
 import {EDITOR_FONT_SIZE, firstEditorLineStyle} from './editorMetrics'
 import {historyCompartment} from './extensions'
 import {VisionCodeMirror, type VisionCodeMirrorHandle} from './VisionCodeMirror'
+
+vi.mock('sanity', () => ({useColorSchemeValue: () => 'light'}))
 
 const NO_EXTENSIONS: Extension[] = []
 /** The undo history as the tool's editors hold it */
@@ -23,18 +24,15 @@ function editor(
   label = 'Editor',
 ) {
   return (
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    <ThemeProvider theme={studioTheme}>
-      <Activity mode={mode}>
-        <VisionCodeMirror
-          ref={ref}
-          initialValue={initialValue}
-          label={label}
-          onChange={onChange}
-          extensions={extensions}
-        />
-      </Activity>
-    </ThemeProvider>
+    <Activity mode={mode}>
+      <VisionCodeMirror
+        ref={ref}
+        initialValue={initialValue}
+        label={label}
+        onChange={onChange}
+        extensions={extensions}
+      />
+    </Activity>
   )
 }
 
@@ -70,16 +68,13 @@ describe('VisionCodeMirror', () => {
   it('starts its content flush under a header, and below a floating label otherwise', () => {
     const paddingTop = (underHeader: boolean) => {
       const {container, unmount} = render(
-        // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-        <ThemeProvider theme={studioTheme}>
-          <VisionCodeMirror
-            initialValue=""
-            label="Editor"
-            onChange={vi.fn()}
-            extensions={NO_EXTENSIONS}
-            underHeader={underHeader}
-          />
-        </ThemeProvider>,
+        <VisionCodeMirror
+          initialValue=""
+          label="Editor"
+          onChange={vi.fn()}
+          extensions={NO_EXTENSIONS}
+          underHeader={underHeader}
+        />,
       )
       const root = container.firstElementChild as HTMLElement
       const value = root.style.getPropertyValue('--vision-editor-content-padding-top')
