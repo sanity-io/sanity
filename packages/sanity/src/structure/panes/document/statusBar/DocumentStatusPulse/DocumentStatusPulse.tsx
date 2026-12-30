@@ -1,6 +1,6 @@
 import {type ButtonTone} from '@sanity/ui'
 import {TextWithTone, useTranslation} from 'sanity'
-import {Text, Flex} from 'ui5'
+import {Text, Flex, Icon} from 'ui5'
 
 import {structureLocaleNamespace} from '../../../../i18n'
 import {AnimatedStatusIcon} from './AnimatedStatusIcon'
@@ -34,7 +34,11 @@ export const DocumentStatusPulse = (props: ReviewChangesButtonProps) => {
   return (
     <Flex alignItems="center" gap={2} data-testid="pane-footer-document-status-pulse">
       <TextWithTone size={1} tone={currentStatus.tone}>
-        <AnimatedStatusIcon status={status} />
+        <Icon
+          icon={<AnimatedStatusIcon status={status} />}
+          size={1}
+          style={{color: 'inherit', margin: '-0.375rem'}}
+        />
       </TextWithTone>
 
       <Text muted size={1} as="div" trim={true}>
