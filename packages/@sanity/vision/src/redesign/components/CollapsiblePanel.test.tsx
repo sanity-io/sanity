@@ -119,16 +119,14 @@ describe('CollapsiblePanel', () => {
 })
 
 describe('CollapsiblePanel layout', () => {
-  // The body's `display: flex` comes from the tab panel's own `display` prop, not from the
-  // redesign's stylesheet: @sanity/ui's Box writes `.x:not([hidden]) {display: block}`, as
-  // specific as a doubled class, and its runtime stylesheet follows the linked one in a built
-  // studio, so a stylesheet rule tying with it lost there and the panel's scroll container, and
-  // a graph filling it, got no height. jsdom resolves the runtime stylesheet and no CSS module,
-  // so this asserts the prop's rule alone.
-  it('stacks the toolbar over the scroll container through its own display rule', () => {
+  // The body is a `ui5` Flex column: its display comes from `ui5`'s static utility classes, not
+  // from the redesign's stylesheet, where a rule could lose to the order the stylesheets load in.
+  // jsdom loads no stylesheet, so this asserts the classes.
+  it('stacks the toolbar over the scroll container as a ui5 flex column', () => {
     render(<Harness />)
     const panel = screen.getByTestId('response-content').closest('[role="tabpanel"]')
     expect(panel).not.toBeNull()
-    expect(getComputedStyle(panel!).display).toBe('flex')
+    expect(panel!.classList).toContain('sui-display-flex')
+    expect(panel!.classList).toContain('sui-flex-direction-column')
   })
 })

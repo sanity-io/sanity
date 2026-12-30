@@ -1,0 +1,80 @@
+/*
+ * The fields of `VisionTextInput` and the params form's query text. The selectors name the element
+ * as well as the class so they outrank `ui5`'s padding utilities, which are single classes.
+ */
+.field {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+
+.field > input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* As tall as Studio's form fields: 13px text, 8px above and below, 12px at the sides */
+.field[data-spacious] > input,
+textarea.spacious {
+  padding-block: var(--sui-space-2);
+  padding-inline: var(--sui-space-3);
+}
+
+/* Firefox rounds an input's line box up a pixel; the field stays as tall as its neighbours */
+.field[data-spacious] > input {
+  block-size: calc(1lh + 2 * var(--sui-space-2) + 2px);
+}
+
+/* `ui5` reads an invalid field in its own red; Vision's take the theme's critical colors */
+.field > input[aria-invalid='true'],
+textarea.spacious[aria-invalid='true'] {
+  --sui-background-color: var(--card-badge-critical-bg-color);
+  --sui-border-color: var(--card-badge-critical-dot-color);
+  --sui-color: var(--card-badge-critical-fg-color);
+}
+
+.icon {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--sui-space-2);
+  margin-block: auto;
+  color: var(--sui-foreground-low);
+  pointer-events: none;
+}
+
+/* The icon is 17px wide, with the field's padding on either side of it */
+.field[data-icon] > input {
+  padding-inline-start: calc(17px + 2 * var(--sui-space-2));
+}
+
+.field[data-suffix] > input {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+/* An unset switch rests its thumb in the middle of the track, inside the 1px border */
+.switch:has(> input:indeterminate)::before {
+  translate: calc((var(--sui-width) - 2px - 7px) / 2);
+}
+
+/*
+ * The suffix closes the field's border on its outer edges. Its borders are logical, so they stay
+ * on the outer side in a right-to-left layout too; its start edge is the field's own border. The
+ * row stretches the suffix to the input's height, so these borders add no height of their own.
+ */
+.suffix {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  padding-inline: var(--sui-space-1);
+  border-block: 1px solid var(--sui-separator-high);
+  border-inline-end: 1px solid var(--sui-separator-high);
+  border-start-end-radius: var(--sui-radius-2);
+  border-end-end-radius: var(--sui-radius-2);
+}
+
+/* The suffix takes the input's invalid colors, so the field's edge reads as one border */
+.field:has(> input[aria-invalid='true']) > .suffix {
+  border-color: var(--card-badge-critical-dot-color);
+  background-color: var(--card-badge-critical-bg-color);
+}

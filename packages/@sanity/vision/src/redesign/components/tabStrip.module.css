@@ -1,0 +1,48 @@
+/*
+ * A tab of a `TabStrip`, drawn like `ui5`'s `Tabs.Tab` from the tone tokens of its own element.
+ * A tab with no tone of its own is neutral, which under the theme tokens fills the selected tab
+ * with the neutral badge color, as `@sanity/ui` v4 did, rather than with the card's own background.
+ */
+.tab {
+  --vision-tab-background: transparent;
+  --vision-tab-foreground: var(--sui-foreground-low);
+
+  flex-shrink: 0;
+  max-width: 100%;
+  border: 0;
+  font: inherit;
+  white-space: nowrap;
+  cursor: default;
+  transition: var(--sui-hover-transition);
+}
+
+.tab[aria-selected='true'] {
+  --vision-tab-background: var(--sui-background-high);
+  --vision-tab-foreground: var(--sui-foreground-high);
+}
+
+/* A muted tone tab keeps its softer text when selected, like the releases Errors chip */
+.tab[data-muted][aria-selected='true'] {
+  --vision-tab-foreground: var(--sui-foreground-low);
+}
+
+/* Outranks the background `ui5` gives a toned `Flex` (`.sui-Flex[class*='sui-tone']`) */
+button.tab[role='tab'] {
+  background-color: var(--vision-tab-background);
+  color: var(--vision-tab-foreground);
+}
+
+button.tab[role='tab']:hover {
+  background-color: color-mix(in srgb, var(--sui-foreground-low) 12%, var(--vision-tab-background));
+}
+
+/* Inside the tab: a panel's tab strip scrolls sideways and clips anything drawn outside it */
+.tab:focus-visible {
+  outline: var(--sui-focus-outline);
+  outline-offset: -2px;
+}
+
+/* `ui5` text has a color of its own; a tab's label takes the tab's */
+.tab > .label {
+  color: inherit;
+}

@@ -1,4 +1,3 @@
-import {Tab, TabList} from '@sanity/ui'
 import {useSelector} from '@xstate/react'
 import debounce from 'lodash-es/debounce.js'
 import {useCallback, useEffect, useMemo, useRef, useState, useEffectEvent} from 'react'
@@ -57,6 +56,7 @@ import {RequestPanel} from '../request/RequestPanel'
 import {ResizableSplit} from '../ResizableSplit'
 import {type QueryEdit} from '../response/FunctionsTab'
 import {ResponsePanel} from '../response/ResponsePanel'
+import {TabStrip, TabStripTab} from '../TabStrip'
 import {getQueryTabId, QUERY_TAB_PANEL_ID} from './QueryTabBar'
 import {useQueryTabShown, useTabElementId} from './queryTabShown'
 
@@ -675,26 +675,22 @@ export function QueryTab({animateFirstShow, tab, rootElement}: QueryTabProps) {
     return (
       <Flex {...panelProps} flexBasis="0%" flexDirection="column" flexGrow={1} minHeight="0">
         <Flex borderBottom flexShrink={0} justifyContent="center" paddingY={1}>
-          <TabList gap={1}>
-            <Tab
+          <TabStrip>
+            <TabStripTab
               aria-controls={tabElementId('vision-mobile-request-pane')}
-              fontSize={1}
               id={tabElementId('vision-mobile-request-tab')}
               label={t('query.label')}
               onClick={() => setMobilePane('request')}
-              padding={2}
               selected={mobilePane === 'request'}
             />
-            <Tab
+            <TabStripTab
               aria-controls={tabElementId('vision-mobile-response-pane')}
-              fontSize={1}
               id={tabElementId('vision-mobile-response-tab')}
               label={t('result.label')}
               onClick={() => setMobilePane('response')}
-              padding={2}
               selected={mobilePane === 'response'}
             />
-          </TabList>
+          </TabStrip>
         </Flex>
         <Box
           aria-labelledby={tabElementId('vision-mobile-request-tab')}
