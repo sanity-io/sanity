@@ -79,6 +79,9 @@ tsconfig.tsbuildinfo
 # Sanity temp folders
 .sanity
 
+# @rolldown/perf-kit state (baselines, remembered target, scan output)
+.perf-kit/
+
 #IntelliJ
 .idea
 *.iml
