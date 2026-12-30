@@ -87,17 +87,15 @@ export function StudioCrossDatasetReferenceInput(props: StudioCrossDatasetRefere
   const {strategy: searchStrategy} = workspace.search
 
   const crossDatasetClient = useMemo(() => {
-    return (
-      client
-        .withConfig({
-          dataset: schemaType.dataset,
-          apiVersion: DEFAULT_STUDIO_CLIENT_OPTIONS.apiVersion,
-          ignoreBrowserTokenWarning: true,
-        })
+    return client
+      .withConfig({
+        dataset: schemaType.dataset,
+        apiVersion: DEFAULT_STUDIO_CLIENT_OPTIONS.apiVersion,
+        ignoreBrowserTokenWarning: true,
+      })
 
-        // seems like this is required to prevent this client from sometimes magically get mutated with a new projectId and dataset
-        .clone()
-    )
+      // seems like this is required to prevent this client from sometimes magically get mutated with a new projectId and dataset
+      .clone()
   }, [client, schemaType.dataset])
   const {maxFieldDepth, fieldPaths: partialIndexFieldPaths} = useSearchMaxFieldDepth(
     crossDatasetClient,

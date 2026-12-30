@@ -132,13 +132,11 @@ function filterVisibleSections(markdown: string): string {
  * and remove dependency-scoped items (e.g. `- **deps:** ...`) that aren't meaningful for release notes.
  */
 function cleanChangelogItems(markdown: string): string {
-  return (
-    markdown
-      // Remove dependency-scoped list items
-      .replace(/^\s*-\s+\*\*deps:\*\*.*$/gm, '')
-      // Strip trailing commit hash links like ([0b660b9](url))
-      .replace(/\s*\(\[[0-9a-f]+]\([^)]*\)\)/gm, '')
-      // Unwrap PR/issue refs: ([#123](url)) → [#123](url) so the link is preserved
-      .replace(/\(\[#(\d+)]\(([^)]*)\)\)/gm, '[#$1]($2)')
-  )
+  return markdown
+    // Remove dependency-scoped list items
+    .replace(/^\s*-\s+\*\*deps:\*\*.*$/gm, '')
+    // Strip trailing commit hash links like ([0b660b9](url))
+    .replace(/\s*\(\[[0-9a-f]+]\([^)]*\)\)/gm, '')
+    // Unwrap PR/issue refs: ([#123](url)) → [#123](url) so the link is preserved
+    .replace(/\(\[#(\d+)]\(([^)]*)\)\)/gm, '[#$1]($2)')
 }
