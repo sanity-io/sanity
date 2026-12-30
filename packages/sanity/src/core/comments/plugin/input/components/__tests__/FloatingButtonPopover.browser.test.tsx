@@ -276,8 +276,33 @@ function ReplaceableTextHarness() {
   return (
     <div contentEditable suppressContentEditableWarning style={{padding: 40}}>
       <span data-testid="replaceable-span">hello world</span>
+      <p data-testid="second-line">second line</p>
     </div>
   )
+}
+
+function splitWithPresenceLabel(span: HTMLElement): {before: Text; after: Text} {
+  const before = document.createTextNode('hello wo')
+  const after = document.createTextNode('rld')
+  const label = document.createElement('span')
+  label.contentEditable = 'false'
+  label.style.position = 'absolute'
+  label.textContent = 'Another editor'
+  span.replaceChildren(before, label, after)
+  return {before, after}
+}
+
+function selectBetween(
+  startNode: Node,
+  startOffset: number,
+  endNode: Node,
+  endOffset: number,
+): void {
+  const range = document.createRange()
+  range.setStart(startNode, startOffset)
+  range.setEnd(endNode, endOffset)
+  window.getSelection()?.removeAllRanges()
+  window.getSelection()?.addRange(range)
 }
 
 function selectText(span: HTMLElement, start: number, end: number): void {
@@ -327,5 +352,39 @@ describe.each(IMPLEMENTATIONS)('$name selection end reference element', (impleme
     const remeasured = reference.getBoundingClientRect()
     expect(remeasured.width).toBeCloseTo(width, 0)
     expect(remeasured.left).toBeCloseTo(left, 0)
+  })
+
+  test('keeps measuring the selection when a presence label is rendered inside it', async () => {
+    await render(<ReplaceableTextHarness />)
+    const span = page.getByTestId('replaceable-span').element() as HTMLElement
+    selectWorld(span)
+    const range = implementation.getCurrentSelectionRange()
+    expect(range).not.toBeNull()
+    const reference = implementation.createSelectionEndReferenceElement(range as Range)
+    const {right, top} = reference.getBoundingClientRect()
+
+    const {before, after} = splitWithPresenceLabel(span)
+    selectBetween(before, 6, after, 3)
+
+    const remeasured = reference.getBoundingClientRect()
+    expect(remeasured.right).toBeCloseTo(right, 0)
+    expect(remeasured.top).toBeCloseTo(top, 0)
+  })
+
+  test('ignores a collapsed caret when the stored selection has no text', async () => {
+    await render(<ReplaceableTextHarness />)
+    const span = page.getByTestId('replaceable-span').element() as HTMLElement
+    const secondLine = page.getByTestId('second-line').element()
+    selectBetween(span.firstChild as Text, 11, secondLine.firstChild as Text, 0)
+    const range = implementation.getCurrentSelectionRange()
+    expect(range?.toString()).toBe('')
+    const reference = implementation.createSelectionEndReferenceElement(range as Range)
+    const {left, top} = reference.getBoundingClientRect()
+
+    selectBetween(span.firstChild as Text, 2, span.firstChild as Text, 2)
+
+    const remeasured = reference.getBoundingClientRect()
+    expect(remeasured.left).toBeCloseTo(left, 0)
+    expect(remeasured.top).toBeCloseTo(top, 0)
   })
 })

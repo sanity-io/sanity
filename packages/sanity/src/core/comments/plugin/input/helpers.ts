@@ -111,7 +111,7 @@ function getRangeEndRect(range: Range): DOMRect {
   return lineRects.at(-1) ?? range.getBoundingClientRect()
 }
 
-export function getRangeEndElement(range: Range): Element | null {
+function getRangeEndElement(range: Range): Element | null {
   const {endContainer} = range
   return endContainer instanceof Element ? endContainer : endContainer.parentElement
 }
@@ -120,34 +120,59 @@ function getEditableRoot(range: Range): Element | null {
   return getRangeEndElement(range)?.closest('[contenteditable="true"]') ?? null
 }
 
-function getMeasurableRange(
-  storedRange: Range,
+function getEditableText(range: Range): string {
+  const contents = range.cloneContents()
+  contents.querySelectorAll('[contenteditable="false"]').forEach((element) => element.remove())
+  return contents.textContent ?? ''
+}
+
+interface StoredSelection {
+  range: Range
+  startContainer: Node
+  endContainer: Node
+  text: string
+}
+
+function isSameSelection(
+  liveRange: Range,
   storedText: string,
   editableRoot: Element | null,
-): Range {
+): boolean {
+  return (
+    !liveRange.collapsed &&
+    editableRoot?.contains(liveRange.endContainer) === true &&
+    getEditableText(liveRange) === storedText
+  )
+}
+
+function getMeasurableRange(stored: StoredSelection, editableRoot: Element | null): Range {
+  const isStoredRangeIntact =
+    stored.range.startContainer === stored.startContainer &&
+    stored.range.endContainer === stored.endContainer
+  if (isStoredRangeIntact) return stored.range
+
   const liveRange = getCurrentSelectionRange()
-  if (
-    liveRange &&
-    liveRange.toString() === storedText &&
-    editableRoot?.contains(liveRange.endContainer)
-  ) {
-    return liveRange
-  }
-  return storedRange
+  if (liveRange && isSameSelection(liveRange, stored.text, editableRoot)) return liveRange
+  return stored.range
 }
 
 /**
- * A reference element on the last line of the selection, measured on every read. It reads the live
- * selection while it still holds the same text, because the editor re-renders the text nodes under
- * a stored range, and it is scoped to the editable root so the popover follows the editor's scroll.
+ * A reference element on the last line of the selection, measured on every read. Once the editor
+ * re-renders the text nodes under the stored range, it reads the live selection while that holds
+ * the same editable text. It is scoped to the editable root so the popover follows the editor's
+ * scroll.
  */
 export function createSelectionEndReferenceElement(range: Range): HTMLElement {
   const editableRoot = getEditableRoot(range)
-  const storedText = range.toString()
+  const stored: StoredSelection = {
+    range,
+    startContainer: range.startContainer,
+    endContainer: range.endContainer,
+    text: getEditableText(range),
+  }
   return {
     contextElement: editableRoot ?? getRangeEndElement(range),
-    getBoundingClientRect: () =>
-      getRangeEndRect(getMeasurableRange(range, storedText, editableRoot)),
+    getBoundingClientRect: () => getRangeEndRect(getMeasurableRange(stored, editableRoot)),
   } as unknown as HTMLElement
 }
 
