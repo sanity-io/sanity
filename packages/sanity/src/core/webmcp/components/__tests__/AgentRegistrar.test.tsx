@@ -144,6 +144,19 @@ describe('AgentRegistrar', () => {
     expect(browser.listNames()).toEqual(['second', 'studio_test'])
   })
 
+  test('offers neither of two capabilities with the same name', () => {
+    runtimeGate.isCapabilityRuntimeReady = true
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    const {browser} = setup()
+    const workspace = createWorkspace(['review', 'review', 'other'])
+    render(<TestStudio runtime={createRuntime()} workspace={workspace} />)
+
+    expect(browser.listNames()).toEqual(['other', 'studio_test'])
+    expect(console.error).toHaveBeenCalledWith(
+      'Browser agents cannot use these capabilities, because others have the same name: review',
+    )
+  })
+
   test('leaves out a capability with invalid input and keeps the others', () => {
     runtimeGate.isCapabilityRuntimeReady = true
     const {browser} = setup()

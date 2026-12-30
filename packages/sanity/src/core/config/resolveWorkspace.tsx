@@ -45,6 +45,7 @@ import {
   type StructureNodeIdValidationResult,
   validateStructureNodeId,
 } from '../util/validateStructureNodeId'
+import {resolveCapabilities} from '../webmcp/resolveCapabilities'
 import {type Capability} from '../webmcp/types'
 import {
   advancedVersionControlEnabledReducer,
@@ -572,25 +573,17 @@ function buildWorkspace({
 
   let capabilities: Capability[] = []
   try {
-    capabilities = resolveConfigProperty({
-      config,
-      context,
-      initialValue: [],
-      propertyName: 'capabilities',
-      reducer: capabilitiesReducer,
-    })
+    capabilities = resolveCapabilities(
+      resolveConfigProperty({
+        config,
+        context,
+        initialValue: [],
+        propertyName: 'capabilities',
+        reducer: capabilitiesReducer,
+      }),
+    )
   } catch (error) {
     errors.push(error)
-  }
-
-  const duplicateCapabilityNames = findDuplicates(capabilities.map(({name}) => name))
-  if (duplicateCapabilityNames.length > 0) {
-    errors.push(
-      new Error(
-        `Duplicate capability names found: ${duplicateCapabilityNames.join(', ')}. ` +
-          `Each capability \`name\` must be unique.`,
-      ),
-    )
   }
 
   const initialTemplatesResponses = templates

@@ -458,7 +458,7 @@ describe('capabilities config', () => {
     const workspace = await createWorkspaceFromConfig({projectId, dataset})
 
     expect(workspace.capabilities).toEqual([])
-    expect(workspace.beta?.webmcp?.enabled).toBe(true)
+    expect(workspace.beta?.webmcp).toEqual({enabled: true})
   })
 
   it('resolves the same document actions with and without WebMCP', async () => {
@@ -501,21 +501,17 @@ describe('capabilities config', () => {
     expect(workspace.capabilities).toEqual([])
   })
 
-  it('rejects two capabilities with the same name', async () => {
-    await expect(
-      createWorkspaceFromConfig({
-        projectId,
-        dataset,
-        plugins: [{name: 'plugin', capabilities: [fromRoot]}],
-        capabilities: [fromRoot],
-      }),
-    ).rejects.toMatchObject({
-      causes: [
-        expect.objectContaining({
-          message: expect.stringContaining('Duplicate capability names found: from_root'),
-        }),
-      ],
+  it('loads with a capability that is not valid, and without it', async () => {
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const workspace = await createWorkspaceFromConfig({
+      projectId,
+      dataset,
+      capabilities: [createCapability('Not valid'), fromRoot],
     })
+
+    expect(workspace.capabilities).toEqual([fromRoot])
+    expect(logged).toHaveBeenCalledWith(expect.stringContaining('"Not valid" is left out'))
+    logged.mockRestore()
   })
 })
 

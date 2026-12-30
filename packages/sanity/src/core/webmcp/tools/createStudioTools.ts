@@ -13,6 +13,18 @@ const createSafely = (label: string, create: () => AgentTool | null): AgentTool[
   }
 }
 
+/** Nobody can tell which of two capabilities with one name an agent would run, so it gets neither. */
+const withoutNameClashes = (capabilities: readonly Capability[]): Capability[] => {
+  const names = capabilities.map(({name}) => name)
+  const clashes = new Set(names.filter((name, index) => names.indexOf(name) !== index))
+  if (clashes.size > 0) {
+    console.error(
+      `Browser agents cannot use these capabilities, because others have the same name: ${[...clashes].join(', ')}`,
+    )
+  }
+  return capabilities.filter(({name}) => !clashes.has(name))
+}
+
 /**
  * The tools a workspace offers whatever is on screen: the built-in ones, then its capabilities.
  *
@@ -27,7 +39,7 @@ export const createStudioTools = (
   )
   if (!isCapabilityRuntimeReady) return builtInTools
 
-  const capabilityTools = capabilities.flatMap((capability) =>
+  const capabilityTools = withoutNameClashes(capabilities).flatMap((capability) =>
     createSafely(`of the capability "${capability.name}"`, () =>
       createCapabilityTool(capability, runtime),
     ),
