@@ -111,6 +111,7 @@ export const presentationTool = definePlugin<PresentationPluginOptions>((options
   }
 
   return {
+    name: 'sanity/presentation',
     i18n: {
       bundles: [presentationUsEnglishLocaleBundle],
     },
