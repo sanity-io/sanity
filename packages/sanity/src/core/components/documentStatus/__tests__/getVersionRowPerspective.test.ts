@@ -26,7 +26,6 @@ describe('getVersionRowPerspective', () => {
     'opens a published variant with bundleId %s in the published perspective',
     (bundleId) => {
       const publishedVariant = version(`versions.sPublished.${GROUP_ID}`, {
-        // @ts-expect-error -- `bundleId` is typed as optional, but the API sends `null`.
         bundleId,
         scopeId: 'sPublished',
         variants: VARIANTS,

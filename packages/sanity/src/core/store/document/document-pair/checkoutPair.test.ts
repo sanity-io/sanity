@@ -2984,6 +2984,53 @@ describe('checkoutPair -- version documents', () => {
     sub.unsubscribe()
   })
 
+  test('variant version create omits the bundleId key when the seed carries a null bundleId', async () => {
+    const variantIdPair = {
+      publishedId: 'publishedId',
+      draftId: 'draftId',
+      versionId: 'versions.varscope.publishedId',
+    }
+
+    const versionClient = {
+      ...client,
+      observable: {
+        ...client.observable,
+        action: mockedActionRequest,
+      },
+      withConfig: vi.fn(() => versionClient),
+    }
+
+    const {version, draft, published} = checkoutPair(
+      versionClient as any as SanityClient,
+      variantIdPair,
+      of(true),
+    )
+    const combined = merge(draft.events, published.events, version!.events)
+    const sub = combined.subscribe()
+    await new Promise((resolve) => setTimeout(resolve, 0))
+
+    version!.mutate([
+      version!.create({
+        _type: 'any',
+        _createdAt: 'now',
+        _system: {
+          group: {_ref: 'publishedId', _weak: true as const},
+          variants: [{_ref: '_.variants.alpha', _key: 'k-123'}],
+          bundleId: null,
+          scopeId: 'varscope',
+        },
+      }),
+    ])
+    version!.commit()
+
+    const lastCall: unknown[] = mockedActionRequest.mock.calls.at(-1) ?? []
+    const [payload] = JSON.parse(JSON.stringify(lastCall[0]))
+    expect(payload).toMatchObject({actionType: 'sanity.action.document.variant.create'})
+    expect(payload).not.toHaveProperty('bundleId')
+
+    sub.unsubscribe()
+  })
+
   test('variant version create routes off the legacy `_system.variant` reference on unmigrated seeds', async () => {
     const variantIdPair = {
       publishedId: 'publishedId',
