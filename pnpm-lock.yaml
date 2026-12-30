@@ -2247,8 +2247,8 @@ importers:
         specifier: ^9.0.1
         version: 9.0.1(react@19.3.1)
       '@sanity-labs/groq-wasm':
-        specifier: ^1.3.3
-        version: 1.3.3
+        specifier: ^1.3.5
+        version: 1.3.5
       '@sanity/client':
         specifier: 'catalog:'
         version: 8.18.0(vitest@5.1.2)
@@ -8793,8 +8793,8 @@ packages:
     resolution: {integrity: sha512-DpA8D60iK0I6C2oX7IkV/UlBFnoqJcz5HDpJRSXPZCyu5BKFaoFKIzdw4QrR2R0Pkwxz2CTQEGBqbHSsjTRikA==}
     engines: {node: '>=20.19 <22 || >=22.12'}
 
-  '@sanity-labs/groq-wasm@1.3.3':
-    resolution: {integrity: sha512-tabIvT9NTdDIPqdR8WdNVxsT0Q3VDdBh0fMDz0ntajXsUgPILxUyIhBfx+uJ5BYqsn4y2MXcACHKi61v9ZKFcQ==}
+  '@sanity-labs/groq-wasm@1.3.5':
+    resolution: {integrity: sha512-dZUUW1Dijej+OMWHlfJAbBH8qY6svC6HBOWWPYX4T/mFhmwlTieRW4bvzFXw6mBfWLLoiP3sx7jBqM1s+XflxA==}
     engines: {node: '>=22.3.0'}
 
   '@sanity-labs/oclif-plugin-skills-flag@0.3.1':
@@ -22420,7 +22420,7 @@ snapshots:
 
   '@sanity-labs/design-tokens@0.0.2-alpha.13': {}
 
-  '@sanity-labs/groq-wasm@1.3.3': {}
+  '@sanity-labs/groq-wasm@1.3.5': {}
 
   '@sanity-labs/oclif-plugin-skills-flag@0.3.1(@oclif/core@4.14.0)':
     dependencies:
