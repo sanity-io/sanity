@@ -22,6 +22,8 @@ rules:
       - "!packages/@repo/test-dts-exports/test/fixtures/*.test-d.ts"
       - "!**/*.test.ts"
       - "!**/*.test.tsx"
+      - "!**/__tests__/*.stories.tsx"
+      - "!**/__tests__/*Story.tsx"
     nested: inherit
     verdict: {claude: comments, seats: [{count: 1, from: [humans, "!pr/authors"]}]}
     override:
@@ -39,6 +41,17 @@ rules:
       - if: "ALL pr/authors = [humans, '!cursoragent']"
         verdict: {claude: comments, seats: [{count: 1, from: [humans, "!pr/opened_by"]}]}
       - if: "ALL pr/authors = ['cursoragent', bot:cursor] AND pr/opened_by = bot:cursor AND (pr/base = 'main' OR pr/base = 'next-major') AND pr/diff_lines <= 400 AND rule/files_changed = pr/files_changed AND rule/files_added = pr/files_added AND pr/files_removed = 0 AND repo/test_coverage_clean = allowed"
+        verdict: {claude: approves, seats: 0}
+  - purpose: "Storybook sentinel stories and their story components in __tests__ folders take one person who isn't an author, or one who didn't open the pull request when every author is a person other than the cursoragent machine user. Each new story becomes a new Chromatic baseline that main auto-accepts. When the Cursor bot, which any Cursor user can drive, opened the pull request on main or next-major, only it and cursoragent pushed, and it only adds new story files in at most 600 changed lines that repo/sentinel_stories_clean finds clean, Claude approves with no person. Existing baselines stay untouched, because edits to existing story files fail the files_added check"
+    paths:
+      - "**/__tests__/*.stories.tsx"
+      - "**/__tests__/*Story.tsx"
+    nested: inherit
+    verdict: {claude: comments, seats: [{count: 1, from: [humans, "!pr/authors"]}]}
+    override:
+      - if: "ALL pr/authors = [humans, '!cursoragent']"
+        verdict: {claude: comments, seats: [{count: 1, from: [humans, "!pr/opened_by"]}]}
+      - if: "ALL pr/authors = ['cursoragent', bot:cursor] AND pr/opened_by = bot:cursor AND (pr/base = 'main' OR pr/base = 'next-major') AND pr/diff_lines <= 600 AND rule/files_changed = pr/files_changed AND rule/files_added = pr/files_added AND pr/files_removed = 0 AND repo/sentinel_stories_clean = allowed"
         verdict: {claude: approves, seats: 0}
   - purpose: "Browser test files run in a real browser and their end states become Chromatic baselines that main auto-accepts, so they take one person who isn't an author, or one who didn't open the pull request when every author is a person other than the cursoragent machine user"
     paths: ["**/*.browser.test.ts", "**/*.browser.test.tsx"]
