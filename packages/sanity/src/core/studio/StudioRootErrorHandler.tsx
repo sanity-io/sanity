@@ -3,6 +3,7 @@ import {type ReactNode, useCallback, useEffect, useState} from 'react'
 import {useHotModuleReload} from 'use-hot-module-reload'
 
 import {SchemaError} from '../config/SchemaError'
+import {isDatasetReadOnlyError, isProjectContentFrozenError} from '../error/datasetWriteErrors'
 import {errorReporter} from '../error/errorReporter'
 import {isImportError} from '../error/isImportError'
 import {isKnownError} from '../error/isKnownError'
@@ -51,7 +52,11 @@ export function StudioRootErrorHandler(props: StudioRootErrorHandlerProps) {
     // errorChannel.subscribe() returns a unsubscriber function.
     // By returning it from this `useEffect`, it'll unsubscribe on unmount.
     return errorChannel.subscribe((event) => {
-      if (isDocumentLimitError(event.error)) {
+      if (
+        isDocumentLimitError(event.error) ||
+        isDatasetReadOnlyError(event.error) ||
+        isProjectContentFrozenError(event.error)
+      ) {
         return
       }
 
