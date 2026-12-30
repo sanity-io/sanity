@@ -43,6 +43,17 @@ jobs:
 
       - uses: ./.github/actions/setup
 
+      # pnpm/update has no outputs, so look the PR up by its branch before and after. `--head` also
+      # matches PRs from forks that use the same branch name, and those must never get automerge.
+      - name: Find the open update PR
+        id: existing-pr
+        env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          PR_NUMBER=$(gh pr list --head actions/pnpm-update --base main --state open --json number,isCrossRepository --jq '.[] | select(.isCrossRepository | not) | .number')
+          echo "number=$PR_NUMBER" >> "$GITHUB_OUTPUT"
+
       # Complements Renovate: pnpm itself resolves the whole workspace (catalogs, overrides, the
       # minimumReleaseAge and trustPolicy gates), so this also refreshes the lockfile's transitive
       # dependencies, which Renovate does not do. TURBO_TOKEN is left out on purpose: post-update
@@ -74,9 +85,9 @@ jobs:
             pnpm generate:dts-exports || echo "::warning::pnpm generate:dts-exports failed, the dts export fixtures are not regenerated"
             pnpm lint:fix || echo "::warning::pnpm lint:fix reported issues it could not fix"
 
-      # pnpm/update has no outputs, so find the PR by its branch. `--head` also matches PRs from forks
-      # that use the same branch name, and those must never get automerge.
+      # Only for a PR this run opened, so turning automerge off on an open update PR sticks
       - name: Enable automerge on Pull Request
+        if: steps.existing-pr.outputs.number == ''
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
           GH_REPO: ${{ github.repository }}
