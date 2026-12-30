@@ -103,6 +103,34 @@ describe('DocumentOperationResults', () => {
     expect(setPerspective).not.toHaveBeenCalled()
   })
 
+  it('shows the reason an unpublish was refused once', async () => {
+    const reason =
+      'Document "book-1" cannot be deleted as there are references to it from "shelf-1"'
+    const error = new ClientError({
+      body: {
+        error: {
+          type: 'mutationError',
+          description: `Mutation failed: ${reason}`,
+          items: [
+            {index: 0, error: {type: 'documentHasExistingReferencesError', description: reason}},
+          ],
+        },
+      },
+      statusCode: 409,
+      headers: {},
+      url: 'https://abc.api.sanity.io/v2025-02-19/data/actions/test',
+      method: 'POST',
+    })
+
+    await emitOperation(
+      {type: 'error', op: 'unpublish', id: 'book-1', idPair, error},
+      {perspective: PUBLISHED},
+    )
+
+    const details = await screen.findByText(/Mutation failed/)
+    expect(details.textContent?.split(reason)).toHaveLength(2)
+  })
+
   it('stays in the published perspective after other operations', async () => {
     await emitOperation(success('publish'), {perspective: PUBLISHED})
 

@@ -14,6 +14,7 @@ import {useDocumentLimitsUpsellContext} from '../../../core/limits/context/docum
 import {isDocumentLimitError} from '../../../core/limits/context/documents/isDocumentLimitError'
 import {useGetDefaultPerspective} from '../../../core/perspective/useGetDefaultPerspective'
 import {useSetPerspective} from '../../../core/perspective/useSetPerspective'
+import {getActionErrorMessage} from '../../../core/variants/store/variantActionErrors'
 import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../i18n'
 import {useDocumentPane} from './useDocumentPane'
@@ -127,7 +128,7 @@ export const DocumentOperationResults = memo(function DocumentOperationResults()
         description: (
           <details>
             <summary>{t('panes.document-operation-results.error.summary.title')}</summary>
-            {event.error.message}
+            {getActionErrorMessage(event.error)}
           </details>
         ),
       })

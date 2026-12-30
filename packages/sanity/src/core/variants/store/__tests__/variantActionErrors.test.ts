@@ -1,6 +1,10 @@
 import {describe, expect, it} from 'vitest'
 
-import {getReferencingDocumentCount, isInsufficientPermissionsError} from '../variantActionErrors'
+import {
+  getActionErrorMessage,
+  getReferencingDocumentCount,
+  isInsufficientPermissionsError,
+} from '../variantActionErrors'
 
 /** Shape `@sanity/client` gives a mutation error: `details` is the response body's `error`. */
 function clientError(details: unknown) {
@@ -103,5 +107,52 @@ describe('getReferencingDocumentCount', () => {
         }),
       ),
     ).toBeUndefined()
+  })
+})
+
+describe('getActionErrorMessage', () => {
+  const reason = 'Document "a" cannot be deleted as there are references to it from "b"'
+
+  it('leaves out item descriptions the top-level description already contains', () => {
+    const error = Object.assign(
+      clientError({
+        type: 'mutationError',
+        description: `Mutation failed: ${reason}`,
+        items: [
+          {index: 0, error: {type: 'documentHasExistingReferencesError', description: reason}},
+        ],
+      }),
+      {traceId: 'trace-1'},
+    )
+
+    expect(getActionErrorMessage(error)).toBe(`Mutation failed: ${reason} (traceId: trace-1)`)
+  })
+
+  it('lists item descriptions that add information', () => {
+    const error = clientError({
+      type: 'mutationError',
+      description: `Mutation failed: ${reason}`,
+      items: [
+        {index: 0, error: {description: reason}},
+        {index: 1, error: {description: 'Document "c" is locked'}},
+      ],
+    })
+
+    expect(getActionErrorMessage(error)).toBe(
+      `Mutation failed: ${reason}:\n- Document "c" is locked`,
+    )
+  })
+
+  it('keeps the client message for errors other than mutation and action errors', () => {
+    const error = Object.assign(new Error('GROQ query parse error:\n> 1 | *[\n    | ^'), {
+      details: {type: 'queryParseError', description: 'unexpected end of query'},
+    })
+
+    expect(getActionErrorMessage(error)).toBe(error.message)
+  })
+
+  it('falls back to the error message when there are no details', () => {
+    expect(getActionErrorMessage(new Error('network down'))).toBe('network down')
+    expect(getActionErrorMessage(clientError({type: 'mutationError'}))).toBe('request failed')
   })
 })

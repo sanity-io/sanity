@@ -17,15 +17,15 @@
   "dependencies": {
     "@repo/utils": "workspace:*",
     "@sanity/client": "catalog:",
-    "tsx": "^4.23.16"
+    "tsx": "^4.23.18"
   },
   "devDependencies": {
     "@repo/test-config": "workspace:*",
     "@repo/tsconfig": "workspace:*",
-    "@stryker-mutator/api": "10.2.0",
-    "@stryker-mutator/core": "10.2.0",
-    "@stryker-mutator/instrumenter": "10.2.0",
-    "@stryker-mutator/vitest-runner": "10.2.0",
+    "@stryker-mutator/api": "10.3.0",
+    "@stryker-mutator/core": "10.3.0",
+    "@stryker-mutator/instrumenter": "10.3.0",
+    "@stryker-mutator/vitest-runner": "10.3.0",
     "@types/node": "catalog:",
     "vitest": "catalog:"
   }
