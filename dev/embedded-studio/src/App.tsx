@@ -2,6 +2,7 @@ import {Button, Card, studioTheme, ThemeProvider, usePrefersDark} from '@sanity/
 import {useCallback, useMemo, useState} from 'react'
 import {type StudioThemeColorSchemeKey, StudioLayout, Studio, StudioProvider} from 'sanity'
 import {Flex} from 'ui5'
+import {scopeProps} from 'ui5/scope'
 
 import config from '../sanity.config'
 
@@ -34,7 +35,7 @@ export function App() {
   return (
     // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
     <ThemeProvider scheme={_scheme} theme={studioTheme}>
-      <Flex flexDirection="column" height="100%" overflow="hidden">
+      <Flex {...scopeProps} flexDirection="column" height="100%" overflow="hidden">
         <Card>
           <Flex gap={1} padding={2}>
             <Button

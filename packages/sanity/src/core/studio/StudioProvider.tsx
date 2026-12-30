@@ -1,6 +1,7 @@
 import {DeferredTelemetryProvider} from '@sanity/telemetry/react'
 import {ToastProvider} from '@sanity/ui/toast'
 import {lazy, type ReactNode, Suspense, useEffect, useMemo} from 'react'
+import {scopeProps} from 'ui5/scope'
 
 import {LoadingBlock} from '../components/loadingBlock/LoadingBlock'
 import {preloadWorkspaceResolver} from '../config/prepareConfig'
@@ -21,6 +22,7 @@ import {NotAuthenticatedScreen} from './screens/NotAuthenticatedScreen'
 import {NotFoundScreen} from './screens/NotFoundScreen'
 import {type StudioProps} from './Studio'
 import {StudioErrorBoundary} from './StudioErrorBoundary'
+import {studioUiScope} from './StudioProvider.css'
 import {StudioRootErrorHandler} from './StudioRootErrorHandler'
 import {StudioThemeProvider} from './StudioThemeProvider'
 import {ListenerStallTelemetry} from './telemetry/ListenerStallTelemetry'
@@ -82,51 +84,55 @@ export function StudioProvider({
   )
 
   return (
-    <DeferredTelemetryProvider>
-      <ListenerStallTelemetry />
-      <ColorSchemeProvider onSchemeChange={onSchemeChange} scheme={scheme}>
-        <ToastProvider paddingY={7} zOffset={Z_OFFSET.toast}>
-          <FallbackLocaleProvider>
-            <StudioErrorBoundary>
-              <StudioRootErrorHandler>
-                <WorkspacesProvider
-                  config={config}
-                  basePath={basePath}
-                  LoadingComponent={LoadingBlock}
-                  primaryProjectId={primaryProjectId}
-                >
-                  <VisibleWorkspacesProvider>
-                    <ActiveWorkspaceMatcher
-                      unstable_history={history}
-                      NotFoundComponent={NotFoundScreen}
-                      LoadingComponent={LoadingBlock}
-                    >
-                      <ActiveWorkspaceLocaleProvider>
-                        <StudioThemeProvider>
-                          <StudioStyleScope>
-                            <UserColorManagerProvider>
-                              <ConfigErrorGate>
-                                <AuthBoundary
-                                  LoadingComponent={LoadingBlock}
-                                  AuthenticateComponent={AuthenticateScreen}
-                                  NotAuthenticatedComponent={NotAuthenticatedScreen}
-                                >
-                                  {_children}
-                                </AuthBoundary>
-                              </ConfigErrorGate>
-                            </UserColorManagerProvider>
-                          </StudioStyleScope>
-                        </StudioThemeProvider>
-                      </ActiveWorkspaceLocaleProvider>
-                    </ActiveWorkspaceMatcher>
-                  </VisibleWorkspacesProvider>
-                </WorkspacesProvider>
-              </StudioRootErrorHandler>
-            </StudioErrorBoundary>
-          </FallbackLocaleProvider>
-        </ToastProvider>
-      </ColorSchemeProvider>
-    </DeferredTelemetryProvider>
+    // `ui5` is vendored with its styles scoped to `scopeProps`, so they need not come from the
+    // host's element (`renderStudio` mounts into `#sanity`, which the scope cannot select)
+    <div {...scopeProps} className={studioUiScope}>
+      <DeferredTelemetryProvider>
+        <ListenerStallTelemetry />
+        <ColorSchemeProvider onSchemeChange={onSchemeChange} scheme={scheme}>
+          <ToastProvider paddingY={7} zOffset={Z_OFFSET.toast}>
+            <FallbackLocaleProvider>
+              <StudioErrorBoundary>
+                <StudioRootErrorHandler>
+                  <WorkspacesProvider
+                    config={config}
+                    basePath={basePath}
+                    LoadingComponent={LoadingBlock}
+                    primaryProjectId={primaryProjectId}
+                  >
+                    <VisibleWorkspacesProvider>
+                      <ActiveWorkspaceMatcher
+                        unstable_history={history}
+                        NotFoundComponent={NotFoundScreen}
+                        LoadingComponent={LoadingBlock}
+                      >
+                        <ActiveWorkspaceLocaleProvider>
+                          <StudioThemeProvider>
+                            <StudioStyleScope>
+                              <UserColorManagerProvider>
+                                <ConfigErrorGate>
+                                  <AuthBoundary
+                                    LoadingComponent={LoadingBlock}
+                                    AuthenticateComponent={AuthenticateScreen}
+                                    NotAuthenticatedComponent={NotAuthenticatedScreen}
+                                  >
+                                    {_children}
+                                  </AuthBoundary>
+                                </ConfigErrorGate>
+                              </UserColorManagerProvider>
+                            </StudioStyleScope>
+                          </StudioThemeProvider>
+                        </ActiveWorkspaceLocaleProvider>
+                      </ActiveWorkspaceMatcher>
+                    </VisibleWorkspacesProvider>
+                  </WorkspacesProvider>
+                </StudioRootErrorHandler>
+              </StudioErrorBoundary>
+            </FallbackLocaleProvider>
+          </ToastProvider>
+        </ColorSchemeProvider>
+      </DeferredTelemetryProvider>
+    </div>
   )
 }
 

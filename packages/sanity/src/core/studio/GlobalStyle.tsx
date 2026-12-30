@@ -1,7 +1,8 @@
 import {PortalProvider, usePortal} from '@sanity/ui'
 import {getTheme_v2, rgba} from '@sanity/ui/theme'
-import {type ComponentType, type ReactNode, useState} from 'react'
+import {type ComponentType, type ReactNode, useLayoutEffect, useState} from 'react'
 import {createGlobalStyle, css} from 'styled-components'
+import {scopeProps} from 'ui5/scope'
 
 import {STUDIO_ROOT_PORTAL_ELEMENT} from './constants'
 import {useWorkspace} from './workspace'
@@ -20,6 +21,20 @@ export const GlobalStyle: ComponentType = () => {
   const {
     advancedVersionControl: {enabled: advancedVersionControlEnabled},
   } = useWorkspace()
+
+  // `ui5` is vendored with its page-level rules, the body background among them, moved onto its
+  // scope roots, so the page the studio owns is one as well
+  useLayoutEffect(() => {
+    const {body} = document
+    const previous = Object.keys(scopeProps).map((name) => [name, body.getAttribute(name)] as const)
+    for (const [name, value] of Object.entries(scopeProps)) body.setAttribute(name, value)
+    return () => {
+      for (const [name, value] of previous) {
+        if (value === null) body.removeAttribute(name)
+        else body.setAttribute(name, value)
+      }
+    }
+  }, [])
 
   return <GlobalStyleSheet $documentEditorGutterEnabled={advancedVersionControlEnabled} />
 }

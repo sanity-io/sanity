@@ -7,6 +7,7 @@ import {enableVisualEditing} from '@sanity/visual-editing'
 import {Suspense, useEffect, useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Text, Flex, Box, VStack} from 'ui5'
+import {scopeProps} from 'ui5/scope'
 
 import {FieldGroups} from './FieldGroups'
 import {InitialValues} from './InitialValues'
@@ -148,6 +149,11 @@ function VisualEditing() {
 const rootEl = document.getElementById('root')
 if (!rootEl) {
   throw new Error('Root element not found')
+}
+
+// The `ui5` stylesheet only applies inside its scope
+for (const [name, value] of Object.entries(scopeProps)) {
+  document.documentElement.setAttribute(name, value)
 }
 
 const root = createRoot(rootEl)
