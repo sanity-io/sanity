@@ -1,10 +1,9 @@
 import {Tab, TabList} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {useSelector} from '@xstate/react'
 import debounce from 'lodash-es/debounce.js'
 import {useCallback, useEffect, useMemo, useRef, useState, useEffectEvent} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex} from 'ui5'
+import {Box, Flex, useToast} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {type VisionQueryRunData} from '../../../__telemetry__/vision.telemetry'
@@ -338,9 +337,8 @@ export function QueryTab({animateFirstShow, tab, rootElement}: QueryTabProps) {
     } catch (error) {
       telemetry.queryPrettified('error')
       toast.push({
-        closable: true,
         description: error instanceof GroqSyntaxError ? error.message : undefined,
-        status: 'warning',
+        tone: 'caution',
         title: t('vision.query.prettify.failed'),
       })
     }
@@ -580,16 +578,13 @@ export function QueryTab({animateFirstShow, tab, rootElement}: QueryTabProps) {
         fetch: 'paste',
       })
       toast.push({
-        closable: true,
         id: 'vision-paste',
-        status: 'info',
         title: t(parsed.source === 'curl' ? 'vision.paste.parsed-curl' : 'vision.paste.parsed'),
       })
       if (parsed.hasUnsupportedPerspective) {
         toast.push({
-          closable: true,
           id: 'vision-paste-perspective',
-          status: 'warning',
+          tone: 'caution',
           title: t('vision.paste.unsupported-perspective'),
         })
       }
@@ -597,9 +592,8 @@ export function QueryTab({animateFirstShow, tab, rootElement}: QueryTabProps) {
       // then runs against the tab's own dataset, which is worth saying
       if (!parsed.isKnownDataset) {
         toast.push({
-          closable: true,
           id: 'vision-paste-dataset',
-          status: 'warning',
+          tone: 'caution',
           title: t('vision.paste.unknown-dataset', {dataset: parsed.dataset}),
         })
       }
@@ -608,9 +602,8 @@ export function QueryTab({animateFirstShow, tab, rootElement}: QueryTabProps) {
       // the workspace has variants switched off there is no navbar selector to select it with
       if (parsed.variant !== undefined && parsed.variant !== resolved.variant) {
         toast.push({
-          closable: true,
           id: 'vision-paste-variant',
-          status: 'warning',
+          tone: 'caution',
           title: t(
             isVariantsEnabled
               ? 'vision.paste.unavailable-variant'

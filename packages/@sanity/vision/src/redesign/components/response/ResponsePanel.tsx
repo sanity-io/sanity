@@ -1,12 +1,11 @@
 import {DocumentsIcon} from '@sanity/icons/Documents'
 import {JsonIcon} from '@sanity/icons/Json'
 import {SchemaIcon} from '@sanity/icons/Schema'
-import {useToast} from '@sanity/ui/toast'
 import {useSelector} from '@xstate/react'
 import {type ReactNode, useCallback, useMemo, useState} from 'react'
 import {type Schema, useSchema} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Badge, Eyebrow} from 'ui5'
+import {Text, Box, Flex, Badge, Eyebrow, useToast} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {firstEditorLineStyle} from '../../../codemirror/editorMetrics'
@@ -125,8 +124,7 @@ export function ResponsePanel(props: ResponsePanelProps) {
   const reportCsvUnavailable = useCallback(
     () =>
       toast.push({
-        closable: true,
-        status: 'warning',
+        tone: 'caution',
         title: t('result.save-result-as-csv.not-csv-encodable'),
       }),
     [t, toast],

@@ -32,7 +32,7 @@ vi.mock('sanity/i18n', async (importOriginal) => ({
   ...(await importOriginal()),
   useTranslation: () => ({t: (key: string) => key}),
 }))
-vi.mock('@sanity/ui/toast', async (importOriginal) => ({
+vi.mock('ui5', async (importOriginal) => ({
   ...(await importOriginal()),
   useToast: () => ({push: mocks.toast}),
 }))
@@ -216,7 +216,7 @@ describe('useSharedTabSync', () => {
     act(() => document.commitError$.next({error: new Error('Forbidden')}))
 
     expect(mocks.toast).toHaveBeenCalledWith(
-      expect.objectContaining({status: 'error', title: 'vision.tabs.sync-failed'}),
+      expect.objectContaining({tone: 'critical', title: 'vision.tabs.sync-failed'}),
     )
   })
 

@@ -1,9 +1,9 @@
 import {type SanityClient} from '@sanity/client'
-import {useToast} from '@sanity/ui/toast'
 import {useSelector} from '@xstate/react'
 import {useEffect, useEffectEvent} from 'react'
 import {useClient} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
+import {useToast} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
 import {type QueryRunnerRef} from '../store/queryRunnerMachine'
@@ -76,9 +76,8 @@ export function useLiveSubscription({
   useEffect(() => {
     if (liveError) {
       toast.push({
-        closable: true,
         id: `vision-live-error-${tabId}`,
-        status: 'warning',
+        tone: 'caution',
         title: t('vision.live.error', {message: liveError.message}),
       })
       handleFailed()

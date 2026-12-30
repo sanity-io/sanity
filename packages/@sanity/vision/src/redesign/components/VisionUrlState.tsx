@@ -1,7 +1,7 @@
-import {useToast} from '@sanity/ui/toast'
 import {useEffect, useRef, useEffectEvent} from 'react'
 import {useTranslation} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
+import {useToast} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
 import {parseQueryUrlResult, type QueryUrlProblem} from '../../util/parseQueryUrl'
@@ -58,8 +58,7 @@ export function VisionUrlState({tab}: {tab: VisionTab}) {
     const result = parseQueryUrlResult(url, datasets)
     if ('problem' in result) {
       toast.push({
-        closable: true,
-        status: 'warning',
+        tone: 'caution',
         title: describeProblem(result.problem),
       })
       return
@@ -81,8 +80,7 @@ export function VisionUrlState({tab}: {tab: VisionTab}) {
     actorRef.send({type: 'tab.add', tab: parsedQueryToTabInit(parsed), fetch: 'link'})
     if (!parsed.isKnownDataset) {
       toast.push({
-        closable: true,
-        status: 'warning',
+        tone: 'caution',
         title: t('vision.saved.unknown-dataset', {dataset: parsed.dataset}),
       })
     }

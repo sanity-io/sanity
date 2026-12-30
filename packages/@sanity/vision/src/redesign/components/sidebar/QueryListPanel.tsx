@@ -3,11 +3,10 @@ import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {RetrieveIcon} from '@sanity/icons/Retrieve'
 import {UnpublishIcon} from '@sanity/icons/Unpublish'
-import {useToast} from '@sanity/ui/toast'
 import {type KeyboardEvent, useCallback, useMemo, useRef, useState} from 'react'
 import {useDateTimeFormat, UserAvatar} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Code, Text, Box, Flex, IconButton, Button, SearchInput, TextInput} from 'ui5'
+import {Code, Text, Box, Flex, IconButton, Button, SearchInput, TextInput, useToast} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {type QueryConfig} from '../../../hooks/useSavedQueries'
@@ -111,8 +110,7 @@ export function QueryListPanel() {
   const reportError = useCallback(
     (err: unknown) => {
       toast.push({
-        closable: true,
-        status: 'error',
+        tone: 'critical',
         title: t('save-query.error'),
         description: err instanceof Error ? err.message : String(err),
       })
@@ -129,9 +127,8 @@ export function QueryListPanel() {
     (parsed: ParsedQueryUrl) => {
       if (!parsed.isKnownDataset) {
         toast.push({
-          closable: true,
           id: 'vision-saved-query-dataset',
-          status: 'warning',
+          tone: 'caution',
           title: t('vision.saved.unknown-dataset', {dataset: parsed.dataset}),
         })
       }
@@ -140,9 +137,8 @@ export function QueryListPanel() {
       const sent = target && resolveRequestOptions(target.options, environment).variant
       if (parsed.variant !== undefined && parsed.variant !== sent) {
         toast.push({
-          closable: true,
           id: 'vision-saved-query-variant',
-          status: 'warning',
+          tone: 'caution',
           title: t(
             environment.isVariantsEnabled
               ? 'vision.saved.unavailable-variant'
@@ -241,8 +237,7 @@ export function QueryListPanel() {
         await unshareQuery(query._key)
       } catch (err) {
         toast.push({
-          closable: true,
-          status: 'error',
+          tone: 'critical',
           title: t('vision.tabs.unshare-failed'),
           description: err instanceof Error ? err.message : String(err),
         })
@@ -259,7 +254,7 @@ export function QueryListPanel() {
         warnAboutUnrepresentable(parsed)
       }
       telemetry.sharedTab('unshare')
-      toast.push({closable: true, status: 'success', title: t('vision.tabs.unshare-success')})
+      toast.push({tone: 'positive', title: t('vision.tabs.unshare-success')})
     },
     [actorRef, environment, t, telemetry, toast, unshareQuery, warnAboutUnrepresentable],
   )

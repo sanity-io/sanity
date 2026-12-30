@@ -1,5 +1,5 @@
-import {useToast} from '@sanity/ui/toast'
 import {useCallback} from 'react'
+import {useToast} from 'ui5'
 
 /**
  * Copies text to the clipboard and confirms with a toast titled `successTitle`; without one, the
@@ -18,12 +18,11 @@ export function useCopyToClipboard(): (text: string, successTitle?: string) => P
         } else {
           copyWithTextarea(text)
         }
-        if (successTitle) toast.push({closable: true, status: 'success', title: successTitle})
+        if (successTitle) toast.push({tone: 'positive', title: successTitle})
         return true
       } catch (err) {
         toast.push({
-          closable: true,
-          status: 'error',
+          tone: 'critical',
           title: err instanceof Error ? err.message : String(err),
         })
         return false
