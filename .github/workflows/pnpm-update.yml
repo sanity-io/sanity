@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "0 5 * * 1-5" # Weekdays at 05:00 UTC (06:00 in Oslo in winter)
   workflow_dispatch:
+    inputs:
+      allow-immature-versions:
+        description: "Allow versions younger than the minimum release age. The update PR then adds minimumReleaseAgeExclude entries that need human review, because the age gate protects against supply-chain worm attacks."
+        type: boolean
+        required: false
+        default: false
 
 concurrency:
   group: ${{ github.workflow }}
@@ -36,6 +42,12 @@ jobs:
           persist-credentials: false
 
       - uses: ./.github/actions/setup
+
+      # Only set for an opted-in manual run, so every other run keeps pnpm's strict default and fails
+      # on immature versions instead of excluding them
+      - name: Allow immature versions
+        if: github.event_name == 'workflow_dispatch' && inputs.allow-immature-versions == true
+        run: echo "PNPM_CONFIG_MINIMUM_RELEASE_AGE_STRICT=false" >> "$GITHUB_ENV"
 
       # Complements Renovate: pnpm itself resolves the whole workspace (catalogs, overrides, the
       # minimumReleaseAge and trustPolicy gates), so this also refreshes the lockfile's transitive
