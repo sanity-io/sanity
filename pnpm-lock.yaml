@@ -311,8 +311,8 @@ catalogs:
       specifier: ^7.1.2
       version: 7.1.2
     ui5:
-      specifier: npm:@sanity/ui@5.0.0-alpha.38
-      version: 5.0.0-alpha.38
+      specifier: npm:@sanity/ui@5.0.0-alpha.39
+      version: 5.0.0-alpha.39
     vite:
       specifier: ^8.4.6
       version: 8.4.6
@@ -504,7 +504,7 @@ importers:
         version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
       ui5:
         specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.38(react-dom@19.3.1)(react@19.3.1)'
+        version: '@sanity/ui@5.0.0-alpha.39(react-dom@19.3.1)(react@19.3.1)'
       vite:
         specifier: 'catalog:'
         version: 8.4.6(@types/node@26.6.12)(@vitejs/devtools@0.9.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.18)(yaml@2.9.1)
@@ -572,7 +572,7 @@ importers:
         version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
       ui5:
         specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.38(react-dom@19.3.1)(react@19.3.1)'
+        version: '@sanity/ui@5.0.0-alpha.39(react-dom@19.3.1)(react@19.3.1)'
     devDependencies:
       '@types/react':
         specifier: 'catalog:'
@@ -661,7 +661,7 @@ importers:
         version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
       ui5:
         specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.38(react-dom@19.3.1)(react@19.3.1)'
+        version: '@sanity/ui@5.0.0-alpha.39(react-dom@19.3.1)(react@19.3.1)'
     devDependencies:
       '@types/react':
         specifier: 'catalog:'
@@ -734,7 +734,7 @@ importers:
         version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
       ui5:
         specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.38(react-dom@19.3.1)(react@19.3.1)'
+        version: '@sanity/ui@5.0.0-alpha.39(react-dom@19.3.1)(react@19.3.1)'
       vite:
         specifier: 'catalog:'
         version: 8.4.6(@types/node@26.6.12)(@vitejs/devtools@0.9.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.18)(yaml@2.9.1)
@@ -820,7 +820,7 @@ importers:
         version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
       ui5:
         specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.38(react-dom@19.3.1)(react@19.3.1)'
+        version: '@sanity/ui@5.0.0-alpha.39(react-dom@19.3.1)(react@19.3.1)'
     devDependencies:
       '@chromatic-com/storybook':
         specifier: ^5.6.2
@@ -887,7 +887,7 @@ importers:
         version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
       ui5:
         specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.38(react-dom@19.3.1)(react@19.3.1)'
+        version: '@sanity/ui@5.0.0-alpha.39(react-dom@19.3.1)(react@19.3.1)'
     devDependencies:
       '@repo/pandacss':
         specifier: workspace:*
@@ -954,7 +954,7 @@ importers:
         version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
       ui5:
         specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.38(react-dom@19.3.1)(react@19.3.1)'
+        version: '@sanity/ui@5.0.0-alpha.39(react-dom@19.3.1)(react@19.3.1)'
       urlpattern-polyfill:
         specifier: ^10.1.0
         version: 10.1.0
@@ -1103,7 +1103,7 @@ importers:
         version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
       ui5:
         specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.38(react-dom@19.3.1)(react@19.3.1)'
+        version: '@sanity/ui@5.0.0-alpha.39(react-dom@19.3.1)(react@19.3.1)'
     devDependencies:
       '@repo/package.bundle':
         specifier: workspace:*
@@ -1288,7 +1288,7 @@ importers:
         version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
       ui5:
         specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.38(react-dom@19.3.1)(react@19.3.1)'
+        version: '@sanity/ui@5.0.0-alpha.39(react-dom@19.3.1)(react@19.3.1)'
     devDependencies:
       rimraf:
         specifier: 'catalog:'
@@ -1313,7 +1313,7 @@ importers:
         version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
       ui5:
         specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.38(react-dom@19.3.1)(react@19.3.1)'
+        version: '@sanity/ui@5.0.0-alpha.39(react-dom@19.3.1)(react@19.3.1)'
 
   examples/studios/movies-studio:
     dependencies:
@@ -1872,7 +1872,7 @@ importers:
         version: 7.8.2
       ui5:
         specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.38(react-dom@19.3.1)(react@19.3.1)'
+        version: '@sanity/ui@5.0.0-alpha.39(react-dom@19.3.1)(react@19.3.1)'
     devDependencies:
       '@repo/test-config':
         specifier: workspace:*
@@ -2320,7 +2320,7 @@ importers:
         version: 7.8.2
       ui5:
         specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.38(react-dom@19.3.1)(react@19.3.1)'
+        version: '@sanity/ui@5.0.0-alpha.39(react-dom@19.3.1)(react@19.3.1)'
       xstate:
         specifier: ^5.33.5
         version: 5.33.5
@@ -2716,7 +2716,7 @@ importers:
         version: 2.5.1(react@19.3.1)
       ui5:
         specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.38(react-dom@19.3.1)(react@19.3.1)'
+        version: '@sanity/ui@5.0.0-alpha.39(react-dom@19.3.1)(react@19.3.1)'
       use-device-pixel-ratio:
         specifier: ^2.0.0
         version: 2.0.0(react@19.3.1)
@@ -9208,8 +9208,8 @@ packages:
       react: ^19.2
       react-dom: ^19.2
 
-  '@sanity/ui@5.0.0-alpha.38':
-    resolution: {integrity: sha512-PEgWthDJeSiLg2/dN1dYHrIVwwaAWROD+Q0JZpJd8Dakrhj549x5/p3+p2dIch8LrQWBsvvfn3G7pO9YkaBpQw==}
+  '@sanity/ui@5.0.0-alpha.39':
+    resolution: {integrity: sha512-+eJaHSPbR8XxcbImqJZbRiMkGHIWINg8vzMuS+PuwAWHFL4Vrsv+8B28sc5Xg20+FhD3RguJBBOPSRlwCpbMWw==}
     engines: {node: '>=20.19 <22 || >=22.12'}
     hasBin: true
     peerDependencies:
@@ -23308,7 +23308,7 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
       react-refractor: 4.0.0(react@19.3.1)
 
-  '@sanity/ui@5.0.0-alpha.38(react-dom@19.3.1)(react@19.3.1)':
+  '@sanity/ui@5.0.0-alpha.39(react-dom@19.3.1)(react@19.3.1)':
     dependencies:
       '@sanity/design-tokens': 0.2.0
       '@sanity/icons': 5.4.1(react@19.3.1)
