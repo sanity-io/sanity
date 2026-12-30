@@ -21,10 +21,10 @@
     "ui5": "catalog:"
   },
   "devDependencies": {
-    "@chromatic-com/storybook": "^5.6.1",
+    "@chromatic-com/storybook": "^5.6.2",
     "@repo/pandacss": "workspace:*",
-    "@storybook/addon-vitest": "^11.1.0",
-    "@storybook/react-vite": "^11.1.0",
+    "@storybook/addon-vitest": "^11.1.2",
+    "@storybook/react-vite": "^11.1.2",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",

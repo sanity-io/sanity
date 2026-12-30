@@ -610,59 +610,57 @@ function buildWorkspace({
       })
     }
 
-    return (
-      templateResponses
-        // `document.newDocumentOptions` reducers may re-add singleton templates
-        // by id, so the filter applied to their initial value is not sufficient.
-        .filter((response) => templateMap.get(response.templateId)?.singleton === undefined)
-        // take the template responses and transform them into the formal
-        // `InitialValueTemplateItem`
-        .map((response, index): InitialValueTemplateItem => {
-          const template = templateMap.get(response.templateId)
-          if (!template) {
-            throw new Error(`Could not find template with ID \`${response.templateId}\``)
-          }
+    return templateResponses
+      // `document.newDocumentOptions` reducers may re-add singleton templates
+      // by id, so the filter applied to their initial value is not sufficient.
+      .filter((response) => templateMap.get(response.templateId)?.singleton === undefined)
+      // take the template responses and transform them into the formal
+      // `InitialValueTemplateItem`
+      .map((response, index): InitialValueTemplateItem => {
+        const template = templateMap.get(response.templateId)
+        if (!template) {
+          throw new Error(`Could not find template with ID \`${response.templateId}\``)
+        }
 
-          const schemaType = schema.get(template.schemaType)
+        const schemaType = schema.get(template.schemaType)
 
-          if (!schemaType) {
-            throw new Error(
-              `Could not find matching schema type \`${template.schemaType}\` for template \`${template.id}\``,
-            )
-          }
+        if (!schemaType) {
+          throw new Error(
+            `Could not find matching schema type \`${template.schemaType}\` for template \`${template.id}\``,
+          )
+        }
 
-          const title = response.title || template.title
-          // Don't show the type name as subtitle if it's the same as the template name
-          const defaultSubtitle = schemaType?.title === title ? undefined : schemaType?.title
+        const title = response.title || template.title
+        // Don't show the type name as subtitle if it's the same as the template name
+        const defaultSubtitle = schemaType?.title === title ? undefined : schemaType?.title
 
-          return {
-            id: `${response.templateId}-${index}`,
-            templateId: response.templateId,
-            type: 'initialValueTemplateItem',
-            title,
-            i18n: response.i18n || template.i18n,
-            // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-            subtitle: response.subtitle || defaultSubtitle,
-            // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-            description: response.description || template.description,
-            icon: response.icon || template.icon || schemaType?.icon,
-            initialDocumentId: response.initialDocumentId,
-            parameters: response.parameters,
-            schemaType: template.schemaType,
-          }
-        })
-        .filter((item) => {
-          // if we are in a creationContext where there is no schema type,
-          // then keep everything
-          if (!schemaTypeName) return true
+        return {
+          id: `${response.templateId}-${index}`,
+          templateId: response.templateId,
+          type: 'initialValueTemplateItem',
+          title,
+          i18n: response.i18n || template.i18n,
+          // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
+          subtitle: response.subtitle || defaultSubtitle,
+          // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
+          description: response.description || template.description,
+          icon: response.icon || template.icon || schemaType?.icon,
+          initialDocumentId: response.initialDocumentId,
+          parameters: response.parameters,
+          schemaType: template.schemaType,
+        }
+      })
+      .filter((item) => {
+        // if we are in a creationContext where there is no schema type,
+        // then keep everything
+        if (!schemaTypeName) return true
 
-          // If we are in a 'document' creationContext then keep everything
-          if (creationContext.type === 'document') return true
+        // If we are in a 'document' creationContext then keep everything
+        if (creationContext.type === 'document') return true
 
-          // else only keep the `schemaType`s that match the creationContext
-          return schemaTypeName === templateMap.get(item.templateId)?.schemaType
-        })
-    )
+        // else only keep the `schemaType`s that match the creationContext
+        return schemaTypeName === templateMap.get(item.templateId)?.schemaType
+      })
   }
 
   let staticInitialValueTemplateItems!: InitialValueTemplateItem[]
