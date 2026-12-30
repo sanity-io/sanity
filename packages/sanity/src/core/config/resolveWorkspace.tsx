@@ -46,6 +46,7 @@ import {
   validateStructureNodeId,
 } from '../util/validateStructureNodeId'
 import {
+  actorAttributionEnabledReducer,
   advancedVersionControlEnabledReducer,
   announcementsEnabledReducer,
   collapseArrayItemsReducer,
@@ -697,6 +698,9 @@ function buildWorkspace({
     },
     releaseBackgroundListeners: {
       enabled: releaseBackgroundListenersEnabledReducer({config, initialValue: false}),
+    },
+    actorAttribution: {
+      enabled: actorAttributionEnabledReducer({config, initialValue: false}),
     },
   }
 

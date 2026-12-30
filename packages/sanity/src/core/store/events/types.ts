@@ -251,6 +251,8 @@ export interface BaseEvent {
   id: string
   timestamp: string
   author: string
+  /** OAuth client URN of a single-transaction event; edit events keep it on each transaction. */
+  actor?: string
   /**
    * This is added client side to enhance the UI.
    */
@@ -452,6 +454,7 @@ export interface EditDocumentVersionEvent extends BaseEvent {
   transactions: {
     type: 'editTransaction'
     author: string
+    actor?: string
     timestamp: string
     revisionId: string
   }[]

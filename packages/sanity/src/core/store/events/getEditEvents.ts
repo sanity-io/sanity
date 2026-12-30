@@ -50,13 +50,30 @@ function isDeletePatch(patch: MendozaPatch): boolean {
 
 type EditTransaction = EditDocumentVersionEvent['transactions'][number]
 
+const withActor = (actor: string | undefined): {actor?: string} => (actor ? {actor} : {})
+
 const getEditTransaction = (transaction: TransactionLogEventWithEffects): EditTransaction => {
   return {
     type: 'editTransaction',
     author: transaction.author,
+    ...withActor(transaction.actor),
     timestamp: transaction.timestamp,
     revisionId: transaction.id,
   }
+}
+
+/**
+ * Keeps one transaction per revision. A transaction received live has no actor, so when the
+ * fetched copy of the same revision has one, that copy is kept.
+ */
+function dedupeTransactions(transactions: EditTransaction[]): EditTransaction[] {
+  const byRevision = transactions.reduce((kept, transaction) => {
+    const existing = kept.get(transaction.revisionId)
+    const preferred =
+      [existing, transaction].find((candidate) => candidate?.actor) ?? existing ?? transaction
+    return kept.set(transaction.revisionId, preferred)
+  }, new Map<string, EditTransaction>())
+  return Array.from(byRevision.values())
 }
 
 /**
@@ -167,14 +184,7 @@ export function mergeEditEvents(events: DocumentGroupEvent[]): DocumentGroupEven
   let run: EditDocumentVersionEvent[] = []
   const endRun = () => {
     if (run.length > 1) {
-      const seen = new Set<string>()
-      const transactions = run
-        .flatMap((event) => event.transactions)
-        .filter((transaction) => {
-          if (seen.has(transaction.revisionId)) return false
-          seen.add(transaction.revisionId)
-          return true
-        })
+      const transactions = dedupeTransactions(run.flatMap((event) => event.transactions))
       result.push(...groupEditTransactions(transactions, run[0].documentId))
     } else {
       result.push(...run)
