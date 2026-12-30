@@ -1,10 +1,11 @@
 import {useMemo} from 'react'
 import {useObservable} from 'react-rx'
-import {defer, isObservable, map, type Observable, of, tap} from 'rxjs'
+import {defer, map, type Observable, of, tap} from 'rxjs'
 import {startWith} from 'rxjs/operators'
-import {type ObjectSchemaType, type PreviewableType} from 'sanity'
+import {type ObjectSchemaType} from 'sanity'
 
 import {useDocumentPreviewStore, useDocumentStore} from '../core/store/datastores'
+import {observeDocumentLocations} from './observeDocumentLocations'
 import {
   type DocumentLocationResolver,
   type DocumentLocationResolvers,
@@ -54,42 +55,29 @@ export function useDocumentLocations(props: {
   const perspectiveStack = usePresentationPerspectiveStack()
   const variant = usePresentationVariant()
 
-  const resolver = resolvers && (typeof resolvers === 'function' ? resolvers : resolvers[type.name])
+  const result = useMemo(
+    () =>
+      observeDocumentLocations({
+        id,
+        type,
+        version,
+        resolvers,
+        perspectiveStack,
+        variant,
+        documentStore,
+        documentPreviewStore,
+      }),
+    [documentStore, documentPreviewStore, id, resolvers, type, version, perspectiveStack, variant],
+  )
 
+  const hasResolver = result !== undefined
   const initialResult = useMemo(
     (): DocumentLocationsResult => ({
       state: INITIAL_STATE,
-      status: resolver ? 'resolving' : 'empty',
+      status: hasResolver ? 'resolving' : 'empty',
     }),
-    [resolver],
+    [hasResolver],
   )
-
-  const result = useMemo(() => {
-    if (!resolver) return undefined
-
-    // Original/advanced resolver which requires explicit use of Observables
-    if (typeof resolver === 'function') {
-      const params = {id, type: type.name, version, perspectiveStack, variant}
-      const context = {documentStore}
-      const _result = resolver(params, context)
-      return isObservable(_result) ? _result : of(_result)
-    }
-
-    // Simplified resolver pattern which abstracts away Observable logic
-    if ('select' in resolver && 'resolve' in resolver) {
-      const doc = {_type: 'reference', _ref: id}
-      // Override the preview selection in the schema type to use the user
-      // defined selection defined by the resolver
-      const _type = {...type, preview: {select: resolver.select}} satisfies PreviewableType
-      const options = {perspective: perspectiveStack, variant}
-      return documentPreviewStore
-        .observeForPreview(doc, _type, options)
-        .pipe(map((preview) => resolver.resolve(preview.snapshot || null)))
-    }
-
-    // Resolver is explicitly provided state
-    return of(resolver)
-  }, [documentStore, documentPreviewStore, id, resolver, type, version, perspectiveStack, variant])
 
   const locationsResult$ = useMemo(() => {
     if (!result) return of(initialResult)

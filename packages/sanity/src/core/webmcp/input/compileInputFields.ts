@@ -4,6 +4,7 @@ import {hasValidationContext, normalizeValidationRules} from '@sanity/validation
 import {createSchema} from '../../schema/createSchema'
 import {type CapabilityInputField} from '../types'
 import {FIELD_KINDS, type FieldKind, isFieldKindName} from './fieldKinds'
+import {hasRequiredRule} from './hasRequiredRule'
 import {type InputConstraint, readConstraints} from './readConstraints'
 
 const INPUT_TYPE_NAME = 'capabilityInput'
@@ -79,10 +80,7 @@ const compileField = (definition: CapabilityInputField, type: SchemaType): Compi
     definition,
     kind,
     type,
-    isRequired:
-      definition.required ||
-      // oxlint-disable-next-line typescript/no-deprecated -- a rule has no public way to read its level
-      rules.some((rule) => rule.isRequired() && (rule._level ?? 'error') === 'error'),
+    isRequired: definition.required || hasRequiredRule(rules),
     constraints,
     isConditional,
   }
