@@ -13,6 +13,8 @@ export interface PaneHeaderProps {
   actions?: ReactNode
   backButton?: ReactNode
   border?: boolean
+  /** Shows the border only while content is scrolled behind the header */
+  borderOnScroll?: boolean
   contentAfter?: ReactNode
   loading?: boolean
   subActions?: ReactNode
@@ -33,6 +35,7 @@ export function PaneHeader(props: PaneHeaderProps & RefAttributes<HTMLDivElement
     actions,
     backButton,
     border,
+    borderOnScroll,
     contentAfter,
     loading,
     subActions,
@@ -67,6 +70,7 @@ export function PaneHeader(props: PaneHeaderProps & RefAttributes<HTMLDivElement
     <LayerProvider zOffset={100}>
       <Root
         $border={border}
+        $borderOnScroll={borderOnScroll}
         data-collapsed={collapsed ? '' : undefined}
         data-testid="pane-header"
         ref={ref}

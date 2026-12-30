@@ -69,6 +69,7 @@ export const DocumentPanelSubHeader = memo(function DocumentPanelHeader() {
 
   return (
     <PaneHeader
+      borderOnScroll
       loading={isDocumentLoading(editState)}
       title={title}
       tabs={tabs}
