@@ -151,11 +151,13 @@ async function cleanupSourceMaps(asVersion?: string) {
         const sourceMap = await readSourceMap(filePath)
         const newSources = await Promise.all(
           sourceMap.sources.map((source) =>
-            rewriteSource({
-              source,
-              sourceMapPath: filePath,
-              monoRepoPackageVersions,
-            }),
+            source === null
+              ? null
+              : rewriteSource({
+                  source,
+                  sourceMapPath: filePath,
+                  monoRepoPackageVersions,
+                }),
           ),
         )
         sourceMap.sources = newSources

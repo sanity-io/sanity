@@ -811,6 +811,7 @@ exports[`exports snapshot 1`] = `
     "DiffContext": "object",
     "DiffViewContext": "object",
     "DocumentActionsStateContext": "object",
+    "DocumentBannerContext": "object",
     "DocumentChangeContext": "object",
     "DocumentDivergencesContext": "object",
     "DocumentFieldActionsContext": "object",

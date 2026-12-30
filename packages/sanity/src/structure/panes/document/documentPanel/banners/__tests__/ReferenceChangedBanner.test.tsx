@@ -4,15 +4,18 @@ import {type PropsWithChildren} from 'react'
 import {BehaviorSubject} from 'rxjs'
 import {type DocumentStore, type EditStateFor, usePerspective} from 'sanity'
 import {ResolvedPanesProvider} from 'sanity/_singletons'
-import {test as baseTest, describe, expect, type Mock, vi} from 'vitest'
+import {test as baseTest, describe, expect, type Mock, onTestFinished, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
+import {useTargetScopeId} from '../../../../../../core/hooks/useTargetScopeId'
 import {useDocumentStore} from '../../../../../../core/store/datastores'
 import {LOADING_PANE} from '../../../../../constants'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
 import {type Panes} from '../../../../../structureResolvers/useResolvedPanes'
 import {type PaneNode} from '../../../../../types'
-import {ReferenceChangedBanner} from '../ReferenceChangedBanner'
+import {useDocumentPane} from '../../../useDocumentPane'
+import {DocumentBannerView} from '../DocumentBanner'
+import {useReferenceChangedBanner} from '../ReferenceChangedBanner'
 
 vi.mock('sanity', async () => {
   const sanity = await vi.importActual('sanity')
@@ -31,11 +34,20 @@ vi.mock('../../../../../components/paneRouter/usePaneRouter', () => ({
   usePaneRouter: vi.fn(),
 }))
 
+vi.mock('../../../useDocumentPane', () => ({useDocumentPane: vi.fn()}))
+
+vi.mock('../../../../../../core/hooks/useTargetScopeId', async (importOriginal) => {
+  const actual = await importOriginal<{useTargetScopeId: typeof useTargetScopeId}>()
+  return {...actual, useTargetScopeId: vi.fn(actual.useTargetScopeId)}
+})
+
 const {usePaneRouter} = vi.mocked(
   await import('../../../../../components/paneRouter/usePaneRouter'),
 )
 
 const mockUseDocumentStore = useDocumentStore as Mock<typeof useDocumentStore>
+const mockUseDocumentPane = useDocumentPane as Mock<typeof useDocumentPane>
+
 const mockUsePerspective = usePerspective as Mock<typeof usePerspective>
 
 const PARENT_ID = 'parent-doc'
@@ -44,6 +56,15 @@ const CHILD_ID = 'child-doc'
 const OTHER_ID = 'other-doc'
 const RELEASE_ID = 'rSummer'
 const REF_FIELD = 'featured'
+
+/** The form view, with the permissions loaded: the banner only shows there. */
+const FORM_VIEW_PANE: Partial<ReturnType<typeof useDocumentPane>> = {
+  documentId: CHILD_ID,
+  views: [],
+  activeViewId: null,
+  isPermissionsLoading: false,
+}
+mockUseDocumentPane.mockReturnValue(FORM_VIEW_PANE as ReturnType<typeof useDocumentPane>)
 
 const DRAFTS_PERSPECTIVE: ReturnType<typeof usePerspective> = {
   selectedPerspectiveName: undefined,
@@ -97,6 +118,10 @@ const CHILD_PANE = {
   type: 'document',
   options: {id: CHILD_ID, type: 'child-type'},
 } as PaneNode
+
+function ReferenceChangedBanner() {
+  return <DocumentBannerView banner={useReferenceChangedBanner()} />
+}
 
 function BackLink({children}: PropsWithChildren) {
   return <a href="/back">{children}</a>
@@ -406,4 +431,28 @@ test('stays hidden while the parent pane is still resolving', async ({
 
   expect(screen.queryByTestId('reference-changed-banner')).not.toBeInTheDocument()
   expect(parentEditState.spy).not.toHaveBeenCalled()
+})
+
+test('does not watch the parent while the permissions load', async ({
+  parentEditState,
+  renderBanner,
+}) => {
+  parentEditState.emit({draft: parentSnapshot(OTHER_ID)})
+  mockUseDocumentPane.mockReturnValue({
+    ...FORM_VIEW_PANE,
+    isPermissionsLoading: true,
+  } as ReturnType<typeof useDocumentPane>)
+  onTestFinished(() => {
+    mockUseDocumentPane.mockReturnValue(FORM_VIEW_PANE as ReturnType<typeof useDocumentPane>)
+  })
+
+  await renderBanner()
+
+  expect(screen.queryByTestId('reference-changed-banner')).not.toBeInTheDocument()
+  expect(parentEditState.spy).not.toHaveBeenCalled()
+  // The scope is looked up for this pane's own document, which its form already watches
+  expect(vi.mocked(useTargetScopeId)).toHaveBeenLastCalledWith({
+    documentId: CHILD_ID,
+    selectedPerspectiveName: undefined,
+  })
 })

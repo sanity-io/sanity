@@ -72,6 +72,7 @@ export const DEBUG_INPUT_TYPES = [
   'formInputDebug',
   'initialValuesTest',
   'inspectorsTest',
+  'inspectorMenuItemsTest',
   'invalidPreviews',
   'languageFilterDebug',
   'lazyComponents',

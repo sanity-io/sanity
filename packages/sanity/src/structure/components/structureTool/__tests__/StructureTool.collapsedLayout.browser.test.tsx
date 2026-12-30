@@ -113,7 +113,7 @@ function DocumentPaneLayout({paneKey}: {paneKey: string}) {
     syncState: 'synced',
     targetDocumentState: {status: 'resolving'},
     permissions: {granted: true, reason: ''},
-    // Skips the banners, which query the releases and document stores
+    // Keeps the banners that wait for the permissions hidden. The banners' hooks still run.
     isPermissionsLoading: true,
     collapsedFieldSets: undefined,
     collapsedPaths: undefined,
@@ -167,23 +167,38 @@ function trackRowsOnScreen() {
   })
 }
 
+async function renderStructureTool(width: number) {
+  await page.viewport(width, 664)
+  await render(
+    <TestWrapper schemaTypes={schemaTypes} plugins={plugins} workspaceOptions={workspaceOptions}>
+      <RouterProvider router={router} state={routerState} onNavigate={noop}>
+        <div style={{display: 'flex', height: 600}}>
+          <div style={{flex: 1, minWidth: 0}}>
+            <StudioLayoutComponent />
+          </div>
+        </div>
+      </RouterProvider>
+    </TestWrapper>,
+  )
+}
+
+/** Which of the borders around the document's scrolling content are drawn */
+function scrollBorders() {
+  const header = window.document.querySelector('[data-testid="pane-header"]')!
+  const footer = window.document.querySelector('[data-testid="pane-footer"]')!
+  const transparent = 'rgba(0, 0, 0, 0)'
+  return {
+    header: getComputedStyle(header, '::after').borderBottomColor !== transparent,
+    footer: getComputedStyle(footer, '::before').borderTopColor !== transparent,
+  }
+}
+
 describe('StructureTool in the collapsed layout', () => {
   // On a phone-width screen the structure layout collapses and the studio's tool frame scrolls
   // it. The document panel's scroller is what array virtualization listens to and what popovers
   // use as their boundary, so it has to grow with the form rather than stay one screen tall.
   it('renders the array items and opens their menus below the first screen', async () => {
-    await page.viewport(390, 664)
-    await render(
-      <TestWrapper schemaTypes={schemaTypes} plugins={plugins} workspaceOptions={workspaceOptions}>
-        <RouterProvider router={router} state={routerState} onNavigate={noop}>
-          <div style={{display: 'flex', height: 600}}>
-            <div style={{flex: 1, minWidth: 0}}>
-              <StudioLayoutComponent />
-            </div>
-          </div>
-        </RouterProvider>
-      </TestWrapper>,
-    )
+    await renderStructureTool(390)
 
     const name = page.getByRole('textbox', {name: 'Name'})
     await expect.element(name).toHaveValue('Road trip')
@@ -202,5 +217,33 @@ describe('StructureTool in the collapsed layout', () => {
     await userEvent.click(menuButton)
 
     await expect.element(page.getByRole('menuitem', {name: 'Remove'})).toBeVisible()
+  })
+})
+
+describe('document pane scroll borders', () => {
+  it.each([
+    {layout: 'wide', width: 1000, scroller: '[data-testid="document-panel-scroller"]'},
+    {layout: 'collapsed', width: 390, scroller: '[data-ui="ToolFrame"]'},
+  ])('shows where there is more content in the $layout layout', async ({width, scroller}) => {
+    await renderStructureTool(width)
+    await expect.element(page.getByRole('textbox', {name: 'Name'})).toHaveValue('Road trip')
+    const element = window.document.querySelector<HTMLElement>(scroller)!
+    const form = window.document.querySelector<HTMLElement>('[data-testid="form-view"]')!
+
+    await expect.poll(scrollBorders).toEqual({header: false, footer: true})
+
+    element.scrollTo({top: 400, behavior: 'instant'})
+    await expect.poll(scrollBorders).toEqual({header: true, footer: true})
+
+    // The virtualized list measures its rows as they appear, which moves the end
+    await expect
+      .poll(() => {
+        element.scrollTo({top: element.scrollHeight, behavior: 'instant'})
+        return scrollBorders()
+      })
+      .toEqual({header: true, footer: false})
+
+    form.style.display = 'none'
+    await expect.poll(scrollBorders).toEqual({header: false, footer: false})
   })
 })

@@ -18,11 +18,11 @@ export const SELECTION = {
   /** A checked row: the pale selected blue (blue-50 / blue-950). */
   checkedBackground: 'light-dark(var(--sui-blue-50), var(--sui-blue-950))',
   /**
-   * A checked group header: two steps stronger than its checked rows (blue-200 / blue-800), so it
-   * stays visibly a header when the whole group is checked. One step (blue-100 / blue-900) measured
-   * only 1.10:1 against the rows.
+   * A checked group header: stronger than its checked rows (blue-300 / blue-800), so it stays
+   * visibly a header when the whole group is checked. In light, blue-200 measures only 1.06:1
+   * against the rows.
    */
-  checkedHeaderBackground: 'light-dark(var(--sui-blue-200), var(--sui-blue-800))',
+  checkedHeaderBackground: 'light-dark(var(--sui-blue-300), var(--sui-blue-800))',
   /**
    * A hovered row: `--background-low` (gray-50) in light. In dark that token is gray-950, the
    * panel's own background, so hover would not show: dark takes the next step, gray-900.

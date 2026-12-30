@@ -1,6 +1,7 @@
 import {BehaviorSubject, of} from 'rxjs'
 import {describe, expect, it} from 'vitest'
 
+import {getDocumentVariantType} from '../../util/getDocumentVariantType'
 import {collectEmissions} from './__fixtures__/collect.fixture'
 import {
   createDocumentVersionEvent,
@@ -24,7 +25,7 @@ function eventsValue(events: DocumentGroupEvent[]): EventsObservableValue {
 function setup({documentId, events}: {documentId: string; events: DocumentGroupEvent[]}) {
   const events$ = new BehaviorSubject(eventsValue(events))
   const observable = createEventsObservable({
-    documentId,
+    documentVariantType$: of(getDocumentVariantType(documentId)),
     events$,
     remoteEdits$: of([]),
     expandedEvents$: of([]),
@@ -158,7 +159,7 @@ describe('createEventsObservable', () => {
     const create = createDocumentVersionEvent()
 
     const observable = createEventsObservable({
-      documentId: DRAFT_ID,
+      documentVariantType$: of('draft'),
       events$: of(eventsValue([...getEditEvents([fetchedEdit], DRAFT_ID), create])),
       remoteEdits$: of(getEditEvents([liveEdit], DRAFT_ID)),
       expandedEvents$: of([]),

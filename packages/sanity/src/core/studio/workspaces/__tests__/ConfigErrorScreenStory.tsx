@@ -14,6 +14,7 @@ export interface ConfigErrorScreenStoryProps {
   error: ConfigErrorClassification
   projectId?: string
   dataset?: string
+  suggestedDataset?: string
   isStaging: boolean
   /**
    * The "Choose another workspace" button is only offered when more than one
@@ -24,7 +25,7 @@ export interface ConfigErrorScreenStoryProps {
 }
 
 function ConfigErrorScreenInWorkspace(props: ConfigErrorScreenStoryProps) {
-  const {error, projectId, dataset, isStaging, multipleWorkspaces} = props
+  const {error, projectId, dataset, suggestedDataset, isStaging, multipleWorkspaces} = props
   const workspace = useWorkspace()
 
   const {active, visible} = useMemo<{
@@ -57,6 +58,7 @@ function ConfigErrorScreenInWorkspace(props: ConfigErrorScreenStoryProps) {
           error={error}
           projectId={projectId}
           dataset={dataset}
+          suggestedDataset={suggestedDataset}
           isStaging={isStaging}
         />
       </ActiveWorkspaceMatcherContext.Provider>

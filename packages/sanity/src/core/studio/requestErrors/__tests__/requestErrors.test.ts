@@ -200,6 +200,18 @@ describe('classifyConfigError', () => {
     expect(classifyConfigError(err)).toEqual({type: 'datasetNotFound'})
   })
 
+  it('classifies dataset-not-found via the message of the dataset acl endpoint', () => {
+    const err = clientErrorWith({
+      statusCode: 404,
+      body: {
+        error: 'Not Found',
+        statusCode: 404,
+        message: 'Dataset not found - Dataset "nonexistent" not found for project ID "ppsg7ml5"',
+      },
+    })
+    expect(classifyConfigError(err)).toEqual({type: 'datasetNotFound'})
+  })
+
   it('leaves generic 404s (no structured discriminator) unclassified', () => {
     // e.g. a /data 404 or a missing-document 404 — caller-domain.
     expect(classifyConfigError(clientErrorWith({statusCode: 404, body: {}}))).toBeNull()

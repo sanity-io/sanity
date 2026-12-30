@@ -142,6 +142,17 @@ export default defineType({
       validation: (rule) => rule.min(8).info('This is an information validation message'),
     },
     {
+      type: 'string',
+      name: 'longUrlValidation',
+      title: 'Long URL in validation message',
+      validation: (rule) =>
+        rule
+          .required()
+          .warning(
+            'Lorem ipsum dolor sit amet, consectetur adipiscing elit: http://www.reallylong.link/reallylonglink/33520/',
+          ),
+    },
+    {
       name: 'myUrlField',
       type: 'url',
       title: 'Plain url',

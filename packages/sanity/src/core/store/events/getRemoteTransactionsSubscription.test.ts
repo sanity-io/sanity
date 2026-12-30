@@ -1,6 +1,8 @@
-import {Subject} from 'rxjs'
+import {type SanityDocument} from '@sanity/types'
+import {type Observable, of, ReplaySubject, Subject} from 'rxjs'
 import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
+import {type DocumentVariantType, getDocumentVariantType} from '../../util/getDocumentVariantType'
 import {type DocumentRemoteMutationEvent} from '../document/buffered-doc/types'
 import {type WithVersion} from '../document/document-pair/checkoutPair'
 import {remoteSnapshots} from '../document/document-pair/remoteSnapshots'
@@ -38,6 +40,8 @@ describe('classifyRemoteMutation', () => {
     name: string
     version: 'draft' | 'published' | 'version'
     documentVariantType: 'draft' | 'published' | 'version'
+    /** The slot the viewed document is listened on, when it differs from its variant type. */
+    documentVersion?: 'draft' | 'published' | 'version'
     isLiveEdit: boolean
     effects: ReturnType<typeof effectPair>
     expected: RemoteMutationVerdict
@@ -75,12 +79,12 @@ describe('classifyRemoteMutation', () => {
       expected: 'append',
     },
     {
-      name: 'created effect triggers refetch-and-clear',
+      name: 'created effect is reported as created',
       version: 'draft',
       documentVariantType: 'draft',
       isLiveEdit: false,
       effects: createdEffects,
-      expected: 'refetch-and-clear',
+      expected: 'created',
     },
     {
       name: 'deleted effect triggers refetch-and-clear',
@@ -106,31 +110,72 @@ describe('classifyRemoteMutation', () => {
       effects: modifiedEffects,
       expected: 'append',
     },
-  ])('$name', ({version, documentVariantType, isLiveEdit, effects, expected}) => {
+    {
+      name: 'published variant mutation (non-liveEdit) triggers a refetch',
+      version: 'version',
+      documentVariantType: 'published',
+      documentVersion: 'version',
+      isLiveEdit: false,
+      effects: modifiedEffects,
+      expected: 'refetch',
+    },
+    {
+      name: 'base published mutation while viewing a published variant is ignored',
+      version: 'published',
+      documentVariantType: 'published',
+      documentVersion: 'version',
+      isLiveEdit: false,
+      effects: modifiedEffects,
+      expected: 'ignore',
+    },
+    {
+      name: 'draft variant modification is appended',
+      version: 'version',
+      documentVariantType: 'draft',
+      documentVersion: 'version',
+      isLiveEdit: false,
+      effects: modifiedEffects,
+      expected: 'append',
+    },
+  ])('$name', ({version, documentVariantType, documentVersion, isLiveEdit, effects, expected}) => {
     const mutation = remoteMutationEvent({version, effects})
-    expect(classifyRemoteMutation(mutation, {documentVariantType, isLiveEdit})).toBe(expected)
+    expect(
+      classifyRemoteMutation(mutation, {
+        documentVersion: documentVersion ?? documentVariantType,
+        documentVariantType,
+        isLiveEdit,
+      }),
+    ).toBe(expected)
   })
 })
 
 describe('getRemoteTransactionsSubscription', () => {
   let snapshots$: Subject<WithVersion<DocumentRemoteMutationEvent>>
   let onRefetch: Mock<() => void>
+  let onDocumentCreated: Mock<(document: SanityDocument) => void>
 
   beforeEach(() => {
     snapshots$ = new Subject()
     mockRemoteSnapshots.mockReset()
     mockRemoteSnapshots.mockReturnValue(snapshots$ as never)
     onRefetch = vi.fn<() => void>()
+    onDocumentCreated = vi.fn<(document: SanityDocument) => void>()
   })
 
-  function setup(documentId: string, isLiveEdit = false) {
+  function setup(
+    documentId: string,
+    isLiveEdit = false,
+    documentVariantType$: Observable<DocumentVariantType> = of(getDocumentVariantType(documentId)),
+  ) {
     const {client} = createMockClient()
     const result = getRemoteTransactionsSubscription({
       client,
       documentId,
       documentType: 'author',
+      documentVariantType$,
       isLiveEdit,
       onRefetch,
+      onDocumentCreated,
     })
     const subscription = result.subscribe()
     return {...result, subscription}
@@ -221,6 +266,46 @@ describe('getRemoteTransactionsSubscription', () => {
     )
     expect(onRefetch).toHaveBeenCalledTimes(1)
     expect(remoteTransactions$.value).toEqual([])
+
+    subscription.unsubscribe()
+  })
+
+  it('reports the created document, then refetches and clears', () => {
+    const {remoteTransactions$, subscription} = setup(DRAFT_ID)
+    const head = {
+      _id: DRAFT_ID,
+      _type: 'author',
+      _createdAt: BASE_TIME,
+      _updatedAt: BASE_TIME,
+      _rev: 'tx-create',
+    }
+
+    snapshots$.next(remoteMutationEvent({transactionId: 'tx-edit'}))
+    snapshots$.next(
+      remoteMutationEvent({
+        transactionId: 'tx-create',
+        head,
+        effects: effectPair({before: null, after: {_id: DRAFT_ID}}),
+      }),
+    )
+
+    expect(onDocumentCreated).toHaveBeenCalledWith(head)
+    expect(onRefetch).toHaveBeenCalledTimes(1)
+    expect(remoteTransactions$.value).toEqual([])
+
+    subscription.unsubscribe()
+  })
+
+  it('holds mutations that arrive before the variant type is known, then applies them in order', () => {
+    const documentVariantType$ = new ReplaySubject<DocumentVariantType>(1)
+    const {remoteTransactions$, subscription} = setup(VERSION_ID, false, documentVariantType$)
+
+    snapshots$.next(remoteMutationEvent({version: 'version', transactionId: 'tx-1'}))
+    snapshots$.next(remoteMutationEvent({version: 'version', transactionId: 'tx-2'}))
+    expect(remoteTransactions$.value).toEqual([])
+
+    documentVariantType$.next('draft')
+    expect(remoteTransactions$.value.map((tx) => tx.id)).toEqual(['tx-1', 'tx-2'])
 
     subscription.unsubscribe()
   })

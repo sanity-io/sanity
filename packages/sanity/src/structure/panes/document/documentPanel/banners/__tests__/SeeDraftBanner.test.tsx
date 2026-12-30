@@ -9,7 +9,8 @@ import {type TargetDocumentState} from '../../../../../../core/hooks/useTargetDo
 import {useSetPerspective} from '../../../../../../core/perspective/useSetPerspective'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
 import {useDocumentPane} from '../../../useDocumentPane'
-import {SeeDraftBanner} from '../SeeDraftBanner'
+import {DocumentBannerView} from '../DocumentBanner'
+import {useSeeDraftBanner} from '../SeeDraftBanner'
 
 vi.mock('../../../useDocumentPane', () => ({
   useDocumentPane: vi.fn(),
@@ -124,7 +125,14 @@ function mockDocumentPane({
   mockUseDocumentPane.mockReturnValue({
     targetDocumentState,
     schemaType: {name: 'author', liveEdit} as ObjectSchemaType,
+    views: [],
+    activeViewId: null,
+    isPermissionsLoading: false,
   } as unknown as ReturnType<typeof useDocumentPane>)
+}
+
+function SeeDraftBanner() {
+  return <DocumentBannerView banner={useSeeDraftBanner()} />
 }
 
 async function renderBanner({variantsEnabled = false}: {variantsEnabled?: boolean} = {}) {

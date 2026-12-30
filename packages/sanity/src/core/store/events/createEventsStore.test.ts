@@ -8,7 +8,7 @@ import {createEventsStore} from './createEventsStore'
 
 describe('createEventsStore', () => {
   it('returns an idle empty store without fetching when documentId is missing', async () => {
-    const {client, requests} = createMockClient()
+    const {client, requests, promiseRequests} = createMockClient()
     const store = createEventsStore({
       client,
       documentId: undefined,
@@ -30,5 +30,6 @@ describe('createEventsStore', () => {
     listener.unsubscribe()
 
     expect(requests).toHaveLength(0)
+    expect(promiseRequests).toHaveLength(0)
   })
 })

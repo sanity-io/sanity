@@ -10,7 +10,11 @@ type ApplicationsList = Extract<
   {ok: true}
 >['value']
 type ListedEntry = ApplicationsList[number]
-type ListedApplication = Extract<ListedEntry, {type: 'studio' | 'coreApp'}>
+// Only legacy studios are listed with a `manifest`; the fixtures describe deployed applications.
+type ListedApplication = Exclude<
+  Extract<ListedEntry, {type: 'studio' | 'coreApp'}>,
+  {manifest: unknown}
+>
 type ListedInstallation = Exclude<ListedEntry, {type: 'studio' | 'coreApp'}>
 type LocalListedApplication = Extract<ListedEntry, {local: unknown}>
 type ViewApplication = FederatedAssetSourceView['interface']['application']

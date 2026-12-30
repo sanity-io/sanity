@@ -14,8 +14,6 @@
         "only-allow",
         // Pins @babel/core 7 so Stryker's @babel/core 8 does not win the Sanity CLI's @rolldown/plugin-babel peer
         "@babel/core",
-        // Discovered implicitly by oxlint for type-aware linting (tsrs-lint)
-        "tsrs",
       ],
       "ignoreBinaries": [
         // No root packages provide these binaries

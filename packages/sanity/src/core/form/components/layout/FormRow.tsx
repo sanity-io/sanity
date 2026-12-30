@@ -6,8 +6,9 @@ import {
   type ReactNode,
   use,
 } from 'react'
-import {FormRowGutterSuppressedContext} from 'sanity/_singletons'
+import {BaseVariantComparisonContext, FormRowGutterSuppressedContext} from 'sanity/_singletons'
 
+import {useDocumentDivergences} from '../../contexts/DivergencesProvider'
 import {useFormGutterEnabled} from '../../hooks/useFormGutterEnabled'
 import {FormCell} from './FormCell'
 import {gutterSpace3Var, gutterSpace4Var} from './formGutterCustomProperties.css'
@@ -20,9 +21,8 @@ export interface FormRowProps extends PropsWithChildren {
 }
 
 /**
- * Turn the variant gutter off for the rows rendered directly inside. A row
- * opts back in for its own descendants, so an object field's children keep
- * their gutter. Document forms leave this unset.
+ * Turn the gutter off for every row rendered inside, for a form that never shows
+ * a mark. Document forms leave this unset.
  *
  * @internal
  */
@@ -41,9 +41,16 @@ export const FormRow: ComponentType<FormRowProps> = ({children, gutterStartCell}
   const gutterSuppressed = use(FormRowGutterSuppressedContext)
   const gutterEnabled = useFormGutterEnabled() && !gutterSuppressed
   const {space} = useThemeV2()
+  const divergenceNavigator = useDocumentDivergences()
+  const hasDivergences =
+    divergenceNavigator.enabled && divergenceNavigator.state.divergences.length > 0
+  const comparesWithBaseVariant = use(BaseVariantComparisonContext) !== undefined
+  // `FormContainer` widens to make room for the gutter of the outermost rows, but the gutter of a
+  // nested row indents its field, so it is only reserved while the form has marks to show.
+  const nestedGutterSuppressed = gutterSuppressed || !(hasDivergences || comparesWithBaseVariant)
 
   return (
-    <FormRowGutterSuppressedContext.Provider value={false}>
+    <FormRowGutterSuppressedContext.Provider value={nestedGutterSuppressed}>
       <div
         className={formRowContainer}
         data-ui="FormRow"

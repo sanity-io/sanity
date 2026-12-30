@@ -1,13 +1,14 @@
 import {defineType} from '@sanity/types'
-import {render, screen, waitFor} from '@testing-library/react'
+import {act, render, screen, waitFor} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
 import {defineConfig} from '../../../../config/defineConfig'
 import {useDocumentOperation} from '../../../../hooks/useDocumentOperation'
-import {useDocumentOperationEvent} from '../../../../hooks/useDocumentOperationEvent'
 import {useTargetDocumentState} from '../../../../hooks/useTargetDocumentState'
+import {type OperationOutcome} from '../../../../store/document/document-pair/operations/types'
+import {promiseWithResolvers} from '../../../../util/promiseWithResolvers'
 import {DiscardVersionDialog} from '../DiscardVersionDialog'
 
 const {previewSpy, toastPush} = vi.hoisted(() => ({previewSpy: vi.fn(), toastPush: vi.fn()}))
@@ -28,10 +29,6 @@ vi.mock('../../../../preview/components/Preview', () => ({
 
 vi.mock('../../../../hooks/useDocumentOperation', () => ({
   useDocumentOperation: vi.fn(),
-}))
-
-vi.mock('../../../../hooks/useDocumentOperationEvent', () => ({
-  useDocumentOperationEvent: vi.fn(),
 }))
 
 // The target document lookup needs the document preview store (mocked away above), so it is
@@ -64,30 +61,20 @@ const config = defineConfig({
 })
 
 const CONFIRM_RELEASE = 'discard-version-dialog.title-release'
-const discardExecute = vi.fn()
+const discardExecute = vi.fn<() => Promise<OperationOutcome>>()
 
 function mockDiscardOperation(disabled: false | 'NO_CHANGES' = false) {
   vi.mocked(useDocumentOperation).mockReturnValue({
-    discardChanges: {disabled, execute: discardExecute},
+    discardChanges: {disabled, executeAsync: discardExecute},
   } as unknown as ReturnType<typeof useDocumentOperation>)
 }
 
-function operationEvent(options: {
-  type: 'success' | 'error'
-  op?: string
-  versionId?: string
-}): ReturnType<typeof useDocumentOperationEvent> {
-  return {
-    type: options.type,
-    op: options.op ?? 'discardChanges',
-    id: 'my-doc',
-    ...(options.type === 'error' ? {error: new Error('nope')} : {}),
-    idPair: {
-      publishedId: 'my-doc',
-      draftId: 'drafts.my-doc',
-      versionId: options.versionId ?? 'versions.rSummer.my-doc',
-    },
-  } as unknown as ReturnType<typeof useDocumentOperationEvent>
+/** Confirms the dialog, and returns a function that ends the discard this starts. */
+async function confirmDiscard() {
+  const {promise, resolve} = promiseWithResolvers<OperationOutcome>()
+  discardExecute.mockReturnValue(promise)
+  await userEvent.click(screen.getByRole('button', {name: CONFIRM_RELEASE}))
+  return (outcome: OperationOutcome) => act(async () => resolve(outcome))
 }
 
 async function renderDialog(props: {
@@ -96,22 +83,18 @@ async function renderDialog(props: {
   onClose?: () => void
   showCompletionToasts?: boolean
 }) {
-  const onClose = props.onClose ?? vi.fn()
-  // A fresh element per render: re-rendering the identical element lets React bail out of the
-  // subtree, so the component would never observe a newly mocked operation event.
-  const element = () => (
+  const wrapper = await createTestProvider({config})
+  return render(
     <DiscardVersionDialog
-      onClose={onClose}
+      onClose={props.onClose ?? vi.fn()}
       versionId={props.versionId}
       documentType="testDoc"
       fromPerspective="drafts"
       isGoingToUnpublish={props.isGoingToUnpublish ?? false}
       showCompletionToasts={props.showCompletionToasts}
-    />
+    />,
+    {wrapper},
   )
-  const wrapper = await createTestProvider({config})
-  const result = render(element(), {wrapper})
-  return {...result, rerender: () => result.rerender(element())}
 }
 
 beforeEach(() => {
@@ -119,7 +102,6 @@ beforeEach(() => {
   toastPush.mockClear()
   discardExecute.mockClear()
   vi.mocked(useDocumentOperation).mockReset()
-  vi.mocked(useDocumentOperationEvent).mockReturnValue(undefined)
   vi.mocked(useTargetDocumentState).mockReturnValue(READY_BASE_TARGET)
   mockDiscardOperation()
 })
@@ -197,82 +179,83 @@ describe('DiscardVersionDialog completion', () => {
     expect(discardExecute).not.toHaveBeenCalled()
   })
 
-  it('stays open until the discard operation reports success', async () => {
+  it('stays open until the version is discarded', async () => {
     const onClose = vi.fn()
-    const {rerender} = await renderDialog({versionId: 'versions.rSummer.my-doc', onClose})
+    await renderDialog({versionId: 'versions.rSummer.my-doc', onClose})
 
-    await userEvent.click(screen.getByRole('button', {name: CONFIRM_RELEASE}))
-
+    const endDiscard = await confirmDiscard()
     expect(discardExecute).toHaveBeenCalledTimes(1)
+    expect(screen.getByRole('button', {name: CONFIRM_RELEASE})).toBeDisabled()
     expect(onClose).not.toHaveBeenCalled()
 
-    vi.mocked(useDocumentOperationEvent).mockReturnValue(operationEvent({type: 'success'}))
-    rerender()
-
-    await waitFor(() => expect(onClose).toHaveBeenCalled())
+    await endDiscard({type: 'success'})
+    expect(onClose).toHaveBeenCalledTimes(1)
     expect(toastPush).not.toHaveBeenCalled()
-  })
-
-  it('ignores operation events for another bundle of the same document', async () => {
-    const onClose = vi.fn()
-    const {rerender} = await renderDialog({versionId: 'versions.rSummer.my-doc', onClose})
-
-    await userEvent.click(screen.getByRole('button', {name: CONFIRM_RELEASE}))
-
-    vi.mocked(useDocumentOperationEvent).mockReturnValue(
-      operationEvent({type: 'success', versionId: 'versions.rWinter.my-doc'}),
-    )
-    rerender()
-
-    await waitFor(() => expect(screen.getByRole('button', {name: CONFIRM_RELEASE})).toBeDisabled())
-    expect(onClose).not.toHaveBeenCalled()
-  })
-
-  it('ignores operation events from a different operation on the same pair', async () => {
-    const onClose = vi.fn()
-    const {rerender} = await renderDialog({versionId: 'versions.rSummer.my-doc', onClose})
-
-    await userEvent.click(screen.getByRole('button', {name: CONFIRM_RELEASE}))
-
-    vi.mocked(useDocumentOperationEvent).mockReturnValue(
-      operationEvent({type: 'success', op: 'publish'}),
-    )
-    rerender()
-
-    await waitFor(() => expect(screen.getByRole('button', {name: CONFIRM_RELEASE})).toBeDisabled())
-    expect(onClose).not.toHaveBeenCalled()
   })
 
   it('reports a failed discard instead of closing silently', async () => {
     const onClose = vi.fn()
-    const {rerender} = await renderDialog({versionId: 'versions.rSummer.my-doc', onClose})
+    await renderDialog({versionId: 'versions.rSummer.my-doc', onClose})
 
-    await userEvent.click(screen.getByRole('button', {name: CONFIRM_RELEASE}))
-    expect(toastPush).not.toHaveBeenCalled()
+    const endDiscard = await confirmDiscard()
+    await endDiscard({type: 'error', error: new Error('nope')})
 
-    vi.mocked(useDocumentOperationEvent).mockReturnValue(operationEvent({type: 'error'}))
-    rerender()
-
-    await waitFor(() =>
-      expect(toastPush).toHaveBeenCalledWith(expect.objectContaining({status: 'error'})),
+    expect(toastPush).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({status: 'error', description: 'nope'}),
     )
-    expect(onClose).toHaveBeenCalled()
+    expect(onClose).toHaveBeenCalledTimes(1)
   })
 
   it('leaves the failure toast to DocumentOperationResults when opted out', async () => {
     const onClose = vi.fn()
-    const {rerender} = await renderDialog({
+    await renderDialog({
       versionId: 'versions.rSummer.my-doc',
       onClose,
       showCompletionToasts: false,
     })
 
-    await userEvent.click(screen.getByRole('button', {name: CONFIRM_RELEASE}))
+    const endDiscard = await confirmDiscard()
+    await endDiscard({type: 'error', error: new Error('nope')})
 
-    vi.mocked(useDocumentOperationEvent).mockReturnValue(operationEvent({type: 'error'}))
-    rerender()
-
-    await waitFor(() => expect(onClose).toHaveBeenCalled())
+    expect(onClose).toHaveBeenCalledTimes(1)
     expect(toastPush).not.toHaveBeenCalled()
+  })
+
+  it('stays open to try again when a newer operation replaces the discard', async () => {
+    const onClose = vi.fn()
+    await renderDialog({versionId: 'versions.rSummer.my-doc', onClose})
+
+    const endDiscard = await confirmDiscard()
+    await endDiscard({type: 'cancelled'})
+
+    expect(screen.getByRole('button', {name: CONFIRM_RELEASE})).toBeEnabled()
+    expect(onClose).not.toHaveBeenCalled()
+  })
+
+  it('cannot be dismissed until the discard ends', async () => {
+    const onClose = vi.fn()
+    await renderDialog({versionId: 'versions.rSummer.my-doc', onClose})
+
+    const endDiscard = await confirmDiscard()
+    expect(screen.getByTestId('cancel-button')).toBeDisabled()
+    await userEvent.click(screen.getByRole('button', {name: 'Close dialog'}))
+    await userEvent.keyboard('{Escape}')
+    expect(onClose).not.toHaveBeenCalled()
+
+    await endDiscard({type: 'cancelled'})
+    expect(screen.getByTestId('cancel-button')).toBeEnabled()
+    await userEvent.keyboard('{Escape}')
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('still closes when the version it is shown for disappears first', async () => {
+    const onClose = vi.fn()
+    const {unmount} = await renderDialog({versionId: 'versions.rSummer.my-doc', onClose})
+
+    const endDiscard = await confirmDiscard()
+    unmount()
+    await endDiscard({type: 'success'})
+
+    expect(onClose).toHaveBeenCalledTimes(1)
   })
 })

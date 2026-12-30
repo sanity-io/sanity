@@ -948,6 +948,16 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   'document-store.slow-commit.description': 'Your changes are still being saved.',
   /** Toast title shown when saving changes is taking longer than expected */
   'document-store.slow-commit.title': 'Saving is taking longer than expected',
+  /** Toast title shown when an autosave commit is rejected because a private dataset is read-only */
+  'document-store.dataset-read-only.title': 'Private dataset is read-only',
+  /** Toast description shown when an autosave commit is rejected because a private dataset is read-only */
+  'document-store.dataset-read-only.description':
+    'Your current plan does not include private datasets. You can still read content. To write again, upgrade your plan or make the dataset public in <ManageLink>Manage datasets</ManageLink>.',
+  /** Toast title shown when an autosave commit is rejected because dataset writes are paused */
+  'document-store.project-content-frozen.title': 'Dataset writes are temporarily paused',
+  /** Toast description shown when an autosave commit is rejected because dataset writes are paused */
+  'document-store.project-content-frozen.description':
+    'You can still read content. Contact Sanity Support for help.',
 
   /** Toast title shown when a document's initial value could not be resolved */
   'document.initial-value.error.title': 'Could not resolve initial value',
@@ -1981,7 +1991,9 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   'release.action.view-release': 'View release',
   /** Action message for when the view scheduled drafts is pressed */
   'release.action.view-scheduled-drafts': 'View scheduled drafts',
-  /** Label for banner when release is scheduled */
+  /** Label for banner when release is scheduled within the coming week, with a relative date such as "today at 2:47 PM" */
+  'release.banner.scheduled-for-publishing': 'Scheduled to be published {{date}}',
+  /** Label for banner when release is scheduled further out, with an absolute date such as "1/15/2027" */
   'release.banner.scheduled-for-publishing-on': 'Scheduled to be published on {{date}}',
 
   /** Label for button to show other variants in the document perspective list */

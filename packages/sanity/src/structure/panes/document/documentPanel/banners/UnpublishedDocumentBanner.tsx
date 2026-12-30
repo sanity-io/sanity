@@ -11,7 +11,8 @@ import {getReleaseTone} from '../../../../../core/releases/util/getReleaseTone'
 import {isGoingToUnpublish} from '../../../../../core/releases/util/isGoingToUnpublish'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {useDocumentPane} from '../../useDocumentPane'
-import {Banner} from './Banner'
+import {useFormBannersAllowed} from './bannerConditions'
+import {type DocumentBannerDescription} from './types'
 
 function VersionBadge({
   children,
@@ -30,46 +31,48 @@ function VersionBadge({
   )
 }
 
-export function UnpublishedDocumentBanner() {
-  const {value, editState} = useDocumentPane()
-  const {selectedPerspective} = usePerspective()
-  const isCurrentVersionGoingToUnpublish =
-    isGoingToUnpublish(value) || (editState?.version && isGoingToUnpublish(editState?.version))
-
+/** The selected release unpublishes the document. */
+export function useUnpublishedDocumentBanner(): DocumentBannerDescription | null {
   const {t} = useTranslation(structureLocaleNamespace)
   const {t: tCore} = useTranslation()
+  const {value, editState} = useDocumentPane()
+  const {selectedPerspective} = usePerspective()
+  const allowed = useFormBannersAllowed()
 
-  if (isReleaseDocument(selectedPerspective) && isCurrentVersionGoingToUnpublish) {
-    const releaseTitle =
-      selectedPerspective.metadata?.title || tCore('release.placeholder-untitled-release')
-
-    return (
-      <Banner
-        tone="critical"
-        content={
-          <VStack gap={2}>
-            <Text size={1} as="div" trim={true} tone="critical">
-              <Translate
-                t={t}
-                i18nKey="banners.unpublished-release-banner.text"
-                values={{
-                  title: releaseTitle,
-                }}
-                components={{VersionBadge}}
-                componentProps={{
-                  fallbackTitle: tCore('release.placeholder-untitled-release'),
-                  release: selectedPerspective,
-                }}
-              />
-            </Text>
-            <Text size={1} as="div" trim={true} tone="critical">
-              <Translate t={t} i18nKey="banners.unpublished-release-banner.text-with-published" />
-            </Text>
-          </VStack>
-        }
-        icon={UnpublishIcon}
-      />
-    )
+  if (
+    !allowed ||
+    !isReleaseDocument(selectedPerspective) ||
+    !(isGoingToUnpublish(value) || (editState?.version && isGoingToUnpublish(editState.version)))
+  ) {
+    return null
   }
-  return null
+
+  const releaseTitle =
+    selectedPerspective.metadata?.title || tCore('release.placeholder-untitled-release')
+
+  return {
+    tone: 'critical',
+    icon: UnpublishIcon,
+    content: (
+      <VStack gap={2}>
+        <Text size={1} as="div" trim={true} tone="critical">
+          <Translate
+            t={t}
+            i18nKey="banners.unpublished-release-banner.text"
+            values={{
+              title: releaseTitle,
+            }}
+            components={{VersionBadge}}
+            componentProps={{
+              fallbackTitle: tCore('release.placeholder-untitled-release'),
+              release: selectedPerspective,
+            }}
+          />
+        </Text>
+        <Text size={1} as="div" trim={true} tone="critical">
+          <Translate t={t} i18nKey="banners.unpublished-release-banner.text-with-published" />
+        </Text>
+      </VStack>
+    ),
+  }
 }

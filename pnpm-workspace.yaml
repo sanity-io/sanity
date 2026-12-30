@@ -29,50 +29,50 @@ catalog:
   '@oddbird/popover-polyfill': ^0.7.3
   '@optique/core': ^1.4.0
   '@optique/run': ^1.4.0
-  '@pandacss/dev': ^2.7.0
-  '@pandacss/vite': ^2.7.0
-  '@playwright/test': 1.65.2
+  '@pandacss/dev': ^2.8.0
+  '@pandacss/vite': ^2.8.0
+  '@playwright/test': 1.66.1
   '@sanity/client': ^8.18.0
-  '@sanity/migrate': ^8.0.6
-  '@sanity/pandacss-tsdown-plugin': ^0.4.2
+  '@sanity/migrate': ^8.1.0
+  '@sanity/pandacss-tsdown-plugin': ^0.4.3
   '@sanity/schema-descriptor-utils': 1.4.0
-  '@sanity/sdk': ^3.21.0
-  '@sanity/sdk-react': ^3.21.0
+  '@sanity/sdk': ^3.22.0
+  '@sanity/sdk-react': ^3.22.0
   '@sanity/telemetry': ^1.1.0
-  '@sanity/tsdown-config': ^0.35.6
-  '@sanity/ui': ^4.4.16
-  '@types/node': ^26.6.11
-  '@types/react': ^19.3.3
+  '@sanity/tsdown-config': ^0.36.0
+  '@sanity/ui': ^4.4.17
+  '@types/node': ^26.6.12
+  '@types/react': ^19.3.4
   '@types/react-dom': ^19.3.0
   '@types/react-is': ^19.3.0
-  '@vitejs/plugin-react': ^6.3.1
+  '@vitejs/plugin-react': ^6.4.0
   '@vitest/browser-playwright': ^5.1.2
-  cobe: ^2.1.0
+  cobe: ^2.2.1
   dequal: ^2.0.3
   esbuild: ^0.28.2
-  fast-check: ^4.11.0
+  fast-check: ^5.0.1
   get-it: ^9.8.0
-  jsdom: ^31.0.1
-  oxc-parser: ^0.161.0
-  oxc-transform-react: ^0.163.0
-  playwright: 1.65.2
+  jsdom: ^31.3.0
+  oxc-parser: ^0.165.1
+  oxc-transform-react: ^0.164.0
+  playwright: 1.66.1
   react: ^19.3.1
   react-dom: ^19.3.1
   react-focus-lock: ^2.13.7
   react-is: ^19.3.1
-  react-rx: ^7.1.0
-  rimraf: ^6.1.4
-  storybook: ^11.0.5
+  react-rx: ^7.1.1
+  rimraf: ^6.1.7
+  storybook: ^11.1.2
   styled-components: ^6.7.0
   # Exact version on purpose (like @sanity/workbench): bumps are explicit so published
   # packages ship the version we validated instead of whatever the alpha dist-tag points to
-  ui5: npm:@sanity/ui@5.0.0-alpha.34
-  tsdown: ^0.23.10
+  ui5: npm:@sanity/ui@5.0.0-alpha.38
+  tsdown: ^0.23.13
   # Pins its `tsdown` peer to the exact release it ships with, so bump it together with `tsdown`
-  '@tsdown/css': ^0.23.10
+  '@tsdown/css': ^0.23.13
   'css-modules-content-mapper': ^1.0.1
   typescript: ^7.1.2
-  vite: ^8.4.1
+  vite: ^8.4.6
   vitest: ^5.1.2
   vitest-browser-react: ^2.3.0
   zod: ^4.6.7
@@ -93,15 +93,14 @@ minimumReleaseAgeExclude:
   - '@pierre/highlights@0.7.0'
   # Locked before the age gate went from 1 to 3 days; these excludes can go once they are 3 days old
   - '@oxc-parser/*'
-  - '@oxc-project/types@0.160.0'
   - 'eslint-plugin-testing-library@7.16.3'
   - '@pnpm/exe*'
   - '@vitest/*'
   - '@vite/*'
   - '@vitejs/plugin-react'
   - '@portabletext/*'
-  # Fresh Storybook patches; remove once they pass the release-age gate
-  - '@storybook/addon-vitest@11.0.3'
+  # The Panda CSS packages and native compiler bindings release in lockstep
+  - '@pandacss/*'
   - '@sanity/*'
   - '@sanity-labs/*'
   - '@yuku-codegen/*'
@@ -115,14 +114,11 @@ minimumReleaseAgeExclude:
   - '@codemirror/search'
   - '@codemirror/state'
   - '@codemirror/view'
-  # Fresh releases required by the current dependency update
-  - 'chromatic@18.18.0'
   # Fresh release for TypeScript 7.1 CSS module content mapper support; remove once past age gate
   - 'css-modules-content-mapper@1.0.1'
   - 'csstype'
   - 'eslint-plugin-boundaries'
   - 'get-it'
-  - 'groq@6.28.0'
   - 'groq-js'
   # lightningcss and its per-platform native bindings (lightningcss-linux-x64-gnu etc.) release
   # in lockstep; @sanity/tsdown-config tracks its latest so builds pick up new bindings together
@@ -146,8 +142,6 @@ minimumReleaseAgeExclude:
   - 'react'
   - 'react-dom'
   - 'react-hook-form'
-  # Fresh major; exclude so 8.0.0 can install before the age gate
-  - 'react-devtools-core@8.0.0'
   - 'react-is'
   - 'react-rx'
   # Fresh patch; exclude so 0.28.0 can install before the age gate
@@ -184,6 +178,74 @@ minimumReleaseAgeExclude:
   - 'yuku'
   # Fresh patch; exclude so 4.6.7 can install before the age gate
   - 'zod@4.6.7'
+  - '@conventional-changelog/git-client@3.2.1'
+  - '@conventional-changelog/template@1.4.2'
+  - '@formatjs/intl-segmenter@12.3.7'
+  - '@microsoft/api-extractor@7.61.2'
+  - '@microsoft/api-extractor-model@7.33.20'
+  - '@rushstack/node-core-library@5.26.0'
+  - '@rushstack/terminal@0.24.12'
+  - '@rushstack/ts-command-line@5.3.22'
+  - '@simple-libs/stream-utils@2.0.1'
+  - '@ts-morph/common@0.30.0'
+  - 'browserslist@4.30.0'
+  - 'conventional-changelog-conventionalcommits@10.4.3'
+  - 'conventional-commits-parser@7.1.6'
+  - 'deeks@3.2.3'
+  # Whole packages whose releases are routinely younger than the age gate when Renovate bumps them
+  # (the packages and their lockstep platform binaries and helpers), so later bumps install too
+  - '@isaacs/nonrecursive-glob-match'
+  - '@oxc-project/types'
+  - '@sentry/browser'
+  - '@sentry/browser-utils'
+  - '@sentry/core'
+  - '@sentry/feedback'
+  - '@sentry/react'
+  - '@sentry/replay'
+  - '@sentry/replay-canvas'
+  - '@storybook/addon-vitest'
+  - '@storybook/builder-vite'
+  - '@storybook/react'
+  - '@storybook/react-vite'
+  - '@stryker-mutator/api'
+  - '@stryker-mutator/core'
+  - '@stryker-mutator/instrumenter'
+  - '@stryker-mutator/util'
+  - '@stryker-mutator/vitest-runner'
+  - '@tanstack/react-virtual'
+  - '@tanstack/virtual-core'
+  - '@turbo/darwin-64'
+  - '@turbo/darwin-arm64'
+  - '@turbo/linux-64'
+  - '@turbo/linux-arm64'
+  - '@turbo/windows-64'
+  - '@turbo/windows-arm64'
+  - '@uiw/codemirror-extensions-basic-setup'
+  - '@uiw/react-codemirror'
+  - '@vercel/cli-auth'
+  - '@vercel/cli-config'
+  - '@vercel/cli-support'
+  - '@vercel/container'
+  - '@vercel/next'
+  - '@vercel/vc-native-darwin-arm64'
+  - '@vercel/vc-native-darwin-x64'
+  - '@vercel/vc-native-linux-arm64'
+  - '@vercel/vc-native-linux-arm64-musl'
+  - '@vercel/vc-native-linux-x64'
+  - '@vercel/vc-native-linux-x64-musl'
+  - '@vercel/vc-native-win32-arm64'
+  - '@vercel/vc-native-win32-x64'
+  - 'glob'
+  - 'isomorphic-dompurify'
+  - 'json-2-csv'
+  - 'knip'
+  - 'minimatch'
+  - 'oxc-parser'
+  - 'path-scurry'
+  - 'rimraf'
+  - 'storybook'
+  - 'turbo'
+  - 'vercel'
 
 overrides:
   # `linkWorkspacePackages: deep` stops linking a dependency's range once a release bumps the
@@ -196,6 +258,8 @@ overrides:
   '@sanity/util': 'workspace:*'
   '@sanity/validation': 'workspace:*'
   vitest: 'catalog:'
+  # The vercel CLI pins a tar affected by GHSA-23hp-3jrh-7fpw (fixed in 7.5.19)
+  'tar@<7.5.19': ^7.5.24
 
 preferWorkspacePackages: true
 
@@ -209,8 +273,9 @@ trustPolicyExclude:
   # @pierre/diffs (which has never shipped provenance)
   - '@pierre/theme@2.1.0'
   - rxjs@7.8.2
-  # 67.0.0 was published without the provenance evidence earlier majors carry
-  - vercel@67.0.0
+  # Published without the provenance evidence earlier majors carry; unversioned on purpose so
+  # future bumps don't break
+  - vercel
   # Published without the provenance evidence earlier releases carry (@sanity/cli deps);
   # unversioned on purpose so future Renovate bumps don't break
   - '@vercel/error-utils'

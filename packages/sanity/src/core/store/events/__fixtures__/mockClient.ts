@@ -15,17 +15,24 @@ export interface MockClientOptions {
    * or an Observable for custom timing, or throw to simulate a request error.
    */
   respond?: (request: RecordedRequest) => unknown
+  /**
+   * Routes promise `client.request` calls (the History API document loaders). Resolves
+   * `{documents: []}` when omitted.
+   */
+  respondPromise?: (request: RecordedRequest) => unknown
 }
 
 export interface MockClient {
   client: SanityClient
   /** Every `observable.request` call, in order. Useful to assert URLs, tags and request counts. */
   requests: RecordedRequest[]
+  /** Every promise `request` call, in order. Kept apart from `requests` (the events API). */
+  promiseRequests: RecordedRequest[]
 }
 
 /**
  * Minimal `SanityClient` stub covering the surface the events store uses:
- * `config()`, `getUrl()` and `observable.request()`. Translog calls go through the global
+ * `config()`, `getUrl()`, `observable.request()` and the promise `request()`. Translog calls go through the global
  * `fetch` instead — stub that with {@link createTranslogFetchStub}.
  */
 export function createMockClient(options: MockClientOptions = {}): MockClient {
@@ -34,8 +41,10 @@ export function createMockClient(options: MockClientOptions = {}): MockClient {
     projectId = 'test-project',
     token = 'mock-token',
     respond,
+    respondPromise,
   } = options
   const requests: RecordedRequest[] = []
+  const promiseRequests: RecordedRequest[] = []
 
   const client = {
     config: () => ({dataset, projectId, token}),
@@ -56,9 +65,13 @@ export function createMockClient(options: MockClientOptions = {}): MockClient {
         return isObservable(response) ? response : of(response)
       },
     },
+    request: async (request: RecordedRequest): Promise<unknown> => {
+      promiseRequests.push(request)
+      return respondPromise ? respondPromise(request) : {documents: []}
+    },
   }
 
-  return {client: client as unknown as SanityClient, requests}
+  return {client: client as unknown as SanityClient, requests, promiseRequests}
 }
 
 /**

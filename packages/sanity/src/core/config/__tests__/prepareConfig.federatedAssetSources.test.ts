@@ -25,7 +25,11 @@ type ApplicationsList = Extract<
   {ok: true}
 >['value']
 type ListedEntry = ApplicationsList[number]
-type ListedApplication = Extract<ListedEntry, {type: 'studio' | 'coreApp'}>
+// Only legacy studios are listed with a `manifest`; the fixtures describe deployed applications.
+type ListedApplication = Exclude<
+  Extract<ListedEntry, {type: 'studio' | 'coreApp'}>,
+  {manifest: unknown}
+>
 type Deployment = NonNullable<ListedApplication['activeDeployment']>
 type InterfaceRecord = NonNullable<Deployment['interfaces']>[number]
 

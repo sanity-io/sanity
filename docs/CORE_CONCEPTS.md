@@ -792,5 +792,5 @@ packages/@sanity/types/src/
 
 - [Sanity Documentation](https://www.sanity.io/docs)
 - [Schema Types Reference](https://www.sanity.io/docs/schema-types)
-- [Plugin Development](https://www.sanity.io/docs/plugin-development)
+- [Plugin Development](https://www.sanity.io/docs/studio/developing-plugins)
 - [GROQ Query Language](https://www.sanity.io/docs/groq)

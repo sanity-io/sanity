@@ -11,7 +11,10 @@ import {type DocumentHistoryHandle} from '../../hooks/useDocumentHistoryRecorder
 import {useDocumentOperationWithHistory} from '../../hooks/useDocumentOperationWithHistory'
 import {type EditStateFor} from '../../store/document/document-pair/editState'
 import {GUARDED} from '../../store/document/document-pair/operations/helpers'
-import {type OperationsAPI} from '../../store/document/document-pair/operations/types'
+import {
+  type Operation,
+  type OperationsAPI,
+} from '../../store/document/document-pair/operations/types'
 import {DocumentHistoryProvider} from '../DocumentHistoryProvider'
 
 // The resource is the mock workspace's project, dataset and name; the SDK sends a studio as a dataset.
@@ -72,10 +75,14 @@ function Wrapper({children}: {children: ReactNode}) {
 
 function operations() {
   const executed: string[] = []
-  const operation = (name: string): {disabled: false; execute: () => void} => ({
+  const operation = (name: string): Operation<any[], 'NOT_READY'> => ({
     disabled: false,
     execute: () => {
       executed.push(name)
+    },
+    executeAsync: async () => {
+      executed.push(name)
+      return {type: 'success'}
     },
   })
   const api: OperationsAPI = {
@@ -129,6 +136,18 @@ it('records every delete', async () => {
   await waitFor(() =>
     expect(activity).toEqual([activityFor('deleted', 'book-1'), activityFor('deleted', 'book-1')]),
   )
+})
+
+it('records a delete that is awaited, and passes on its outcome', async () => {
+  const {activity} = stubHistoryHost()
+  const {api, executed} = operations()
+  const {result} = await renderOperations(api)
+
+  const outcome = await act(() => result.current.delete.executeAsync())
+
+  expect(outcome).toEqual({type: 'success'})
+  expect(executed).toEqual(['delete'])
+  await waitFor(() => expect(activity).toEqual([activityFor('deleted', 'book-1')]))
 })
 
 it('sends an event recorded before the host has answered once it does', async () => {

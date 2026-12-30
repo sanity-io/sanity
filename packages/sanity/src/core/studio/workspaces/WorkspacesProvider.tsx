@@ -32,6 +32,7 @@ import {createRequestErrorChannel} from '../requestErrors/createRequestErrorChan
 import {createStudioRequestHandler as createStudioRequestHandlerFactory} from '../requestErrors/createStudioRequestHandler'
 import {
   createRequestFailureProbe,
+  type DatasetListCache,
   type RequestFailureResult,
 } from '../requestErrors/diagnoseRequestFailure'
 import {RequestErrorDialog} from '../requestErrors/RequestErrorDialog'
@@ -112,6 +113,12 @@ export function WorkspacesProvider({
     [],
   )
 
+  // Short lived, as datasets can be created while the studio is open
+  const datasetListCache = useMemo<DatasetListCache>(
+    () => new QuickLRU({maxAge: 1000 * 10, maxSize: 200}),
+    [],
+  )
+
   // Channel for call-site-delegated request errors. Created before the
   // workspaces resolve (it's threaded into `prepareConfig` so the auth
   // store can use it during boot). Forced logout reads the resolved
@@ -149,6 +156,7 @@ export function WorkspacesProvider({
         isStaging,
         projectId: clientConfig.projectId,
         dataset: clientConfig.dataset,
+        suggestedDataset: result.type === 'dataset-not-found' ? result.suggestedDataset : undefined,
       })
     },
     [],
@@ -176,13 +184,13 @@ export function WorkspacesProvider({
   const requestFailureDiagnostics = useMemo(
     () => ({
       diagnose: (err: unknown, client: SanityClient) =>
-        createRequestFailureProbe(client, corsCache)(err),
+        createRequestFailureProbe(client, corsCache, datasetListCache)(err),
       onRequestFailure: (
         result: Exclude<RequestFailureResult, {type: 'unknown'}>,
         client: SanityClient,
       ) => applyRequestFailure(result, client),
     }),
-    [applyRequestFailure, corsCache],
+    [applyRequestFailure, corsCache, datasetListCache],
   )
 
   const createStudioRequestHandler = useCallback(

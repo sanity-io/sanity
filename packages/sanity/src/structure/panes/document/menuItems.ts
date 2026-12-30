@@ -1,11 +1,12 @@
 import {EarthAmericasIcon} from '@sanity/icons/EarthAmericas'
 import {HighlightIcon} from '@sanity/icons/Highlight'
-import {type DocumentInspector, type DocumentInspectorMenuItem} from 'sanity'
+import {type DocumentInspector} from 'sanity'
 import {type TFunction} from 'sanity/i18n'
 
 import {type CompareVersionsMenuItem} from '../../../core/diffView/hooks/useCompareVersionsMenuItem'
 import {type PaneMenuItem, type StructureToolFeatures} from '../../types'
 import {INSPECT_ACTION_PREFIX} from './constants'
+import {type DocumentInspectorMenuItems} from './DocumentInspectorMenuItemsResolver'
 
 interface GetMenuItemsParams {
   currentInspector?: DocumentInspector
@@ -13,7 +14,7 @@ interface GetMenuItemsParams {
   hasValue: boolean
   inspectors: DocumentInspector[]
   previewUrl?: string | null
-  inspectorMenuItems: DocumentInspectorMenuItem[]
+  inspectorMenuItems: DocumentInspectorMenuItems
   t: TFunction
   displayInlineChanges: boolean
   /**
@@ -29,8 +30,8 @@ function getInspectorItems({
   inspectorMenuItems,
 }: GetMenuItemsParams): PaneMenuItem[] {
   return inspectors
-    .map((inspector, index) => {
-      const menuItem = inspectorMenuItems[index]
+    .map((inspector) => {
+      const menuItem = inspectorMenuItems[inspector.name]
 
       if (!menuItem || menuItem.hidden) return null
 

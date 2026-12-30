@@ -1529,25 +1529,25 @@ function selected(refs: ReturnType<typeof startHarness>): string[] {
  */
 const UI5 = {
   light: {
-    open: [64, 67, 231], // blue-600
+    open: [0, 86, 245], // blue-600
     openTitle: [255, 255, 255], // white
-    openSubtitle: [229, 237, 255], // blue-100
+    openSubtitle: [228, 243, 254], // blue-100
     openVariantMark: [241, 235, 255], // suggest --foreground-low-emphasized: purple-100
-    checked: [245, 248, 255], // blue-50
-    checkedHeader: [219, 229, 255], // blue-200
+    checked: [240, 243, 250], // blue-50
+    checkedHeader: [166, 209, 252], // blue-300
     hover: [246, 246, 248], // --background-low: gray-50
-    checkboxFill: [64, 67, 231], // blue-600
+    checkboxFill: [0, 86, 245], // blue-600
     checkboxTick: [255, 255, 255], // white
   },
   dark: {
-    open: [117, 149, 255], // blue-400
+    open: [118, 181, 252], // blue-400
     openTitle: [13, 14, 18], // black (#0d0e12 since ui5 5.0.0-alpha.28)
-    openSubtitle: [22, 26, 65], // blue-900
+    openSubtitle: [22, 23, 75], // blue-900
     openVariantMark: [35, 23, 63], // suggest --foreground-low-emphasized: purple-900
-    checked: [16, 18, 40], // blue-950
-    checkedHeader: [25, 36, 87], // blue-800
+    checked: [17, 14, 44], // blue-950
+    checkedHeader: [14, 29, 98], // blue-800
     hover: [27, 29, 39], // gray-900: --background-low is gray-950, the panel's own background
-    checkboxFill: [117, 149, 255], // blue-400
+    checkboxFill: [118, 181, 252], // blue-400
     checkboxTick: [13, 14, 18], // black (#0d0e12 since ui5 5.0.0-alpha.28)
   },
 } as const

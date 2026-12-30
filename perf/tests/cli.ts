@@ -1,6 +1,7 @@
 import {parseArgs} from 'node:util'
 
 import {createClient} from '@sanity/client'
+// oxlint-disable-next-line import/extensions -- dotenv's `exports` maps the bare specifier to a `.cjs` file and offers no subpath without an extension to import instead
 import {config} from 'dotenv'
 import {glob} from 'tinyglobby'
 

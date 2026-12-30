@@ -48,6 +48,7 @@ import {useTestVersionAction} from './documentActions/actions/TestVersionAction'
 import {assistFieldActionGroup} from './fieldActions/assistFieldActionGroup'
 import {resolveInitialValueTemplates} from './initialValueTemplates'
 import {customInspector} from './inspectors/custom'
+import {noMenuItemInspector, tickingInspector} from './inspectors/menuItemsRepro'
 import {testStudioLocaleBundles} from './locales'
 import {documentFormOnly} from './plugins/document-form-only/plugin'
 import {errorReportingTestPlugin} from './plugins/error-reporting-test/plugin'
@@ -161,6 +162,9 @@ const sharedSettings = ({projectId}: {projectId: string}) => {
       inspectors: (prev, ctx) => {
         if (ctx.documentType === 'inspectorsTest') {
           return [customInspector, ...prev]
+        }
+        if (ctx.documentType === 'inspectorMenuItemsTest') {
+          return [noMenuItemInspector, tickingInspector, ...prev]
         }
 
         return prev

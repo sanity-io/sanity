@@ -1,7 +1,16 @@
-import {type SanityClient} from '@sanity/client'
+import {type DatasetsResponse, isHttpError, type SanityClient} from '@sanity/client'
+import type QuickLRU from 'quick-lru'
 
+import {withoutRequestHandler} from '../../store/auth/utils/getCurrentUser'
 import {checkCors, type CorsCheckCache} from '../workspaces/corsCheck'
 import {classifyConfigError, isNetworkError, isRequestTimeoutError} from './classify'
+import {findClosestDatasetName} from './findClosestDatasetName'
+
+/** How long to wait for the dataset list before reporting a missing dataset without it. */
+const DATASET_LIST_TIMEOUT_MS = 3_000
+
+/** @internal */
+export type DatasetListCache = QuickLRU<SanityClient, Promise<DatasetsResponse>>
 
 /**
  * A diagnosed request failure — the reason a request the studio can't recover
@@ -23,13 +32,14 @@ import {classifyConfigError, isNetworkError, isRequestTimeoutError} from './clas
  */
 export type RequestFailureResult =
   | {type: 'project-not-found'}
-  | {type: 'dataset-not-found'}
+  | {type: 'dataset-not-found'; suggestedDataset?: string}
   | {type: 'cors'; allowed: boolean; withCredentials: boolean}
   | {type: 'unknown'}
 
 /**
- * Diagnoses why a request failed. Pure classifier: it inspects the error (and,
- * for opaque network failures, probes `/check/cors`) and returns a
+ * Diagnoses why a request failed. Pure classifier: it inspects the error (and
+ * probes `/check/cors` for opaque network failures, or lists the project's
+ * datasets to suggest one for a missing dataset) and returns a
  * {@link RequestFailureResult}. It performs no side effects — the caller
  * decides what to do with the result (take over the screen, re-throw, …).
  *
@@ -43,10 +53,10 @@ export type RequestFailureResult =
 export type RequestFailureProbe = (err: unknown) => Promise<RequestFailureResult>
 
 /**
- * Build a {@link RequestFailureProbe} bound to a client + CORS-probe cache.
+ * Build a {@link RequestFailureProbe} bound to a client + the caches of its probes.
  *
  * Detection order:
- *  1. A structured 404 (project/dataset management API) is a config error.
+ *  1. A 404 for a missing project or dataset is a config error.
  *  2. An opaque network failure (not a timeout) is probed via `/check/cors`,
  *     which can still answer where the data API can't: a missing project
  *     (`SIO-404-PNF`) or the origin's allow/credentials verdict.
@@ -57,14 +67,28 @@ export type RequestFailureProbe = (err: unknown) => Promise<RequestFailureResult
 export function createRequestFailureProbe(
   client: SanityClient,
   corsCache: CorsCheckCache,
+  datasetListCache: DatasetListCache,
 ): RequestFailureProbe {
   return async (err) => {
-    // Structured 404 from the project/dataset management API.
+    // 404 for a missing project or dataset.
     const configClassification = classifyConfigError(err)
-    if (configClassification) {
-      return configClassification.type === 'datasetNotFound'
-        ? {type: 'dataset-not-found'}
-        : {type: 'project-not-found'}
+    if (configClassification?.type === 'projectNotFound') {
+      return {type: 'project-not-found'}
+    }
+
+    if (configClassification?.type === 'datasetNotFound') {
+      const {dataset} = client.config()
+      if (isRequestForOtherDataset(err, dataset)) return {type: 'unknown'}
+
+      const datasets = await listDatasets(client, datasetListCache)
+      // The configured dataset exists, so the config isn't the problem.
+      if (datasets.some(({name}) => name === dataset)) return {type: 'unknown'}
+
+      const candidates = datasets.filter(({addonFor}) => !addonFor).map(({name}) => name)
+      return {
+        type: 'dataset-not-found',
+        suggestedDataset: dataset ? findClosestDatasetName(dataset, candidates) : undefined,
+      }
     }
 
     // Opaque network/CORS failure — probe `/check/cors` to learn why. Skip
@@ -85,6 +109,46 @@ export function createRequestFailureProbe(
     }
     return {type: 'cors', allowed: cors.allowed, withCredentials: cors.withCredentials}
   }
+}
+
+/**
+ * Whether a failed `/projects/:id/datasets/:name/…` request was for another
+ * dataset than the configured one. The add-on dataset for comments and tasks is
+ * read through the same client, and can be missing without anything being wrong
+ * with the workspace.
+ */
+function isRequestForOtherDataset(err: unknown, dataset: string | undefined): boolean {
+  if (!isHttpError(err)) return false
+  const requestedDataset = /\/datasets\/([^/?]+)/.exec(err.response.url)?.[1]
+  return requestedDataset !== undefined && requestedDataset !== dataset
+}
+
+/**
+ * The datasets of the client's project, or none when they can't be listed. A
+ * missing dataset fails several requests at once, so the list is shared between
+ * them through `cache`. It's cached per client, as clients for the same project
+ * can have different credentials.
+ */
+function listDatasets(client: SanityClient, cache: DatasetListCache): Promise<DatasetsResponse> {
+  const cached = cache.get(client)
+  if (cached) return cached
+
+  const fetchDatasets = async () => {
+    try {
+      // Without the request handler, a failure here can't start another diagnosis.
+      const datasets = await withoutRequestHandler(client).request<DatasetsResponse>({
+        url: `/projects/${client.config().projectId}/datasets`,
+        tag: 'diagnostics.datasets',
+        signal: AbortSignal.timeout(DATASET_LIST_TIMEOUT_MS),
+      })
+      return Array.isArray(datasets) ? datasets : []
+    } catch {
+      return []
+    }
+  }
+  const datasets = fetchDatasets()
+  cache.set(client, datasets)
+  return datasets
 }
 
 /**

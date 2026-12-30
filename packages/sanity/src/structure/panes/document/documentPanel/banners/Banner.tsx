@@ -1,21 +1,33 @@
 import {type ButtonMode, type ButtonTone, Card, type CardTone} from '@sanity/ui'
-import {type ComponentType, type ElementType, type ReactNode} from 'react'
+import {
+  type ComponentType,
+  type ElementType,
+  isValidElement,
+  type ReactElement,
+  type ReactNode,
+} from 'react'
 import {useWorkspace} from 'sanity'
 import {Box, Flex, Icon} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {contentTruncatesChips} from './Banner.css'
 
-interface BannerProps {
-  action?: {
-    as?: ElementType | keyof React.JSX.IntrinsicElements
-    icon?: ComponentType
-    onClick?: () => void
-    text: string
-    tone?: ButtonTone
-    disabled?: boolean
-    mode?: ButtonMode
-  }
+export interface BannerActionProps {
+  as?: ElementType | keyof React.JSX.IntrinsicElements
+  icon?: ComponentType
+  onClick?: () => void
+  text: string
+  tone?: ButtonTone
+  disabled?: boolean
+  mode?: ButtonMode
+}
+
+export interface BannerProps {
+  /**
+   * The banner's one action. An element in its place renders `BannerAction` itself, for an action
+   * that needs data, state or a dialog of its own: it mounts only while the banner shows.
+   */
+  action?: BannerActionProps | ReactElement
   /** Several controls in the action column, for a banner with more than one action. Use instead of `action`. */
   actions?: ReactNode
   content: ReactNode
@@ -67,6 +79,51 @@ function BannerIconView({icon, tone}: {icon: ComponentType; tone: CardTone}) {
       }}
     />
   )
+}
+
+/**
+ * A banner's one action. With Variants on, a filled action is the neutral default primary, and
+ * the action sits in the banner's action column; with Variants off it is the earlier inline button.
+ */
+export function BannerAction(props: BannerActionProps) {
+  const variantsEnabled = Boolean(useWorkspace().beta?.variants?.enabled)
+
+  if (!variantsEnabled) {
+    return <Button {...props} mode={props.mode || 'ghost'} tone={props.tone || 'default'} />
+  }
+
+  return (
+    <Flex alignItems="center" flexShrink={0}>
+      {props.mode === 'default' ? (
+        /*
+          A filled (primary) action is the default primary (black in light mode, white in
+          dark) whatever the banner's tint. A button takes its colours from the card around
+          it, so it sits on a neutral card; any tone but critical is the default tone.
+        */
+        <Card tone="default" style={NEUTRAL_ACTION_STYLE}>
+          <Button
+            {...props}
+            // Which style the action has, filled or secondary, for tests to read: one filled button per view.
+            data-mode="default"
+            mode="default"
+            tone={props.tone === 'critical' ? 'critical' : 'default'}
+          />
+        </Card>
+      ) : (
+        // A ghost or bleed (secondary) action keeps its tone and the banner's tint
+        <Button
+          {...props}
+          data-mode={props.mode || 'ghost'}
+          mode={props.mode || 'ghost'}
+          tone={props.tone || 'default'}
+        />
+      )}
+    </Flex>
+  )
+}
+
+function BannerActionSlot({action}: {action: NonNullable<BannerProps['action']>}) {
+  return isValidElement(action) ? action : <BannerAction {...action} />
 }
 
 /**
@@ -137,34 +194,7 @@ export function Banner(props: BannerProps) {
             </Flex>
           )}
 
-          {action && (
-            <Flex alignItems="center" flexShrink={0}>
-              {action.mode === 'default' ? (
-                /*
-                  A filled (primary) action is the default primary (black in light mode, white in
-                  dark) whatever the banner's tint. A button takes its colours from the card around
-                  it, so it sits on a neutral card; any tone but critical is the default tone.
-                */
-                <Card tone="default" style={NEUTRAL_ACTION_STYLE}>
-                  <Button
-                    {...action}
-                    // Which style the action has, filled or secondary, for tests to read: one filled button per view.
-                    data-mode="default"
-                    mode="default"
-                    tone={action.tone === 'critical' ? 'critical' : 'default'}
-                  />
-                </Card>
-              ) : (
-                // A ghost or bleed (secondary) action keeps its tone and the banner's tint
-                <Button
-                  {...action}
-                  data-mode={action.mode || 'ghost'}
-                  mode={action.mode || 'ghost'}
-                  tone={action.tone || 'default'}
-                />
-              )}
-            </Flex>
-          )}
+          {action && <BannerActionSlot action={action} />}
         </Flex>
       </Card>
     </Box>
@@ -197,9 +227,7 @@ function LegacyBanner(props: BannerProps) {
             {actions && !action && actions}
           </Flex>
 
-          {action && (
-            <Button {...action} mode={action.mode || 'ghost'} tone={action.tone || 'default'} />
-          )}
+          {action && <BannerActionSlot action={action} />}
         </Flex>
       </Card>
     </Box>

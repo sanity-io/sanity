@@ -4,7 +4,7 @@ import {ConfigErrorScreenStory} from './ConfigErrorScreenStory'
 
 /**
  * Chromatic sentinel for the workspace config error screens: heading, muted
- * message with inline-code config keys, the project/dataset detail rows, the
+ * message with inline-code config keys, the suggested dataset, the
  * Manage deep link and the docs link, with and without the "Choose another
  * workspace" button. Project and dataset names are fixtures; the workspace
  * chooser state is left out (its cards probe auth over the network).
@@ -37,9 +37,18 @@ export const ProjectNotFoundChooseAnother: Story = {
   args: {multipleWorkspaces: true},
 }
 
-/** Dataset rows for project ID and dataset, "Manage datasets" deep link. */
+/** Unknown dataset named in the message, "Manage datasets" deep link. */
 export const DatasetNotFound: Story = {
   args: {error: {type: 'datasetNotFound'}},
+}
+
+/** Dataset branch that suggests an existing dataset with a similar name. */
+export const DatasetNotFoundWithSuggestion: Story = {
+  args: {
+    error: {type: 'datasetNotFound'},
+    dataset: 'prodution',
+    suggestedDataset: 'production',
+  },
 }
 
 /** Dataset branch with the chooser button and the staging Manage host. */

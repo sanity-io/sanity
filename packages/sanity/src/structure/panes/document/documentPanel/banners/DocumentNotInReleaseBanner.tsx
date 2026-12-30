@@ -1,7 +1,8 @@
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
+import {type ButtonTone} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import {useCallback, useEffect, useState} from 'react'
-import {type SystemBundle, type TargetPerspective, useWorkspace} from 'sanity'
+import {type SystemBundle, type TargetPerspective, usePerspective, useWorkspace} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
 import {Text, type TextProps} from 'ui5'
 
@@ -12,9 +13,15 @@ import {useVersionOperations} from '../../../../../core/releases/hooks/useVersio
 import {LATEST} from '../../../../../core/releases/util/const'
 import {getReleaseIdFromReleaseDocumentId} from '../../../../../core/releases/util/getReleaseIdFromReleaseDocumentId'
 import {getReleaseTone} from '../../../../../core/releases/util/getReleaseTone'
+import {isGoingToUnpublish} from '../../../../../core/releases/util/isGoingToUnpublish'
 import {isAgentBundleName} from '../../../../../core/store/agent/createAgentBundlesStore'
+import {isNewDocument} from '../../../../../core/store/document/isNewDocument'
+import {isSystemBundle} from '../../../../../core/util/draftUtils'
 import {structureLocaleNamespace} from '../../../../i18n'
-import {Banner} from './Banner'
+import {useDocumentPane} from '../../useDocumentPane'
+import {BannerAction} from './Banner'
+import {isScheduledRelease} from './bannerConditions'
+import {type DocumentBannerDescription} from './types'
 
 // How long to wait after user hit the "Add to release"-button before displaying the "waiting…" toast
 const TOAST_DELAY = 1000
@@ -24,6 +31,8 @@ type VersionCreateState = {
   lastUpdate: Date
 }
 
+type CurrentRelease = Exclude<TargetPerspective, SystemBundle>
+
 function VersionBadge({
   children,
   currentRelease,
@@ -31,7 +40,7 @@ function VersionBadge({
   lead,
 }: {
   children?: React.ReactNode
-  currentRelease?: Exclude<TargetPerspective, SystemBundle>
+  currentRelease?: CurrentRelease
   fallbackTitle?: string
   /** The type word before the chip ("release"), kept next to the chip's first word. */
   lead?: string
@@ -54,26 +63,120 @@ function VersionBadge({
   )
 }
 
-export function DocumentNotInReleaseBanner({
-  documentId,
-  currentRelease,
-  isScheduledRelease,
-}: {
-  documentId: string
-  currentRelease: Exclude<TargetPerspective, SystemBundle>
-  isScheduledRelease?: boolean
-}) {
+/** A release (or bundle) is selected, and the document has no version in it. */
+export function useDocumentNotInReleaseBanner(): DocumentBannerDescription | null {
   const {t} = useTranslation(structureLocaleNamespace)
   const {t: tCore} = useTranslation()
+  const {displayed, editState, ready, targetDocumentState, value} = useDocumentPane()
+  const {selectedPerspective, selectedPerspectiveName} = usePerspective()
   // With Variants off the banner keeps its earlier release tint, copy and button tone
   const variantsEnabled = Boolean(useWorkspace().beta?.variants?.enabled)
-  const tone = getReleaseTone(currentRelease ?? LATEST)
 
+  const hasDocumentInRelease =
+    targetDocumentState.status === 'ready' && Boolean(targetDocumentState.targetDocument)
+
+  if (
+    isSystemBundle(selectedPerspective) ||
+    !displayed?._id ||
+    !selectedPerspectiveName ||
+    hasDocumentInRelease ||
+    !ready ||
+    isNewDocument(editState) !== false ||
+    (editState?.version && isGoingToUnpublish(editState.version))
+  ) {
+    return null
+  }
+
+  const currentRelease: CurrentRelease = selectedPerspective
+  const scheduled = isScheduledRelease(currentRelease)
+  const tone = getReleaseTone(currentRelease ?? LATEST)
+  const releaseTitle =
+    typeof currentRelease === 'string'
+      ? currentRelease
+      : currentRelease?.metadata?.title || tCore('release.placeholder-untitled-release')
+  // Adding to a scheduled release is not allowed
+  const action = scheduled ? undefined : (
+    <AddToReleaseAction
+      documentId={value._id}
+      currentRelease={currentRelease}
+      tone={variantsEnabled ? undefined : tone}
+    />
+  )
+
+  if (!variantsEnabled) {
+    return {
+      tone,
+      content: (
+        <Text size={1} as="div" trim={true} tone={tone as TextProps['tone']}>
+          <Translate
+            i18nKey="banners.release.not-in-release"
+            t={t}
+            values={{
+              title: releaseTitle,
+            }}
+            components={{VersionBadge}}
+            componentProps={{
+              currentRelease,
+              fallbackTitle: tCore('release.placeholder-untitled-release'),
+            }}
+          />
+        </Text>
+      ),
+      action,
+    }
+  }
+
+  return {
+    // Neutral with the info icon, as every release banner; the chip carries the release's colour.
+    tone: 'neutral',
+    icon: InfoOutlineIcon,
+    content: (
+      <Text size={1} as="div" trim={true}>
+        <Translate
+          // One sentence for every release type. A scheduled release is locked, so it drops the "yet".
+          i18nKey={
+            scheduled
+              ? 'banners.release.not-in-release-scheduled'
+              : 'banners.release.not-in-release-yet'
+          }
+          t={t}
+          values={{
+            title: releaseTitle,
+          }}
+          components={{VersionBadge}}
+          componentProps={{
+            currentRelease,
+            fallbackTitle: tCore('release.placeholder-untitled-release'),
+            // The kind before the chip, by the same check as the action's label: an agent bundle
+            // is a bundle; anything else, including a release still loading, is a release
+            lead: isAgentBundleName(currentRelease)
+              ? t('banners.release.lead.bundle')
+              : t('banners.release.lead.release'),
+          }}
+        />
+      </Text>
+    ),
+    action,
+  }
+}
+
+/**
+ * Adds the document to the release. Always the filled default primary with Variants on, whether
+ * or not the document inventory is open: it is the view's one filled button, and the inventory's
+ * Create variant steps down to a secondary button while it shows.
+ */
+function AddToReleaseAction({
+  documentId,
+  currentRelease,
+  tone,
+}: {
+  documentId: string
+  currentRelease: CurrentRelease
+  tone: ButtonTone | undefined
+}) {
+  const {t} = useTranslation(structureLocaleNamespace)
   const {createVersion} = useVersionOperations()
   const isAnonymousBundle = typeof currentRelease === 'string'
-  const releaseTitle = isAnonymousBundle
-    ? currentRelease
-    : currentRelease?.metadata?.title || tCore('release.placeholder-untitled-release')
   const [versionCreateState, setVersionCreateState] = useState<VersionCreateState | undefined>()
   const toast = useToast()
   const handleAddToRelease = useCallback(async () => {
@@ -117,91 +220,17 @@ export function DocumentNotInReleaseBanner({
     description: t('banners.release.waiting.description'),
   })
 
-  // One sentence for every release type. A scheduled release is locked, so it drops the "yet".
-  const i18nKey = isScheduledRelease
-    ? 'banners.release.not-in-release-scheduled'
-    : 'banners.release.not-in-release-yet'
-
-  if (!variantsEnabled) {
-    return (
-      <Banner
-        tone={tone}
-        content={
-          <Text size={1} as="div" trim={true} tone={tone as TextProps['tone']}>
-            <Translate
-              i18nKey="banners.release.not-in-release"
-              t={t}
-              values={{
-                title: releaseTitle,
-              }}
-              components={{VersionBadge}}
-              componentProps={{
-                currentRelease,
-                fallbackTitle: tCore('release.placeholder-untitled-release'),
-              }}
-            />
-          </Text>
-        }
-        // Adding to a scheduled release is not allowed
-        action={
-          isScheduledRelease
-            ? undefined
-            : {
-                text: isAgentBundleName(currentRelease)
-                  ? t('banners.release.action.add-to-bundle')
-                  : t('banners.release.action.add-to-release'),
-                tone: tone,
-                disabled: Boolean(versionCreateState),
-                onClick: handleAddToRelease,
-                mode: 'default',
-              }
-        }
-      />
-    )
-  }
-
   return (
-    <Banner
-      // Neutral with the info icon, as every release banner; the chip carries the release's colour.
-      tone="neutral"
-      icon={InfoOutlineIcon}
-      content={
-        <Text size={1} as="div" trim={true}>
-          <Translate
-            i18nKey={i18nKey}
-            t={t}
-            values={{
-              title: releaseTitle,
-            }}
-            components={{VersionBadge}}
-            componentProps={{
-              currentRelease,
-              fallbackTitle: tCore('release.placeholder-untitled-release'),
-              // The kind before the chip, by the same check as the action's label: an agent bundle
-              // is a bundle; anything else, including a release still loading, is a release
-              lead: isAgentBundleName(currentRelease)
-                ? t('banners.release.lead.bundle')
-                : t('banners.release.lead.release'),
-            }}
-          />
-        </Text>
+    <BannerAction
+      text={
+        isAgentBundleName(currentRelease)
+          ? t('banners.release.action.add-to-bundle')
+          : t('banners.release.action.add-to-release')
       }
-      // Adding to a scheduled release is not allowed
-      action={
-        isScheduledRelease
-          ? undefined
-          : {
-              text: isAgentBundleName(currentRelease)
-                ? t('banners.release.action.add-to-bundle')
-                : t('banners.release.action.add-to-release'),
-              disabled: Boolean(versionCreateState),
-              onClick: handleAddToRelease,
-              // Always the filled default primary, whether or not the document inventory is open:
-              // it is the view's one filled button, and the inventory's Create variant steps down
-              // to a secondary button while it shows.
-              mode: 'default',
-            }
-      }
+      tone={tone}
+      disabled={Boolean(versionCreateState)}
+      onClick={handleAddToRelease}
+      mode="default"
     />
   )
 }

@@ -1,29 +1,18 @@
 import {getVersionNameFromId, type VersionId} from '@sanity/id-utils'
 import {useToast} from '@sanity/ui/toast'
-import {useCallback, useEffect, useRef, useState} from 'react'
+import {useCallback, useState} from 'react'
 import {Text, Box, Flex} from 'ui5'
 
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {useDocumentOperation} from '../../../hooks/useDocumentOperation'
-import {useDocumentOperationEvent} from '../../../hooks/useDocumentOperationEvent'
 import {useSchema} from '../../../hooks/useSchema'
-import {
-  getPairTarget,
-  getTargetScopeId,
-  useTargetDocumentState,
-} from '../../../hooks/useTargetDocumentState'
+import {getPairTarget, useTargetDocumentState} from '../../../hooks/useTargetDocumentState'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
 import {type TargetPerspective} from '../../../perspective/types'
 import {Preview} from '../../../preview/components/Preview'
-import {
-  getPublishedId,
-  getVersionFromId,
-  getVersionId,
-  isDraftId,
-  isVersionId,
-} from '../../../util/draftUtils'
+import {getPublishedId, getVersionFromId, isDraftId, isVersionId} from '../../../util/draftUtils'
 import {releasesLocaleNamespace} from '../../i18n'
 
 /**
@@ -82,44 +71,32 @@ export function DiscardVersionDialog(props: {
 
   const schemaType = schema.get(documentType)
 
-  // The pair the operation runs against, used to recognise this dialog's own completion event:
-  // `operationEvents` is keyed by published id and type only, so a discard of another bundle of
-  // the same document would otherwise be mistaken for this one.
-  const targetScopeId = discardScopeId ?? getTargetScopeId(targetDocumentState)
-  const targetVersionId = targetScopeId ? getVersionId(publishedId, targetScopeId) : undefined
+  // The operation keeps running without the dialog, so dismissing it would not cancel anything
+  const handleDismiss = useCallback(() => {
+    if (!isDiscarding) onClose()
+  }, [isDiscarding, onClose])
 
-  const event = useDocumentOperationEvent(publishedId, documentType)
-  const prevEvent = useRef(event)
-  const awaitingDiscardRef = useRef(false)
+  const handleDiscardVersion = useCallback(async () => {
+    if (discardChanges.disabled) return
 
-  useEffect(() => {
-    if (!event || event === prevEvent.current) return
-    prevEvent.current = event
+    setIsDiscarding(true)
+    const outcome = await discardChanges.executeAsync()
+    setIsDiscarding(false)
 
-    if (!awaitingDiscardRef.current) return
-    if (event.op !== 'discardChanges' || event.idPair.versionId !== targetVersionId) return
+    // Replaced by a newer operation before it finished: stay open to try again
+    if (outcome.type === 'cancelled') return
 
-    awaitingDiscardRef.current = false
-
-    if (event.type === 'error' && showCompletionToasts) {
+    if (outcome.type === 'error' && showCompletionToasts) {
       toast.push({
         closable: true,
         status: 'error',
         title: coreT('release.action.discard-version.failure'),
-        description: event.error.message,
+        description: outcome.error.message,
       })
     }
 
     onClose()
-  }, [coreT, event, onClose, showCompletionToasts, targetVersionId, toast])
-
-  const handleDiscardVersion = useCallback(() => {
-    if (discardChanges.disabled) return
-
-    setIsDiscarding(true)
-    awaitingDiscardRef.current = true
-    discardChanges.execute()
-  }, [discardChanges])
+  }, [coreT, discardChanges, onClose, showCompletionToasts, toast])
 
   return (
     <Dialog
@@ -131,13 +108,13 @@ export function DiscardVersionDialog(props: {
           values={{releaseTitle: releaseName}}
         />
       }
-      onClose={onClose}
+      onClose={handleDismiss}
       width={0}
       padding={false}
       footer={{
         cancelButton: {
           disabled: isDiscarding,
-          onClick: onClose,
+          onClick: handleDismiss,
         },
         confirmButton: {
           text: t(`discard-version-dialog.title-${discardType}`),

@@ -1,10 +1,11 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Translate, useTranslation} from 'sanity/i18n'
+import {useTranslation} from 'sanity/i18n'
 import {Text} from 'ui5'
 
 import {useSetVariant} from '../../../../../core/perspective/useSetVariant'
 import {structureLocaleNamespace} from '../../../../i18n'
-import {Banner} from './Banner'
+import {useVariantBannerCase} from './bannerConditions'
+import {type DocumentBannerDescription} from './types'
 
 /**
  * Shown when the variant requested via the router sticky param matches no `system.variant`
@@ -13,31 +14,32 @@ import {Banner} from './Banner'
  * It never names the variant by its id, which is all the URL carries; a follow-up could load the
  * deleted definition's title from the history API. Back to Default clears the selection.
  */
-export function VariantDefinitionNotFoundBanner() {
+export function useVariantDefinitionNotFoundBanner(): DocumentBannerDescription | null {
   const {t} = useTranslation(structureLocaleNamespace)
   const setVariant = useSetVariant()
+  const bannerCase = useVariantBannerCase()
 
-  return (
-    <Banner
-      truncateChips
-      tone="caution"
-      icon={WarningOutlineIcon}
-      content={
-        <Text
-          size={1}
-          as="div"
-          trim={true}
-          tone="caution"
-          data-testid="variant-definition-not-found-banner"
-        >
-          {t('banners.variant.definition-not-found-unknown')}
-        </Text>
-      }
-      action={{
-        text: t('banners.variant.action.back-to-default'),
-        mode: 'default',
-        onClick: () => setVariant({variantId: undefined}),
-      }}
-    />
-  )
+  if (bannerCase.kind !== 'definition-not-found') return null
+
+  return {
+    truncateChips: true,
+    tone: 'caution',
+    icon: WarningOutlineIcon,
+    content: (
+      <Text
+        size={1}
+        as="div"
+        trim={true}
+        tone="caution"
+        data-testid="variant-definition-not-found-banner"
+      >
+        {t('banners.variant.definition-not-found-unknown')}
+      </Text>
+    ),
+    action: {
+      text: t('banners.variant.action.back-to-default'),
+      mode: 'default',
+      onClick: () => setVariant({variantId: undefined}),
+    },
+  }
 }

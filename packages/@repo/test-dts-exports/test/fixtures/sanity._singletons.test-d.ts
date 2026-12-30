@@ -43,6 +43,7 @@ import type {
   DiffContext,
   DiffViewContext,
   DocumentActionsStateContext,
+  DocumentBannerContext,
   DocumentChangeContext,
   DocumentDivergencesContext,
   DocumentDivergencesContextValue,
@@ -284,6 +285,9 @@ describe('sanity/_singletons', () => {
   })
   test('DocumentActionsStateContext', () => {
     expectTypeOf<typeof DocumentActionsStateContext>().not.toBeNever()
+  })
+  test('DocumentBannerContext', () => {
+    expectTypeOf<typeof DocumentBannerContext>().not.toBeNever()
   })
   test('DocumentChangeContext', () => {
     expectTypeOf<typeof DocumentChangeContext>().not.toBeNever()

@@ -14,14 +14,26 @@ import {
   titleText,
   titleTextSkeleton,
 } from './PaneHeader.styles.css'
+import {headerScrollBorder} from './scrollBorder.css'
 
 interface RootProps {
   $border?: boolean
+  $borderOnScroll?: boolean
 }
 
 export function Root(props: ComponentProps<typeof Layer> & RootProps) {
-  const {$border, className, ...rest} = props
-  return <Layer {...rest} className={clsx(root, $border ? rootBorder : rootNoBorder, className)} />
+  const {$border, $borderOnScroll, className, ...rest} = props
+  return (
+    <Layer
+      {...rest}
+      className={clsx(
+        root,
+        $border ? rootBorder : rootNoBorder,
+        $borderOnScroll && headerScrollBorder,
+        className,
+      )}
+    />
+  )
 }
 
 export function Layout(props: FlexProps) {

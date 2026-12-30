@@ -98,7 +98,7 @@ export function LocationsBanner(props: {
               <Flex gap={3}>
                 <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
                   {isResolving ? (
-                    <Spinner size={1} />
+                    <Spinner size={1} style={{margin: '-0.375rem'}} />
                   ) : locationsCount === 0 ? (
                     <Icon
                       size={1}

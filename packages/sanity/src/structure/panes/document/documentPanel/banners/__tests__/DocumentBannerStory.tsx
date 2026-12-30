@@ -5,14 +5,16 @@ import {Text, type TextProps, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
 import {Banner} from '../Banner'
+import {DraftsBadge, ReleaseBadge, VariantBadge} from '../VariantBannerChips'
 
 const TONES: CardTone[] = ['transparent', 'primary', 'caution', 'critical', 'suggest']
 
 /**
  * Chromatic sentinel for ui5 Box padding on document-pane Banner chrome
- * (tones, icon, action). Static copy only. Shared with the co-located
- * Storybook CSF file. The banner reads the workspace's beta flags, so it
- * renders inside the mock studio.
+ * (tones, icon, action) and the variant/release/drafts chips that sit in
+ * those sentences (lead+chip nowrap, truncated long names). Static copy
+ * only. The banner reads the workspace's beta flags, so it renders inside
+ * the mock studio.
  */
 export function DocumentBannerStory() {
   return (
@@ -59,6 +61,42 @@ export function DocumentBannerStory() {
                 </Text>
               }
             />
+          </VStack>
+          <VStack gap={2}>
+            <Text muted size={1} weight="medium" as="div" trim={true}>
+              variant chips
+            </Text>
+            <Banner
+              content={
+                <Text size={1} as="div" trim={true}>
+                  No version for the <VariantBadge variantLead="variant">EU Store</VariantBadge> in
+                  the{' '}
+                  <ReleaseBadge releaseLead="release" releaseTone="caution">
+                    Spring launch
+                  </ReleaseBadge>
+                  . Create one in <DraftsBadge draftsTone="caution">Drafts</DraftsBadge>.
+                </Text>
+              }
+              icon={InfoOutlineIcon}
+            />
+          </VStack>
+          <VStack gap={2}>
+            <Text muted size={1} weight="medium" as="div" trim={true}>
+              truncated chip
+            </Text>
+            <div style={{maxWidth: 240}}>
+              <Banner
+                content={
+                  <Text size={1} as="div" trim={true}>
+                    No{' '}
+                    <VariantBadge variantLead="variant">
+                      Seasonal campaign with a very long name
+                    </VariantBadge>
+                  </Text>
+                }
+                icon={InfoOutlineIcon}
+              />
+            </div>
           </VStack>
         </VStack>
       </Card>

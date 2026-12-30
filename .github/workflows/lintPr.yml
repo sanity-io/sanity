@@ -29,3 +29,13 @@ jobs:
       - uses: ./.github/actions/setup
       - name: Run Knip
         run: pnpm knip --reporter github-actions
+
+  skills-layout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check skills layout
+        run: |
+          if [ "$(readlink .claude/skills)" != "../.agents/skills" ] || [ -e .cursor/skills ] || [ -L .cursor/skills ]; then
+            echo "::warning::Skills live in .agents/skills. Don't add per-tool skill folders."
+          fi
