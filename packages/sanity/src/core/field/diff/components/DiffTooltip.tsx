@@ -84,7 +84,7 @@ function AnnotationItem({annotation}: {annotation: AnnotationDetails}) {
       {annotation.event ? (
         <>
           <Card borderBottom marginBottom={2} />
-          <Event event={annotation.event} showChangesBy="inline" />
+          <Event event={annotation.event} showChangesBy="inline" showActors={false} />
         </>
       ) : (
         <Inline gap={2}>
