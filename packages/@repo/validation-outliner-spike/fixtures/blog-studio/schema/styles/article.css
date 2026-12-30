@@ -1,0 +1,9 @@
+.editorial-title-wrapper {
+  border-left: 3px solid #2276fc;
+  padding-left: 0.75rem;
+}
+
+.editorial-badge-pill {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
