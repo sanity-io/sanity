@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+## [6.28.3](https://github.com/sanity-io/sanity/compare/v6.28.2...v6.28.3) (2026-12-30)
+
+### Bug Fixes
+
+* **structure:** restore the size of the saving status icon ([#17587](https://github.com/sanity-io/sanity/issues/17587)) ([5a7fe01](https://github.com/sanity-io/sanity/commit/5a7fe016c54b804dcae640b616e0463cdb4fbd6e))
 ## [6.28.2](https://github.com/sanity-io/sanity/compare/v6.28.1...v6.28.2) (2026-12-10)
 
 ### Bug Fixes
