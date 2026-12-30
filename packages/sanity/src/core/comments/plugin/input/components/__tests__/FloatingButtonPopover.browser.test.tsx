@@ -387,4 +387,22 @@ describe.each(IMPLEMENTATIONS)('$name selection end reference element', (impleme
     expect(remeasured.left).toBeCloseTo(left, 0)
     expect(remeasured.top).toBeCloseTo(top, 0)
   })
+
+  test('keeps measuring a selection on element offsets after the editor replaces its text', async () => {
+    await render(<ReplaceableTextHarness />)
+    const span = page.getByTestId('replaceable-span').element() as HTMLElement
+    selectBetween(span, 0, span, 1)
+    const range = implementation.getCurrentSelectionRange()
+    expect(range).not.toBeNull()
+    const reference = implementation.createSelectionEndReferenceElement(range as Range)
+    const {right, top, width} = reference.getBoundingClientRect()
+    expect(width).toBeGreaterThan(0)
+
+    span.firstChild?.replaceWith(document.createTextNode('hello world'))
+    selectBetween(span, 0, span, 1)
+
+    const remeasured = reference.getBoundingClientRect()
+    expect(remeasured.right).toBeCloseTo(right, 0)
+    expect(remeasured.top).toBeCloseTo(top, 0)
+  })
 })

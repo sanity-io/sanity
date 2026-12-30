@@ -147,6 +147,8 @@ function isSameSelection(
 
 function getMeasurableRange(stored: StoredSelection, editableRoot: Element | null): Range {
   const isStoredRangeIntact =
+    stored.range.startContainer instanceof Text &&
+    stored.range.endContainer instanceof Text &&
     stored.range.startContainer === stored.startContainer &&
     stored.range.endContainer === stored.endContainer
   if (isStoredRangeIntact) return stored.range
