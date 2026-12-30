@@ -24,6 +24,11 @@
       "minimumReleaseAge": "0 days"
     },
     {
+      "description": "Hold packages released from sanity-io/pkg-utils (@sanity/tsdown-config, @sanity/pandacss-tsdown-plugin) for the same 3 days as minimumReleaseAge in pnpm-workspace.yaml. Their releases raise dependency ranges to third-party versions only hours old, so `pnpm install` fails with ERR_PNPM_NO_MATURE_MATCHING_VERSION and aborts the whole Renovate run. A release can only require versions published before it, so once it is 3 days old every range it raised has a mature match. Drop this rule once pkg-utils stops raising ranges to versions younger than this gate",
+      "matchSourceUrls": ["https://github.com/sanity-io/pkg-utils"],
+      "minimumReleaseAge": "3 days"
+    },
+    {
       "description": "Enable automerge with GitHub merge queues (note that this doesn't bypass required checks and code reviews)",
       "matchUpdateTypes": ["minor", "patch"],
       "automerge": true
