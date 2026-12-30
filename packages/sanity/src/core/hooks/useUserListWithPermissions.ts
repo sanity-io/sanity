@@ -79,8 +79,7 @@ async function hasPermissionFromAnyGrant(
         const {granted} = await grantsPermissionOn(userId, [grant], permission, documentValue)
         return granted
       } catch {
-        // Some grants cannot be evaluated client-side, such as filters using
-        // `user::attributes()`. Fail closed for only the unevaluable grant.
+        // Some grant filters use GROQ that groq-js cannot evaluate. Fail closed for only that grant.
         return false
       }
     }),

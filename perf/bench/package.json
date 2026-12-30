@@ -29,7 +29,7 @@
     "@vitejs/plugin-basic-ssl": "^2.3.0",
     "chalk": "^6.0.1",
     "esbuild": "0.28.2",
-    "groq-js": "^2.0.4",
+    "groq-js": "https://pkg.pr.new/groq-js@b9abeb5",
     "mendoza": "^6.0.0",
     "oxc-parser": "catalog:",
     "playwright": "catalog:",
