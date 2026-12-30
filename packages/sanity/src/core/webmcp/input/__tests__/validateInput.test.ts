@@ -6,6 +6,8 @@ import {type Workspace} from '../../../config/types'
 import {RESOLVE_INITIAL_VALUE_TIMEOUT_MS} from '../../../templates/resolve'
 import {defineCapability} from '../../defineCapability'
 import {type CapabilityInputField, type WebMcpRuntime} from '../../types'
+import {createInputSchema} from '../createInputSchema'
+import {requiredField} from '../requiredField'
 import {validateInput} from '../validateInput'
 
 const base = {
@@ -394,6 +396,44 @@ describe('validateInput', () => {
       invalid('', 'The rules could not be checked, so another value may not help.'),
     )
     expect(logged).toHaveBeenCalledTimes(2)
+  })
+
+  test.each<[string, CapabilityInputField]>([
+    ['no rules', defineField({name: 'a', type: 'string'})],
+    ['a list', defineField({name: 'a', type: 'string', options: {list: ['x', 'abc']}})],
+    ['a rule', defineField({name: 'a', type: 'string', validation: (rule) => rule.max(2)})],
+    [
+      'rules that read the context',
+      defineField({
+        name: 'a',
+        type: 'string',
+        validation: (rule, ruleContext) => (ruleContext ? rule.max(2) : rule),
+      }),
+    ],
+    ['several rules', defineField({name: 'a', type: 'string', validation: (r) => [r.max(2)]})],
+  ])('requires a `requiredField` with %s', async (_label, field) => {
+    const required = requiredField(field)
+
+    expect(createInputSchema([required]).required).toEqual(['a'])
+    await expect(validate([required], {a: 'x'})).resolves.toMatchObject({isValid: true})
+    await expect(validate([required], {})).resolves.toMatchObject({
+      isValid: false,
+      issues: [{field: 'a'}],
+    })
+    await expect(validate([required], {a: 'long'})).resolves.toMatchObject(
+      field.validation || field.options
+        ? {isValid: false, issues: [{field: 'a'}]}
+        : {isValid: true},
+    )
+  })
+
+  test('requires a `requiredField` whose own rules only warn', async () => {
+    const field = defineField({name: 'a', type: 'string', validation: (r) => r.max(2).warning()})
+
+    await expect(validate([requiredField(field)], {})).resolves.toMatchObject({isValid: false})
+    await expect(validate([requiredField(field)], {a: 'long'})).resolves.toMatchObject({
+      isValid: true,
+    })
   })
 
   test('stops when the call is aborted', async () => {

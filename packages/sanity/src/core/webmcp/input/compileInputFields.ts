@@ -1,4 +1,4 @@
-import {isObjectSchemaType, type ObjectSchemaType, type SchemaType} from '@sanity/types'
+import {isObjectSchemaType, type ObjectSchemaType, type Rule, type SchemaType} from '@sanity/types'
 import {hasValidationContext, normalizeValidationRules} from '@sanity/validation/_internal'
 
 import {createSchema} from '../../schema/createSchema'
@@ -36,10 +36,17 @@ export interface CompiledInput {
 export const isEmptyValue = (value: unknown): boolean =>
   value === undefined || value === null || value === ''
 
+/** A rule of its own, because `.warning()` on the field's rules would apply to `required` as well. */
+const toSchemaField = ({required, ...field}: CapabilityInputField) => {
+  if (!required) return field
+  const requireValue = (rule: Rule) => rule.reset().required()
+  return {...field, validation: [field.validation, requireValue].flat()}
+}
+
 const compileType = (fields: readonly CapabilityInputField[]): ObjectSchemaType => {
   const schema = createSchema({
     name: INPUT_TYPE_NAME,
-    types: [{type: 'object', name: INPUT_TYPE_NAME, fields: [...fields]}],
+    types: [{type: 'object', name: INPUT_TYPE_NAME, fields: fields.map(toSchemaField)}],
   })
   const errors = (schema._validation ?? [])
     .flatMap((group) => group.problems)
@@ -72,8 +79,10 @@ const compileField = (definition: CapabilityInputField, type: SchemaType): Compi
     definition,
     kind,
     type,
-    // oxlint-disable-next-line typescript/no-deprecated -- a rule has no public way to read its level
-    isRequired: rules.some((rule) => rule.isRequired() && (rule._level ?? 'error') === 'error'),
+    isRequired:
+      definition.required ||
+      // oxlint-disable-next-line typescript/no-deprecated -- a rule has no public way to read its level
+      rules.some((rule) => rule.isRequired() && (rule._level ?? 'error') === 'error'),
     constraints,
     isConditional,
   }

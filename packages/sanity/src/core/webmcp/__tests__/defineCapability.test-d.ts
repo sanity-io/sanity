@@ -3,7 +3,9 @@ import {describe, expectTypeOf, test} from 'vitest'
 
 import {type PluginOptions} from '../../config/types'
 import {defineCapability} from '../defineCapability'
-import {type CapabilityDocument, type CapabilityDocumentSnapshot} from '../types'
+import {requiredField} from '../input/requiredField'
+import {type useCapability} from '../surfaces/useCapability'
+import {type CapabilityDocumentSnapshot, type CapabilityTargetDocument} from '../types'
 
 const requestReview = defineCapability({
   name: 'request_review',
@@ -16,7 +18,7 @@ const requestReview = defineCapability({
     defineField({name: 'note', type: 'text', title: 'Note', rows: 3}),
     defineField({name: 'priority', type: 'number', initialValue: 1}),
     defineField({name: 'urgent', type: 'boolean', initialValue: false}),
-    defineField({name: 'day', type: 'date'}),
+    requiredField(defineField({name: 'day', type: 'date'})),
     defineField({name: 'deadline', type: 'datetime', options: {timeStep: 15}}),
     defineField({
       name: 'link',
@@ -25,7 +27,7 @@ const requestReview = defineCapability({
     }),
   ],
   check: ({input, document}) => {
-    expectTypeOf(input).toEqualTypeOf<{
+    expectTypeOf(input).branded.toEqualTypeOf<{
       reviewer?: string
       note?: string
       priority?: number
@@ -41,7 +43,8 @@ const requestReview = defineCapability({
     expectTypeOf(input.reviewer).toEqualTypeOf<string | undefined>()
     expectTypeOf(input.priority).toEqualTypeOf<number | undefined>()
     expectTypeOf(input.urgent).toEqualTypeOf<boolean | undefined>()
-    expectTypeOf(document).toEqualTypeOf<CapabilityDocument>()
+    expectTypeOf(input.day).toEqualTypeOf<string>()
+    expectTypeOf(document).toEqualTypeOf<CapabilityTargetDocument>()
     expectTypeOf(input).not.toHaveProperty('unknown')
     return {reviewer: input.reviewer}
   },
@@ -61,7 +64,7 @@ const listArticles = defineCapability({
   description: 'Lists articles.',
   target: 'studio',
   run: async ({input, document}) => {
-    expectTypeOf(input).toEqualTypeOf<{}>()
+    expectTypeOf(input).branded.toEqualTypeOf<{}>()
     expectTypeOf(document).toEqualTypeOf<undefined>()
     return ['a']
   },
@@ -81,9 +84,19 @@ describe('defineCapability', () => {
       title: 'Set limit',
       description: 'Sets the limit.',
       target: 'studio',
-      run: ({input}) => expectTypeOf(input).toEqualTypeOf<{limit?: number}>(),
+      run: ({input}) => expectTypeOf(input).branded.toEqualTypeOf<{limit?: number}>(),
       input: [defineField({name: 'limit', type: 'number'})],
     })
+  })
+
+  test('asks a component for input only when a field is required', () => {
+    type Run<TCapability extends typeof requestReview | typeof listArticles> = ReturnType<
+      typeof useCapability<TCapability['input'], 'studio', Awaited<ReturnType<TCapability['run']>>>
+    >['run']
+
+    expectTypeOf<Run<typeof requestReview>>().toBeCallableWith({day: '2026-12-30'})
+    expectTypeOf<[]>().not.toExtend<Parameters<Run<typeof requestReview>>>()
+    expectTypeOf<[]>().toExtend<Parameters<Run<typeof listArticles>>>()
   })
 
   test('rejects field types without a supported input', () => {

@@ -1,7 +1,7 @@
 import {getErrorMessage} from '../../util/getErrorMessage'
 import {isRecord} from '../../util/isRecord'
 import {CapabilityError} from '../errors'
-import {type AgentTool} from '../types'
+import {type AgentTool, type CapabilityOutcome} from '../types'
 import {validateToolInput} from './validateToolInput'
 
 /**
@@ -30,8 +30,10 @@ const toJsonValue = (value: unknown): unknown => {
   }
 }
 
-const toFailure = (error: unknown): AgentToolFailure => {
+const toFailure = (error: unknown): AgentToolFailure | CapabilityOutcome => {
   if (error instanceof CapabilityError) {
+    // Not a failure: an agent that retries it could do the same thing twice
+    if (error.status === 'unknown') return error.toOutcome()
     return {isError: true, code: error.code, message: error.message}
   }
   if (error instanceof Error && error.name === 'AbortError') {
@@ -58,7 +60,7 @@ export const createExecuteCallback =
       return toJsonValue(await tool.execute(values, {signal: readSignal(options)}))
     } catch (error) {
       const failure = toFailure(error)
-      if (failure.code === 'TOOL_FAILED') {
+      if ('isError' in failure && failure.code === 'TOOL_FAILED') {
         console.error(`The WebMCP tool "${tool.name}" failed`, error)
       }
       return failure

@@ -56,6 +56,18 @@ describe('errors', () => {
     expect(console.error).not.toHaveBeenCalled()
   })
 
+  test('returns an unknown outcome as a result, so that it is not retried', async () => {
+    const execute = () => {
+      throw new CapabilityError('TIMED_OUT', 'It may have been sent', {status: 'unknown'})
+    }
+
+    expect(await createExecuteCallback(createTool({execute}))({})).toEqual({
+      status: 'unknown',
+      code: 'TIMED_OUT',
+      message: 'It may have been sent',
+    })
+  })
+
   test.each([
     ['an error', new TypeError('No such reviewer'), 'No such reviewer'],
     ['a string', 'No such reviewer', 'No such reviewer'],

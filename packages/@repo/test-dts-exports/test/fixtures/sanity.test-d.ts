@@ -134,7 +134,10 @@ import type {
   CapabilityDocument,
   CapabilityDocumentSnapshot,
   CapabilityDocumentTarget,
+  CapabilityEditOptions,
   CapabilityEffect,
+  CapabilityError,
+  CapabilityErrorOptions,
   CapabilityInputField,
   CapabilityInputValues,
   CapabilityOutcome,
@@ -143,6 +146,7 @@ import type {
   CapabilityServices,
   CapabilitySurfaces,
   CapabilityTarget,
+  CapabilityTargetDocument,
   CardinalityOneRelease,
   ChangeConnectorRootProps,
   ChangeIndicatorProps,
@@ -946,6 +950,8 @@ import type {
   RequestErrorClassification,
   RequestErrorReportOptions,
   RequestFailureDiagnostics,
+  requiredField,
+  RequiredInputField,
   ResetEvent,
   ResolvedTemplate,
   ResolvedUploader,
@@ -1667,8 +1673,17 @@ describe('sanity', () => {
   test('CapabilityDocumentTarget', () => {
     expectTypeOf<CapabilityDocumentTarget>().toBeObject()
   })
+  test('CapabilityEditOptions', () => {
+    expectTypeOf<CapabilityEditOptions>().toBeObject()
+  })
   test('CapabilityEffect', () => {
     expectTypeOf<CapabilityEffect>().not.toBeNever()
+  })
+  test('CapabilityError', () => {
+    expectTypeOf<CapabilityError>().not.toBeNever()
+  })
+  test('CapabilityErrorOptions', () => {
+    expectTypeOf<CapabilityErrorOptions>().toBeObject()
   })
   test('CapabilityInputField', () => {
     expectTypeOf<CapabilityInputField>().not.toBeNever()
@@ -1693,6 +1708,9 @@ describe('sanity', () => {
   })
   test('CapabilityTarget', () => {
     expectTypeOf<CapabilityTarget>().not.toBeNever()
+  })
+  test('CapabilityTargetDocument', () => {
+    expectTypeOf<CapabilityTargetDocument>().toBeObject()
   })
   test('CardinalityOneRelease', () => {
     expectTypeOf<CardinalityOneRelease>().not.toBeNever()
@@ -4116,6 +4134,12 @@ describe('sanity', () => {
   })
   test('RequestFailureDiagnostics', () => {
     expectTypeOf<RequestFailureDiagnostics>().toBeObject()
+  })
+  test('requiredField', () => {
+    expectTypeOf<typeof requiredField>().not.toBeNever()
+  })
+  test('RequiredInputField', () => {
+    expectTypeOf<RequiredInputField<any>>().not.toBeNever()
   })
   test('ResetEvent', () => {
     expectTypeOf<ResetEvent>().not.toBeNever()

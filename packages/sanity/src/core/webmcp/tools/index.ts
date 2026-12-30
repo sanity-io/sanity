@@ -7,7 +7,7 @@ import {createGetContextTool} from './getContext'
 import {createGetDocumentTool} from './getDocument'
 import {createListActionsTool} from './listActions'
 import {createOpenTool} from './open'
-import {createRunActionTool} from './runAction'
+import {createRequestActionTool} from './requestAction'
 
 /**
  * The tools every Studio offers.
@@ -23,5 +23,5 @@ export const agentToolFactories: readonly AgentToolFactory[] = [
   createCreateDocumentTool,
   createEditDocumentTool,
   createListActionsTool,
-  createRunActionTool,
+  createRequestActionTool,
 ]

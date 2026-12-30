@@ -919,6 +919,8 @@ export {type ValidateDocumentOptions, validateDocument} from '../core/validation
 export {type SystemVariant} from '../core/variants/types'
 export {SANITY_VERSION} from '../core/version'
 export {defineCapability} from '../core/webmcp/defineCapability'
+export {CapabilityError, type CapabilityErrorOptions} from '../core/webmcp/errors'
+export {requiredField} from '../core/webmcp/input/requiredField'
 export {useAgentTool} from '../core/webmcp/surfaces/useAgentTool'
 export {useCapability} from '../core/webmcp/surfaces/useCapability'
 export {
@@ -931,6 +933,7 @@ export {
   type CapabilityDocument,
   type CapabilityDocumentSnapshot,
   type CapabilityDocumentTarget,
+  type CapabilityEditOptions,
   type CapabilityEffect,
   type CapabilityInputField,
   type CapabilityInputValues,
@@ -940,7 +943,9 @@ export {
   type CapabilityServices,
   type CapabilitySurfaces,
   type CapabilityTarget,
+  type CapabilityTargetDocument,
   type InferCapabilityInput,
+  type RequiredInputField,
   type UseCapabilityResult,
 } from '../core/webmcp/types'
 export {

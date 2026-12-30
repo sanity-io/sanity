@@ -37,17 +37,33 @@ export interface CapabilityInputValues {
  * @beta
  */
 export type CapabilityInputField = IntrinsicDefinitions[keyof CapabilityInputValues] &
-  FieldDefinitionBase
+  FieldDefinitionBase & {
+    /** Set by `requiredField`. */
+    required?: true
+  }
 
 /**
- * The input object described by a list of fields. Every property is optional: `defineField` keeps
- * the name and type of a field, but `rule.required()` runs at runtime and leaves no trace in the
- * types. `run` is only called with input that passed validation.
+ * An input field, as returned by `requiredField`.
+ *
+ * @beta
+ */
+export type RequiredInputField<TField extends CapabilityInputField = CapabilityInputField> =
+  TField & {required: true}
+
+/**
+ * The input object described by a list of fields. A property is optional unless its field comes from
+ * `requiredField`: `rule.required()` runs at runtime and leaves no trace in the types.
  *
  * @beta
  */
 export type InferCapabilityInput<TFields extends readonly CapabilityInputField[]> = {
-  [TField in TFields[number] as TField['name']]?: CapabilityInputValues[TField['type']]
+  [
+    TField in TFields[number] as TField extends {required: true} ? TField['name'] : never
+  ]: CapabilityInputValues[TField['type']]
+} & {
+  [
+    TField in TFields[number] as TField extends {required: true} ? never : TField['name']
+  ]?: CapabilityInputValues[TField['type']]
 }
 
 /**
@@ -71,6 +87,7 @@ export type CapabilityAvailability =
 
 /** @beta */
 export interface CapabilityDocumentTarget {
+  /** A published, draft or version id. A draft or version id also selects that `version`. */
   documentId: string
   documentType: string
   /** `drafts`, `published` or a release id. Defaults to the perspective selected at the start. */
@@ -83,12 +100,15 @@ export interface CapabilityDocumentSnapshot {
   id: string
   type: string
   /** The version the capability reads and writes: `drafts`, `published` or a release id. */
-  target: string
+  version: string
+  /**
+   * What the editor shows for `version`. For `drafts` without a draft, that is the published
+   * document. `null` when there is nothing yet.
+   */
+  current: SanityDocument | null
   draft: SanityDocument | null
   published: SanityDocument | null
-  /** The document in the targeted release, when the target is a release. */
-  version: SanityDocument | null
-  /** The `_rev` of the targeted version, `null` when it does not exist. */
+  /** The `_rev` of `current`. */
   revision: string | null
 }
 
@@ -106,12 +126,39 @@ export interface CapabilityPatch {
 }
 
 /** @beta */
+export interface CapabilityEditOptions {
+  /**
+   * Also writes fields that the schema makes `readOnly` or `hidden`, for values that only code may
+   * set. Permissions, locks and the revision are still checked.
+   *
+   * @defaultValue `false`
+   */
+  ignoreReadOnly?: boolean
+}
+
+/** @beta */
 export interface CapabilityDocument extends CapabilityDocumentSnapshot {
   /**
-   * Edits the targeted version with the Studio's own guards. Resolves once the change is saved, and
-   * rejects when a guard blocks it.
+   * Edits `version` with the Studio's own guards. Resolves once the change is saved, and rejects
+   * with a `CapabilityError` when a guard blocks it. The snapshot itself does not change.
+   *
+   * A type with `liveEdit` can only be edited as the target of a `consequential` capability.
    */
-  edit: (patches: CapabilityPatch[]) => Promise<{revision: string}>
+  edit: (patches: CapabilityPatch[], options?: CapabilityEditOptions) => Promise<{revision: string}>
+}
+
+/**
+ * The document a capability was called for, and so the one a person approved.
+ *
+ * @beta
+ */
+export interface CapabilityTargetDocument extends CapabilityDocument {
+  /**
+   * Publishes the draft with the Studio's own guards: permissions, validation and the revision that
+   * was approved, or that this call's own edits led to. Only for `consequential` capabilities. It
+   * runs even if the Studio has replaced or removed its Publish action.
+   */
+  publish: () => Promise<{revision: string}>
 }
 
 /** @beta */
@@ -120,8 +167,10 @@ export interface CapabilityCheckContext<
   TTarget extends CapabilityTarget,
 > {
   /** Not validated yet, and empty while the UI only wants to know whether to offer the action. */
-  input: InferCapabilityInput<TFields>
+  input: Partial<InferCapabilityInput<TFields>>
   document: TTarget extends 'document' ? CapabilityDocumentSnapshot : undefined
+  /** Decides what is offered. It is not access control: the dataset's permissions are. */
+  currentUser: CurrentUser | null
 }
 
 /** @beta */
@@ -129,17 +178,22 @@ export interface CapabilityRunContext<
   TFields extends readonly CapabilityInputField[],
   TTarget extends CapabilityTarget,
 > {
-  /** Validated against the input fields. */
+  /** Initial values filled in, then validated against the input fields. */
   input: InferCapabilityInput<TFields>
-  document: TTarget extends 'document' ? CapabilityDocument : undefined
+  document: TTarget extends 'document' ? CapabilityTargetDocument : undefined
 }
 
 /** @beta */
 export interface CapabilityServices {
+  /** Skips the Studio's guards. Prefer `document.edit` for documents. */
   getClient: (options: WorkspaceClientOptions) => SanityClient
+  /** Another document, with the same guards. `documentType` is looked up when left out. */
+  getDocument: (
+    target: Omit<CapabilityDocumentTarget, 'documentType'> & {documentType?: string},
+  ) => Promise<CapabilityDocument>
   schema: Schema
   currentUser: CurrentUser | null
-  /** Aborted when the caller cancels. */
+  /** Aborted when the caller cancels, and when the workspace closes or the user signs out. */
   signal: AbortSignal
 }
 
@@ -148,7 +202,10 @@ export interface CapabilitySurfaces<
   TFields extends readonly CapabilityInputField[],
   TTarget extends CapabilityTarget,
 > {
-  /** The document action. `false` leaves it out. */
+  /**
+   * The document action. `false` leaves it out. Otherwise the agent tool follows it: where
+   * `document.actions` removes the action, agents cannot run the capability either.
+   */
   documentAction?: false | {tone?: ButtonTone; icon?: ComponentType | ReactNode}
   /** The tool offered to browser agents. `false` leaves it out. */
   agent?:
@@ -172,7 +229,10 @@ export interface CapabilityDefinition<
   TTarget extends CapabilityTarget = CapabilityTarget,
   TResult = unknown,
 > {
-  /** Lowercase letters, digits and underscores. Unique in the workspace. */
+  /**
+   * Lowercase letters, digits and underscores, at most 64. Must not start with `studio_`. If two
+   * capabilities share a name, both keep working in the Studio, but agents get neither.
+   */
   name: string
   title: string
   /** Tells an agent when to use the capability. Written in English. */
@@ -182,10 +242,14 @@ export interface CapabilityDefinition<
   documentTypes?: TTarget extends 'document' ? readonly string[] : never
   /** @defaultValue `consequential` */
   effect?: CapabilityEffect
+  /** A field of a document capability cannot be named `documentId` or `version`. */
   input?: TFields
   /** Must be synchronous and pure: the UI calls it while rendering. */
   check?(context: CapabilityCheckContext<TFields, TTarget>): CapabilityAvailability
-  /** Returns a value that can be serialised as JSON. */
+  /**
+   * Returns a value that can be serialised as JSON. Throw a `CapabilityError` to refuse. Any other
+   * error counts as `unknown`, unless `effect` is `none`.
+   */
   run(
     context: CapabilityRunContext<TFields, TTarget>,
     services: CapabilityServices,
@@ -210,19 +274,19 @@ export interface Capability<
 /**
  * How a call ended:
  * - `completed`: `run` returned.
- * - `blocked`: nothing was written. `code` is stable, `message` is for people.
- * - `started`: the action began and does not report when it ends.
+ * - `blocked`: nothing was written.
  * - `needs_user`: the user has to finish it in the Studio.
- * - `unknown`: the request may or may not have reached the server.
+ * - `unknown`: something may have been written. Look before trying again.
+ *
+ * `code` is stable, `message` says what to do.
  *
  * @beta
  */
 export type CapabilityOutcome<TResult = unknown> =
   | {status: 'completed'; result: TResult}
   | {status: 'blocked'; code: string; message: string}
-  | {status: 'started'; message: string}
   | {status: 'needs_user'; message: string}
-  | {status: 'unknown'; message: string}
+  | {status: 'unknown'; code: string; message: string}
 
 /** @beta */
 export interface UseCapabilityResult<
@@ -231,7 +295,12 @@ export interface UseCapabilityResult<
 > {
   availability: CapabilityAvailability
   isRunning: boolean
-  run: (input?: InferCapabilityInput<TFields>) => Promise<CapabilityOutcome<TResult>>
+  /** The input can be left out unless it has a required field. */
+  run: (
+    ...args: {} extends InferCapabilityInput<TFields>
+      ? [input?: InferCapabilityInput<TFields>]
+      : [input: InferCapabilityInput<TFields>]
+  ) => Promise<CapabilityOutcome<TResult>>
 }
 
 /**
@@ -289,12 +358,13 @@ export interface Registry<TItem> {
 /** @internal */
 export interface ConfirmationRequest {
   title: string
-  description: string
-  document?: {id: string; type: string; target: string; revision: string | null}
+  /** The input as it will be used, so that the user sees what they approve. */
+  input: {title: string; value: unknown}[]
+  document?: CapabilityDocumentSnapshot
 }
 
 /** @internal */
-export type ConfirmationDecision = 'approved' | 'declined'
+export type ConfirmationDecision = 'approved' | 'declined' | 'timed_out'
 
 /** @internal */
 export interface PendingConfirmation {
@@ -304,7 +374,7 @@ export interface PendingConfirmation {
 
 /** @internal */
 export interface ConfirmationController {
-  /** Rejects when `signal` aborts. */
+  /** Closes the dialog and rejects when `signal` aborts. */
   request: (
     request: ConfirmationRequest,
     options: {signal: AbortSignal},
@@ -314,13 +384,28 @@ export interface ConfirmationController {
 }
 
 /** @internal */
-export interface DocumentServiceTarget extends Omit<CapabilityDocumentTarget, 'documentType'> {
-  /** Looked up in the dataset when left out. */
-  documentType?: string
+export type DocumentServiceTarget = Parameters<CapabilityServices['getDocument']>[0]
+
+/** @internal */
+export interface ResolveDocumentOptions {
+  /**
+   * With `write`, rejects a version that cannot be edited, before anyone is asked to confirm. With
+   * `read`, `edit` and `publish` reject.
+   */
+  access: 'read' | 'write'
+  /**
+   * The revision a person approved. Without it, `publish` and edits to published content reject.
+   * With it, everything rejects once the document has moved on for another reason than this
+   * document's own edits.
+   */
+  approval?: {revision: string | null}
+  signal: AbortSignal
 }
 
 /** @internal */
 export interface CreateDocumentOptions {
+  /** A published id. Generated when left out. */
+  documentId?: string
   templateId: string
   templateParameters?: Record<string, unknown>
   value?: Record<string, unknown>
@@ -331,49 +416,42 @@ export interface DocumentService {
   /** Emits a snapshot for the UI. `null` while the document is loading. */
   observe: (target: CapabilityDocumentTarget) => Observable<CapabilityDocumentSnapshot | null>
   /** Reads the current state. Rejects with a `CapabilityError` when the target is not usable. */
-  resolve: (target: DocumentServiceTarget) => Promise<CapabilityDocument>
-  /** Creates a draft from a template the user may use. */
+  resolve: (
+    target: DocumentServiceTarget,
+    options: ResolveDocumentOptions,
+  ) => Promise<CapabilityTargetDocument>
+  /** Creates a draft from a template that `document.newDocumentOptions` offers the user. */
   create: (options: CreateDocumentOptions) => Promise<CapabilityDocument>
 }
 
 /** @internal */
-export type StudioActionKind = 'builtin' | 'capability' | 'bridged'
-
-/** @internal */
-export interface StudioActionSummary {
-  /** Unique across providers. */
+export interface DocumentActionSummary {
+  /** Valid while the document stays open. */
   id: string
-  kind: StudioActionKind
   title: string
-  effect: CapabilityEffect
   availability: CapabilityAvailability
 }
 
-/** @internal */
-export interface StudioActionProvider {
-  kind: StudioActionKind
-  list: (target: DocumentServiceTarget) => Promise<StudioActionSummary[]>
-  run: (
-    actionId: string,
-    options: {target: DocumentServiceTarget; input: Record<string, unknown>; signal: AbortSignal},
-  ) => Promise<CapabilityOutcome>
+/**
+ * A document that is open and visible in the Studio, with the state only its pane knows.
+ *
+ * @internal
+ */
+export interface OpenDocument {
+  /** The published id. */
+  documentId: string
+  documentType: string
+  /** `drafts`, `published` or a release id. */
+  version: string
+  /** The selected variant, by name. Document actions are not offered while there is one. */
+  variant: string | null
+  /** The field the user focused last, also after it lost focus. */
+  getFocusPath: () => string | null
+  /** Leaves out the actions of capabilities, which have a tool of their own, and excluded ones. */
+  listActions: () => DocumentActionSummary[]
+  /** Points the user to the Studio's own button. Never presses it. */
+  requestAction: (actionId: string) => CapabilityOutcome<never>
 }
-
-/** @internal */
-export type BuiltinActionName = 'publish' | 'unpublish' | 'discardChanges' | 'delete'
-
-/** @internal */
-export interface BuiltinAction {
-  name: BuiltinActionName
-  title: string
-  effect: CapabilityEffect
-  /** Runs before the user is asked to confirm, and again afterwards. */
-  check: (document: CapabilityDocument) => Promise<CapabilityAvailability>
-  run: (document: CapabilityDocument, options: {signal: AbortSignal}) => Promise<CapabilityOutcome>
-}
-
-/** @internal */
-export type BuiltinActionFactory = (runtime: WebMcpRuntime) => BuiltinAction
 
 /**
  * What the user has in front of them. Read it when a call starts, never earlier.
@@ -405,8 +483,7 @@ export interface WebMcpRuntime {
   >(
     options: RunCapabilityOptions<TFields, TTarget, TResult>,
   ) => Promise<CapabilityOutcome<TResult>>
-  /** Sources of the actions `studio_list_actions` offers. */
-  actionProviders: Registry<StudioActionProvider>
+  openDocuments: Registry<OpenDocument>
   /** Tools of mounted components, from `useAgentTool`. */
   componentTools: Registry<AgentTool>
 }

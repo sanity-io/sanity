@@ -1,13 +1,44 @@
 import {type DocumentActionComponent} from '../../config/document/actions'
 import {type Capability} from '../types'
 
+const documentActions = new WeakMap<Capability, DocumentActionComponent>()
+
+/** Renders no button yet. */
+const createDocumentAction = (_capability: Capability): DocumentActionComponent => {
+  const useCapabilityAction: DocumentActionComponent = () => null
+  return useCapabilityAction
+}
+
 /**
- * The document actions of the capabilities that apply to a document type. Must return the same
- * component for the same capability every time, or the action remounts. Returns none yet.
+ * The document action of a capability, or `null` when it has none. It is the same component every
+ * time: a new one would remount the action, and `runCapability` looks for it in the actions that the
+ * Studio's config resolved.
+ *
+ * @internal
+ */
+export const getCapabilityDocumentAction = (
+  capability: Capability,
+): DocumentActionComponent | null => {
+  if (capability.target !== 'document' || capability.surfaces?.documentAction === false) return null
+
+  const existing = documentActions.get(capability)
+  if (existing) return existing
+
+  const documentAction = createDocumentAction(capability)
+  documentActions.set(capability, documentAction)
+  return documentAction
+}
+
+/**
+ * The document actions of the capabilities that apply to a document type.
  *
  * @internal
  */
 export const getCapabilityDocumentActions = (
-  _capabilities: readonly Capability[],
-  _schemaType: string,
-): DocumentActionComponent[] => []
+  capabilities: readonly Capability[],
+  schemaType: string,
+): DocumentActionComponent[] =>
+  capabilities
+    .filter(({documentTypes}) => !documentTypes || documentTypes.includes(schemaType))
+    .map(getCapabilityDocumentAction)
+    .filter((documentAction) => documentAction !== null)

@@ -1,7 +1,5 @@
-import {createBuiltinActionProvider} from '../builtins'
 import {createDocumentService} from '../documents/createDocumentService'
-import {type AgentTool, type StudioActionProvider, type WebMcpRuntime} from '../types'
-import {createCapabilityActionProvider} from './capabilityActionProvider'
+import {type AgentTool, type OpenDocument, type WebMcpRuntime} from '../types'
 import {createConfirmationController} from './confirmation'
 import {createRegistry} from './createRegistry'
 import {runCapability} from './runCapability'
@@ -19,11 +17,9 @@ export const createWebMcpRuntime = (options: WebMcpRuntimeOptions): WebMcpRuntim
     documents: createDocumentService(options),
     confirmation: createConfirmationController(),
     runCapability: (runOptions) => runCapability(runtime, runOptions),
-    actionProviders: createRegistry<StudioActionProvider>(),
+    openDocuments: createRegistry<OpenDocument>(),
     componentTools: createRegistry<AgentTool>(),
   }
-  runtime.actionProviders.register(createBuiltinActionProvider(runtime))
-  runtime.actionProviders.register(createCapabilityActionProvider(runtime))
 
   return runtime
 }

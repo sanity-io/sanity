@@ -112,9 +112,8 @@ describe('createCapabilityTool', () => {
 
   test.each<CapabilityOutcome>([
     completed,
-    {status: 'started', message: 'Started'},
     {status: 'needs_user', message: 'Finish it in the Studio'},
-    {status: 'unknown', message: 'It may have been saved'},
+    {status: 'unknown', code: 'RUN_FAILED', message: 'It may have been saved'},
   ])('returns the outcome $status', async (outcome) => {
     const tool = createCapabilityTool(documentCapability, createRuntime(outcome))
 
