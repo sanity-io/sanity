@@ -105,7 +105,8 @@ const assertActionOffered = (
     versionType: getDocumentVersionType({
       isVersionDocument: releaseId !== undefined,
       isScheduledDraft: Boolean(release && isCardinalityOneRelease(release)),
-      perspectiveName: version,
+      // The pane shows a live document without a perspective, although its version is `published`
+      perspectiveName: workspace.schema.get(type)?.liveEdit ? undefined : version,
       draftsEnabled: workspace.document.drafts.enabled,
     }),
   })

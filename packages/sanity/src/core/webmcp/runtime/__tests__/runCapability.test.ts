@@ -1,10 +1,10 @@
 import {type ReleaseDocument} from '@sanity/client'
-import {defineField} from '@sanity/types'
+import {defineField, defineType} from '@sanity/types'
 import {NEVER} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, test, vi} from 'vitest'
 
 import {getMockWorkspace} from '../../../../../test/testUtils/getMockWorkspaceFromConfig'
-import {type SingleWorkspace} from '../../../config/types'
+import {type DocumentActionsResolver, type SingleWorkspace} from '../../../config/types'
 import {perspectiveContextValueMock} from '../../../perspective/__mocks__/usePerspective.mock'
 import {type DocumentStore} from '../../../store/document/document-store'
 import {type GrantsStore} from '../../../store/grants/types'
@@ -228,6 +228,27 @@ describe('the document action', () => {
       expect.anything(),
       expect.objectContaining({documentId: 'a', schemaType: 'author', versionType, releaseId}),
     )
+  })
+})
+
+describe('the document action of a type with live edit', () => {
+  test('is found when the Studio offers it for drafts only', async () => {
+    const liveType = defineType({
+      name: 'author',
+      type: 'document',
+      liveEdit: true,
+      fields: [defineField({name: 'name', type: 'string'})],
+    })
+    const capability = defineForDocument({effect: 'modifies'})
+    const actions = vi.fn<DocumentActionsResolver>((_previous, {versionType}) =>
+      versionType === 'draft' ? [getCapabilityDocumentAction(capability)!] : [],
+    )
+    const {call} = await setup(capability, {
+      config: {schema: {types: [liveType]}, document: {actions}},
+      document: createDocument({version: 'published'}),
+    })
+
+    expect(await call()).toMatchObject({status: 'completed'})
   })
 })
 
