@@ -1,10 +1,8 @@
+import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {Menu, MenuButton, type MenuButtonProps, MenuItem} from '@sanity/ui/menu'
 import {
   type ChangeEvent,
-  type FocusEvent,
   type KeyboardEvent,
-  type PointerEvent,
   type ReactNode,
   type Ref,
   type RefObject,
@@ -15,28 +13,25 @@ import {
 } from 'react'
 import {Box, Flex, Text, VStack, Eyebrow, Button, SearchInput} from 'ui5'
 
-import {cx} from '../../util/cx'
-import * as redesignStyles from '../redesign.module.css'
-import * as themeStyles from '../themeTokens.module.css'
+import {VisionMenu, VisionMenuButton, VisionMenuItem} from '../VisionMenu'
 import * as styles from './OptionMenu.module.css'
-
-const OPTION_MENU_POPOVER = {
-  animate: true,
-  constrainSize: true,
-  portal: true,
-  tone: 'default',
-} as const satisfies MenuButtonProps['popover']
 
 /** Fits the menu to its labels, between a minimum and a maximum, and scrolls the rest */
 const MENU_STYLE = {
   width: 'max-content',
   minWidth: 'min(240px, calc(100vw - 24px))',
-  maxWidth: 'min(360px, calc(100vw - 24px))',
-  overflow: 'auto',
+  maxWidth: 'min(400px, calc(100vw - 24px))',
 } as const
 
-/** The keys `@sanity/ui`'s menu answers with a focus move, also when they are pressed in the search */
-const MENU_FOCUS_KEYS = new Set(['ArrowDown', 'ArrowUp', 'End', 'Home', 'Tab'])
+/**
+ * The menu answers these with a move to the first or last item. In the search they move the
+ * caret instead.
+ */
+const SEARCH_CARET_KEYS = new Set(['End', 'Home'])
+
+function keepCaretKeysInSearch(event: KeyboardEvent<HTMLDivElement>) {
+  if (SEARCH_CARET_KEYS.has(event.key)) event.stopPropagation()
+}
 
 interface OptionMenuButtonProps {
   /** Id of the trigger, which the field's label points at */
@@ -70,7 +65,7 @@ interface OptionMenuButtonProps {
  * The trigger and menu shared by the Options pickers (dataset, perspective, variants), laid out
  * like the navbar's perspective menu: a search field pinned at the top that takes focus when
  * the menu opens, then sections of items that size the menu between a minimum and a maximum
- * width. Every trigger has the same size and tone, so the pickers line up on the grid.
+ * width. Every trigger has the same size and level, so the pickers line up on the grid.
  */
 export function OptionMenuButton({
   id,
@@ -87,36 +82,17 @@ export function OptionMenuButton({
   const [open, setOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
   const searchRef = useRef<HTMLInputElement>(null)
+  const searchBoxRef = useRef<HTMLDivElement>(null)
   const [foldHeight, setFoldHeight] = useState<number | undefined>(undefined)
+  const [searchHeight, setSearchHeight] = useState<number | undefined>(undefined)
   const hasSearch = searchPlaceholder !== undefined
 
-  // The search field takes focus before the opened menu is painted, so focus never shows
-  // anywhere else first, and keeps it until the user moves it. `@sanity/ui`'s menu focuses its
-  // selected item (or, after a keyboard open, its first) on its own a frame after a re-render
-  // that follows the opening, at no fixed delay the field could wait out: until the first key
-  // or pointer input in the menu, a focus move onto an item is that one, and the field takes
-  // focus back.
+  // The open state is set as the menu opens, and rendered after the menu (and the item a
+  // keyboard opening focuses) is shown: the search takes focus from there before the menu is
+  // painted, so focus never shows anywhere else first.
   useLayoutEffect(() => {
     if (open) searchRef.current?.focus({preventScroll: true})
   }, [open])
-  const focusMovedByUserRef = useRef(false)
-  const handleMenuFocus = useCallback(
-    (event: FocusEvent<HTMLDivElement>) => {
-      const search = searchRef.current
-      if (!hasSearch || !search || focusMovedByUserRef.current || event.target === search) return
-      search.focus({preventScroll: true})
-    },
-    [hasSearch],
-  )
-  const handleMenuPointer = useCallback((event: PointerEvent<HTMLDivElement>) => {
-    if (event.target !== searchRef.current) focusMovedByUserRef.current = true
-  }, [])
-  const handleMenuKeyDown = useCallback((event: KeyboardEvent<HTMLDivElement>) => {
-    // Typing in the search moves no focus; only the keys the menu turns into a focus move do
-    if (event.target !== searchRef.current || MENU_FOCUS_KEYS.has(event.key)) {
-      focusMovedByUserRef.current = true
-    }
-  }, [])
 
   // Measured once per opening, before the menu is painted, so it never shows at another height
   // first; it keeps the height while the search filters the items, and through the fade-out,
@@ -134,20 +110,28 @@ export function OptionMenuButton({
     setFoldHeight(Math.ceil(bottom + menu.scrollTop))
   }, [open, foldRef])
 
+  // The search covers the top of the scrolling items, so a keyboard move up scrolls an item to
+  // sit below it. Measured on each opening, as the fold is.
+  useLayoutEffect(() => {
+    if (!open || !hasSearch) return
+    const height = searchBoxRef.current?.offsetHeight
+    if (height !== undefined) setSearchHeight(height)
+  }, [open, hasSearch])
+
   const handleOpen = useCallback(() => {
-    focusMovedByUserRef.current = false
     setOpen(true)
     onOpen?.()
   }, [onOpen])
   const handleClose = useCallback(() => setOpen(false), [])
 
   return (
-    <MenuButton
+    <VisionMenuButton
       button={
         <Button
           className={styles.trigger}
           data-testid={`${testId}-select`}
           iconEnd={ChevronDownIcon}
+          id={id}
           // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
           level="secondary"
           value={value}
@@ -159,25 +143,29 @@ export function OptionMenuButton({
           </Box>
         </Button>
       }
-      id={id}
       menu={
-        <Menu
-          className={cx(redesignStyles.popoverScroll, themeStyles.themeTokens)}
+        <VisionMenu
+          className={styles.menu}
           data-testid={`${testId}-menu`}
-          gap={0}
-          onFocus={handleMenuFocus}
-          onKeyDownCapture={handleMenuKeyDown}
-          onPointerDownCapture={handleMenuPointer}
-          onPointerMoveCapture={handleMenuPointer}
-          padding={0}
           ref={menuRef}
-          // Width is inline so it wins over the menu's own `min-width: 0`. Display stays the
-          // component's: a stylesheet `display` ties `@sanity/ui`'s `:not([hidden])` rule and
-          // loses in a production build.
-          style={foldHeight === undefined ? MENU_STYLE : {...MENU_STYLE, maxHeight: foldHeight}}
+          // Inline, so the fold height wins over the menu's own maximum height
+          style={{
+            ...MENU_STYLE,
+            scrollPaddingTop: searchHeight,
+            ...(foldHeight === undefined ? undefined : {maxHeight: foldHeight}),
+          }}
         >
           {hasSearch && (
-            <Box borderBottom flexShrink={0} padding={2}>
+            // A flex box: Firefox lays a ui5 search input in a block box out over the box's
+            // padding, which collapses the box to the input's height
+            <Flex
+              borderBottom
+              className={styles.search}
+              flexShrink={0}
+              onKeyDown={keepCaretKeysInSearch}
+              padding={2}
+              ref={searchBoxRef}
+            >
               <SearchInput
                 data-testid={`${testId}-search`}
                 onChange={(event: ChangeEvent<HTMLInputElement>) =>
@@ -187,18 +175,14 @@ export function OptionMenuButton({
                 ref={searchRef}
                 value={searchQuery}
               />
-            </Box>
+            </Flex>
           )}
           <Flex flexDirection="column">{children}</Flex>
-        </Menu>
+        </VisionMenu>
       }
       onClose={handleClose}
       onOpen={handleOpen}
-      popover={{
-        ...OPTION_MENU_POPOVER,
-        fallbackPlacements: ['top-start'],
-        placement: 'bottom-start',
-      }}
+      placement="bottom-start"
     />
   )
 }
@@ -298,7 +282,7 @@ interface OptionMenuItemProps extends OptionItemContentProps {
   onClick: () => void
 }
 
-/** A radio item of an Options picker's menu */
+/** A radio item of an Options picker's menu, checked like the result view menu's */
 export function OptionMenuItem({
   testId,
   title,
@@ -308,17 +292,17 @@ export function OptionMenuItem({
   onClick,
 }: OptionMenuItemProps) {
   return (
-    <MenuItem
+    <VisionMenuItem
       aria-checked={selected}
+      className={styles.item}
       data-testid={testId}
+      iconRight={selected ? CheckmarkIcon : undefined}
       onClick={onClick}
-      padding={1}
-      pressed={selected}
       role="menuitemradio"
-      selected={selected}
-    >
-      <OptionItemContent icon={icon} subtitle={subtitle} title={title} />
-    </MenuItem>
+      start={icon}
+      subtext={subtitle && <span title={subtitle}>{subtitle}</span>}
+      text={title}
+    />
   )
 }
 

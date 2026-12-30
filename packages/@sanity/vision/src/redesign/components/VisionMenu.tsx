@@ -8,6 +8,7 @@ import {
   type MouseEvent,
   type PointerEvent,
   type ReactElement,
+  type ReactNode,
   type ToggleEvent,
   use,
   useId,
@@ -223,6 +224,8 @@ export interface VisionMenuItemProps extends Omit<
   /** `menuitemradio` or `menuitemcheckbox` for an option that `aria-checked` marks as chosen */
   role?: 'menuitem' | 'menuitemradio' | 'menuitemcheckbox'
   icon?: ComponentType
+  /** Shown before the text in place of `icon`, for a node that is not an icon, like an avatar */
+  start?: ReactNode
   /** An icon at the end of the item, like the checkmark of the chosen option */
   iconRight?: ComponentType
   /** Why the item is disabled, shown in a tooltip on the item */
@@ -238,8 +241,19 @@ export interface VisionMenuItemProps extends Omit<
  * button ignores, so the arrow keys would stop at it.
  */
 export function VisionMenuItem(props: VisionMenuItemProps) {
-  const {className, disabled, disabledReason, icon, iconRight, onClick, role, text, tone, ...rest} =
-    props
+  const {
+    className,
+    disabled,
+    disabledReason,
+    icon,
+    iconRight,
+    onClick,
+    role,
+    start,
+    text,
+    tone,
+    ...rest
+  } = props
 
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
     if (disabled) return
@@ -261,7 +275,7 @@ export function VisionMenuItem(props: VisionMenuItemProps) {
       density="regular"
       end={iconRight && <Icon icon={iconRight} size={1} />}
       onClick={handleClick}
-      start={icon && <Icon icon={icon} size={1} />}
+      start={start ?? (icon && <Icon icon={icon} size={1} />)}
       text={text}
       {...rest}
       // `Menu.Button` always renders `role="menuitem"`. React leaves an attribute it rendered
