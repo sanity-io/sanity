@@ -195,7 +195,12 @@ minimumReleaseAgeExclude:
   # Whole packages whose releases are routinely younger than the age gate when Renovate bumps them
   # (the packages and their lockstep platform binaries and helpers), so later bumps install too
   - '@isaacs/nonrecursive-glob-match'
+  - '@microsoft/api-extractor'
+  - '@microsoft/api-extractor-model'
   - '@oxc-project/types'
+  - '@rushstack/node-core-library'
+  - '@rushstack/terminal'
+  - '@rushstack/ts-command-line'
   - '@sentry/browser'
   - '@sentry/browser-utils'
   - '@sentry/core'
@@ -241,6 +246,7 @@ minimumReleaseAgeExclude:
   - 'knip'
   - 'minimatch'
   - 'oxc-parser'
+  - 'package-manager-detector'
   - 'path-scurry'
   - 'rimraf'
   - 'storybook'
