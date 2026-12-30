@@ -16,7 +16,8 @@ import {
   type WebMcpRuntime,
 } from '../types'
 import {createNewDocument} from './createNewDocument'
-import {createSnapshot, type DocumentPair, withDocumentPair} from './documentPair'
+import {createSnapshot} from './createSnapshot'
+import {type DocumentPair, withDocumentPair} from './documentPair'
 import {
   type DocumentFacts,
   fetchDocumentFacts,

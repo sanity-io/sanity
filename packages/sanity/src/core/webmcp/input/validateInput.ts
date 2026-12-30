@@ -15,7 +15,8 @@ import {
 } from './compileInputFields'
 import {describeOptions} from './describeOptions'
 
-type InputIssue = Extract<InputValidationResult, {isValid: false}>['issues'][number]
+/** @internal */
+export type InputIssue = Extract<InputValidationResult, {isValid: false}>['issues'][number]
 type InputValues = Record<string, unknown>
 type Workspace = ReturnType<WebMcpRuntime['getStudioState']>['workspace']
 
@@ -94,7 +95,12 @@ const settleInTime = <T>(promise: Promise<T>, signal: AbortSignal | undefined): 
   )
 }
 
-const resolveDefaults = async (
+/**
+ * The initial values of the fields that `values` leaves out. Rejects only when `signal` aborts.
+ *
+ * @internal
+ */
+export const resolveDefaults = async (
   values: InputValues,
   {fields}: CompiledInput,
   workspace: Workspace,

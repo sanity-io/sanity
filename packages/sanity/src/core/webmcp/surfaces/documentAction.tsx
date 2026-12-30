@@ -1,11 +1,12 @@
 import {type DocumentActionComponent} from '../../config/document/actions'
 import {type Capability} from '../types'
+import {useCapabilityDocumentAction} from './useCapabilityDocumentAction'
 
 const documentActions = new WeakMap<Capability, DocumentActionComponent>()
 
-/** Renders no button yet. */
-const createDocumentAction = (_capability: Capability): DocumentActionComponent => {
-  const useCapabilityAction: DocumentActionComponent = () => null
+const createDocumentAction = (capability: Capability): DocumentActionComponent => {
+  const useCapabilityAction: DocumentActionComponent = (props) =>
+    useCapabilityDocumentAction(capability, props)
   return useCapabilityAction
 }
 
