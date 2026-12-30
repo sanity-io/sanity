@@ -38,16 +38,17 @@ export async function renderDocumentList(
   }
   const params = {listKey: crypto.randomUUID()}
   const perspective = options.perspective ?? ['drafts']
+  const initialProps: {searchQuery: string | null} = {searchQuery: null}
 
   return renderHook(
-    () =>
+    ({searchQuery}) =>
       useDocumentList({
         client,
         filter: options.filter ?? '_type == "book"',
         params,
         perspective,
-        searchQuery: null,
+        searchQuery,
       }),
-    {wrapper},
+    {wrapper, initialProps},
   )
 }

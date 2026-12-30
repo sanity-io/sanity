@@ -84,8 +84,10 @@ describe('DocumentListPaneContent', () => {
       await renderDocumentListPaneContent({isLoading: true, isConnected: undefined})
       expect(screen.queryAllByTestId('default-preview')).toHaveLength(0)
 
-      await advance(300)
+      await advance(299)
+      expect(screen.queryAllByTestId('default-preview')).toHaveLength(0)
 
+      await advance(1)
       expect(screen.queryAllByTestId('default-preview').length).toBeGreaterThan(0)
       expect(rowLinks()).toHaveLength(0)
     })

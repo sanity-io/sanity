@@ -164,6 +164,26 @@ describe('useDocumentList', () => {
       expect(result.current.items.map((item) => item._id)).toEqual(['dune'])
     })
 
+    it('waits one second before the first automatic retry, and a second longer before each one after', async () => {
+      const {client, searches} = createListTestClient({
+        respond: failSearchesWith(clientError(403)),
+      })
+
+      await renderDocumentList(client, {fakeTimers: true})
+      await settle()
+      expect(searches()).toHaveLength(1)
+
+      await act(() => vi.advanceTimersByTimeAsync(980))
+      expect(searches()).toHaveLength(1)
+      await act(() => vi.advanceTimersByTimeAsync(20))
+      expect(searches()).toHaveLength(2)
+
+      await act(() => vi.advanceTimersByTimeAsync(1_980))
+      expect(searches()).toHaveLength(2)
+      await act(() => vi.advanceTimersByTimeAsync(20))
+      expect(searches()).toHaveLength(3)
+    })
+
     it('stops retrying automatically after repeated failures, but still offers a retry', async () => {
       const {client} = createListTestClient({respond: failSearchesWith(clientError(403))})
 
