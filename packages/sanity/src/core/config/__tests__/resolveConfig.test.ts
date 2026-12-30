@@ -458,7 +458,7 @@ describe('capabilities config', () => {
     const workspace = await createWorkspaceFromConfig({projectId, dataset})
 
     expect(workspace.capabilities).toEqual([])
-    expect(workspace.beta?.webmcp).toEqual({enabled: true})
+    expect(workspace.beta?.webmcp).toEqual({enabled: true, exclude: []})
   })
 
   it('resolves the same document actions with and without WebMCP', async () => {

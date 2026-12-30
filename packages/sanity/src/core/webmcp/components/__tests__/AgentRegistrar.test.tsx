@@ -157,6 +157,20 @@ describe('AgentRegistrar', () => {
     )
   })
 
+  test('leaves out every kind of tool that the config excludes', () => {
+    runtimeGate.isCapabilityRuntimeReady = true
+    const {browser} = setup()
+    const runtime = createRuntime()
+    runtime.componentTools.register(createTool('from_component'))
+    const workspace = {
+      ...createWorkspace(['review', 'other']),
+      beta: {webmcp: {exclude: ['studio_test', 'from_component', 'review']}},
+    }
+    render(<TestStudio runtime={runtime} workspace={workspace} />)
+
+    expect(browser.listNames()).toEqual(['other'])
+  })
+
   test('leaves out a capability with invalid input and keeps the others', () => {
     runtimeGate.isCapabilityRuntimeReady = true
     const {browser} = setup()

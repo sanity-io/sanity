@@ -88,6 +88,7 @@ import {
   variantsTypesReducer,
   variantsEnabledReducer,
   webmcpEnabledReducer,
+  webmcpExcludeReducer,
 } from './configPropertyReducers'
 import {ConfigResolutionError} from './ConfigResolutionError'
 import {createBifurClient} from './createBifurClient'
@@ -721,6 +722,7 @@ function buildWorkspace({
     },
     webmcp: {
       enabled: webmcpEnabledReducer({config, initialValue: true}),
+      exclude: webmcpExcludeReducer({config, initialValue: []}),
     },
   }
 

@@ -24,6 +24,7 @@ import {flattenConfig} from './flattenConfig'
 import {type ReleaseActionComponent, type ReleaseActionsContext} from './releases/actions'
 import {
   type AsyncConfigPropertyReducer,
+  type BetaFeatures,
   type ConfigContext,
   type ConfigPropertyReducer,
   type DocumentActionsContext,
@@ -824,6 +825,17 @@ export const releaseBackgroundListenersEnabledReducer = ({
   }, initialValue)
 }
 
+const readWebmcpConfig = ({beta}: PluginOptions): Record<string, unknown> => {
+  const webmcp: unknown = beta?.webmcp
+
+  if (typeof webmcp === 'undefined') return {}
+  if (isRecord(webmcp)) return webmcp
+
+  throw new Error(
+    `Expected \`beta.webmcp\` to be an object, but received ${getPrintableType(webmcp)}`,
+  )
+}
+
 export const webmcpEnabledReducer = ({
   config,
   initialValue,
@@ -832,22 +844,40 @@ export const webmcpEnabledReducer = ({
   initialValue: boolean
 }): boolean =>
   flattenConfig(config, []).reduce<boolean>((value, {config: innerConfig}) => {
-    const webmcp: unknown = innerConfig.beta?.webmcp
-
-    if (typeof webmcp === 'undefined') return value
-    if (!isRecord(webmcp)) {
-      throw new Error(
-        `Expected \`beta.webmcp\` to be an object, but received ${getPrintableType(webmcp)}`,
-      )
-    }
-
-    const {enabled} = webmcp
+    const {enabled} = readWebmcpConfig(innerConfig)
 
     if (typeof enabled === 'undefined') return value
     if (typeof enabled === 'boolean') return enabled
 
     throw new Error(
       `Expected \`beta.webmcp.enabled\` to be a boolean, but received ${getPrintableType(enabled)}`,
+    )
+  }, initialValue)
+
+type WebmcpExclude = NonNullable<NonNullable<BetaFeatures['webmcp']>['exclude']>
+
+const isWebmcpExcludeItem = (item: unknown): item is WebmcpExclude[number] =>
+  typeof item === 'string' || typeof item === 'function'
+
+/** Lists only add up, so that a plugin cannot offer agents what another part of the config excluded. */
+export const webmcpExcludeReducer = ({
+  config,
+  initialValue,
+}: {
+  config: PluginOptions
+  initialValue: WebmcpExclude
+}): WebmcpExclude =>
+  flattenConfig(config, []).reduce<WebmcpExclude>((excluded, {config: innerConfig}) => {
+    const {exclude} = readWebmcpConfig(innerConfig)
+
+    if (typeof exclude === 'undefined') return excluded
+    if (Array.isArray(exclude) && exclude.every(isWebmcpExcludeItem)) {
+      return [...excluded, ...exclude]
+    }
+
+    // An item that matches nothing, such as a misspelt import, would leave the function exposed
+    throw new Error(
+      'Expected `beta.webmcp.exclude` to be an array of tool names and document action components',
     )
   }, initialValue)
 

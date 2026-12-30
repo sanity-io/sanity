@@ -34,6 +34,7 @@ import {
   toolsReducer,
   variantsEnabledReducer,
   webmcpEnabledReducer,
+  webmcpExcludeReducer,
 } from '../configPropertyReducers'
 import {type PluginOptions} from '../types'
 
@@ -834,11 +835,33 @@ describe('schemaTypesReducer', () => {
   })
 })
 
-describe('webmcpEnabledReducer', () => {
-  const config = (webmcp: unknown): PluginOptions => ({
-    name: 'default',
-    beta: {webmcp: webmcp as {}},
+const webmcpConfig = (webmcp: unknown): PluginOptions => ({
+  name: 'default',
+  beta: {webmcp: webmcp as {}},
+})
+
+describe('webmcpExcludeReducer', () => {
+  it('adds the lists of plugins and the root together', () => {
+    const action = () => null
+    const plugins = [webmcpConfig({exclude: ['delete']}), webmcpConfig({enabled: true})]
+
+    expect(
+      webmcpExcludeReducer({
+        config: {...webmcpConfig({exclude: [action]}), plugins},
+        initialValue: [],
+      }),
+    ).toEqual(['delete', action])
   })
+
+  it.each([{exclude: 'delete'}, {exclude: [undefined]}])('rejects %o', (webmcp) => {
+    expect(() => webmcpExcludeReducer({config: webmcpConfig(webmcp), initialValue: []})).toThrow(
+      'Expected `beta.webmcp.exclude` to be an array',
+    )
+  })
+})
+
+describe('webmcpEnabledReducer', () => {
+  const config = webmcpConfig
 
   it('lets a plugin turn WebMCP off, unless the root turns it on', () => {
     const plugins = [config({enabled: false})]

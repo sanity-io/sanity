@@ -19,7 +19,8 @@ const NO_CAPABILITIES: readonly Capability[] = []
  */
 export const AgentRegistrar = ({runtime}: AgentRegistrarProps) => {
   const [host] = useState(getAgentToolHost)
-  const {capabilities = NO_CAPABILITIES} = useWorkspace()
+  const {beta, capabilities = NO_CAPABILITIES} = useWorkspace()
+  const excluded = beta?.webmcp?.exclude
 
   useEffect(() => {
     if (!host) return undefined
@@ -27,13 +28,15 @@ export const AgentRegistrar = ({runtime}: AgentRegistrarProps) => {
     const registrar = createToolRegistrar(host)
     const studioTools = createStudioTools(runtime, capabilities)
     const subscription = runtime.componentTools.items$.subscribe((componentTools) =>
-      registrar.sync([...studioTools, ...componentTools]),
+      registrar.sync(
+        [...studioTools, ...componentTools].filter(({name}) => !excluded?.includes(name)),
+      ),
     )
     return () => {
       subscription.unsubscribe()
       registrar.dispose()
     }
-  }, [host, runtime, capabilities])
+  }, [host, runtime, capabilities, excluded])
 
   return null
 }

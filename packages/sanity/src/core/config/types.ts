@@ -1906,5 +1906,16 @@ export interface BetaFeatures {
      * @defaultValue `true`
      */
     enabled?: boolean
+
+    /**
+     * Keeps single functions from browser agents. People can still use them. The lists of plugins
+     * and the workspace are added together.
+     *
+     * - A name leaves out a tool, such as `studio_edit_document` or the name of a capability. It
+     *   also matches the `action` of a document action, such as `delete`.
+     * - A document action component leaves out that action. Use it for actions without an `action`,
+     *   and for ones that wrap another.
+     */
+    exclude?: (string | DocumentActionComponent)[]
   }
 }
