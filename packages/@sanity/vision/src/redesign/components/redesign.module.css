@@ -729,11 +729,6 @@
   transition: background-color 200ms ease;
 }
 
-/* The card sets `display: flex` through its `display` prop; see `.panelBody` */
-.resultContainer {
-  flex-direction: column;
-}
-
 /*
  * A result view (tree, JSON or graph) fades in when it is switched to and when the first result
  * arrives. A newer result replaces the shown one in place, without motion: fetches come from a
@@ -985,6 +980,8 @@
 .lintFindingButton {
   display: block;
   width: 100%;
+  border: 0;
+  background: none;
   text-align: left;
   cursor: pointer;
 }
@@ -1001,16 +998,13 @@
 /* A bleed button holding a stack of texts that must truncate rather than overflow the list */
 .listItemButton {
   min-width: 0;
+  text-align: start;
 }
 
 .listItemButton [data-ui='Box'],
 .listItemButton [data-ui='Flex'] {
   min-width: 0;
   max-width: 100%;
-}
-
-.listItemButton > [data-ui='Box'] {
-  width: 100%;
 }
 
 /*
@@ -1073,4 +1067,12 @@
 /* A document-id field is one grid column. Its menu is wider, so a preview title fits. */
 .documentIdMenu {
   min-width: 280px;
+}
+
+/*
+ * A ui5 `Button` makes the icons in it take its text color, which turns a release icon, such as
+ * the perspective chip's, grey. The element selector outranks that rule in either load order.
+ */
+button .releaseIcon[data-sanity-icon] {
+  color: var(--sui-icon-color);
 }

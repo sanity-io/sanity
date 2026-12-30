@@ -1,7 +1,6 @@
-import {Text, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, cleanup, render, waitFor} from '@testing-library/react'
 import {useState} from 'react'
+import {Text} from 'ui5'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {useIsTextTruncated} from './useIsTextTruncated'
@@ -29,18 +28,17 @@ class ResizeObserverMock implements ResizeObserver {
 
 /** jsdom lays nothing out: every span reports this content width inside a box of `clientWidth` */
 let layout = {scrollWidth: 0, clientWidth: 0}
-const theme = buildTheme()
 
 function Title({title}: {title: string}) {
   const [element, setElement] = useState<HTMLDivElement | null>(null)
   const truncated = useIsTextTruncated(element)
   return (
-    <ThemeProvider theme={theme}>
-      <Text ref={setElement} textOverflow="ellipsis">
+    <>
+      <Text as="div" ref={setElement} trim truncate={1}>
         {title}
       </Text>
       <output data-testid="truncated">{String(truncated)}</output>
-    </ThemeProvider>
+    </>
   )
 }
 
@@ -48,17 +46,6 @@ describe('useIsTextTruncated', () => {
   beforeEach(() => {
     ResizeObserverMock.instances = []
     vi.stubGlobal('ResizeObserver', ResizeObserverMock)
-    // @sanity/ui's ThemeProvider reads the color scheme preference
-    vi.stubGlobal('matchMedia', (media: string) => ({
-      matches: false,
-      media,
-      onchange: null,
-      addListener: () => {},
-      removeListener: () => {},
-      addEventListener: () => {},
-      removeEventListener: () => {},
-      dispatchEvent: () => false,
-    }))
     vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockImplementation(
       () => layout.scrollWidth,
     )

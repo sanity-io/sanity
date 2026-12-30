@@ -1,7 +1,6 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card, Stack} from '@sanity/ui'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Icon, Button} from 'ui5'
+import {Text, Flex, Icon, Button, Box} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
 
@@ -17,7 +16,7 @@ export interface CdnBlockedNoticeProps {
 export function CdnBlockedNotice({testId, perspectiveName, onUsePublished}: CdnBlockedNoticeProps) {
   const {t} = useTranslation(visionLocaleNamespace)
   return (
-    <Card border data-testid={testId} padding={3} radius={2} tone="caution">
+    <Box border data-testid={testId} padding={3} radius={2} tone="caution">
       <Flex gap={3}>
         <Icon
           size={1}
@@ -26,7 +25,7 @@ export function CdnBlockedNotice({testId, perspectiveName, onUsePublished}: CdnB
           style={{margin: '-0.375rem'}}
           tone="caution"
         />
-        <Stack flex={1} gap={3}>
+        <Flex flexDirection="column" flexBasis="0%" flexGrow={1} gap={3}>
           <Text size={1} weight="medium" as="div" trim={true} tone="caution">
             {t('vision.options.use-cdn.blocked.title')}
           </Text>
@@ -44,8 +43,8 @@ export function CdnBlockedNotice({testId, perspectiveName, onUsePublished}: CdnB
               />
             </Flex>
           )}
-        </Stack>
+        </Flex>
       </Flex>
-    </Card>
+    </Box>
   )
 }

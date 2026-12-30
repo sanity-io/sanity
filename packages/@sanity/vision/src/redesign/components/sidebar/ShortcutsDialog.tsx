@@ -1,6 +1,5 @@
-import {Stack} from '@sanity/ui'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Hotkeys} from 'ui5'
+import {Text, Box, Flex, Hotkeys, VStack} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {useVisionActor} from '../../store/VisionActorContext'
@@ -43,7 +42,7 @@ export function ShortcutsDialog() {
       width={0}
     >
       <Box className={themeStyles.themeTokens} padding={4}>
-        <Stack gap={4}>
+        <VStack gap={4}>
           {[...VISION_SHORTCUT_LIST, ...VISION_TAB_SHORTCUT_LIST].map((shortcut) => (
             <ShortcutRow
               key={shortcut.labelKey}
@@ -65,7 +64,7 @@ export function ShortcutsDialog() {
             {t('vision.shortcuts.leave-editor')}
           </Text>
           <ShortcutRow keys={['Esc']} label={t('vision.shortcuts.close')} />
-        </Stack>
+        </VStack>
       </Box>
     </VisionDialog>
   )

@@ -1,6 +1,4 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {SearchIcon} from '@sanity/icons/Search'
-import {Button, type ButtonProps, Card, Label, TextInput} from '@sanity/ui'
 import {Menu, MenuButton, type MenuButtonProps, MenuItem} from '@sanity/ui/menu'
 import {
   type ChangeEvent,
@@ -15,7 +13,7 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Box, Flex, Text, VStack} from 'ui5'
+import {Box, Flex, Text, VStack, Eyebrow, Button, SearchInput} from 'ui5'
 
 import {cx} from '../../util/cx'
 import * as redesignStyles from '../redesign.module.css'
@@ -36,14 +34,6 @@ const MENU_STYLE = {
   maxWidth: 'min(360px, calc(100vw - 24px))',
   overflow: 'auto',
 } as const
-
-/** The size and tone of an Options picker's trigger */
-const OPTION_TRIGGER_PROPS = {
-  fontSize: 1,
-  iconRight: ChevronDownIcon,
-  mode: 'ghost',
-  padding: 2,
-} as const satisfies ButtonProps
 
 /** The keys `@sanity/ui`'s menu answers with a focus move, also when they are pressed in the search */
 const MENU_FOCUS_KEYS = new Set(['ArrowDown', 'ArrowUp', 'End', 'Home', 'Tab'])
@@ -155,14 +145,19 @@ export function OptionMenuButton({
     <MenuButton
       button={
         <Button
-          {...OPTION_TRIGGER_PROPS}
           className={styles.trigger}
           data-testid={`${testId}-select`}
-          justify="space-between"
-          text={text}
-          textAlign="left"
+          iconEnd={ChevronDownIcon}
+          // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+          level="secondary"
           value={value}
-        />
+        >
+          <Box as="span" flexGrow={1}>
+            <Text size={1} trim truncate={1} weight="medium">
+              {text}
+            </Text>
+          </Box>
+        </Button>
       }
       id={id}
       menu={
@@ -183,15 +178,12 @@ export function OptionMenuButton({
         >
           {hasSearch && (
             <Box borderBottom flexShrink={0} padding={2}>
-              <TextInput
+              <SearchInput
                 data-testid={`${testId}-search`}
-                fontSize={1}
-                icon={SearchIcon}
                 onChange={(event: ChangeEvent<HTMLInputElement>) =>
                   onSearchQueryChange?.(event.currentTarget.value)
                 }
                 placeholder={searchPlaceholder}
-                radius={2}
                 ref={searchRef}
                 value={searchQuery}
               />
@@ -215,9 +207,9 @@ export function OptionMenuButton({
 export function OptionMenuGroupLabel({children}: {children: string}) {
   return (
     <Box paddingBottom={1} paddingLeft={2} paddingTop={2}>
-      <Label muted size={0} style={{textTransform: 'uppercase'}}>
+      <Eyebrow muted size={0}>
         {children}
-      </Label>
+      </Eyebrow>
     </Box>
   )
 }
@@ -235,12 +227,12 @@ export function OptionMenuSection({
   ref?: Ref<HTMLDivElement>
 }) {
   return (
-    <Card borderBottom className={styles.section} data-testid={testId} padding={1} ref={ref}>
+    <Box borderBottom className={styles.section} data-testid={testId} padding={1} ref={ref}>
       <VStack gap={0}>
         {title && <OptionMenuGroupLabel>{title}</OptionMenuGroupLabel>}
         {children}
       </VStack>
-    </Card>
+    </Box>
   )
 }
 

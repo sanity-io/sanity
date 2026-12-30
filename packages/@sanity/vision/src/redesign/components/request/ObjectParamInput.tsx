@@ -1,8 +1,8 @@
 import {EditIcon} from '@sanity/icons/Edit'
-import {Button, Dialog, Stack} from '@sanity/ui'
+import {Dialog} from '@sanity/ui'
 import {type FocusEvent, type ReactNode, useId, useState} from 'react'
 import {InlineCode, useTranslation} from 'sanity/i18n'
-import {Box, Flex, Text} from 'ui5'
+import {Box, Button, Flex, Text} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {isPlainObject, objectFields, previewObject, setObjectKey} from '../../util/objectParams'
@@ -48,16 +48,15 @@ export function ObjectParamInput(props: ObjectParamInputProps) {
         aria-label={t('vision.params-form.object.edit', {name: label})}
         data-testid={`vision-params-form-${param.name}-object`}
         disabled={disabled}
+        fullWidth
         id={id}
-        justify="flex-start"
-        mode="ghost"
+        // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+        level="secondary"
         onBlur={onBlur}
         onClick={() => setOpen(true)}
         onFocus={onFocus}
-        padding={2}
-        width="fill"
       >
-        <Flex alignItems="center" gap={2}>
+        <Flex alignItems="center" flexGrow={1} gap={2}>
           <Box flexBasis="0%" flexGrow={1} minWidth="0">
             <Text
               data-testid={`vision-params-form-${param.name}-object-preview`}
@@ -87,7 +86,7 @@ export function ObjectParamInput(props: ObjectParamInputProps) {
           onClose={() => setOpen(false)}
           width={1}
         >
-          <Stack className={themeStyles.themeTokens} gap={4} padding={4}>
+          <Flex flexDirection="column" className={themeStyles.themeTokens} gap={4} padding={4}>
             {fields.length === 0 ? (
               <Text muted size={1} as="div" trim={true}>
                 {t('vision.params-form.object.empty')}
@@ -104,7 +103,7 @@ export function ObjectParamInput(props: ObjectParamInputProps) {
                 </Box>
               ))
             )}
-          </Stack>
+          </Flex>
         </Dialog>
       )}
     </>

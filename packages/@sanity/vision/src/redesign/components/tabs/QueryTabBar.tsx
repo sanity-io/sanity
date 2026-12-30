@@ -1,7 +1,6 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {CloseIcon} from '@sanity/icons/Close'
 import {UsersIcon} from '@sanity/icons/Users'
-import {Text, TextInput} from '@sanity/ui'
 import {type Transition, Reorder, useDragControls, useReducedMotion} from 'motion/react'
 import {
   type KeyboardEvent,
@@ -15,7 +14,7 @@ import {
   useState,
 } from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, IconButton} from 'ui5'
+import {Box, Flex, IconButton, TextInput, Text} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -92,7 +91,6 @@ function TabTitleInput({title, onCommit, onCancel}: TabTitleInputProps) {
       <TextInput
         autoFocus
         data-testid="vision-tab-title-input"
-        fontSize={1}
         onBlur={commit}
         onChange={(event) => setDraft(event.currentTarget.value)}
         onFocus={(event) => event.currentTarget.select()}
@@ -100,7 +98,6 @@ function TabTitleInput({title, onCommit, onCancel}: TabTitleInputProps) {
           if (event.key === 'Enter') commit()
           if (event.key === 'Escape') cancel()
         }}
-        padding={2}
         placeholder={t('vision.tabs.title-placeholder')}
         value={draft}
       />
@@ -245,11 +242,13 @@ function TabHandle(props: TabHandleProps) {
                 </Text>
               )}
               <Text
+                as="div"
                 className={styles.tabTitle}
                 muted={!selected}
                 ref={setTitleElement}
                 size={1}
-                textOverflow="ellipsis"
+                trim
+                truncate={1}
               >
                 {title}
               </Text>

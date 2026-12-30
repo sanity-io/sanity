@@ -6,10 +6,9 @@ import {EditIcon} from '@sanity/icons/Edit'
 import {RestoreIcon} from '@sanity/icons/Restore'
 import {TransferIcon} from '@sanity/icons/Transfer'
 import {UsersIcon} from '@sanity/icons/Users'
-import {Button} from '@sanity/ui'
 import {type ComponentType, type MouseEvent, useCallback, useRef, ViewTransition} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex} from 'ui5'
+import {Box, Button, Flex, Text} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -49,7 +48,7 @@ function SidebarItem({
   compact,
   onClick,
 }: SidebarItemProps) {
-  const size = compact ? ({fontSize: 1, padding: 2} as const) : undefined
+  const density = compact ? 'regular' : 'loose'
 
   if (expanded) {
     return (
@@ -58,15 +57,20 @@ function SidebarItem({
           aria-label={label}
           className={sidebarStyles.pressable}
           data-testid={testId}
-          {...size}
-          icon={icon}
-          justify="flex-start"
-          mode="bleed"
+          density={density}
+          fullWidth
+          iconStart={icon}
+          // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+          level="tertiary"
           onClick={onClick}
-          selected={selected}
-          text={label}
-          width="fill"
-        />
+          pressed={selected}
+        >
+          <Box as="span" flexGrow={1}>
+            <Text size={1} trim weight="medium">
+              {label}
+            </Text>
+          </Box>
+        </Button>
       </div>
     )
   }
@@ -78,12 +82,13 @@ function SidebarItem({
           aria-label={label}
           className={sidebarStyles.pressable}
           data-testid={testId}
-          {...size}
-          icon={icon}
-          mode="bleed"
+          density={density}
+          fullWidth={compact}
+          iconStart={icon}
+          // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+          level="tertiary"
           onClick={onClick}
-          selected={selected}
-          width={compact ? 'fill' : undefined}
+          pressed={selected}
         />
       </VisionTooltip>
     </div>
