@@ -11,8 +11,13 @@ export interface Fixture {
   documentId: string
   initialName: string
   create: () => Promise<void>
-  /** Reads straight from the dataset, not through the Studio. */
-  readDraft: () => Promise<SanityDocument | undefined>
+  /** Creates another document, of the demo type `webmcpArticle`. Returns its published ID. */
+  createArticle: (
+    fields: Record<string, unknown>,
+    options?: {isPublished?: boolean},
+  ) => Promise<string>
+  /** Reads straight from the dataset, not through the Studio. By default the first document. */
+  readDraft: (publishedId?: string) => Promise<SanityDocument | undefined>
   readPublished: () => Promise<SanityDocument | undefined>
   remove: () => Promise<void>
 }
@@ -56,11 +61,11 @@ export const defineFixture = (): Fixture => {
   const draftId = `drafts.${documentId}`
   const initialName = 'WebMCP before'
 
+  const ids = [documentId, draftId]
+
   const remove = async () => {
-    await deleteDocuments(client, [documentId, draftId])
-    const remaining = await client.fetch<number>('count(*[_id in $ids])', {
-      ids: [documentId, draftId],
-    })
+    await deleteDocuments(client, ids)
+    const remaining = await client.fetch<number>('count(*[_id in $ids])', {ids})
     if (remaining > 0) {
       throw new Error(`${remaining} fixture document(s) for ${documentId} were not deleted`)
     }
@@ -72,7 +77,17 @@ export const defineFixture = (): Fixture => {
     create: async () => {
       await client.create({_id: draftId, _type: 'author', name: initialName})
     },
-    readDraft: () => client.getDocument(draftId),
+    createArticle: async (fields, {isPublished = false} = {}) => {
+      const articleId = `${ID_PREFIX}${randomUUID()}`
+      ids.push(articleId, `drafts.${articleId}`)
+      await client.create({
+        ...fields,
+        _id: isPublished ? articleId : `drafts.${articleId}`,
+        _type: 'webmcpArticle',
+      })
+      return articleId
+    },
+    readDraft: (publishedId = documentId) => client.getDocument(`drafts.${publishedId}`),
     readPublished: () => client.getDocument(documentId),
     remove,
   }

@@ -31,7 +31,8 @@ MCP SDK client -- stdio --> chrome-devtools-mcp -- DevTools protocol --> Chromiu
 - Nothing is polyfilled, except in the scenarios that say so.
 
 The negative control runs the same checks against `/stega`, which has the same project, dataset and
-schema as `/test`, but sets `beta.webmcp.enabled` to `false` and has no `webMcp()` plugin. The run also
+shared schema as `/test`, but sets `beta.webmcp.enabled` to `false` and has neither the `webMcp()` nor
+the `webMcpDemo()` plugin. The run also
 fails if that page lists any `studio_` tool. `/test` has no WebMCP config, because Studio tools must
 work without any. Keep both workspaces that way.
 
@@ -78,7 +79,8 @@ Chrome does not validate a call against `inputSchema`, so check the input in `ex
 `readString.ts`). Throw to report an error. A tool that writes should resolve only once the change is
 saved.
 
-Capabilities of the test Studio live in `dev/test-studio/plugins/webmcp-demo`. `demo_confirm` changes
+Capabilities of the test Studio live in `dev/test-studio/plugins/webmcp-demo`, with their document type
+`webmcpArticle`. `fixture.createArticle()` creates one, and it is deleted after the run. `demo_confirm` changes
 nothing and exists to check the confirmation dialog. A `consequential` capability waits for the user:
 start the call without awaiting it, then click in `page`.
 

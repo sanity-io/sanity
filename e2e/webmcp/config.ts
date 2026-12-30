@@ -4,7 +4,7 @@ export const DATASET = 'test'
 
 /** The workspace that registers WebMCP tools. It has no WebMCP config. */
 export const WORKSPACE_PATH = '/test'
-/** Same project, dataset and schema, but with `beta.webmcp` turned off and no `webMcp()` plugin. */
+/** Same project, dataset and schema, but with `beta.webmcp` turned off and no WebMCP plugins. */
 export const CONTROL_WORKSPACE_PATH = '/stega'
 /** Starts the name of every tool that is part of Studio. */
 export const STUDIO_TOOL_PREFIX = 'studio_'

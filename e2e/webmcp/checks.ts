@@ -131,4 +131,85 @@ export const checks: Check[] = [
       assert.partialDeepStrictEqual((await call).output, {isError: true, code: 'USER_DECLINED'})
     },
   },
+  {
+    name: 'lists the demo capabilities, with the document and the required field as input',
+    tool: 'request_review',
+    run: async ({tools}) => {
+      const listed = await tools.listTools()
+      const names = listed.map(({name}) => name)
+      for (const name of ['archive_article', 'set_legal_note', 'publish_article']) {
+        assert.ok(names.includes(name), `The page does not list "${name}"`)
+      }
+      assert.partialDeepStrictEqual(
+        listed.find(({name}) => name === 'request_review'),
+        {
+          inputSchema: {required: ['documentId', 'reviewer']},
+        },
+      )
+    },
+  },
+  {
+    name: 'runs a capability that has no button, and applies the default input',
+    tool: 'find_missing_legal_notes',
+    run: async ({tools, fixture}) => {
+      const missing = await fixture.createArticle({title: 'WebMCP missing'}, {isPublished: true})
+      const present = await fixture.createArticle(
+        {title: 'WebMCP present', legalNote: 'Not advice'},
+        {isPublished: true},
+      )
+      const {status, output} = await tools.callTool('find_missing_legal_notes', {})
+      assert.equal(status, 'Completed')
+      const result = JSON.stringify(output)
+      assert.ok(result.includes(missing), result)
+      assert.ok(!result.includes(present), result)
+
+      assert.partialDeepStrictEqual(
+        (await tools.callTool('find_missing_legal_notes', {limit: 0})).output,
+        {isError: true, code: 'INVALID_INPUT'},
+      )
+    },
+  },
+  {
+    name: 'saves the request, which then locks the legal note for `set_legal_note`',
+    tool: 'request_review',
+    run: async ({tools, fixture}) => {
+      const documentId = await fixture.createArticle({title: 'WebMCP review'})
+      const requested = await tools.callTool('request_review', {documentId, reviewer: 'sam'})
+      // Read once, without retries: the tool promises that the change is saved when it resolves
+      const draft = await fixture.readDraft(documentId)
+      assert.partialDeepStrictEqual(draft, {reviewStatus: 'requested', reviewer: 'sam'})
+      assert.deepEqual(requested.output, {
+        status: 'completed',
+        result: {reviewStatus: 'requested', reviewer: 'sam', revision: draft?._rev},
+      })
+
+      const refused = await tools.callTool('set_legal_note', {documentId, note: 'Not advice'})
+      assert.partialDeepStrictEqual(refused.output, {isError: true, code: 'READ_ONLY_FIELD'})
+      assert.equal((await fixture.readDraft(documentId))?._rev, draft?._rev)
+    },
+  },
+  {
+    name: 'needs a reason from agents, then archives once the user confirms',
+    tool: 'archive_article',
+    run: async ({tools, page, fixture}) => {
+      const documentId = await fixture.createArticle({title: 'WebMCP archive'})
+      const refused = await tools.callTool('archive_article', {documentId})
+      assert.partialDeepStrictEqual(refused.output, {isError: true, code: 'REASON_REQUIRED'})
+
+      const call = tools.callTool('archive_article', {documentId, reason: 'Outdated'})
+      const dialog = page.getByTestId('webmcp-confirmation')
+      await expect(dialog).toContainText('Outdated')
+      assert.equal((await fixture.readDraft(documentId))?.archived, undefined)
+      await dialog.getByTestId('confirm-button').click()
+
+      assert.partialDeepStrictEqual((await call).output, {
+        status: 'completed',
+        result: {archived: true},
+      })
+      assert.partialDeepStrictEqual(await fixture.readDraft(documentId), {
+        archived: true,
+        archiveReason: 'Outdated',
+      })
+    },
+  },
 ]
