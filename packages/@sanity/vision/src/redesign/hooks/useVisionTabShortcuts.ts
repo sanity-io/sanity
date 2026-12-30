@@ -1,9 +1,10 @@
 import {useEffect, useEffectEvent} from 'react'
 
+import {isInOverlay} from '../util/isInOverlay'
 import {matchVisionTabShortcut, type VisionTabShortcutId} from '../util/shortcuts'
 
 interface VisionTabShortcutsOptions {
-  /** Events outside this element (other studio UI, dialogs) are ignored */
+  /** Events outside this element (other studio UI) and in dialogs are ignored */
   rootElement: HTMLElement | null
   /** Receives the shortcut and its key event, whose target is the element that has focus */
   onShortcut: (shortcut: VisionTabShortcutId, event: KeyboardEvent) => void
@@ -15,7 +16,12 @@ interface VisionTabShortcutsOptions {
  */
 export function useVisionTabShortcuts({rootElement, onShortcut}: VisionTabShortcutsOptions): void {
   const handleKeyDown = useEffectEvent((event: KeyboardEvent) => {
-    if (!rootElement || !(event.target instanceof Node) || !rootElement.contains(event.target)) {
+    if (
+      !rootElement ||
+      !(event.target instanceof Node) ||
+      !rootElement.contains(event.target) ||
+      isInOverlay(event.target)
+    ) {
       return
     }
     const shortcut = matchVisionTabShortcut(event)
