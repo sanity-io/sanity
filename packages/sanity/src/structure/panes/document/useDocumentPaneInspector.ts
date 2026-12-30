@@ -2,9 +2,9 @@ import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {type DocumentInspector} from 'sanity'
 
 import {useWorkspace} from '../../../core/studio/workspace'
+import {type DocumentEditorFeatures} from '../../../document-editor/host'
 import {type PaneRouterContextValue} from '../../components/paneRouter/types'
 import {type PaneMenuItem} from '../../types'
-import {useStructureTool} from '../../useStructureTool'
 import {type DocumentHistoryOpenPath} from './__telemetry__/documentPanes.telemetry'
 import {
   HISTORY_INSPECTOR_NAME,
@@ -16,15 +16,16 @@ import {useDocumentHistoryTelemetry} from './useDocumentHistoryTelemetry'
 export function useDocumentPaneInspector({
   documentId,
   documentType,
+  features,
   params,
   setParams,
 }: {
   params: NonNullable<PaneRouterContextValue['params']>
   documentId: string
   documentType: string
+  features: Pick<DocumentEditorFeatures, 'reviewChanges'>
   setParams: (params: Record<string, string | undefined>) => void
 }) {
-  const {features} = useStructureTool()
   const workspace = useWorkspace()
   const inspectorsResolver = workspace.document.inspectors
 

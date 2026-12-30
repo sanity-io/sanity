@@ -2,7 +2,6 @@ import {type SchemaType} from '@sanity/types'
 import {type TargetPerspective, type Workspace} from 'sanity'
 
 import {type VersionInfoDocumentStub} from '../core/releases/store/types'
-import {isLiveEditEnabled} from './components/paneItem/helpers'
 
 export interface ShouldShowSeeDraftBannerContext {
   selectedPerspective: TargetPerspective
@@ -38,7 +37,7 @@ export function shouldShowSeeDraftBanner({
     return false
   }
 
-  if (!schemaType || isLiveEditEnabled(schemaType)) {
+  if (!schemaType || schemaType.liveEdit === true) {
     return false
   }
 

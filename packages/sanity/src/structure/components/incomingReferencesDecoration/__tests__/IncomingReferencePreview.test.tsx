@@ -4,10 +4,15 @@ import {describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {structureUsEnglishLocaleBundle} from '../../../i18n'
+import {mockDocumentEditorHost} from '../../../panes/document/__mocks__/documentEditorHost.mock'
 import {IncomingReferencePreview} from '../IncomingReferencePreview'
 
 vi.mock('../../paneItem/PaneItemPreview', () => ({
   PaneItemPreview: vi.fn(({value}) => <div>{value._id}</div>),
+}))
+
+vi.mock('../../../panes/document/useDocumentPaneInfo', () => ({
+  useDocumentPaneInfo: vi.fn(() => ({host: mockDocumentEditorHost()})),
 }))
 
 vi.mock('../../paneRouter/usePaneRouter', () => ({

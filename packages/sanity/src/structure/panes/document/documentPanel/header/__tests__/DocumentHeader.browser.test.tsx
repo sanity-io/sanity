@@ -15,6 +15,7 @@ import {useDocumentPreviewValues} from '../../../../../../core/tasks/hooks/useDo
 import {type PaneRouterContextValue} from '../../../../../components/paneRouter/types'
 import {type Panes} from '../../../../../structureResolvers/useResolvedPanes'
 import {type PaneNode} from '../../../../../types'
+import {mockDocumentEditorHost} from '../../../__mocks__/documentEditorHost.mock'
 import {type DocumentPaneContextValue} from '../../../DocumentPaneContext'
 import {DocumentHeaderBreadcrumb} from '../DocumentHeaderBreadcrumb'
 import {DocumentHeaderTitle} from '../DocumentHeaderTitle'
@@ -126,6 +127,7 @@ function HeaderHarness(props: HeaderHarnessProps) {
     documentType: 'article',
     schemaType,
     connectionState: 'connected',
+    host: mockDocumentEditorHost(),
     index: 1,
     value: articleValue,
     formState: null,

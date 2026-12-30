@@ -2,7 +2,6 @@ import {type SchemaType} from '@sanity/types'
 import {type Workspace} from 'sanity'
 
 import {type TargetDocumentState} from '../core/hooks/useTargetDocumentState'
-import {isLiveEditEnabled} from './components/paneItem/helpers'
 
 export interface Context {
   targetDocumentState: TargetDocumentState | undefined
@@ -53,7 +52,7 @@ export function hasObsoleteDraft({targetDocumentState, workspace, schemaType}: C
     }
   }
 
-  if (isLiveEditEnabled(schemaType)) {
+  if (schemaType.liveEdit === true) {
     return {
       result: true,
       reason: 'LIVE_EDIT_ACTIVE',
