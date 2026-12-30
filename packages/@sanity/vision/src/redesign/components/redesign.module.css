@@ -875,7 +875,7 @@
  * marks a disabled one */
 .visionMenuItemInert:hover,
 .visionMenuItemInert:focus {
-  --sui-background-color: transparent;
+  --sui-list-background: transparent;
 }
 
 /* The reason a CSV file cannot be built, under the label of its disabled item. The label is one
