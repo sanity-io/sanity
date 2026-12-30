@@ -41,11 +41,6 @@ function nextItem(items: HTMLElement[], active: Element | null, key: string): HT
   return null
 }
 
-/** Closes the menu an element is in, which gives focus back to the button that opened it */
-function closeMenuOf(element: HTMLElement) {
-  element.closest<HTMLElement>('[popover]')?.hidePopover?.()
-}
-
 /** The button that opens a menu's popover */
 function menuTrigger(popover: HTMLElement): HTMLElement | null {
   if (!popover.id) return null
@@ -233,20 +228,31 @@ export interface VisionMenuItemProps extends Omit<
 }
 
 /**
- * An item of a Vision menu. Choosing it closes the menu before its `onClick` runs. A disabled
- * item stays focusable, with `aria-disabled`: `Menu` moves focus with `focus()`, which a disabled
+ * An item of a Vision menu. `Menu.Button` closes the menu before its `onClick` runs, which gives
+ * focus back to the trigger, so the action can move it on (to a dialog it opens). A disabled item
+ * stays focusable, with `aria-disabled`: `Menu` moves focus with `focus()`, which a disabled
  * button ignores, so the arrow keys would stop at it.
  */
 export function VisionMenuItem(props: VisionMenuItemProps) {
-  const {className, disabled, disabledReason, icon, iconRight, onClick, role, text, tone, ...rest} =
-    props
+  const {
+    className,
+    disabled,
+    disabledReason,
+    icon,
+    iconRight,
+    onClick,
+    onClickCapture,
+    role,
+    text,
+    tone,
+    ...rest
+  } = props
 
-  const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
-    if (disabled) return
-    // Closed first: closing gives focus back to the trigger, and the action may move it on (to a
-    // dialog it opens)
-    closeMenuOf(event.currentTarget)
-    onClick?.(event)
+  // `Menu.Button` closes the menu on every click, so the click of a disabled item is stopped
+  // before it reaches the item
+  const handleClickCapture = (event: MouseEvent<HTMLButtonElement>) => {
+    onClickCapture?.(event)
+    if (disabled) event.stopPropagation()
   }
 
   const item = (
@@ -260,7 +266,8 @@ export function VisionMenuItem(props: VisionMenuItemProps) {
       // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- list density, not user-facing copy
       density="regular"
       end={iconRight && <Icon icon={iconRight} size={1} />}
-      onClick={handleClick}
+      onClick={disabled ? undefined : onClick}
+      onClickCapture={handleClickCapture}
       start={icon && <Icon icon={icon} size={1} />}
       text={text}
       {...rest}
