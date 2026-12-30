@@ -6,19 +6,23 @@ import {type ComponentType, type ReactNode} from 'react'
 import {beforeAll, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
+import {useDocumentTitle} from '../../../../../../document-editor/hooks/useDocumentTitle'
 import {usePane} from '../../../../../components/pane/usePane'
 import {usePaneRouter} from '../../../../../components/paneRouter/usePaneRouter'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
 import {type DocumentPaneContextValue} from '../../../DocumentPaneContext'
 import {useDocumentPane} from '../../../useDocumentPane'
-import {useDocumentTitle} from '../../../useDocumentTitle'
 import {DocumentHeaderTitle} from '../DocumentHeaderTitle'
 
 vi.mock('../../../useDocumentPane', () => ({
   useDocumentPane: vi.fn(),
 }))
+// The title field hook reads the same context through the document editor's hook
+vi.mock('../../../../../../document-editor/hooks/useDocumentEditor', async () => ({
+  useDocumentEditor: (await import('../../../useDocumentPane')).useDocumentPane,
+}))
 
-vi.mock('../../../useDocumentTitle', () => ({
+vi.mock('../../../../../../document-editor/hooks/useDocumentTitle', () => ({
   useDocumentTitle: vi.fn(() => ({title: 'Hello', error: undefined})),
 }))
 

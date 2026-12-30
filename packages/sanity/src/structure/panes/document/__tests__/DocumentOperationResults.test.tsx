@@ -8,13 +8,13 @@ import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {useDocumentOperationEvent} from '../../../../core/hooks/useDocumentOperationEvent'
 import {useSetPerspective} from '../../../../core/perspective/useSetPerspective'
+import {useDocumentTitle} from '../../../../document-editor/hooks/useDocumentTitle'
 import {perspectiveContextValueMock} from '../../../__mocks__/usePerspective.mock'
 import {usePaneRouter} from '../../../components/paneRouter/usePaneRouter'
 import {structureUsEnglishLocaleBundle} from '../../../i18n'
 import {DocumentOperationResults} from '../DocumentOperationResults'
 import {useDocumentPane} from '../useDocumentPane'
 import {useDocumentPaneInfo} from '../useDocumentPaneInfo'
-import {useDocumentTitle} from '../useDocumentTitle'
 
 vi.mock('sanity', async (importOriginal) => ({
   ...(await importOriginal()),
@@ -25,10 +25,10 @@ vi.mock('../../../../core/perspective/useSetPerspective', async (importOriginal)
   ...(await importOriginal()),
   useSetPerspective: vi.fn(),
 }))
+vi.mock('../../../../document-editor/hooks/useDocumentTitle')
 vi.mock('../../../components/paneRouter/usePaneRouter')
 vi.mock('../useDocumentPane')
 vi.mock('../useDocumentPaneInfo')
-vi.mock('../useDocumentTitle')
 
 type OperationEvent = NonNullable<ReturnType<typeof useDocumentOperationEvent>>
 type Perspective = Partial<ReturnType<typeof usePerspective>>

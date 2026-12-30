@@ -2,6 +2,7 @@
 import {createInstance as createI18nInstance, type i18n, type InitOptions} from 'i18next'
 import {initReactI18next} from 'react-i18next'
 
+import {documentEditorUsEnglishLocaleBundle} from '../../document-editor/i18n'
 import {localeBundlesReducer, localeDefReducer} from '../config/configPropertyReducers'
 import {resolveConfigProperty} from '../config/resolveConfigProperty'
 import {type PluginOptions, type WorkspaceOptions} from '../config/types'
@@ -40,7 +41,12 @@ export function prepareI18n(
     context,
     propertyName: 'i18n.bundles',
     reducer: localeBundlesReducer,
-    initialValue: normalizeResourceBundles(locales),
+    initialValue: [
+      ...normalizeResourceBundles(locales),
+      // Registered here and not in the default locale, because the fallback i18n instance loads all
+      // of that locale's bundles on the screens before a workspace, which never render the editor.
+      documentEditorUsEnglishLocaleBundle,
+    ],
   })
 
   return createI18nApi({

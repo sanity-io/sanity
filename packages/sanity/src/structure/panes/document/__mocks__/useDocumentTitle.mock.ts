@@ -1,8 +1,11 @@
 import {type Mock} from 'vitest'
 
-import {type UseDocumentTitle, useDocumentTitle} from '../useDocumentTitle'
+import {
+  type DocumentEditorTitle,
+  useDocumentTitle,
+} from '../../../../document-editor/hooks/useDocumentTitle'
 
-export const useDocumentTitleMockReturn: UseDocumentTitle = {
+export const useDocumentTitleMockReturn: DocumentEditorTitle = {
   title: 'Test Title',
   error: undefined,
 }

@@ -2,8 +2,8 @@ import {type SanityDocumentLike} from '@sanity/types'
 import {useTranslation} from 'sanity/i18n'
 
 import {useSchema} from '../../core/hooks/useSchema'
+import {useDocumentTitle} from '../../document-editor/hooks/useDocumentTitle'
 import {structureLocaleNamespace} from '../i18n'
-import {useDocumentTitle} from '../panes/document/useDocumentTitle'
 
 export interface DocTitleProps {
   document: SanityDocumentLike

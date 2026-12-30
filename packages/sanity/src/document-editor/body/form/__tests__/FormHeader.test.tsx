@@ -3,16 +3,13 @@ import {render, screen, within} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {describe, expect, it, vi} from 'vitest'
 
-import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
+import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {FormHeader} from '../FormHeader'
 
-vi.mock('sanity/i18n', async (importOriginal) => {
-  return {
-    ...(await importOriginal()),
-    useTranslation: vi.fn(() => ({t: (key: string) => key})),
-    defineLocaleResourceBundle: vi.fn((bundle) => bundle),
-  }
-})
+vi.mock('../../../../core/i18n/hooks/useTranslation', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useTranslation: vi.fn(() => ({t: (key: string) => key})),
+}))
 describe('FormHeader', () => {
   const mockSchemaType: ObjectSchemaType = {
     name: 'testType',
