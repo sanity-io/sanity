@@ -53,6 +53,18 @@ export const structure: StructureResolver = (
   return S.list()
     .title(t('testStudio:structure.root.title' as const) || 'Content')
     .items([
+      // PROTOTYPE probe: list filtered through a dereference, for the SDK path A test
+      S.listItem()
+        .id('deref-probe')
+        .title('Deref probe: books by author name')
+        .child(
+          S.documentList()
+            .id('deref-probe-list')
+            .title('Books by author name (deref)')
+            .apiVersion('2025-02-19')
+            .filter('_type == "book" && author->name == $name')
+            .params({name: 'Ken Kesey'}),
+        ),
       S.listItem().singleton('singletonSettings'),
       S.listItem()
         .id('campaigns')

@@ -33,9 +33,11 @@ import {useDocumentPreviewStore} from '../../../core/store/datastores'
 import {useDocumentPresence} from '../../../core/store/presence/useDocumentPresence'
 import {getPublishedId} from '../../../core/util/draftUtils'
 import {DOCUMENT_GROUP_INSPECTOR_NAME} from '../../panes/document/constants'
+import {SDK_DOCUMENT_LIST_ENABLED} from '../../panes/documentList/sdkDocumentListFlag'
 import {MissingSchemaType} from '../MissingSchemaType'
 import {usePaneRouter} from '../paneRouter/usePaneRouter'
 import {PaneItemPreview} from './PaneItemPreview'
+import {SdkPaneItemPreview} from './SdkPaneItemPreview'
 
 interface PaneItemProps {
   id: string
@@ -109,6 +111,17 @@ export function PaneItem(props: PaneItemProps) {
     if (value && isSanityDocument(value)) {
       if (!schemaType || !hasSchemaType) {
         return <MissingSchemaType value={value} />
+      }
+
+      // PROTOTYPE: SDK row preview behind the same flag as the SDK list.
+      if (SDK_DOCUMENT_LIST_ENABLED) {
+        return (
+          <SdkPaneItemPreview
+            icon={getIconWithFallback(icon, schemaType, DocumentIcon)}
+            layout={layout}
+            value={value}
+          />
+        )
       }
 
       return (

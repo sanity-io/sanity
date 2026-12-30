@@ -5,6 +5,7 @@ import {
   type SanityClient,
   ServerError,
 } from '@sanity/client'
+import {type SanityInstance} from '@sanity/sdk'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {observableCallback} from 'observable-callback'
 import {useMemo, useState} from 'react'
@@ -36,6 +37,8 @@ import {type DocumentListPaneItem, type SortOrder} from './types'
 
 interface UseDocumentListOpts {
   client: SanityClient
+  /** PROTOTYPE path A: when set, the list is fetched and kept live through the SDK query store. */
+  sdkInstance?: SanityInstance
   filter: string
   perspective?: ClientPerspective
   /**
@@ -110,6 +113,7 @@ function isRetriableError(error: unknown) {
 export function useDocumentList(opts: UseDocumentListOpts): UseDocumentListHookValue {
   const {
     client,
+    sdkInstance,
     filter: searchFilter,
     params: paramsProp,
     sortOrder,
@@ -138,6 +142,7 @@ export function useDocumentList(opts: UseDocumentListOpts): UseDocumentListHookV
   const queryResults$ = useMemo(() => {
     const listenSearchQueryArgs = {
       client,
+      sdkInstance,
       filter: searchFilter,
       limit: PARTIAL_PAGE_LIMIT,
       params: paramsProp,
@@ -269,6 +274,7 @@ export function useDocumentList(opts: UseDocumentListOpts): UseDocumentListHookV
     )
   }, [
     client,
+    sdkInstance,
     searchFilter,
     paramsProp,
     schema,

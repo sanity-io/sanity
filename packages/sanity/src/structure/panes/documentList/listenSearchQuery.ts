@@ -1,4 +1,5 @@
 import {type ClientPerspective, type ReconnectEvent, type SanityClient} from '@sanity/client'
+import {type SanityInstance} from '@sanity/sdk'
 import {
   asyncScheduler,
   defer,
@@ -32,10 +33,13 @@ import {retryTransientFetch} from '../../../core/util/fetchErrors'
 import {reconnectListener} from '../../../core/util/reconnectListener'
 import {createSWR} from '../../../core/util/rxSwr'
 import {toStaticSortOrder} from './helpers'
+import {createSdkQueryStoreClient} from './sdkQueryStoreClient'
 import {type SortOrder} from './types'
 
 interface ListenQueryOptions {
   client: SanityClient
+  /** PROTOTYPE path A: fetch and stay live through the SDK query store instead of `client`. */
+  sdkInstance?: SanityInstance
   filter: string
   limit: number
   params: Record<string, unknown>
@@ -131,6 +135,7 @@ export function resolveSearchOrdering(options: {
 export function listenSearchQuery(options: ListenQueryOptions): Observable<SearchQueryState> {
   const {
     client,
+    sdkInstance,
     schema,
     sort,
     perspective,
@@ -146,11 +151,13 @@ export function listenSearchQuery(options: ListenQueryOptions): Observable<Searc
     searchStrategy,
   } = options
   const sortBy = sort.by
+  // PROTOTYPE path A: reads go through the SDK query store and stay live.
+  const readClient = sdkInstance ? createSdkQueryStoreClient(client, sdkInstance) : client
 
   // Listen for changes with the given filter and params, and whenever a change occurs, we want to
   // re-fetch the documents that match the search query (see below).
   // We use a separate listener since the search query is too large to use in a listen query.
-  const events$ = defer(() => {
+  const studioEvents$ = defer(() => {
     return client
       .listen(`*[${groqFilter}]`, params, {
         events: ['welcome', 'mutation', 'reconnect'],
@@ -185,6 +192,12 @@ export function listenSearchQuery(options: ListenQueryOptions): Observable<Searc
     skipWhile((ev) => ev.type === 'reconnect'),
     share(),
   )
+  // PROTOTYPE path A: no Studio listener. One synthetic `welcome` starts the fetch, and the SDK
+  // query store keeps every read live, so the search below re-emits on each Live Content API
+  // refetch.
+  const events$: typeof studioEvents$ = sdkInstance
+    ? (of({type: 'welcome', listenerName: 'sdk-query-store'}) as unknown as typeof studioEvents$)
+    : studioEvents$
 
   const [fetchTriggers$, mutationAndReconnect$] = partition(
     events$,
@@ -218,8 +231,12 @@ export function listenSearchQuery(options: ListenQueryOptions): Observable<Searc
       // If we have a static list of types, we can skip fetching the types and use the static list.
       const typeNames$ = staticTypeNames
         ? of(staticTypeNames)
-        : client.observable
-            .fetch(`array::unique(*[${groqFilter}][]._type)`, params)
+        : readClient.observable
+            .fetch(
+              `array::unique(*[${groqFilter}][]._type)`,
+              params,
+              sdkInstance ? {perspective} : undefined,
+            )
             .pipe(retryTransientFetch())
 
       // Use the type names to create a search query and fetch the documents that match the query.
@@ -242,7 +259,7 @@ export function listenSearchQuery(options: ListenQueryOptions): Observable<Searc
             return false
           })
 
-          const search = createSearch(types, client, {
+          const search = createSearch(types, readClient, {
             filter: groqFilter,
             params,
             strategy: searchStrategy,
