@@ -19,6 +19,7 @@ import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
 import {DocumentTitle} from '../../components/structureTool/StructureTitle'
 import {structureLocaleNamespace} from '../../i18n'
 import {type DocumentPaneNode} from '../../types'
+import {OpenDocumentBridge} from '../../webmcp/OpenDocumentBridge'
 import {ErrorPane} from '../error'
 import {LoadingPane} from '../loading'
 import {useDocumentLayoutComponent} from './document-layout/useDocumentLayoutComponent'
@@ -162,6 +163,7 @@ export const DocumentPane = memo(function DocumentPane(props: DocumentPaneProvid
       {...providerProps}
     >
       <DocumentTitle />
+      <OpenDocumentBridge />
       {/* NOTE: this is a temporary location for this provider until we */}
       {/* stabilize the reference input options formally in the form builder */}
       <ReferenceInputOptionsProvider

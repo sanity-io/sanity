@@ -13,6 +13,7 @@ import {type RouterContextValue} from 'sanity/router'
 
 import {type WorkspaceClientOptions, type Workspace} from '../config/types'
 import {type PerspectiveContextValue} from '../perspective/types'
+import {type DocumentPreviewStore} from '../preview/documentPreviewStore'
 import {type DocumentStore} from '../store/document/document-store'
 import {type GrantsStore} from '../store/grants/types'
 
@@ -473,6 +474,7 @@ export interface WebMcpStudioState {
   /** The active releases, by document id. */
   releases: ReadonlyMap<string, ReleaseDocument>
   router: RouterContextValue
+  previewStore: DocumentPreviewStore
 }
 
 /**
