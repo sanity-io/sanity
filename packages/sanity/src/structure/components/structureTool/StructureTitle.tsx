@@ -27,14 +27,13 @@ export function DocumentTitle() {
   })
 
   // if the document is deleted, we don't want to show the title
-  const previewTitle = isDeleted
+  const documentTitle = isDeleted
     ? ''
     : isNewDocument
       ? t('browser-document-title.new-document', {
           schemaType: schemaType?.title || schemaType?.name,
         })
-      : value?.title || t('browser-document-title.untitled-document')
-  const documentTitle = paneTitle || previewTitle
+      : value?.title || paneTitle || t('browser-document-title.untitled-document')
 
   const newTitle = useConstructDocumentTitle(documentTitle)
   useEffect(() => {

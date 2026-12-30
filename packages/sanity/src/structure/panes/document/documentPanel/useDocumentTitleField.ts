@@ -28,12 +28,8 @@ export interface DocumentTitleField {
  * own heading. Both resolve the field behind it the same way.
  */
 export function useDocumentTitleField(): DocumentTitleField {
-  const {formState, onFocus, onPathOpen, schemaType, title: paneTitle} = useDocumentPane()
-  // A structure builder title replaces the preview title, so no field sets it.
-  const path = useMemo(
-    () => (paneTitle ? undefined : getDocumentTitleFieldPath(schemaType)),
-    [paneTitle, schemaType],
-  )
+  const {formState, onFocus, onPathOpen, schemaType} = useDocumentPane()
+  const path = useMemo(() => getDocumentTitleFieldPath(schemaType), [schemaType])
 
   // Read-only forms (history, permissions, published perspective, …) cannot
   // edit the field.

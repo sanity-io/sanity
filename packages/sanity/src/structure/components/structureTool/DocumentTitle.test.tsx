@@ -115,7 +115,7 @@ describe('DocumentTitle', () => {
     await waitFor(() => expect(document.title).toBe('Foo | My Structure Tool'))
   })
 
-  it('keeps the structure builder title when the document pane has one', async () => {
+  it('keeps the preview title when the document pane also has a structure builder title', async () => {
     const resolvedPanes: Panes['resolvedPanes'] = [
       {id: 'content', type: 'list', title: 'Content'},
       {
@@ -129,6 +129,11 @@ describe('DocumentTitle', () => {
       paneValue({title: 'Pane Title'}),
       <StructureTitle resolvedPanes={resolvedPanes} />,
     )
+    await waitFor(() => expect(document.title).toBe('Foo | My Structure Tool'))
+  })
+
+  it('falls back to the structure builder title when the preview has no title', async () => {
+    await renderTitle(paneValue({displayed: author('author-1', ''), title: 'Pane Title'}))
     await waitFor(() => expect(document.title).toBe('Pane Title | My Structure Tool'))
   })
 

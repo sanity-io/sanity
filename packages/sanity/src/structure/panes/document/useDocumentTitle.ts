@@ -73,13 +73,9 @@ export function useDocumentTitle(): UseDocumentTitle {
     return {error: undefined, title: undefined}
   }
 
-  if (paneTitle) {
-    return {error: undefined, title: paneTitle}
-  }
-
   // For deleted documents, use the directly prepared preview
   if (isDeleted && deletedDocumentPreview) {
-    return {error: undefined, title: deletedDocumentPreview.title}
+    return {error: undefined, title: deletedDocumentPreview.title || paneTitle || undefined}
   }
 
   if (!value && !isDeleted) {
@@ -98,5 +94,5 @@ export function useDocumentTitle(): UseDocumentTitle {
     }
   }
 
-  return {error: undefined, title: value?.title}
+  return {error: undefined, title: value?.title || paneTitle || undefined}
 }

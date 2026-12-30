@@ -130,7 +130,7 @@ describe('useDocumentTitle', () => {
     })
   })
 
-  it('returns the structure builder pane title over the preview title', async () => {
+  it('keeps the preview title when the pane also has a structure builder title', async () => {
     mockUseDocumentPane.mockReturnValue({
       ...defaultDocumentPaneValue,
       title: 'Pane Title',
@@ -141,21 +141,19 @@ describe('useDocumentTitle', () => {
     await waitFor(() => {
       expect(result.current).toEqual({
         error: undefined,
-        title: 'Pane Title',
+        title: 'Test Document',
       })
     })
   })
 
-  it('returns the structure builder pane title for a new document', async () => {
+  it('falls back to the structure builder pane title when the preview has no title', async () => {
     mockUseDocumentPane.mockReturnValue({
       ...defaultDocumentPaneValue,
       title: 'Pane Title',
-      value: baseValue,
-      editState: null,
     } as DocumentPaneContextValue)
     mockUseValuePreview.mockReturnValue({
       error: undefined,
-      value: undefined,
+      value: {title: undefined},
       isLoading: false,
     })
 
