@@ -29,7 +29,7 @@ const reachableDivergence: ReachableDivergence = {
  * path up in this state, and the lookups only stringify the path once there is something to
  * compare against, so the list must not be empty.
  */
-export const enabledDivergences: DocumentDivergencesContextValue = {
+export const enabledDivergences = {
   enabled: true,
   sessionId: 'session',
   focusDivergence: vi.fn(),
@@ -45,7 +45,7 @@ export const enabledDivergences: DocumentDivergencesContextValue = {
     divergences: [['title', reachableDivergence]],
     divergencesByNode: {title: 1},
   },
-}
+} satisfies DocumentDivergencesContextValue
 
 export function WithEnabledDivergences({children}: {children: ReactNode}) {
   return (
