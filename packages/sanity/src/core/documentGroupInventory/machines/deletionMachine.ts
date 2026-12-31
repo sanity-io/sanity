@@ -46,6 +46,7 @@ export interface ReferringDocuments {
   projectIds: string[]
   datasetNames: string[]
   hasUnknownDatasetNames: boolean
+  onlyWeakReferences?: boolean
   internalReferences?: InternalReferences
   crossDatasetReferences?: CrossDatasetReferences
 }
@@ -57,6 +58,7 @@ interface DeletionContext {
   projectIds: string[]
   datasetNames: string[]
   hasUnknownDatasetNames: boolean
+  onlyWeakReferences: boolean
   error?: unknown
   incomingReferencesChecked: boolean
   /** Whether this instance may never delete anything. */
@@ -112,6 +114,7 @@ export const deletionMachine = setup({
     projectIds: [],
     datasetNames: [],
     hasUnknownDatasetNames: false,
+    onlyWeakReferences: false,
     error: undefined,
     incomingReferencesChecked: false,
     readOnly: input?.readOnly ?? false,
@@ -167,6 +170,8 @@ export const deletionMachine = setup({
                             datasetNames: ({event}) => event.snapshot.context?.datasetNames ?? [],
                             hasUnknownDatasetNames: ({event}) =>
                               event.snapshot.context?.hasUnknownDatasetNames ?? false,
+                            onlyWeakReferences: ({event}) =>
+                              event.snapshot.context?.onlyWeakReferences ?? false,
                             incomingReferencesChecked: true,
                           }),
                         },

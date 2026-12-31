@@ -23,6 +23,10 @@ vi.mock('../VersionsPreviewList', () => ({
   VersionsPreviewList: () => null,
 }))
 
+vi.mock('../ReferencePreviewLink', () => ({
+  ReferencePreviewLink: ({value}: {value: {_id: string}}) => <span>{value._id}</span>,
+}))
+
 vi.mock('../../DocTitle', () => ({
   DocTitle: () => <span>Doc title</span>,
 }))
@@ -133,6 +137,81 @@ describe('ConfirmDeleteDialog', () => {
     expect(screen.queryByText('Unpublish anyway')).not.toBeInTheDocument()
     expect(screen.getByRole('dialog')).toHaveTextContent(
       'Are you sure you want to unpublish “Doc title”?',
+    )
+  })
+
+  it('uses weak-reference copy when every referring document points weakly', async () => {
+    mockUseDocumentVersions.mockReturnValue(withVersions(1))
+    mockUseReferringDocuments.mockReturnValue({
+      ...noReferences,
+      totalCount: 1,
+      onlyWeakReferences: true,
+      internalReferences: {
+        totalCount: 1,
+        references: [{_id: '_.releases.r1', _type: 'system.release'}],
+      },
+    } as unknown as ReturnType<typeof useReferringDocuments>)
+    const wrapper = await createTestProvider({resources: [structureUsEnglishLocaleBundle]})
+
+    render(<ConfirmDeleteDialog id="doc1" type="post" onCancel={vi.fn()} onConfirm={vi.fn()} />, {
+      wrapper,
+    })
+
+    expect(await screen.findByRole('dialog')).toHaveTextContent(
+      'The following documents refer to “Doc title” and will point at a missing document if you delete it:',
+    )
+    expect(screen.getByRole('dialog')).not.toHaveTextContent('You may not be able to delete')
+  })
+
+  it('uses weak-reference copy for unpublish when every referring document points weakly', async () => {
+    mockUseDocumentVersions.mockReturnValue(withVersions(1))
+    mockUseReferringDocuments.mockReturnValue({
+      ...noReferences,
+      totalCount: 1,
+      onlyWeakReferences: true,
+      internalReferences: {
+        totalCount: 1,
+        references: [{_id: '_.releases.r1', _type: 'system.release'}],
+      },
+    } as unknown as ReturnType<typeof useReferringDocuments>)
+    const wrapper = await createTestProvider({resources: [structureUsEnglishLocaleBundle]})
+
+    render(
+      <ConfirmDeleteDialog
+        id="doc1"
+        type="post"
+        action="unpublish"
+        onCancel={vi.fn()}
+        onConfirm={vi.fn()}
+      />,
+      {wrapper},
+    )
+
+    expect(await screen.findByRole('dialog')).toHaveTextContent(
+      'The following documents refer to “Doc title” and will point at a missing document if you unpublish it:',
+    )
+    expect(screen.getByRole('dialog')).not.toHaveTextContent('You may not be able to unpublish')
+  })
+
+  it('keeps the blocking warning when strong or unknown references exist', async () => {
+    mockUseDocumentVersions.mockReturnValue(withVersions(1))
+    mockUseReferringDocuments.mockReturnValue({
+      ...noReferences,
+      totalCount: 1,
+      onlyWeakReferences: false,
+      internalReferences: {
+        totalCount: 1,
+        references: [{_id: 'article-1', _type: 'article'}],
+      },
+    } as unknown as ReturnType<typeof useReferringDocuments>)
+    const wrapper = await createTestProvider({resources: [structureUsEnglishLocaleBundle]})
+
+    render(<ConfirmDeleteDialog id="doc1" type="post" onCancel={vi.fn()} onConfirm={vi.fn()} />, {
+      wrapper,
+    })
+
+    expect(await screen.findByRole('dialog')).toHaveTextContent(
+      'You may not be able to delete “Doc title” because the following documents refer to it:',
     )
   })
 })

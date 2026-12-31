@@ -64,6 +64,7 @@ export function ConfirmDeleteDialogBody({
   action,
   datasetNames,
   hasUnknownDatasetNames,
+  onlyWeakReferences,
   documentId,
   documentType,
   onReferenceLinkClick,
@@ -169,7 +170,11 @@ export function ConfirmDeleteDialogBody({
       <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
         <Text size={1} as="div" trim={true}>
           <Translate
-            i18nKey="confirm-delete-dialog.referring-documents-descriptor.text"
+            i18nKey={
+              onlyWeakReferences
+                ? 'confirm-delete-dialog.referring-documents-descriptor.weak.text'
+                : 'confirm-delete-dialog.referring-documents-descriptor.text'
+            }
             t={t}
             context={action}
             components={{DocumentTitle}}

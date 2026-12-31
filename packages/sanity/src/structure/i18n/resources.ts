@@ -632,6 +632,12 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /** Describes the list of documents that refer to the one trying to be deleted (unpublish) */
   'confirm-delete-dialog.referring-documents-descriptor.text_unpublish':
     'You may not be able to unpublish “<DocumentTitle/>” because the following documents refer to it:',
+  /** Describes the list of documents that only weakly refer to the one trying to be deleted (delete) */
+  'confirm-delete-dialog.referring-documents-descriptor.weak.text_delete':
+    'The following documents refer to “<DocumentTitle/>” and will point at a missing document if you delete it:',
+  /** Describes the list of documents that only weakly refer to the one trying to be unpublished (unpublish) */
+  'confirm-delete-dialog.referring-documents-descriptor.weak.text_unpublish':
+    'The following documents refer to “<DocumentTitle/>” and will point at a missing document if you unpublish it:',
 
   /** The text for the cancel button in the confirm dialog used in document action shortcuts if none is provided */
   'confirm-dialog.cancel-button.fallback-text': 'Cancel',
