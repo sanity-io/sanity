@@ -61,7 +61,7 @@ const listen = (
       includeAllVersions: true,
       tag: options.tag,
     }),
-  ).pipe(reconnectListener()) as Observable<ReconnectEvent | WelcomeEvent | MutationEvent>
+  ).pipe(reconnectListener({client})) as Observable<ReconnectEvent | WelcomeEvent | MutationEvent>
 
 /**
  * The listener failed before it welcomed: the query is fetched for it as it is for `welcome`, and

@@ -163,7 +163,7 @@ export function listenSearchQuery(options: ListenQueryOptions): Observable<Searc
         // Applied before the gate so every connection, including one opened when the page is
         // shown again, gets its own reconnects and connect timeout, and time spent paused never
         // counts towards them.
-        reconnectListener(),
+        reconnectListener({client}),
         mergeMap((ev, i) => {
           // When a connection is successfully established, the first event will be 'welcome'
           if (i > 0 || ev.type === 'welcome') {

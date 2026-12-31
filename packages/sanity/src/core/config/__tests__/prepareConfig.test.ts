@@ -1,8 +1,9 @@
 import {createClient, type RequestHandler} from '@sanity/client'
-import {firstValueFrom, merge} from 'rxjs'
+import {firstValueFrom, merge, of} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {type LocaleDefinition} from '../../i18n/types'
+import {type AuthStore} from '../../store/auth/types'
 import {getCollectedConfigWarnings} from '../configWarnings'
 import {prepareConfig} from '../prepareConfig'
 import {SchemaError} from '../SchemaError'
@@ -288,6 +289,227 @@ describe('prepareConfig — studio request handler', () => {
     expect(new Set(authStoreGetters.map((getAuthStore) => getAuthStore()))).toEqual(
       new Set(workspaces.map((workspace) => workspace.auth)),
     )
+  })
+
+  it('installs the studio request handler on clients from a pre-built AuthStore', async () => {
+    const order: string[] = []
+    const existingHandler: RequestHandler = (request, next) => {
+      order.push('existing')
+      return next(request)
+    }
+    const studioHandler: RequestHandler = (request, next) => {
+      order.push('studio')
+      return next(request)
+    }
+
+    const baseClient = createClient({
+      projectId: 'prebuilt',
+      dataset: 'test',
+      apiVersion: '2024-08-27',
+      useCdn: false,
+      requestHandler: existingHandler,
+    })
+
+    const customAuthStore: AuthStore = {
+      state: of({
+        authenticated: true,
+        client: baseClient,
+        currentUser: null,
+      }),
+      logout: async () => {},
+      token: of(null),
+      LoginComponent: () => null,
+    }
+
+    const authStoreGetters: Array<() => unknown> = []
+    const {workspaces} = prepareConfig(
+      createWorkspace({projectId: 'prebuilt', auth: customAuthStore}),
+      {
+        createStudioRequestHandler: (_getClient, getAuthStore) => {
+          if (getAuthStore) authStoreGetters.push(getAuthStore)
+          return studioHandler
+        },
+      },
+    )
+
+    // Direct `auth.state.client` consumers (preloads, manifest registration, etc.)
+    // must get the wrapped client too, not only `resolveWorkspace`.
+    const directState = await firstValueFrom(workspaces[0].auth.state)
+    const directHandler = directState.client.config().requestHandler
+    expect(directHandler).toBeDefined()
+    order.length = 0
+    await directHandler!(
+      {url: 'https://prebuilt.api.sanity.io/v2024-08-27/users/me'},
+      async () => 'ok',
+    )
+    expect(order).toEqual(['studio', 'existing'])
+
+    const resolved = await firstValueFrom(workspaces[0].workspace$)
+    const resolvedClient = resolved.getClient({apiVersion: '2024-08-27'})
+    const handler = resolvedClient.config().requestHandler
+    expect(handler).toBeDefined()
+
+    order.length = 0
+    await handler!({url: 'https://prebuilt.api.sanity.io/v2024-08-27/users/me'}, async () => 'ok')
+    expect(order).toEqual(['studio', 'existing'])
+    expect(authStoreGetters.map((get) => get())).toEqual([workspaces[0].auth])
+  })
+
+  it('gives workspaces that share a pre-built AuthStore one wrapped store', () => {
+    const studioHandler: RequestHandler = (request, next) => next(request)
+    const sharedAuthStore: AuthStore = {
+      state: of({
+        authenticated: true,
+        client: createClient({
+          projectId: 'shared',
+          dataset: 'test',
+          apiVersion: '2024-08-27',
+          useCdn: false,
+        }),
+        currentUser: null,
+      }),
+      logout: async () => {},
+      token: of(null),
+      LoginComponent: () => null,
+    }
+
+    const {workspaces} = prepareConfig(
+      [
+        createWorkspace({
+          name: 'first',
+          basePath: '/first',
+          projectId: 'shared',
+          dataset: 'first',
+          auth: sharedAuthStore,
+        }),
+        createWorkspace({
+          name: 'second',
+          basePath: '/second',
+          projectId: 'shared',
+          dataset: 'second',
+          auth: sharedAuthStore,
+        }),
+      ],
+      {createStudioRequestHandler: () => studioHandler},
+    )
+
+    expect(workspaces[0].auth).toBe(workspaces[1].auth)
+  })
+
+  it('keeps wrapped pre-built AuthStore identity across repeated prepareConfig calls for a single-workspace config', () => {
+    const createStudioRequestHandler = (): RequestHandler => (request, next) => next(request)
+    const customAuthStore: AuthStore = {
+      state: of({
+        authenticated: true,
+        client: createClient({
+          projectId: 'single',
+          dataset: 'test',
+          apiVersion: '2024-08-27',
+          useCdn: false,
+        }),
+        currentUser: null,
+      }),
+      logout: async () => {},
+      token: of(null),
+      LoginComponent: () => null,
+    }
+    const singleConfig = createWorkspace({projectId: 'single', auth: customAuthStore})
+
+    const first = prepareConfig(singleConfig, {createStudioRequestHandler})
+    const second = prepareConfig(singleConfig, {createStudioRequestHandler})
+
+    expect(first.workspaces[0].auth).toBe(second.workspaces[0].auth)
+  })
+
+  it('uses the new studio request handler when a multi-workspace config is re-prepared after remount', async () => {
+    const seen: string[] = []
+    const makeHandler = (label: string) => (): RequestHandler => (request, next) => {
+      seen.push(label)
+      return next(request)
+    }
+    const sharedAuthStore: AuthStore = {
+      state: of({
+        authenticated: true,
+        client: createClient({
+          projectId: 'remount',
+          dataset: 'test',
+          apiVersion: '2024-08-27',
+          useCdn: false,
+        }),
+        currentUser: null,
+      }),
+      logout: async () => {},
+      token: of(null),
+      LoginComponent: () => null,
+    }
+    const config = [
+      createWorkspace({
+        name: 'first',
+        basePath: '/first',
+        projectId: 'remount',
+        dataset: 'first',
+        auth: sharedAuthStore,
+      }),
+      createWorkspace({
+        name: 'second',
+        basePath: '/second',
+        projectId: 'remount',
+        dataset: 'second',
+        auth: sharedAuthStore,
+      }),
+    ]
+
+    const firstMount = prepareConfig(config, {createStudioRequestHandler: makeHandler('mount-1')})
+    const secondMount = prepareConfig(config, {createStudioRequestHandler: makeHandler('mount-2')})
+
+    expect(secondMount.workspaces[0].auth).not.toBe(firstMount.workspaces[0].auth)
+    const state = await firstValueFrom(secondMount.workspaces[0].auth.state)
+    await state.client.config().requestHandler!(
+      {url: 'https://remount.api.sanity.io/v2024-08-27/users/me'},
+      async () => 'ok',
+    )
+    expect(seen).toEqual(['mount-2'])
+  })
+
+  it('preserves instance methods with private fields on class-based pre-built AuthStores', async () => {
+    class ClassAuthStore implements AuthStore {
+      #loggedOut = false
+      #callbackHandled = false
+      state = of({
+        authenticated: true,
+        client: createClient({
+          projectId: 'class-store',
+          dataset: 'test',
+          apiVersion: '2024-08-27',
+          useCdn: false,
+        }),
+        currentUser: null,
+      })
+      async logout() {
+        this.#loggedOut = true
+      }
+      async handleCallbackUrl() {
+        this.#callbackHandled = true
+        return {
+          loginMethod: 'cookie' as const,
+          flow: 'already-authenticated' as const,
+          success: true,
+          durationMs: 0,
+        }
+      }
+      get status() {
+        return {loggedOut: this.#loggedOut, callbackHandled: this.#callbackHandled}
+      }
+    }
+
+    const store = new ClassAuthStore()
+    const {workspaces} = prepareConfig(createWorkspace({projectId: 'class-store', auth: store}), {
+      createStudioRequestHandler: () => (request, next) => next(request),
+    })
+
+    await workspaces[0].auth.logout?.({reason: 'session-expired'})
+    await workspaces[0].auth.handleCallbackUrl?.()
+    expect(store.status).toEqual({loggedOut: true, callbackHandled: true})
   })
 })
 

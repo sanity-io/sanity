@@ -1,11 +1,13 @@
-import {ClientError} from '@sanity/client'
+import {ClientError, createClient} from '@sanity/client'
 import {act, render, screen, waitFor} from '@testing-library/react'
+import {BehaviorSubject, Subject} from 'rxjs'
 import {describe, expect, it, vi} from 'vitest'
 
 import {type Config, type WorkspaceSummary} from '../../../config/types'
-import {type AuthStore} from '../../../store/auth/types'
+import {type AuthState, type AuthStore} from '../../../store/auth/types'
 import {registeredListenerErrorHandler} from '../../../util/listenerErrorHandlers'
 import type * as RequestErrorChannelModule from '../../requestErrors/createRequestErrorChannel'
+import {type RequestErrorChannel} from '../../requestErrors/types'
 import {WorkspacesProvider} from '../WorkspacesProvider'
 
 const harness = vi.hoisted(() => ({
@@ -15,6 +17,7 @@ const harness = vi.hoisted(() => ({
   claimProjectId: undefined as string | undefined,
   // The auth store of the client that got the invalid session, when the claim names one.
   claimAuthStore: undefined as AuthStore | undefined,
+  channel: undefined as RequestErrorChannel | undefined,
   onRequestFailure: undefined as
     | ((
         result: {type: 'cors'; allowed: boolean; withCredentials: boolean},
@@ -53,6 +56,7 @@ vi.mock('../../requestErrors/createRequestErrorChannel', async (importOriginal) 
     ...actual,
     createRequestErrorChannel: () => {
       const channel = actual.createRequestErrorChannel()
+      harness.channel = channel
       const projectId = harness.claimProjectId
       if (projectId) {
         // `handle` claims synchronously before its first await, so the
@@ -172,6 +176,265 @@ describe('WorkspacesProvider forced logout', () => {
     })
     expect(screen.getByText('ready')).toBeInTheDocument()
     expect(logout).toHaveBeenCalledTimes(1)
+  })
+
+  it('clears the unauthorized claim after re-authentication so a later expiry logs out again', async () => {
+    const initialClient = createClient({
+      projectId: 'proja',
+      dataset: 'test',
+      apiVersion: '2024-08-27',
+      useCdn: false,
+    })
+    const authState$ = new BehaviorSubject<AuthState>({
+      authenticated: true,
+      client: initialClient,
+      currentUser: null,
+    })
+    const logout = vi.fn(async () => {
+      authState$.next({authenticated: false, client: initialClient, currentUser: null})
+    })
+    const auth = {logout, state: authState$.asObservable()} as AuthStore
+    harness.workspaces = [{projectId: 'proja', auth} as WorkspaceSummary]
+    harness.claimProjectId = 'proja'
+
+    renderProvider()
+    await waitFor(() => expect(logout).toHaveBeenCalledTimes(1))
+
+    // User re-authenticates without a full page reload (e.g. cross-tab login)
+    const freshClient = createClient({
+      projectId: 'proja',
+      dataset: 'test',
+      apiVersion: '2024-08-27',
+      useCdn: false,
+    })
+    await act(async () => {
+      authState$.next({authenticated: true, client: freshClient, currentUser: null})
+    })
+
+    // A second session expiry must trigger forced logout again instead of parking silently
+    await act(async () => {
+      void harness.channel?.handle(invalidSessionError('proja'), {authStore: auth})
+    })
+
+    await waitFor(() => expect(logout).toHaveBeenCalledTimes(2))
+  })
+
+  it('keeps the unauthorized claim while logout is still pending', async () => {
+    const authState$ = new BehaviorSubject<AuthState>({
+      authenticated: true,
+      client: createClient({projectId: 'proja', dataset: 'test', apiVersion: '2024-08-27'}),
+      currentUser: null,
+    })
+    let finishLogout: () => void = () => {}
+    const logout = vi.fn(() => new Promise<void>((resolve) => (finishLogout = resolve)))
+    const auth = {logout, state: authState$.asObservable()} as AuthStore
+    harness.workspaces = [{projectId: 'proja', auth} as WorkspaceSummary]
+    harness.claimProjectId = 'proja'
+
+    renderProvider()
+    await waitFor(() => expect(logout).toHaveBeenCalledTimes(1))
+
+    await act(async () => {
+      authState$.next({
+        authenticated: true,
+        client: createClient({projectId: 'proja', dataset: 'test', apiVersion: '2024-08-27'}),
+        currentUser: null,
+      })
+    })
+
+    await act(async () => {
+      void harness.channel?.handle(invalidSessionError('proja'), {authStore: auth})
+      await Promise.resolve()
+    })
+    expect(logout).toHaveBeenCalledTimes(1)
+
+    await act(async () => finishLogout())
+  })
+
+  it('clears the unauthorized claim on the first signed-in state after logout settles', async () => {
+    const client = createClient({projectId: 'proja', dataset: 'test', apiVersion: '2024-08-27'})
+    const authState$ = new BehaviorSubject<AuthState>({
+      authenticated: true,
+      client,
+      currentUser: null,
+    })
+    const logout = vi.fn(async () => {})
+    const auth = {logout, state: authState$.asObservable()} as AuthStore
+    harness.workspaces = [{projectId: 'proja', auth} as WorkspaceSummary]
+    harness.claimProjectId = 'proja'
+
+    renderProvider()
+    await waitFor(() => expect(logout).toHaveBeenCalledTimes(1))
+
+    await act(async () => {
+      authState$.next({authenticated: true, client, currentUser: null})
+    })
+
+    await act(async () => {
+      void harness.channel?.handle(invalidSessionError('proja'), {authStore: auth})
+    })
+
+    await waitFor(() => expect(logout).toHaveBeenCalledTimes(2))
+  })
+
+  it('clears the unauthorized claim when the session token is replaced in place', async () => {
+    const authState$ = new BehaviorSubject<AuthState>({
+      authenticated: true,
+      client: createClient({
+        projectId: 'proja',
+        dataset: 'test',
+        apiVersion: '2024-08-27',
+        useCdn: false,
+        token: 'expired-token',
+      }),
+      currentUser: null,
+    })
+    const logout = vi.fn(async () => {})
+    const auth = {logout, state: authState$.asObservable()} as AuthStore
+    harness.workspaces = [{projectId: 'proja', auth} as WorkspaceSummary]
+    harness.claimProjectId = 'proja'
+
+    renderProvider()
+    await waitFor(() => expect(logout).toHaveBeenCalledTimes(1))
+
+    await act(async () => {
+      authState$.next({
+        authenticated: true,
+        client: createClient({
+          projectId: 'proja',
+          dataset: 'test',
+          apiVersion: '2024-08-27',
+          useCdn: false,
+          token: 'refreshed-token',
+        }),
+        currentUser: null,
+      })
+    })
+
+    await act(async () => {
+      void harness.channel?.handle(invalidSessionError('proja'), {authStore: auth})
+    })
+
+    await waitFor(() => expect(logout).toHaveBeenCalledTimes(2))
+  })
+
+  it('clears the unauthorized claim when re-authentication happens during a CORS takeover', async () => {
+    const initialClient = createClient({
+      projectId: 'proja',
+      dataset: 'test',
+      apiVersion: '2024-08-27',
+      useCdn: false,
+    })
+    const authState$ = new BehaviorSubject<AuthState>({
+      authenticated: true,
+      client: initialClient,
+      currentUser: null,
+    })
+    const logout = vi.fn(async () => {
+      authState$.next({authenticated: false, client: initialClient, currentUser: null})
+    })
+    const auth = {logout, state: authState$.asObservable()} as AuthStore
+    harness.workspaces = [{projectId: 'proja', basePath: '', auth} as WorkspaceSummary]
+    harness.claimProjectId = 'proja'
+
+    renderProvider()
+    await waitFor(() => expect(logout).toHaveBeenCalledTimes(1))
+
+    // CORS takeover unmounts WorkspacesClaimProvider while WorkspacesProvider stays mounted
+    await act(async () => {
+      harness.onRequestFailure?.(
+        {type: 'cors', allowed: false, withCredentials: false},
+        {config: () => ({projectId: 'proja', dataset: 'test'})},
+      )
+    })
+    expect(screen.getByText('cors')).toBeInTheDocument()
+
+    // User re-authenticates while the CORS screen is up
+    const freshClient = createClient({
+      projectId: 'proja',
+      dataset: 'test',
+      apiVersion: '2024-08-27',
+      useCdn: false,
+    })
+    await act(async () => {
+      authState$.next({authenticated: true, client: freshClient, currentUser: null})
+    })
+
+    // CORS resolves and WorkspacesClaimProvider remounts
+    await act(async () => {
+      harness.corsOnResolved?.()
+    })
+    expect(screen.getByText('ready')).toBeInTheDocument()
+
+    // A later session expiry must still trigger forced logout
+    await act(async () => {
+      void harness.channel?.handle(invalidSessionError('proja'), {authStore: auth})
+    })
+
+    await waitFor(() => expect(logout).toHaveBeenCalledTimes(2))
+  })
+
+  it('clears the unauthorized claim when a non-replaying auth state emits signed-in after logout settles', async () => {
+    const client = createClient({
+      projectId: 'proja',
+      dataset: 'test',
+      apiVersion: '2024-08-27',
+      useCdn: false,
+    })
+    const authState$ = new Subject<AuthState>()
+    const logout = vi.fn(async () => {})
+    const auth = {logout, state: authState$.asObservable()} as AuthStore
+    harness.workspaces = [{projectId: 'proja', basePath: '', auth} as WorkspaceSummary]
+    harness.claimProjectId = 'proja'
+
+    renderProvider()
+    await waitFor(() => expect(logout).toHaveBeenCalledTimes(1))
+
+    await act(async () => {
+      authState$.next({authenticated: true, client, currentUser: null})
+    })
+
+    await act(async () => {
+      void harness.channel?.handle(invalidSessionError('proja'), {authStore: auth})
+    })
+
+    await waitFor(() => expect(logout).toHaveBeenCalledTimes(2))
+  })
+
+  it('clears the unauthorized claim when re-authentication arrives right after logout resolves', async () => {
+    const client = createClient({
+      projectId: 'proja',
+      dataset: 'test',
+      apiVersion: '2024-08-27',
+      useCdn: false,
+    })
+    const authState$ = new BehaviorSubject<AuthState>({
+      authenticated: true,
+      client,
+      currentUser: null,
+    })
+    const logout = vi.fn(() => {
+      const done = Promise.resolve()
+      // Emits the refreshed session right after logout settles, before a follow-up React effect runs
+      queueMicrotask(() => {
+        queueMicrotask(() => {
+          authState$.next({authenticated: true, client, currentUser: null})
+        })
+      })
+      return done
+    })
+    const auth = {logout, state: authState$.asObservable()} as AuthStore
+    harness.workspaces = [{projectId: 'proja', basePath: '', auth} as WorkspaceSummary]
+    harness.claimProjectId = 'proja'
+
+    renderProvider()
+    await waitFor(() => expect(logout).toHaveBeenCalledTimes(1))
+
+    await act(async () => {
+      void harness.channel?.handle(invalidSessionError('proja'), {authStore: auth})
+    })
+
+    await waitFor(() => expect(logout).toHaveBeenCalledTimes(2))
   })
 })
 
