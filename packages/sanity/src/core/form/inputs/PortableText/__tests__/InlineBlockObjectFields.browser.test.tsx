@@ -44,23 +44,50 @@ const document: SanityDocument = {
   body: [{_type: 'linkCard', _key: 'card', url: 'https://example.com'}],
 }
 
+function renderForm() {
+  void render(
+    <TestWrapper schemaTypes={SCHEMA_TYPES}>
+      <TestForm document={document} />
+    </TestWrapper>,
+  )
+}
+
+async function getUrlInputAndBorder() {
+  const $urlInput = page.getByRole('textbox', {name: 'URL'})
+  await expect.element($urlInput).toHaveValue('https://example.com')
+
+  const urlInput = $urlInput.element() as HTMLInputElement
+  const border = urlInput.parentElement?.querySelector(':scope > [data-border]')
+  expect(border).toBeInstanceOf(HTMLElement)
+
+  return {urlInput, border: border as HTMLElement}
+}
+
+function getEditorBorder() {
+  const editorBorder = window.document.querySelector(
+    '[data-testid="field-body"] [data-sanity-portable-text-border]',
+  )
+  expect(editorBorder).toBeInstanceOf(HTMLElement)
+
+  return editorBorder as HTMLElement
+}
+
 describe('Portable Text Input - block object fields rendered inline', () => {
   it('keeps the border of a nested text input beneath the text it contains', async () => {
-    void render(
-      <TestWrapper schemaTypes={SCHEMA_TYPES}>
-        <TestForm document={document} />
-      </TestWrapper>,
-    )
-
-    const $urlInput = page.getByRole('textbox', {name: 'URL'})
-    await expect.element($urlInput).toHaveValue('https://example.com')
-
-    const urlInput = $urlInput.element() as HTMLInputElement
-    const border = urlInput.parentElement?.querySelector(':scope > [data-border]')
-    expect(border).toBeInstanceOf(HTMLElement)
+    renderForm()
+    const {urlInput, border} = await getUrlInputAndBorder()
 
     const inputZIndex = Number(getComputedStyle(urlInput).zIndex)
-    const borderZIndex = Number(getComputedStyle(border as HTMLElement).zIndex)
+    const borderZIndex = Number(getComputedStyle(border).zIndex)
     expect(borderZIndex).toBeLessThan(inputZIndex)
+  })
+
+  it('keeps the editor border layered over the editor', async () => {
+    renderForm()
+    await getUrlInputAndBorder()
+
+    const editorBorderStyle = getComputedStyle(getEditorBorder())
+    expect(editorBorderStyle.position).toBe('absolute')
+    expect(editorBorderStyle.zIndex).toBe('2')
   })
 })
