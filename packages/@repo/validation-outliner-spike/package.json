@@ -1,0 +1,38 @@
+{
+  "name": "@repo/validation-outliner-spike",
+  "version": "6.9.2",
+  "private": true,
+  "description": "PALS-315 spike: Oxc/Rolldown function-outlining validation extractor (Mode 4)",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@sanity/schema": "workspace:*",
+    "@sanity/types": "workspace:*",
+    "@sanity/validation": "workspace:*",
+    "oxc-parser": "catalog:",
+    "rolldown": "^1.5.0"
+  },
+  "devDependencies": {
+    "@portabletext/react": "^8.0.2",
+    "@portabletext/toolkit": "^6.1.1",
+    "@repo/test-config": "workspace:*",
+    "@repo/tsconfig": "workspace:*",
+    "@sanity/client": "catalog:",
+    "@sanity/icons": "^5.4.1",
+    "@sanity/ui": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "sanity": "workspace:*",
+    "styled-components": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
