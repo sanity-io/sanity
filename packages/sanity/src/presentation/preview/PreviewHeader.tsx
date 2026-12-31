@@ -15,6 +15,8 @@ import {Button} from '../../ui-components/button/Button'
 import {Tooltip} from '../../ui-components/tooltip/Tooltip'
 import {presentationLocaleNamespace} from '../i18n'
 import {type HeaderOptions} from '../types'
+import {useAllowPatterns} from '../useAllowPatterns'
+import {resolveAllowedPreviewUrl} from '../util/resolveAllowedPreviewUrl'
 import {IFRAME_VIEWPORT_TRANSITION} from './IFrame'
 import {OpenPreviewButton} from './OpenPreviewButton'
 import {type PreviewProps} from './Preview'
@@ -65,6 +67,7 @@ const PreviewHeaderDefault = (props: Omit<PreviewHeaderProps, 'renderDefault'>) 
   } = props
 
   const {t} = useTranslation(presentationLocaleNamespace)
+  const allowOrigins = useAllowPatterns(previewUrlRef)
 
   const toggleViewportSize = useCallback(
     () => setViewport(viewport === 'desktop' ? 'mobile' : 'desktop'),
@@ -80,10 +83,19 @@ const PreviewHeaderDefault = (props: Omit<PreviewHeaderProps, 'renderDefault'>) 
       if (!iframeRef.current) {
         return
       }
+      const nextUrl =
+        resolveAllowedPreviewUrl(previewUrl || '/', targetOrigin, allowOrigins) ??
+        ((!previewUrl || previewUrl === initialUrl.toString()) &&
+        (initialUrl.protocol === 'http:' || initialUrl.protocol === 'https:')
+          ? initialUrl
+          : null)
+      if (!nextUrl) {
+        return
+      }
       presentationRef.send({type: 'iframe reload'})
       // Funky way to reload an iframe without CORS issues
       // ref.current.src = ref.current.src
-      Object.assign(iframeRef.current, {src: new URL(previewUrl || '/', targetOrigin).toString()})
+      Object.assign(iframeRef.current, {src: nextUrl.toString()})
     })
   }
 

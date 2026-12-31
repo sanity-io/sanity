@@ -14,9 +14,11 @@ const URL_PATTERN_TESTS =
   typeof URLPattern === 'undefined'
     ? [
         './src/presentation/__tests__/useMainDocument.test.ts',
+        './src/presentation/__tests__/useParams.test.ts',
         './src/presentation/machines/__tests__/preview-url.test.ts',
         './src/presentation/util/__tests__/matchRoute.test.ts',
         './src/presentation/util/__tests__/matchRouteParity.test.ts',
+        './src/presentation/util/__tests__/resolveAllowedPreviewUrl.test.ts',
       ]
     : []
 

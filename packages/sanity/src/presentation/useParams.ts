@@ -12,6 +12,7 @@ import {
   type StructureDocumentPaneParams,
 } from './types'
 import {parseRouterState} from './util/parse'
+import {resolveAllowedPreviewUrl} from './util/resolveAllowedPreviewUrl'
 
 function pruneObject<T extends RouterState | PresentationParamsContextValue>(obj: T): T {
   return Object.fromEntries(
@@ -54,12 +55,14 @@ const maintainOnSameDocument = exhaustiveTupleOf<keyof StructureDocumentPanePara
 
 export function useParams({
   initialPreviewUrl,
+  allowOrigins,
   routerNavigate,
   routerState,
   routerSearchParams,
   frameStateRef,
 }: {
   initialPreviewUrl: URL
+  allowOrigins: URLPattern[]
   routerNavigate: RouterContextValue['navigate']
   routerState: RouterState & PresentationStateParams
   routerSearchParams: {
@@ -76,12 +79,17 @@ export function useParams({
 } {
   const params = useMemo<PresentationParamsContextValue>(() => {
     const {id, path, type} = parseRouterState(routerState)
+    const preview =
+      routerSearchParams.preview &&
+      resolveAllowedPreviewUrl(routerSearchParams.preview, initialPreviewUrl.origin, allowOrigins)
+        ? routerSearchParams.preview
+        : initialPreviewUrl.toString()
 
     return {
       id,
       type,
       path,
-      preview: routerSearchParams.preview || initialPreviewUrl.toString(),
+      preview,
       perspective: routerSearchParams.perspective,
       viewport: routerSearchParams.viewport,
       inspect: routerSearchParams.inspect,
@@ -100,7 +108,7 @@ export function useParams({
       comment: routerSearchParams.comment,
       changesInspectorTab: routerSearchParams.changesInspectorTab as 'history' | 'review',
     }
-  }, [routerState, routerSearchParams, initialPreviewUrl])
+  }, [routerState, routerSearchParams, initialPreviewUrl, allowOrigins])
 
   const structureParams = useMemo<StructureDocumentPaneParams>(() => {
     const pruned = pruneObject({

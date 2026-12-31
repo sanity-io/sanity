@@ -17,6 +17,7 @@ import {presentationLocaleNamespace} from '../i18n'
 import {type PreviewUrlRef} from '../machines/preview-url'
 import {useAllowPatterns} from '../useAllowPatterns'
 import {useTargetOrigin} from '../useTargetOrigin'
+import {resolveAllowedPreviewUrl} from '../util/resolveAllowedPreviewUrl'
 
 export function PreviewLocationInput(props: {
   fontSize?: number
@@ -57,7 +58,7 @@ export function PreviewLocationInput(props: {
         }
 
         if (Array.isArray(allowOrigins)) {
-          if (!allowOrigins.some((pattern) => pattern.test(absoluteValue))) {
+          if (!resolveAllowedPreviewUrl(sessionValue, targetOrigin, allowOrigins)) {
             setCustomValidity(
               t('preview-location-input.error', {
                 origin: targetOrigin,

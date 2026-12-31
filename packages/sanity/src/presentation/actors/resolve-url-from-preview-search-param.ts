@@ -1,5 +1,7 @@
 import {fromPromise} from 'xstate'
 
+import {resolveAllowedPreviewUrl} from '../util/resolveAllowedPreviewUrl'
+
 /** @internal */
 export const resolveUrlFromPreviewSearchParamActor = fromPromise<
   URL,
@@ -17,13 +19,5 @@ export const resolveUrlFromPreviewSearchParamActor = fromPromise<
   /**
    * Validate the previewSearchParam
    */
-  try {
-    const previewSearchParamUrl = new URL(previewSearchParam, initialUrl.origin)
-    if (!allowOrigins.some((pattern) => pattern.test(previewSearchParamUrl.origin))) {
-      return initialUrl
-    }
-    return previewSearchParamUrl
-  } catch {
-    return initialUrl
-  }
+  return resolveAllowedPreviewUrl(previewSearchParam, initialUrl.origin, allowOrigins) ?? initialUrl
 })
