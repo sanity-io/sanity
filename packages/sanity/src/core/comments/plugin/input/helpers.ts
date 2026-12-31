@@ -1,5 +1,7 @@
 import {useEffect, useMemo, useState} from 'react'
 
+import {getClippingScrollParent, getScrollParent} from '../../../util/getScrollParent'
+
 /**
  * A function that creates a DOMRect from an array of elements.
  */
@@ -96,14 +98,99 @@ export function useAuthoringReferenceElement(
   return element
 }
 
-export function getSelectionBoundingRect(): DOMRect | null {
+export function getCurrentSelectionRange(): Range | null {
   const selection = window.getSelection()
-  let range = null
-
   if (selection && selection.rangeCount > 0) {
-    range = selection.getRangeAt(0)
+    return selection.getRangeAt(0).cloneRange()
   }
-  const rect = range?.getBoundingClientRect()
+  return null
+}
 
-  return rect || null
+function getRangeEndRect(range: Range): DOMRect {
+  const lineRects = Array.from(range.getClientRects()).filter(({width}) => width > 0)
+  return lineRects.at(-1) ?? range.getBoundingClientRect()
+}
+
+function getRangeEndElement(range: Range): Element | null {
+  const {endContainer} = range
+  return endContainer instanceof Element ? endContainer : endContainer.parentElement
+}
+
+function getEditableRoot(range: Range): Element | null {
+  return getRangeEndElement(range)?.closest('[contenteditable="true"]') ?? null
+}
+
+function getEditableText(range: Range): string {
+  const contents = range.cloneContents()
+  contents.querySelectorAll('[contenteditable="false"]').forEach((element) => element.remove())
+  return contents.textContent ?? ''
+}
+
+interface StoredSelection {
+  range: Range
+  startContainer: Node
+  endContainer: Node
+  text: string
+}
+
+function isSameSelection(
+  liveRange: Range,
+  storedText: string,
+  editableRoot: Element | null,
+): boolean {
+  return (
+    !liveRange.collapsed &&
+    editableRoot?.contains(liveRange.endContainer) === true &&
+    getEditableText(liveRange) === storedText
+  )
+}
+
+function getMeasurableRange(stored: StoredSelection, editableRoot: Element | null): Range {
+  const isStoredRangeIntact =
+    stored.range.startContainer instanceof Text &&
+    stored.range.endContainer instanceof Text &&
+    stored.range.startContainer === stored.startContainer &&
+    stored.range.endContainer === stored.endContainer
+  if (isStoredRangeIntact) return stored.range
+
+  const liveRange = getCurrentSelectionRange()
+  if (liveRange && isSameSelection(liveRange, stored.text, editableRoot)) return liveRange
+  return stored.range
+}
+
+/**
+ * A reference element on the last line of the selection, measured on every read. Once the editor
+ * re-renders the text nodes under the stored range, it reads the live selection while that holds
+ * the same editable text. It is scoped to the editable root so the popover follows the editor's
+ * scroll.
+ */
+export function createSelectionEndReferenceElement(range: Range): HTMLElement {
+  const editableRoot = getEditableRoot(range)
+  const stored: StoredSelection = {
+    range,
+    startContainer: range.startContainer,
+    endContainer: range.endContainer,
+    text: getEditableText(range),
+  }
+  return {
+    contextElement: editableRoot ?? getRangeEndElement(range),
+    getBoundingClientRect: () => getRangeEndRect(getMeasurableRange(stored, editableRoot)),
+  } as unknown as HTMLElement
+}
+
+export interface SelectionBoundaries {
+  floatingBoundary: HTMLElement | null
+  referenceBoundary: HTMLElement | null
+}
+
+/**
+ * The button flips inside the editor's scroll container, and hides once the selection end leaves
+ * the nearest container that clips it: that scroll container, or the pane when the editor grows.
+ */
+export function getSelectionBoundaries(range: Range): SelectionBoundaries {
+  const boundaryStart = getEditableRoot(range) ?? getRangeEndElement(range)
+  return {
+    floatingBoundary: getScrollParent(boundaryStart),
+    referenceBoundary: getClippingScrollParent(boundaryStart),
+  }
 }

@@ -8,18 +8,18 @@ import {Popover, type PopoverProps} from '../../../../../ui-components/popover/P
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {CommentDisabledIcon} from '../../../components/icons/CommentDisabledIcon'
 import {commentsLocaleNamespace} from '../../../i18n'
+import {type SelectionBoundaries} from '../helpers'
 import {motionPopover} from './FloatingButtonPopover.css'
-
-const MotionPopover = motion.create(Popover)
 
 const POPOVER_FALLBACK_PLACEMENTS: PopoverProps['fallbackPlacements'] = ['bottom', 'top']
 
 const VARIANTS: Variants = {
-  hidden: {opacity: 0, y: -4},
-  visible: {opacity: 1, y: 0},
+  hidden: {y: -4},
+  visible: {y: 0},
 }
 
 interface FloatingButtonPopoverProps {
+  boundaries?: SelectionBoundaries | null
   disabled: boolean
   onClick: () => void
   onClickOutside: (e: MouseEvent) => void
@@ -27,7 +27,7 @@ interface FloatingButtonPopoverProps {
 }
 
 export function FloatingButtonPopover(props: FloatingButtonPopoverProps) {
-  const {disabled, onClick, onClickOutside, referenceElement} = props
+  const {boundaries, disabled, onClick, onClickOutside, referenceElement} = props
   const buttonRef = useRef<HTMLButtonElement | null>(null)
   const {t} = useTranslation(commentsLocaleNamespace)
 
@@ -38,31 +38,32 @@ export function FloatingButtonPopover(props: FloatingButtonPopoverProps) {
   const text = disabled ? disabledText : enabledText
 
   const content = (
-    <Button
-      data-testid="inline-comment-button"
-      disabled={disabled}
-      icon={disabled ? CommentDisabledIcon : AddCommentIcon}
-      mode="bleed"
-      onClick={onClick}
-      ref={buttonRef}
-      text={text}
-    />
+    <motion.div animate="visible" initial="hidden" variants={VARIANTS}>
+      <Button
+        data-testid="inline-comment-button"
+        disabled={disabled}
+        icon={disabled ? CommentDisabledIcon : AddCommentIcon}
+        mode="bleed"
+        onClick={onClick}
+        ref={buttonRef}
+        text={text}
+      />
+    </motion.div>
   )
 
   return (
-    <MotionPopover
-      animate="visible"
+    <Popover
       className={motionPopover}
       content={content}
       contentEditable={false}
       fallbackPlacements={POPOVER_FALLBACK_PLACEMENTS}
-      initial="hidden"
+      floatingBoundary={boundaries?.floatingBoundary}
       open
       padding={1}
       placement="bottom"
       portal
+      referenceBoundary={boundaries?.referenceBoundary}
       referenceElement={referenceElement}
-      variants={VARIANTS}
     />
   )
 }

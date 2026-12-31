@@ -14,6 +14,7 @@ import {Text, Box} from 'ui5'
 import {usePresenceReporter} from '../../../../presence/overlay/tracker'
 import {type FieldPresenceData, type FormNodePresence} from '../../../../presence/types'
 import {useUserColor} from '../../../../user-color/hooks'
+import {getScrollParent} from '../../../../util/getScrollParent'
 import {
   cursorDot,
   cursorLine,
@@ -54,19 +55,6 @@ const MotionText = motion.create(Text)
 interface UserPresenceCursorProps {
   children?: React.ReactNode
   presence: FormNodePresence
-}
-
-/** The nearest ancestor that scrolls vertically, i.e. the editor's scroll container */
-function getScrollParent(element: HTMLElement | null): HTMLElement | null {
-  let node = element?.parentElement ?? null
-  while (node) {
-    const {overflowY} = getComputedStyle(node)
-    if (overflowY === 'auto' || overflowY === 'scroll') {
-      return node
-    }
-    node = node.parentElement
-  }
-  return null
 }
 
 const increment = (count: number) => count + 1
