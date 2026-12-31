@@ -1,4 +1,4 @@
-import {type ValidationContext as BaseValidationContext} from '@sanity/types'
+import {type ValidationContext as BaseValidationContext, type Path} from '@sanity/types'
 
 import {type LocaleSource} from './i18n/types'
 import {type Pace} from './util/pace'
@@ -32,6 +32,17 @@ export type {ValidationContext} from '@sanity/types'
 
 export type LocalReferenceTypeLookup = (id: string) => string | undefined
 
+/**
+ * A check that could not run: `client-unavailable` needs a client the run did not get, and
+ * `current-user-unavailable` read `currentUser` where there is none.
+ *
+ * @internal
+ */
+export interface SkippedValidationCheck {
+  path: Path
+  reason: 'client-unavailable' | 'current-user-unavailable'
+}
+
 export interface InternalValidationContext extends BaseValidationContext {
   __internal?: {
     getDocumentType?: (id: string) => Promise<string | undefined>
@@ -43,6 +54,8 @@ export interface InternalValidationContext extends BaseValidationContext {
       run: <T>(work: () => PromiseLike<T> | T, signal?: AbortSignal) => Promise<T>
     }
     markIncomplete?: () => void
+    /** Called for a check that could not run, with the path it validates. */
+    onSkippedCheck?: (check: SkippedValidationCheck) => void
     /** The run's pacer: what every node of the run waits for before it runs. */
     pace?: Pace
   }

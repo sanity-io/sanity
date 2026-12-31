@@ -4,9 +4,10 @@ import {type ValidationScheduling} from '@sanity/validation/_internal'
 import {type Observable, of} from 'rxjs'
 import {filter, map} from 'rxjs/operators'
 
-import {type WorkspaceClientOptions} from '../../config/types'
+import {type ServerValidationConfig, type WorkspaceClientOptions} from '../../config/types'
 import {type LocaleSource} from '../../i18n/types'
 import {type DocumentPreviewStore} from '../../preview/documentPreviewStore'
+import {createServerValidationRuntime} from '../../serverValidation/createServerValidationRuntime'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../studioClient'
 import {type Template} from '../../templates/types'
 import {
@@ -166,6 +167,7 @@ export interface DocumentStoreOptions {
   serverActionsEnabled?: Observable<boolean>
   extraOptions?: DocumentStoreExtraOptions
   currentUser?: Omit<CurrentUser, 'role'> | null
+  serverValidation?: ServerValidationConfig
 }
 
 /** @internal */
@@ -178,6 +180,7 @@ export function createDocumentStore({
   i18n,
   extraOptions = {},
   currentUser,
+  serverValidation,
 }: DocumentStoreOptions): DocumentStore {
   const observeDocumentPairAvailability = documentPreviewStore.observeDocumentPairAvailability
 
@@ -210,6 +213,13 @@ export function createDocumentStore({
     i18n,
     extraOptions,
     currentUser,
+    serverValidation:
+      serverValidation?.enabled && serverValidation.createWorker
+        ? createServerValidationRuntime({
+            config: {types: serverValidation.types, createWorker: serverValidation.createWorker},
+            observeDocument: documentPreviewStore.observeDocument,
+          })
+        : undefined,
   }
 
   return {
