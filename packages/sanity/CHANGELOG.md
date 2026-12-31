@@ -2,6 +2,49 @@
 
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+## [7.2.0](https://github.com/sanity-io/sanity/compare/v7.1.0...v7.2.0) (2026-12-31)
+
+### Features
+
+* **core:** add stable data-sanity-portable-text attributes ([#17507](https://github.com/sanity-io/sanity/issues/17507)) ([e73dccd](https://github.com/sanity-io/sanity/commit/e73dccd82369750ace71daf170432b3587821ada))
+* **core:** show which app made an edit in document history and the status bar ([#17617](https://github.com/sanity-io/sanity/issues/17617)) ([da5f8a6](https://github.com/sanity-io/sanity/commit/da5f8a62d985ac68021d98777ece83c7b3484585))
+* **structure:** show document pane borders while there is more to scroll ([#17644](https://github.com/sanity-io/sanity/issues/17644)) ([e11da89](https://github.com/sanity-io/sanity/commit/e11da8957fda68fe394dd48aa2e4055133989f3f))
+* **studio:** handle read-only dataset (402) and frozen content (409) write errors ([#17586](https://github.com/sanity-io/sanity/issues/17586)) ([829bc7e](https://github.com/sanity-io/sanity/commit/829bc7ec293dcfa944c7cd3532d7dbe28f1a8f25))
+
+### Bug Fixes
+
+* **core:** correct wrong agent guidance and give skills one home ([#17619](https://github.com/sanity-io/sanity/issues/17619)) ([aeff374](https://github.com/sanity-io/sanity/commit/aeff374988180c60a457faf45086d2f6300e4a14))
+* **core:** import traversal helpers from @portabletext/traversal ([5a78299](https://github.com/sanity-io/sanity/commit/5a78299850d2722ecb738585a7dd7733bea93291))
+* **core:** keep releases tool open when activity documents query fails ([#17622](https://github.com/sanity-io/sanity/issues/17622)) ([cd7946e](https://github.com/sanity-io/sanity/commit/cd7946ee727b2a450d430895e30abfbc062444e7))
+* **core:** only indent nested fields for the gutter when the form has marks to show ([#17641](https://github.com/sanity-io/sanity/issues/17641)) ([72db846](https://github.com/sanity-io/sanity/commit/72db8465377edadeec3b9934d753d8c05685efbd))
+* **core:** resolve the variant type of version documents for history events ([#17556](https://github.com/sanity-io/sanity/issues/17556)) ([3993565](https://github.com/sanity-io/sanity/commit/3993565b2e81430332d2cd18a614bdb50cc0755b))
+* **core:** show dataset not found screen instead of crashing ([#17582](https://github.com/sanity-io/sanity/issues/17582)) ([edfca8c](https://github.com/sanity-io/sanity/commit/edfca8c4c8a351d688b0824938d6a89c5eebc540))
+* **core:** style asset source dialogs when embedded ([#17524](https://github.com/sanity-io/sanity/issues/17524)) ([165bda6](https://github.com/sanity-io/sanity/commit/165bda60454db2e41f39bda6268e4a03057ad14c))
+* **core:** style embedded studios like standalone ones ([#17452](https://github.com/sanity-io/sanity/issues/17452)) ([e65a1b9](https://github.com/sanity-io/sanity/commit/e65a1b997d8ca5408ba229b92d0a8ed47a0ea33a))
+* **core:** style release document search when embedded ([#17517](https://github.com/sanity-io/sanity/issues/17517)) ([bf5b896](https://github.com/sanity-io/sanity/commit/bf5b896ecb6374b34b69904abe1536a68d66fac7))
+* **core:** wrap long urls in field validation tooltip ([#17632](https://github.com/sanity-io/sanity/issues/17632)) ([1760512](https://github.com/sanity-io/sanity/commit/176051215c735ed1e43be29fd94904b09a82bb8e))
+* **deps:** consolidate open dependency updates ([#17581](https://github.com/sanity-io/sanity/issues/17581)) ([baf9985](https://github.com/sanity-io/sanity/commit/baf99855dc0d078f5bbf1b1dab9d5a73b86abca1))
+* **deps:** update dependency @sanity/cli to ^8.43.1 ([#17603](https://github.com/sanity-io/sanity/issues/17603)) ([ed18c1c](https://github.com/sanity-io/sanity/commit/ed18c1c3c1c18c1558ffcba147373c7defe8fc37))
+* **deps:** update dependency @sanity/comlink to ^4.1.2 ([#17565](https://github.com/sanity-io/sanity/issues/17565)) ([a74118e](https://github.com/sanity-io/sanity/commit/a74118ed59ae06f69ece1498f965b3a97d9866c4))
+* **deps:** update dependency @sanity/presentation-comlink to ^2.2.6 ([#17564](https://github.com/sanity-io/sanity/issues/17564)) ([9c31ffc](https://github.com/sanity-io/sanity/commit/9c31ffc508b5e106a43550c349d36c9429c7cd13))
+* **deps:** update dependency motion to ^15.0.3 ([#17540](https://github.com/sanity-io/sanity/issues/17540)) ([33e3e7f](https://github.com/sanity-io/sanity/commit/33e3e7f7fd77897f6598e856690faae3ca7d4e1d))
+* **presentation:** keep the locations banner height while locations resolve ([#17640](https://github.com/sanity-io/sanity/issues/17640)) ([1249ce1](https://github.com/sanity-io/sanity/commit/1249ce1c22c1a8c0744566d7e92f87c2fe1f7a5e))
+* **presentation:** resolve union types of items in nested arrays ([#17541](https://github.com/sanity-io/sanity/issues/17541)) ([b6dc70a](https://github.com/sanity-io/sanity/commit/b6dc70a4e6833b5f09ef794eea2dd4bcca74a07c))
+* **releases:** stop the version chip opening an empty menu when releases are off ([#17630](https://github.com/sanity-io/sanity/issues/17630)) ([e529b73](https://github.com/sanity-io/sanity/commit/e529b734b0789c8ebe6f27e66416b7a191b722ba))
+* **structure:** await the outcome of document operations in actions and dialogs ([#17608](https://github.com/sanity-io/sanity/issues/17608)) ([98a1a42](https://github.com/sanity-io/sanity/commit/98a1a428c9f0b02430fe517ef23d78b246c1b4ae))
+* **structure:** keep inspector menu items aligned with their inspectors ([#17489](https://github.com/sanity-io/sanity/issues/17489)) ([d724ed1](https://github.com/sanity-io/sanity/commit/d724ed1f83ced7d694b598421fb52ab7de1bf103))
+* **structure:** open duplicate in drafts perspective when duplicating from published ([#17508](https://github.com/sanity-io/sanity/issues/17508)) ([9307cb1](https://github.com/sanity-io/sanity/commit/9307cb19a37e2282a7f54db1a1eb84503db36e7e))
+* **structure:** read the scheduled publish banner naturally for relative dates ([#17629](https://github.com/sanity-io/sanity/issues/17629)) ([77e6596](https://github.com/sanity-io/sanity/commit/77e65961c0307dec8c569d37e0f7b03060c3b3a5))
+* **structure:** restore the size of the saving status icon ([#17584](https://github.com/sanity-io/sanity/issues/17584)) ([eed49bd](https://github.com/sanity-io/sanity/commit/eed49bda73851d1d011db11e9d04e6d7504ee1bb))
+* **structure:** show the draft after unpublishing in the published perspective ([#17601](https://github.com/sanity-io/sanity/issues/17601)) ([2cf650c](https://github.com/sanity-io/sanity/commit/2cf650c5f3712ea06b69ddd0ead4689415f1cc20))
+* **structure:** stop repeating the reason in document action error toasts ([#17638](https://github.com/sanity-io/sanity/issues/17638)) ([e96b5e0](https://github.com/sanity-io/sanity/commit/e96b5e0f183002526a8f4a1a337708fc79439e80))
+* **structure:** style footer and timeline popovers when embedded ([#17516](https://github.com/sanity-io/sanity/issues/17516)) ([687e547](https://github.com/sanity-io/sanity/commit/687e547553274229ac8cb6ac3574c6365e3d54b6))
+* **structure:** wait for the restore before leaving a deleted document ([#17583](https://github.com/sanity-io/sanity/issues/17583)) ([92dfa8e](https://github.com/sanity-io/sanity/commit/92dfa8ee20789ff51e34de9fecf7cb191490e95a))
+* **tasks:** provide comments-v2 context in task views story ([#17531](https://github.com/sanity-io/sanity/issues/17531)) ([f1ee574](https://github.com/sanity-io/sanity/commit/f1ee574335ae735c01cf9e4b6c4933cf472f5492))
+
+### Performance Improvements
+
+* **core:** eliminate quadratic work in preview props, batch teardown, and array form state ([#17427](https://github.com/sanity-io/sanity/issues/17427)) ([f28927f](https://github.com/sanity-io/sanity/commit/f28927fbb38d0a22e26191473f9efe3fa3f5c2c7))
 ## [7.1.0](https://github.com/sanity-io/sanity/compare/v7.0.0...v7.1.0) (2026-12-15)
 
 ### Features
