@@ -11,8 +11,19 @@ rules:
       - "**/.codex/**"
       - "**/.cursor/**"
       - ".github/**"
+      - "!.claude/classifiers/routine_deps_only/def.yml"
+      - "!.claude/classifiers/dev_tool_bumps_only/allowlist.json"
     nested: inherit
     verdict: {claude: comments, seats: [{count: 1, from: [humans, "!pr/authors"]}]}
+  - purpose: "The gated list in .claude/classifiers/routine_deps_only/def.yml and the allowlist in .claude/classifiers/dev_tool_bumps_only/allowlist.json take one person with write access who isn't an author. When squiggler-app opens the monthly dependency review on main and it only removes allowlist entries or adds gated list entries, Claude approves with no person"
+    paths:
+      - ".claude/classifiers/routine_deps_only/def.yml"
+      - ".claude/classifiers/dev_tool_bumps_only/allowlist.json"
+    nested: inherit
+    verdict: {claude: comments, seats: [{count: 1, from: [humans, "!pr/authors"]}]}
+    override:
+      - if: "ALL pr/authors = bot:squiggler-app AND pr/opened_by = bot:squiggler-app AND pr/base = 'main' AND rule/files_changed = pr/files_changed AND rule/files_added = pr/files_added AND pr/files_removed = 0 AND repo/deps_review_tightening_only = allowed"
+        verdict: {claude: approves, seats: 0}
   - purpose: "Every change except dependency manifests, dts fixtures and unit test files takes one person with write access who didn't open the pull request, never the cursoragent or claude machine accounts"
     paths:
       - "**"
@@ -24,6 +35,8 @@ rules:
       - "!**/*.test.tsx"
       - "!**/__tests__/*.stories.tsx"
       - "!**/__tests__/*Story.tsx"
+      - "!.claude/classifiers/routine_deps_only/def.yml"
+      - "!.claude/classifiers/dev_tool_bumps_only/allowlist.json"
     nested: inherit
     verdict:
       claude: comments
@@ -77,7 +90,7 @@ rules:
     override:
       - if: "ALL pr/authors = bot:squiggler-app AND (pr/base = 'main' OR pr/base = 'next-major') AND repo/dts_exports_only = allowed"
         verdict: {claude: approves, seats: 0}
-  - purpose: "Dependency manifests take one person with write access who didn't open the pull request, never the cursoragent or claude machine accounts. When squiggler-app only makes minor or patch bumps of packages off the gated list in .claude/classifiers/routine_deps_only that .claude/classifiers/dep_bump_risk rates low or medium risk, or only rewrites inlinedDependencies with pnpm generate:dts-exports, on main or next-major, Claude approves with no person"
+  - purpose: "Dependency manifests take one person with write access who didn't open the pull request, never the cursoragent or claude machine accounts. When squiggler-app only makes minor or patch bumps of packages off the gated list in .claude/classifiers/routine_deps_only that .claude/classifiers/dep_bump_risk rates low or medium risk, or only rewrites inlinedDependencies with pnpm generate:dts-exports, on main or next-major, Claude approves with no person. When squiggler-app only bumps the dev-only tools listed in .claude/classifiers/dev_tool_bumps_only (linters, formatters and test runners that never ship in a package) on main or next-major, Claude approves with no person at any version step, major and 0.x minor included, because a broken tool turns CI red before the merge and the risk rating of .claude/classifiers/dep_bump_risk would send every such bump to a person"
     paths: ["**/package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]
     nested: inherit
     verdict:
@@ -89,4 +102,6 @@ rules:
       - if: "ALL pr/authors = bot:squiggler-app AND (pr/base = 'main' OR pr/base = 'next-major') AND rule/files_changed = pr/files_changed AND rule/files_added = pr/files_added AND rule/files_removed = pr/files_removed AND repo/routine_deps_only = allowed AND repo/dep_bump_risk <= medium"
         verdict: {claude: approves, seats: 0}
       - if: "ALL pr/authors = bot:squiggler-app AND (pr/base = 'main' OR pr/base = 'next-major') AND repo/dts_exports_only = allowed"
+        verdict: {claude: approves, seats: 0}
+      - if: "ALL pr/authors = bot:squiggler-app AND (pr/base = 'main' OR pr/base = 'next-major') AND rule/files_changed = pr/files_changed AND rule/files_added = pr/files_added AND rule/files_removed = pr/files_removed AND repo/dev_tool_bumps_only = allowed"
         verdict: {claude: approves, seats: 0}

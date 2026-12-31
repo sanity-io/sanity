@@ -1,0 +1,84 @@
+{
+  "packages": [
+    {
+      "name": "oxlint",
+      "reason": "lint only"
+    },
+    {
+      "name": "oxlint-tsgolint",
+      "reason": "type-aware lint rules, lint only"
+    },
+    {
+      "name": "oxfmt",
+      "reason": "formatter, dev only"
+    },
+    {
+      "name": "knip",
+      "reason": "dead-code check, dev only"
+    },
+    {
+      "name": "eslint-plugin-boundaries",
+      "reason": "oxlint jsPlugin, lint only"
+    },
+    {
+      "name": "eslint-plugin-i18next",
+      "reason": "oxlint jsPlugin, lint only"
+    },
+    {
+      "name": "eslint-plugin-testing-library",
+      "reason": "oxlint jsPlugin, lint only"
+    },
+    {
+      "name": "eslint-plugin-tsdoc",
+      "reason": "oxlint jsPlugin, lint only"
+    },
+    {
+      "name": "eslint-import-resolver-typescript",
+      "reason": "import resolver for lint, lint only"
+    },
+    {
+      "name": "@sanity/eslint-plugin-i18n",
+      "reason": "oxlint jsPlugin, lint only"
+    },
+    {
+      "name": "vitest",
+      "reason": "test runner"
+    },
+    {
+      "name": "@vitest/coverage-v8",
+      "reason": "test coverage"
+    },
+    {
+      "name": "@vitest/browser-playwright",
+      "reason": "browser-mode tests"
+    },
+    {
+      "name": "vitest-browser-react",
+      "reason": "browser-mode test helper"
+    },
+    {
+      "name": "jsdom",
+      "reason": "test DOM environment"
+    },
+    {
+      "name": "@testing-library/react",
+      "reason": "test library"
+    },
+    {
+      "name": "@testing-library/jest-dom",
+      "reason": "test matchers"
+    },
+    {
+      "name": "@testing-library/user-event",
+      "reason": "test library"
+    },
+    {
+      "name": "playwright",
+      "reason": "browser automation for tests and visual CI"
+    },
+    {
+      "name": "@playwright/test",
+      "reason": "e2e test runner"
+    }
+  ]
+}

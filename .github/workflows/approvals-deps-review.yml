@@ -1,0 +1,178 @@
+name: Approvals dependency review
+
+on:
+  schedule:
+    # Tuesdays 07:00 UTC; the gate job lets only the first Tuesday of the month through
+    - cron: "0 7 * * 2"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions: {}
+
+env:
+  CLAUDE_MODEL: claude-haiku-5-5
+
+jobs:
+  gate:
+    name: First Tuesday of the month?
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+    steps:
+      - id: gate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] || [ "$(date -u +%d | sed 's/^0//')" -le 7 ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  review:
+    name: Review the gated list and the dev-tool allowlist
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      checks: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set the plan and PR body paths
+        run: |
+          {
+            echo "PLAN_FILE=$RUNNER_TEMP/approvals-deps-review-plan.json"
+            echo "TIGHTEN_BODY_FILE=$RUNNER_TEMP/approvals-deps-review-tighten-body.md"
+            echo "LOOSEN_BODY_FILE=$RUNNER_TEMP/approvals-deps-review-loosen-body.md"
+          } >> "$GITHUB_ENV"
+
+      - name: Review the lists
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          anthropic_api_key: ${{ secrets.SYNC_VERIFICATION_CLAUDE_API_KEY }}
+          github_token: ${{ github.token }}
+          prompt: |
+            Follow the instructions in .claude/approvals-deps-review.md exactly.
+            The plan file path is ${{ env.PLAN_FILE }}.
+            The tighten PR body file path is ${{ env.TIGHTEN_BODY_FILE }}.
+            The loosen PR body file path is ${{ env.LOOSEN_BODY_FILE }}.
+          claude_args: >-
+            --model ${{ env.CLAUDE_MODEL }}
+            --permission-mode default
+            --allowedTools "Read,Glob,Grep,Write,Bash(gh pr list:*),Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh issue list:*),Bash(gh issue view:*),Bash(gh search:*),Bash(gh api:*)"
+
+      - name: Default the plan and PR body files
+        run: |
+          [ -f "$PLAN_FILE" ] || echo '{}' > "$PLAN_FILE"
+          touch "$TIGHTEN_BODY_FILE" "$LOOSEN_BODY_FILE"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: approvals-deps-review-plan
+          path: |
+            ${{ env.PLAN_FILE }}
+            ${{ env.TIGHTEN_BODY_FILE }}
+            ${{ env.LOOSEN_BODY_FILE }}
+          if-no-files-found: error
+          retention-days: 1
+
+  apply:
+    name: Open the list pull requests
+    needs: [gate, review]
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: approvals-deps-review-plan
+          path: ${{ runner.temp }}/plan
+
+      - name: Name the branches and commit
+        id: names
+        run: |
+          month="$(date -u +%Y-%m)"
+          {
+            echo "tighten-branch=chore/approvals-deps-review-$month-tighten"
+            echo "loosen-branch=chore/approvals-deps-review-$month-loosen"
+            echo "month=$(date -u +'%B %Y')"
+          } >> "$GITHUB_OUTPUT"
+          PLAN_FILE="$RUNNER_TEMP/plan/approvals-deps-review-plan.json"
+          TIGHTEN_BODY_FILE="$RUNNER_TEMP/plan/approvals-deps-review-tighten-body.md"
+          LOOSEN_BODY_FILE="$RUNNER_TEMP/plan/approvals-deps-review-loosen-body.md"
+          [ -f "$PLAN_FILE" ] || echo '{}' > "$PLAN_FILE"
+          touch "$TIGHTEN_BODY_FILE" "$LOOSEN_BODY_FILE"
+          {
+            echo "PLAN_FILE=$PLAN_FILE"
+            echo "TIGHTEN_BODY_FILE=$TIGHTEN_BODY_FILE"
+            echo "LOOSEN_BODY_FILE=$LOOSEN_BODY_FILE"
+          } >> "$GITHUB_ENV"
+
+      - uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          app-id: ${{ secrets.ECOSPARK_APP_ID }}
+          private-key: ${{ secrets.ECOSPARK_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Apply the tightening changes
+        run: node .github/scripts/apply-deps-review-plan.mjs tighten "$PLAN_FILE"
+
+      - name: Open the tighten pull request
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          add-paths: |
+            .claude/classifiers/routine_deps_only/def.yml
+            .claude/classifiers/dev_tool_bumps_only/allowlist.json
+          base: main
+          body-path: ${{ env.TIGHTEN_BODY_FILE }}
+          branch: ${{ steps.names.outputs.tighten-branch }}
+          commit-message: "chore(approvals): tighten dependency lists for ${{ steps.names.outputs.month }}"
+          draft: true
+          sign-commits: true
+          title: "chore(approvals): tighten dependency lists for ${{ steps.names.outputs.month }}"
+          token: ${{ steps.app-token.outputs.token }}
+
+      - name: Reset the lists to main
+        env:
+          BASE_SHA: ${{ github.sha }}
+        run: git checkout "$BASE_SHA" -- .claude/classifiers/routine_deps_only/def.yml .claude/classifiers/dev_tool_bumps_only/allowlist.json
+
+      - name: Apply the loosening changes
+        run: node .github/scripts/apply-deps-review-plan.mjs loosen "$PLAN_FILE"
+
+      - name: Open the loosen pull request
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          add-paths: |
+            .claude/classifiers/routine_deps_only/def.yml
+            .claude/classifiers/dev_tool_bumps_only/allowlist.json
+          base: main
+          body-path: ${{ env.LOOSEN_BODY_FILE }}
+          branch: ${{ steps.names.outputs.loosen-branch }}
+          commit-message: "chore(approvals): loosen dependency lists for ${{ steps.names.outputs.month }}"
+          draft: true
+          sign-commits: true
+          title: "chore(approvals): loosen dependency lists for ${{ steps.names.outputs.month }}"
+          token: ${{ steps.app-token.outputs.token }}
