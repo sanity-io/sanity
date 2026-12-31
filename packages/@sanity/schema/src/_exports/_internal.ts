@@ -16,6 +16,7 @@ export {
 } from '../descriptors/uploadSchema'
 export type {DescriptorRequester} from '../descriptors/transport'
 export {isActionEnabled} from '../legacy/actionUtils'
+export {isGuessedPreview} from '../legacy/preview/createPreviewGetter'
 export {isInternalValidator, markInternalValidator} from '../legacy/internalValidators'
 export {DEFAULT_MAX_FIELD_DEPTH, resolveSearchConfig} from '../legacy/searchConfig/resolve'
 export {ALL_FIELDS_GROUP_NAME} from '../legacy/types/constants'

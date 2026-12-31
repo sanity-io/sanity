@@ -5,6 +5,7 @@ import {useValuePreview} from '../../../core/preview/useValuePreview'
 import {prepareForPreview} from '../../../core/preview/utils/prepareForPreview'
 import {isGoingToUnpublish} from '../../../core/releases/util/isGoingToUnpublish'
 import {structureLocaleNamespace} from '../../i18n'
+import {resolveDocumentTitle} from './resolveDocumentTitle'
 import {useDocumentPane} from './useDocumentPane'
 
 /**
@@ -33,6 +34,7 @@ export function useDocumentTitle(): UseDocumentTitle {
     lastRevisionDocument,
     value: documentPaneValue,
     editState,
+    title: paneTitle,
   } = useDocumentPane()
   const {t} = useTranslation(structureLocaleNamespace)
 
@@ -74,7 +76,12 @@ export function useDocumentTitle(): UseDocumentTitle {
 
   // For deleted documents, use the directly prepared preview
   if (isDeleted && deletedDocumentPreview) {
-    return {error: undefined, title: deletedDocumentPreview.title}
+    return {
+      error: undefined,
+      title:
+        resolveDocumentTitle({previewTitle: deletedDocumentPreview.title, paneTitle, schemaType}) ||
+        undefined,
+    }
   }
 
   if (!value && !isDeleted) {
@@ -93,5 +100,8 @@ export function useDocumentTitle(): UseDocumentTitle {
     }
   }
 
-  return {error: undefined, title: value?.title}
+  return {
+    error: undefined,
+    title: resolveDocumentTitle({previewTitle: value?.title, paneTitle, schemaType}) || undefined,
+  }
 }

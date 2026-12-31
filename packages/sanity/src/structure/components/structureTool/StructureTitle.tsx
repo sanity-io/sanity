@@ -4,6 +4,7 @@ import {useTranslation} from 'sanity/i18n'
 import {useValuePreview} from '../../../core/preview/useValuePreview'
 import {LOADING_PANE} from '../../constants'
 import {structureLocaleNamespace} from '../../i18n'
+import {resolveDocumentTitle} from '../../panes/document/resolveDocumentTitle'
 import {useDocumentPane} from '../../panes/document/useDocumentPane'
 import {type Panes} from '../../structureResolvers/useResolvedPanes'
 import {type DocumentPaneNode} from '../../types'
@@ -17,7 +18,7 @@ interface StructureTitleProps {
  * Sets the browser title from the displayed document of the surrounding document pane.
  */
 export function DocumentTitle() {
-  const {displayed, isDeleted, ready, schemaType} = useDocumentPane()
+  const {displayed, isDeleted, ready, schemaType, title: paneTitle} = useDocumentPane()
   const {t} = useTranslation(structureLocaleNamespace)
   const isNewDocument = !displayed?._createdAt
   const {value, isLoading: previewValueIsLoading} = useValuePreview({
@@ -33,7 +34,8 @@ export function DocumentTitle() {
       ? t('browser-document-title.new-document', {
           schemaType: schemaType?.title || schemaType?.name,
         })
-      : value?.title || t('browser-document-title.untitled-document')
+      : resolveDocumentTitle({previewTitle: value?.title, paneTitle, schemaType}) ||
+        t('browser-document-title.untitled-document')
 
   const newTitle = useConstructDocumentTitle(documentTitle)
   useEffect(() => {

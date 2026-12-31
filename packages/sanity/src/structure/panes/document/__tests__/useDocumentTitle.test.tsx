@@ -1,11 +1,18 @@
 import {renderHook, waitFor} from '@testing-library/react'
-import {defineConfig, type SanityClient} from 'sanity'
+import {
+  defineConfig,
+  defineField,
+  defineType,
+  type ObjectSchemaType,
+  type SanityClient,
+} from 'sanity'
 import {beforeEach, describe, expect, it, type MockedFunction, vi} from 'vitest'
 
 import {createMockSanityClient} from '../../../../../test/mocks/mockSanityClient'
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {useValuePreview} from '../../../../core/preview/useValuePreview'
 import {prepareForPreview} from '../../../../core/preview/utils/prepareForPreview'
+import {createSchema} from '../../../../core/schema/createSchema'
 import {structureUsEnglishLocaleBundle} from '../../../i18n'
 import {type DocumentPaneContextValue} from '../DocumentPaneContext'
 import {useDocumentPane} from '../useDocumentPane'
@@ -46,6 +53,37 @@ vi.mock('../../../../core/preview/utils/prepareForPreview', async (importOrigina
   ...(await importOriginal()),
   prepareForPreview: vi.fn(),
 }))
+
+const titleSchema = createSchema({
+  name: 'default',
+  types: [
+    defineType({
+      name: 'titled',
+      type: 'document',
+      fields: [defineField({name: 'title', type: 'string'})],
+    }),
+    defineType({
+      name: 'noTitleField',
+      type: 'document',
+      fields: [
+        defineField({
+          name: 'items',
+          type: 'array',
+          of: [{type: 'object', fields: [{name: 'amount', type: 'number'}]}],
+        }),
+      ],
+    }),
+    defineType({
+      name: 'customPrepare',
+      type: 'document',
+      fields: [defineField({name: 'label', type: 'string'})],
+      preview: {select: {label: 'label'}, prepare: ({label}) => ({title: label})},
+    }),
+  ],
+})
+const titledType = titleSchema.get('titled') as ObjectSchemaType
+const noTitleFieldType = titleSchema.get('noTitleField') as ObjectSchemaType
+const customPrepareType = titleSchema.get('customPrepare') as ObjectSchemaType
 
 const mockUseDocumentPane = useDocumentPane as MockedFunction<typeof useDocumentPane>
 const mockUseValuePreview = useValuePreview as MockedFunction<typeof useValuePreview>
@@ -127,6 +165,79 @@ describe('useDocumentTitle', () => {
         error: undefined,
         title: 'Test Document',
       })
+    })
+  })
+
+  it('keeps the preview title when the pane also has a structure builder title', async () => {
+    mockUseDocumentPane.mockReturnValue({
+      ...defaultDocumentPaneValue,
+      title: 'Pane Title',
+    } as DocumentPaneContextValue)
+
+    const {result} = renderHook(() => useDocumentTitle())
+
+    await waitFor(() => {
+      expect(result.current).toEqual({
+        error: undefined,
+        title: 'Test Document',
+      })
+    })
+  })
+
+  it('falls back to the pane title when the title field is empty', async () => {
+    mockUseDocumentPane.mockReturnValue({
+      ...defaultDocumentPaneValue,
+      schemaType: titledType,
+      title: 'Pane Title',
+    } as DocumentPaneContextValue)
+    mockUseValuePreview.mockReturnValue({
+      error: undefined,
+      value: {title: undefined},
+      isLoading: false,
+    })
+
+    const {result} = renderHook(() => useDocumentTitle())
+
+    await waitFor(() => {
+      expect(result.current).toEqual({error: undefined, title: 'Pane Title'})
+    })
+  })
+
+  it('uses the pane title over a title Studio made up from field values', async () => {
+    mockUseDocumentPane.mockReturnValue({
+      ...defaultDocumentPaneValue,
+      schemaType: noTitleFieldType,
+      title: 'Pane Title',
+    } as DocumentPaneContextValue)
+    mockUseValuePreview.mockReturnValue({
+      error: undefined,
+      value: {title: 'items: [{amount: 1}]'},
+      isLoading: false,
+    })
+
+    const {result} = renderHook(() => useDocumentTitle())
+
+    await waitFor(() => {
+      expect(result.current).toEqual({error: undefined, title: 'Pane Title'})
+    })
+  })
+
+  it('keeps a title built in a custom prepare over the pane title', async () => {
+    mockUseDocumentPane.mockReturnValue({
+      ...defaultDocumentPaneValue,
+      schemaType: customPrepareType,
+      title: 'Pane Title',
+    } as DocumentPaneContextValue)
+    mockUseValuePreview.mockReturnValue({
+      error: undefined,
+      value: {title: 'Prepared'},
+      isLoading: false,
+    })
+
+    const {result} = renderHook(() => useDocumentTitle())
+
+    await waitFor(() => {
+      expect(result.current).toEqual({error: undefined, title: 'Prepared'})
     })
   })
 

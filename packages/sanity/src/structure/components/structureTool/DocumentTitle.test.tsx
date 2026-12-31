@@ -19,7 +19,7 @@ vi.mock('../../../core/preview/useValuePreview', () => ({useValuePreview: vi.fn(
 
 const mockUseValuePreview = vi.mocked(useValuePreview)
 
-const schemaType = createSchema({
+const schema = createSchema({
   name: 'default',
   types: [
     defineType({
@@ -28,8 +28,21 @@ const schemaType = createSchema({
       type: 'document',
       fields: [defineField({name: 'name', type: 'string'})],
     }),
+    defineType({
+      name: 'ledger',
+      type: 'document',
+      fields: [
+        defineField({
+          name: 'items',
+          type: 'array',
+          of: [{type: 'object', fields: [{name: 'amount', type: 'number'}]}],
+        }),
+      ],
+    }),
   ],
-}).get('author') as ObjectSchemaType
+})
+const schemaType = schema.get('author') as ObjectSchemaType
+const ledgerType = schema.get('ledger') as ObjectSchemaType
 
 const structureTool = {
   structureContext: {title: 'My Structure Tool'},
@@ -46,7 +59,9 @@ function author(id: string, name: string): Partial<SanityDocument> {
 }
 
 function paneValue(
-  overrides: Partial<Pick<DocumentPaneContextValue, 'displayed' | 'isDeleted' | 'ready'>>,
+  overrides: Partial<
+    Pick<DocumentPaneContextValue, 'displayed' | 'isDeleted' | 'ready' | 'schemaType' | 'title'>
+  >,
 ): DocumentPaneContextValue {
   return {
     displayed: author('author-1', 'Foo'),
@@ -113,6 +128,40 @@ describe('DocumentTitle', () => {
     ]
     await renderTitle(paneValue({}), <StructureTitle resolvedPanes={resolvedPanes} />)
     await waitFor(() => expect(document.title).toBe('Foo | My Structure Tool'))
+  })
+
+  it('keeps the preview title when the document pane also has a structure builder title', async () => {
+    const resolvedPanes: Panes['resolvedPanes'] = [
+      {id: 'content', type: 'list', title: 'Content'},
+      {
+        id: 'documentEditor',
+        type: 'document',
+        title: 'Pane Title',
+        options: {id: 'author-1', type: 'author'},
+      },
+    ]
+    await renderTitle(
+      paneValue({title: 'Pane Title'}),
+      <StructureTitle resolvedPanes={resolvedPanes} />,
+    )
+    await waitFor(() => expect(document.title).toBe('Foo | My Structure Tool'))
+  })
+
+  it('falls back to the structure builder title when the preview has no title', async () => {
+    await renderTitle(paneValue({displayed: author('author-1', ''), title: 'Pane Title'}))
+    await waitFor(() => expect(document.title).toBe('Pane Title | My Structure Tool'))
+  })
+
+  it('uses the structure builder title over a title Studio made up from field values', async () => {
+    mockUseValuePreview.mockReturnValue({isLoading: false, value: {title: 'items: [{amount: 1}]'}})
+    await renderTitle(
+      paneValue({
+        displayed: {...author('ledger-1', ''), _type: 'ledger'},
+        schemaType: ledgerType,
+        title: 'Pane Title',
+      }),
+    )
+    await waitFor(() => expect(document.title).toBe('Pane Title | My Structure Tool'))
   })
 
   it('names the schema type for a new document', async () => {
