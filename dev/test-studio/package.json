@@ -12,7 +12,7 @@
     "eval:pokemon-queries": "tsx pokemon/eval/evalQueryGenerator.ts",
     "sanity:build": "PKG_BUILD_VERSION=$(./get-version.ts) sanity build --source-maps",
     "sanity:dev": "sanity dev",
-    "sanity:manifest": "SANITY_AUTH_TOKEN=${VERCEL_SANITY_API_DEPLOY_TOKEN} sanity schema deploy --workspace default",
+    "sanity:manifest": "./deploy-schema.ts",
     "seed:pokemon": "tsx pokemon/seed/seed.ts",
     "start": "sanity preview"
   },
@@ -72,7 +72,7 @@
     "oxc-transform-react": "catalog:",
     "react-devtools-core": "^8.0.1",
     "rimraf": "catalog:",
-    "tsx": "^4.23.16",
+    "tsx": "^4.23.18",
     "vite": "catalog:",
     "vitest": "catalog:"
   }

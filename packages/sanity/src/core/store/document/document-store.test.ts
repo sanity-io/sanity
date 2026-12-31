@@ -23,7 +23,7 @@ const schema = createSchema({
 let testId = 0
 
 function createOperationsAPIStub(): OperationsAPI {
-  const operation = {disabled: false as const, execute: vi.fn()}
+  const operation = {disabled: false as const, execute: vi.fn(), executeAsync: vi.fn()}
 
   return {
     commit: operation,

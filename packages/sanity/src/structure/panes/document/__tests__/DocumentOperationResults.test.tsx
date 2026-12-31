@@ -1,3 +1,4 @@
+import {ClientError} from '@sanity/client'
 import {act, render, screen} from '@testing-library/react'
 import {useSyncObservable} from 'react-rx'
 import {Subject} from 'rxjs'
@@ -65,7 +66,7 @@ async function emitOperation(
 ) {
   mockUsePerspective.mockReturnValue({...perspectiveContextValueMock, ...perspective})
   const wrapper = await createTestProvider({
-    config: {document: {drafts: {enabled: draftsEnabled}}},
+    config: {projectId: 'example-project', document: {drafts: {enabled: draftsEnabled}}},
     resources: [structureUsEnglishLocaleBundle],
   })
   render(<DocumentOperationResults />, {wrapper})
@@ -102,6 +103,34 @@ describe('DocumentOperationResults', () => {
     expect(setPerspective).not.toHaveBeenCalled()
   })
 
+  it('shows the reason an unpublish was refused once', async () => {
+    const reason =
+      'Document "book-1" cannot be deleted as there are references to it from "shelf-1"'
+    const error = new ClientError({
+      body: {
+        error: {
+          type: 'mutationError',
+          description: `Mutation failed: ${reason}`,
+          items: [
+            {index: 0, error: {type: 'documentHasExistingReferencesError', description: reason}},
+          ],
+        },
+      },
+      statusCode: 409,
+      headers: {},
+      url: 'https://abc.api.sanity.io/v2025-02-19/data/actions/test',
+      method: 'POST',
+    })
+
+    await emitOperation(
+      {type: 'error', op: 'unpublish', id: 'book-1', idPair, error},
+      {perspective: PUBLISHED},
+    )
+
+    const details = await screen.findByText(/Mutation failed/)
+    expect(details.textContent?.split(reason)).toHaveLength(2)
+  })
+
   it('stays in the published perspective after other operations', async () => {
     await emitOperation(success('publish'), {perspective: PUBLISHED})
 
@@ -123,5 +152,42 @@ describe('DocumentOperationResults', () => {
 
     expect(await screen.findByText(/was unpublished/)).toBeInTheDocument()
     expect(setPerspective).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    [402, 'datasetReadOnlyError', 'commit', 'Private dataset is read-only'],
+    [409, 'projectContentFrozenError', 'publish', 'Dataset writes are temporarily paused'],
+  ] as const)('shows an expanded error toast for %i %s', async (statusCode, code, op, title) => {
+    await emitOperation(
+      {
+        type: 'error',
+        op,
+        id: 'book-1',
+        idPair,
+        error: new ClientError({
+          body: {error: code},
+          headers: {},
+          method: 'POST',
+          statusCode,
+          statusMessage: 'Write blocked',
+          url: 'https://example.test/mutate',
+        }),
+      },
+      {perspective: PUBLISHED},
+    )
+
+    expect(await screen.findByText(title)).toBeInTheDocument()
+    expect(screen.getByText(/You can still read content\./)).toBeInTheDocument()
+    expect(screen.queryByText('Details')).not.toBeInTheDocument()
+    if (statusCode === 402) {
+      expect(screen.getByRole('link', {name: 'Manage datasets'})).toHaveAttribute(
+        'href',
+        'https://www.sanity.io/manage/project/example-project/datasets',
+      )
+      expect(screen.getByText(/upgrade your plan or make the dataset public/)).toBeInTheDocument()
+    } else {
+      expect(screen.getByText(/Contact Sanity Support/)).toBeInTheDocument()
+      expect(screen.queryByRole('link')).toBeNull()
+    }
   })
 })

@@ -151,7 +151,7 @@ describe('ReleaseMetadataForm', () => {
     })
   })
 
-  it('omits the gutter on metadata rows and keeps it on Sign-off children', async () => {
+  it('omits the gutter on metadata rows and on Sign-off children', async () => {
     await renderWithFields(
       [legalReviewField, signOffField],
       <ControlledMetadataForm initial={{releaseType: 'asap'}} onChange={vi.fn()} />,
@@ -166,7 +166,7 @@ describe('ReleaseMetadataForm', () => {
     expect(align).toContainElement(reviewer)
     expect(legalReview.querySelector('[data-ui="FormRow"]')).not.toHaveAttribute('data-gutter')
     expect(signOff.closest('[data-ui="FormRow"]')).not.toHaveAttribute('data-gutter')
-    expect(reviewer.querySelector('[data-ui="FormRow"]')).toHaveAttribute('data-gutter', 'true')
+    expect(reviewer.querySelector('[data-ui="FormRow"]')).not.toHaveAttribute('data-gutter')
 
     const reviewerFieldset = reviewer.closest('fieldset')
     expect(reviewerFieldset).toBeInstanceOf(HTMLFieldSetElement)

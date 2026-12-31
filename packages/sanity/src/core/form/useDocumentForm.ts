@@ -387,8 +387,8 @@ export function useDocumentForm(options: DocumentFormOptions): DocumentFormValue
     editState.draft?._id,
   ])
 
-  // Published documents carry no `_system.bundleId`, and neither do variants of published, whose
-  // ids (`versions.<scopeId>.<groupId>`) say nothing about the lane they belong to.
+  // Published documents have a null or absent `_system.bundleId`, and so do variants of published,
+  // whose ids (`versions.<scopeId>.<groupId>`) say nothing about the lane they belong to.
   const targetVersionStub = documentVersionStubs.find((version) => version._id === targetDocumentId)
   const isPublishedTarget = Boolean(targetVersionStub) && !targetVersionStub?._system.bundleId
 

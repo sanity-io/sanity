@@ -125,7 +125,7 @@ export function DocumentGroupInspector(props: DocumentInspectorProps): React.JSX
         bundle = 'drafts'
         break
       case 'agent':
-        bundle = document._system.bundleId
+        bundle = document._system.bundleId ?? undefined
     }
 
     const variantId = getDocumentVersionVariantId(document)

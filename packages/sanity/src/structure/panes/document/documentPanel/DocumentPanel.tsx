@@ -8,6 +8,7 @@ import {ScrollContainer} from '../../../../core/components/scroll/scrollContaine
 import {LegacyLayerProvider} from '../../../../core/components/transitional/LegacyLayerProvider'
 import {VirtualizerScrollInstanceProvider} from '../../../../core/form/inputs/arrays/ArrayOfObjectsInput/List/VirtualizerScrollInstanceProvider'
 import {PaneContent} from '../../../components/pane/PaneContent'
+import {scrollBorderScope, scrollBorderScroller} from '../../../components/pane/scrollBorder.css'
 import {usePane} from '../../../components/pane/usePane'
 import {usePaneLayout} from '../../../components/pane/usePaneLayout'
 import {DOCUMENT_PANEL_PORTAL_ELEMENT} from '../../../constants'
@@ -127,7 +128,13 @@ export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
             hidden={!showFormView}
             style={{display: showFormView ? 'contents' : 'none'}}
           >
-            <Flex height="100%" flexDirection="column" flexBasis="0%" flexGrow={2}>
+            <Flex
+              className={layoutCollapsed ? undefined : scrollBorderScope}
+              height="100%"
+              flexDirection="column"
+              flexBasis="0%"
+              flexGrow={2}
+            >
               <LegacyLayerProvider zOffset="paneHeader">
                 <DocumentBanner />
                 <DocumentPanelSubHeader />
@@ -147,7 +154,10 @@ export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
                         containerElement={formContainerElement}
                       >
                         <ScrollContainer
-                          className={clsx(scroller, !layoutCollapsed && scrollerEnabled)}
+                          className={clsx(
+                            scroller,
+                            !layoutCollapsed && [scrollerEnabled, scrollBorderScroller],
+                          )}
                           data-testid="document-panel-scroller"
                           ref={setDocumentScrollElement}
                         >

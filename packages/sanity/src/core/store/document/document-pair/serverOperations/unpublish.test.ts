@@ -184,6 +184,20 @@ describe('unpublish', () => {
       expect(client.$log.observable.action[0].actions.bundleId).toBeUndefined()
     })
 
+    it('omits the bundleId key when the version carries a null bundleId', () => {
+      const client = createMockSanityClient()
+      const version = variantVersion(undefined)
+
+      unpublish.execute({
+        client,
+        idPair: VARIANT_PAIR,
+        snapshots: {version: {...version, _system: {...version._system, bundleId: null}}},
+      } as unknown as OperationArgs)
+
+      const payload = JSON.parse(JSON.stringify(client.$log.observable.action[0].actions))
+      expect(payload).not.toHaveProperty('bundleId')
+    })
+
     it('sends the release bundleId when unpublishing a release-scoped variant', () => {
       const client = createMockSanityClient()
 

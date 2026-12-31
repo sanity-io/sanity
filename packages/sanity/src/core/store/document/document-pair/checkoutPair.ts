@@ -199,7 +199,7 @@ function toActions(idPair: IdPair, mutationParams: Mutation['params']): Action[]
           publishedId: idPair.publishedId,
           variantId: getVariantId(createVariantRef),
           document: mutations.create,
-          bundleId: createSystem.bundleId,
+          bundleId: createSystem.bundleId ?? undefined,
         }
       }
       return {
@@ -337,9 +337,10 @@ function getStatusCode(error: unknown): number | undefined {
 function getResponseErrorType(error: unknown): string | undefined {
   const body: unknown =
     isRecord(error) && isRecord(error.response) ? error.response.body : undefined
-  return isRecord(body) && isRecord(body.error) && typeof body.error.type === 'string'
-    ? body.error.type
-    : undefined
+  if (!isRecord(body)) return undefined
+  if (isRecord(body.error) && typeof body.error.type === 'string') return body.error.type
+  if (typeof body.error === 'string') return body.error
+  return undefined
 }
 
 /**

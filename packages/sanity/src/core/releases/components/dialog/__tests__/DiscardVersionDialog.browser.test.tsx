@@ -13,17 +13,13 @@ import {DiscardVersionDialog} from '../DiscardVersionDialog'
 
 // The dialog previews the document being discarded and checks out its document pair. Neither
 // resolves against `TestWrapper`'s mock client, so the preview renders a fixed default preview
-// and the pair hooks report an idle, enabled operation.
+// and the operation hook reports an idle, enabled operation.
 vi.mock('../../../../preview/components/Preview', () => ({
   Preview: () => <SanityDefaultPreview title="Ada Lovelace" subtitle="Author" />,
 }))
 
 vi.mock('../../../../hooks/useDocumentOperation', () => ({
-  useDocumentOperation: () => ({discardChanges: {disabled: false, execute: noop}}),
-}))
-
-vi.mock('../../../../hooks/useDocumentOperationEvent', () => ({
-  useDocumentOperationEvent: () => undefined,
+  useDocumentOperation: () => ({discardChanges: {disabled: false}}),
 }))
 
 vi.mock('../../../../hooks/useTargetDocumentState', async (importOriginal) => ({

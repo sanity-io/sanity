@@ -9,6 +9,7 @@ import {usePerspective} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {Text, Flex, Box} from 'ui5'
 
+import {ActorBadge, ActorVia} from '../../../../core/components/userAvatar/ActorBadge'
 import {UserAvatar, AvatarSkeleton} from '../../../../core/components/userAvatar/UserAvatar'
 import {TIMELINE_ITEM_I18N_KEY_MAPPING} from '../../../../core/field/diff/components/constants'
 import {useRelativeTime} from '../../../../core/hooks/useRelativeTime'
@@ -16,6 +17,11 @@ import {useSyncState} from '../../../../core/hooks/useSyncState'
 import {getTargetScopeId} from '../../../../core/hooks/useTargetDocumentState'
 import {isPublishedPerspective} from '../../../../core/releases/util/util'
 import {useEvents} from '../../../../core/store/events/EventsProvider'
+import {
+  useActorAttributionEnabled,
+  useHeadActorIds,
+} from '../../../../core/store/oauthActor/useEventActors'
+import {EMPTY_ARRAY} from '../../../../core/util/empty'
 import {HISTORY_INSPECTOR_NAME} from '../constants'
 import {useDocumentPane} from '../useDocumentPane'
 import {useDocumentPaneInfo} from '../useDocumentPaneInfo'
@@ -48,18 +54,24 @@ const ButtonSkeleton = () => {
   )
 }
 
+const SHRINKABLE = {minWidth: 0}
+const SHRINKABLE_BUTTON = {minWidth: 0, maxWidth: '100%'}
+
 const DocumentStatusButton = ({
   author,
+  actorIds = EMPTY_ARRAY,
   translationKey,
   timestamp = '',
 }: {
   author: string
+  actorIds?: string[]
   translationKey: string
   timestamp?: string
 }) => {
   const {onHistoryOpen, inspector, onHistoryClose} = useDocumentPane()
   const {t} = useTranslation()
   const relativeTime = useRelativeTime(timestamp, RELATIVE_TIME_OPTIONS)
+  const truncateStatus = useActorAttributionEnabled()
 
   const isHistoryOpen = inspector?.name === HISTORY_INSPECTOR_NAME
   const handleStatusClick = useCallback(() => {
@@ -80,16 +92,34 @@ const DocumentStatusButton = ({
       onClick={handleStatusClick}
       padding={2}
       muted
+      style={truncateStatus ? SHRINKABLE_BUTTON : undefined}
     >
-      <Flex alignItems="center" flexBasis="auto" flexGrow={0} flexShrink={0} gap={3}>
+      <Flex
+        alignItems="center"
+        flexBasis="auto"
+        flexGrow={0}
+        flexShrink={truncateStatus ? 1 : 0}
+        gap={3}
+        style={truncateStatus ? SHRINKABLE : undefined}
+      >
         {author && (
           // Flex, so the tooltip's inline-block wrapper does not add line height below the avatar
-          <div style={{display: 'flex', margin: -5}}>
-            <UserAvatar user={author} size={0} withTooltip />
+          <div style={{display: 'flex', flexShrink: 0, margin: -5}}>
+            <ActorBadge actorIds={actorIds}>
+              <UserAvatar user={author} size={0} withTooltip />
+            </ActorBadge>
           </div>
         )}
-        <Text muted size={1} as="div" trim={true}>
+        <Text
+          muted
+          size={1}
+          as="div"
+          trim={true}
+          truncate={truncateStatus ? 1 : undefined}
+          style={truncateStatus ? SHRINKABLE : undefined}
+        >
           {t(translationKey)} {relativeTime}
+          <ActorVia actorIds={actorIds} prefix=" · " />
         </Text>
       </Flex>
     </MotionButton>
@@ -143,6 +173,7 @@ const FallbackStatus = () => {
 const EventsStatus = () => {
   const {events, loading} = useEvents()
   const event = events?.[0]
+  const headActorIds = useHeadActorIds(event)
 
   if (!event && loading) {
     return <ButtonSkeleton />
@@ -154,6 +185,7 @@ const EventsStatus = () => {
   return (
     <DocumentStatusButton
       author={event.author}
+      actorIds={headActorIds}
       translationKey={getDocumentStatusKey(
         TIMELINE_ITEM_I18N_KEY_MAPPING[event.documentVariantType][event.type],
       )}

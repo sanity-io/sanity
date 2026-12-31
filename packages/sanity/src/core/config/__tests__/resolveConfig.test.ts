@@ -1023,6 +1023,60 @@ describe('beta release background listeners config', () => {
   })
 })
 
+describe('beta actor attribution config', () => {
+  const projectId = 'ppsg7ml5'
+  const dataset = 'production'
+
+  it('defaults to false', async () => {
+    const workspace = await createWorkspaceFromConfig({projectId, dataset})
+
+    expect(workspace.beta?.actorAttribution?.enabled).toBe(false)
+  })
+
+  it('resolves from root config', async () => {
+    const workspace = await createWorkspaceFromConfig({
+      projectId,
+      dataset,
+      beta: {actorAttribution: {enabled: true}},
+    })
+
+    expect(workspace.beta?.actorAttribution?.enabled).toBe(true)
+  })
+
+  it('lets root config override plugin config', async () => {
+    const workspace = await createWorkspaceFromConfig({
+      projectId,
+      dataset,
+      plugins: [
+        definePlugin({
+          name: 'sanity/beta-actor-attribution',
+          beta: {actorAttribution: {enabled: true}},
+        })(),
+      ],
+      beta: {actorAttribution: {enabled: false}},
+    })
+
+    expect(workspace.beta?.actorAttribution?.enabled).toBe(false)
+  })
+
+  it('throws when enabled is not a boolean', async () => {
+    await expect(
+      createWorkspaceFromConfig({
+        projectId,
+        dataset,
+        beta: {
+          actorAttribution: {
+            // @ts-expect-error should be a boolean
+            enabled: 'yes',
+          },
+        },
+      }),
+    ).rejects.toThrow(
+      'Expected `beta.actorAttribution.enabled` to be a boolean, but received string',
+    )
+  })
+})
+
 describe('search strategy selection', () => {
   const projectId = 'ppsg7ml5'
   const dataset = 'production'

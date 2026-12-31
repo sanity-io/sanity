@@ -2,7 +2,7 @@ import {tz} from '@date-fns/tz'
 import {formatRelative} from 'date-fns/formatRelative'
 import {describe, expect, it} from 'vitest'
 
-import {formatRelativeLocale} from '../formatRelativeLocale'
+import {formatRelativeLocale, formatRelativeLocaleParts} from '../formatRelativeLocale'
 
 const currentDate = new Date('2023-10-01')
 
@@ -55,5 +55,34 @@ describe('formatRelativeLocale', () => {
 
     expect(singapore).toMatch(/today at/i) // Oct 1 23:00 in Singapore (+08), same day as base
     expect(brisbane).toMatch(/tomorrow at/i) // Oct 2 01:00 in Brisbane (+10), next day from base
+  })
+})
+
+describe('formatRelativeLocaleParts', () => {
+  it('is not absolute and returns the relative phrase for dates within a week', () => {
+    const dateWithinWeek = new Date(currentDate.getTime() + 2 * 24 * 60 * 60 * 1000)
+
+    const parts = formatRelativeLocaleParts(dateWithinWeek, currentDate, 'UTC')
+
+    expect(parts.isAbsolute).toBe(false)
+    expect(parts.text).toBe(formatRelativeLocale(dateWithinWeek, currentDate, 'UTC'))
+    expect(parts.text).toMatch(/at/i)
+  })
+
+  it('is absolute and returns the locale date for dates beyond a week', () => {
+    const dateMoreThanAWeek = new Date(currentDate.getTime() + 10 * 24 * 60 * 60 * 1000)
+    const dateMoreThanAWeekAgo = new Date(currentDate.getTime() - 10 * 24 * 60 * 60 * 1000)
+
+    const results = [dateMoreThanAWeek, dateMoreThanAWeekAgo].map((date) =>
+      formatRelativeLocaleParts(date, currentDate, 'UTC'),
+    )
+
+    expect(results).toEqual([
+      {isAbsolute: true, text: dateMoreThanAWeek.toLocaleDateString(undefined, {timeZone: 'UTC'})},
+      {
+        isAbsolute: true,
+        text: dateMoreThanAWeekAgo.toLocaleDateString(undefined, {timeZone: 'UTC'}),
+      },
+    ])
   })
 })

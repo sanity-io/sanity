@@ -1,7 +1,9 @@
 import {type ReleaseDocument, type SanityClient} from '@sanity/client'
 import {
+  catchError,
   combineLatest,
   distinctUntilChanged,
+  EMPTY,
   filter,
   map,
   merge,
@@ -77,10 +79,9 @@ export function getReleaseEvents({
 
   const groqFilter = `sanity::partOfRelease($releaseId)`
 
-  // Turn off document counts listener if eventsAPI is not enabled.
+  // The documents count only triggers `reloadEvents`, which does nothing if eventsAPI is not enabled.
   const documentsCount$ = eventsAPIEnabled
-    ? of(0)
-    : documentPreviewStore
+    ? documentPreviewStore
         .observeDocumentIdSet(
           groqFilter,
           {releaseId: getReleaseIdFromReleaseDocumentId(releaseId)},
@@ -94,7 +95,13 @@ export function getReleaseEvents({
           distinctUntilChanged(),
           // Emit only when count changes, after first non null value.
           skip(1),
+          // The loaded events are still valid without the count, and `releaseRev$` still reloads them.
+          catchError((error) => {
+            console.error(error)
+            return EMPTY
+          }),
         )
+    : EMPTY
 
   const sideEffects$ = merge(releaseRev$, documentsCount$).pipe(
     tap(() => {

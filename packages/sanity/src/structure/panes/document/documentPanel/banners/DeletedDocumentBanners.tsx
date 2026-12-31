@@ -1,14 +1,12 @@
 import {DocumentRemoveIcon} from '@sanity/icons/DocumentRemove'
 import {ReadOnlyIcon} from '@sanity/icons/ReadOnly'
 import {useCallback, useState} from 'react'
-import {filter, firstValueFrom} from 'rxjs'
 import {usePerspective} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
 import {Text} from 'ui5'
 
 import {useDocumentOperation} from '../../../../../core/hooks/useDocumentOperation'
-import {useDocumentStore} from '../../../../../core/store/datastores'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {useDocumentPane} from '../../useDocumentPane'
 import {BannerAction} from './Banner'
@@ -48,7 +46,6 @@ export function useDeletedDocumentBanner(): DocumentBannerDescription | null {
 }
 
 function RestoreDocumentAction() {
-  const documentStore = useDocumentStore()
   const {documentId, documentType} = useDocumentPane()
   // No `getTargetScopeId(useTargetDocumentState())` here: restoring a deleted document deliberately operates on
   // the draft/published pair, so no version scope applies.
@@ -59,23 +56,13 @@ function RestoreDocumentAction() {
 
   const handleRestore = useCallback(async () => {
     setIsRestoring(true)
-
-    // Resolving the intent can unmount every document pane (it does for a singleton), and an
-    // operation is cancelled when nothing listens to it anymore. So listen before executing, and
-    // navigate only once the document is restored.
-    const restoreEvent = firstValueFrom(
-      documentStore.pair
-        .operationEvents(documentId, documentType)
-        .pipe(filter((event) => event.op === 'restore')),
-    )
-    restore.execute('lastRevision')
-
-    const {type} = await restoreEvent
+    const outcome = await restore.executeAsync('lastRevision')
     setIsRestoring(false)
-    if (type === 'success') {
+
+    if (outcome.type === 'success') {
       navigateIntent('edit', {id: documentId, type: documentType})
     }
-  }, [documentId, documentStore.pair, documentType, navigateIntent, restore])
+  }, [documentId, documentType, navigateIntent, restore])
 
   return (
     <BannerAction

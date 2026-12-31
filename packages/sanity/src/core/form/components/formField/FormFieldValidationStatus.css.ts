@@ -8,4 +8,5 @@ export const statusIconWrapper = css({
 
 export const styledStack = css({
   maxWidth: '200px',
+  overflowWrap: 'anywhere',
 })

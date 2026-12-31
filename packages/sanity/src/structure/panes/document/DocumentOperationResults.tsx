@@ -3,11 +3,18 @@ import {memo, useEffect, useEffectEvent, useMemo, useRef} from 'react'
 import {usePerspective} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
 
+import {
+  isDatasetReadOnlyError,
+  isProjectContentFrozenError,
+} from '../../../core/error/datasetWriteErrors'
+import {renderDatasetReadOnlyDescription} from '../../../core/error/renderDatasetReadOnlyDescription'
 import {useDocumentOperationEvent} from '../../../core/hooks/useDocumentOperationEvent'
+import {useProjectId} from '../../../core/hooks/useProjectId'
 import {useDocumentLimitsUpsellContext} from '../../../core/limits/context/documents/DocumentLimitUpsellProvider'
 import {isDocumentLimitError} from '../../../core/limits/context/documents/isDocumentLimitError'
 import {useGetDefaultPerspective} from '../../../core/perspective/useGetDefaultPerspective'
 import {useSetPerspective} from '../../../core/perspective/useSetPerspective'
+import {getActionErrorMessage} from '../../../core/variants/store/variantActionErrors'
 import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../i18n'
 import {useDocumentPane} from './useDocumentPane'
@@ -35,6 +42,7 @@ function getSuccessContext(
 }
 
 export const DocumentOperationResults = memo(function DocumentOperationResults() {
+  const projectId = useProjectId()
   const {push: pushToast} = useToast()
   const {value: documentPaneValue} = useDocumentPane()
   const {documentId, documentType} = useDocumentPaneInfo()
@@ -80,6 +88,34 @@ export const DocumentOperationResults = memo(function DocumentOperationResults()
     let cleanupId: number | undefined
 
     if (event.type === 'error') {
+      if (isDatasetReadOnlyError(event.error)) {
+        pushToast({
+          id: 'dataset-read-only',
+          status: 'error',
+          closable: true,
+          duration: Infinity,
+          title: t('dataset-write-error.read-only.title'),
+          description: renderDatasetReadOnlyDescription(
+            t,
+            'dataset-write-error.read-only.description',
+            projectId,
+          ),
+        })
+        prevEvent.current = event
+        return
+      }
+      if (isProjectContentFrozenError(event.error)) {
+        pushToast({
+          id: 'project-content-frozen',
+          status: 'error',
+          closable: true,
+          duration: Infinity,
+          title: t('dataset-write-error.frozen.title'),
+          description: t('dataset-write-error.frozen.description'),
+        })
+        prevEvent.current = event
+        return
+      }
       if (isDocumentLimitError(event.error)) {
         handleOpenDialog('document_action')
         return
@@ -92,7 +128,7 @@ export const DocumentOperationResults = memo(function DocumentOperationResults()
         description: (
           <details>
             <summary>{t('panes.document-operation-results.error.summary.title')}</summary>
-            {event.error.message}
+            {getActionErrorMessage(event.error)}
           </details>
         ),
       })
@@ -135,7 +171,16 @@ export const DocumentOperationResults = memo(function DocumentOperationResults()
 
     // oxlint-disable-next-line consistent-return
     return () => clearTimeout(cleanupId)
-  }, [event, paneRouter, pushToast, t, documentTitle, handleOpenDialog, selectedReleaseId])
+  }, [
+    event,
+    paneRouter,
+    pushToast,
+    projectId,
+    t,
+    documentTitle,
+    handleOpenDialog,
+    selectedReleaseId,
+  ])
 
   return null
 })

@@ -1,14 +1,24 @@
 import {describe, expect, it} from 'vitest'
 
-import {createDocumentVersionEvent, DRAFT_ID, minutesAfterBase} from './__fixtures__/events.fixture'
+import {
+  createDocumentVersionEvent,
+  DRAFT_ID,
+  minutesAfterBase,
+  publishDocumentVersionEvent,
+} from './__fixtures__/events.fixture'
 import {editTransaction} from './__fixtures__/transactions.fixture'
+import {getContributorActors} from './getContributorActors'
 import {
   getEditEvents,
   getEffectState,
   mergeEditEvents,
   toUpdateLiveDocumentEvents,
 } from './getEditEvents'
-import {type EditDocumentVersionEvent, type UpdateLiveDocumentEvent} from './types'
+import {
+  type EditDocumentVersionEvent,
+  isEditDocumentVersionEvent,
+  type UpdateLiveDocumentEvent,
+} from './types'
 
 describe('getEditEvents()', () => {
   const editTransactions = [
@@ -340,6 +350,64 @@ describe('getEditEvents()', () => {
     })
   })
 
+  describe('actor attribution', () => {
+    const contentAgent = 'urn:io.sanity:oauth-client:oc-content-agent'
+    const mcpServer = 'urn:io.sanity:oauth-client:oc-mcp-server'
+
+    it('keeps the actor on each transaction and leaves it off the grouped event', () => {
+      const [event] = getEditEvents(
+        [
+          editTransaction({id: 'tx-1', timestamp: minutesAfterBase(1), actor: mcpServer}),
+          editTransaction({id: 'tx-2', timestamp: minutesAfterBase(2), actor: contentAgent}),
+        ],
+        DRAFT_ID,
+      )
+
+      expect(event.actor).toBeUndefined()
+      expect(event.transactions.map((transaction) => transaction.actor)).toEqual([
+        contentAgent,
+        mcpServer,
+      ])
+    })
+
+    it('still attributes a mixed group whose newest transaction has no actor', () => {
+      const [event] = getEditEvents(
+        [
+          editTransaction({id: 'tx-1', timestamp: minutesAfterBase(1), actor: contentAgent}),
+          editTransaction({id: 'tx-2', timestamp: minutesAfterBase(2)}),
+        ],
+        DRAFT_ID,
+      )
+
+      expect(event.transactions.map((transaction) => transaction.actor)).toEqual([
+        undefined,
+        contentAgent,
+      ])
+      expect(getContributorActors(event)).toEqual(new Map([['author-1', [contentAgent]]]))
+    })
+
+    it('lists the distinct apps of each person, newest first, and leaves direct edits out', () => {
+      const [event] = getEditEvents(
+        [
+          editTransaction({id: 'tx-1', timestamp: minutesAfterBase(1), actor: contentAgent}),
+          editTransaction({id: 'tx-2', timestamp: minutesAfterBase(2), actor: mcpServer}),
+          editTransaction({id: 'tx-3', author: 'author-2', timestamp: minutesAfterBase(3)}),
+        ],
+        DRAFT_ID,
+      )
+
+      expect(getContributorActors(event)).toEqual(
+        new Map([['author-1', [mcpServer, contentAgent]]]),
+      )
+      expect(getContributorActors(event, mcpServer)).toEqual(
+        new Map([['author-1', [contentAgent]]]),
+      )
+      expect(getContributorActors(publishDocumentVersionEvent({actor: mcpServer}))).toEqual(
+        new Map([['author-1', [mcpServer]]]),
+      )
+    })
+  })
+
   describe('mergeEditEvents()', () => {
     const fetchedEdit = editTransaction({id: 'tx-fetched', timestamp: minutesAfterBase(1)})
     const liveEdit = editTransaction({
@@ -379,6 +447,25 @@ describe('getEditEvents()', () => {
         ...getEditEvents([fetchedEdit], DRAFT_ID),
       ])
       expect(merged).toEqual(getEditEvents([liveEdit, fetchedEdit], DRAFT_ID))
+    })
+
+    it('keeps the fetched copy of a transaction, with its actor, when the live copy comes first', () => {
+      const actor = 'urn:io.sanity:oauth-client:oc-content-agent'
+      const fetched = editTransaction({id: 'tx-app', timestamp: minutesAfterBase(1), actor})
+      const live = editTransaction({id: 'tx-app', timestamp: minutesAfterBase(1)})
+
+      const [merged] = mergeEditEvents([
+        ...getEditEvents([liveEdit, live], DRAFT_ID),
+        ...getEditEvents([fetched], DRAFT_ID),
+      ])
+
+      const transactions = isEditDocumentVersionEvent(merged) ? merged.transactions : []
+      expect(
+        transactions.map(({revisionId, actor: transactionActor}) => [revisionId, transactionActor]),
+      ).toEqual([
+        ['tx-live', undefined],
+        ['tx-app', actor],
+      ])
     })
 
     it('leaves the edit events nested under an expanded publish as they are', () => {

@@ -1,11 +1,10 @@
 import {RevertIcon} from '@sanity/icons/Revert'
-import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
+import {useCallback, useMemo, useState} from 'react'
 import {type DocumentActionComponent, type DocumentActionDialogProps} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
 
 import {useDocumentOperation} from '../../core/hooks/useDocumentOperation'
-import {useDocumentOperationEvent} from '../../core/hooks/useDocumentOperationEvent'
 import {getPairTarget} from '../../core/hooks/useTargetDocumentState'
 import {structureLocaleNamespace} from '../i18n'
 import {useDocumentPane} from '../panes/document/useDocumentPane'
@@ -19,33 +18,25 @@ export const useHistoryRestoreAction: DocumentActionComponent = ({id, type, revi
   // below instead of silently operating on the base pair.
   const isTargetReady = targetDocumentState.status === 'ready'
   const {restore} = useDocumentOperation(id, type, getPairTarget(targetDocumentState))
-  const event = useDocumentOperationEvent(id, type)
   const {navigateIntent} = useRouter()
-  const prevEvent = useRef(event)
   const [isConfirmDialogOpen, setConfirmDialogOpen] = useState(false)
+  const [isRestoring, setIsRestoring] = useState(false)
   const {t} = useTranslation(structureLocaleNamespace)
 
-  const handleConfirm = useCallback(() => {
-    restore.execute(revision!)
+  const handleConfirm = useCallback(async () => {
     setConfirmDialogOpen(false)
-  }, [restore, revision])
+    setIsRestoring(true)
+    const outcome = await restore.executeAsync(revision!)
+    setIsRestoring(false)
+
+    if (outcome.type === 'success') {
+      navigateIntent('edit', {id, type})
+    }
+  }, [id, navigateIntent, restore, revision, type])
 
   const handleCancel = useCallback(() => {
     setConfirmDialogOpen(false)
   }, [])
-
-  /**
-   * If the restore operation is successful, navigate to the document edit view
-   */
-  useEffect(() => {
-    if (!event || event === prevEvent.current) return
-
-    if (event.type === 'success' && event.op === 'restore') {
-      navigateIntent('edit', {id, type})
-    }
-
-    prevEvent.current = event
-  }, [event, id, navigateIntent, type])
 
   const handle = useCallback(() => {
     setConfirmDialogOpen(true)
@@ -84,9 +75,18 @@ export const useHistoryRestoreAction: DocumentActionComponent = ({id, type, revi
       ),
       icon: RevertIcon,
       dialog,
-      disabled: isRevisionInitial || !isTargetReady,
+      disabled: isRevisionInitial || !isTargetReady || isRestoring,
     }
-  }, [dialog, handle, isRevisionInitial, isRevisionLatest, isTargetReady, revisionNotFound, t])
+  }, [
+    dialog,
+    handle,
+    isRestoring,
+    isRevisionInitial,
+    isRevisionLatest,
+    isTargetReady,
+    revisionNotFound,
+    t,
+  ])
 }
 
 useHistoryRestoreAction.action = 'restore'

@@ -4,6 +4,8 @@
   "tasks": {
     "build": {
       "env": ["ENABLE_VITE_DEVTOOLS", "REACT_PRODUCTION_PROFILING", "SANITY_STUDIO_STYLE_OUTLINE"],
+      // Used by deploy-schema.ts
+      "passThroughEnv": ["SANITY_TEST_STUDIO_DEPLOY_TOKEN", "VERCEL"],
       "outputs": [".sanity/**", "dist/**"]
     },
     "start": {

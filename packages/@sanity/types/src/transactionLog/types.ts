@@ -22,6 +22,13 @@ export interface TransactionLogEvent {
   author: string
 
   /**
+   * URN of the OAuth client the transaction was made through, eg
+   * `urn:io.sanity:oauth-client:oc-example`. Absent for edits made directly by a user, and
+   * for transactions made before December 3, 2026.
+   */
+  actor?: string
+
+  /**
    * Document IDs involved in this transaction
    */
   documentIDs: string[]
