@@ -249,6 +249,7 @@ describe('DocumentNotInVariantBanner', () => {
     })
     mockUseVariantDocumentOperations.mockReturnValue({
       createVariantDocument,
+      duplicateVariantDocuments: vi.fn(),
     })
     createVariantDocument.mockResolvedValue({transactionId: 'tx-1'})
     mockUseSetPerspective.mockReturnValue(setPerspective)
