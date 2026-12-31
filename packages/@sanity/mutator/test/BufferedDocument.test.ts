@@ -375,6 +375,30 @@ test('pending local patch on an array index removed by a remote patch rebases cl
     .assertLOCAL('items', [{title: 'one'}])
 })
 
+test('pending local patch on a document deleted by a remote publish does not crash', () => {
+  new BufferedDocumentTester({
+    _id: 'drafts.article',
+    _type: 'article',
+    _rev: 'before-publish',
+    title: 'Hello',
+  })
+    .stage('simulate a keystroke typed after clicking publish (staged patch)')
+    .localPatch({
+      id: 'drafts.article',
+      set: {
+        title: 'Hello world',
+      },
+    })
+    .hasLocalEdits()
+    .stage('commit the local patch so it is in flight')
+    .commit()
+    .stage('the remote publish arrives and deletes the draft')
+    .remoteMutation('before-publish', 'after-publish', {
+      delete: {id: 'drafts.article'},
+    })
+    .didRebase()
+    .assertALLDeleted()
+
 test('a commit whose echo arrives during its retry backoff is not applied again locally', async () => {
   // The commit lands but its response is lost, so it waits to be retried. Its echo then arrives,
   // and the user keeps typing. The retry reuses the transaction id and is answered as already
