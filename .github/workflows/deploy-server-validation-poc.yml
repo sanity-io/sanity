@@ -1,0 +1,68 @@
+name: Deploy server validation POC
+permissions: {}
+
+# Deploys the Functions in dev/test-studio/serverValidation to the test studio's
+# project on every push to the top branch of the proof of concept's
+# stack (PALS-315). The branches share one Stack, so a deploy from another one
+# would overwrite this one: keep this file, and its trigger, on that branch only.
+# Delete this workflow before the branch merges, and destroy the Stack when the
+# proof of concept is over.
+#
+# One-time setup, by someone who can administer Blueprints in the project:
+#
+# 1. Create the Stack this workflow deploys to:
+#    npx sanity@latest blueprints init server-validation-poc --blueprint-type json \
+#      --project-id ppsg7ml5 --stack-name server-validation-poc
+# 2. Store a deploy token as the SERVER_VALIDATION_DEPLOY_TOKEN secret:
+#    npx sanity@latest blueprints mint-deploy-token --project-id ppsg7ml5 --print
+#
+# Push only, never pull_request: the deploy step holds a token that must not run
+# code from a fork.
+on:
+  push:
+    branches: [cody/pals-315-server-validation-demo-ea23]
+
+# A deploy fails while another one is in progress on the Stack
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      HAS_DEPLOY_TOKEN: ${{ secrets.SERVER_VALIDATION_DEPLOY_TOKEN != '' }}
+    steps:
+      - name: Report missing setup
+        if: env.HAS_DEPLOY_TOKEN != 'true'
+        run: echo "::warning::Not deployed. The SERVER_VALIDATION_DEPLOY_TOKEN secret is not set, see the setup steps in this workflow."
+
+      - uses: actions/checkout@v7
+        if: env.HAS_DEPLOY_TOKEN == 'true'
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup
+        if: env.HAS_DEPLOY_TOKEN == 'true'
+
+      # The Function bundles the validation engine from source, and that imports
+      # the built output of its workspace dependencies
+      - name: Build the Function's dependencies
+        if: env.HAS_DEPLOY_TOKEN == 'true'
+        run: pnpm exec turbo run build --filter='@sanity/validation^...' --filter='@repo/validation-outliner-spike^...'
+
+      # Functions are bundled without custom plugins, so the rules are outlined up front
+      - name: Outline the schema's rules and build the Functions
+        if: env.HAS_DEPLOY_TOKEN == 'true'
+        working-directory: dev/test-studio
+        run: pnpm exec tsx serverValidation/build.ts
+
+      - name: Deploy the Functions
+        if: env.HAS_DEPLOY_TOKEN == 'true'
+        working-directory: dev/test-studio/serverValidation
+        env:
+          SANITY_AUTH_TOKEN: ${{ secrets.SERVER_VALIDATION_DEPLOY_TOKEN }}
+        run: pnpm exec sanity blueprints deploy --project-id ppsg7ml5 --stack server-validation-poc --message "$GITHUB_SHA"

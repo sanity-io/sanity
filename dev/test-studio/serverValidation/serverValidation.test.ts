@@ -2,11 +2,14 @@ import {createClient, type SanityClient} from '@sanity/client'
 import {type SanityDocument} from '@sanity/types'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
-import {getValidationStampId} from './bundle'
+import {
+  type StampResult,
+  validateAndStamp,
+} from '../../../packages/@sanity/validation/src/serverValidation/validateAndStamp'
+import {getValidationStampId, SERVER_VALIDATED_TYPE_NAMES, validator} from './bundle'
 import {publishDocumentIfValid, publishReleaseIfValid} from './functions/publish-when-valid'
 import {handleValidateRequest} from './functions/validate-http'
-import {SERVER_VALIDATED_TYPE_NAMES, SLOW_CHECK_MS} from './schemaTypes'
-import {type StampResult, validateAndStamp} from './stampDocument'
+import {SLOW_CHECK_MS} from './schema/slowCheck'
 
 let revision = 0
 const nextRev = () => `rev-${++revision}`
@@ -104,7 +107,7 @@ async function stamp(
   let event: SanityDocument | undefined = document
   while (event) {
     if (outcomes.length > 10) throw new Error('Stamping does not end')
-    const result: StampResult = await settle(validateAndStamp({client, document: event}))
+    const result: StampResult = await settle(validateAndStamp({validator, client, document: event}))
     outcomes.push(result.outcome)
     event = result.outcome === 'stamped' ? dataset.get(document._id) : undefined
   }
@@ -170,17 +173,17 @@ describe('validateAndStamp', () => {
     const document = article()
     const {client, dataset} = createDatasetClient([document])
     vi.useFakeTimers()
-    await settle(validateAndStamp({client, document}))
+    await settle(validateAndStamp({validator, client, document}))
     const pending = dataset.get(document._id)!
     expect(pending._stamp).toMatchObject({status: 'pending'})
 
     vi.mocked(client.mutate).mockRejectedValueOnce(new Error('The Function was interrupted'))
-    await expect(settle(validateAndStamp({client, document: pending}))).rejects.toThrow(
+    await expect(settle(validateAndStamp({validator, client, document: pending}))).rejects.toThrow(
       'interrupted',
     )
     expect(dataset.get(document._id)).toEqual(pending)
 
-    await settle(validateAndStamp({client, document: pending}))
+    await settle(validateAndStamp({validator, client, document: pending}))
     expect(dataset.get(document._id)?._stamp).toMatchObject({status: 'valid', pending: 0})
   })
 
@@ -194,7 +197,9 @@ describe('validateAndStamp', () => {
       }),
     )
 
-    await expect(validateAndStamp({client: studio.client, document})).rejects.toThrow('conflict')
+    await expect(validateAndStamp({validator, client: studio.client, document})).rejects.toThrow(
+      'conflict',
+    )
 
     await expect(stamp(studio, document)).resolves.toEqual(['stamped', 'stamped', 'ignored'])
   })
@@ -215,10 +220,10 @@ describe('validateAndStamp', () => {
     const document = article()
     const {client, dataset, details} = createDatasetClient([document])
     vi.useFakeTimers()
-    await settle(validateAndStamp({client, document}))
+    await settle(validateAndStamp({validator, client, document}))
     const pending = dataset.get(document._id)!
 
-    const result = validateAndStamp({client, document: pending})
+    const result = validateAndStamp({validator, client, document: pending})
     const edited = {...pending, _rev: nextRev(), title: 'A newer title'}
     dataset.set(edited._id, edited)
 
@@ -242,6 +247,46 @@ describe('validateAndStamp', () => {
     ])
     await expect(stamp(studio, article({_type: 'other'}))).resolves.toEqual(['ignored'])
     expect(studio.stampWrites).toEqual([])
+  })
+})
+
+describe('rules outlined from the Studio schema', () => {
+  it('runs `options.isUnique` on the server', async () => {
+    const shortUrl = {_type: 'slug', current: 'hello'}
+    const document = article({slug: undefined, shortUrl})
+    const studio = createDatasetClient([document], 1)
+
+    await stamp(studio, document)
+
+    expect(studio.details(document._id)).toMatchObject({
+      findings: expect.arrayContaining([expect.objectContaining({path: ['shortUrl']})]),
+    })
+  })
+
+  it.each([
+    {duplicates: 0, status: 'valid', errors: 0},
+    {duplicates: 1, status: 'invalid', errors: 1},
+  ])('stamps a species $status with $duplicates duplicates', async ({duplicates, ...expected}) => {
+    const document = article({
+      _id: 'versions.r1.species-1',
+      _type: 'species',
+      name: 'Lion',
+      genus: 'Panthera',
+      species: 'leo',
+    })
+    const studio = createDatasetClient([document], duplicates)
+
+    await stamp(studio, document)
+
+    expect(studio.stampWrites).toMatchObject([
+      {_stamp: {status: 'pending', pending: 1}},
+      {_stamp: {pending: 0, ...expected}},
+    ])
+    expect(studio.client.fetch).toHaveBeenCalledWith(
+      expect.stringContaining('_type == "species"'),
+      {value: 'Lion', publishedId: 'species-1'},
+      expect.anything(),
+    )
   })
 })
 
@@ -300,17 +345,18 @@ describe('publishDocumentIfValid', () => {
     expect(publish).not.toHaveBeenCalled()
   })
 
-  it('only asks about the types that get stamps', async () => {
+  it('asks about every version of the types that get stamps', async () => {
     const {client} = createDatasetClient([], [])
     const fetch = vi.mocked(client.fetch)
     vi.spyOn(client.releases, 'publish').mockResolvedValue({transactionId: 'tx'} as never)
 
     await publishReleaseIfValid({releaseId: 'r1'}, {client, log})
 
-    expect(fetch).toHaveBeenCalledWith(expect.stringContaining('_type in $types'), {
-      releaseId: 'r1',
-      types: SERVER_VALIDATED_TYPE_NAMES,
-    })
+    expect(fetch).toHaveBeenCalledWith(
+      expect.stringContaining('_type in $types'),
+      {releaseId: 'r1', types: SERVER_VALIDATED_TYPE_NAMES},
+      {perspective: 'raw'},
+    )
   })
 })
 
@@ -322,15 +368,31 @@ describe('handleValidateRequest', () => {
       handleValidateRequest(
         new Request('http://localhost/validate', {
           method: 'POST',
-          body: JSON.stringify({document: article({title: ''})}),
+          body: JSON.stringify({documents: [{value: article({title: ''})}]}),
         }),
         {client},
       ),
     )
 
     await expect(response.json()).resolves.toMatchObject({
-      stamp: {status: 'invalid', errors: 1, pending: 0},
-      findings: {findings: [{path: ['title'], rule: 'value.required'}]},
+      results: [
+        {
+          documentId: null,
+          status: 'invalid',
+          checks: expect.arrayContaining([
+            expect.objectContaining({
+              status: 'invalid',
+              stamp: expect.objectContaining({
+                findings: [expect.objectContaining({path: ['title'], code: 'value.required'})],
+              }),
+            }),
+            expect.objectContaining({
+              status: 'valid',
+              check: expect.objectContaining({name: 'serverValidatedArticle.slug#1'}),
+            }),
+          ]),
+        },
+      ],
     })
   })
 

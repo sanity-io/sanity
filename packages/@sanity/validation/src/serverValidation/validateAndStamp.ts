@@ -1,16 +1,15 @@
 import {type SanityClient} from '@sanity/client'
 import {type SanityDocument} from '@sanity/types'
 
+import {type ServerValidator} from './createServerValidator'
 import {
   createDocumentValidationStamp,
   createValidationStampDocument,
   getDocumentValidationStamp,
-  SERVER_VALIDATED_TYPE_NAMES,
-  type ValidationEvaluation,
-  validator,
-  type ValidationStamp,
-} from './bundle'
+} from './stamps'
+import {type ValidationEvaluation, type ValidationStamp} from './types'
 
+/** @internal */
 export type StampResult =
   | {outcome: 'ignored'}
   | {outcome: 'superseded'}
@@ -18,6 +17,7 @@ export type StampResult =
 
 interface StampOptions {
   client: SanityClient
+  validator: ServerValidator
   document: SanityDocument
   signal?: AbortSignal
   log?: (message: string) => void
@@ -87,10 +87,12 @@ async function writeStamp(
  * A stamp without pending checks is ignored, which ends the chain. When the document is edited in
  * between, the write fails and the result is dropped: the edit has its own call. Drafts are never
  * blocked. The stamp only decides whether the revision may be published.
+ *
+ * @internal
  */
 export async function validateAndStamp(options: StampOptions): Promise<StampResult> {
-  const {client, document, signal} = options
-  if (!SERVER_VALIDATED_TYPE_NAMES.includes(document._type)) return {outcome: 'ignored'}
+  const {client, validator, document, signal} = options
+  if (!validator.typeNames.includes(document._type)) return {outcome: 'ignored'}
   const current = getDocumentValidationStamp(document)
   const isStamped = current?.rev === document._rev
   if (isStamped && current.pending === 0) return {outcome: 'ignored'}
