@@ -19,7 +19,8 @@ export function AddDocumentSearch({
   idsInRelease: string[]
 }): React.JSX.Element {
   return (
-    <LayerProvider zOffset={1}>
+    // Above the navbar's layer (zOffset 100), which this full-viewport overlay can overlap on short viewports
+    <LayerProvider zOffset={101}>
       <SearchProvider disabledDocumentIds={idsInRelease} canDisableAction>
         <SearchPopover
           onClose={onClose}
