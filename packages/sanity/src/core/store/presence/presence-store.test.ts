@@ -338,6 +338,26 @@ describe('presence-store', () => {
       subscription.unsubscribe()
     })
 
+    it('looks users up again only when the set of users changes', async () => {
+      const {store, incoming$, getUsers} = createHarness()
+      const {latest, subscription} = collect<DocumentPresence[]>(store.documentPresence('doc-1'))
+      incoming$.next(stateEvent('alice', 'session-alice', [location('doc-1')]))
+      await settle()
+      getUsers.mockClear()
+
+      // The 30-second heartbeat of a session already known
+      incoming$.next(stateEvent('alice', 'session-alice', [location('doc-1', {path: ['body']})]))
+      await settle()
+      expect(getUsers).not.toHaveBeenCalled()
+      expect(latest()[0].path).toEqual(['body'])
+
+      incoming$.next(stateEvent('bob', 'session-bob', [location('doc-1')]))
+      await settle()
+      expect(getUsers).toHaveBeenCalledExactlyOnceWith(['alice', 'bob'])
+      expect(latest()).toHaveLength(2)
+      subscription.unsubscribe()
+    })
+
     it('stops listening and looking up users once no document presence is subscribed', async () => {
       // When the last form unmounts (the login screen replacing the studio after a session
       // ends), nothing may keep presence running: every update from another session looks up

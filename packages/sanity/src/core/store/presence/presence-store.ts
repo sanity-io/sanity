@@ -332,23 +332,29 @@ export function createPresenceStore(context: {
     ),
   )
 
-  const allSessions$: Observable<UserSessionPair[]> = connectionChange$.pipe(
+  const sessions$: Observable<Session[]> = connectionChange$.pipe(
     switchMap((status) => (status === 'connected' ? merge(states$, reportLocation$) : NEVER)),
     map((keyedSessions) => Object.values(keyedSessions)),
-    switchMap((sessions) => {
-      const userIds = uniq(sessions.map((sess) => sess.userId))
-      return from(userStore.getUsers(userIds)).pipe(
-        map((users) =>
-          sessions
-            .map((session) => ({
-              user: users.find((res) => res.id === session.userId),
-              session: session,
-            }))
-            // If we failed to find a user profile for a session, remove it
-            .filter(userSessionPairHasUser),
-        ),
-      )
-    }),
+    share(),
+  )
+
+  // Every session announces itself every 30 seconds, so only look users up when the set of users changes.
+  const users$: Observable<User[]> = sessions$.pipe(
+    map((sessions) => uniq(sessions.map((sess) => sess.userId)).sort()),
+    distinctUntilChanged(isEqual),
+    switchMap((userIds) => from(userStore.getUsers(userIds))),
+  )
+
+  const allSessions$: Observable<UserSessionPair[]> = combineLatest([sessions$, users$]).pipe(
+    map(([sessions, users]) =>
+      sessions
+        .map((session) => ({
+          user: users.find((res) => res.id === session.userId),
+          session: session,
+        }))
+        // If we failed to find a user profile for a session, remove it
+        .filter(userSessionPairHasUser),
+    ),
     shareReplay({refCount: true, bufferSize: 1}),
   )
 
