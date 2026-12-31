@@ -6,8 +6,9 @@ import {useMemo} from 'react'
 import {type InputProps, isDocumentSchemaType} from 'sanity'
 import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 import {usePaneRouter} from 'sanity/structure'
-import {styled} from 'styled-components'
 import {Code, Box, VStack, Eyebrow} from 'ui5'
+
+import styles from './DebugStega.module.css'
 
 export function StegaDebugger(props: InputProps) {
   if (isDocumentSchemaType(props.schemaType)) {
@@ -26,20 +27,12 @@ export function StegaDebugger(props: InputProps) {
   )
 }
 
-const HoverCard = styled(Card)`
-  transition: opacity 100ms ease;
-  &:hover {
-    opacity: 0.1;
-  }
-  &:active {
-    pointer-events: none;
-  }
-`
 function DocumentDebugger() {
   const {focusPath} = useDocumentPane()
   // if (!focusPath || focusPath.length < 1) return null
   return (
-    <HoverCard
+    <Card
+      className={styles.hoverCard}
       radius={2}
       shadow={2}
       padding={2}
@@ -63,7 +56,7 @@ function DocumentDebugger() {
           </Code>
         </Box>
       </VStack>
-    </HoverCard>
+    </Card>
   )
 }
 

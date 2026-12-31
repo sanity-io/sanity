@@ -1,0 +1,11 @@
+.hoverCard {
+  transition: opacity 100ms ease;
+
+  &:hover {
+    opacity: 0.1;
+  }
+
+  &:active {
+    pointer-events: none;
+  }
+}

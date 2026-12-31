@@ -1,6 +1,7 @@
 import {PortalProvider, usePortal} from '@sanity/ui'
 import {getTheme_v2, rgba} from '@sanity/ui/theme'
 import {type ComponentType, type ReactNode, useState} from 'react'
+// oxlint-disable-next-line no-restricted-imports -- the last styled-components use, kept until the studio v8 removal
 import {createGlobalStyle, css} from 'styled-components'
 
 import {STUDIO_ROOT_PORTAL_ELEMENT} from './constants'
