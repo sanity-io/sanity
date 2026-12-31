@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+## [7.2.0](https://github.com/sanity-io/sanity/compare/v7.1.0...v7.2.0) (2026-12-31)
+
+### Features
+
+* **core:** show which app made an edit in document history and the status bar ([#17617](https://github.com/sanity-io/sanity/issues/17617)) ([da5f8a6](https://github.com/sanity-io/sanity/commit/da5f8a62d985ac68021d98777ece83c7b3484585))
+
+### Bug Fixes
+
+* **core:** correct wrong agent guidance and give skills one home ([#17619](https://github.com/sanity-io/sanity/issues/17619)) ([aeff374](https://github.com/sanity-io/sanity/commit/aeff374988180c60a457faf45086d2f6300e4a14))
 ## [7.1.0](https://github.com/sanity-io/sanity/compare/v7.0.0...v7.1.0) (2026-12-15)
 
 ### Bug Fixes
