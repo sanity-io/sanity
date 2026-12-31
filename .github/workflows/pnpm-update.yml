@@ -1,0 +1,75 @@
+name: pnpm update
+
+on:
+  schedule:
+    - cron: "0 5 * * 1-5" # Weekdays at 05:00 UTC (06:00 in Oslo in winter)
+  workflow_dispatch:
+    inputs:
+      allow-immature-versions:
+        description: "Allow versions younger than the minimum release age. The update PR then adds minimumReleaseAgeExclude entries that need human review, because the age gate protects against supply-chain worm attacks."
+        type: boolean
+        required: false
+        default: false
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    name: Update dependencies within their ranges
+    # Don't run on forks
+    if: github.repository == 'sanity-io/sanity'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          app-id: ${{ secrets.ECOSPARK_APP_ID }}
+          private-key: ${{ secrets.ECOSPARK_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          # oxfmt formats workflow files, and moving the PR branch onto the latest main can bring in
+          # workflow file changes too
+          permission-workflows: write
+
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup
+
+      # Complements Renovate: pnpm itself resolves the whole workspace (catalogs, overrides, the
+      # minimumReleaseAge and trustPolicy gates), so this also refreshes the lockfile's transitive
+      # dependencies, which Renovate does not do. TURBO_TOKEN is left out on purpose: post-update
+      # builds code with freshly installed dependencies, so it only gets a cold local cache.
+      - uses: pnpm/update@5bd0720faaf9d3a74c4f8363b069a602a532ac4b # v0.1.1
+        env:
+          # Fail on versions younger than minimumReleaseAge, unless a manual run opts in to excluding them
+          PNPM_CONFIG_MINIMUM_RELEASE_AGE_STRICT: ${{ github.event_name == 'workflow_dispatch' && inputs.allow-immature-versions == true && 'false' || 'true' }}
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          update-deps: ranges
+          # No `.changeset/config.json` here (releases are cut from conventional commits), so a
+          # generated changeset would never be consumed
+          changesets: false
+          # pnpm itself is bumped by Renovate
+          update-pnpm: false
+          branch: actions/pnpm-update
+          commit-message: "chore(deps): update dependencies (pnpm update)"
+          pr-title: "chore(deps): update dependencies (pnpm update)"
+          pr-body: |
+            Opened by the `pnpm update` workflow, which runs `pnpm update --recursive` within the ranges declared in `package.json` and refreshes `pnpm-lock.yaml`. Renovate keeps opening its own PRs.
+
+            Generated files the repo normally regenerates on bumps (deduped lockfile, `test-dts-exports` fixtures, formatting) are included, so CI should pass on the first run.
+          # These steps regenerate what CI and the `*-if-needed` workflows would otherwise
+          # change on `main` after merging. A failure must not stop the PR from being opened, so
+          # CI on the PR shows the real problem instead of the update silently not happening.
+          post-update: |
+            pnpm dedupe --config.ignore-scripts=true || echo "::warning::pnpm dedupe failed, the lockfile is not deduped"
+            pnpm generate:dts-exports || echo "::warning::pnpm generate:dts-exports failed, the dts export fixtures are not regenerated"
+            pnpm lint:fix || echo "::warning::pnpm lint:fix reported issues it could not fix"
