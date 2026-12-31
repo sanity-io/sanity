@@ -21,41 +21,49 @@ function SdkProbe() {
 }
 
 describe('WorkspaceLoader', () => {
-  it('configures the embedded SDK instance with requestTagPrefix "studio"', async () => {
-    const client = createMockSanityClientAsClient()
-    const auth = createMockAuthStore({
-      client,
-      currentUser: {
-        id: 'doug',
-        name: 'Doug',
-        email: 'doug@sanity.io',
-        // oxlint-disable-next-line no-deprecated -- `role` is still part of CurrentUser
-        role: 'admin',
-        roles: [{name: 'administrator', title: 'Administrator'}],
-      },
-    })
-    const history = createMemoryHistory({initialEntries: ['/']})
+  it(
+    'configures the embedded SDK instance with requestTagPrefix "studio"',
+    {timeout: 30_000},
+    async () => {
+      const client = createMockSanityClientAsClient()
+      const auth = createMockAuthStore({
+        client,
+        currentUser: {
+          id: 'doug',
+          name: 'Doug',
+          email: 'doug@sanity.io',
+          // oxlint-disable-next-line no-deprecated -- `role` is still part of CurrentUser
+          role: 'admin',
+          roles: [{name: 'administrator', title: 'Administrator'}],
+        },
+      })
+      const history = createMemoryHistory({initialEntries: ['/']})
 
-    // oxlint-disable-next-line testing-library/no-unnecessary-act -- the workspace resolves asynchronously during mount
-    await act(async () => {
-      render(
-        <StudioProvider
-          config={{
-            name: 'default',
-            title: 'Default',
-            projectId: 'test',
-            dataset: 'production',
-            schema: {types: []},
-            auth,
-          }}
-          unstable_history={history}
-        >
-          <SdkProbe />
-        </StudioProvider>,
+      // oxlint-disable-next-line testing-library/no-unnecessary-act -- the workspace resolves asynchronously during mount
+      await act(async () => {
+        render(
+          <StudioProvider
+            config={{
+              name: 'default',
+              title: 'Default',
+              projectId: 'test',
+              dataset: 'production',
+              schema: {types: []},
+              auth,
+            }}
+            unstable_history={history}
+          >
+            <SdkProbe />
+          </StudioProvider>,
+        )
+      })
+
+      // The workspace tree is loaded lazily, and transforming it on a cold cache takes longer than
+      // the default timeout of `findBy*`
+      expect(await screen.findByTestId('instance-prefix', {}, {timeout: 15_000})).toHaveTextContent(
+        'studio',
       )
-    })
-
-    expect(await screen.findByTestId('instance-prefix')).toHaveTextContent('studio')
-    expect(screen.getByTestId('client-prefix')).toHaveTextContent('sanity.sdk.studio')
-  })
+      expect(screen.getByTestId('client-prefix')).toHaveTextContent('sanity.sdk.studio')
+    },
+  )
 })
