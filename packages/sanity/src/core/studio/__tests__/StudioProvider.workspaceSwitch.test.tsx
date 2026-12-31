@@ -93,7 +93,11 @@ describe('StudioProvider workspace switching', () => {
         )
       })
 
-      expect(await screen.findByTestId('workspace-probe')).toHaveTextContent('a:dataset-a')
+      // The workspace tree is loaded lazily, and transforming it on a cold cache takes longer than
+      // the default timeout of `findBy*`
+      expect(await screen.findByTestId('workspace-probe', {}, {timeout: 15_000})).toHaveTextContent(
+        'a:dataset-a',
+      )
       expect(mounts.map((mount) => mount.workspace)).toEqual(['a'])
 
       await act(async () => {
