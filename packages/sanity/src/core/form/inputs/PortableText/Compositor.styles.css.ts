@@ -10,13 +10,13 @@ export const radius2Var = '--compositor-radius-2'
 export const root = css({
   '--input-box-shadow': `var(${inputBorderBoxShadowVar})`,
   'position': 'relative',
-  '& [data-wrapper]': {
+  '& > [data-wrapper]': {
     overflow: firstThatWorks('clip', 'hidden'),
     position: 'relative',
     zIndex: 1,
     padding: `var(${inputBorderWidthVar})`,
   },
-  '& [data-border]': {
+  '& > [data-border]': {
     position: 'absolute',
     top: 0,
     left: 0,
@@ -27,7 +27,7 @@ export const root = css({
     borderRadius: `var(${radius2Var})`,
     pointerEvents: 'none',
   },
-  '&:not([data-read-only])[data-focused] [data-border]': {
+  '&:not([data-read-only])[data-focused] > [data-border]': {
     '--input-box-shadow': `var(${inputFocusRingBoxShadowVar})`,
   },
 })
