@@ -96,3 +96,44 @@ test(`displays the published document state after discarding changes`, async ({
   // Ensure the initial title is displayed.
   await expect(titleInput).toHaveValue('This is a book')
 })
+
+test(`does not compare with the discarded draft in review changes`, async ({
+  page,
+  sanityClient,
+  _testContext,
+}) => {
+  const id = _testContext.getUniqueDocumentId()
+  await sanityClient.createOrReplace({_id: `drafts.${id}`, _type: 'book', title: 'First title'})
+  // Without an edit, the creation of the draft and its publish have the same revision
+  await sanityClient.patch(`drafts.${id}`).set({title: 'Published title'}).commit()
+  await sanityClient.withConfig({apiVersion: '2025-02-19'}).action({
+    actionType: 'sanity.action.document.publish',
+    draftId: `drafts.${id}`,
+    publishedId: id,
+  })
+  await sanityClient.createOrReplace({_id: `drafts.${id}`, _type: 'book', title: 'Draft title'})
+
+  await page.goto(
+    `/content/book;${id},inspect=sanity%2Fstructure%2Fhistory,changesInspectorTab=review`,
+  )
+  const reviewChanges = page.locator('#review-panel')
+  await expect(reviewChanges).toContainText('Draft title')
+
+  await page.getByTestId('action-menu-button').click()
+  await page.getByTestId('action-Discardchanges').click()
+  await page.getByTestId('confirm-button').click()
+
+  await expect(reviewChanges).toContainText('There are no changes')
+  await expect(reviewChanges).not.toContainText('Draft title')
+  // The discarded draft is not selected as the revision to compare with
+  await expect(reviewChanges.getByTestId('timeline-menu-open-button').nth(1)).toHaveText(
+    'Latest revision',
+  )
+
+  await page.locator('#history-tab').click()
+  const historyPanel = page.locator('#history-panel')
+  await expect(historyPanel.getByTestId('timeline-item-button').first()).toContainText('Discarded')
+  await expect(historyPanel.locator('[data-ui="timelineItem"][data-pressed]')).toContainText(
+    'Published',
+  )
+})
