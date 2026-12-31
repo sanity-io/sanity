@@ -22,7 +22,7 @@ import startCase from 'lodash-es/startCase.js'
 import {type ComponentType, type ReactNode} from 'react'
 
 import {isInternalValidator} from '../legacy/internalValidators'
-import {isGuessedPreview} from '../legacy/preview/createPreviewGetter'
+import {getDeclaredPreview} from '../legacy/preview/createPreviewGetter'
 import {Rule as ConcreteRuleClass} from '../legacy/Rule'
 import {Schema as SchemaBuilder} from '../legacy/Schema'
 import {builtinTypes} from '../sanity/builtinTypes'
@@ -195,14 +195,14 @@ function transformCommonTypeFields(
  * `preview` on a type can resolve title, subtitle and media from the selected paths, but should
  * treat the result as approximate, since a `prepare` function may have reshaped it.
  * Previews inferred by the schema compiler are left out, so `preview` only exists when the
- * type declared one.
+ * type, or a type it extends, declared one.
  */
 function transformPreview(type: SchemaType): Pick<ManifestSchemaType, 'preview'> {
-  if (type.jsonType !== 'object' || !('preview' in type) || isGuessedPreview(type.preview)) {
+  if (type.jsonType !== 'object') {
     return {}
   }
   const select = Object.fromEntries(
-    Object.entries(type.preview?.select ?? {}).filter(
+    Object.entries(getDeclaredPreview(type)?.select ?? {}).filter(
       (entry): entry is [string, string] => isString(entry[1]) && entry[1] !== '',
     ),
   )
