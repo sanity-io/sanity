@@ -224,7 +224,7 @@ catalogs:
       specifier: ^1.1.0
       version: 1.1.0
     '@sanity/tsdown-config':
-      specifier: ^0.36.0
+      specifier: ^0.36.1
       version: 0.36.1
     '@sanity/ui':
       specifier: ^4.4.17
