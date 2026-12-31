@@ -3686,6 +3686,36 @@
         "pr": 16702
       }
     ],
+    "./dashboard": [
+      {
+        "name": "AssetSource",
+        "kind": "type",
+        "message": "Moved to `sanity`. Import `{AssetSource}` from `sanity` instead of `sanity/dashboard`."
+      },
+      {
+        "name": "AssetSourceComponentProps",
+        "kind": "type",
+        "message": "Moved to `sanity`. Import `{AssetSourceComponentProps}` from `sanity` instead of `sanity/dashboard`."
+      },
+      {
+        "name": "ServiceBus",
+        "kind": "type",
+        "message": "Removed in v7. Use `WebWorkerProps['bus']` from `@sanity/sdk/dashboard` instead.",
+        "reason": "superseded"
+      },
+      {
+        "name": "unstable_defineService",
+        "kind": "value",
+        "message": "Removed in v7. Delete the usage: default-export the web worker function itself, typed with `WebWorkerProps` from `@sanity/sdk/dashboard`. `sanity codemod dashboard-views-v1` migrates it.",
+        "reason": "superseded"
+      },
+      {
+        "name": "unstable_defineView",
+        "kind": "value",
+        "message": "Removed in v7. Delete the usage: default-export the view component itself, and read its props with `usePanel`, `useTile` or `useAssetSource` from `@sanity/sdk-react/dashboard`. `sanity codemod dashboard-views-v1` migrates tile and asset source views.",
+        "reason": "superseded"
+      }
+    ],
     "./router": [
       {
         "name": "RouterContext",

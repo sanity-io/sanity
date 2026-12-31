@@ -9711,6 +9711,55 @@
       }
     },
     {
+      "name": "AssetSource",
+      "from": "sanity/dashboard",
+      "kind": "type",
+      "fate": "moved",
+      "to": "sanity",
+      "note": "Moved to `sanity`. Import `{AssetSource}` from `sanity` instead of `sanity/dashboard`.",
+      "alsoOnV6": true,
+      "v6Since": "6.0.0",
+      "declaredIn": "packages/@sanity/types/src/assets/types.ts"
+    },
+    {
+      "name": "AssetSourceComponentProps",
+      "from": "sanity/dashboard",
+      "kind": "type",
+      "fate": "moved",
+      "to": "sanity",
+      "note": "Moved to `sanity`. Import `{AssetSourceComponentProps}` from `sanity` instead of `sanity/dashboard`.",
+      "alsoOnV6": true,
+      "v6Since": "6.0.0",
+      "declaredIn": "packages/@sanity/types/src/assets/types.ts"
+    },
+    {
+      "name": "ServiceBus",
+      "from": "sanity/dashboard",
+      "kind": "type",
+      "fate": "removed",
+      "note": "Removed in v7. Use `WebWorkerProps['bus']` from `@sanity/sdk/dashboard` instead.",
+      "reason": "superseded",
+      "declaredIn": null
+    },
+    {
+      "name": "unstable_defineService",
+      "from": "sanity/dashboard",
+      "kind": "runtime",
+      "fate": "removed",
+      "note": "Removed in v7. Delete the usage: default-export the web worker function itself, typed with `WebWorkerProps` from `@sanity/sdk/dashboard`. `sanity codemod dashboard-views-v1` migrates it.",
+      "reason": "superseded",
+      "declaredIn": null
+    },
+    {
+      "name": "unstable_defineView",
+      "from": "sanity/dashboard",
+      "kind": "runtime",
+      "fate": "removed",
+      "note": "Removed in v7. Delete the usage: default-export the view component itself, and read its props with `usePanel`, `useTile` or `useAssetSource` from `@sanity/sdk-react/dashboard`. `sanity codemod dashboard-views-v1` migrates tile and asset source views.",
+      "reason": "superseded",
+      "declaredIn": null
+    },
+    {
       "name": "BackLinkProps",
       "from": "sanity/desk",
       "kind": "type",

@@ -1,5 +1,5 @@
 /**
- * `sanity/dashboard` and `sanity/media-library` are public entries that v7 does not break: every
+ * `sanity/media-library` is a public entry that v7 does not break: every
  * export v6 has stays on the same entry, as a runtime export or a type-only one as on v6, with a
  * release tag at least as wide, and without a tombstone. v6 is read from the facts the v6 to v7
  * export changes report was built from (`export-changes/v6-surface.json`), so pull requests do not
@@ -17,7 +17,7 @@ import {
 import {type ReleaseTag} from '../export-rules/engine'
 import {withoutTombstoneBlocks} from '../export-rules/v6'
 
-const STABLE_ENTRIES = ['sanity/dashboard', 'sanity/media-library']
+const STABLE_ENTRIES = ['sanity/media-library']
 
 const RELEASE_ORDER: readonly ReleaseTag[] = ['internal', 'alpha', 'beta', 'public']
 
@@ -45,7 +45,7 @@ function breakingChanges(entry: string, v6: V6Facts, v7: V7Facts): string[] {
   return problems
 }
 
-describe('the public entries v7 does not break', {timeout: 120_000}, () => {
+describe('the public entry v7 does not break', {timeout: 120_000}, () => {
   const v6 = readV6Surface()
   const v7 = readV7Facts(withoutTombstoneBlocks(workingTreeReader()))
 
