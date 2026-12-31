@@ -28,6 +28,7 @@ import {useDocumentPane} from '../../useDocumentPane'
 import {spinnerContainer} from './EventsInspector.css'
 import {getPublishedComparisonBase, getPublishedSiblingScopeId} from './getPublishedComparisonBase'
 import {scroller} from './Scroller.css'
+import {useSelectedRevision} from './useSelectedRevision'
 
 const DIFF_INITIAL_VALUE = {
   diff: null,
@@ -130,7 +131,8 @@ export function EventsInspector({showChanges}: {showChanges: boolean}): ReactEle
   const {documentId, schemaType, timelineError, value, formState} = useDocumentPane()
   const [scrollRef, setScrollRef] = useState<HTMLDivElement | null>(null)
 
-  const {events, revision, sinceRevision, getChangesList} = useEvents()
+  const {events, sinceRevision, getChangesList} = useEvents()
+  const revision = useSelectedRevision()
 
   const isComparingCurrent = !revision?.revisionId
   const changesList$ = useMemo(() => getChangesList(), [getChangesList])

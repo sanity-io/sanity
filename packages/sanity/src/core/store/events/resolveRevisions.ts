@@ -2,6 +2,7 @@ import {type DocumentVariantType} from '../../util/getDocumentVariantType'
 import {
   type DocumentGroupEvent,
   isCreateDocumentVersionEvent,
+  isDeleteDocumentVersionEvent,
   isEditDocumentVersionEvent,
   isNonSelectableTerminalEvent,
   isPublishDocumentVersionEvent,
@@ -23,8 +24,8 @@ function indexOfEvent(events: DocumentGroupEvent[], id: string | null | undefine
  *   appears — no termination if it never does, known issue) and `revisionId` falls through to the
  *   raw `@release:` string (which callers end up passing to the history API — known issue).
  * - `undefined`: latest state; except when the newest event is a publish (its id is used) or a
- *   discard/group-delete (`null`, so the diff uses the live document — discard events are not
- *   selectable in Review Changes).
+ *   deletion (the last revision before it, see {@link getLastRevisionBeforeDeletion}). The
+ *   timeline does not select that one, see {@link getSelectedRevision}.
  * - anything else: used as-is.
  */
 export function resolveRevisionId({
@@ -64,9 +65,7 @@ export function resolveRevisionId({
         return lastEvent.id
       }
       if (isNonSelectableTerminalEvent(lastEvent)) {
-        // A discarded draft's last edit must not become the revision: the pane
-        // would keep diffing the thrown-away edits. Null means "live document".
-        return null
+        return getLastRevisionBeforeDeletion(events)
       }
     }
   }
@@ -190,6 +189,61 @@ export function findRangeForSince(
   if (sinceIndex === -1 || revisionIndex === -1) return [nextSince, null]
   if (sinceIndex <= revisionIndex) return [nextSince, null]
   return [nextSince, revisionId]
+}
+
+/**
+ * The last revision a document had before the deletion that is its newest event.
+ *
+ * Deleting a draft or a version is recorded with the revision it had when it was deleted, and that
+ * is also the event's id. The deletion of a published document has no revision, so the newest event
+ * before it is used.
+ */
+function getLastRevisionBeforeDeletion(events: DocumentGroupEvent[]): string | null {
+  const [deletion] = events
+  if (
+    isDeleteDocumentVersionEvent(deletion) &&
+    deletion.versionRevisionId &&
+    deletion.id === deletion.versionRevisionId
+  ) {
+    return deletion.versionRevisionId
+  }
+  return getLastNonDeletedRevId(events)
+}
+
+/**
+ * The revision that is selected in the timeline and compared in Review Changes.
+ *
+ * After a deletion the store resolves to the last revision before it, which the form of a deleted
+ * document shows. Unless the user picked it (`rev`), it is not selected: when only a draft was
+ * discarded, the document goes on without those edits, and comparing with them would show the
+ * thrown-away changes. `null` means "live document".
+ */
+export function getSelectedRevision<Revision>({
+  events,
+  rev,
+  revision,
+}: {
+  events: DocumentGroupEvent[]
+  rev: string | undefined
+  revision: Revision
+}): Revision | null {
+  const [newestEvent] = events
+  if (!rev && newestEvent && isNonSelectableTerminalEvent(newestEvent)) return null
+  return revision
+}
+
+/**
+ * The newest event the timeline can select when no revision is: neither a deletion nor an event of
+ * the draft it discarded. Those are nested below the deletion, and the creation of the draft can
+ * share its id with it.
+ */
+export function getNewestSelectableEventId(events: DocumentGroupEvent[]): string | undefined {
+  const deletionIds = new Set(events.filter(isNonSelectableTerminalEvent).map((event) => event.id))
+  return events.find(
+    (event) =>
+      !isNonSelectableTerminalEvent(event) &&
+      !('parentId' in event && event.parentId && deletionIds.has(event.parentId)),
+  )?.id
 }
 
 /**
