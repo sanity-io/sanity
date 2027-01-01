@@ -1,6 +1,6 @@
 import {CircleIcon} from '@sanity/icons/Circle'
 import {StackCompactIcon} from '@sanity/icons/StackCompact'
-import {Card, Stack} from '@sanity/ui'
+import {Card} from '@sanity/ui'
 import {Autocomplete} from '@sanity/ui/autocomplete'
 import {MenuDivider} from '@sanity/ui/menu'
 import {Tooltip} from '@sanity/ui/tooltip'
@@ -13,7 +13,7 @@ import {
   useScheduledDraftsEnabled,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Icon, VisuallyHidden} from 'ui5'
+import {Text, Box, Flex, Icon, VisuallyHidden, VStack} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {DEFAULT_API_VERSION, VARIANTS_API_VERSION} from '../../../apiVersions'
@@ -159,7 +159,7 @@ export function ApiVersionField({
   )
 
   return (
-    <Stack gap={2}>
+    <VStack gap={2}>
       <FieldLabel htmlFor={elementId}>{t('settings.api-version-label')}</FieldLabel>
       {/*
         Sanity UI 3's tooltip: the lock is explained on the input's wrapper, and Sanity UI 5's
@@ -241,7 +241,7 @@ export function ApiVersionField({
           />
         </Box>
       </Tooltip>
-    </Stack>
+    </VStack>
   )
 }
 
@@ -381,17 +381,45 @@ export function PerspectiveIcon({perspective}: {perspective: VisionPerspective})
   const {selectedPerspective} = usePerspective()
   switch (perspective) {
     case 'global':
-      return <ReleaseAvatarIcon fontSize={2} release={selectedPerspective} size="small" />
+      return (
+        <ReleaseAvatarIcon
+          className={styles.releaseIcon}
+          fontSize={2}
+          release={selectedPerspective}
+          size="small"
+        />
+      )
     case 'published':
-      return <ReleaseAvatarIcon fontSize={2} release={PUBLISHED} size="small" />
+      return (
+        <ReleaseAvatarIcon
+          className={styles.releaseIcon}
+          fontSize={2}
+          release={PUBLISHED}
+          size="small"
+        />
+      )
     case 'drafts':
-      return <ReleaseAvatarIcon fontSize={2} release={DRAFTS} size="small" />
+      return (
+        <ReleaseAvatarIcon
+          className={styles.releaseIcon}
+          fontSize={2}
+          release={DRAFTS}
+          size="small"
+        />
+      )
     case 'raw':
       return <Icon icon={StackCompactIcon} size={1} style={PERSPECTIVE_ICON_STYLE} />
     case undefined:
       return <Icon icon={CircleIcon} size={1} style={PERSPECTIVE_ICON_STYLE} />
     case 'scheduledDrafts':
-      return <ReleaseAvatarIcon fontSize={2} releaseType={SCHEDULED} size="small" />
+      return (
+        <ReleaseAvatarIcon
+          className={styles.releaseIcon}
+          fontSize={2}
+          releaseType={SCHEDULED}
+          size="small"
+        />
+      )
     default: {
       const unknownPerspective: never = perspective
       return unknownPerspective
@@ -510,7 +538,7 @@ export function PerspectiveSelect({id, value, apiVersion, onChange}: Perspective
     .filter(({entries}) => entries.length > 0)
 
   return (
-    <Stack gap={2}>
+    <VStack gap={2}>
       <Flex alignItems="center" gap={1}>
         <FieldLabel htmlFor={elementId}>{t('settings.perspective-label')}</FieldLabel>
         {/* The help button fills its container, so unwrapped it would take half the row */}
@@ -546,7 +574,7 @@ export function PerspectiveSelect({id, value, apiVersion, onChange}: Perspective
           <OptionMenuNoMatches>{t('vision.options.perspective.no-matches')}</OptionMenuNoMatches>
         )}
       </OptionMenuButton>
-    </Stack>
+    </VStack>
   )
 }
 
@@ -606,7 +634,7 @@ export function VariantSelect({id, value, onChange}: VariantSelectProps) {
   if (!isVariantsEnabled) return null
 
   return (
-    <Stack gap={2}>
+    <VStack gap={2}>
       <FieldLabel htmlFor={elementId}>{t('vision.options.variant-label')}</FieldLabel>
       <OptionMenuButton
         id={elementId}
@@ -641,6 +669,6 @@ export function VariantSelect({id, value, onChange}: VariantSelectProps) {
           />
         </OptionMenuSection>
       </OptionMenuButton>
-    </Stack>
+    </VStack>
   )
 }

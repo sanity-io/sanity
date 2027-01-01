@@ -2,10 +2,9 @@ import {CodeIcon} from '@sanity/icons/Code'
 import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
 import {UnpublishIcon} from '@sanity/icons/Unpublish'
 import {UsersIcon} from '@sanity/icons/Users'
-import {Button} from '@sanity/ui'
 import {useCallback, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, IconButton, Text, Button as Ui5Button} from 'ui5'
+import {Box, Flex, IconButton, Text, Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -104,7 +103,7 @@ export function QueryActionsMenu(props: QueryActionsMenuProps) {
           data-testid="vision-share-tab-dialog"
           footer={
             <Flex gap={2} justifyContent="flex-end" padding={3}>
-              <Ui5Button
+              <Button
                 // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                 level="tertiary"
                 onClick={shareTab.cancelShare}
@@ -112,9 +111,9 @@ export function QueryActionsMenu(props: QueryActionsMenuProps) {
               />
               <Button
                 data-testid="vision-share-tab-confirm"
+                level="primary"
                 onClick={() => void shareTab.confirmShare()}
                 text={t('label.share')}
-                tone="primary"
               />
             </Flex>
           }

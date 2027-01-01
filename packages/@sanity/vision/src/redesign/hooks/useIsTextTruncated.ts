@@ -1,6 +1,6 @@
 import {useLayoutEffect, useState} from 'react'
 
-/** The innermost element of `<Text textOverflow="ellipsis">`: the span that clips the text */
+/** The innermost element of `<Text truncate={1} trim>`: the span that clips the text */
 function findClippingElement(text: HTMLElement): Element {
   let element: Element = text
   while (element.firstElementChild) element = element.firstElementChild
@@ -8,7 +8,7 @@ function findClippingElement(text: HTMLElement): Element {
 }
 
 /**
- * Whether a `@sanity/ui` `<Text textOverflow="ellipsis">` with plain text content cuts it off.
+ * Whether a `ui5` `<Text truncate={1} trim>` with plain text content cuts it off.
  * The ellipsis is drawn by the innermost span `Text` renders, so that span is what overflows. It
  * is measured again whenever it resizes and whenever its text changes, as a longer title in a tab
  * of the same width truncates without resizing anything.

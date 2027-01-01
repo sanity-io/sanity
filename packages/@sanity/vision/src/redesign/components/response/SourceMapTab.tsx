@@ -1,8 +1,7 @@
 import {type ContentSourceMap} from '@sanity/client'
-import {Stack} from '@sanity/ui'
 import {useMemo} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Button} from 'ui5'
+import {Text, Box, Flex, Button, VStack} from 'ui5'
 
 import {ResultView, type ResultViewCopy} from '../../../components/ResultView'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -49,13 +48,13 @@ export function SourceMapTab(props: SourceMapTabProps) {
     const fetching = oneOff.status === 'fetching'
     return (
       <Box data-testid="vision-source-map-empty" id={id} padding={3}>
-        <Stack gap={4}>
+        <VStack gap={4}>
           <Text muted size={1} as="div" trim={true}>
             {oneOff.status === 'done'
               ? t('vision.source-map.empty-after-fetch')
               : t('vision.source-map.empty')}
           </Text>
-          <Stack gap={3}>
+          <VStack gap={3}>
             <Flex>
               <Button
                 data-testid="vision-source-map-fetch"
@@ -81,8 +80,8 @@ export function SourceMapTab(props: SourceMapTabProps) {
                 {t('vision.source-map.fetch.error', {message: oneOff.error})}
               </Text>
             )}
-          </Stack>
-          <Stack gap={3}>
+          </VStack>
+          <VStack gap={3}>
             <Text muted size={1} as="div" trim={true}>
               {t('vision.source-map.include-hint')}
             </Text>
@@ -95,8 +94,8 @@ export function SourceMapTab(props: SourceMapTabProps) {
                 text={t('vision.source-map.show-option')}
               />
             </Flex>
-          </Stack>
-        </Stack>
+          </VStack>
+        </VStack>
       </Box>
     )
   }

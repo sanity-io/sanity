@@ -1,5 +1,5 @@
 import {CalendarIcon} from '@sanity/icons/Calendar'
-import {Box, LayerProvider, useClickOutsideEvent, useLayer} from '@sanity/ui'
+import {LayerProvider, useClickOutsideEvent, useLayer} from '@sanity/ui'
 import {Popover, type PopoverProps} from '@sanity/ui/popover'
 import {type KeyboardEvent, type ReactNode, useState} from 'react'
 import FocusLock from 'react-focus-lock'
@@ -8,7 +8,7 @@ import {
   getCalendarLabels,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Flex, IconButton} from 'ui5'
+import {Box, Flex, IconButton} from 'ui5'
 
 import {cx} from '../../util/cx'
 import * as styles from '../redesign.module.css'

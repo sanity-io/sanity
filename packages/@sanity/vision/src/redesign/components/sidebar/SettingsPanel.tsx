@@ -1,11 +1,10 @@
 import {RestoreIcon} from '@sanity/icons/Restore'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Card, Select, Stack, TextArea} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import {dequal} from 'dequal/lite'
 import {type ChangeEvent, useCallback, useRef, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Button} from 'ui5'
+import {Text, Box, Flex, Button, VStack, Select, TextArea} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -52,8 +51,8 @@ function HiddenDiffFieldsSetting() {
     updateSetting({type: 'historyDiff.update', settings: {hiddenFields: fields}}, options)
 
   return (
-    <Stack gap={3}>
-      <Stack gap={2}>
+    <VStack gap={3}>
+      <VStack gap={2}>
         <Text
           as="label"
           htmlFor="vision-settings-hidden-diff-fields"
@@ -66,10 +65,9 @@ function HiddenDiffFieldsSetting() {
         <Text muted size={1} as="div" trim={true}>
           {t('vision.settings.history-diff.description')}
         </Text>
-      </Stack>
+      </VStack>
       <TextArea
         data-testid="vision-settings-hidden-diff-fields"
-        fontSize={1}
         id="vision-settings-hidden-diff-fields"
         onBlur={() => {
           if (fieldsOnFocus.current && !dequal(fieldsOnFocus.current, hiddenFields)) {
@@ -100,7 +98,7 @@ function HiddenDiffFieldsSetting() {
           text={t('vision.settings.history-diff.reset')}
         />
       </Flex>
-    </Stack>
+    </VStack>
   )
 }
 
@@ -140,16 +138,16 @@ function AiSettings() {
   if (features.length === 0) return null
 
   return (
-    <Card border data-testid="vision-settings-ai" padding={3} radius={2}>
-      <Stack gap={4}>
-        <Stack gap={2}>
+    <Box border data-testid="vision-settings-ai" padding={3} radius={2}>
+      <VStack gap={4}>
+        <VStack gap={2}>
           <Text size={1} weight="medium" as="div" trim={true}>
             {t('vision.settings.ai.title')}
           </Text>
           <Text muted size={1} as="div" trim={true}>
             {t('vision.settings.ai.description')}
           </Text>
-        </Stack>
+        </VStack>
         <SwitchField
           checked={settings.enabled}
           onChange={(enabled) => updateSetting({type: 'ai.update', settings: {enabled}})}
@@ -169,8 +167,8 @@ function AiSettings() {
             title={t(AI_FEATURE_TEXT[feature].title)}
           />
         ))}
-      </Stack>
-    </Card>
+      </VStack>
+    </Box>
   )
 }
 
@@ -189,8 +187,8 @@ function SourceMapSettings() {
   )
 
   return (
-    <Card border data-testid="vision-settings-source-map" padding={3} radius={2}>
-      <Stack gap={4}>
+    <Box border data-testid="vision-settings-source-map" padding={3} radius={2}>
+      <VStack gap={4}>
         <Text size={1} weight="medium" as="div" trim={true}>
           {t('vision.settings.source-map.title')}
         </Text>
@@ -214,7 +212,7 @@ function SourceMapSettings() {
               testId="vision-settings-include-source-map"
               title={t('vision.options.include-source-map')}
             />
-            <Stack gap={2}>
+            <VStack gap={2}>
               <Text
                 as="label"
                 htmlFor="vision-settings-source-map-format"
@@ -229,7 +227,6 @@ function SourceMapSettings() {
               </Text>
               <Select
                 data-testid="vision-settings-source-map-format"
-                fontSize={1}
                 id="vision-settings-source-map-format"
                 onChange={(event: ChangeEvent<HTMLSelectElement>) =>
                   updateSetting({
@@ -242,7 +239,6 @@ function SourceMapSettings() {
                     },
                   })
                 }
-                padding={2}
                 value={String(resultSourceMap)}
               >
                 <option value="true">{t('vision.settings.source-map.format.default')}</option>
@@ -250,11 +246,11 @@ function SourceMapSettings() {
                   {t('vision.settings.source-map.format.with-key-array-selector')}
                 </option>
               </Select>
-            </Stack>
+            </VStack>
           </>
         )}
-      </Stack>
-    </Card>
+      </VStack>
+    </Box>
   )
 }
 
@@ -297,7 +293,7 @@ export function SettingsPanel() {
 
   return (
     <Box data-testid="vision-settings" padding={4}>
-      <Stack gap={5}>
+      <VStack gap={5}>
         <Text muted size={1} as="div" trim={true}>
           {t('vision.settings.description')}
         </Text>
@@ -339,8 +335,8 @@ export function SettingsPanel() {
           testId="vision-settings-use-cdn"
         />
 
-        <Card border padding={3} radius={2}>
-          <Stack gap={4}>
+        <Box border padding={3} radius={2}>
+          <VStack gap={4}>
             <Text size={1} weight="medium" as="div" trim={true}>
               {t('vision.settings.editor.title')}
             </Text>
@@ -353,11 +349,11 @@ export function SettingsPanel() {
               testId="vision-settings-auto-format-on-resize"
               title={t('vision.settings.editor.auto-format-on-resize')}
             />
-          </Stack>
-        </Card>
+          </VStack>
+        </Box>
 
-        <Card border padding={3} radius={2}>
-          <Stack gap={4}>
+        <Box border padding={3} radius={2}>
+          <VStack gap={4}>
             <Text size={1} weight="medium" as="div" trim={true}>
               {t('vision.settings.response.title')}
             </Text>
@@ -370,20 +366,20 @@ export function SettingsPanel() {
               testId="vision-settings-resolve-sync-tags"
               title={t('vision.settings.response.resolve-sync-tags')}
             />
-          </Stack>
-        </Card>
+          </VStack>
+        </Box>
 
-        <Card border padding={3} radius={2}>
+        <Box border padding={3} radius={2}>
           <HiddenDiffFieldsSetting />
-        </Card>
+        </Box>
 
         <ExportSnippetsSettings />
         <SourceMapSettings />
 
         <AiSettings />
 
-        <Card border padding={3} radius={2} tone={confirmClear ? 'critical' : 'default'}>
-          <Stack gap={3}>
+        <Box border padding={3} radius={2} tone={confirmClear ? 'critical' : 'default'}>
+          <VStack gap={3}>
             <Text muted size={1} as="div" trim={true} tone={confirmClear ? 'critical' : undefined}>
               {t('vision.settings.clear-storage.description')}
             </Text>
@@ -416,9 +412,9 @@ export function SettingsPanel() {
                 />
               )}
             </Flex>
-          </Stack>
-        </Card>
-      </Stack>
+          </VStack>
+        </Box>
+      </VStack>
     </Box>
   )
 }

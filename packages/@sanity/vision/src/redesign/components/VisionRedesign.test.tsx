@@ -1101,7 +1101,7 @@ describe('VisionRedesign', () => {
     const queryEditor = screen.getByTestId('vision-query-editor')
     expect(queryEditor).toBeTruthy()
     const header = within(queryEditor).getByText('query.label')
-    expect(header.closest('[data-ui="Label"]')?.getAttribute('aria-label')).toBe('query.label')
+    expect(header.closest('[data-ui="Eyebrow"]')?.getAttribute('aria-label')).toBe('query.label')
     expect(visionLocaleStrings['query.label']).toBe('Query')
     // The params are a section of their own under the query, with a header like the query's
     const params = screen.getByTestId('vision-params')
@@ -1673,7 +1673,7 @@ describe('VisionRedesign', () => {
       })
       const card = screen.getByTestId('vision-explain-verdict')
       expect(card.getAttribute('data-verdict')).toBe(verdict)
-      expect(card.getAttribute('data-tone')).toBe(tone)
+      expect(card.classList.contains(`sui-tone-${tone}`)).toBe(true)
       expect(text(card)).toBe(`vision.explain.verdict.${verdict}Because.`)
       // Nothing to show for the plan's detail without a walkthrough
       expect(screen.queryByTestId('vision-explanation-details-toggle')).toBeNull()
@@ -1722,7 +1722,7 @@ describe('VisionRedesign', () => {
         fireEvent.click(screen.getByTestId('vision-explain-plan-button'))
         await waitFor(() => expect(screen.getByTestId('vision-query-plan')).toBeTruthy())
         const before = screen.getAllByTestId('vision-plan-insight')[0]
-        expect(before.getAttribute('data-tone')).toBe('caution')
+        expect(before.classList.contains('sui-tone-caution')).toBe(true)
         expect(before.querySelector('[data-ui="Text"]')?.textContent).toBe(
           'vision.explain.insight.filter-in-memory',
         )
@@ -1731,7 +1731,7 @@ describe('VisionRedesign', () => {
         fireEvent.click(screen.getByTestId('vision-explain-button'))
         await screen.findByTestId('vision-explain-verdict')
         const [card] = screen.getAllByTestId('vision-plan-insight')
-        expect(card.getAttribute('data-tone')).toBe(tone)
+        expect(card.classList.contains(`sui-tone-${tone}`)).toBe(true)
         expect(card.querySelector('[data-ui="Text"]')?.textContent).toBe(message)
         expect(card.textContent).not.toContain('gets slow')
         if (guide) {
@@ -2497,8 +2497,8 @@ describe('VisionRedesign', () => {
       fireEvent.click(screen.getByTestId('vision-export-query'))
       const dialog = await screen.findByTestId('vision-export-query-dialog')
       const snippet = (id: string) => {
-        fireEvent.click(document.getElementById(`vision-export-${id}-tab`) as HTMLElement)
-        return text(document.getElementById(`vision-export-${id}-panel`) as HTMLElement)
+        fireEvent.click(dialog.querySelector(`[role="tab"][id$="-${id}-tab"]`) as HTMLElement)
+        return text(within(dialog).getByTestId('vision-export-panel'))
       }
       const code = `${snippet('curl')}\n${snippet('client')}`
       fireEvent.keyDown(dialog, {key: 'Escape'})
@@ -2725,6 +2725,9 @@ describe('VisionRedesign', () => {
     expect(text(screen.getByTestId('vision-api-version-button'))).toBe(
       'vision.api-version.button-invalid',
     )
+    expect(
+      screen.getByTestId('vision-api-version-button').querySelector('[data-sanity-icon]'),
+    ).not.toBeNull()
     fireEvent.click(screen.getByTestId('vision-api-version-button'))
     await waitFor(() =>
       expect(document.activeElement).toBe(screen.getByTestId('vision-option-api-version-select')),
@@ -5542,7 +5545,7 @@ describe('VisionRedesign', () => {
     fireEvent.click(screen.getByTestId('vision-sidebar-shared'))
     const open = await screen.findByTestId('vision-saved-query-open')
     // The pasted tab sends no variant, so it does not show this shared tab
-    expect(open.hasAttribute('data-selected')).toBe(false)
+    expect(open.getAttribute('aria-pressed')).toBe('false')
     fireEvent.click(open)
     await screen.findByText('vision.saved.variants-disabled')
     expect(screen.queryByText('vision.saved.unavailable-variant')).toBeNull()
@@ -5828,7 +5831,7 @@ describe('VisionRedesign', () => {
     fireEvent.click(screen.getByTestId('vision-query-menu-button'))
     fireEvent.click(screen.getByTestId('vision-export-query'))
     const dialog = await screen.findByTestId('vision-export-query-dialog')
-    fireEvent.click(document.getElementById('vision-export-curl-tab') as HTMLElement)
+    fireEvent.click(dialog.querySelector('[role="tab"][id$="-curl-tab"]') as HTMLElement)
     expect(screen.getByTestId('vision-export-post-note')).toBeTruthy()
     const exported = within(dialog).getByRole('tabpanel').textContent ?? ''
     expect(exported).toContain('--data-raw')
@@ -5895,7 +5898,7 @@ describe('VisionRedesign', () => {
       fireEvent.click(screen.getByTestId('vision-sidebar-shared'))
       const open = await screen.findByTestId('vision-saved-query-open')
       // Not open anywhere: no tab sends the french variant
-      expect(open.hasAttribute('data-selected')).toBe(false)
+      expect(open.getAttribute('aria-pressed')).toBe('false')
       fireEvent.click(open)
       await waitFor(() => expect(getQueryEditor().value).toBe('*'))
       await screen.findByText('vision.saved.unavailable-variant')
@@ -5947,14 +5950,14 @@ describe('VisionRedesign', () => {
       const open = await screen.findByTestId('vision-saved-query-open')
       // The tab's options say `global`, but the request it sends is the shared one, so the query
       // shows as open and opening it selects the tab rather than adding one
-      expect(open.hasAttribute('data-selected')).toBe(true)
+      expect(open.getAttribute('aria-pressed')).toBe('true')
       fireEvent.click(open)
       expect(screen.getAllByTestId('vision-tab')).toHaveLength(1)
 
       // Once the navbar moves to drafts the tab would send another request, so the shared tab
       // is no longer open and opening it adds a tab of its own
       act(() => sanityMocks.setPerspective({...BASE_PERSPECTIVE, perspectiveStack: ['drafts']}))
-      await waitFor(() => expect(open.hasAttribute('data-selected')).toBe(false))
+      await waitFor(() => expect(open.getAttribute('aria-pressed')).toBe('false'))
       fireEvent.click(open)
       await waitFor(() => expect(screen.getAllByTestId('vision-tab')).toHaveLength(2))
     },
@@ -6346,7 +6349,7 @@ describe('VisionRedesign', () => {
     await waitFor(() => expect(getQueryEditor().value).toBe('*[_type == "page" && defined(title)]'))
     expect(screen.getAllByTestId('vision-tab')).toHaveLength(3)
 
-    fireEvent.change(within(screen.getByTestId('vision-drawer-shared')).getByRole('textbox'), {
+    fireEvent.change(within(screen.getByTestId('vision-drawer-shared')).getByRole('searchbox'), {
       target: {value: 'pa'},
     })
     expect(telemetry.log).toHaveBeenCalledWith(VisionSharedTabsSearched, withVisionVersion({}))
@@ -6575,7 +6578,7 @@ describe('VisionRedesign', () => {
     renderRedesign()
     fireEvent.click(screen.getByTestId('vision-sidebar-closed-tabs'))
     const drawer = await screen.findByTestId('vision-drawer-closed-tabs')
-    const search = within(drawer).getByRole('textbox')
+    const search = within(drawer).getByRole('searchbox')
     const rows = () => within(drawer).queryAllByTestId('vision-closed-tab').map(text)
 
     fireEvent.change(search, {target: {value: 'p'}})
@@ -6841,17 +6844,16 @@ describe('VisionRedesign', () => {
     expect(root.dataset.visionLayout).toBe('mobile')
   })
 
-  // The redesign's stylesheet and @sanity/ui's runtime stylesheet load in either order (the
-  // built studio links the stylesheet first, `sanity dev` injects it later), so a layout the two
-  // disagree on must come from the component's own `display` prop: a `display: flex` in the
-  // stylesheet that ties with Box's `.x:not([hidden]) {display: block}` loses in a built studio,
-  // and the result scroller, and the graph filling it, get no height (jsdom resolves the
-  // runtime stylesheet and no CSS module here, so what is asserted is the prop's rule alone)
+  // The redesign's stylesheet and ui5's stylesheet load in either order (the built studio links
+  // the redesign's first, `sanity dev` injects it later), so a layout the two could disagree on
+  // must come from the component's own props: a `display: flex` in the redesign's stylesheet would
+  // tie with a ui5 display class, and the result scroller, and the graph filling it, would get no
+  // height (jsdom loads neither stylesheet, so what is asserted is the classes the props set)
   it('lays out the result card as a flex column through its own display rule', async () => {
     renderRedesign()
     const result = await screen.findByTestId('vision-result')
-    const style = getComputedStyle(result)
-    expect(style.display).toBe('flex')
+    expect(result.classList.contains('sui-display-flex')).toBe(true)
+    expect(result.classList.contains('sui-flex-direction-column')).toBe(true)
     expect(result.querySelector('[data-testid="vision-result-toolbar"]')).not.toBeNull()
   })
 

@@ -26,6 +26,7 @@
 
 /* Buttons in `@sanity/ui` change their background on hover, and the transition softens that change */
 .pressable {
+  text-align: start;
   transition: background-color 100ms ease;
 }
 

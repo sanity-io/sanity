@@ -18,11 +18,13 @@
 
 /*
  * A toggle sits at the bottom of its cell, centred on a line as tall as a picker's control, so
- * beside the pickers it lines up with their controls rather than their labels
+ * beside the pickers it lines up with their controls rather than their labels. The auto margin
+ * does that both as a grid item and under a field's label in a column flex, where `align-self`
+ * would align it horizontally.
  */
 .toggle {
   align-items: center;
-  align-self: end;
+  margin-block-start: auto;
   display: flex;
   min-height: var(--vision-options-control-height);
 }

@@ -1,6 +1,5 @@
-import {Stack, Switch} from '@sanity/ui'
 import {type ReactNode} from 'react'
-import {Text, Box, Flex} from 'ui5'
+import {Text, Box, Flex, VStack, Switch} from 'ui5'
 
 import {HelpPopover} from './HelpPopover'
 
@@ -45,7 +44,7 @@ export function SwitchField(props: SwitchFieldProps) {
           onChange={(event) => onChange(event.currentTarget.checked)}
         />
       </Flex>
-      <Stack gap={2}>
+      <VStack gap={2}>
         <Flex alignItems="center" gap={1}>
           <Text size={1} weight="medium" as="div" trim={true}>
             {title}
@@ -69,7 +68,7 @@ export function SwitchField(props: SwitchFieldProps) {
           </Text>
         )}
         {children}
-      </Stack>
+      </VStack>
     </Flex>
   )
 }

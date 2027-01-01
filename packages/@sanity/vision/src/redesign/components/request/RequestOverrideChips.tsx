@@ -1,5 +1,4 @@
 import {DatabaseIcon} from '@sanity/icons/Database'
-import {Button} from '@sanity/ui'
 import {Fragment, type ReactNode, useMemo} from 'react'
 import {usePerspective} from 'sanity'
 import {
@@ -7,6 +6,7 @@ import {
   getVariantTitle,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {useTranslation} from 'sanity/i18n'
+import {Button} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {type ResolvedRequest, useRequestEnvironment} from '../../hooks/useResolvedRequest'
@@ -48,12 +48,11 @@ function OverrideChip({testId, icon, text, ariaLabel, tooltip, onClick}: Overrid
       <Button
         aria-label={ariaLabel}
         data-testid={testId}
-        fontSize={1}
-        icon={icon}
-        mode="bleed"
+        iconStart={icon}
         onClick={onClick}
-        padding={2}
         text={text}
+        // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+        level="tertiary"
       />
     </VisionTooltip>
   )
