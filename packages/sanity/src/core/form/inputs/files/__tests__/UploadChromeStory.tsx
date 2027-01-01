@@ -17,6 +17,8 @@ import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {Button} from '../../../../../ui-components/button/Button'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
 import {useSchema} from '../../../../hooks/useSchema'
+import {FileInputButton} from '../common/FileInputButton/FileInputButton'
+import {FileButton} from '../common/FileInputButton/styles'
 import {PlaceholderText} from '../common/PlaceholderText'
 import {UploadPlaceholder} from '../common/UploadPlaceholder'
 import {UploadProgress} from '../common/UploadProgress'
@@ -178,6 +180,22 @@ function UploadChrome() {
             style={IMAGE_DIMENSIONS}
           />
         </VStack>
+        <VStack gap={2}>
+          <Text muted size={1} weight="medium" as="div" trim={true}>
+            file button (enabled, disabled, focused)
+          </Text>
+          <FileInputButton text="Upload" />
+          <FileInputButton disabled text="Upload" />
+          <div data-testid="file-button-focus-host">
+            <FileButton htmlFor="story-file-button-focus" text="Upload">
+              <input
+                data-testid="file-button-focus-input"
+                id="story-file-button-focus"
+                type="file"
+              />
+            </FileButton>
+          </div>
+        </VStack>
       </VStack>
     </Card>
   )
@@ -190,8 +208,9 @@ function UploadChrome() {
  * browse-only card right-aligns its button; `UploadProgress` splits its
  * 60% left section from the cancel button; the file row keeps icon, name,
  * size, badge and options button on one line; `ImagePreview` centers its
- * access-restriction overlay. Copy comes from the default studio locale; the
- * progress timestamp is fixed and never rendered.
+ * access-restriction overlay; `FileButton` paints the theme focus ring on
+ * `:focus-within`. Copy comes from the default studio locale; the progress
+ * timestamp is fixed and never rendered.
  */
 export function UploadChromeStory() {
   return (

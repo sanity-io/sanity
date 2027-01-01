@@ -1,12 +1,13 @@
 import {type Meta, type StoryObj} from '@storybook/react-vite'
+import {expect, within} from 'storybook/test'
 
 import {UploadChromeStory} from './UploadChromeStory'
 
 /**
  * Chromatic sentinel: upload placeholders (row, browse-only, collapsed
- * column), placeholder text states, upload progress, file asset rows and the
- * image access-restriction overlay after the ui5 Flex migration. Studio i18n
- * only; no network.
+ * column), placeholder text states, upload progress, file asset rows, the
+ * image access-restriction overlay, and FileButton's theme focus ring after
+ * the ui5 Flex / Panda CSS migration. Studio i18n only; no network.
  */
 const meta = {
   title: 'Inputs/Upload Chrome',
@@ -18,4 +19,12 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const States: Story = {}
+export const States: Story = {
+  play: async ({canvasElement}) => {
+    const canvas = within(canvasElement)
+    const host = await canvas.findByTestId('file-button-focus-host', {}, {timeout: 5_000})
+    const input = within(host).getByTestId('file-button-focus-input')
+    input.focus()
+    await expect(input).toHaveFocus()
+  },
+}
