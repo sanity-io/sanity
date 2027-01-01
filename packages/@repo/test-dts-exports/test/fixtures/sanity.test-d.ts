@@ -898,6 +898,8 @@ import type {
   ReleaseActionProps,
   ReleaseActionsContext,
   ReleaseActionsResolver,
+  ReleaseDetailComponent,
+  ReleaseDetailProps,
   ReleaseDocument,
   ReleaseId,
   ReleaseMetadataConfig,
@@ -3949,6 +3951,12 @@ describe('sanity', () => {
   })
   test('ReleaseActionsResolver', () => {
     expectTypeOf<ReleaseActionsResolver>().not.toBeNever()
+  })
+  test('ReleaseDetailComponent', () => {
+    expectTypeOf<ReleaseDetailComponent>().toBeObject()
+  })
+  test('ReleaseDetailProps', () => {
+    expectTypeOf<ReleaseDetailProps>().toBeObject()
   })
   test('ReleaseDocument', () => {
     expectTypeOf<ReleaseDocument>().toBeObject()

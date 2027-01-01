@@ -64,6 +64,7 @@ import {PokeballIcon} from './pokemon/PokeballIcon'
 import {pokemonSchemaTypes} from './pokemon/schema'
 import {pokemonStructure} from './pokemon/structure'
 import {useArchiveAndDeleteCustomAction} from './releases/customReleaseActions'
+import {ReleaseDetailExample} from './releases/ReleaseDetailExample'
 import {createSchemaTypes} from './schema'
 import {StegaDebugger} from './schema/debug/components/DebugStega'
 import {CustomNavigator} from './schema/presentation/CustomNavigator'
@@ -371,12 +372,32 @@ const defaultWorkspace = defineConfig({
       }
       return prev
     },
+    detail: ReleaseDetailExample,
     metadata: {
+      fieldsets: [{name: 'review', title: 'Review'}],
       fields: [
+        defineField({
+          name: 'category',
+          title: 'Category',
+          type: 'string',
+          options: {
+            list: [
+              {title: 'Product launch', value: 'productLaunch'},
+              {title: 'Campaign', value: 'campaign'},
+            ],
+          },
+        }),
+        defineField({
+          name: 'launchAt',
+          title: 'Launch date',
+          type: 'datetime',
+          hidden: ({parent}) => parent?.category !== 'productLaunch',
+        }),
         defineField({
           name: 'legalReview',
           title: 'Legal review',
           type: 'string',
+          fieldset: 'review',
           initialValue: 'notReviewed',
           options: {
             list: [
@@ -389,6 +410,7 @@ const defaultWorkspace = defineConfig({
           name: 'signOff',
           title: 'Sign-off',
           type: 'object',
+          fieldset: 'review',
           fields: [
             defineField({name: 'reviewer', title: 'Reviewer', type: 'string'}),
             defineField({name: 'approved', title: 'Approved', type: 'boolean'}),
