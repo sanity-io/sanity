@@ -1,17 +1,9 @@
-import {
-  isObjectSchemaType,
-  type ObjectField,
-  type ObjectSchemaType,
-  type Schema,
-} from '@sanity/types'
+import {type ObjectField, type ObjectSchemaType, type Schema} from '@sanity/types'
 import {useMemo} from 'react'
 
 import {useSchema} from '../../hooks/useSchema'
 import {useWorkspace} from '../../studio/workspace'
-import {
-  RELEASE_METADATA_TYPE_NAME,
-  RESERVED_RELEASE_METADATA_NAMES,
-} from '../schema/releaseMetadata'
+import {getCustomMetadataType} from './getCustomMetadataType'
 import {
   acceptCompiledReleaseMetadataFields,
   createReleaseMetadataFormType,
@@ -22,14 +14,12 @@ const NO_METADATA_FIELDS: readonly ObjectField[] = []
 const formTypes = new WeakMap<Schema, ObjectSchemaType | null>()
 
 function resolveFormType(schema: Schema): ObjectSchemaType | null {
-  const metadataType = schema.get(RELEASE_METADATA_TYPE_NAME)
-  if (!isObjectSchemaType(metadataType)) return null
-  const customFields = metadataType.fields.filter(
-    (field) => !RESERVED_RELEASE_METADATA_NAMES.has(field.name),
-  )
-  if (customFields.length === 0) return null
-  const accepted = acceptCompiledReleaseMetadataFields(customFields)
-  return accepted.length > 0 ? createReleaseMetadataFormType(metadataType, accepted, schema) : null
+  const customType = getCustomMetadataType(schema)
+  if (!customType) return null
+  const accepted = acceptCompiledReleaseMetadataFields(customType.customFields)
+  return accepted.length > 0
+    ? createReleaseMetadataFormType(customType.schemaType, accepted, schema)
+    : null
 }
 
 /**
