@@ -6,7 +6,6 @@ import {visionLocaleNamespace} from '../../i18n'
 import {useCopyToClipboard} from '../hooks/useCopyToClipboard'
 import {HighlightedCode} from './HighlightedCode'
 import * as styles from './redesign.module.css'
-import * as themeStyles from './themeTokens.module.css'
 import {VisionDialog} from './VisionDialog'
 
 export interface ExportCodeDialogProps {
@@ -39,61 +38,57 @@ export function ExportCodeDialog({
 
   return (
     <VisionDialog
-      animate
       data-testid={`${id}-dialog`}
       header={header}
       id={`${id}-dialog`}
-      onClickOutside={onClose}
       onClose={onClose}
       width={2}
     >
-      <Box className={themeStyles.themeTokens} padding={4}>
-        <VStack gap={4}>
-          <Text data-testid={`${id}-source`} muted size={1} as="div" trim={true}>
-            {note}
+      <VStack gap={4}>
+        <Text data-testid={`${id}-source`} muted size={1} as="div" trim={true}>
+          {note}
+        </Text>
+        {warning && warning.tone === 'neutral' && (
+          <Text data-testid={warning.testId} muted size={1} as="div" trim={true}>
+            {warning.text}
           </Text>
-          {warning && warning.tone === 'neutral' && (
-            <Text data-testid={warning.testId} muted size={1} as="div" trim={true}>
+        )}
+        {warning && warning.tone !== 'neutral' && (
+          <Box border padding={3} radius={2} tone="caution">
+            <Text data-testid={warning.testId} size={1} as="div" trim={true} tone="caution">
               {warning.text}
             </Text>
-          )}
-          {warning && warning.tone !== 'neutral' && (
-            <Box border padding={3} radius={2} tone="caution">
-              <Text data-testid={warning.testId} size={1} as="div" trim={true} tone="caution">
-                {warning.text}
-              </Text>
+          </Box>
+        )}
+        {code && (
+          <>
+            <Box
+              border
+              className={styles.codeBlock}
+              overflow="auto"
+              padding={3}
+              radius={2}
+              tone="neutral"
+            >
+              <HighlightedCode
+                code={code}
+                data-testid={`${id}-code`}
+                language="typescript"
+                size={1}
+              />
             </Box>
-          )}
-          {code && (
-            <>
-              <Box
-                border
-                className={styles.codeBlock}
-                overflow="auto"
-                padding={3}
-                radius={2}
-                tone="neutral"
-              >
-                <HighlightedCode
-                  code={code}
-                  data-testid={`${id}-code`}
-                  language="typescript"
-                  size={1}
-                />
-              </Box>
-              <Flex justifyContent="flex-end">
-                <Button
-                  iconStart={CopyIcon}
-                  // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-                  level="secondary"
-                  onClick={() => void copyToClipboard(code, t('vision.export-types.copied'))}
-                  text={t('vision.export-types.copy')}
-                />
-              </Flex>
-            </>
-          )}
-        </VStack>
-      </Box>
+            <Flex justifyContent="flex-end">
+              <Button
+                iconStart={CopyIcon}
+                // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                level="secondary"
+                onClick={() => void copyToClipboard(code, t('vision.export-types.copied'))}
+                text={t('vision.export-types.copy')}
+              />
+            </Flex>
+          </>
+        )}
+      </VStack>
     </VisionDialog>
   )
 }
