@@ -1,10 +1,14 @@
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {EarthGlobeIcon} from '@sanity/icons/EarthGlobe'
+import {EditIcon} from '@sanity/icons/Edit'
 import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {Text, Flex, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {Button} from '../../../../ui-components/button/Button'
+import {ContextMenuButton} from '../../contextMenuButton/ContextMenuButton'
+import {DetailActionRail} from '../DetailActionRail'
 import {DetailBackButton} from '../DetailBackButton'
 import {DetailIdentity} from '../DetailIdentity'
 import {DetailPropertiesPanel} from '../DetailPropertiesPanel'
@@ -22,9 +26,11 @@ const CLAMPED_DESCRIPTION =
 /**
  * Chromatic sentinel for the post-migration ui5 detail layout: identity
  * (placeholder opacity, four-line overflow clamp), properties panel
- * (glyph column alignment, title-leading offset), and the bleed back
- * button whose negative margin lines the label up with the pane edge.
- * Copy is a fixture (no live releases).
+ * (glyph column alignment, title-leading offset), the bleed back button
+ * whose negative margin lines the label up with the pane edge, and the
+ * top-right action rail (icon-only secondary, prominent primary, overflow
+ * menu) shared by releases and variant-definition pages. Copy is a fixture
+ * (no live releases).
  */
 export function DetailLayoutStory() {
   return (
@@ -72,6 +78,25 @@ export function DetailLayoutStory() {
             <DetailBackButton onClick={noop} text="Back to all releases" />
             <DetailBackButton onClick={noop} text="Back to all variants" />
           </Flex>
+          <VStack gap={2}>
+            <Text muted size={1} weight="medium" as="div" trim={true}>
+              action rail
+            </Text>
+            <Flex justifyContent="flex-end">
+              <DetailActionRail
+                secondary={
+                  <Button
+                    icon={EditIcon}
+                    mode="bleed"
+                    onClick={noop}
+                    tooltipProps={{content: 'Edit details'}}
+                  />
+                }
+                primary={<Button onClick={noop} text="Run release" tone="positive" />}
+                menu={<ContextMenuButton onClick={noop} />}
+              />
+            </Flex>
+          </VStack>
         </VStack>
       </Card>
     </TestWrapper>
