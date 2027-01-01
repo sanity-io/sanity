@@ -1,15 +1,20 @@
 import {DocumentIcon} from '@sanity/icons/Document'
 import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {MissingSinceDocumentError} from '../../../../store/events/getDocumentChanges'
 import {ChangeBreadcrumb} from '../ChangeBreadcrumb'
 import {ChangesError} from '../ChangesError'
+import {DiffCard} from '../DiffCard'
 import {DiffErrorBoundary} from '../DiffErrorBoundary'
 import {MetaInfo} from '../MetaInfo'
+import {RevertChangesButton} from '../RevertChangesButton'
 import {ValueError} from '../ValueError'
+
+const NOOP = () => {}
+const ANNOTATION = {author: 'user-ada', timestamp: '2024-01-01T00:00:00.000Z'}
 
 const TYPE_ERROR = {
   messageKey: 'changes.error.incorrect-type-message' as const,
@@ -34,10 +39,10 @@ function DiffErrorBoundaryExample() {
 }
 
 /**
- * Chromatic sentinel for review-changes chrome migrated to ui5 Box: critical
- * ValueError, caution ChangesError, MetaInfo padding, ChangeBreadcrumb title
- * segments and the DiffErrorBoundary fallback. Shared with Storybook via a
- * thin CSF wrapper.
+ * Chromatic sentinel for review-changes chrome after the Panda CSS migration:
+ * critical ValueError, caution ChangesError, MetaInfo padding, ChangeBreadcrumb
+ * title segments, the DiffErrorBoundary fallback, DiffCard annotation colors,
+ * and RevertChangesButton (idle icon vs hover that reveals critical copy).
  */
 export function FieldDiffChromeStory() {
   return (
@@ -87,6 +92,43 @@ export function FieldDiffChromeStory() {
               diff error boundary
             </Text>
             <DiffErrorBoundaryExample />
+          </VStack>
+          <VStack gap={2}>
+            <Text muted size={1} weight="medium" as="div" trim={true}>
+              diff card
+            </Text>
+            <DiffCard>
+              <Box padding={2}>
+                <Text size={1} as="div" trim={true}>
+                  Unannotated change
+                </Text>
+              </Box>
+            </DiffCard>
+            <DiffCard annotation={ANNOTATION}>
+              <Box padding={2}>
+                <Text size={1} as="div" trim={true}>
+                  Annotated change
+                </Text>
+              </Box>
+            </DiffCard>
+            <DiffCard annotation={ANNOTATION} as="del" disableHoverEffect>
+              <Box padding={2}>
+                <Text size={1} as="div" trim={true}>
+                  Removed change
+                </Text>
+              </Box>
+            </DiffCard>
+          </VStack>
+          <VStack gap={2}>
+            <Text muted size={1} weight="medium" as="div" trim={true}>
+              revert changes
+            </Text>
+            <RevertChangesButton changeCount={1} onClick={NOOP} />
+            <RevertChangesButton
+              changeCount={3}
+              data-testid="revert-changes-hovered"
+              onClick={NOOP}
+            />
           </VStack>
         </VStack>
       </Card>

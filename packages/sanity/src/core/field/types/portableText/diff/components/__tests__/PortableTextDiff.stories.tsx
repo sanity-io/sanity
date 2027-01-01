@@ -4,7 +4,7 @@ import {PortableTextDiffStory} from './PortableTextDiffStory'
 
 /**
  * Portable Text review-changes states after the Panda CSS migration: text decorators,
- * annotation and inline-object fallbacks, and shared changed-preview chrome.
+ * annotation and inline-object fallbacks, heading styles, and shared changed-preview chrome.
  */
 const meta = {
   title: 'Field/Portable Text Diff',
