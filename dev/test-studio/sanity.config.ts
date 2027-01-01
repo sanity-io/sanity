@@ -64,6 +64,7 @@ import {PokeballIcon} from './pokemon/PokeballIcon'
 import {pokemonSchemaTypes} from './pokemon/schema'
 import {pokemonStructure} from './pokemon/structure'
 import {useArchiveAndDeleteCustomAction} from './releases/customReleaseActions'
+import {LaunchCountdownRow} from './releases/LaunchCountdownRow'
 import {ReleaseDetailExample} from './releases/ReleaseDetailExample'
 import {createSchemaTypes} from './schema'
 import {StegaDebugger} from './schema/debug/components/DebugStega'
@@ -373,6 +374,7 @@ const defaultWorkspace = defineConfig({
       return prev
     },
     detail: ReleaseDetailExample,
+    properties: (prev) => [...prev, LaunchCountdownRow],
     metadata: {
       fieldsets: [{name: 'review', title: 'Review'}],
       fields: [

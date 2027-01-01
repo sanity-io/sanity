@@ -187,6 +187,12 @@ export {
   type ReleaseActionsContext,
 } from '../core/config/releases/actions'
 export {type ReleaseDetailComponent, type ReleaseDetailProps} from '../core/config/releases/detail'
+export {
+  type ReleasePropertiesContext,
+  type ReleasePropertyComponent,
+  type ReleasePropertyDescription,
+  type ReleasePropertyProps,
+} from '../core/config/releases/properties'
 export {type SchemaErrorContext} from '../core/config/SchemaError'
 export {
   type ActiveToolLayoutProps,
@@ -239,6 +245,7 @@ export {
   type PluginOptions,
   type PreparedConfig,
   type ReleaseActionsResolver,
+  type ReleasePropertiesResolver,
   type ReleaseMetadataConfig,
   type ResolveProductionUrlContext,
   type SanityFormConfig,

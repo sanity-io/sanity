@@ -904,6 +904,11 @@ import type {
   ReleaseId,
   ReleaseMetadataConfig,
   ReleaseMetadataRecord,
+  ReleasePropertiesContext,
+  ReleasePropertiesResolver,
+  ReleasePropertyComponent,
+  ReleasePropertyDescription,
+  ReleasePropertyProps,
   ReleasesNavMenuItemPropsGetter,
   RemoteSnapshotEvent,
   RemoteSnapshotVersionEvent,
@@ -3969,6 +3974,21 @@ describe('sanity', () => {
   })
   test('ReleaseMetadataRecord', () => {
     expectTypeOf<ReleaseMetadataRecord>().not.toBeNever()
+  })
+  test('ReleasePropertiesContext', () => {
+    expectTypeOf<ReleasePropertiesContext>().not.toBeNever()
+  })
+  test('ReleasePropertiesResolver', () => {
+    expectTypeOf<ReleasePropertiesResolver>().not.toBeNever()
+  })
+  test('ReleasePropertyComponent', () => {
+    expectTypeOf<ReleasePropertyComponent>().toBeObject()
+  })
+  test('ReleasePropertyDescription', () => {
+    expectTypeOf<ReleasePropertyDescription>().toBeObject()
+  })
+  test('ReleasePropertyProps', () => {
+    expectTypeOf<ReleasePropertyProps>().toBeObject()
   })
   test('ReleasesNavMenuItemPropsGetter', () => {
     expectTypeOf<ReleasesNavMenuItemPropsGetter>().not.toBeNever()
