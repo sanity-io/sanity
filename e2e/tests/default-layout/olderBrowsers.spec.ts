@@ -22,6 +22,17 @@ test('has the APIs the older browsers polyfills provide', async ({page}) => {
   ).toEqual({segmenter: 'function', urlPattern: 'function', abortSignalAny: 'function'})
 })
 
+test('reloads without crashing on cached stylesheets', async ({page}) => {
+  // Chrome 117 to 121 crashes when reusing a cached stylesheet that has a `@starting-style` rule
+  // outside `@supports` (crbug.com/1508254). Reloading exercises the memory-cache reuse path.
+  await page.goto('/content')
+  await expect(page.getByTestId('studio-navbar')).toBeVisible()
+  for (let i = 0; i < 3; i++) {
+    await page.reload()
+    await expect(page.getByTestId('studio-navbar')).toBeVisible()
+  }
+})
+
 for (const [scheme, system] of [
   ['dark', 'light'],
   ['light', 'dark'],
